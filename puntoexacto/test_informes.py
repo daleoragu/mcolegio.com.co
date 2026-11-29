@@ -515,6 +515,15 @@ class UnidaPorNota(DescargarUnida):
         self.assertEqual(r['Content-Type'], 'application/pdf')
         texto = ' '.join(p.extract_text() for p in PdfReader(io.BytesIO(r.content)).pages)
         self.assertIn('Simulacro Matemáticas', texto); self.assertIn('Simulacro Lectura crítica', texto)
+        # y al comienzo, el resumen de todas las áreas con sus notas
+        primera = PdfReader(io.BytesIO(r.content)).pages[0].extract_text()
+        self.assertIn('RESUMEN POR ÁREAS', primera.upper())
+        self.assertIn('Resultados por área', primera)
+        self.assertIn('aprueban todas las áreas', primera)
+        from puntoexacto import informes_nota as INFN
+        d = INFN.construir_areas(list(self.u.examenes.all()), self.u.titulo)
+        self.assertEqual(len(d['filas']), 3)
+        self.assertTrue(any(len(f['notas']) == len(d['areas']) for f in d['filas']))      # quien presentó las dos
         # el de Ana: sus páginas de los dos exámenes
         ana = f'e{self.estudiantes[0].id}'
         r = self.c.get(f'/puntoexacto/unida/{self.u.pk}/estudiante/{ana}/?estilo=nota')

@@ -210,3 +210,74 @@ def _temas_de(f, preguntas):
 def fila_de(datos, clave):
     return next((f for f in datos['filas'] if f['clave'] == clave), None)
 
+
+
+# ----------------------------------------------------------------------------- prueba unida: resumen por áreas
+def construir_areas(examenes, titulo=None, areas_fijas=None, incluir=None):
+    """Prueba unida, por nota: cada área (o examen) con su nota en la escala de valoración, y el resumen de todas.
+
+    La nota de un área sale de su porcentaje de acierto llevado al rango de notas de su examen
+    (nota mínima + (máxima − mínima) × acierto), y su desempeño, de la escala de esa área.
+    """
+    from . import informes as INF
+    d = INF.construir(examenes, titulo, areas_fijas, incluir=incluir)
+    areas = [{'clave': a['clave'], 'nombre': a['nombre'], 'n': a['n'], 'examen': a['examen'],
+              'escala': Escala(a['examen'])} for a in d['areas']]
+
+    def a_nota(examen, puntaje):
+        lo, hi = Decimal(examen.nota_minima), Decimal(examen.nota_maxima)
+        return (lo + (hi - lo) * Decimal(puntaje) / 100).quantize(Decimal('0.1'))
+
+    filas = []
+    for p in d['personas']:
+        notas = {}
+        for a in areas:
+            r = p['areas'].get(a['clave'])
+            if r is None:
+                continue
+            niveles = a['escala'].niveles(p.get('grado'))
+            nota = a_nota(a['examen'], r['puntaje'])
+            nivel = Escala.nivel(niveles, nota)
+            piso = Escala.aprobacion(niveles)
+            notas[a['clave']] = {'nota': nota, 'nivel': nivel, 'aprueba': piso is None or nota >= piso,
+                                 'bien': r['bien'], 'total': r['total']}
+        if not notas:
+            continue
+        valores = [x['nota'] for x in notas.values()]
+        promedio = (sum(valores) / len(valores)).quantize(Decimal('0.1'))
+        filas.append({'clave': p['clave'], 'nombre': p['nombre'], 'curso': p['curso'], 'grado': p.get('grado'),
+                      'notas': notas, 'celdas': [notas.get(a['clave']) for a in areas], 'promedio': promedio,
+                      'perdidas': sum(1 for x in notas.values() if not x['aprueba'])})
+    filas.sort(key=lambda f: (f['curso'], f['nombre'].lower()))
+
+    def resumen_area(a, fs):
+        celdas = [f['notas'][a['clave']] for f in fs if a['clave'] in f['notas']]
+        n = len(celdas)
+        niveles = a['escala'].niveles(fs[0]['grado'] if fs else None)
+        dist = []
+        for nv in reversed(niveles):
+            k = sum(1 for c in celdas if c['nivel'] and c['nivel']['nombre'] == nv['nombre'])
+            dist.append({'nombre': nv['nombre'], 'color': nv['color'], 'n': k, 'pct': round(100 * k / n) if n else 0})
+        prom = (sum(c['nota'] for c in celdas) / n).quantize(Decimal('0.1')) if n else None
+        aprob = sum(1 for c in celdas if c['aprueba'])
+        return {'n': n, 'promedio': prom, 'nivel': Escala.nivel(niveles, prom) if prom is not None else None,
+                'aprobados': aprob, 'pct_aprobados': round(100 * aprob / n) if n else 0, 'distribucion': dist}
+
+    for a in areas:
+        a['resumen'] = resumen_area(a, filas)
+    cursos = []
+    for c in sorted({f['curso'] for f in filas}, key=lambda t: (int(''.join(ch for ch in t if ch.isdigit()) or 999), t)):
+        fs = [f for f in filas if f['curso'] == c]
+        prom = (sum(f['promedio'] for f in fs) / len(fs)).quantize(Decimal('0.1'))
+        cursos.append({'curso': c, 'n': len(fs), 'promedio': prom,
+                       'areas': [resumen_area(a, fs) for a in areas],
+                       'todas': round(100 * sum(1 for f in fs if not f['perdidas']) / len(fs))})
+    n = len(filas)
+    total = {'n': n,
+             'promedio': (sum(f['promedio'] for f in filas) / n).quantize(Decimal('0.1')) if n else None,
+             'todas': sum(1 for f in filas if not f['perdidas']),
+             'pct_todas': round(100 * sum(1 for f in filas if not f['perdidas']) / n) if n else 0}
+    niveles_ref = areas[0]['escala'].niveles(None) if areas else []
+    return {'titulo': titulo or d.get('titulo'), 'areas': areas, 'filas': filas, 'cursos': cursos, 'total': total,
+            'niveles': niveles_ref, 'referencia': any(a['escala'].referencia for a in areas),
+            'examenes': examenes}

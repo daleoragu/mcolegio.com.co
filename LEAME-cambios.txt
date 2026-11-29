@@ -1,4 +1,4 @@
-Versión 0111 · 2026-11-28 02:07
+Versión 0113 · 2026-11-29 00:11
 
 ARCHIVOS DE LA RAMA mejoras-sabana-y-pegado (cada uno va en la misma ruta dentro del proyecto)
 
@@ -690,6 +690,7 @@ CAMBIADO  notas/context_processors.py
 NUEVO     notas/excusas.py
 NUEVO     notas/fichas.py
 CAMBIADO  notas/forms/portal_forms.py
+NUEVO     notas/inclusion_piar.py
 NUEVO     notas/migrations/0055_estudiante_codigo_carnet.py
 NUEVO     notas/migrations/0056_estudiante_pin_carnet.py
 NUEVO     notas/migrations/0057_docente_codigo_carnet.py
@@ -714,6 +715,7 @@ NUEVO     notas/perezoso.py
 CAMBIADO  notas/planillas/asistencia.py
 CAMBIADO  notas/planillas/columnas.py
 CAMBIADO  notas/planillas/excel.py
+CAMBIADO  notas/planillas/guardar.py
 CAMBIADO  notas/planillas/pdf.py
 CAMBIADO  notas/reporte_sabana.py
 CAMBIADO  notas/reportes/certificado_generator.py
@@ -811,6 +813,7 @@ CAMBIADO  notas/views/promocion_views.py
 CAMBIADO  notas/views/reporte_parcial_views.py
 CAMBIADO  notas/views/sabana_views.py
 CAMBIADO  piar/logica.py
+CAMBIADO  piar/views.py
 CAMBIADO  prematricula/templates/prematricula/_base_publica.html
 CAMBIADO  puntoexacto/analisis.py
 CAMBIADO  puntoexacto/calificacion.py
@@ -834,6 +837,7 @@ CAMBIADO  puntoexacto/templates/puntoexacto/digitar.html
 CAMBIADO  puntoexacto/templates/puntoexacto/escanear.html
 NUEVO     puntoexacto/templates/puntoexacto/informe_estudiantes_pdf.html
 NUEVO     puntoexacto/templates/puntoexacto/informe_general_pdf.html
+NUEVO     puntoexacto/templates/puntoexacto/informe_nota_areas_pdf.html
 NUEVO     puntoexacto/templates/puntoexacto/informe_nota_cursos_pdf.html
 NUEVO     puntoexacto/templates/puntoexacto/informe_nota_estudiantes_pdf.html
 CAMBIADO  puntoexacto/templates/puntoexacto/lista.html
