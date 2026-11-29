@@ -243,9 +243,23 @@ def _a_pdf(html, request):
     return HTML(string=html, base_url=request.build_absolute_uri('/')).write_pdf()
 
 
-def _nota_cursos_varios(request, examenes, incluir, titulo):
-    """Prueba unida, por nota: el informe de cursos de cada examen (cada uno con la escala de su área), uno tras otro."""
+def _nota_areas(request, examenes, incluir, titulo, areas_fijas=None):
+    """Prueba unida, por nota: el resumen de todas las áreas (notas, desempeños, cursos y estudiantes)."""
+    from . import informes_nota as INFN
+    d = INFN.construir_areas(examenes, titulo, areas_fijas, incluir=incluir)
+    if not d['filas']:
+        return None
+    return _a_pdf(render_to_string('puntoexacto/informe_nota_areas_pdf.html', _ctx_nota(request, d), request=request), request)
+
+
+def _nota_cursos_varios(request, examenes, incluir, titulo, areas_fijas=None):
+    """Prueba unida, por nota: primero el resumen de todas las áreas, y luego el informe de cursos de cada examen
+    (cada uno con la escala de su área), uno tras otro."""
     partes = []
+    if len(examenes) > 1:
+        resumen = _nota_areas(request, examenes, incluir, titulo, areas_fijas)
+        if resumen:
+            partes.append(resumen)
     for ex in examenes:
         d, html = _html_nota_cursos(request, ex, incluir, f'{titulo} · {ex.titulo}' if len(examenes) > 1 else titulo)
         if d['filas']:
@@ -563,7 +577,7 @@ def _armar_zip(request, examenes, titulo, areas, incluir, claves, hojas_por_exam
 
     if por_nota:
         if quiere('general'):
-            pdf = _nota_cursos_varios(request, examenes, incluir, titulo)
+            pdf = _nota_cursos_varios(request, examenes, incluir, titulo, areas)
             if pdf:
                 zf.writestr('Informe por nota (total).pdf', pdf)
     elif quiere('general') and datos and datos['personas']:
@@ -581,7 +595,7 @@ def _armar_zip(request, examenes, titulo, areas, incluir, claves, hojas_por_exam
             nombre_v = v if tipo == "grados" else "Curso " + v
             filtro_v = (lambda h, v=v, de=de: incluir(h) and de(h) == v)
             if por_nota:
-                pdf = _nota_cursos_varios(request, examenes, filtro_v, f'{titulo} · {nombre_v}')
+                pdf = _nota_cursos_varios(request, examenes, filtro_v, f'{titulo} · {nombre_v}', areas)
                 if pdf:
                     zf.writestr(f'{carpeta}/{_nombre_archivo(nombre_v)}.pdf', pdf)
                 continue
@@ -742,7 +756,7 @@ def unida_general(request, pk):
     incluir, sufijo = _filtro(request)
     titulo = f'{u.titulo} · {sufijo}' if sufijo else u.titulo
     if _por_nota(request):
-        pdf = _nota_cursos_varios(request, examenes, incluir, titulo)
+        pdf = _nota_cursos_varios(request, examenes, incluir, titulo, u.areas)
         if not pdf:
             messages.info(request, 'Todavía no hay hojas calificadas en estos exámenes.')
             return redirect('puntoexacto:unida', pk=u.pk)
