@@ -1090,6 +1090,11 @@ def armar(datos, cond):
                 bloqueo_materia.setdefault(mid, set()).update(no)
             if mejor:
                 mejor_no_materia.setdefault(mid, set()).update(mejor)
+    bloqueo_asig, mejor_no_asig, preferida_asig = {}, {}, {}
+    for aid, r in (cond.get('asignaciones') or {}).items():    # horas de una materia solo en un curso
+        for k, destino in (('no_puede', bloqueo_asig), ('prefiere_no', mejor_no_asig), ('preferida', preferida_asig)):
+            if r.get(k):
+                destino[int(aid)] = set(celdas(r[k]))
     dias_de_docente = {did: sorted({d for jid in D.jornadas_de_docente(did) for d in D.jornadas[jid]['dias']})
                        for did in set(compensar) | set(viajan)}
     # Horas de actividades fijadas a mano (reunión de padres…): esos docentes no tienen clase ahí
@@ -1138,7 +1143,8 @@ def armar(datos, cond):
                  compensar=compensar, dias_de_docente=dias_de_docente, viajan=viajan,
                  bloqueo_materia=bloqueo_materia, mejor_no_materia=mejor_no_materia,
                  preferida=preferida, compensar_max_dias=compensar_max_dias, semana_de=semana_de(cond),
-                 preferida_materia=preferida_materia, dificiles=horas_dificiles(D, cond))
+                 preferida_materia=preferida_materia, dificiles=horas_dificiles(D, cond),
+                 bloqueo_asig=bloqueo_asig, mejor_no_asig=mejor_no_asig, preferida_asig=preferida_asig)
     p.reuniones = reuniones
     return p
 

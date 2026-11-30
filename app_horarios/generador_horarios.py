@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.dirname(AQUI))
 from horarios import especiales, impresion, nucleo         # noqa: E402
 from horarios.proyecto import Proyecto, trabajo_en_proceso           # noqa: E402
 
-VERSION = '4.5.1'
+VERSION = '4.6.0'
 TITULO = 'mcolegio · Generador de horarios'
 AZUL, AZUL_CLARO, GRIS, BLANCO = '#3730a3', '#e0e7ff', '#f1f5f9', '#ffffff'
 VERDE, ROJO, AMARILLO = '#dcfce7', '#fecaca', '#fef08a'
@@ -831,10 +831,28 @@ class App(tk.Tk):
         pri.columnconfigure(0, weight=1)
         pri.columnconfigure(2, weight=1)
 
+    def _modo_curso_mat(self):
+        f = getattr(self, 'filtro_mat', None)
+        return bool(f and hasattr(f, 'valor') and any(f.valor(k) != '' for k in ('nivel', 'grado', 'docente')))
+
     def _llenar_materias(self):
         D = self.p.datos
         self.tv_mat.delete(*self.tv_mat.get_children())
         filtro = getattr(self, 'filtro_mat', None)
+        if 'tv_mat_c' in self.__dict__:
+            por_curso = self._modo_curso_mat()
+            if por_curso:
+                self.marco_mat.pack_forget()
+                self.marco_mat_c.pack(fill='both', expand=True)
+                self.lbl_modo_mat.configure(text='Por curso: cada materia con su profesor. Escoja una para marcarle '
+                                                 'horas solo en ese curso (lo de toda la materia se cambia con «Todos '
+                                                 'los niveles / grados / docentes»).')
+                self._llenar_materias_curso()
+            else:
+                self.marco_mat_c.pack_forget()
+                self.marco_mat.pack(fill='both', expand=True)
+                self.lbl_modo_mat.configure(text='Toda la materia, en todos los cursos. Para darle condiciones solo en '
+                                                 'un grado o curso, escoja arriba el grado (o el nivel o el profesor).')
         for m in sorted(D.materias.values(), key=lambda m: m['nombre']):
             if filtro and not filtro(materia=m['id']):
                 continue
@@ -850,6 +868,91 @@ class App(tk.Tk):
             self.lb_esp.delete(0, 'end')
             for e in self.p.cond['espacios']:
                 self.lb_esp.insert('end', f"{e['nombre']} · {e.get('capacidad', 1)} curso(s)")
+
+    def _llenar_materias_curso(self):
+        D = self.p.datos
+        tv = self.tv_mat_c
+        tv.delete(*tv.get_children())
+        filtro = self.filtro_mat
+        orden = {c['id']: k for k, c in enumerate(D.crudo['cursos'])}
+        lista = [a for a in D.asignaciones.values() if filtro(a)]
+        lista.sort(key=lambda a: (orden.get(a['curso'], 9999), D.nombre_materia(a['materia'])))
+        tv.tag_configure('marcada', background='#e0f2fe')
+        for a in lista:
+            n = self.p.horas_marcadas_asig(a['id'])
+            tv.insert('', 'end', iid=str(a['id']), tags=('marcada',) if n else (), values=(
+                D.nombre_curso(a['curso']), D.nombre_materia(a['materia']),
+                D.nombre_docente(a.get('docente')) if a.get('docente') else '(sin profesor)', D.ih(a['id'], self.p.cond),
+                n or ''))
+
+    def _ver_asig_mat(self, aid=None):
+        """Panel derecho: una materia en un curso, con su profesor y sus horas propias."""
+        D = self.p.datos
+        if aid is None:
+            sel = self.tv_mat_c.selection()
+            aid = int(sel[0]) if sel else None
+        a = D.asignaciones.get(aid) if aid is not None else None
+        if not a:
+            return
+        panel = self.panel_mat
+        self._limpiar(panel)
+        tk.Label(panel, text=f'{D.nombre_materia(a["materia"])} · {D.nombre_curso(a["curso"])}', bg=CARD, fg=TINTA,
+                 font=('Segoe UI', 13, 'bold')).pack(anchor='w')
+        prof = D.nombre_docente(a.get('docente')) if a.get('docente') else 'sin profesor'
+        tk.Label(panel, text=f'Profesor: {prof}', bg=CARD, fg=TINTA, font=('Segoe UI', 10)).pack(anchor='w')
+        tk.Label(panel, text=f'{D.ih(a["id"], self.p.cond)} horas a la semana · '
+                             f'Área: {D.materias.get(a["materia"], {}).get("area") or "—"}',
+                 bg=CARD, fg='#64748b').pack(anchor='w')
+        general = self.p.regla(a['materia'])
+        n_gen = sum(len(general.get(k) or []) for k in ('no_puede', 'prefiere_no', 'preferida'))
+        tk.Label(panel, text='Horas solo para este curso:', bg=CARD, fg=TINTA,
+                 font=('Segoe UI', 10, 'bold')).pack(anchor='w', pady=(10, 0))
+        tk.Label(panel, text='verde = puede · rojo = no va · amarillo = mejor no · azul = preferible', bg=CARD,
+                 fg='#475569', wraplength=360, justify='left').pack(anchor='w', pady=(0, 4))
+        if n_gen:
+            tk.Label(panel, text=f'Además cuentan las {n_gen} horas marcadas para toda la materia (vista «Todos»).',
+                     bg=CARD, fg='#92400e', wraplength=360, justify='left').pack(anchor='w')
+        jid = D.jornada_de_curso.get(a['curso'])
+
+        def siguiente(d, f):
+            nuevo = self.p.siguiente_estado_asig(a['id'], d, f)
+            self._refrescar_fila_asig(a['id'])
+            return nuevo
+        self._rejilla(panel, [D.jornadas[jid]] if jid in D.jornadas else [],
+                      lambda d, f: self.p.estado_celda_asig(a['id'], d, f), siguiente, COLOR_AREA, TEXTO_AREA)
+        hermanos = [b for b in D.asignaciones.values() if b['materia'] == a['materia'] and b['id'] != a['id']
+                    and D.cursos.get(b['curso'], {}).get('grado') == D.cursos.get(a['curso'], {}).get('grado')
+                    and D.jornada_de_curso.get(b['curso']) == jid]
+        bot = tk.Frame(panel, bg=CARD)
+        bot.pack(anchor='w', pady=(10, 0), fill='x')
+
+        def copiar():
+            r = self.p.asig(a['id'])
+            for b in hermanos:
+                rb = self.p.asig(b['id'])
+                for k in ('no_puede', 'prefiere_no', 'preferida'):
+                    rb[k] = list(r.get(k) or [])
+            self._llenar_materias()
+            self.avisar(f'Horas copiadas a {len(hermanos)} curso(s) del mismo grado.')
+
+        def borrar():
+            r = self.p.asig(a['id'])
+            for k in ('no_puede', 'prefiere_no', 'preferida'):
+                r.pop(k, None)
+            self._llenar_materias()
+            self._ver_asig_mat(a['id'])
+        if hermanos:
+            ttk.Button(bot, text=f'Copiar a {", ".join(D.nombre_curso(b["curso"]) for b in hermanos[:5])}'
+                                 + ('…' if len(hermanos) > 5 else ''), command=copiar).pack(anchor='w')
+        ttk.Button(bot, text='Borrar estas horas', command=borrar).pack(anchor='w', pady=(4, 0))
+
+    def _refrescar_fila_asig(self, aid):
+        tv = self.tv_mat_c
+        if tv.exists(str(aid)):
+            n = self.p.horas_marcadas_asig(aid)
+            vals = list(tv.item(str(aid), 'values'))
+            vals[-1] = n or ''
+            tv.item(str(aid), values=vals, tags=('marcada',) if n else ())
 
     def _editar_materia(self, ev):
         mid = self.tv_mat.identify_row(ev.y)
@@ -1033,7 +1136,8 @@ class App(tk.Tk):
     def tab_materias(self):
         f = self._pagina('2. Materias', 'Doble clic en la tabla para cambiar bloques, máximo por día, primeras horas o '
                                         'última hora. Escoja una materia (o un área) para ver su salón y sus horas '
-                                        'bloqueadas. La raya del medio se puede arrastrar.')
+                                        'bloqueadas. Con un grado escogido, cada materia sale por curso con su '
+                                        'profesor. La raya del medio se puede arrastrar.')
         bot = ttk.Frame(f, style='Pagina.TFrame')
         bot.pack(fill='x', pady=(0, 6))
         ttk.Button(bot, text='✂ Dividir en bloques automáticamente (2+2+1…)', command=self._dividir_bloques).pack(
@@ -1044,14 +1148,23 @@ class App(tk.Tk):
         izq = tk.Frame(cuerpo, bg=CARD, highlightthickness=1, highlightbackground=BORDE, padx=12, pady=10)
         cuerpo.add(izq, weight=3)
         tk.Label(izq, text='Materias', bg=CARD, fg=TINTA, font=('Segoe UI', 11, 'bold')).pack(anchor='w', pady=(0, 6))
-        self.filtro_mat = self._filtros(izq, ('area',), lambda: self._llenar_materias())
-        marco, self.tv_mat = self._tabla(izq, [
+        self.filtro_mat = self._filtros(izq, ('nivel', 'grado', 'area', 'docente'), lambda: self._llenar_materias())
+        self.lbl_modo_mat = tk.Label(izq, text='', bg=CARD, fg='#475569', anchor='w', justify='left', wraplength=620)
+        self.lbl_modo_mat.pack(fill='x', pady=(4, 2))
+        caja_tablas = tk.Frame(izq, bg=CARD)
+        caja_tablas.pack(fill='both', expand=True)
+        self.marco_mat, self.tv_mat = self._tabla(caja_tablas, [
             ('materia', 'Materia', 160), ('area', 'Área', 110), ('bloques', 'Bloques', 70), ('max', 'Máx./día', 65),
             ('primeras', 'Primeras', 65), ('ultima', 'Evitar última', 85), ('salon', 'Salón', 120),
             ('bloq', 'Bloqueadas', 75)], 14)
-        marco.pack(fill='both', expand=True)
+        self.marco_mat.pack(fill='both', expand=True)
         self.tv_mat.bind('<Double-1>', self._editar_materia)
         self.tv_mat.bind('<<TreeviewSelect>>', lambda e: self._ver_materia())
+        # Por curso: cada materia en cada curso, con su profesor (al filtrar por nivel, grado o profesor)
+        self.marco_mat_c, self.tv_mat_c = self._tabla(caja_tablas, [
+            ('curso', 'Curso', 70), ('materia', 'Materia', 170), ('docente', 'Profesor', 210), ('ih', 'Horas', 55),
+            ('marcadas', 'Horas marcadas', 105)], 14)
+        self.tv_mat_c.bind('<<TreeviewSelect>>', lambda e: self._ver_asig_mat())
         tk.Label(izq, text='Áreas (bloquear horas para todas sus materias)', bg=CARD, fg=TINTA,
                  font=('Segoe UI', 10, 'bold')).pack(anchor='w', pady=(10, 2))
         self.lb_areas = tk.Listbox(izq, height=6, exportselection=False, relief='flat', highlightthickness=1,

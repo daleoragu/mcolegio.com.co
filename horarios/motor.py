@@ -77,7 +77,7 @@ class Problema:
                  reuniones_doc=None, siguiente_bloque=None, permanencia_extra=None, dias_largos_max=None,
                  compensar=None, dias_de_docente=None, viajan=None, bloqueo_materia=None, mejor_no_materia=None,
                  espacio_menos=None, min_docente_dia=None, preferida=None, compensar_max_dias=None, semana_de=None,
-                 preferida_materia=None, dificiles=None):
+                 preferida_materia=None, dificiles=None, bloqueo_asig=None, mejor_no_asig=None, preferida_asig=None):
         self.franjas = franjas
         # Horas difíciles {(dia, franja)} (la última de cada día…): que les toquen parejo a todos los docentes
         self.dificiles = set(dificiles or ())
@@ -140,6 +140,10 @@ class Problema:
         self.mejor_no_materia = mejor_no_materia or {}
         # Horas «preferibles» de una materia o de su área (azules): premio si la clase cae ahí
         self.preferida_materia = preferida_materia or {}
+        # Lo mismo, pero solo para una materia en un curso (la asignación): {asig: {(dia, franja)}}
+        self.bloqueo_asig = bloqueo_asig or {}
+        self.mejor_no_asig = mejor_no_asig or {}
+        self.preferida_asig = preferida_asig or {}
         self.por_jornada = defaultdict(list)
         for fid, (jid, orden, ini, fin) in franjas.items():
             self.por_jornada[jid].append((orden, fid))
@@ -149,6 +153,15 @@ class Problema:
             for i, (_, fid) in enumerate(lst):
                 self.indice[fid] = i
             self.ultimo[jid] = len(lst) - 1
+
+
+def _de(por_materia, por_asig, parte):
+    """Horas marcadas para la materia (o su área) y, aparte, para esa materia en ese curso."""
+    a = por_materia.get(parte['materia'])
+    b = por_asig.get(parte.get('asig')) if por_asig else None
+    if a and b:
+        return a | b
+    return a or b or ()
 
 
 def _llaves(u):
@@ -216,9 +229,9 @@ class Estado:
 
         tramos = [(p.franjas[f][2], p.franjas[f][3], f) for f in celdas]
         ini_u, fin_u = tramos[0][0], tramos[-1][1]
-        if p.bloqueo_materia:                       # horas bloqueadas para el área de la materia
+        if p.bloqueo_materia or p.bloqueo_asig:     # horas bloqueadas para la materia, su área o ese curso
             for parte in u['partes']:
-                bloq = p.bloqueo_materia.get(parte['materia'])
+                bloq = _de(p.bloqueo_materia, p.bloqueo_asig, parte)
                 if bloq and any((dia, f) in bloq for f in celdas):
                     return False, []
         for parte in u['partes']:
@@ -544,10 +557,10 @@ class Estado:
         dia, franja = self.pos[uid]
         c = 0.0
         for parte in u['partes']:
-            mn = self.p.mejor_no_materia.get(parte['materia'])
+            mn = _de(self.p.mejor_no_materia, self.p.mejor_no_asig, parte)
             if mn and (dia, franja) in mn:
                 c += self.w['prefiere_no']
-            pm = self.p.preferida_materia.get(parte['materia'])
+            pm = _de(self.p.preferida_materia, self.p.preferida_asig, parte)
             if pm and (dia, franja) in pm:
                 c -= self.w['preferida']
             if parte['materia'] in self.p.primeras:
@@ -627,7 +640,7 @@ def _posiciones(p, est, u):
     out = []
     bloq = set()
     for q in u['partes']:
-        bloq |= p.bloqueo_materia.get(q['materia'], set())
+        bloq |= set(_de(p.bloqueo_materia, p.bloqueo_asig, q))
     for (d, f) in orden:
         if (d, f) not in comunes:
             continue
@@ -670,7 +683,7 @@ def _construir(p, est, cola, posibles, rnd, hasta, avance=None, total=1, tic=Non
                         c += w['evitar']
                     if (d, f) in p.preferida.get(q['docente'], ()):
                         c -= w['preferida']
-                    if (d, f) in p.preferida_materia.get(q['materia'], ()):
+                    if (d, f) in _de(p.preferida_materia, p.preferida_asig, q):
                         c -= w['preferida']
             if mejor_c is None or c < mejor_c - 1e-9:
                 mejores, mejor_c = [(d, f, estorban)], c

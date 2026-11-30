@@ -181,3 +181,13 @@ GitHub lo construye solo con `.github/workflows/app-horarios.yml` cada vez que c
 ## Versión 4.5.1
 
 - **⭐ Sin huecos** (Reglas y prioridades → Prioridades): las clases de cada docente quedan seguidas, como prioridad máxima. Pesa más que cualquier otra preferencia, pero no deja clases sin ubicar por cumplirla. La permanencia (por ejemplo, 6 horas) se sigue respetando. Con los datos de ejemplo, los huecos bajaron de 21 a 8 en 8 corridas.
+
+## Versión 4.6
+
+- **2. Materias por grado** (como en «4. Profesores»): filtros por nivel, grado, área y profesor.
+  - Con todo en «Todos», la tabla es la de siempre: condiciones de toda la materia.
+  - Al escoger un grado (o un nivel o un profesor), sale cada materia en cada curso con su profesor y sus horas.
+  - Al tocar una, se le marcan horas **solo en ese curso**: no van, mejor no o preferible. Por ejemplo: Educación Física de 601 solo a primeras horas.
+  - El generador las respeta, y al poner fichas a mano también.
+  - «Copiar a…» pasa esas horas a los otros cursos del mismo grado.
+  - Las horas marcadas para toda la materia siguen contando.
