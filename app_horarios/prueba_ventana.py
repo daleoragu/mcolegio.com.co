@@ -120,6 +120,37 @@ def prueba():
     assert p.siguiente_estado_materia(mid0, jm['dias'][0], fm['id']) == 'no_puede'
     p.siguiente_estado_materia(mid0, jm['dias'][0], fm['id'])
     p.siguiente_estado_materia(mid0, jm['dias'][0], fm['id'])
+    # 2. Materias por grado: cada materia en cada curso con su profesor, y horas solo para ese curso
+    app.ir('materias')
+    assert not app._modo_curso_mat() and app.marco_mat.winfo_manager()
+    # Escoger el grado en el filtro (la 2.ª caja de la fila de filtros)
+    def cajas(w):
+        out = []
+        for h in w.winfo_children():
+            if isinstance(h, g.ttk.Combobox):
+                out.append(h)
+            out += cajas(h)
+        return out
+    combos = [c for c in cajas(app.lbl_modo_mat.master) if 'Todos los grados' in c.cget('values')]
+    assert combos, 'no está el filtro por grado'
+    combos[0].current(1)
+    app._llenar_materias()
+    assert app._modo_curso_mat() and app.marco_mat_c.winfo_manager(), 'no pasó a la vista por curso'
+    filas = app.tv_mat_c.get_children()
+    assert filas
+    aid0 = int(filas[0])
+    assert app.tv_mat_c.item(filas[0], 'values')[2], 'falta el profesor'
+    app._ver_asig_mat(aid0)
+    jx = D.jornadas[D.jornada_de_curso[D.asignaciones[aid0]['curso']]]
+    fx = [x for x in D.franjas_de(jx['id']) if not x['descanso']][-1]
+    assert p.siguiente_estado_asig(aid0, jx['dias'][0], fx['id']) == 'no_puede'
+    app._refrescar_fila_asig(aid0)
+    assert app.tv_mat_c.item(str(aid0), 'values')[-1] == '1'
+    assert p.estado_celda_materia(D.asignaciones[aid0]['materia'], jx['dias'][0], fx['id']) == 'libre'
+    p.cond['asignaciones'][str(aid0)].pop('no_puede')
+    combos[0].current(0)
+    app._llenar_materias()
+    assert not app._modo_curso_mat()
     # 5 y 6. Salones y agrupaciones
     p.nueva_agrupacion('Salas especiales', 'especial')
     sis = p.nuevo_salon('Sala de sistemas', 1, ['Salas especiales'])

@@ -62,3 +62,33 @@ class SinHuecos(SimpleTestCase):
         self.assertEqual(nucleo.pesos_de(cond)['hueco'], w['hueco'])
         r = nucleo.generar(D, cond, segundos=3, semilla=1)
         self.assertEqual(r['sin_ubicar'], [])
+
+
+class MateriaPorCurso(SimpleTestCase):
+    """Horas marcadas para una materia solo en un curso (la asignación), desde «2. Materias» por grado."""
+
+    def test_el_generador_las_respeta_y_no_toca_otros_cursos(self):
+        from .test_motor import datos
+        from .proyecto import Proyecto
+        D = datos()
+        a = next(x for x in D.asignaciones.values() if x.get('docente'))
+        otras = [x for x in D.asignaciones.values() if x['materia'] == a['materia'] and x['id'] != a['id']]
+        jid = D.jornada_de_curso[a['curso']]
+        clases = [f['id'] for f in D.franjas_de(jid) if not f['descanso']]
+        p = Proyecto(D.crudo)
+        # Solo puede ir en las dos primeras horas
+        for dia in D.jornadas[jid]['dias']:
+            for fid in clases[2:]:
+                self.assertEqual(p.siguiente_estado_asig(a['id'], dia, fid), 'no_puede')
+        self.assertEqual(p.estado_celda_asig(a['id'], D.jornadas[jid]['dias'][0], clases[3]), 'no_puede')
+        r = nucleo.generar(D, p.cond, segundos=3, semilla=2)
+        mias = [s for s in r['sesiones'] if s['asignacion'] == a['id']]
+        self.assertTrue(mias)
+        self.assertTrue(all(s['franja'] in clases[:2] for s in mias), mias)
+        # La misma materia en otro curso no quedó amarrada
+        if otras:
+            self.assertEqual(p.horas_marcadas_asig(otras[0]['id']), 0)
+        # A mano: no deja ponerla en una hora bloqueada para ese curso
+        alt = p.en_blanco()
+        dia = D.jornadas[jid]['dias'][0]
+        self.assertIn('por curso', p.motivo(alt, a['id'], dia, clases[4]))

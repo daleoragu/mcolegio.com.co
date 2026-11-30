@@ -228,6 +228,31 @@ class Proyecto:
             return 'preferida'
         return 'libre'
 
+    def estado_celda_asig(self, aid, dia, fid):
+        """Horas marcadas solo para esa materia en ese curso (la asignación)."""
+        r = (self.cond.get('asignaciones') or {}).get(str(aid)) or {}
+        clave = f'{dia}-{fid}'
+        for k in ('no_puede', 'prefiere_no', 'preferida'):
+            if clave in (r.get(k) or []):
+                return k
+        return 'libre'
+
+    def siguiente_estado_asig(self, aid, dia, fid):
+        r = self.asig(aid)
+        clave = f'{dia}-{fid}'
+        actual = self.estado_celda_asig(aid, dia, fid)
+        for k in ('no_puede', 'prefiere_no', 'preferida'):
+            if clave in (r.get(k) or []):
+                r[k].remove(clave)
+        nuevo = CICLO_MATERIA[actual]
+        if nuevo != 'libre':
+            r.setdefault(nuevo, []).append(clave)
+        return nuevo
+
+    def horas_marcadas_asig(self, aid):
+        r = (self.cond.get('asignaciones') or {}).get(str(aid)) or {}
+        return sum(len(r.get(k) or []) for k in ('no_puede', 'prefiere_no', 'preferida'))
+
     def siguiente_estado_materia(self, mid, dia, fid):
         r = self.regla(mid)
         r.setdefault('no_puede', [])
@@ -642,6 +667,10 @@ class Proyecto:
                 alt['choques'].append(f'{self.datos.nombre_materia(a["materia"])} en {self.datos.nombre_curso(a["curso"])} '
                                       f'quedó el {nucleo.DIAS[s["dia"]]} a las {self.datos.franjas[s["franja"]]["inicio"]}, '
                                       'hora bloqueada para la materia.')
+            if a and s['franja'] in self.datos.franjas and self.estado_celda_asig(a['id'], s['dia'], s['franja']) == 'no_puede':
+                alt['choques'].append(f'{self.datos.nombre_materia(a["materia"])} en {self.datos.nombre_curso(a["curso"])} '
+                                      f'quedó el {nucleo.DIAS[s["dia"]]} a las {self.datos.franjas[s["franja"]]["inicio"]}, '
+                                      'hora bloqueada para esa materia en ese curso.')
             area = a and self.datos.materias.get(a['materia'], {}).get('area')
             if area and s['franja'] in self.datos.franjas and self.estado_celda_area(area, s['dia'], s['franja']) == 'no_puede':
                 alt['choques'].append(f'{self.datos.nombre_materia(a["materia"])} ({area}) en '
@@ -882,6 +911,8 @@ class Proyecto:
             return m
         if self.estado_celda_materia(a['materia'], dia, fid) == 'no_puede':
             return f'{D.nombre_materia(a["materia"])} no va a esa hora (bloqueado en Materias).'
+        if self.estado_celda_asig(aid, dia, fid) == 'no_puede':
+            return f'{D.nombre_materia(a["materia"])} de {D.nombre_curso(a["curso"])} no va a esa hora (bloqueado en Materias, por curso).'
         area = D.materias.get(a['materia'], {}).get('area')
         if area and self.estado_celda_area(area, dia, fid) == 'no_puede':
             return f'Las clases de {area} no van a esa hora (bloqueado por área en Docentes y cursos).'
