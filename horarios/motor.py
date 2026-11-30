@@ -46,6 +46,7 @@ PESO_MINIMO = 6.0         # por cada clase que le falta a un docente para el mí
 PESO_VIAJA = 6.0          # docente que viaja: por cada hora de compensación que no cae lunes temprano / viernes tarde
 PESO_DIA_LARGO = 4.0      # día del docente más largo que su permanencia (por sus horas extra)
 PESO_PREFERIDA = 4.0      # premio por cada clase en una hora «preferida» del docente (pesa más que «mejor no»)
+PESO_DIFICILES = 0.5      # horas difíciles (última hora del día…): por docente, el cuadrado de cuántas tiene (reparte parejo)
 PESO_SEMANAS = 3.0        # semana A y B: por cada hora de diferencia (de más de una) entre las dos semanas
 
 # Los «criterios ponderables» (como en GHC): el coordinador mueve cada uno de 0 a
@@ -54,7 +55,8 @@ PESOS = {'hueco': PESO_HUECO, 'hueco_curso': PESO_HUECO_CURSO, 'repetida': PESO_
          'ultima': PESO_ULTIMA, 'prefiere_no': PESO_PREFIERE_NO, 'evitar': PESO_EVITAR, 'dia_suelto': PESO_DIA_SUELTO,
          'equilibrio': PESO_EQUILIBRIO, 'dia_libre': PESO_DIA_LIBRE, 'excluyente': PESO_EXCLUYENTE,
          'bloque': PESO_BLOQUE, 'dia_largo': PESO_DIA_LARGO, 'viaja': PESO_VIAJA,
-         'minimo': PESO_MINIMO, 'preferida': PESO_PREFERIDA, 'semanas': PESO_SEMANAS}
+         'minimo': PESO_MINIMO, 'preferida': PESO_PREFERIDA, 'semanas': PESO_SEMANAS,
+         'dificiles': PESO_DIFICILES}
 
 
 class Problema:
@@ -75,8 +77,11 @@ class Problema:
                  reuniones_doc=None, siguiente_bloque=None, permanencia_extra=None, dias_largos_max=None,
                  compensar=None, dias_de_docente=None, viajan=None, bloqueo_materia=None, mejor_no_materia=None,
                  espacio_menos=None, min_docente_dia=None, preferida=None, compensar_max_dias=None, semana_de=None,
-                 preferida_materia=None):
+                 preferida_materia=None, dificiles=None):
         self.franjas = franjas
+        # Horas difíciles {(dia, franja)} (la última de cada día…): que les toquen parejo a todos los docentes
+        self.dificiles = set(dificiles or ())
+        self.dias_dificiles = sorted({d for d, _ in self.dificiles})
         self.siguiente = siguiente
         self.anterior = {b: a for a, b in siguiente.items()}
         # Para armar bloques: igual a `siguiente`, o saltando el descanso si el colegio lo permite
@@ -474,7 +479,16 @@ class Estado:
             for d, k in self.p.semana_de.items():
                 h[k] += self.dd.get((docente, d), 0)
             c += self.w['semanas'] * max(0, abs(h[0] - h[1]) - 1)
+        if self.p.dificiles and self.w.get('dificiles'):
+            n = self.dificiles_de(docente)
+            c += self.w['dificiles'] * n * n
         return c
+
+    def dificiles_de(self, docente):
+        """Cuántas clases tiene el docente en horas difíciles en la semana."""
+        dif = self.p.dificiles
+        return sum(1 for dia in self.p.dias_dificiles for (_, _, _, f) in self.docente.get((docente, dia), ())
+                   if (dia, f) in dif)
 
     def costo_semanas_materia(self, curso, materia):
         """Semana A y B: la materia del curso con más o menos las mismas horas las dos semanas."""
@@ -564,7 +578,7 @@ class Estado:
         c += sum(self.costo_repeticion(cu, m, dia) for (cu, m, dia) in list(self.cm.keys()))
         c += sum(self.costo_unidad(uid) for uid in self.pos)
         semanales = set(self.p.dia_libre) | set(self.p.viajan)
-        if self.p.semana_de:
+        if self.p.semana_de or (self.p.dificiles and self.w.get('dificiles')):
             semanales |= {d for (d, _) in list(self.docente.keys())}
             c += sum(self.costo_semanas_materia(cu, m) for (cu, m) in {(cu, m) for (cu, m, _) in list(self.cm.keys())})
         c += sum(self.costo_docente_semana(d) for d in semanales)

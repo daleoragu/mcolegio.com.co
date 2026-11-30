@@ -6,6 +6,7 @@ mano arrastrando fichas).
 """
 import copy
 import json
+import os
 import time
 from collections import defaultdict
 
@@ -72,11 +73,21 @@ class Proyecto:
             p = nucleo.leer_json(fh.read(), TIPO_PROYECTO)
         return cls(p['datos'], p.get('condiciones'), p.get('alternativas'), ruta)
 
+    def a_texto(self):
+        return json.dumps({'tipo': TIPO_PROYECTO, 'version': nucleo.VERSION, 'datos': self.datos.crudo,
+                           'condiciones': self.cond, 'alternativas': self.alternativas}, ensure_ascii=False)
+
     def guardar(self, ruta=None):
         self.ruta = ruta or self.ruta
-        with open(self.ruta, 'w', encoding='utf-8') as fh:
-            json.dump({'tipo': TIPO_PROYECTO, 'version': nucleo.VERSION, 'datos': self.datos.crudo,
-                       'condiciones': self.cond, 'alternativas': self.alternativas}, fh, ensure_ascii=False)
+        self.escribir(self.ruta)
+
+    def escribir(self, ruta, texto=None):
+        """Escribe el proyecto en `ruta` sin cambiar self.ruta (copia de recuperación). Primero en un archivo
+        aparte y luego se reemplaza: si se va la luz a mitad, el archivo anterior queda bueno."""
+        tmp = ruta + '.tmp'
+        with open(tmp, 'w', encoding='utf-8') as fh:
+            fh.write(texto if texto is not None else self.a_texto())
+        os.replace(tmp, ruta)
 
     def actualizar_datos(self, ruta):
         """Datos nuevos de la plataforma, conservando las condiciones que siguen sirviendo."""
@@ -710,6 +721,7 @@ class Proyecto:
         alt['acompanamientos'], av2 = nucleo.asignar_acompanamientos(self.datos, self.cond, alt['sesiones'])
         alt['porteria'], av3, _ = nucleo.asignar_porteria(self.datos, self.cond, alt['sesiones'], alt.get('reuniones'))
         alt['avisos_extra'] = av1 + av2 + av3
+        alt['avisos_porteria'] = av3
         return alt
 
     def generar(self, cuantas=3, segundos=60, avance=None, base=None, vivo=None, parar=None):
@@ -784,6 +796,54 @@ class Proyecto:
         self.revisar(alt)
         self.alternativas.insert(0, alt)
         return alt
+
+    def desde_anterior(self, viejo, alt_viejo=None):
+        """Arma un horario a mano a partir del de otro proyecto (el del año anterior).
+
+        Cada clase vieja se busca aquí por curso y materia (con el mismo nombre; se prefiere el mismo docente) y
+        se pone a la misma hora (mismo día y misma hora de inicio). Lo que no cabe o ya no existe se deja por
+        ubicar. Devuelve (alternativa nueva, puestas, no_puestas)."""
+        V, D = viejo.datos, self.datos
+        alt_viejo = alt_viejo or next((a for a in viejo.alternativas if a.get('sesiones')), None)
+        if not alt_viejo:
+            raise nucleo.ArchivoInvalido('Ese proyecto no tiene ningún horario armado.')
+
+        def norm(t):
+            return ' '.join(str(t or '').lower().split())
+        por_cm = defaultdict(list)
+        for a in D.asignaciones.values():
+            por_cm[(norm(D.nombre_curso(a['curso'])), norm(D.nombre_materia(a['materia'])))].append(a)
+        hechas = defaultdict(int)
+        alt = {'nombre': 'Desde el año anterior', 'manual': True, 'sesiones': [], 'costo': None, 'huecos': None,
+               'reuniones': self.ver_reuniones(), 'divididas': []}
+        puestas, no_puestas = 0, []
+        for sv in alt_viejo['sesiones']:
+            av = V.asignaciones.get(sv['asignacion'])
+            fv = V.franjas.get(sv['franja'])
+            if not av or not fv:
+                continue
+            candidatas = por_cm.get((norm(V.nombre_curso(av['curso'])), norm(V.nombre_materia(av['materia']))), [])
+            candidatas = sorted(candidatas, key=lambda a: norm(D.nombre_docente(a.get('docente'))) !=
+                                norm(V.nombre_docente(av.get('docente'))))
+            texto = f'{V.nombre_materia(av["materia"])} de {V.nombre_curso(av["curso"])} ({nucleo.DIAS[sv["dia"]]} {fv["inicio"]})'
+            a = next((x for x in candidatas if hechas[x['id']] < D.ih(x['id'], self.cond)), None)
+            if not a:
+                no_puestas.append(texto + ': ya no está o ya tiene todas sus horas')
+                continue
+            jid = D.jornada_de_curso.get(a['curso'])
+            fid = next((f['id'] for f in D.franjas_de(jid) if not f['descanso'] and f['inicio'] == fv['inicio']),
+                       None) if jid is not None else None
+            m = 'Esa hora ya no existe.' if fid is None else self.motivo(alt, a['id'], sv['dia'], fid)
+            if m:
+                no_puestas.append(f'{texto}: {m}')
+                continue
+            alt['sesiones'].append({'asignacion': a['id'], 'curso': a['curso'], 'dia': sv['dia'], 'franja': fid,
+                                    'fijada': False})
+            hechas[a['id']] += 1
+            puestas += 1
+        self.revisar(alt)
+        self.alternativas.insert(0, alt)
+        return alt, puestas, no_puestas
 
     # --- Editar a mano (fichas) -------------------------------------------------
     def pendientes(self, alt, cid):
@@ -1653,6 +1713,123 @@ class Proyecto:
         todos = {a['docente'] for a in D.asignaciones.values() if a.get('docente')} - excluidos
         return sorted(((d, carga.get(d, 0)) for d in todos), key=lambda x: (x[1], D.nombre_docente(x[0])))
 
+    def revision_rapida(self):
+        """[(nivel, texto)] antes de generar: el diagnóstico de los datos y lo de portería y actividades.
+        nivel: 'error' (así quedan clases sin ubicar), 'aviso' (para revisar)."""
+        D = self.datos
+        out = list(nucleo.diagnostico(D, self.cond))
+        po = self.cond.get('porteria') or {}
+        excluidos = {int(x) for x in po.get('excluir', [])}
+        con_clase = {a['docente'] for a in D.asignaciones.values() if a.get('docente')} - excluidos
+        for t in po.get('turnos', []):
+            if int(t.get('cuantos') or 0) > len(con_clase):
+                out.append(('aviso', f'Portería «{t.get("nombre")}»: pide {t.get("cuantos")} docentes y solo hay '
+                                     f'{len(con_clase)} que pueden hacerla.'))
+        tope = int(po.get('max_semana') or 0)
+        if tope and po.get('turnos'):
+            dias = sum(len(j['dias']) for j in D.jornadas.values() if j.get('cursos'))
+            pedidos = sum(int(t.get('cuantos') or 0) for t in po['turnos']) * dias
+            if pedidos > tope * len(con_clase):
+                out.append(('aviso', f'Portería: hacen falta {pedidos} turnos en la semana y con el tope de {tope} por '
+                                     f'docente solo alcanzan {tope * len(con_clase)}. Suba el tope o baje los docentes por turno.'))
+        for act in self.cond.get('actividades', []):
+            for x in act.get('docentes') or []:
+                if int(x) not in D.docentes:
+                    out.append(('aviso', f'La actividad «{act.get("nombre")}» tiene un docente que ya no está en los datos.'))
+                    break
+        return out
+
+    # --- Semáforo de calidad y comparación ------------------------------------------------------------------------
+    def calidad_docentes(self, alt):
+        """Semáforo por docente: [{'docente', 'color' (verde/amarillo/rojo), 'puntos', 'huecos', 'sueltos',
+        'mejor_no', 'dificiles', 'racha', 'motivos'}], de peor a mejor."""
+        D = self.datos
+        dif = nucleo.horas_dificiles(D, dict(self.cond, pesos={}))
+        por = defaultdict(lambda: defaultdict(list))          # docente -> (dia, jornada) -> [índices]
+        mejor_no = defaultdict(int)
+        n_dif = defaultdict(int)
+        for s in alt.get('sesiones') or []:
+            a = D.asignaciones.get(s['asignacion'])
+            f = D.franjas.get(s['franja'])
+            if not a or not a.get('docente') or not f:
+                continue
+            did = a['docente']
+            clases = [x['id'] for x in D.franjas_de(f['jornada']) if not x['descanso']]
+            if s['franja'] in clases:
+                por[did][(s['dia'], f['jornada'])].append(clases.index(s['franja']))
+            if self.estado_celda(did, s['dia'], s['franja']) in ('prefiere_no', 'evitar'):
+                mejor_no[did] += 1
+            if (s['dia'], s['franja']) in dif:
+                n_dif[did] += 1
+        promedio = (sum(n_dif.values()) / len(por)) if por else 0
+        out = []
+        for did, dias in por.items():
+            huecos = sueltos = racha = 0
+            for idx in dias.values():
+                idx = sorted(set(idx))
+                huecos += (idx[-1] - idx[0] + 1) - len(idx)
+                sueltos += len(idx) == 1
+                r = 1
+                for x, y in zip(idx, idx[1:]):
+                    r = r + 1 if y == x + 1 else 1
+                    racha = max(racha, r)
+                racha = max(racha, 1)
+            exceso = max(0, n_dif[did] - round(promedio) - 1)
+            motivos = []
+            if huecos:
+                motivos.append(f'{huecos} hora(s) suelta(s) entre clases')
+            if sueltos:
+                motivos.append(f'{sueltos} día(s) con una sola clase')
+            if mejor_no[did]:
+                motivos.append(f'{mejor_no[did]} clase(s) en horas «mejor no»')
+            if exceso:
+                motivos.append(f'{n_dif[did]} últimas horas (el promedio es {promedio:.1f})')
+            if racha >= 5:
+                motivos.append(f'{racha} horas seguidas sin descanso')
+            puntos = huecos * 2 + sueltos * 2 + mejor_no[did] * 2 + exceso + (racha - 4 if racha >= 5 else 0)
+            color = 'rojo' if puntos >= 8 else 'amarillo' if puntos >= 3 else 'verde'
+            out.append({'docente': did, 'color': color, 'puntos': puntos, 'huecos': huecos, 'sueltos': sueltos,
+                        'mejor_no': mejor_no[did], 'dificiles': n_dif[did], 'racha': racha, 'motivos': motivos})
+        return sorted(out, key=lambda x: (-x['puntos'], D.nombre_docente(x['docente'])))
+
+    def resumen_alternativa(self, alt):
+        """Números para comparar alternativas (menos es mejor en todos)."""
+        cal = self.calidad_docentes(alt)
+        dif = [c['dificiles'] for c in cal]
+        return {
+            'sin_ubicar': alt.get('horas_sin_ubicar') or 0,
+            'choques': len(alt.get('choques') or []),
+            'huecos': sum(c['huecos'] for c in cal),
+            'sueltos': sum(c['sueltos'] for c in cal),
+            'mejor_no': sum(c['mejor_no'] for c in cal),
+            'dificiles': (max(dif) - min(dif)) if dif else 0,
+            'rojos': sum(c['color'] == 'rojo' for c in cal),
+            'amarillos': sum(c['color'] == 'amarillo' for c in cal),
+            'avisos': len(alt.get('avisos_extra') or []) + len(alt.get('avisos_salones') or []),
+        }
+
+    COMPARAR = [('sin_ubicar', 'Horas sin ubicar'), ('choques', 'Choques'), ('huecos', 'Horas sueltas de docentes'),
+                ('sueltos', 'Días con una sola clase'), ('mejor_no', 'Clases en horas «mejor no»'),
+                ('dificiles', 'Diferencia de últimas horas entre docentes'), ('rojos', 'Docentes en rojo'),
+                ('amarillos', 'Docentes en amarillo'), ('avisos', 'Otros avisos')]
+
+    def comparar(self, a, b):
+        """[(texto, valor_a, valor_b, 'a' | 'b' | '=')] y cuántos docentes cambian de horario entre las dos."""
+        ra, rb = self.resumen_alternativa(a), self.resumen_alternativa(b)
+        filas = [(t, ra[k], rb[k], '=' if ra[k] == rb[k] else ('a' if ra[k] < rb[k] else 'b')) for k, t in self.COMPARAR]
+        D = self.datos
+
+        def de(alt):
+            out = defaultdict(set)
+            for s in alt.get('sesiones') or []:
+                x = D.asignaciones.get(s['asignacion'])
+                if x and x.get('docente'):
+                    out[x['docente']].add((s['asignacion'], s['dia'], s['franja']))
+            return out
+        da, db = de(a), de(b)
+        cambian = sorted((d for d in set(da) | set(db) if da.get(d) != db.get(d)), key=D.nombre_docente)
+        return filas, cambian
+
     def libres_por_hora(self, alt):
         """[(jornada, dia, franja, [docentes libres que ese día están en el colegio])] para reemplazos."""
         D = self.datos
@@ -1822,3 +1999,34 @@ def texto_horas(minutos):
     """95 → «1 h 35»; 300 → «5 h»."""
     h, m = divmod(int(round(minutos)), 60)
     return f'{h} h {m:02d}' if m else f'{h} h'
+
+
+# --- El cálculo va en otro proceso: así la ventana nunca se congela -----------------------------------------
+def trabajo_en_proceso(crudo, cond, alternativas, tarea, args, cola, parar):
+    """Corre en un proceso aparte: genera o completa y manda por `cola` el avance, lo que va ubicando (para verlo
+    en vivo) y al final todas las alternativas. `parar` es un Event: detener y quedarse con lo que lleve."""
+    try:
+        p = Proyecto(crudo, cond, alternativas)
+        ultimo = [0.0]
+
+        def avance(pct, txt):
+            cola.put(('avance', pct, txt))
+
+        def vivo(ses, nombre):
+            ahora = time.monotonic()
+            if ahora - ultimo[0] >= 0.8:                # no más de un dibujo cada 0,8 s
+                ultimo[0] = ahora
+                cola.put(('vivo', ses, nombre))
+        vv = vivo if args.get('vivo') else None
+        if tarea == 'generar':
+            base = p.alternativas[args['base']] if args.get('base') is not None else None
+            p.generar(args['n'], args['seg'], avance, base=base, vivo=vv, parar=parar.is_set)
+        else:
+            alt = p.alternativas[args['alt']]
+            p.completar(alt, args['seg'], avance, solo_fijadas=args.get('solo_fijadas', False), vivo=vv,
+                        parar=parar.is_set)
+        cola.put(('listo', p.alternativas, None))
+    except Exception as e:                                  # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        cola.put(('error', 0, f'{type(e).__name__}: {e}'))

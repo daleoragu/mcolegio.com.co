@@ -565,7 +565,8 @@ class IdeasDeGHC(SimpleTestCase):
         est.quitar(uni[2]['id'])
         est.poner(uni[2], 1, clase[1])
         self.assertEqual(est.compensacion_faltante(1), 0)
-        self.assertEqual(est.costo_docente_semana(1), 0)
+        dif = est.p.w['dificiles'] * est.dificiles_de(1) ** 2     # las horas difíciles cuentan aparte
+        self.assertEqual(est.costo_docente_semana(1) - dif, 0)
         # Generando: el docente que viaja queda compensado el lunes o el viernes
         pr = proyecto(D)
         pr.cond.update({'permanencia_horas': 5, 'compensar': {'activa': True, 'max': 1}})

@@ -7,6 +7,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone
+from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
 from notas.models import Curso, Docente
@@ -156,7 +157,10 @@ def exportar_datos(request):
         messages.error(request, 'Primero cree las jornadas, sus horas de clase y asígneles los cursos.')
         return redirect('horarios:panel')
     sin_docente = request.GET.get('sin_docente', '1') != '0'
-    r = HttpResponse(intercambio.archivo_datos(request.colegio, sin_docente=sin_docente), content_type='application/json')
+    subir = {'url': request.build_absolute_uri(reverse('horarios:subir_desde_app')),
+             'token': intercambio.llave_subida(request.colegio, request.user)}
+    r = HttpResponse(intercambio.archivo_datos(request.colegio, sin_docente=sin_docente, subir=subir),
+                     content_type='application/json')
     r['Content-Disposition'] = f'attachment; filename="datos_horario_{request.colegio.slug}_{timezone.localdate():%Y%m%d}.mch"'
     return r
 
@@ -214,6 +218,42 @@ def importar(request):
     else:
         messages.success(request, 'Horario importado sin choques. Revíselo y publíquelo.')
     return redirect('horarios:detalle', h.pk)
+
+
+@csrf_exempt
+@require_POST
+def subir_desde_app(request):
+    """La app de escritorio sube el horario (.mchr) con un botón. Sin sesión: la autoriza la llave firmada
+    que va en el archivo de datos (colegio + administrador que lo exportó). Queda como borrador para revisar."""
+    from django.contrib.auth import get_user_model
+    from django.http import JsonResponse
+
+    from notas.models import Colegio
+    from notas.permisos import es_admin_colegio
+
+    def no(texto, codigo=403):
+        return JsonResponse({'ok': False, 'error': texto}, status=codigo)
+    cabecera = request.headers.get('Authorization') or ''
+    datos = intercambio.leer_llave(cabecera[6:].strip() if cabecera.startswith('Token ') else '')
+    if not datos:
+        return no('La llave para subir no sirve o ya venció. Descargue otra vez los datos desde la plataforma.')
+    colegio = Colegio.objects.filter(pk=datos.get('c')).first()
+    user = get_user_model().objects.filter(pk=datos.get('u'), is_active=True).first()
+    if not colegio or (request.colegio and request.colegio.pk != colegio.pk):
+        return no('Esta llave es de otro colegio.')
+    if not es_admin_colegio(user, colegio):
+        return no('Quien descargó los datos ya no administra el colegio.')
+    if not esta_activo(colegio, 'generador_horarios'):
+        return no('El generador de horarios es del plan Premium.')
+    if len(request.body) > 20 * 1024 * 1024:
+        return no('El archivo es demasiado grande.', 413)
+    import io
+    try:
+        h, avisos = intercambio.importar_resultado(io.BytesIO(request.body), colegio)
+    except nucleo.ArchivoInvalido as e:
+        return no(str(e), 400)
+    return JsonResponse({'ok': True, 'url': request.build_absolute_uri(reverse('horarios:detalle', args=[h.pk])),
+                         'avisos': avisos[:10], 'choques': len(h.informe.get('choques', []))})
 
 
 # ---------------------------------------------------------------------------

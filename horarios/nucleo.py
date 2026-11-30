@@ -140,6 +140,7 @@ CRITERIOS = [
     ('viaja', 'Docentes que viajan: compensar entrando tarde el lunes o saliendo temprano el viernes'),
     ('preferida', 'Poner las clases en las horas «preferidas» (azules) de los docentes'),
     ('semanas', 'Semana A y B: repartir parejo las horas de cada docente y de cada materia'),
+    ('dificiles', 'Repartir parejo entre los docentes las horas difíciles (la última de cada día)'),
 ]
 
 
@@ -317,6 +318,22 @@ def regla_excluyente(cond):
     if a == b or a < 1 or b < 1:
         return None
     return a, b, bool(r.get('obligatoria', True))
+
+
+def horas_dificiles(D, cond):
+    """{(dia, franja)} que casi nadie quiere: la última hora de clase de cada día (y la primera, si se pide)."""
+    out = set()
+    if (cond.get('pesos') or {}).get('dificiles', 5) in (0, '0'):
+        return out
+    primera = bool(cond.get('dificil_primera'))
+    for jid, j in D.jornadas.items():
+        clases = [f for f in D.franjas_de(jid) if not f['descanso']]
+        if not clases:
+            continue
+        cuales = {clases[-1]['id']} | ({clases[0]['id']} if primera else set())
+        for dia in j['dias']:
+            out |= {(dia, f) for f in cuales}
+    return out
 
 
 def pesos_de(cond):
@@ -1114,7 +1131,7 @@ def armar(datos, cond):
                  compensar=compensar, dias_de_docente=dias_de_docente, viajan=viajan,
                  bloqueo_materia=bloqueo_materia, mejor_no_materia=mejor_no_materia,
                  preferida=preferida, compensar_max_dias=compensar_max_dias, semana_de=semana_de(cond),
-                 preferida_materia=preferida_materia)
+                 preferida_materia=preferida_materia, dificiles=horas_dificiles(D, cond))
     p.reuniones = reuniones
     return p
 

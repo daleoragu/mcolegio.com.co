@@ -170,3 +170,59 @@ def todo_junto(p, alt, ruta_cursos, ruta_docentes):
     """Dos PDF: todos los cursos (una hoja cada uno) y todos los docentes."""
     cursos, docentes = cursos_y_docentes(p)
     return pdf(p, alt, cursos, ruta_cursos), pdf(p, alt, docentes, ruta_docentes)
+
+
+def cartel_porteria(p, alt, salida):
+    """Cartel de turnos de portería: una tabla por jornada (filas = turnos, columnas = días) y la rotación."""
+    D = p.datos
+    turnos = alt.get('porteria') or []
+    tam = landscape(letter)
+    margen = 28
+    doc = SimpleDocTemplate(salida, pagesize=tam, leftMargin=margen, rightMargin=margen, topMargin=margen,
+                            bottomMargin=margen, title='Turnos de portería', author='mcolegio')
+    ancho = tam[0] - 2 * margen
+    colegio = (D.colegio or {}).get('nombre', '')
+    story = [Paragraph('Turnos de portería', _titulo),
+             Paragraph(_esc(f'{colegio} · {alt.get("nombre", "Horario")}'), _sub), Spacer(1, 8)]
+    estilo = [('BACKGROUND', (0, 0), (-1, 0), AZUL), ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
+              ('GRID', (0, 0), (-1, -1), 0.4, colors.HexColor('#cbd5e1')), ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+              ('BACKGROUND', (0, 1), (0, -1), GRIS)]
+    for jid in sorted(D.jornadas):
+        de_j = [t for t in turnos if t.get('jornada') == jid]
+        if not de_j:
+            continue
+        dias = sorted({t['dia'] for t in de_j})
+        filas_def = []
+        for t in de_j:
+            k = (t['tipo'], t['nombre'], t.get('sede', ''), t['inicio'], t['fin'])
+            if k not in filas_def:
+                filas_def.append(k)
+        filas = [[Paragraph('<b>Turno</b>', _celda)] +
+                 [Paragraph(f'<b>{_esc(nucleo.DIAS[d])}</b>', _celda) for d in dias]]
+        for tipo, nombre, sede, ini, fin in filas_def:
+            fila = [Paragraph(f'<b>{_esc(nombre)}</b><br/>{nucleo.texto_hora(ini)}–{nucleo.texto_hora(fin)}'
+                              + (f'<br/>{_esc(sede)}' if sede else ''), _celda)]
+            for d in dias:
+                quienes = [D.nombre_docente(x) for t in de_j if t['dia'] == d and
+                           (t['tipo'], t['nombre'], t.get('sede', ''), t['inicio'], t['fin']) == (tipo, nombre, sede, ini, fin)
+                           for x in t['docentes']]
+                fila.append(Paragraph('<br/>'.join(_esc(q) for q in quienes) or '—', _celda))
+            filas.append(fila)
+        if len(D.jornadas) > 1:
+            story.append(Paragraph(_esc(D.jornadas[jid].get('nombre', '')), _jornada))
+            story.append(Spacer(1, 3))
+        primera = 130
+        tabla = Table(filas, colWidths=[primera] + [(ancho - primera) / len(dias)] * len(dias), repeatRows=1)
+        tabla.setStyle(TableStyle(estilo))
+        story += [tabla, Spacer(1, 10)]
+    if len(story) == 3:
+        story.append(Paragraph('Este horario no tiene turnos de portería.', _sub))
+    else:
+        carga = p.carga_porteria(alt)
+        if carga:
+            story.append(Paragraph('<b>Turnos por docente en la semana</b>', _jornada))
+            story.append(Spacer(1, 3))
+            texto = ' · '.join(f'{_esc(D.nombre_docente(d))}: {n}' for d, n in sorted(carga, key=lambda x: (-x[1], D.nombre_docente(x[0]))))
+            story.append(Paragraph(texto, _sub))
+    doc.build(story)
+    return len(turnos)

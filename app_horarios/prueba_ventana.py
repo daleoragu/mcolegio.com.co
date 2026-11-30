@@ -20,6 +20,7 @@ except AttributeError:
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 
+os.environ['MCOLEGIO_RECUPERACION'] = tempfile.mkdtemp()   # la copia de recuperación, aparte
 import generador_horarios as g                      # noqa: E402
 from horarios.proyecto import Proyecto               # noqa: E402
 
@@ -34,6 +35,7 @@ def prueba():
     g.messagebox.showerror = lambda *a, **k: errores.append(a[1:])
 
     app = g.App()
+    app.en_prueba = True
     app.withdraw()
     app.cargar(Proyecto.abrir_datos(os.path.join(AQUI, 'ejemplo_datos.mch')))
     assert len(app.nb.tabs()) == len(app.PAGINAS) and set(app.paginas) >= {'marco', 'salones', 'bloques', 'horario'}, app.nb.tabs()
@@ -486,6 +488,44 @@ def prueba():
     app._llenar_cursos()
     p.guardar(os.path.join(tmp, 'p.mchp'))
     Proyecto.abrir(os.path.join(tmp, 'p.mchp'))
+    print('paso:', 'Portería, semáforo, comparar, año anterior, recuperación', flush=True)
+    import copy
+    p.cond['porteria']['turnos'] = [{'nombre': 'Entrada', 'tipo': 'entrada', 'minutos': 15, 'cuantos': 2, 'sede': ''},
+                                    {'nombre': 'Salida', 'tipo': 'salida', 'minutos': 15, 'cuantos': 1, 'sede': ''}]
+    app.ir('actividades')
+    app._recalcular_porteria()
+    assert len(app.tv_por.get_children()) == 2
+    assert app._alt().get('porteria'), 'no repartió la portería'
+    app.ir('horario')
+    app._ver_porteria()
+    impresion_ruta = os.path.join(tmp, 'porteria.pdf')
+    from horarios import impresion
+    assert impresion.cartel_porteria(p, app._alt(), impresion_ruta) and os.path.getsize(impresion_ruta) > 1000
+    app._semaforo()
+    cal = p.calidad_docentes(app._alt())
+    assert cal and {c['color'] for c in cal} <= {'verde', 'amarillo', 'rojo'}
+    while len([a for a in p.alternativas if a.get('sesiones') is not None]) < 2:
+        p.alternativas.append(copy.deepcopy(p.alternativas[0]))
+        app._llenar_alternativas(0)
+    app._comparar()
+    filas, cambian = p.comparar(p.alternativas[0], p.alternativas[1])
+    assert len(filas) == len(p.COMPARAR)
+    assert app._revision_rapida(False) is False
+    viejo = Proyecto.abrir(os.path.join(tmp, 'p.mchp'))
+    nuevo_alt, puestas, no = p.desde_anterior(viejo)
+    assert puestas > 0 and nuevo_alt is p.alternativas[0], (puestas, no[:3])
+    app._llenar_alternativas(0)
+    rp, rm = app._rutas_recuperacion()
+    app._huella_guardada = None
+    app._copia_automatica()
+    assert os.path.exists(rp) and os.path.exists(rm), 'no hizo la copia de recuperación'
+    assert Proyecto.abrir(rp).alternativas
+    p.ruta = os.path.join(tmp, 'p2.mchp')
+    app.guardar()
+    assert not os.path.exists(rp) and not app.hay_cambios()
+    for w in list(app.winfo_children()):
+        if isinstance(w, g.tk.Toplevel):
+            w.destroy()
     if os.environ.get('CAPTURA'):
         _captura(app)
     app.destroy()

@@ -97,8 +97,34 @@ def disponibilidad_para_archivo(colegio, jornadas=None):
     return out
 
 
-def archivo_datos(colegio, sin_docente=True):
-    return json.dumps(datos_del_colegio(colegio, sin_docente=sin_docente), ensure_ascii=False, indent=1).encode('utf-8')
+def archivo_datos(colegio, sin_docente=True, subir=None):
+    """subir: {'url', 'token'} para que la app suba el horario con un botón (opcional)."""
+    d = datos_del_colegio(colegio, sin_docente=sin_docente)
+    if subir:
+        d['subir'] = subir
+    return json.dumps(d, ensure_ascii=False, indent=1).encode('utf-8')
+
+
+# ---------------------------------------------------------------------------
+# Subir desde la app con un botón: la llave va en el archivo de datos
+# ---------------------------------------------------------------------------
+SAL_SUBIR = 'horarios.subir'
+DIAS_LLAVE = 120
+
+
+def llave_subida(colegio, user):
+    """Llave firmada (colegio + usuario) que la app manda al subir. Vence a los DIAS_LLAVE días."""
+    from django.core import signing
+    return signing.dumps({'c': colegio.id, 'u': user.id}, salt=SAL_SUBIR)
+
+
+def leer_llave(token):
+    """{'c': colegio_id, 'u': user_id} o None si la llave no es válida o ya venció."""
+    from django.core import signing
+    try:
+        return signing.loads(token or '', salt=SAL_SUBIR, max_age=DIAS_LLAVE * 86400)
+    except signing.BadSignature:
+        return None
 
 
 # ---------------------------------------------------------------------------
