@@ -157,3 +157,27 @@ GitHub lo construye solo con `.github/workflows/app-horarios.yml` cada vez que c
 - **Prioridades**: las dos columnas se reparten el ancho de la pantalla (los textos largos pasan a dos renglones) y hay barra para bajar si no caben.
 - **¿Por qué faltan horas?**: la ventana ya no se sale de la pantalla; tiene barra para bajar (también con la rueda del mouse).
 - Textos de ayuda actualizados a los nombres nuevos del menú.
+
+## Versión 4.5
+
+- **Generar sin que se congele**: el cálculo corre en un proceso aparte. La ventana sigue respondiendo y se ve el avance, lo que va acomodando («En vivo») y el botón ⏹ Detener.
+- **El horario es una pestaña** del programa («11. Horario»), no una ventana aparte. ☰ esconde o muestra el menú. «🗗» sigue abriendo otra ventana (para otra pantalla).
+- **Turnos de portería** (página 10): entrada antes de la 1.ª hora y salida después de la última, con minutos, docentes por turno y sede.
+  - Se prefiere a quien ya está a esa hora y se rota parejo, con un máximo de turnos por semana.
+  - Hay una lista de quiénes no hacen portería, y la opción de contar el turno dentro de la permanencia.
+  - Nunca se asigna a quien ese día tiene clase en otra sede.
+  - «👁 Ver turnos y rotación» muestra los turnos y deja sacar el **cartel en PDF**. En Excel salen en la hoja «Portería».
+- **Horas difíciles parejas** (Prioridades): la última hora de cada día se reparte parejo entre los docentes. Se puede contar también la primera hora.
+- **🚦 Revisar** (fila de abajo):
+  - **Revisión rápida** de los datos, que también sale sola antes de generar si hay algo rojo.
+  - **Semáforo por docente**: horas sueltas, días de una sola clase, horas «mejor no», últimas horas y horas seguidas. Doble clic abre el horario del docente.
+  - **Comparar dos alternativas**, punto por punto, con cuántos docentes cambian y el botón «Verlas lado a lado».
+- **Partir del horario del año anterior** (📅 Especiales): busca cada clase por curso y materia y la pone a la misma hora, sin fijar. Lo que no cabe queda por ubicar y se completa con «Completar».
+- **Guardado automático**: cada 2 minutos se guarda una copia de recuperación. Si el programa se cierra de golpe, al abrirlo ofrece recuperar el trabajo. Al salir con cambios pregunta si guardar.
+- **☁ Subir**: manda el horario a la plataforma con un botón. Llega como borrador para revisarlo y publicarlo. Sirve con datos descargados en los últimos 120 días.
+- «💾 Exportar» reúne .mchr, Excel y PDF.
+- Traslado entre sedes: sigue igual. El tiempo de desplazamiento (Reglas) se respeta al generar y se explica al tocar una ficha.
+
+## Versión 4.5.1
+
+- **⭐ Sin huecos** (Reglas y prioridades → Prioridades): las clases de cada docente quedan seguidas, como prioridad máxima. Pesa más que cualquier otra preferencia, pero no deja clases sin ubicar por cumplirla. La permanencia (por ejemplo, 6 horas) se sigue respetando. Con los datos de ejemplo, los huecos bajaron de 21 a 8 en 8 corridas.

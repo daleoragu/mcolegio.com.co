@@ -1,10 +1,14 @@
-Versión 0113 · 2026-11-29 00:11
+Versión 0115 · 2026-11-30 14:43
 
 ARCHIVOS DE LA RAMA mejoras-sabana-y-pegado (cada uno va en la misma ruta dentro del proyecto)
 
 NUEVO     LEAME-mejoras-pendientes.txt
 NUEVO     LEAME-prueba-celulares.txt
 CAMBIADO  Procfile
+CAMBIADO  app_horarios/LEEME.md
+CAMBIADO  app_horarios/construir.bat
+CAMBIADO  app_horarios/generador_horarios.py
+CAMBIADO  app_horarios/prueba_ventana.py
 NUEVO     apps/misalon/LEEME.md
 NUEVO     apps/misalon/twa-manifest.json
 CAMBIADO  aula/almacen.py
@@ -317,6 +321,18 @@ CAMBIADO  chat/views_salon.py
 CAMBIADO  config/settings.py
 CAMBIADO  config/urls.py
 CAMBIADO  elecciones/templates/elecciones/index.html
+CAMBIADO  horarios/impresion.py
+CAMBIADO  horarios/intercambio.py
+CAMBIADO  horarios/motor.py
+CAMBIADO  horarios/nucleo.py
+CAMBIADO  horarios/proyecto.py
+CAMBIADO  horarios/templates/horarios/panel.html
+NUEVO     horarios/test_dificiles.py
+CAMBIADO  horarios/test_ghc.py
+NUEVO     horarios/test_porteria.py
+CAMBIADO  horarios/tests.py
+CAMBIADO  horarios/urls.py
+CAMBIADO  horarios/views.py
 NUEVO     materiales/areas.py
 CAMBIADO  materiales/bloques.py
 CAMBIADO  materiales/calificar.py

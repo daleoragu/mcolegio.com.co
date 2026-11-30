@@ -12,6 +12,7 @@ urlpatterns = [
     path('generador/app/', views.descargar_app, name='descargar_app'),
     path('generador/app/subir/', views.subir_app, name='subir_app'),
     path('importar/', views.importar, name='importar'),
+    path('importar/desde-app/', views.subir_desde_app, name='subir_desde_app'),
     path('<int:pk>/', views.detalle, name='detalle'),
     path('<int:pk>/accion/', views.accion, name='accion'),
     path('<int:pk>/pdf/', views.pdf, name='pdf'),

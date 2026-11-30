@@ -77,7 +77,7 @@
         <form method="post" action="{% url 'horarios:importar' %}" enctype="multipart/form-data" class="d-flex gap-2">{% csrf_token %}
             <input type="file" name="archivo" accept=".mchr,.xlsx" class="form-control form-control-sm" required>
             <button class="btn btn-sm btn-primary">Importar</button></form>
-        <p class="ho-ayuda mt-2 mb-0">{% if premium %}El archivo <strong>.mchr</strong> del generador, o {% endif %}un <strong>Excel</strong> de otra aplicación (GHC, aSc…) con las columnas <strong>CURSO, DIA, HORA, MATERIA</strong> (y DOCENTE si una materia la dan dos). HORA es el número de la hora de clase (1, 2, 3…) o la hora de inicio (07:00). Queda como borrador hasta que lo publique.</p>
+        <p class="ho-ayuda mt-2 mb-0">{% if premium %}El archivo <strong>.mchr</strong> del generador, o {% endif %}un <strong>Excel</strong> de otra aplicación (GHC, aSc…) con las columnas <strong>CURSO, DIA, HORA, MATERIA</strong> (y DOCENTE si una materia la dan dos). HORA es el número de la hora de clase (1, 2, 3…) o la hora de inicio (07:00). Queda como borrador hasta que lo publique.{% if premium %} Desde la app también puede usar <strong>☁ Subir</strong>: llega aquí sin buscar el archivo (sirve con datos descargados en los últimos 120 días).{% endif %}</p>
     </div>
     {% if user.is_superuser %}<p class="small"><a href="{% url 'horarios:subir_app' %}"><i class="fas fa-upload me-1"></i>Subir una versión nueva de la app</a></p>{% endif %}
 </div>

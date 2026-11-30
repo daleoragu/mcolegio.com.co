@@ -109,6 +109,50 @@ class Generador(Base):
         self.assertEqual(c.get('/horarios/').status_code, 403)
 
 
+class SubirDesdeLaApp(Base):
+    """El botón «☁ Subir» de la app: la llave firmada va en el archivo de datos."""
+
+    def _datos_y_resultado(self):
+        r = self.cliente(self.rectora).get('/horarios/generador/datos/')
+        crudo = nucleo.leer_json(r.content.decode(), nucleo.TIPO_DATOS)
+        datos = nucleo.Datos(crudo)
+        res = nucleo.generar(datos, nucleo.condiciones_vacias(), segundos=2, semilla=1)
+        cuerpo = json.dumps(nucleo.resultado(datos, res['sesiones'], 'Desde la app')).encode()
+        return crudo, cuerpo
+
+    def test_sube_con_la_llave_y_queda_en_borrador(self):
+        crudo, cuerpo = self._datos_y_resultado()
+        self.assertTrue(crudo['subir']['url'].endswith('/horarios/importar/desde-app/'))
+        r = self.cliente().post('/horarios/importar/desde-app/', cuerpo, content_type='application/json',
+                                HTTP_AUTHORIZATION='Token ' + crudo['subir']['token'])
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertTrue(r.json()['ok'])
+        h = Horario.objects.get()
+        self.assertEqual((h.nombre, h.estado), ('Desde la app', 'BORRADOR'))
+        self.assertIn(f'/horarios/{h.pk}/', r.json()['url'])
+
+    def test_sin_llave_llave_falsa_u_otro_colegio(self):
+        crudo, cuerpo = self._datos_y_resultado()
+        c = self.cliente()
+        self.assertEqual(c.post('/horarios/importar/desde-app/', cuerpo, content_type='application/json').status_code, 403)
+        r = c.post('/horarios/importar/desde-app/', cuerpo, content_type='application/json',
+                   HTTP_AUTHORIZATION='Token ' + crudo['subir']['token'] + 'x')
+        self.assertEqual(r.status_code, 403)
+        r = self.cliente(host='b.localhost').post('/horarios/importar/desde-app/', cuerpo, content_type='application/json',
+                                                  HTTP_AUTHORIZATION='Token ' + crudo['subir']['token'])
+        self.assertEqual(r.status_code, 403)
+        self.assertFalse(Horario.objects.exists())
+
+    def test_si_ya_no_es_administrador(self):
+        crudo, cuerpo = self._datos_y_resultado()
+        from notas.models import AdministradorColegio
+        AdministradorColegio.objects.filter(user=self.rectora).update(activo=False)
+        r = self.cliente().post('/horarios/importar/desde-app/', cuerpo, content_type='application/json',
+                                HTTP_AUTHORIZATION='Token ' + crudo['subir']['token'])
+        self.assertEqual(r.status_code, 403)
+        self.assertFalse(Horario.objects.exists())
+
+
 class Plataforma(Base):
 
     def test_crear_jornada_con_horas(self):

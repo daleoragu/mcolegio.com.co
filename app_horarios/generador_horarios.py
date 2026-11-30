@@ -10,6 +10,7 @@ Funciona sin internet:
   4. Guarde la alternativa (.mchr) y súbala en la plataforma.
 """
 import copy
+import multiprocessing
 import os
 import queue
 import re
@@ -23,9 +24,9 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(AQUI))
 
 from horarios import especiales, impresion, nucleo         # noqa: E402
-from horarios.proyecto import Proyecto           # noqa: E402
+from horarios.proyecto import Proyecto, trabajo_en_proceso           # noqa: E402
 
-VERSION = '4.4.1'
+VERSION = '4.5.1'
 TITULO = 'mcolegio · Generador de horarios'
 AZUL, AZUL_CLARO, GRIS, BLANCO = '#3730a3', '#e0e7ff', '#f1f5f9', '#ffffff'
 VERDE, ROJO, AMARILLO = '#dcfce7', '#fecaca', '#fef08a'
@@ -83,6 +84,87 @@ class App(tk.Tk):
         self.estado.pack(fill='x')
         self._bienvenida()
         self.protocol('WM_DELETE_WINDOW', self.salir)
+        self._huella_guardada = None          # cómo estaba el proyecto la última vez que se guardó
+        self._huella_copia = None             # y la última copia de recuperación
+        self.after(400, self._ofrecer_recuperacion)
+        self.after(self.CADA_COPIA * 1000, self._copia_automatica)
+
+    # --- Guardado automático y recuperación ------------------------------------------------------------------------
+    CADA_COPIA = 120                          # segundos entre copias de recuperación
+
+    @staticmethod
+    def carpeta_recuperacion():
+        base = (os.environ.get('MCOLEGIO_RECUPERACION') or os.environ.get('LOCALAPPDATA') or
+                os.path.join(os.path.expanduser('~'), '.local', 'share'))
+        ruta = os.path.join(base, 'mcolegio_horarios') if not os.environ.get('MCOLEGIO_RECUPERACION') else base
+        os.makedirs(ruta, exist_ok=True)
+        return ruta
+
+    def _rutas_recuperacion(self):
+        c = self.carpeta_recuperacion()
+        return os.path.join(c, 'recuperacion.mchp'), os.path.join(c, 'recuperacion.json')
+
+    @staticmethod
+    def _huella(texto):
+        import hashlib
+        return hashlib.sha1(texto.encode('utf-8')).hexdigest()
+
+    def _copia_automatica(self):
+        """Cada dos minutos, si hubo cambios, guarda una copia aparte (no toca el archivo del usuario)."""
+        try:
+            if self.p and not self.generando:
+                texto = self.p.a_texto()
+                h = self._huella(texto)
+                if h not in (self._huella_guardada, self._huella_copia):
+                    import json
+                    rp, rm = self._rutas_recuperacion()
+                    self.p.escribir(rp, texto)
+                    with open(rm, 'w', encoding='utf-8') as fh:
+                        json.dump({'ruta': self.p.ruta, 'fecha': time.strftime('%Y-%m-%d %H:%M'),
+                                   'colegio': self.p.datos.colegio.get('nombre', '')}, fh, ensure_ascii=False)
+                    self._huella_copia = h
+        except Exception:                                  # noqa: BLE001 (una copia fallida no debe molestar)
+            pass
+        try:
+            self.after(self.CADA_COPIA * 1000, self._copia_automatica)
+        except tk.TclError:
+            pass
+
+    def _borrar_recuperacion(self):
+        for r in self._rutas_recuperacion():
+            try:
+                os.remove(r)
+            except OSError:
+                pass
+
+    def _ofrecer_recuperacion(self):
+        import json
+        rp, rm = self._rutas_recuperacion()
+        if self.p or not os.path.exists(rp):
+            return
+        try:
+            with open(rm, encoding='utf-8') as fh:
+                meta = json.load(fh)
+        except (OSError, ValueError):
+            meta = {}
+        if not messagebox.askyesno(TITULO, 'El programa se cerró sin guardar'
+                                   + (f' el {meta["fecha"]}' if meta.get('fecha') else '')
+                                   + (f' ({meta["colegio"]})' if meta.get('colegio') else '')
+                                   + '.\n\n¿Recuperar ese trabajo?'):
+            return self._borrar_recuperacion()
+        try:
+            p = Proyecto.abrir(rp)
+        except (nucleo.ArchivoInvalido, OSError, KeyError, ValueError) as e:
+            self._borrar_recuperacion()
+            return messagebox.showerror(TITULO, f'No se pudo recuperar: {e}')
+        p.ruta = meta.get('ruta') if meta.get('ruta') and os.path.isdir(os.path.dirname(meta['ruta'])) else None
+        self.cargar(p)
+        self._huella_guardada = None
+        self.avisar('Trabajo recuperado. Guárdelo (💾) para no perderlo.' +
+                    (f' Se guardará en {p.ruta}' if p.ruta else ''))
+
+    def hay_cambios(self):
+        return bool(self.p) and self._huella(self.p.a_texto()) != self._huella_guardada
 
     def _estilo(self):
         """Tema moderno (Sun Valley, tipo Windows 11) si está; si no, uno claro hecho aquí."""
@@ -129,7 +211,7 @@ class App(tk.Tk):
                ('asignacion', '7. Asignación académica', 'tab_datos'),
                ('reglas', '8. Reglas y prioridades', 'tab_reglas'),
                ('reuniones', '9. Reuniones y clases juntas', 'tab_grupos'),
-               ('actividades', '10. Actividades y descansos', 'tab_tareas'), ('horario', '11. Horario', 'tab_horario')]
+               ('actividades', '10. Actividades, descansos y portería', 'tab_tareas'), ('horario', '11. Horario', 'tab_horario')]
 
     ICONOS = {'marco': '⏱', 'materias': '📚', 'cursos': '🎓', 'profesores': '👤', 'salones': '🚪', 'bloques': '🏫',
               'asignacion': '📋', 'reglas': '⚙', 'reuniones': '🤝', 'actividades': '🎯', 'horario': '🗓'}
@@ -159,7 +241,7 @@ class App(tk.Tk):
                           font=('Segoe UI Emoji', 13) if plegado else ('Segoe UI', 10))
             it.pack(fill='x', padx=4, pady=1)
             it.bind('<Button-1>', lambda e, c=clave: self.ir(c))
-            self._ayuda_flotante(it, titulo + (' (se abre en su propia ventana)' if clave == 'horario' else ''))
+            self._ayuda_flotante(it, titulo)
             self.items_menu[clave] = it
         if not plegado:
             tk.Label(self.menu, text=f'Versión {VERSION}', bg=NAV, fg='#94a3b8').pack(side='bottom', pady=8)
@@ -198,9 +280,8 @@ class App(tk.Tk):
             it.configure(bg=NAV_SEL if c == clave else NAV, fg=ACENTO if c == clave else TINTA)
 
     def ir(self, clave):
-        """Muestra una página (por su clave: 'marco', 'materias', …). El Horario se abre en su propia ventana."""
-        if clave == 'horario':
-            return self.abrir_horario()
+        """Muestra una página (por su clave: 'marco', 'materias', …, 'horario'). Todas van dentro del programa;
+        el horario además se puede ver en otras ventanas con «🗗»."""
         f = self.paginas.get(clave)
         if f is None:
             return
@@ -210,42 +291,18 @@ class App(tk.Tk):
             pass
         self.pagina_actual = clave
         self._marcar_menu(clave)
-        if self.__dict__.get('ventana_horario') is not None:
-            self._ver_principal()                     # si venía del horario, trae la ventana del menú
 
     def _encima(self):
-        """La ventana sobre la que deben salir las ventanitas: la del horario si está abierta."""
-        w = self.__dict__.get('ventana_horario')
-        try:
-            if w is not None and w.winfo_ismapped():
-                return w
-        except tk.TclError:
-            pass
+        """La ventana sobre la que deben salir las ventanitas (el horario va dentro de la principal)."""
         return self
 
     def _ver_principal(self):
-        """Desde la ventana del horario, trae al frente la ventana con el menú (sin cerrar el horario)."""
-        try:
-            self.deiconify()
-        except tk.TclError:
-            pass
-        self.lift()
+        """☰ en el horario: muestra u oculta el menú lateral (más espacio para las cuadrículas)."""
+        self.plegar_menu()
 
     def abrir_horario(self):
-        """La ventana del horario (pantalla completa). Cerrarla solo la esconde: no se pierde nada."""
-        w = self.__dict__.get('ventana_horario')
-        if w is None:
-            return
-        try:
-            w.deiconify()
-            w.state('zoomed')
-        except tk.TclError:
-            pass
-        w.lift()
-        try:
-            w.focus_force()
-        except tk.TclError:
-            pass
+        """El horario es una página más (pestaña dentro del programa)."""
+        self.ir('horario')
 
     def _construir_paginas(self, menos=()):
         """Arma las páginas (todas, o todas menos las de `menos`) y las registra para el menú."""
@@ -292,7 +349,7 @@ class App(tk.Tk):
                  '   (Si pidió a los docentes su disponibilidad en la plataforma, ya viene en ese archivo.)\n'
                  '2. Aquí, toque «Abrir datos del colegio» y escoja ese archivo.\n'
                  '3. Menú de la izquierda, 1 a 10: revise los datos y ponga las reglas del colegio.\n'
-                 '4. «11. Horario» (se abre aparte): arrastre fichas a mano, genere alternativas o combine las dos cosas.\n'
+                 '4. «11. Horario»: arrastre fichas a mano, genere alternativas o combine las dos cosas.\n'
                  '5. Guarde la alternativa «para la plataforma» (.mchr) y súbala en Horarios → Importar.\n\n'
                  'Consejo: ponga «no puede» solo cuando de verdad no se pueda. Para lo demás use «mejor no»:\n'
                  'así el generador tiene espacio para moverse y encuentra horarios mejores.\n\n'
@@ -303,6 +360,7 @@ class App(tk.Tk):
 
     def cargar(self, proyecto):
         self.p = proyecto
+        self._huella_guardada = self._huella(proyecto.a_texto()) if proyecto.ruta else None
         self.lbl_colegio.config(text=self.p.datos.colegio['nombre'])
         for t in self.nb.tabs():
             self.nb.forget(t)
@@ -339,6 +397,8 @@ class App(tk.Tk):
                                                            initialfile='horario.mchp')
         if ruta:
             self.p.guardar(ruta)
+            self._huella_guardada = self._huella(self.p.a_texto())
+            self._borrar_recuperacion()
             self.avisar(f'Proyecto guardado en {ruta}')
 
     def actualizar_datos(self):
@@ -355,6 +415,17 @@ class App(tk.Tk):
     def salir(self):
         if self.generando and not messagebox.askyesno(TITULO, 'Se está generando un horario. ¿Salir de todas formas?'):
             return
+        if self.generando:
+            self.detener()
+        if self.p and self.hay_cambios():
+            r = messagebox.askyesnocancel(TITULO, '¿Guardar los cambios antes de salir?')
+            if r is None:
+                return
+            if r:
+                self.guardar()
+                if self.hay_cambios():         # canceló el «Guardar como»
+                    return
+        self._borrar_recuperacion()
         self.destroy()
 
     # Utilidades de tablas
@@ -747,6 +818,16 @@ class App(tk.Tk):
                            bg=CARD, highlightthickness=0,
                            command=lambda v, clave=clave: pesos.__setitem__(clave, int(float(v))))
             esc.grid(row=fila + 1, column=col * 2 + 1, sticky='w')
+        var_sh = tk.BooleanVar(value=bool(self.p.cond.get('sin_huecos')))
+        tk.Checkbutton(pri, text='⭐ Sin huecos: las clases de cada docente seguidas, como prioridad máxima '
+                                 '(si no hay forma, deja un hueco antes que una clase sin ubicar)', bg=CARD,
+                       font=('Segoe UI', 9, 'bold'), variable=var_sh,
+                       command=lambda: self.p.cond.__setitem__('sin_huecos', bool(var_sh.get()))
+                       ).grid(row=len(nucleo.CRITERIOS) // 2 + 3, column=0, columnspan=4, sticky='w', pady=(4, 0))
+        var_pri = tk.BooleanVar(value=bool(self.p.cond.get('dificil_primera')))
+        tk.Checkbutton(pri, text='La primera hora también cuenta como hora difícil (se reparte parejo)', bg=CARD,
+                       variable=var_pri, command=lambda: self.p.cond.__setitem__('dificil_primera', bool(var_pri.get()))
+                       ).grid(row=len(nucleo.CRITERIOS) // 2 + 2, column=0, columnspan=4, sticky='w', pady=(6, 0))
         pri.columnconfigure(0, weight=1)
         pri.columnconfigure(2, weight=1)
 
@@ -1894,7 +1975,7 @@ class App(tk.Tk):
 
     # --- 5. Otras tareas: actividades complementarias y descansos -------------
     def tab_tareas(self):
-        f = self._pagina('10. Actividades y descansos')
+        f = self._pagina('10. Actividades, descansos y portería')
         act = ttk.LabelFrame(f, text='Actividades complementarias: atención a padres, planeación, proyectos… '
                                      'Se ubican después de las clases, primero en los huecos de cada docente.', padding=6)
         act.pack(fill='both', expand=True)
@@ -1921,7 +2002,179 @@ class App(tk.Tk):
         ttk.Button(bot, text='Quitar', command=self._quitar_zona).pack(side='left', padx=4)
         self._numero(bot, '   Máximo de turnos por docente a la semana:', ac.get('max_semana') or 2, 1, 15,
                      lambda v: ac.__setitem__('max_semana', v)).pack(side='left')
+        self._seccion_porteria(f)
         self._llenar_tareas()
+
+    # --- Portería ------------------------------------------------------------------------------------------------
+    def _seccion_porteria(self, f):
+        po = self.p.cond.setdefault('porteria', nucleo.condiciones_vacias()['porteria'])
+        caja = ttk.LabelFrame(f, text='Turnos de portería: recibir a los estudiantes antes de la 1.ª hora o despedirlos '
+                                      'después de la última. Se prefiere a quien ya está a esa hora y se rota parejo.',
+                              padding=6)
+        caja.pack(fill='both', expand=True, pady=(8, 0))
+        marco, self.tv_por = self._tabla(caja, [('nombre', 'Turno', 200), ('tipo', 'Entrada o salida', 120),
+                                                ('min', 'Minutos', 70), ('cuantos', 'Docentes por turno', 130),
+                                                ('sede', 'Sede', 160)], 4)
+        marco.pack(fill='both', expand=True)
+        bot = ttk.Frame(caja)
+        bot.pack(fill='x', pady=4)
+        ttk.Button(bot, text='Agregar turno', command=self._nuevo_turno).pack(side='left')
+        ttk.Button(bot, text='Quitar', command=self._quitar_turno).pack(side='left', padx=4)
+        ttk.Button(bot, text='Quiénes no hacen portería…', command=self._excluir_porteria).pack(side='left', padx=4)
+        ttk.Button(bot, text='👁 Ver turnos y rotación…', command=self._ver_porteria).pack(side='left', padx=4)
+        bot2 = ttk.Frame(caja)
+        bot2.pack(fill='x')
+        self._numero(bot2, 'Máximo de turnos por docente a la semana (0 = sin tope):', po.get('max_semana') or 0, 0, 15,
+                     lambda v: (po.__setitem__('max_semana', v), self._recalcular_porteria())).pack(side='left')
+        self.var_por_perm = tk.BooleanVar(value=po.get('cuenta_permanencia', True))
+
+        def perm():
+            po['cuenta_permanencia'] = bool(self.var_por_perm.get())
+            self._recalcular_porteria()
+        ttk.Checkbutton(bot2, text='El turno cuenta como tiempo en el colegio (permanencia)', variable=self.var_por_perm,
+                        command=perm).pack(side='left', padx=12)
+        self.lbl_por_exc = ttk.Label(bot2, text='', style='Ayuda.TLabel')
+        self.lbl_por_exc.pack(side='left', padx=6)
+
+    def _llenar_porteria(self):
+        if 'tv_por' not in self.__dict__:
+            return
+        po = self.p.cond.setdefault('porteria', nucleo.condiciones_vacias()['porteria'])
+        self.tv_por.delete(*self.tv_por.get_children())
+        for i, t in enumerate(po.get('turnos', [])):
+            self.tv_por.insert('', 'end', iid=str(i), values=(t.get('nombre'), 'Entrada' if t.get('tipo') == 'entrada'
+                                                              else 'Salida', t.get('minutos') or 15, t.get('cuantos') or 1,
+                                                              t.get('sede') or 'Todas'))
+        n = len(po.get('excluir', []))
+        self.lbl_por_exc.configure(text=f'{n} docente(s) no hacen portería.' if n else '')
+
+    def _recalcular_porteria(self):
+        """Con cada cambio en los turnos, se vuelven a repartir en los horarios que ya hay."""
+        if self.generando:
+            return
+        for alt in self.p.alternativas:
+            if alt.get('sesiones') is not None:
+                self.p.complementos(alt)
+        self._llenar_porteria()
+
+    def _nuevo_turno(self):
+        D = self.p.datos
+        v = tk.Toplevel(self)
+        v.title('Turno de portería')
+        v.transient(self)
+        v.grab_set()
+        c = ttk.Frame(v, padding=12)
+        c.pack(fill='both', expand=True)
+        var_tipo = tk.StringVar(value='entrada')
+        e = ttk.Entry(c, width=34)
+        e.insert(0, 'Portería de entrada')
+        ttk.Label(c, text='Nombre').grid(row=0, column=0, sticky='w')
+        e.grid(row=0, column=1, sticky='w')
+
+        def cambio_tipo():
+            if e.get().strip() in ('', 'Portería de entrada', 'Portería de salida'):
+                e.delete(0, 'end')
+                e.insert(0, 'Portería de entrada' if var_tipo.get() == 'entrada' else 'Portería de salida')
+        fila = ttk.Frame(c)
+        fila.grid(row=1, column=1, sticky='w', pady=4)
+        ttk.Label(c, text='Cuándo').grid(row=1, column=0, sticky='w')
+        ttk.Radiobutton(fila, text='Entrada (antes de la 1.ª hora)', value='entrada', variable=var_tipo,
+                        command=cambio_tipo).pack(side='left')
+        ttk.Radiobutton(fila, text='Salida (después de la última)', value='salida', variable=var_tipo,
+                        command=cambio_tipo).pack(side='left', padx=8)
+        var_min, var_n = tk.IntVar(value=15), tk.IntVar(value=2)
+        ttk.Label(c, text='Minutos').grid(row=2, column=0, sticky='w')
+        ttk.Spinbox(c, from_=5, to=60, increment=5, width=5, textvariable=var_min).grid(row=2, column=1, sticky='w')
+        ttk.Label(c, text='Docentes por turno').grid(row=3, column=0, sticky='w', pady=4)
+        ttk.Spinbox(c, from_=1, to=10, width=5, textvariable=var_n).grid(row=3, column=1, sticky='w')
+        sedes = sorted({x.get('sede') for x in D.cursos.values() if x.get('sede')})
+        var_sede = tk.StringVar(value='Todas')
+        if sedes:
+            ttk.Label(c, text='Sede').grid(row=4, column=0, sticky='w')
+            ttk.Combobox(c, values=['Todas'] + sedes, textvariable=var_sede, state='readonly', width=30).grid(
+                row=4, column=1, sticky='w')
+
+        def aceptar():
+            try:
+                m, n = int(var_min.get()), int(var_n.get())
+            except (ValueError, tk.TclError):
+                m, n = 15, 1
+            sede = var_sede.get()
+            self.p.cond['porteria']['turnos'].append({
+                'nombre': e.get().strip() or 'Portería', 'tipo': var_tipo.get(), 'minutos': max(5, m),
+                'cuantos': max(1, n), 'sede': '' if sede == 'Todas' else sede})
+            v.destroy()
+            self._recalcular_porteria()
+        ttk.Button(c, text='Guardar', command=aceptar).grid(row=5, column=1, sticky='e', pady=8)
+
+    def _quitar_turno(self):
+        sel = self.tv_por.focus()
+        if sel:
+            del self.p.cond['porteria']['turnos'][int(sel)]
+            self._recalcular_porteria()
+
+    def _excluir_porteria(self):
+        D = self.p.datos
+        po = self.p.cond['porteria']
+        v = tk.Toplevel(self)
+        v.title('Quiénes no hacen portería')
+        v.transient(self)
+        v.grab_set()
+        c = ttk.Frame(v, padding=12)
+        c.pack(fill='both', expand=True)
+        ttk.Label(c, text='Marque a los docentes que NO hacen portería (directivos, con permiso médico…):').pack(anchor='w')
+        docs = sorted(D.docentes.values(), key=lambda d: d['nombre'])
+        lb = tk.Listbox(c, selectmode='multiple', height=16, width=50, exportselection=False)
+        for k, d in enumerate(docs):
+            lb.insert('end', d['nombre'])
+            if int(d['id']) in {int(x) for x in po.get('excluir', [])}:
+                lb.selection_set(k)
+        lb.pack(fill='both', expand=True, pady=6)
+
+        def aceptar():
+            po['excluir'] = [docs[k]['id'] for k in lb.curselection()]
+            v.destroy()
+            self._recalcular_porteria()
+        ttk.Button(c, text='Guardar', command=aceptar).pack(anchor='e')
+
+    def _ver_porteria(self):
+        alt = self._alt()
+        if not alt or alt.get('sesiones') is None:
+            return messagebox.showinfo(TITULO, 'Primero arme o genere un horario («11. Horario»).', parent=self)
+        if not (self.p.cond.get('porteria') or {}).get('turnos'):
+            return messagebox.showinfo(TITULO, 'Agregue primero un turno de portería.', parent=self)
+        self.p.complementos(alt)
+        D = self.p.datos
+        v = tk.Toplevel(self)
+        v.title(f'{TITULO} · Portería · {alt.get("nombre", "")}')
+        v.transient(self)
+        c = ttk.Frame(v, padding=12)
+        c.pack(fill='both', expand=True)
+        ttk.Label(c, text=f'Turnos de portería · {alt.get("nombre", "")}', font=('Segoe UI', 12, 'bold')).pack(anchor='w')
+        txt = tk.Text(c, width=100, height=16, wrap='word')
+        txt.pack(fill='both', expand=True, pady=6)
+        txt.insert('end', '\n'.join(self.p.texto_porteria(alt)) or 'No quedó ningún turno.')
+        txt.insert('end', '\n\nRotación (turnos en la semana):\n')
+        txt.insert('end', ' · '.join(f'{D.nombre_docente(d)}: {n}' for d, n in self.p.carga_porteria(alt)))
+        avisos = alt.get('avisos_porteria') or []
+        if avisos:
+            txt.insert('end', '\n\nAvisos:\n' + '\n'.join('• ' + a for a in avisos))
+        txt.configure(state='disabled')
+        bot = ttk.Frame(c)
+        bot.pack(fill='x')
+
+        def cartel():
+            ruta = filedialog.asksaveasfilename(parent=v, title='Cartel de turnos', defaultextension='.pdf',
+                                                filetypes=[('PDF', '*.pdf')], initialfile='turnos_porteria.pdf')
+            if ruta:
+                try:
+                    impresion.cartel_porteria(self.p, alt, ruta)
+                    self.avisar('Cartel de portería guardado.')
+                except Exception as e:                  # noqa: BLE001
+                    messagebox.showerror(TITULO, f'No se pudo guardar: {e}', parent=v)
+        ttk.Button(bot, text='🖨 Cartel en PDF…', command=cartel).pack(side='left')
+        ttk.Label(bot, text='En Excel sale en la hoja «Portería».', style='Ayuda.TLabel').pack(side='left', padx=8)
+        ttk.Button(bot, text='Cerrar', command=v.destroy).pack(side='right')
 
     def _llenar_tareas(self):
         D = self.p.datos
@@ -1936,6 +2189,7 @@ class App(tk.Tk):
         self.tv_zon.delete(*self.tv_zon.get_children())
         for i, z in enumerate(self.p.cond['acompanamiento']['zonas']):
             self.tv_zon.insert('', 'end', iid=str(i), values=(z['nombre'], z.get('cuantos', 1)))
+        self._llenar_porteria()
 
     def _nueva_actividad(self):
         D = self.p.datos
@@ -2037,18 +2291,17 @@ class App(tk.Tk):
         viejo = self.__dict__.get('ventana_horario')
         if viejo is not None:
             try:
+                self.nb.forget(viejo)
                 viejo.destroy()
             except tk.TclError:
                 pass
-        w = tk.Toplevel(self)
-        w.title(f'{TITULO} · Horario')
-        w.configure(bg=FONDO)
-        w.geometry('1300x800')
-        w.withdraw()
-        w.protocol('WM_DELETE_WINDOW', w.withdraw)        # cerrar = esconder (no se pierde nada)
-        w.bind('<Escape>', lambda e: self.quitar_seleccion())
-        w.bind('<Control-z>', self._tecla_deshacer)
-        w.bind('<Control-Z>', self._tecla_deshacer)
+        # El horario va en una pestaña dentro del programa (antes era una ventana aparte). Para verlo en otra
+        # pantalla queda «🗗 Abrir otra ventana».
+        w = ttk.Frame(self.nb, style='Pagina.TFrame')
+        self.nb.add(w, text='11. Horario')
+        self.bind('<Escape>', lambda e: self.quitar_seleccion())
+        self.bind('<Control-z>', self._tecla_deshacer)
+        self.bind('<Control-Z>', self._tecla_deshacer)
         self.ventana_horario = w
         self.paginas['horario'] = w
         self.estado_h = ttk.Label(w, text='', anchor='w', padding=(12, 3), style='Estado.TLabel')
@@ -2057,7 +2310,9 @@ class App(tk.Tk):
         f.pack(fill='both', expand=True)
         uno = ttk.Frame(f)
         uno.pack(fill='x')
-        ttk.Button(uno, text='☰', width=3, command=self._ver_principal).pack(side='left')
+        b = ttk.Button(uno, text='☰', width=3, command=self._ver_principal)
+        b.pack(side='left')
+        self._ayuda_flotante(b, 'Mostrar u ocultar el menú (más espacio para el horario)')
         ttk.Button(uno, text='📝 Blanco', command=self._en_blanco).pack(side='left', padx=(4, 0))
         ttk.Separator(uno, orient='vertical').pack(side='left', fill='y', padx=6)
         ttk.Label(uno, text='Opc.:').pack(side='left')
@@ -2083,6 +2338,8 @@ class App(tk.Tk):
         menu_esp.add_command(label='Semana de dirección de grado…', command=self._dialogo_direccion)
         menu_esp.add_separator()
         menu_esp.add_command(label='Crear proyecto de Semana A y Semana B…', command=self._crear_dos_semanas)
+        menu_esp.add_separator()
+        menu_esp.add_command(label='Partir del horario del año anterior…', command=self._desde_anterior)
         mb['menu'] = menu_esp
         mb.pack(side='left')
         # Fila 2: revisar y editar (los colores van primero para que nunca queden por fuera de la pantalla)
@@ -2093,7 +2350,9 @@ class App(tk.Tk):
         tk.Label(dos, text=' libre ', bg=VERDE_SEL).pack(side='right', padx=1)
         self.btn_avisos = ttk.Button(dos, text='⚠ Avisos', command=self._alternar_avisos)
         self.btn_avisos.pack(side='left')
-        ttk.Button(dos, text='🩺 ¿Por qué faltan horas?', command=self.asistente).pack(side='left', padx=3)
+        b = ttk.Button(dos, text='🩺 Faltan horas', command=self.asistente)
+        b.pack(side='left', padx=3)
+        self._ayuda_flotante(b, '¿Por qué faltan horas? Qué hacer cuando quedan clases sin ubicar')
         ttk.Button(dos, text='↶ Deshacer', command=self.deshacer).pack(side='left', padx=3)
         ttk.Separator(dos, orient='vertical').pack(side='left', fill='y', padx=6)
         self.var_fijar = tk.BooleanVar(value=False)
@@ -2114,10 +2373,26 @@ class App(tk.Tk):
         self.lbl_prog.pack(side='right')
         self.barra = ttk.Progressbar(tres, length=70, mode='determinate')
         self.barra.pack(side='right', padx=6)
-        ttk.Button(tres, text='💾 .mchr', command=self._exportar).pack(side='left')
-        ttk.Button(tres, text='Excel', command=self._excel).pack(side='left', padx=3)
-        ttk.Button(tres, text='📄 PDF zip', command=self._pdf_zip).pack(side='left')
-        ttk.Button(tres, text='📄 PDF junto', command=self._pdf_todo).pack(side='left', padx=3)
+        b = ttk.Button(tres, text='☁ Subir', command=self._subir)
+        b.pack(side='left', padx=(0, 3))
+        self._ayuda_flotante(b, 'Subir este horario a la plataforma (queda como borrador para revisarlo y publicarlo)')
+        mb = ttk.Menubutton(tres, text='💾 Exportar')
+        menu_pdf = tk.Menu(mb, tearoff=False)
+        menu_pdf.add_command(label='Archivo para la plataforma (.mchr)', command=self._exportar)
+        menu_pdf.add_command(label='Excel', command=self._excel)
+        menu_pdf.add_separator()
+        menu_pdf.add_command(label='PDF: uno por curso y por docente (.zip)', command=self._pdf_zip)
+        menu_pdf.add_command(label='PDF: todos juntos', command=self._pdf_todo)
+        mb['menu'] = menu_pdf
+        mb.pack(side='left', padx=(0, 3))
+        mb = ttk.Menubutton(tres, text='🚦 Revisar')
+        menu_rev = tk.Menu(mb, tearoff=False)
+        menu_rev.add_command(label='✔ Revisión rápida de los datos', command=lambda: self._revision_rapida(False))
+        menu_rev.add_command(label='🚦 Semáforo por docente', command=self._semaforo)
+        menu_rev.add_command(label='⚖ Comparar dos alternativas…', command=self._comparar)
+        menu_rev.add_command(label='🚪 Turnos de portería', command=self._ver_porteria)
+        mb['menu'] = menu_rev
+        mb.pack(side='left', padx=3)
         for txt, fn, ayuda in (('✏', self._renombrar_alt, 'Cambiarle el nombre a este horario'),
                                ('🗑', self._quitar_alt, 'Quitar este horario de la lista')):
             b = ttk.Button(tres, text=txt, width=3, command=fn)
@@ -2391,9 +2666,7 @@ class App(tk.Tk):
     def generar(self):
         if self._esperar():
             return
-        errores = [t for n, t in nucleo.diagnostico(self.p.datos, self.p.cond) if n == 'error']
-        if errores and not messagebox.askyesno(TITULO, 'Hay problemas en los datos:\n\n' + '\n'.join(errores[:6]) +
-                                               '\n\nAsí pueden quedar clases sin ubicar. ¿Generar de todas formas?'):
+        if not self._revision_rapida(True):
             return
         self._preguntar_descanso()
         if self._preguntar_viajan():
@@ -2404,7 +2677,238 @@ class App(tk.Tk):
                                                         f'horario «{base["nombre"]}». ¿Seguir?'):
             base = None
         n, seg = max(1, min(3, int(self.var_alt.get()))), max(5, int(self.var_seg.get()))   # se leen aquí, no en el hilo
-        self._lanzar(lambda av, vv, pa: self.p.generar(n, seg, av, base=base if fijadas else None, vivo=vv, parar=pa))
+        idx = self.p.alternativas.index(base) if (fijadas and base in self.p.alternativas) else None
+        self._lanzar('generar', {'n': n, 'seg': seg, 'base': idx})
+
+    # --- Revisión rápida, semáforo y comparar ---------------------------------------------------------------------
+    def _revision_rapida(self, antes_de_generar=True):
+        """Lista lo que conviene corregir. Antes de generar: si hay errores, deja escoger entre corregir o seguir.
+        Devuelve True si se puede seguir."""
+        lista = self.p.revision_rapida()
+        errores = [t for n, t in lista if n == 'error']
+        avisos = [t for n, t in lista if n != 'error']
+        if antes_de_generar and not errores:
+            return True
+        v = tk.Toplevel(self)
+        v.title(f'{TITULO} · Revisión rápida')
+        v.transient(self)
+        v.grab_set()
+        c = ttk.Frame(v, padding=12)
+        c.pack(fill='both', expand=True)
+        if not lista:
+            ttk.Label(c, text='✔ Todo en orden: no se encontró nada que corregir.', font=('Segoe UI', 11, 'bold'),
+                      foreground='#15803d').pack(anchor='w')
+        else:
+            ttk.Label(c, text=f'🔴 {len(errores)} para corregir  ·  🟡 {len(avisos)} para revisar',
+                      font=('Segoe UI', 11, 'bold')).pack(anchor='w')
+        txt = tk.Text(c, width=96, height=min(22, 4 + len(lista)), wrap='word', font=('Segoe UI', 9))
+        txt.tag_configure('error', foreground='#b91c1c')
+        txt.tag_configure('aviso', foreground='#92400e')
+        for t in errores:
+            txt.insert('end', '🔴 ' + t + '\n', 'error')
+        for t in avisos:
+            txt.insert('end', '🟡 ' + t + '\n', 'aviso')
+        txt.configure(state='disabled')
+        if lista:
+            txt.pack(fill='both', expand=True, pady=6)
+        r = {'seguir': False}
+        bot = ttk.Frame(c)
+        bot.pack(fill='x')
+        if antes_de_generar:
+            ttk.Label(bot, text='Con lo rojo pueden quedar clases sin ubicar.', style='Ayuda.TLabel').pack(side='left')
+
+            def seguir():
+                r['seguir'] = True
+                v.destroy()
+            ttk.Button(bot, text='Generar de todas formas', command=seguir).pack(side='right')
+            ttk.Button(bot, text='Corregir primero', command=v.destroy).pack(side='right', padx=6)
+        else:
+            ttk.Button(bot, text='Cerrar', command=v.destroy).pack(side='right')
+        if getattr(self, 'en_prueba', False):          # pruebas automáticas: como si tocara «Generar de todas formas»
+            r['seguir'] = antes_de_generar
+            v.after(50, v.destroy)
+        self.wait_window(v)
+        return r['seguir']
+
+    COLORES_SEMAFORO = {'verde': '#dcfce7', 'amarillo': '#fef9c3', 'rojo': '#fee2e2'}
+
+    def _semaforo(self):
+        alt = self._alt()
+        if not alt or alt.get('sesiones') is None:
+            return messagebox.showinfo(TITULO, 'Escoja un horario de la lista.', parent=self)
+        D = self.p.datos
+        cal = self.p.calidad_docentes(alt)
+        v = tk.Toplevel(self)
+        v.title(f'{TITULO} · Semáforo por docente · {alt.get("nombre", "")}')
+        v.transient(self)
+        c = ttk.Frame(v, padding=10)
+        c.pack(fill='both', expand=True)
+        n = {k: sum(x['color'] == k for x in cal) for k in ('rojo', 'amarillo', 'verde')}
+        ttk.Label(c, text=f'🔴 {n["rojo"]}   🟡 {n["amarillo"]}   🟢 {n["verde"]}   ·   Doble clic: ver su horario',
+                  font=('Segoe UI', 11, 'bold')).pack(anchor='w')
+        marco, tv = self._tabla(c, [('doc', 'Docente', 220), ('huecos', 'Horas sueltas', 90), ('sueltos', 'Días de 1 clase', 100),
+                                    ('mejor', '«Mejor no»', 80), ('dif', 'Últimas horas', 90), ('racha', 'Máx. seguidas', 95),
+                                    ('motivos', 'Qué mejorar', 420)], 18)
+        marco.pack(fill='both', expand=True, pady=6)
+        icono = {'rojo': '🔴', 'amarillo': '🟡', 'verde': '🟢'}
+        for k, col in self.COLORES_SEMAFORO.items():
+            tv.tag_configure(k, background=col)
+        for x in cal:
+            tv.insert('', 'end', iid=str(x['docente']), tags=(x['color'],),
+                      values=(f'{icono[x["color"]]} {D.nombre_docente(x["docente"])}', x['huecos'], x['sueltos'],
+                              x['mejor_no'], x['dificiles'], x['racha'], '; '.join(x['motivos']) or 'Bien'))
+
+        def ver(_e=None):
+            sel = tv.focus()
+            if sel:
+                self._ir_a('docente', int(sel))
+        tv.bind('<Double-1>', ver)
+        ttk.Label(c, text='Rojo: varias cosas para mejorar · Amarillo: algo para revisar · Verde: bien. Las horas sueltas '
+                          'y los días de una sola clase son lo que más pesa.', style='Ayuda.TLabel').pack(anchor='w')
+        ttk.Button(c, text='Cerrar', command=v.destroy).pack(anchor='e', pady=(6, 0))
+
+    def _comparar(self):
+        alts = [a for a in self.p.alternativas if a.get('sesiones') is not None]
+        if len(alts) < 2:
+            return messagebox.showinfo(TITULO, 'Hacen falta al menos dos horarios en la lista para comparar.', parent=self)
+        nombres = [a.get('nombre', f'Horario {k + 1}') for k, a in enumerate(alts)]
+        v = tk.Toplevel(self)
+        v.title(f'{TITULO} · Comparar alternativas')
+        v.transient(self)
+        c = ttk.Frame(v, padding=10)
+        c.pack(fill='both', expand=True)
+        fila = ttk.Frame(c)
+        fila.pack(fill='x')
+        cb_a = ttk.Combobox(fila, values=nombres, state='readonly', width=34)
+        cb_b = ttk.Combobox(fila, values=nombres, state='readonly', width=34)
+        cb_a.current(0)
+        cb_b.current(1)
+        ttk.Label(fila, text='A:').pack(side='left')
+        cb_a.pack(side='left', padx=4)
+        ttk.Label(fila, text='  B:').pack(side='left')
+        cb_b.pack(side='left', padx=4)
+        marco, tv = self._tabla(c, [('que', '', 300), ('a', 'A', 90), ('b', 'B', 90), ('mejor', 'Mejor', 90)], 10)
+        marco.pack(fill='both', expand=True, pady=6)
+        tv.tag_configure('a', background='#dbeafe')
+        tv.tag_configure('b', background='#fce7f3')
+        lbl = ttk.Label(c, text='', wraplength=620, justify='left')
+        lbl.pack(anchor='w')
+
+        def llenar(_e=None):
+            a, b = alts[cb_a.current()], alts[cb_b.current()]
+            filas, cambian = self.p.comparar(a, b)
+            tv.delete(*tv.get_children())
+            gana = {'a': 0, 'b': 0}
+            for texto, va, vb, mejor in filas:
+                if mejor in gana:
+                    gana[mejor] += 1
+                tv.insert('', 'end', values=(texto, va, vb, {'a': 'A', 'b': 'B', '=': 'Igual'}[mejor]), tags=(mejor,))
+            if a is b:
+                veredicto = 'Escogió el mismo horario dos veces.'
+            elif gana['a'] == gana['b']:
+                veredicto = 'Empatan: mire cuál le gusta más en la cuadrícula.'
+            else:
+                k = 'a' if gana['a'] > gana['b'] else 'b'
+                veredicto = f'Gana {k.upper()} en {gana[k]} de {len(filas)} puntos.'
+            lbl.configure(text=f'{veredicto}  ·  {len(cambian)} docente(s) tienen distinto horario entre las dos'
+                               + (': ' + ', '.join(self.p.datos.nombre_docente(d) for d in cambian[:12])
+                                  + ('…' if len(cambian) > 12 else '') if cambian else '.'))
+        cb_a.bind('<<ComboboxSelected>>', llenar)
+        cb_b.bind('<<ComboboxSelected>>', llenar)
+        llenar()
+
+        def lado_a_lado():
+            nuevas = self.mosaico(2)
+            for k, vista in enumerate(nuevas):
+                vista.poner_alternativas(self.nombres_alternativas(),
+                                         elegir=self.p.alternativas.index(alts[(cb_a, cb_b)[k].current()]))
+                if vista.quien_l:                      # las dos con el mismo curso, para comparar
+                    vista.cb_quien.current(0)
+                    vista.dibujar()
+            v.destroy()
+        bot = ttk.Frame(c)
+        bot.pack(fill='x', pady=(6, 0))
+        ttk.Button(bot, text='▦ Verlas lado a lado', command=lado_a_lado).pack(side='left')
+        ttk.Button(bot, text='Cerrar', command=v.destroy).pack(side='right')
+
+    # --- Partir del año anterior y subir a la plataforma -----------------------------------------------------------
+    def _desde_anterior(self):
+        if self._esperar():
+            return
+        ruta = filedialog.askopenfilename(title='Proyecto del año anterior',
+                                          filetypes=[('Proyecto de horario', '*.mchp'), ('Todos', '*.*')])
+        if not ruta:
+            return
+        try:
+            viejo = Proyecto.abrir(ruta)
+            alt, puestas, no = self.p.desde_anterior(viejo)
+        except (nucleo.ArchivoInvalido, OSError, KeyError, ValueError) as e:
+            return messagebox.showerror(TITULO, f'No se pudo usar ese proyecto: {e}')
+        self._llenar_alternativas()
+        msg = (f'Quedaron {puestas} clases en la misma hora del año anterior (sin fijar). '
+               f'{len(no)} no se pudieron poner.\n\nAhora use «Completar» para ubicar lo que falta.')
+        if no:
+            msg += '\n\nAlgunas que no se pusieron:\n' + '\n'.join('• ' + x for x in no[:8])
+        messagebox.showinfo(TITULO, msg)
+
+    def _subir(self):
+        if self._esperar():
+            return
+        alt = self._alt()
+        if not alt or alt.get('sesiones') is None:
+            return messagebox.showwarning(TITULO, 'Escoja un horario de la lista.')
+        subir = self.p.datos.crudo.get('subir') or {}
+        if not subir.get('url') or not subir.get('token'):
+            return messagebox.showinfo(TITULO, 'Estos datos se descargaron antes de que existiera el botón «Subir». '
+                                               'Descárguelos otra vez desde la plataforma (Horarios → Datos para el '
+                                               'generador) y use «Actualizar datos»; las reglas se conservan.')
+        if alt.get('choques'):
+            return messagebox.showwarning(TITULO, 'Este horario tiene choques: corríjalos antes de subirlo.')
+        if alt.get('horas_sin_ubicar') and not messagebox.askyesno(
+                TITULO, f"Quedan {alt['horas_sin_ubicar']} horas sin ubicar. ¿Subirlo de todas formas?"):
+            return
+        if not messagebox.askyesno(TITULO, f'¿Subir «{alt.get("nombre", "Horario")}» a la plataforma?\n\n'
+                                           'Llega como borrador: allá lo revisa y lo publica.'):
+            return
+        import json
+        import tempfile
+        import urllib.error
+        import urllib.request
+        import webbrowser
+        with tempfile.TemporaryDirectory() as tmp:
+            ruta = os.path.join(tmp, 'horario.mchr')
+            self.p.exportar_resultado(alt, ruta)
+            with open(ruta, 'rb') as fh:
+                cuerpo = fh.read()
+        pet = urllib.request.Request(subir['url'], data=cuerpo, method='POST',
+                                     headers={'Authorization': 'Token ' + subir['token'],
+                                              'Content-Type': 'application/json',
+                                              'User-Agent': f'GeneradorHorarios/{VERSION}'})
+        self.config(cursor='watch')
+        self.update_idletasks()
+        try:
+            with urllib.request.urlopen(pet, timeout=60) as r:
+                resp = json.loads(r.read().decode('utf-8'))
+        except urllib.error.HTTPError as e:
+            try:
+                resp = json.loads(e.read().decode('utf-8'))
+            except Exception:                  # noqa: BLE001
+                resp = {'ok': False, 'error': f'La plataforma respondió {e.code}.'}
+        except (urllib.error.URLError, OSError, ValueError) as e:
+            resp = {'ok': False, 'error': f'No hubo conexión con la plataforma ({e}). Puede guardar el .mchr y '
+                                          'subirlo a mano.'}
+        finally:
+            self.config(cursor='')
+        if not resp.get('ok'):
+            return messagebox.showerror(TITULO, resp.get('error') or 'No se pudo subir.')
+        txt = 'Listo: el horario quedó en la plataforma como borrador.'
+        if resp.get('choques'):
+            txt += f'\n\nAllá se encontraron {resp["choques"]} choque(s): revíselos antes de publicar.'
+        if resp.get('avisos'):
+            txt += '\n\n' + '\n'.join('• ' + a for a in resp['avisos'][:5])
+        self.avisar('☁ Horario subido a la plataforma.')
+        if resp.get('url') and messagebox.askyesno(TITULO, txt + '\n\n¿Abrirlo en el navegador?'):
+            webbrowser.open(resp['url'])
 
     def _preguntar_viajan(self):
         """La primera vez que se genera con días largos, pregunta por los docentes que viven fuera.
@@ -2448,7 +2952,7 @@ class App(tk.Tk):
             return messagebox.showinfo(TITULO, 'Escoja un horario de la lista.')
         self._preguntar_descanso()
         seg = max(5, int(self.var_seg.get()))
-        self._lanzar(lambda av, vv, pa: self.p.completar(alt, seg, av, solo_fijadas=solo_fijadas, vivo=vv, parar=pa))
+        self._lanzar('completar', {'alt': self.p.alternativas.index(alt), 'seg': seg, 'solo_fijadas': solo_fijadas})
 
     def _esperar(self):
         """True (y avisa) si está generando: mientras tanto el horario solo se mira."""
@@ -2462,36 +2966,48 @@ class App(tk.Tk):
             self.parar_evt.set()
             self.lbl_prog.configure(text='Deteniendo… se queda con lo mejor que lleve')
 
-    def _lanzar(self, trabajo):
+    # El cálculo corre en otro proceso (multiprocessing): antes iba en un hilo del mismo programa y, como Python
+    # le da casi todo el tiempo a ese hilo, la ventana se veía congelada. Si el sistema no deja abrir procesos,
+    # se usa el hilo de antes.
+    USAR_PROCESO = True
+
+    def _lanzar(self, tarea, args):
         self.generando = True
-        self.parar_evt.clear()
         self.alt_vivo = None
         self._vivo_pendiente = None
         self._t_inicio = time.monotonic()
         self.btn_gen.configure(state='disabled')
         self.btn_parar.configure(state='normal')
         self.quitar_seleccion(redibujar=False)
-        ver = bool(self.var_vivo.get())
-
-        def vivo(ses, nombre):
-            self.cola.put(('vivo', ses, nombre))
-
-        def correr():
+        args = dict(args, vivo=bool(self.var_vivo.get()))
+        self.proceso = None
+        self._muerto = 0
+        if self.USAR_PROCESO:
             try:
-                trabajo(lambda pct, txt: self.cola.put(('avance', pct, txt)), vivo if ver else None,
-                        self.parar_evt.is_set)
-                self.cola.put(('listo', None, None))
-            except Exception as e:
-                import traceback
-                traceback.print_exc()
-                self.cola.put(('error', 0, f'{type(e).__name__}: {e}'))
-        threading.Thread(target=correr, daemon=True).start()
-        self.after(200, self._revisar_cola)
+                ctx = multiprocessing.get_context('spawn')
+                self.cola = ctx.Queue()
+                self.parar_evt = ctx.Event()
+                self.proceso = ctx.Process(target=trabajo_en_proceso, daemon=True,
+                                           args=(self.p.datos.crudo, self.p.cond, self.p.alternativas, tarea, args,
+                                                 self.cola, self.parar_evt))
+                self.proceso.start()
+            except Exception:                              # noqa: BLE001
+                self.proceso = None
+        if self.proceso is None:
+            self.cola = queue.Queue()
+            self.parar_evt = threading.Event()
+            threading.Thread(target=trabajo_en_proceso, daemon=True,
+                             args=(self.p.datos.crudo, copy.deepcopy(self.p.cond), copy.deepcopy(self.p.alternativas),
+                                   tarea, args, self.cola, self.parar_evt)).start()
+        self.lbl_prog.configure(text='Preparando…')
+        self.after(150, self._revisar_cola)
 
     def _revisar_cola(self):
         try:
-            while True:
+            for _ in range(200):
                 tipo, pct, txt = self.cola.get_nowait()
+                if tipo == 'listo' and pct is not None:
+                    self.p.alternativas = pct              # lo que calculó el otro proceso
                 if tipo == 'avance':
                     self.barra['value'] = pct
                     seg = int(time.monotonic() - getattr(self, '_t_inicio', time.monotonic()))
@@ -2528,8 +3044,17 @@ class App(tk.Tk):
                     return
         except queue.Empty:
             pass
+        pr = self.__dict__.get('proceso')
+        muerto = pr is not None and not pr.is_alive() and self.generando
+        self._muerto = (self.__dict__.get('_muerto', 0) + 1) if muerto else 0
+        if self._muerto > 10:                              # terminó sin avisar (se cerró de golpe)
+            self.generando = False
+            self.btn_gen.configure(state='normal')
+            self.btn_parar.configure(state='disabled')
+            self.lbl_prog.configure(text='')
+            return messagebox.showerror(TITULO, 'El cálculo se interrumpió. Intente de nuevo con menos segundos.')
         self._mostrar_vivo()
-        self.after(200, self._revisar_cola)
+        self.after(150, self._revisar_cola)
 
     def _mostrar_vivo(self, ya=False):
         """Dibuja lo que el generador lleva acomodado (cada segundo y medio, para no trabar la ventana)."""
@@ -2862,7 +3387,7 @@ class App(tk.Tk):
             w = self.nb.nametowidget(t) if isinstance(t, str) else t
             self.nb.forget(t)
             w.destroy()
-        for nombre in ('lb_esp', 'tv_sal'):           # eran de las páginas que se borraron
+        for nombre in ('lb_esp', 'tv_sal', 'tv_por'):           # eran de las páginas que se borraron
             self.__dict__.pop(nombre, None)
         self._construir_paginas(menos=('horario',))
         self.ir(self.__dict__.get('pagina_actual') or 'marco')
@@ -3124,10 +3649,12 @@ class App(tk.Tk):
         v = self.vista_actual()
         v.mostrar(tipo, ident)
         try:
-            ventana = v.__dict__.get('ventana') or self.__dict__.get('ventana_horario')
+            ventana = v.__dict__.get('ventana')
             if ventana is not None:
                 ventana.deiconify()
                 ventana.lift()
+            else:
+                self.ir('horario')
         except tk.TclError:
             pass
 
@@ -3704,4 +4231,5 @@ def main():
 
 
 if __name__ == '__main__':
+    multiprocessing.freeze_support()           # necesario en el .exe (PyInstaller) para el proceso del cálculo
     main()
