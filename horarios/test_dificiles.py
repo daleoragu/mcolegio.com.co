@@ -45,3 +45,20 @@ class HorasDificiles(SimpleTestCase):
         est.poner(b[0], dias[1], ultima[dias[1]])
         parejo = est.costo_docente_semana(docs[0]) + est.costo_docente_semana(docs[1])
         self.assertLess(parejo, todas_uno)
+
+
+class SinHuecos(SimpleTestCase):
+    def test_pesa_mas_que_todo_y_genera_con_menos_huecos(self):
+        from .test_motor import datos
+        D = datos()
+        cond = nucleo.condiciones_vacias()
+        normal = nucleo.pesos_de(cond).get('hueco', nucleo.PESOS['hueco'])
+        cond['sin_huecos'] = True
+        w = nucleo.pesos_de(cond)
+        self.assertGreater(w['hueco'], normal)
+        self.assertGreater(w['hueco'], max(v for k, v in nucleo.PESOS.items() if k != 'hueco'))
+        # Aunque el coordinador baje el control de huecos, «Sin huecos» manda
+        cond['pesos'] = {'hueco': 0}
+        self.assertEqual(nucleo.pesos_de(cond)['hueco'], w['hueco'])
+        r = nucleo.generar(D, cond, segundos=3, semilla=1)
+        self.assertEqual(r['sin_ubicar'], [])

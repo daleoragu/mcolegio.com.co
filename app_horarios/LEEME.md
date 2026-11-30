@@ -177,3 +177,7 @@ GitHub lo construye solo con `.github/workflows/app-horarios.yml` cada vez que c
 - **☁ Subir**: manda el horario a la plataforma con un botón. Llega como borrador para revisarlo y publicarlo. Sirve con datos descargados en los últimos 120 días.
 - «💾 Exportar» reúne .mchr, Excel y PDF.
 - Traslado entre sedes: sigue igual. El tiempo de desplazamiento (Reglas) se respeta al generar y se explica al tocar una ficha.
+
+## Versión 4.5.1
+
+- **⭐ Sin huecos** (Reglas y prioridades → Prioridades): las clases de cada docente quedan seguidas, como prioridad máxima. Pesa más que cualquier otra preferencia, pero no deja clases sin ubicar por cumplirla. La permanencia (por ejemplo, 6 horas) se sigue respetando. Con los datos de ejemplo, los huecos bajaron de 21 a 8 en 8 corridas.

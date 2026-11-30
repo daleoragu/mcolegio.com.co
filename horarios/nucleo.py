@@ -348,7 +348,14 @@ def pesos_de(cond):
             w[clave] = PESOS[clave] * f
         if clave == 'prefiere_no':
             w['evitar'] = PESOS['evitar'] * f
+    if cond.get('sin_huecos'):
+        # «Sin huecos» (prioridad máxima): cada hora suelta entre clases pesa más que cualquier otra preferencia,
+        # pero sigue siendo preferencia: si no hay forma, queda un hueco antes que una clase sin ubicar.
+        w['hueco'] = max(w.get('hueco', PESOS['hueco']), PESOS['hueco'] * PESO_SIN_HUECOS)
     return w
+
+
+PESO_SIN_HUECOS = 8        # con «Sin huecos»: el peso del hueco se multiplica por esto (3 → 24)
 
 
 def _entero_o_nada(v):

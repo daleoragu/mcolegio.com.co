@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.dirname(AQUI))
 from horarios import especiales, impresion, nucleo         # noqa: E402
 from horarios.proyecto import Proyecto, trabajo_en_proceso           # noqa: E402
 
-VERSION = '4.5.0'
+VERSION = '4.5.1'
 TITULO = 'mcolegio · Generador de horarios'
 AZUL, AZUL_CLARO, GRIS, BLANCO = '#3730a3', '#e0e7ff', '#f1f5f9', '#ffffff'
 VERDE, ROJO, AMARILLO = '#dcfce7', '#fecaca', '#fef08a'
@@ -818,6 +818,12 @@ class App(tk.Tk):
                            bg=CARD, highlightthickness=0,
                            command=lambda v, clave=clave: pesos.__setitem__(clave, int(float(v))))
             esc.grid(row=fila + 1, column=col * 2 + 1, sticky='w')
+        var_sh = tk.BooleanVar(value=bool(self.p.cond.get('sin_huecos')))
+        tk.Checkbutton(pri, text='⭐ Sin huecos: las clases de cada docente seguidas, como prioridad máxima '
+                                 '(si no hay forma, deja un hueco antes que una clase sin ubicar)', bg=CARD,
+                       font=('Segoe UI', 9, 'bold'), variable=var_sh,
+                       command=lambda: self.p.cond.__setitem__('sin_huecos', bool(var_sh.get()))
+                       ).grid(row=len(nucleo.CRITERIOS) // 2 + 3, column=0, columnspan=4, sticky='w', pady=(4, 0))
         var_pri = tk.BooleanVar(value=bool(self.p.cond.get('dificil_primera')))
         tk.Checkbutton(pri, text='La primera hora también cuenta como hora difícil (se reparte parejo)', bg=CARD,
                        variable=var_pri, command=lambda: self.p.cond.__setitem__('dificil_primera', bool(var_pri.get()))
