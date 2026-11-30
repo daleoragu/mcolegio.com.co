@@ -29,6 +29,7 @@ class Proyecto:
         for alt in self.alternativas:
             alt.setdefault('actividades', [])
             alt.setdefault('acompanamientos', [])
+            alt.setdefault('porteria', [])
         nucleo.poner_nombres_de_dias(self.cond)
 
     # --- Archivos -----------------------------------------------------------
@@ -707,7 +708,8 @@ class Proyecto:
         """Actividades complementarias y turnos de descanso (se recalculan con cada cambio)."""
         alt['actividades'], av1 = nucleo.ubicar_actividades(self.datos, self.cond, alt['sesiones'], alt.get('reuniones'))
         alt['acompanamientos'], av2 = nucleo.asignar_acompanamientos(self.datos, self.cond, alt['sesiones'])
-        alt['avisos_extra'] = av1 + av2
+        alt['porteria'], av3, _ = nucleo.asignar_porteria(self.datos, self.cond, alt['sesiones'], alt.get('reuniones'))
+        alt['avisos_extra'] = av1 + av2 + av3
         return alt
 
     def generar(self, cuantas=3, segundos=60, avance=None, base=None, vivo=None, parar=None):
@@ -756,7 +758,7 @@ class Proyecto:
         """Un horario provisional (solo para mirar) con lo que el generador lleva ubicado."""
         alt = {'nombre': f'⏳ {nombre}…', 'vivo': True, 'sesiones': [dict(x, fijada=x.get('fijada', False)) for x in sesiones],
                'costo': None, 'huecos': None, 'reuniones': [], 'divididas': [], 'choques': [],
-               'actividades': [], 'acompanamientos': [], 'avisos_extra': []}
+               'actividades': [], 'acompanamientos': [], 'porteria': [], 'avisos_extra': []}
         faltan = nucleo.horas_faltantes(self.datos, alt['sesiones'], self.cond)
         alt['sin_ubicar'] = [{'asignacion': a['id'], 'horas': n} for a, n in faltan]
         alt['horas_sin_ubicar'] = sum(n for _, n in faltan)
@@ -968,11 +970,17 @@ class Proyecto:
         for (d, dia), fs in nucleo.franjas_de_reuniones(D, alt.get('reuniones')).items():
             if d == did:
                 por[dia] += [f for f in fs if f in D.franjas]
+        # Los turnos de portería cuentan dentro de la permanencia (si así está en Reglas)
+        porteria = defaultdict(list)
+        if (self.cond.get('porteria') or {}).get('cuenta_permanencia', True):
+            for t in alt.get('porteria') or []:
+                if did in t['docentes']:
+                    porteria[t['dia']].append((t['inicio'], t['fin']))
         regla = nucleo.regla_excluyente(self.cond)
         duro = bool(regla and regla[2] and not self.docente(did).get('sin_excluyente'))
         salida = {}
         for dia, fs in por.items():
-            tramos = [D.intervalo(f) for f in fs]
+            tramos = [D.intervalo(f) for f in fs] + porteria.get(dia, [])
             ancho = max(b for _, b in tramos) - min(a for a, _ in tramos)
             par = duro and any(D.franjas[x]['jornada'] == D.franjas[y]['jornada'] and self._es_hora(x, regla[0])
                                and self._es_hora(y, regla[1]) for x in fs for y in fs)
@@ -1465,6 +1473,14 @@ class Proyecto:
                 if did in x['docentes'] and x['franja'] in ids:
                     celdas[(x['dia'], x['franja'])].append({'i': None, 'titulo': x['zona'], 'sub': 'Acompañamiento',
                                                             'fijada': True, 'descanso': True})
+            # Portería: en la primera hora (entrada) o en la última (salida) de la jornada, con su hora
+            clases = [f for f in j['franjas'] if not f['descanso']]
+            for t in alt.get('porteria') or []:
+                if did in t['docentes'] and t['jornada'] == j['id'] and clases:
+                    f = min(clases, key=lambda f: f['orden']) if t['tipo'] == 'entrada' else max(clases, key=lambda f: f['orden'])
+                    celdas[(t['dia'], f['id'])].append({'i': None, 'titulo': t['nombre'],
+                                                        'sub': f'{nucleo.texto_hora(t["inicio"])}–{nucleo.texto_hora(t["fin"])}',
+                                                        'fijada': True, 'descanso': True, 'porteria': True})
             tablas.append(self._tabla(j['id'], celdas))
         return tablas
 
@@ -1619,6 +1635,24 @@ class Proyecto:
                 + (', '.join(D.nombre_docente(d) for d in x['docentes']) or '—')
                 for x in alt.get('acompanamientos') or [] if x['franja'] in D.franjas]
 
+    def texto_porteria(self, alt):
+        D = self.datos
+        return [f'{nucleo.DIAS[t["dia"]]} {nucleo.texto_hora(t["inicio"])}–{nucleo.texto_hora(t["fin"])} · {t["nombre"]}'
+                + (f' ({t["sede"]})' if t.get('sede') else '') + ': '
+                + (', '.join(D.nombre_docente(d) for d in t['docentes']) or '—')
+                for t in alt.get('porteria') or []]
+
+    def carga_porteria(self, alt):
+        """[(docente, turnos en la semana)] de todos los docentes con clase, de menos a más (rotación)."""
+        D = self.datos
+        carga = defaultdict(int)
+        for t in alt.get('porteria') or []:
+            for d in t['docentes']:
+                carga[d] += 1
+        excluidos = {int(x) for x in (self.cond.get('porteria') or {}).get('excluir', [])}
+        todos = {a['docente'] for a in D.asignaciones.values() if a.get('docente')} - excluidos
+        return sorted(((d, carga.get(d, 0)) for d in todos), key=lambda x: (x[1], D.nombre_docente(x[0])))
+
     def libres_por_hora(self, alt):
         """[(jornada, dia, franja, [docentes libres que ese día están en el colegio])] para reemplazos."""
         D = self.datos
@@ -1671,6 +1705,9 @@ class Proyecto:
                               'multigrado': [g.get('cursos', []) for g in self.cond.get('multigrado', [])],
                               'acompanamientos': [{'dia': x['dia'], 'franja': x['franja'], 'zona': x['zona'],
                                                    'docentes': x['docentes']} for x in alt.get('acompanamientos') or []],
+                              'porteria': [{'dia': t['dia'], 'tipo': t['tipo'], 'nombre': t['nombre'], 'sede': t.get('sede', ''),
+                                            'inicio': nucleo.texto_hora(t['inicio']), 'fin': nucleo.texto_hora(t['fin']),
+                                            'docentes': t['docentes']} for t in alt.get('porteria') or []],
                               'actividades': [{'dia': x['dia'], 'franja': x['franja'], 'nombre': x['nombre'],
                                                'docente': x['docente']} for x in alt.get('actividades') or []],
                               'divididas': [self.datos.nombre_materia(self.datos.asignaciones[a]['materia']) + ' ' +
@@ -1761,6 +1798,18 @@ class Proyecto:
                     h.append([nucleo.DIAS[x['dia']], D.franjas[x['franja']]['inicio'], x['zona'],
                               ', '.join(D.nombre_docente(d) for d in x['docentes'])])
             h.column_dimensions['D'].width = 70
+        if alt.get('porteria'):
+            h = wb.create_sheet('Portería')
+            h.append(['DIA', 'DESDE', 'HASTA', 'TURNO', 'SEDE', 'DOCENTES'])
+            for t in alt['porteria']:
+                h.append([nucleo.DIAS[t['dia']], nucleo.texto_hora(t['inicio']), nucleo.texto_hora(t['fin']), t['nombre'],
+                          t.get('sede') or '', ', '.join(D.nombre_docente(d) for d in t['docentes'])])
+            h.append([])
+            h.append(['DOCENTE', 'TURNOS EN LA SEMANA'])
+            for d, n in sorted(self.carga_porteria(alt), key=lambda x: D.nombre_docente(x[0])):
+                h.append([D.nombre_docente(d), n])
+            h.column_dimensions['A'].width = 34
+            h.column_dimensions['F'].width = 70
         if alt.get('actividades'):
             h = wb.create_sheet('Actividades')
             h.append(['DOCENTE', 'ACTIVIDAD', 'DIA', 'HORA'])

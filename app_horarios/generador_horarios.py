@@ -10,6 +10,7 @@ Funciona sin internet:
   4. Guarde la alternativa (.mchr) y súbala en la plataforma.
 """
 import copy
+import multiprocessing
 import os
 import queue
 import re
@@ -51,6 +52,37 @@ TEXTO_ESTADO = {'libre': '', 'no_puede': 'No puede', 'prefiere_no': 'Mejor no', 
 ICONO = {'error': '✖ ', 'aviso': '⚠ ', 'info': 'ℹ '}
 VERDE_SEL, AMARILLO_SEL, ROJO_SEL = '#4ade80', '#facc15', '#f87171'
 COLOR_SEL = {'libre': VERDE_SEL, 'ocupado': AMARILLO_SEL, 'imposible': ROJO_SEL}
+
+
+# --- El cálculo va en otro proceso: así la ventana nunca se congela -----------------------------------------
+def _trabajo_en_proceso(crudo, cond, alternativas, tarea, args, cola, parar):
+    """Corre en un proceso aparte: genera o completa y manda por `cola` el avance, lo que va ubicando (para verlo
+    en vivo) y al final todas las alternativas. `parar` es un Event: detener y quedarse con lo que lleve."""
+    try:
+        p = Proyecto(crudo, cond, alternativas)
+        ultimo = [0.0]
+
+        def avance(pct, txt):
+            cola.put(('avance', pct, txt))
+
+        def vivo(ses, nombre):
+            ahora = time.monotonic()
+            if ahora - ultimo[0] >= 0.8:                # no más de un dibujo cada 0,8 s
+                ultimo[0] = ahora
+                cola.put(('vivo', ses, nombre))
+        vv = vivo if args.get('vivo') else None
+        if tarea == 'generar':
+            base = p.alternativas[args['base']] if args.get('base') is not None else None
+            p.generar(args['n'], args['seg'], avance, base=base, vivo=vv, parar=parar.is_set)
+        else:
+            alt = p.alternativas[args['alt']]
+            p.completar(alt, args['seg'], avance, solo_fijadas=args.get('solo_fijadas', False), vivo=vv,
+                        parar=parar.is_set)
+        cola.put(('listo', p.alternativas, None))
+    except Exception as e:                                  # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        cola.put(('error', 0, f'{type(e).__name__}: {e}'))
 
 
 class App(tk.Tk):
@@ -159,7 +191,7 @@ class App(tk.Tk):
                           font=('Segoe UI Emoji', 13) if plegado else ('Segoe UI', 10))
             it.pack(fill='x', padx=4, pady=1)
             it.bind('<Button-1>', lambda e, c=clave: self.ir(c))
-            self._ayuda_flotante(it, titulo + (' (se abre en su propia ventana)' if clave == 'horario' else ''))
+            self._ayuda_flotante(it, titulo)
             self.items_menu[clave] = it
         if not plegado:
             tk.Label(self.menu, text=f'Versión {VERSION}', bg=NAV, fg='#94a3b8').pack(side='bottom', pady=8)
@@ -198,9 +230,8 @@ class App(tk.Tk):
             it.configure(bg=NAV_SEL if c == clave else NAV, fg=ACENTO if c == clave else TINTA)
 
     def ir(self, clave):
-        """Muestra una página (por su clave: 'marco', 'materias', …). El Horario se abre en su propia ventana."""
-        if clave == 'horario':
-            return self.abrir_horario()
+        """Muestra una página (por su clave: 'marco', 'materias', …, 'horario'). Todas van dentro del programa;
+        el horario además se puede ver en otras ventanas con «🗗»."""
         f = self.paginas.get(clave)
         if f is None:
             return
@@ -210,42 +241,18 @@ class App(tk.Tk):
             pass
         self.pagina_actual = clave
         self._marcar_menu(clave)
-        if self.__dict__.get('ventana_horario') is not None:
-            self._ver_principal()                     # si venía del horario, trae la ventana del menú
 
     def _encima(self):
-        """La ventana sobre la que deben salir las ventanitas: la del horario si está abierta."""
-        w = self.__dict__.get('ventana_horario')
-        try:
-            if w is not None and w.winfo_ismapped():
-                return w
-        except tk.TclError:
-            pass
+        """La ventana sobre la que deben salir las ventanitas (el horario va dentro de la principal)."""
         return self
 
     def _ver_principal(self):
-        """Desde la ventana del horario, trae al frente la ventana con el menú (sin cerrar el horario)."""
-        try:
-            self.deiconify()
-        except tk.TclError:
-            pass
-        self.lift()
+        """☰ en el horario: muestra u oculta el menú lateral (más espacio para las cuadrículas)."""
+        self.plegar_menu()
 
     def abrir_horario(self):
-        """La ventana del horario (pantalla completa). Cerrarla solo la esconde: no se pierde nada."""
-        w = self.__dict__.get('ventana_horario')
-        if w is None:
-            return
-        try:
-            w.deiconify()
-            w.state('zoomed')
-        except tk.TclError:
-            pass
-        w.lift()
-        try:
-            w.focus_force()
-        except tk.TclError:
-            pass
+        """El horario es una página más (pestaña dentro del programa)."""
+        self.ir('horario')
 
     def _construir_paginas(self, menos=()):
         """Arma las páginas (todas, o todas menos las de `menos`) y las registra para el menú."""
@@ -292,7 +299,7 @@ class App(tk.Tk):
                  '   (Si pidió a los docentes su disponibilidad en la plataforma, ya viene en ese archivo.)\n'
                  '2. Aquí, toque «Abrir datos del colegio» y escoja ese archivo.\n'
                  '3. Menú de la izquierda, 1 a 10: revise los datos y ponga las reglas del colegio.\n'
-                 '4. «11. Horario» (se abre aparte): arrastre fichas a mano, genere alternativas o combine las dos cosas.\n'
+                 '4. «11. Horario»: arrastre fichas a mano, genere alternativas o combine las dos cosas.\n'
                  '5. Guarde la alternativa «para la plataforma» (.mchr) y súbala en Horarios → Importar.\n\n'
                  'Consejo: ponga «no puede» solo cuando de verdad no se pueda. Para lo demás use «mejor no»:\n'
                  'así el generador tiene espacio para moverse y encuentra horarios mejores.\n\n'
@@ -2037,18 +2044,17 @@ class App(tk.Tk):
         viejo = self.__dict__.get('ventana_horario')
         if viejo is not None:
             try:
+                self.nb.forget(viejo)
                 viejo.destroy()
             except tk.TclError:
                 pass
-        w = tk.Toplevel(self)
-        w.title(f'{TITULO} · Horario')
-        w.configure(bg=FONDO)
-        w.geometry('1300x800')
-        w.withdraw()
-        w.protocol('WM_DELETE_WINDOW', w.withdraw)        # cerrar = esconder (no se pierde nada)
-        w.bind('<Escape>', lambda e: self.quitar_seleccion())
-        w.bind('<Control-z>', self._tecla_deshacer)
-        w.bind('<Control-Z>', self._tecla_deshacer)
+        # El horario va en una pestaña dentro del programa (antes era una ventana aparte). Para verlo en otra
+        # pantalla queda «🗗 Abrir otra ventana».
+        w = ttk.Frame(self.nb, style='Pagina.TFrame')
+        self.nb.add(w, text='11. Horario')
+        self.bind('<Escape>', lambda e: self.quitar_seleccion())
+        self.bind('<Control-z>', self._tecla_deshacer)
+        self.bind('<Control-Z>', self._tecla_deshacer)
         self.ventana_horario = w
         self.paginas['horario'] = w
         self.estado_h = ttk.Label(w, text='', anchor='w', padding=(12, 3), style='Estado.TLabel')
@@ -2057,7 +2063,9 @@ class App(tk.Tk):
         f.pack(fill='both', expand=True)
         uno = ttk.Frame(f)
         uno.pack(fill='x')
-        ttk.Button(uno, text='☰', width=3, command=self._ver_principal).pack(side='left')
+        b = ttk.Button(uno, text='☰', width=3, command=self._ver_principal)
+        b.pack(side='left')
+        self._ayuda_flotante(b, 'Mostrar u ocultar el menú (más espacio para el horario)')
         ttk.Button(uno, text='📝 Blanco', command=self._en_blanco).pack(side='left', padx=(4, 0))
         ttk.Separator(uno, orient='vertical').pack(side='left', fill='y', padx=6)
         ttk.Label(uno, text='Opc.:').pack(side='left')
@@ -2404,7 +2412,8 @@ class App(tk.Tk):
                                                         f'horario «{base["nombre"]}». ¿Seguir?'):
             base = None
         n, seg = max(1, min(3, int(self.var_alt.get()))), max(5, int(self.var_seg.get()))   # se leen aquí, no en el hilo
-        self._lanzar(lambda av, vv, pa: self.p.generar(n, seg, av, base=base if fijadas else None, vivo=vv, parar=pa))
+        idx = self.p.alternativas.index(base) if (fijadas and base in self.p.alternativas) else None
+        self._lanzar('generar', {'n': n, 'seg': seg, 'base': idx})
 
     def _preguntar_viajan(self):
         """La primera vez que se genera con días largos, pregunta por los docentes que viven fuera.
@@ -2448,7 +2457,7 @@ class App(tk.Tk):
             return messagebox.showinfo(TITULO, 'Escoja un horario de la lista.')
         self._preguntar_descanso()
         seg = max(5, int(self.var_seg.get()))
-        self._lanzar(lambda av, vv, pa: self.p.completar(alt, seg, av, solo_fijadas=solo_fijadas, vivo=vv, parar=pa))
+        self._lanzar('completar', {'alt': self.p.alternativas.index(alt), 'seg': seg, 'solo_fijadas': solo_fijadas})
 
     def _esperar(self):
         """True (y avisa) si está generando: mientras tanto el horario solo se mira."""
@@ -2462,36 +2471,48 @@ class App(tk.Tk):
             self.parar_evt.set()
             self.lbl_prog.configure(text='Deteniendo… se queda con lo mejor que lleve')
 
-    def _lanzar(self, trabajo):
+    # El cálculo corre en otro proceso (multiprocessing): antes iba en un hilo del mismo programa y, como Python
+    # le da casi todo el tiempo a ese hilo, la ventana se veía congelada. Si el sistema no deja abrir procesos,
+    # se usa el hilo de antes.
+    USAR_PROCESO = True
+
+    def _lanzar(self, tarea, args):
         self.generando = True
-        self.parar_evt.clear()
         self.alt_vivo = None
         self._vivo_pendiente = None
         self._t_inicio = time.monotonic()
         self.btn_gen.configure(state='disabled')
         self.btn_parar.configure(state='normal')
         self.quitar_seleccion(redibujar=False)
-        ver = bool(self.var_vivo.get())
-
-        def vivo(ses, nombre):
-            self.cola.put(('vivo', ses, nombre))
-
-        def correr():
+        args = dict(args, vivo=bool(self.var_vivo.get()))
+        self.proceso = None
+        self._muerto = 0
+        if self.USAR_PROCESO:
             try:
-                trabajo(lambda pct, txt: self.cola.put(('avance', pct, txt)), vivo if ver else None,
-                        self.parar_evt.is_set)
-                self.cola.put(('listo', None, None))
-            except Exception as e:
-                import traceback
-                traceback.print_exc()
-                self.cola.put(('error', 0, f'{type(e).__name__}: {e}'))
-        threading.Thread(target=correr, daemon=True).start()
-        self.after(200, self._revisar_cola)
+                ctx = multiprocessing.get_context('spawn')
+                self.cola = ctx.Queue()
+                self.parar_evt = ctx.Event()
+                self.proceso = ctx.Process(target=_trabajo_en_proceso, daemon=True,
+                                           args=(self.p.datos.crudo, self.p.cond, self.p.alternativas, tarea, args,
+                                                 self.cola, self.parar_evt))
+                self.proceso.start()
+            except Exception:                              # noqa: BLE001
+                self.proceso = None
+        if self.proceso is None:
+            self.cola = queue.Queue()
+            self.parar_evt = threading.Event()
+            threading.Thread(target=_trabajo_en_proceso, daemon=True,
+                             args=(self.p.datos.crudo, copy.deepcopy(self.p.cond), copy.deepcopy(self.p.alternativas),
+                                   tarea, args, self.cola, self.parar_evt)).start()
+        self.lbl_prog.configure(text='Preparando…')
+        self.after(150, self._revisar_cola)
 
     def _revisar_cola(self):
         try:
-            while True:
+            for _ in range(200):
                 tipo, pct, txt = self.cola.get_nowait()
+                if tipo == 'listo' and pct is not None:
+                    self.p.alternativas = pct              # lo que calculó el otro proceso
                 if tipo == 'avance':
                     self.barra['value'] = pct
                     seg = int(time.monotonic() - getattr(self, '_t_inicio', time.monotonic()))
@@ -2528,8 +2549,17 @@ class App(tk.Tk):
                     return
         except queue.Empty:
             pass
+        pr = self.__dict__.get('proceso')
+        muerto = pr is not None and not pr.is_alive() and self.generando
+        self._muerto = (self.__dict__.get('_muerto', 0) + 1) if muerto else 0
+        if self._muerto > 10:                              # terminó sin avisar (se cerró de golpe)
+            self.generando = False
+            self.btn_gen.configure(state='normal')
+            self.btn_parar.configure(state='disabled')
+            self.lbl_prog.configure(text='')
+            return messagebox.showerror(TITULO, 'El cálculo se interrumpió. Intente de nuevo con menos segundos.')
         self._mostrar_vivo()
-        self.after(200, self._revisar_cola)
+        self.after(150, self._revisar_cola)
 
     def _mostrar_vivo(self, ya=False):
         """Dibuja lo que el generador lleva acomodado (cada segundo y medio, para no trabar la ventana)."""
@@ -3124,10 +3154,12 @@ class App(tk.Tk):
         v = self.vista_actual()
         v.mostrar(tipo, ident)
         try:
-            ventana = v.__dict__.get('ventana') or self.__dict__.get('ventana_horario')
+            ventana = v.__dict__.get('ventana')
             if ventana is not None:
                 ventana.deiconify()
                 ventana.lift()
+            else:
+                self.ir('horario')
         except tk.TclError:
             pass
 
@@ -3704,4 +3736,5 @@ def main():
 
 
 if __name__ == '__main__':
+    multiprocessing.freeze_support()           # necesario en el .exe (PyInstaller) para el proceso del cálculo
     main()

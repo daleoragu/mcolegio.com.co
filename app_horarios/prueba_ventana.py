@@ -36,12 +36,12 @@ def prueba():
     app = g.App()
     app.withdraw()
     app.cargar(Proyecto.abrir_datos(os.path.join(AQUI, 'ejemplo_datos.mch')))
-    assert len(app.nb.tabs()) == 10 and set(app.paginas) >= {'marco', 'salones', 'bloques', 'horario'}, app.nb.tabs()
-    for clave, _, _ in app.PAGINAS:                 # el menú lateral lleva a cada página
+    assert len(app.nb.tabs()) == len(app.PAGINAS) and set(app.paginas) >= {'marco', 'salones', 'bloques', 'horario'}, app.nb.tabs()
+    for clave, _, _ in app.PAGINAS:                 # el menú lateral lleva a cada página (el horario también: es una pestaña)
         app.ir(clave)
-        if clave != 'horario':                      # el horario se abre en su propia ventana
-            assert app.pagina_actual == clave
+        assert app.pagina_actual == clave
     assert app.ventana_horario is app.paginas['horario']
+    assert str(app.nb.select()) == str(app.ventana_horario)
     app.plegar_menu()                               # menú solo con íconos (y letrero al pasar el mouse)
     assert app.menu_plegado and app.items_menu
     app.plegar_menu()
@@ -305,7 +305,7 @@ def prueba():
     app.generando = True                     # que no lance el generador en la prueba
     app._asistente_aplicar()
     app.generando = False
-    assert app.ventana_asistente is None and len(app.nb.tabs()) == 10, app.nb.tabs()
+    assert app.ventana_asistente is None and len(app.nb.tabs()) == len(app.PAGINAS), app.nb.tabs()
     assert 'cambio' in app.estado.cget('text'), app.estado.cget('text')
     app.asistente(vacio)
     app._asistente_a_mano()
@@ -516,7 +516,7 @@ def _captura(app):
     try:
         import time
         from PIL import ImageGrab
-        w = app.ventana_horario
+        w = app
         w.deiconify()
         w.state('normal')
         w.geometry('1366x768+0+0')
@@ -537,12 +537,13 @@ def _captura(app):
         print('sin captura:', e)
 
 
-try:
-    prueba()
-except BaseException:
-    import traceback
-    t = traceback.format_exc()
-    print(t)
-    # En GitHub sale como anotación del error (se ve sin abrir el registro completo).
-    print('::error::' + t.replace('%', '%25').replace('\r', '').replace('\n', '%0A'))
-    sys.exit(1)
+if __name__ == '__main__':                     # el cálculo corre en otro proceso que importa este archivo
+    try:
+        prueba()
+    except BaseException:
+        import traceback
+        t = traceback.format_exc()
+        print(t)
+        # En GitHub sale como anotación del error (se ve sin abrir el registro completo).
+        print('::error::' + t.replace('%', '%25').replace('\r', '').replace('\n', '%0A'))
+        sys.exit(1)

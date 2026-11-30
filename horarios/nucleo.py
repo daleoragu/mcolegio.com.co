@@ -81,6 +81,9 @@ def condiciones_vacias():
             'actividades': [],           # [{'nombre', 'docentes': [did] (vacío = todos), 'horas', 'max_dia',
                                          #   'fijas': ['dia-franja'] (horas escogidas a mano)}]
             'acompanamiento': {'zonas': [], 'max_semana': 2},   # turnos en los descansos
+            # Portería: turnos de entrada y de salida (antes de la 1.ª hora y después de la última).
+            # turnos: [{'nombre', 'tipo': 'entrada'|'salida', 'minutos', 'cuantos', 'sede' ('' = todas)}]
+            'porteria': {'turnos': [], 'max_semana': 0, 'excluir': [], 'cuenta_permanencia': True},
             # Si el docente tiene la hora «b» no tiene la hora «a» el mismo día (ej.: la 7.ª y la 1.ª)
             'excluyente': {'activa': False, 'a': 1, 'b': 7, 'obligatoria': True},
             # Prioridad a los bloques: las materias de N horas o más van en bloques de 2 horas seguidas
@@ -1316,6 +1319,98 @@ def asignar_acompanamientos(datos, cond, sesiones):
                     if len(elegidos) < n:
                         avisos.append(f'{DIAS[dia]} {f["inicio"]} · {z["nombre"]}: faltan {n - len(elegidos)} docente(s).')
     return turnos, avisos
+
+
+def _permanencia_min(cond, did):
+    propia = (cond.get('docentes') or {}).get(str(did), {}).get('permanencia')
+    horas = float(propia) if propia not in (None, '') else float(cond.get('permanencia_horas') or 0)
+    return int(horas * 60)
+
+
+def asignar_porteria(datos, cond, sesiones, reuniones=()):
+    """Reparte los turnos de portería (entrada antes de la 1.ª hora, salida después de la última).
+
+    Por cada jornada, día y turno escoge docentes que ese día tienen clase en esa jornada (y en esa sede, si el
+    turno es de una sede), en este orden:
+      1. los que ya están a esa hora (entrada: tienen la 1.ª hora; salida: tienen la última),
+      2. los que con el turno no pasan de su permanencia (si el turno cuenta en la permanencia),
+      3. los que llevan menos turnos en la semana (rotación justa),
+    sin pasar del máximo por semana. Nunca a quien ese día tiene clase en otra sede ni a los excluidos.
+    Devuelve (turnos, avisos, carga): cada turno {'dia', 'jornada', 'tipo', 'nombre', 'inicio', 'fin', 'sede',
+    'docentes'}; carga = {docente: turnos en la semana}.
+    """
+    D = datos
+    po = cond.get('porteria') or {}
+    defs = [t for t in po.get('turnos', []) if t.get('tipo') in ('entrada', 'salida') and int(t.get('cuantos') or 0) > 0]
+    if not defs:
+        return [], [], {}
+    tope = int(po.get('max_semana') or 0) or 99
+    cuenta = po.get('cuenta_permanencia', True)
+    excluidos = {int(x) for x in po.get('excluir', [])}
+    oc = _ocupado(D, sesiones, reuniones)
+    # Sedes en que da clase cada docente cada día
+    sedes_dia = defaultdict(set)
+    jornadas_dia = defaultdict(set)
+    for s in sesiones:
+        a = D.asignaciones.get(s['asignacion'])
+        if a and a.get('docente') and s['franja'] in D.franjas:
+            sedes_dia[(a['docente'], s['dia'])].add(D.sede_de_curso(a['curso']))
+            jornadas_dia[(a['docente'], s['dia'])].add(D.franjas[s['franja']]['jornada'])
+    carga = defaultdict(int)
+    extra = defaultdict(int)          # (docente, día) -> minutos de portería ese día
+    turnos, avisos = [], []
+    for jid in sorted(D.jornadas):
+        j = D.jornadas[jid]
+        if not j.get('cursos'):
+            continue
+        clases = [f for f in D.franjas_de(jid) if not f['descanso']]
+        if not clases:
+            continue
+        ini_j, fin_j = minutos(clases[0]['inicio']), minutos(clases[-1]['fin'])
+        sedes_j = {D.sede_de_curso(c) for c in j['cursos']}
+        for dia in j['dias']:
+            for t in defs:
+                sede = (t.get('sede') or '').strip()
+                if sede and sede not in sedes_j:
+                    continue
+                m = max(5, int(t.get('minutos') or 15))
+                entrada = t['tipo'] == 'entrada'
+                inicio, fin = (ini_j - m, ini_j) if entrada else (fin_j, fin_j + m)
+                ya = set()
+                candidatos = []
+                for (did, d), tr in oc.items():
+                    if d != dia or not tr or did in excluidos or jid not in jornadas_dia[(did, d)]:
+                        continue
+                    mis_sedes = sedes_dia[(did, d)] - {''}
+                    if sede and mis_sedes and mis_sedes != {sede}:
+                        continue                      # ese día también da clase en otra sede
+                    primero, ultimo = min(a for a, _ in tr), max(b for _, b in tr)
+                    esta = primero <= ini_j if entrada else ultimo >= fin_j
+                    if esta:
+                        ya.add(did)
+                    ancho = max(ultimo, fin) - min(primero, inicio) + extra[(did, d)]
+                    perm = _permanencia_min(cond, did)
+                    cabe = not cuenta or not perm or ancho <= perm
+                    candidatos.append((did, esta, cabe))
+                ya_en_turno = {x for tt in turnos if tt['dia'] == dia for x in tt['docentes']}
+                orden = sorted(candidatos, key=lambda c: (not c[1], not c[2], c[0] in ya_en_turno, carga[c[0]],
+                                                           D.nombre_docente(c[0])))
+                n = int(t['cuantos'])
+                elegidos = [did for did, _, _ in orden if carga[did] < tope][:n]
+                for did in elegidos:
+                    carga[did] += 1
+                    extra[(did, dia)] += m
+                nombre = t.get('nombre') or ('Portería · entrada' if entrada else 'Portería · salida')
+                turnos.append({'dia': dia, 'jornada': jid, 'tipo': t['tipo'], 'nombre': nombre, 'sede': sede,
+                               'inicio': inicio, 'fin': fin, 'docentes': elegidos})
+                if len(elegidos) < n:
+                    avisos.append(f'{DIAS[dia]} {texto_hora(inicio)} · {nombre}'
+                                  f'{" (" + sede + ")" if sede else ""}: faltan {n - len(elegidos)} docente(s).')
+                for did in elegidos:
+                    if did not in ya:
+                        avisos.append(f'{DIAS[dia]} · {nombre}: {D.nombre_docente(did)} no tiene clase a esa hora '
+                                      f'({"llega antes" if entrada else "se queda después"}).')
+    return turnos, avisos, dict(carga)
 
 
 # ---------------------------------------------------------------------------
