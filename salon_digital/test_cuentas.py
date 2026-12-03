@@ -222,3 +222,14 @@ class UnirClasesDeVariosProfes(TestCase):
         otro = Integrante.objects.get(grupo=self.gb, solicitud=True)
         self.pb.post(f'/salon_digital/grupos/{self.gb.pk}/estudiante/{otro.pk}/solicitud/', {'accion': 'rechazar'})
         self.assertFalse(Integrante.objects.filter(pk=otro.pk).exists())
+
+
+class ClavesPropuestas(TestCase):
+    def test_toda_clave_propuesta_pasa_la_validacion(self):
+        # Con palabras de 3 letras («uva-229») la propuesta quedaba en 7 caracteres y el formulario la rechazaba.
+        from . import claves
+        for palabra in claves.PALABRAS:
+            self.assertGreaterEqual(len(palabra) + 1 + max(3, claves.MINIMO - len(palabra) - 1), claves.MINIMO)
+        for _ in range(3000):
+            c = claves.nueva()
+            self.assertEqual(claves.problema(c), '', c)

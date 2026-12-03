@@ -12,7 +12,10 @@ MINIMO = 8
 
 
 def nueva():
-    return f'{secrets.choice(PALABRAS)}-{secrets.randbelow(900) + 100}'
+    """Palabra + guion + cifras; con palabras cortas («sol», «uva») se agregan cifras hasta llegar al mínimo."""
+    palabra = secrets.choice(PALABRAS)
+    cifras = max(3, MINIMO - len(palabra) - 1)
+    return f'{palabra}-{secrets.randbelow(9 * 10 ** (cifras - 1)) + 10 ** (cifras - 1)}'
 
 
 def problema(texto, nombre=''):
