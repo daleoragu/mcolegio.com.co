@@ -1,4 +1,4 @@
-"""Los espacios de Mi Salón Virtual: Inicio, Sala de Profesores, Mi Espacio, Mis Estudiantes y Planeación.
+"""Los espacios de Mi Salón Virtual: Inicio, Sala de Profesores, Mi Espacio, Mis Estudiantes, Planeación y Evaluaciones.
 
 Cada página de la plataforma pertenece a uno de ellos; el menú de arriba (y la barra de abajo en el celular)
 marca el espacio y, debajo, salen sus secciones como pestañas."""
@@ -11,6 +11,7 @@ ESPACIOS = [
     ('espacio', 'Mi Espacio', 'fa-folder-open', 'salon_digital:mi_espacio'),
     ('estudiantes', 'Mis Estudiantes', 'fa-users', 'aula:inicio'),
     ('planeacion', 'Planeación', 'fa-wand-magic-sparkles', 'materiales:lista'),
+    ('evaluaciones', 'Evaluaciones', 'fa-clipboard-check', 'puntoexacto:lista'),
 ]
 
 SECCIONES = {
@@ -24,15 +25,17 @@ SECCIONES = {
                 ('Guardados', 'fa-bookmark', '/chat/colegas/muro/?ver=guardados', 'guardados'),
                 ('Mi cuenta y plan', 'fa-gear', 'salon_digital:mi_cuenta', 'cuenta')],
     'estudiantes': [('Mis clases', 'fa-chalkboard-user', 'aula:inicio', 'clases'),
-                    ('Grupos, PIN y tarjetas QR', 'fa-id-card', 'salon_digital:grupos', 'grupos'),
-                    ('Escanear exámenes y notas (PuntoExacto)', 'fa-camera', 'puntoexacto:lista', 'examenes')],
+                    ('Grupos, PIN y tarjetas QR', 'fa-id-card', 'salon_digital:grupos', 'grupos')],
     'planeacion': [('Mis materiales', 'fa-file-lines', 'materiales:lista', 'materiales'),
                    ('Mis juegos', 'fa-gamepad', 'materiales:juegos', 'juegos'),
                    ('Rúbricas', 'fa-list-check', 'aula:instrumentos', 'rubricas'),
                    ('Banco de preguntas', 'fa-box-archive', 'aula:banco', 'banco'),
-                   ('Exámenes PuntoExacto', 'fa-barcode', 'puntoexacto:lista', 'examenes'),
                    ('Mi escala', 'fa-scale-balanced', 'aula:escala', 'escala'),
                    ('Compartido conmigo', 'fa-inbox', 'aula:compartidos', 'compartidos')],
+    'evaluaciones': [('Exámenes PuntoExacto', 'fa-barcode', 'puntoexacto:lista', 'examenes'),
+                     ('Nuevo examen', 'fa-plus', 'puntoexacto:crear', 'nuevo'),
+                     ('Unir exámenes', 'fa-layer-group', 'puntoexacto:unidas', 'unidas'),
+                     ('Archivados', 'fa-box-archive', '/puntoexacto/?archivados=1', 'archivados')],
 }
 
 _PLANEACION_AULA = {'instrumentos': 'rubricas', 'instrumento': 'rubricas', 'instrumento_accion': 'rubricas',
@@ -73,7 +76,13 @@ def ubicar(request):
             return 'planeacion', 'juegos'
         return 'planeacion', 'materiales'
     if app == 'puntoexacto':
-        return 'planeacion', 'examenes'
+        if nombre == 'crear':
+            return 'evaluaciones', 'nuevo'
+        if nombre and nombre.startswith('unid'):
+            return 'evaluaciones', 'unidas'
+        if nombre == 'lista' and request.GET.get('archivados') == '1':
+            return 'evaluaciones', 'archivados'
+        return 'evaluaciones', 'examenes'
     if app == 'aula':
         if nombre and nombre.startswith('evento'):
             return 'sala', 'eventos'

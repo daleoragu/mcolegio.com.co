@@ -124,15 +124,16 @@ GUIAS = {
     },
     'salon_digital:inicio': {
         'titulo': 'Mi Salón Virtual',
-        'resumen': 'Su inicio: desde aquí llega a todo. Está organizado en espacios: Sala de Profesores, Mi Espacio, Mis Estudiantes y Planeación.',
+        'resumen': 'Su inicio: desde aquí llega a todo. Está organizado en espacios: Sala de Profesores, Mi Espacio, Mis Estudiantes, Planeación y Evaluaciones.',
         'pasos': [
             P('Bienvenida', 'Este es su inicio. Siempre puede volver aquí desde el logo.', c='Hola, Profe'),
             P('Para hoy', 'Sus notas rápidas del día.', c='Para hoy'),
             P('Tableros', 'Su pizarra digital para la clase: escriba, pegue imágenes y compártala con los estudiantes.', c='Mis tableros para la clase'),
             P('Sala de Profesores', 'La comunidad de docentes: recursos, preguntas, eventos y colegas.', c='Sala de Profesores', s='h2'),
             P('Mi Espacio de Profe', 'Su portafolio público y lo que ha publicado o guardado.', c='Mi Espacio de Profe'),
-            P('Mis Estudiantes', 'Sus grupos, los PIN y QR de ingreso, y PuntoExacto.', c='Mis Estudiantes'),
+            P('Mis Estudiantes', 'Sus grupos y los PIN y QR de ingreso.', c='Mis Estudiantes'),
             P('Planeación', 'Donde crea guías, rúbricas, evaluaciones y juegos, o importa material.', c='Planeación', s='h2'),
+            P('Evaluaciones', 'Sus exámenes PuntoExacto: hojas de respuestas, calificar con la cámara y resultados.', c='Evaluaciones', s='h2'),
             P('Mis clases activas', 'Entre a cada grupo para ver su muro, material, tareas, juegos y notas.', c='Mis clases activas'),
             P('Crear grupo', 'Cree un grupo nuevo y comparta el PIN o QR para que entren los estudiantes.', c='Crear grupo'),
         ],

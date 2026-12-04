@@ -59,7 +59,7 @@ footer.pie{color:var(--tenue);font-size:.86rem;padding:28px 0;border-top:1px sol
 .esp-abajo{display:none}
 @media (max-width:991.98px){
   .esp-abajo{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:1030;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(15,23,42,.06)}
-  .esp-abajo a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.68rem;font-weight:600;color:#64748b;text-decoration:none;padding:4px 0;border-radius:12px}
+  .esp-abajo a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.64rem;font-weight:600;color:#64748b;text-decoration:none;padding:4px 1px;border-radius:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
   .esp-abajo a i{font-size:1.15rem}
   .esp-abajo a.on{color:var(--indigo);background:var(--lila)}
   body.con-abajo{padding-bottom:78px}
@@ -121,7 +121,7 @@ footer.pie{color:var(--tenue);font-size:.86rem;padding:28px 0;border-top:1px sol
 </nav>
 {% if espacios_menu %}
 <nav class="esp-abajo" aria-label="Espacios">
-  {% for e in espacios_menu %}<a href="{{ e.url }}" class="{% if e.on %}on{% endif %}"><i class="fas {{ e.icono }}"></i>{% if e.id == 'sala' %}Sala{% elif e.id == 'espacio' %}Mi Espacio{% elif e.id == 'estudiantes' %}Estudiantes{% else %}{{ e.nombre }}{% endif %}</a>{% endfor %}
+  {% for e in espacios_menu %}<a href="{{ e.url }}" class="{% if e.on %}on{% endif %}"><i class="fas {{ e.icono }}"></i>{% if e.id == 'sala' %}Sala{% elif e.id == 'espacio' %}Espacio{% elif e.id == 'estudiantes' %}Estudiantes{% else %}{{ e.nombre }}{% endif %}</a>{% endfor %}
 </nav>{% endif %}
 
 <main class="container pb-4">
