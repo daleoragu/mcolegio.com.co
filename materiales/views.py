@@ -629,7 +629,11 @@ def guardar(request, a, pk):
     doc.save()
     fuera = [p for b in doc.contenido['bloques'] if b.get('modo') in ('sopa', 'crucigrama') for p in b.get('fuera') or []]
     aviso = f'No cupieron en la cuadrícula: {", ".join(fuera[:8])}' if fuera else ''
-    return JsonResponse({'ok': True, 'guardado': doc.actualizado.isoformat(), 'aviso': aviso, 'version': doc.version})
+    respuesta = {'ok': True, 'guardado': doc.actualizado.isoformat(), 'aviso': aviso, 'version': doc.version}
+    if doc.examen_id:           # el documento es un examen de PuntoExacto: la clave sale de las respuestas marcadas
+        from . import puntoexacto as pe
+        respuesta['clave'] = pe.clave_al_guardar(doc)
+    return JsonResponse(respuesta)
 
 
 # ---------------------------------------------------------------------------

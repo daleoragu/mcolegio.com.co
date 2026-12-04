@@ -420,6 +420,7 @@
             }
             if (j.ok || !j.conflicto) borrador(null);       // ya está en el servidor (o el servidor lo rechazó por otra razón)
             if (j.ok) { sucio = false; cuerpo.version = CFG.version; copiaGuardada(cuerpo); }
+            if (j.clave) window.dispatchEvent(new CustomEvent('mm-clave', { detail: j.clave }));   // examen de PuntoExacto
             sinRed = false;
             estado(j.ok ? (j.aviso ? 'Todo guardado · ' + j.aviso : 'Todo guardado') : (j.error || 'No se pudo guardar'), !j.ok || !!j.aviso);
         }).catch(function () {
