@@ -90,7 +90,7 @@
                     <td class="pe-num">{{ e.n_hojas }}</td>
                     <td class="text-end">
                         <a href="{% url 'puntoexacto:clave' examen_id=e.id %}" class="btn btn-sm btn-outline-primary">Clave</a>
-                        <a href="{% url 'puntoexacto:cuadernillo' examen_id=e.id %}" class="btn btn-sm btn-outline-primary" title="Escribir el examen y sacarlo en Word o PDF"><i class="fas fa-pen-nib"></i></a>
+                        <a href="{% url 'puntoexacto:escribir' examen_id=e.id %}" class="btn btn-sm btn-outline-primary" title="Escribir el examen en el editor completo: la clave se pone sola"><i class="fas fa-pen-nib"></i></a>
                         <a href="{% url 'puntoexacto:hojas' examen_id=e.id %}" class="btn btn-sm btn-outline-secondary">Hojas</a>
                         <a href="{% url 'puntoexacto:escanear' examen_id=e.id %}" class="btn btn-sm btn-outline-success">Cámara</a>
                         <a href="{% url 'puntoexacto:resultados' examen_id=e.id %}" class="btn btn-sm btn-outline-secondary">Revisar</a>

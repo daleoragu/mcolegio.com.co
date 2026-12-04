@@ -83,6 +83,15 @@
     {% endif %}
 </div>
 
+{% if en_editor %}
+<div class="pe-aviso"><strong>Este examen ya se escribe en el editor completo</strong> y su clave sale de allá. Esta página
+    solo sirve para sacar el cuadernillo sencillo de antes (por forma o con el nombre de cada estudiante); sus cambios no se guardan.
+    <a href="{% url 'puntoexacto:escribir' examen_id=examen.id %}" class="btn btn-sm btn-primary ms-2"><i class="fas fa-pen-nib me-1"></i>Abrir el editor completo</a></div>
+{% else %}
+<div class="pe-aviso"><strong>Nuevo:</strong> escriba el examen en el editor completo de materiales, con ecuaciones, gráficas,
+    tablas, imágenes, banco de preguntas e IA. La respuesta que marque en cada pregunta queda como clave.
+    <a href="{% url 'puntoexacto:escribir' examen_id=examen.id %}" class="btn btn-sm btn-primary ms-2"><i class="fas fa-pen-nib me-1"></i>Pasar al editor completo</a></div>
+{% endif %}
 {% if tiene_bloques %}<div class="pe-aviso">Este examen tiene bloques: el número de preguntas y la respuesta correcta los pone el cuadernillo; los bloques, puntos y temas se siguen manejando en «Clave».</div>{% endif %}
 
 <div id="cu-items"></div>

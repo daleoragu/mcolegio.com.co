@@ -21,7 +21,7 @@ class Espacios(TestCase):
     def test_inicio_con_los_cuatro_espacios(self):
         r = self.client.get('/salon_digital/inicio/')
         self.assertContains(r, 'Hola, Profe David')
-        for nombre in ('Sala de Profesores', 'Mi Espacio de Profe', 'Mis Estudiantes', 'Planeación', 'Mis clases activas',
+        for nombre in ('Sala de Profesores', 'Mi Espacio de Profe', 'Mis Estudiantes', 'Planeación', 'Evaluaciones', 'Mis clases activas',
                        'Actividad de la comunidad', '7-01 Matemáticas'):
             self.assertContains(r, nombre)
         self.assertContains(r, 'class="esp-abajo"')                 # barra de abajo en el celular
@@ -43,7 +43,7 @@ class Espacios(TestCase):
                  ('/salon_digital/panel/', 'Mi Espacio'), ('/chat/colegas/muro/?ver=guardados', 'Mi Espacio'),
                  ('/aula/', 'Mis Estudiantes'), ('/salon_digital/grupos/', 'Mis Estudiantes'),
                  ('/materiales/', 'Planeación'), ('/aula/instrumentos/', 'Planeación'), ('/aula/banco/', 'Planeación'),
-                 ('/puntoexacto/', 'Planeación')]
+                 ('/puntoexacto/', 'Evaluaciones'), ('/puntoexacto/nuevo/', 'Evaluaciones')]
         for url, espacio in casos:
             r = self.client.get(url)
             self.assertEqual(r.status_code, 200, url)

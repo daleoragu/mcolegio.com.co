@@ -62,6 +62,25 @@
     <button type="button" class="btn btn-sm btn-outline-primary" id="mm-equipo-abrir"><i class="fas fa-user-plus me-1"></i>Equipo <span class="badge text-bg-primary" id="mm-equipo-n">{{ doc.colaboradores.count|default:'' }}</span></button>
     <span class="mm-estado ms-auto" id="mm-estado">{% if solo_ver %}Solo lectura{% else %}Todo guardado{% endif %}</span>
 </div>
+{% if examen %}
+<div class="mm-tarjeta py-2 d-flex flex-wrap align-items-center gap-2" id="mm-examen" style="border-left:4px solid #0b6b4a">
+  <i class="fas fa-camera text-success"></i>
+  <div class="flex-grow-1 small"><b>Examen PuntoExacto · {{ examen.titulo }}</b><br>
+    La respuesta que marque en cada pregunta es la clave: se actualiza sola al guardar.
+    <span id="mm-clave-estado" class="fw-semibold text-success">{{ examen.numero_preguntas }} pregunta{{ examen.numero_preguntas|pluralize }} en la clave.</span></div>
+  <a class="btn btn-sm btn-outline-secondary" href="{% url 'puntoexacto:clave' examen.pk %}">Clave y puntajes</a>
+  <a class="btn btn-sm btn-outline-primary" href="{% url 'puntoexacto:hojas' examen.pk %}">Hojas</a>
+  <a class="btn btn-sm btn-success" href="{% url 'puntoexacto:escanear' examen.pk %}">Calificar con la cámara</a>
+  <a class="btn btn-sm btn-outline-secondary" href="{% url 'puntoexacto:resultados' examen.pk %}">Resultados</a>
+</div>
+<script>
+window.addEventListener('mm-clave', function (e) {
+  var el = document.getElementById('mm-clave-estado'), c = e.detail || {};
+  el.className = 'fw-semibold ' + (c.ok ? 'text-success' : 'text-danger');
+  el.textContent = c.ok ? (c.n + (c.n === 1 ? ' pregunta' : ' preguntas') + ' en la clave' + (c.cambio ? ' · actualizada.' : '.')) : c.error;
+});
+</script>
+{% endif %}
 <div class="alert alert-warning py-2 small d-flex align-items-center gap-2" id="mm-conflicto" hidden><i class="fas fa-triangle-exclamation"></i>
   <span class="flex-grow-1" id="mm-conflicto-texto"></span><button type="button" class="btn btn-sm btn-warning" onclick="location.reload()">Recargar</button></div>
 {% if solo_ver %}<div class="alert alert-info py-2 small"><i class="fas fa-eye me-1"></i>{{ dueno_nombre }} le compartió este material para verlo. Puede descargarlo, duplicarlo para tener su propia copia o publicarlo en sus aulas.</div>{% endif %}

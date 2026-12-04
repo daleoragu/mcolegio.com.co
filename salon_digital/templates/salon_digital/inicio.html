@@ -12,6 +12,7 @@
 .ini-esp.esp{background:linear-gradient(135deg,#ecfdf5 0%,#e0f2fe 100%)} .ini-esp.esp .ic{background:#10b981}
 .ini-esp.est{background:linear-gradient(135deg,#eff6ff 0%,#e0e7ff 100%)} .ini-esp.est .ic{background:#2563eb}
 .ini-esp.pla{background:linear-gradient(135deg,#fff7ed 0%,#e0f7f4 100%)} .ini-esp.pla .ic{background:#fde4c4;color:#b45309}
+.ini-esp.eva{background:linear-gradient(135deg,#fdf2f8 0%,#eef2ff 100%)} .ini-esp.eva .ic{background:#db2777}
 .ini-chip{display:inline-block;border-radius:999px;padding:3px 11px;font-size:.82rem;font-weight:600;margin:0 4px 6px 0;text-decoration:none}
 .ini-chip.mor{background:rgba(91,95,199,.14);color:#3730a3} .ini-chip.verde{background:rgba(16,185,129,.16);color:#047857}
 .ini-chip.azul{background:rgba(37,99,235,.12);color:#1d4ed8} .ini-chip.azul.on{background:#2563eb;color:#fff}
@@ -111,7 +112,6 @@
           {% for g in grupos|slice:":4" %}<a class="ini-chip azul {% if forloop.first %}on{% endif %}" href="{% url 'aula:por_grupo' g.pk %}">{{ g.nombre }}</a>{% endfor %}
           {% if not grupos %}<a class="ini-chip azul on" href="{% url 'salon_digital:nuevo_grupo' %}">+ Crear mi primer grupo</a>{% endif %}
           <a class="ini-chip azul" href="{% url 'salon_digital:grupos' %}">Grupos, PIN y QR</a>
-          <a class="ini-chip azul" href="{% url 'puntoexacto:lista' %}">PuntoExacto</a>
         </div>
       </div>
     </div>
@@ -125,6 +125,17 @@
           <span class="ini-chip teal">Importar material</span>
           <span class="ini-chip ambar">Banco de preguntas</span>
           {% if n_materiales %}<span class="ini-chip teal">{{ n_materiales }} material{{ n_materiales|pluralize:"es" }}</span>{% endif %}
+        </div>
+      </a>
+    </div>
+    <div class="col-12">
+      <a class="ini-esp eva" href="{% url 'puntoexacto:lista' %}">
+        <span class="ic"><i class="fas fa-clipboard-check"></i></span>
+        <div>
+          <h2>Evaluaciones</h2>
+          <span class="ini-chip azul">Exámenes PuntoExacto</span>
+          <span class="ini-chip azul">Calificar con la cámara</span>
+          <span class="ini-chip azul">Resultados e informes</span>
         </div>
       </a>
     </div>

@@ -2341,13 +2341,37 @@ def cuadernillo(request, examen_id):
     from .models import Cuadernillo
     examen = _examen_o_404(request, examen_id)
     obj = Cuadernillo.objects.filter(examen=examen).first()
+    en_editor = examen.materiales.exists()
     contenido = cmod.limpiar(obj.contenido) if obj else cmod.vacio(examen)
     return render(request, 'puntoexacto/cuadernillo.html', {
         'examen': examen, 'contenido': contenido, 'nube': _nube_config(request),
         'con_formas': examen.formas.exists(), 'letras_formas': ['A'] + [f.letra for f in examen.formas.all()],
         'con_hojas': examen.hojas.filter(estudiante__isnull=False).exists(),
         'tiene_bloques': examen.bloques.exists(), 'guardado': obj.actualizado if obj else None,
+        'en_editor': en_editor,
     })
+
+
+@login_required
+def escribir(request, examen_id):
+    """El examen se escribe en el editor completo de materiales (ecuaciones, gráficas, tablas, imágenes, banco,
+    IA…). La respuesta que se marca en cada pregunta es la clave: se actualiza sola al guardar."""
+    from materiales.models import Documento
+    from materiales.puntoexacto import documento_para_examen
+    from materiales.views import Acceso
+    examen = _examen_o_404(request, examen_id)
+    if not Acceso(request).ok:
+        messages.warning(request, 'El editor de materiales es para los docentes.')
+        return redirect('puntoexacto:clave', examen_id=examen.id)
+    colegio = getattr(request, 'colegio', None)
+    doc = (Documento.objects.filter(examen=examen, propietario=request.user, colegio=colegio).order_by('-actualizado').first())
+    if doc is None:
+        doc, sin_pasar = documento_para_examen(examen, request.user, colegio)
+        messages.success(request, f'Escriba aquí el examen «{examen.titulo}». La respuesta que marque en cada pregunta es la '
+                                  'clave de PuntoExacto: se actualiza sola cada vez que se guarda.'
+                         + (f' Las {sin_pasar} imágenes del cuadernillo anterior siguen en su nube: vuelva a ponerlas aquí.'
+                            if sin_pasar else ''))
+    return redirect('materiales:editor', pk=doc.pk)
 
 
 @login_required
@@ -2358,6 +2382,9 @@ def cuadernillo_guardar(request, examen_id):
     if request.method != 'POST':
         return JsonResponse({'ok': False, 'error': 'Use POST.'}, status=405)
     examen = _examen_o_404(request, examen_id)
+    if examen.materiales.exists():
+        return JsonResponse({'ok': False, 'error': 'Este examen ya se escribe en el editor completo y su clave sale de allá. '
+                                                   'Los cambios de esta página no se guardan.'}, status=409)
     try:
         datos = json.loads(request.body.decode('utf-8') or '{}')
     except (ValueError, UnicodeDecodeError):

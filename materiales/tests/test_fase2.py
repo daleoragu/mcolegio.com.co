@@ -1,4 +1,5 @@
 """Fase 2: tipos de pregunta, cuadernillo con PuntoExacto y fichas que se resuelven en el aula."""
+from datetime import date
 import io
 import json
 import shutil
@@ -138,6 +139,64 @@ class Cuadernillo(ColegioDePrueba):
         r = profe.post(f'/materiales/{doc.pk}/accion/', {'accion': 'puntoexacto'}, follow=True)
         self.assertContains(r, 'no va en la hoja de burbujas')
         self.assertEqual(ex.preguntas.count(), 4)
+
+
+    def test_escribir_el_examen_en_el_editor_completo(self):
+        """Desde PuntoExacto el examen se escribe en el editor de materiales y la clave se pone sola al guardar."""
+        from puntoexacto.models import Cuadernillo as CuadernilloPE, Examen, Pregunta
+        ex = Examen.objects.create(colegio=self.a, docente=self.docente, asignacion=self.asig, titulo='Fracciones', fecha=date(2026, 5, 4),
+                                   numero_preguntas=3, numero_opciones=4)
+        for n, letra in ((1, 'B'), (2, 'D'), (3, '')):
+            Pregunta.objects.create(examen=ex, numero=n, correcta=letra)
+        profe = self.cliente(self.u_docente)
+        r = profe.get(f'/puntoexacto/{ex.pk}/escribir/')
+        doc = Documento.objects.get(examen=ex)
+        self.assertRedirects(r, f'/materiales/{doc.pk}/', fetch_redirect_response=False)
+        preguntas = [b for b in doc.contenido['bloques'] if b['tipo'] == 'pregunta']
+        self.assertEqual([(len(b['opciones']), b['correcta']) for b in preguntas], [(4, 1), (4, 3), (4, None)])
+        # Abrir otra vez no crea otro documento; el editor muestra el examen
+        profe.get(f'/puntoexacto/{ex.pk}/escribir/')
+        self.assertEqual(Documento.objects.filter(examen=ex).count(), 1)
+        self.assertContains(profe.get(f'/materiales/{doc.pk}/'), 'Examen PuntoExacto · Fracciones')
+
+        def guardar(bloques):
+            r = profe.post(f'/materiales/{doc.pk}/guardar/', json.dumps({'titulo': 'Fracciones', 'contenido': {'bloques': bloques}}),
+                           content_type='application/json')
+            return r.json()['clave']
+
+        # Falta marcar la 3: la clave no cambia y se dice por qué
+        j = guardar(preguntas)
+        self.assertFalse(j['ok'])
+        self.assertIn('la 3 no tiene marcada la respuesta correcta', j['error'])
+        # Marca la 3, cambia la 1 y agrega una cuarta con tres opciones
+        preguntas[0]['correcta'], preguntas[2]['correcta'] = 0, 2
+        preguntas.append({'id': 'q4', 'tipo': 'pregunta', 'modo': 'unica', 'enunciado': '¿1/2 + 1/2?', 'opciones': ['1', '2', '1/4'], 'correcta': 0})
+        j = guardar(preguntas)
+        self.assertEqual((j['ok'], j['n'], j.get('cambio')), (True, 4, True))
+        ex.refresh_from_db()
+        self.assertEqual(ex.numero_preguntas, 4)
+        self.assertEqual([(p.correcta, p.numero_opciones) for p in ex.preguntas.order_by('numero')],
+                         [('A', None), ('D', None), ('C', None), ('A', 3)])
+        # Guardar sin cambios no vuelve a calificar
+        self.assertNotIn('cambio', guardar(preguntas))
+        # El cuadernillo sencillo de antes ya no cambia la clave
+        r = profe.post(f'/puntoexacto/{ex.pk}/cuadernillo/guardar/', json.dumps({'contenido': {}}), content_type='application/json')
+        self.assertEqual(r.status_code, 409)
+        self.assertFalse(CuadernilloPE.objects.filter(examen=ex).exists())
+
+    def test_el_cuadernillo_sencillo_pasa_al_editor(self):
+        from puntoexacto.models import Cuadernillo as CuadernilloPE, Examen
+        ex = Examen.objects.create(colegio=self.a, docente=self.docente, asignacion=self.asig, titulo='Lectura', fecha=date(2026, 5, 4),
+                                   numero_preguntas=1, numero_opciones=4)
+        CuadernilloPE.objects.create(examen=ex, contenido={'instrucciones': 'Lea con calma.', 'items': [
+            {'id': 't1', 'tipo': 'texto', 'texto': 'Había una vez\nun gato.'},
+            {'id': 'p1', 'tipo': 'pregunta', 'enunciado': '¿Quién?', 'correcta': 'C',
+             'opciones': [{'texto': 'Un perro'}, {'texto': 'Un loro'}, {'texto': 'Un gato'}, {'texto': ''}]}]})
+        self.cliente(self.u_docente).get(f'/puntoexacto/{ex.pk}/escribir/')
+        b = Documento.objects.get(examen=ex).contenido['bloques']
+        self.assertEqual([x['tipo'] for x in b], ['recuadro', 'texto', 'pregunta'])
+        self.assertIn('un gato', b[1]['html'])
+        self.assertEqual((b[2]['opciones'], b[2]['correcta']), (['Un perro', 'Un loro', 'Un gato', 'Opción D'], 2))
 
 
 @override_settings(MEDIA_ROOT=MEDIA)

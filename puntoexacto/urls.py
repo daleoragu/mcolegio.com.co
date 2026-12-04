@@ -19,6 +19,7 @@ urlpatterns = [
     path('<int:examen_id>/bloques/', views.bloques, name='bloques'),
     path('<int:examen_id>/bloques/vista-previa/', views.vista_previa_bloques,
          name='vista_previa_bloques'),
+    path('<int:examen_id>/escribir/', views.escribir, name='escribir'),
     path('<int:examen_id>/cuadernillo/', views.cuadernillo, name='cuadernillo'),
     path('<int:examen_id>/cuadernillo/guardar/', views.cuadernillo_guardar, name='cuadernillo_guardar'),
     path('<int:examen_id>/cuadernillo/generar/', views.cuadernillo_generar, name='cuadernillo_generar'),
