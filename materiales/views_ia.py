@@ -69,6 +69,33 @@ def _ejecutar(request, a, accion, datos, contexto, detalle=''):
     return resultado, None
 
 
+def _foto_limpia(crudo):
+    """La foto para «Mi personaje»: se vuelve a guardar como JPEG pequeño (sin datos de ubicación ni del celular)
+    y solo se manda a la IA; no se guarda en la plataforma. Devuelve (tipo, base64) o None."""
+    import base64
+    import io
+
+    from PIL import Image as PILImage
+    from PIL import ImageOps
+    crudo = str(crudo or '')
+    if not crudo.startswith(('data:image/jpeg;base64,', 'data:image/png;base64,')) or len(crudo) > 8 * 1024 * 1024:
+        return None
+    try:
+        datos = base64.b64decode(crudo.split(',', 1)[1], validate=True)
+        im = PILImage.open(io.BytesIO(datos))
+        im.verify()
+        im = ImageOps.exif_transpose(PILImage.open(io.BytesIO(datos)))
+        if im.format not in (None, 'JPEG', 'PNG') or min(im.size) < 64:
+            return None
+        im = im.convert('RGB')
+        im.thumbnail((768, 768))
+        salida = io.BytesIO()
+        im.save(salida, 'JPEG', quality=85)
+    except Exception:
+        return None
+    return 'image/jpeg', base64.b64encode(salida.getvalue()).decode()
+
+
 # ---------------------------------------------------------------------------
 # Acciones del editor
 # ---------------------------------------------------------------------------
@@ -91,6 +118,11 @@ def accion(request, a, accion):
             return JsonResponse({'ok': False, 'error': 'El documento está vacío.'}, status=400)
         if accion == 'llenar' and not ia._tablas_para_llenar(contexto['documento']):
             return JsonResponse({'ok': False, 'error': 'No hay celdas vacías para llenar (las tablas privadas no se envían a la IA).'}, status=400)
+    if accion == 'personaje':
+        foto = _foto_limpia(datos.pop('foto', None))
+        if foto is None:
+            return JsonResponse({'ok': False, 'error': 'Escoja una foto (JPG o PNG) en la que se le vea la cara.'}, status=400)
+        contexto['foto'] = foto
     if accion == 'rubrica':
         from aula import logica
         contexto['niveles'] = logica.niveles_sugeridos(a.colegio, request.user)

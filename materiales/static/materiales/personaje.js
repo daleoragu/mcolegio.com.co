@@ -401,7 +401,19 @@
         var R = OPC.rasgos || {}, S = OPC.escena || {};
         var vista = el('div', { class: 'mmp-vista' }, [el('img', { id: 'mmp-img', alt: 'Vista previa de su personaje' })]);
         // Pestaña 1: cómo se ve
+        var archivo = el('input', { type: 'file', accept: 'image/jpeg,image/png', class: 'd-none', id: 'mmp-foto' });
+        archivo.addEventListener('change', function () { if (archivo.files[0]) desdeFoto(archivo.files[0]); archivo.value = ''; });
+        var foto = CFG.ia ? el('div', { class: 'mmp-foto' }, [
+            el('button', { type: 'button', class: 'btn btn-sm btn-success', id: 'mmp-foto-btn', html: '<i class="fas fa-camera me-1"></i>Parecerse a mi foto',
+                onclick: function () { archivo.click(); } }),
+            archivo,
+            el('div', { class: 'small' }, [
+                el('div', { text: 'Suba una foto suya, de frente: la IA escoge el tono de piel, el peinado, las gafas y la barba que más se le parecen. Luego usted ajusta lo que quiera.' }),
+                el('div', { class: 'text-muted', html: '<i class="fas fa-lock me-1"></i>La foto no se guarda: solo se usa para escoger. Use solo su propia foto, nunca la de un estudiante. Cuesta 1 crédito de IA.' })]),
+            el('div', { class: 'small fw-bold', id: 'mmp-foto-estado', role: 'status' })
+        ]) : null;
         var look = el('div', { class: 'mmp-panel', 'data-panel': 'look' }, [
+            foto,
             grupoColor('piel', OPC.pieles || []),
             grupoOpciones('Cabello', R.cabello || [], 'look', 'cabello'), grupoColor('c_pelo', PALETA),
             grupoOpciones('Ojos', R.ojos || [], 'look', 'ojos'), grupoColor('c_ojos', ['#5b3a1e', '#2b1a0e', '#1d4ed8', '#15803d', '#6b7280']),
@@ -478,6 +490,36 @@
         modal.querySelectorAll('[data-panel]').forEach(function (pn) { pn.classList.toggle('d-none', pn.getAttribute('data-panel') !== est.tab); });
         modal.querySelectorAll('[data-tab]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === est.tab); });
     }
+    // La foto se achica aquí (máx. 1024 px) antes de enviarla; el servidor la limpia y solo la muestra a la IA
+    function achicar(file) {
+        return new Promise(function (ok, mal) {
+            var url = URL.createObjectURL(file), im = new Image();
+            im.onload = function () {
+                var k = Math.min(1, 1024 / Math.max(im.width, im.height)), cv = document.createElement('canvas');
+                cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+                cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+                URL.revokeObjectURL(url); ok(cv.toDataURL('image/jpeg', 0.88));
+            };
+            im.onerror = function () { URL.revokeObjectURL(url); mal(new Error('No se pudo abrir esa foto. Use una JPG o PNG.')); };
+            im.src = url;
+        });
+    }
+    function desdeFoto(file) {
+        var btn = modal.querySelector('#mmp-foto-btn'), out = modal.querySelector('#mmp-foto-estado');
+        btn.disabled = true; out.className = 'small fw-bold'; out.textContent = 'Mirando su foto…';
+        achicar(file).then(function (dato) {
+            return fetch(CFG.ia, { method: 'POST', credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json', 'X-CSRFToken': (window.MM || {}).csrf },
+                body: JSON.stringify({ foto: dato }) });
+        }).then(function (r) { return r.json(); }).then(function (j) {
+            if (!j.ok) throw new Error(j.error || 'No se pudo leer la foto.');
+            Object.assign(est.look, j.look);
+            pintar();
+            out.className = 'small fw-bold text-success';
+            out.textContent = '¡Listo! Así se parece más a usted. Revise y cambie lo que quiera.';
+        }).catch(function (e) { out.className = 'small fw-bold text-danger'; out.textContent = e.message || 'No se pudo leer la foto.'; })
+          .then(function () { btn.disabled = false; });
+    }
     function guardar() {
         var btn = modal.querySelector('#mmp-listo'), err = modal.querySelector('#mmp-error');
         btn.disabled = true; err.textContent = '';
@@ -503,6 +545,7 @@
                 tab: tieneLook ? 'escena' : 'look' };      // la primera vez empieza por armar su personaje
         modal.querySelector('#mmp-texto').value = est.escena.texto || '';
         modal.querySelector('#mmp-error').textContent = '';
+        var fe = modal.querySelector('#mmp-foto-estado'); if (fe) fe.textContent = '';
         pintar();
         if (window.bootstrap) bootstrap.Modal.getOrCreateInstance(modal).show();
     }

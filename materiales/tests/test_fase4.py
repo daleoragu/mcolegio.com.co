@@ -202,6 +202,41 @@ class CreditosYAsistente(ColegioDePrueba):
         # Mis créditos muestra el historial
         self.assertContains(profe.get('/materiales/creditos/'), 'Borrador de guía')
 
+    def test_personaje_desde_una_foto(self):
+        import base64
+        import io
+
+        from PIL import Image as PILImage
+        profe = self.cliente(self.u_docente)
+        buf = io.BytesIO()
+        PILImage.new('RGB', (1600, 1200), (200, 150, 120)).save(buf, 'JPEG')
+        foto = 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
+        rasgos = {'piel': '#8a5530', 'cabello': 'afro', 'c_pelo': '#111827', 'gafas': 'redondas', 'c_gafas': '#1f2937',
+                  'barba': 'candado', 'ojos': 'puntos', 'cejas': 'gruesas', 'c_ojos': 'javascript:', 'ropa': 'bata'}
+        with mock.patch.dict(os.environ, IA_LISTA), mock.patch('materiales.ia._llamar_api', return_value=respuesta_ia(rasgos)) as api:
+            j = self._ia(profe, 'personaje', {'foto': foto}).json()
+        self.assertTrue(j['ok'], j)
+        self.assertEqual((j['look']['cabello'], j['look']['piel'], j['look']['barba']), ('afro', '#8a5530', 'candado'))
+        self.assertEqual(j['look']['c_ojos'], '#5b3a1e')               # lo que no es un color no pasa
+        self.assertNotIn('ropa', j['look'])                             # la foto solo decide los rasgos de la cara
+        # A la IA llega la foto achicada como JPEG (sin los datos del celular), y no se guarda en la plataforma
+        partes = api.call_args[0][1]
+        self.assertEqual(partes[0]['source']['media_type'], 'image/jpeg')
+        enviada = PILImage.open(io.BytesIO(base64.b64decode(partes[0]['source']['data'])))
+        self.assertLessEqual(max(enviada.size), 768)
+        self.assertFalse(Imagen.objects.filter(propietario=self.u_docente).exists())
+        self.assertEqual(MovimientoIA.objects.get(accion='personaje').creditos, 1)
+        # Sin cara (o un niño): no se cobra
+        with mock.patch.dict(os.environ, IA_LISTA), mock.patch('materiales.ia._llamar_api', return_value=respuesta_ia({'rechazo': 'sin_rostro'})):
+            r = self._ia(profe, 'personaje', {'foto': foto})
+        self.assertEqual(r.status_code, 422)
+        self.assertIn('cara', r.json()['error'])
+        self.assertTrue(MovimientoIA.objects.filter(accion='personaje', devuelto=True).exists())
+        # Lo que no es una foto ni se envía ni se cobra
+        with mock.patch.dict(os.environ, IA_LISTA), mock.patch('materiales.ia._llamar_api') as api:
+            self.assertEqual(self._ia(profe, 'personaje', {'foto': 'data:image/png;base64,AAAA'}).status_code, 400)
+        api.assert_not_called()
+
     def test_retroalimentacion_en_la_ficha(self):
         ana = self.estudiantes[0]
         profe = self.cliente(self.u_docente)
