@@ -117,6 +117,8 @@ class Imagen(models.Model):
     peso = models.PositiveIntegerField(default=0, help_text='Bytes, para la nube del docente.')
     grafica = models.JSONField(null=True, blank=True, help_text='Si la hizo el graficador: su descripción, para volver a editarla.')
     dibujo = models.JSONField(null=True, blank=True, help_text='Si se dibujó a mano alzada: los trazos (y la imagen de fondo), para volver a editarlo.')
+    personaje = models.JSONField(null=True, blank=True,
+                                 help_text='Si es «Mi personaje»: {look, escena} (cómo se ve, pose y globo), para volver a editarlo.')
     recorte = models.JSONField(null=True, blank=True,
                                help_text='Si es un recorte: {origen: id de la imagen original, x, y, w, h (0..1), giro}, para volver a recortar.')
     creada = models.DateTimeField(auto_now_add=True)

@@ -15,6 +15,7 @@ from django.views.decorators.http import require_POST
 
 from . import bloques as B
 from . import exportar, plantillas
+from . import personaje as personaje_mod
 from .areas import AREAS as AREAS_LISTA
 from .areas import NOMBRES as AREAS_NOMBRES
 from .models import Documento, EncabezadoDocente, Imagen
@@ -565,10 +566,14 @@ def editor(request, a, pk):
                 for i in usadas}
     graficas = {i.pk: i.grafica for i in usadas if i.grafica and i.propietario_id == request.user.pk}
     dibujos = {i.pk: i.dibujo for i in usadas if i.dibujo and i.propietario_id == request.user.pk}
+    personajes = {i.pk: i.personaje for i in usadas if i.personaje and i.propietario_id == request.user.pk}
+    enc = EncabezadoDocente.objects.filter(usuario=request.user).first()
     recortes = {i.pk: dict(i.recorte, url_origen=request.build_absolute_uri(f'/materiales/imagen/{i.recorte["origen"]}/'))
                 for i in usadas if i.recorte and i.recorte.get('origen')}
     return render(request, 'materiales/editor.html', {
-        'graficas': graficas, 'recortes': recortes, 'dibujos': dibujos,
+        'graficas': graficas, 'recortes': recortes, 'dibujos': dibujos, 'personajes': personajes,
+        'personaje_opciones': personaje_mod.opciones(),
+        'mi_personaje_json': json.dumps(personaje_mod.limpiar_look((enc.config or {}).get('personaje')) if enc and (enc.config or {}).get('personaje') else None),
         'rol': rol, 'solo_ver': rol == 'ver', 'dueno_nombre': nombre(doc.propietario),
         'base': a.base, 'acceso': a, 'doc': doc, 'contenido': doc.contenido, 'imagenes': imagenes,
         'aulas': a.aulas(), 'nube': _nube(a), 'tipos': Documento.TIPOS, 'nube_docente': _nube_docente(request),
@@ -1104,6 +1109,57 @@ def dibujo_guardar(request, a):
     img.archivo.save('dibujo.png', ContentFile(datos), save=False)
     img.save()
     return JsonResponse({'ok': True, 'id': img.pk, 'dibujo': dibujo, 'nube': _nube(a),
+                         'url': request.build_absolute_uri(f'/materiales/imagen/{img.pk}/') + f'?v={img.peso}'})
+
+
+@require_POST
+@vista
+def personaje_guardar(request, a):
+    """«Mi personaje»: guarda la imagen PNG (con su pose y su globo) en la nube del docente, nueva o la misma si la
+    está editando, y cómo se ve el personaje en «Mi encabezado» para la próxima vez."""
+    import base64
+    from . import personaje as P
+    try:
+        d = json.loads(request.body or b'{}')
+    except ValueError:
+        d = {}
+    crudo = str(d.get('png') or '')
+    if not crudo.startswith('data:image/png;base64,'):
+        return JsonResponse({'ok': False, 'error': 'No llegó la imagen.'}, status=400)
+    try:
+        datos = base64.b64decode(crudo.split(',', 1)[1], validate=True)
+    except (ValueError, IndexError):
+        return JsonResponse({'ok': False, 'error': 'La imagen llegó dañada.'}, status=400)
+    if len(datos) > LIM_DIBUJO:
+        return JsonResponse({'ok': False, 'error': 'La imagen pesa demasiado.'}, status=400)
+    from PIL import Image as PILImage
+    try:
+        im = PILImage.open(io.BytesIO(datos))
+        im.verify()
+        im = PILImage.open(io.BytesIO(datos))
+        if im.format != 'PNG' or im.size[0] > 4000 or im.size[1] > 4000:
+            raise ValueError
+        ancho, alto = im.size
+    except Exception:
+        return JsonResponse({'ok': False, 'error': 'La imagen no es válida.'}, status=400)
+    personaje = {'look': P.limpiar_look(d.get('look')), 'escena': P.limpiar_escena(d.get('escena'))}
+    img = None
+    if d.get('imagen'):
+        img = Imagen.objects.filter(pk=d['imagen'], propietario=request.user, personaje__isnull=False).first()
+    antes = img.peso if img else 0
+    if a.usado() - antes + len(datos) > a.cuota():
+        return JsonResponse({'ok': False, 'error': f'Su nube está llena ({round(a.cuota() / MB)} MB).'}, status=400)
+    if img is None:
+        img = Imagen(propietario=request.user)
+    elif img.archivo:
+        img.archivo.delete(save=False)
+    img.ancho, img.alto, img.peso, img.personaje = ancho, alto, len(datos), personaje
+    img.archivo.save('personaje.png', ContentFile(datos), save=False)
+    img.save()
+    enc, _ = EncabezadoDocente.objects.get_or_create(usuario=request.user)
+    enc.config = dict(enc.config or {}, personaje=personaje['look'])
+    enc.save(update_fields=['config'])
+    return JsonResponse({'ok': True, 'id': img.pk, 'personaje': personaje, 'nube': _nube(a),
                          'url': request.build_absolute_uri(f'/materiales/imagen/{img.pk}/') + f'?v={img.peso}'})
 
 

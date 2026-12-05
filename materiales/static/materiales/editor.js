@@ -10,6 +10,7 @@
     var GRAFICAS = JSON.parse((document.getElementById('mm-graficas') || {}).textContent || '{}');
     var RECORTES = JSON.parse((document.getElementById('mm-recortes') || {}).textContent || '{}');
     var DIBUJOS = JSON.parse((document.getElementById('mm-dibujos') || {}).textContent || '{}');
+    var PERSONAJES = JSON.parse((document.getElementById('mm-personajes') || {}).textContent || '{}');
     var NUBE = JSON.parse(document.getElementById('mm-nube-config').textContent || '{}');
     datos.bloques = datos.bloques || [];
     datos.opciones = Object.assign({ columnas: 1, letra: 11, modo: 'normal', nombre_estudiante: true, datos: true }, datos.opciones || {});
@@ -581,7 +582,7 @@
             caja2.appendChild(editable(b.enunciado, b.modo === 'completar' ? 'Indicación (opcional): Completa con la palabra correcta' : 'Escriba la pregunta…', function (v) { b.enunciado = v; }, true));
             if (b.imagen && IMAGENES[b.imagen] && b.modo !== 'senalar') {
                 caja2.appendChild(el('div', { class: 'mm-img text-center' }, [el('img', { src: IMAGENES[b.imagen], alt: 'Imagen de la pregunta', style: 'width:45%' }),
-                    GRAFICAS[b.imagen] || DIBUJOS[b.imagen] ? null : el('button', { type: 'button', class: 'btn btn-sm btn-link', html: '<i class="fas fa-crop-simple me-1"></i>Recortar', onclick: function () { recortarDe(b); } }),
+                    GRAFICAS[b.imagen] || DIBUJOS[b.imagen] || PERSONAJES[b.imagen] ? null : el('button', { type: 'button', class: 'btn btn-sm btn-link', html: '<i class="fas fa-crop-simple me-1"></i>Recortar', onclick: function () { recortarDe(b); } }),
                     el('button', { type: 'button', class: 'btn btn-sm btn-link text-danger', text: 'Quitar imagen', onclick: function () { b.imagen = null; cambio(); pintar(); } })]));
             }
             caja2.appendChild((CUERPO[b.modo] || CUERPO.abierta)(b));
@@ -617,7 +618,7 @@
                 rango.value = b.ancho || 70;
                 rango.addEventListener('input', function () { b.ancho = +rango.value; img.style.width = b.ancho + '%'; cambio(); });
                 hijos.push(el('div', { class: 'mm-img text-center' }, [img, el('div', {}, [rango]),
-                    GRAFICAS[b.imagen] || DIBUJOS[b.imagen] ? null : el('button', { type: 'button', class: 'btn btn-sm btn-link', html: '<i class="fas fa-crop-simple me-1"></i>Recortar', onclick: function () { recortarDe(b); } }),
+                    GRAFICAS[b.imagen] || DIBUJOS[b.imagen] || PERSONAJES[b.imagen] ? null : el('button', { type: 'button', class: 'btn btn-sm btn-link', html: '<i class="fas fa-crop-simple me-1"></i>Recortar', onclick: function () { recortarDe(b); } }),
                     el('button', { type: 'button', class: 'btn btn-sm btn-link text-danger', text: 'Quitar imagen', onclick: function () { b.imagen = null; cambio(); pintar(); } })]));
             }
             hijos.push(editable(b.html, 'El texto, la receta, la biografía o la explicación de la gráfica…', function (v) { b.html = v; }));
@@ -674,6 +675,7 @@
             if (tipo === 'hoja') { $('#mm-archivo-hoja').click(); return; }
             if (tipo === 'grafica') { abrirGrafica(null); return; }
             if (tipo === 'dibujo') { abrirDibujo(null); return; }
+            if (tipo === 'personaje') { abrirPersonaje(null); return; }
             if (tipo === 'banco') { abrirBanco(); return; }
             insertar(nuevo(tipo));
         });
@@ -732,9 +734,11 @@
             op.addEventListener('input', function () { b.opacidad = +op.value; img.style.opacity = b.opacidad / 100; cambio(); });
             controles.push(el('span', { text: 'Opacidad' }), op, el('span', { class: 'text-muted', text: 'Arrástrela a donde la quiera.' }));
         }
-        if (!GRAFICAS[b.imagen] && !DIBUJOS[b.imagen]) controles.push(el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary py-0', html: '<i class="fas fa-crop-simple me-1"></i>Recortar',
+        if (PERSONAJES[b.imagen]) controles.push(el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary py-0',
+            html: '<i class="fas fa-user-astronaut me-1"></i>Editar personaje', onclick: function () { activo = b.id; abrirPersonaje(b); } }));
+        if (!GRAFICAS[b.imagen] && !DIBUJOS[b.imagen] && !PERSONAJES[b.imagen]) controles.push(el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary py-0', html: '<i class="fas fa-crop-simple me-1"></i>Recortar',
             onclick: function () { recortarDe(b); } }));
-        if (b.imagen && IMAGENES[b.imagen]) controles.push(el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary py-0',
+        if (b.imagen && IMAGENES[b.imagen] && !PERSONAJES[b.imagen]) controles.push(el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary py-0',
             html: '<i class="fas fa-pen-nib me-1"></i>' + (DIBUJOS[b.imagen] ? 'Editar dibujo' : 'Dibujar encima'),
             onclick: function () { activo = b.id; abrirDibujo(b); } }));
         var hijos = [caja, el('div', { class: 'mm-img-ajustes' }, controles)];
@@ -809,6 +813,17 @@
             if (b) { b.imagen = j.id; if (b.tipo === 'imagen' && !b.ancho) b.ancho = 70; pintar(); cambio(); }
             else { var n = nuevo('imagen'); n.imagen = j.id; n.ancho = 70; n.pie = ''; insertar(n); }
             estado('Dibujo guardado');
+        });
+    }
+    // «Mi personaje»: el muñeco del docente con su pose y su globo (nuevo, o editar uno que ya está en la guía)
+    function abrirPersonaje(b) {
+        if (!window.MMPersonaje) { estado('No cargó «Mi personaje».', true); return; }
+        var previo = b && b.imagen && PERSONAJES[b.imagen] ? { id: b.imagen, personaje: PERSONAJES[b.imagen] } : null;
+        window.MMPersonaje.abrir(previo, function (j) {
+            IMAGENES[j.id] = j.url; PERSONAJES[j.id] = j.personaje;
+            if (b) { b.imagen = j.id; pintar(); cambio(); }
+            else { var n = nuevo('imagen'); n.imagen = j.id; n.ancho = j.personaje.escena.globo === 'no' ? 30 : 70; n.pie = ''; insertar(n); }
+            estado('Personaje guardado');
         });
     }
     function botonGrafica(b) {
@@ -1632,6 +1647,7 @@
             if (tipo === 'hoja') { $('#mm-archivo-hoja').click(); return; }
             if (tipo === 'grafica') { abrirGrafica(null); return; }
             if (tipo === 'dibujo') { abrirDibujo(null); return; }
+            if (tipo === 'personaje') { abrirPersonaje(null); return; }
             if (tipo === 'banco') { abrirBanco(); return; }
             insertar(nuevo(tipo));
         },
