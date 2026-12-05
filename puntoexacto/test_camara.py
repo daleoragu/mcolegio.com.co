@@ -163,6 +163,51 @@ class UnaSolaIdaAlServidor(CamaraEnVivo):
         self.assertEqual(self.hoja.estado, 'pendiente')
 
 
+
+class CodigoSoloConOtroReparto(UnaSolaIdaAlServidor):
+    """Con poca resolución el código de barras puede no leerse con el reparto correcto y sí con otro, que tiene
+    las burbujas corridas. Antes ganaba ese: la hoja salía con dudas y con otra nota. Ahora las burbujas son las de
+    la lectura limpia y el estudiante, el del código."""
+
+    def test_burbujas_del_reparto_limpio_y_estudiante_del_codigo(self):
+        from unittest import mock
+
+        from . import lector
+        ident = self.hoja.identificador
+
+        def solo_con_otro(gris, H, geo, candidatos=()):
+            if abs(geo['alto_mm'] - H_ALTO) <= 1:          # el reparto correcto (1 por página)
+                return None, 'el código de barras no se pudo leer'
+            return ident, 'leído del código de barras'
+
+        def corridas_si_otro(medidas, preguntas, letras):
+            r, dudas = real(medidas, preguntas, letras)
+            if estado['otro'] and preguntas > 1:     # con el reparto equivocado las burbujas salen dudosas
+                dudas = dudas + [{'pregunta': n, 'motivo': 'no se distingue'} for n in (1, 2, 3, 4)]
+            return r, dudas
+
+        real, estado = lector.decidir, {'otro': False}
+        real_medir = lector.medir_burbujas
+
+        def medir(gris, H, mapa, radio_mm, alto_mm, negro=0.0):
+            estado['otro'] = abs(alto_mm - H_ALTO) > 1
+            return real_medir(gris, H, mapa, radio_mm, alto_mm, negro)
+
+        H_ALTO = H.geometria(1)['alto_mm']
+        marcadas = {n: l for n, l in zip(range(1, 9), 'ABCDABCA')}   # la 8 mal
+        foto = self.foto_llena(marcadas)
+        with mock.patch.object(lector, 'identificar_hoja', side_effect=solo_con_otro), \
+                mock.patch.object(lector, 'decidir', side_effect=corridas_si_otro), \
+                mock.patch.object(lector, 'medir_burbujas', side_effect=medir):
+            d = self.c.post(self.url('escanear/foto/'), {'foto': foto, 'auto': '1'}).json()
+        self.assertTrue(d['ok'], d)
+        self.assertEqual(d['hoja_id'], self.hoja.id)
+        self.assertEqual({int(k): v for k, v in d['respuestas'].items() if v}, marcadas)
+        self.assertEqual(d['dudas'], [])
+        self.assertEqual((d['guardada']['buenas'], d['guardada']['malas']), (7, 1))
+        self.ex.refresh_from_db()
+        self.assertEqual(self.ex.hojas_por_pagina, 1)
+
 class HojaDeOtroExamen(UnaSolaIdaAlServidor):
     """Una hoja impresa para un examen no se califica con la clave de otro."""
 
