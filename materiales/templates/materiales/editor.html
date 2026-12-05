@@ -11,6 +11,18 @@
   body.mm-completo .page-wrapper { display:block !important; }
   body.mm-completo { background:#e9edf3; }
   body.mm-completo .mm-barra-fija { position:sticky; top:0; z-index:30; border-radius:0 0 12px 12px; box-shadow:0 4px 14px rgba(15,23,42,.12); margin:0 -12px 14px; }
+  /* La barra de herramientas: fija arriba (por defecto), suelta (se va con la página) u oculta (solo queda la pestaña para mostrarla) */
+  .mm-barra-fija { position:sticky; }
+  .mm-barra-fija.mm-barra-suelta { position:relative !important; }
+  .mm-barra-fija.mm-barra-oculta.mm-barra-suelta { position:sticky !important; }
+  .mm-barra-fija.mm-barra-oculta { padding:0 !important; min-height:0; border:0 !important; background:transparent !important; box-shadow:none !important; }
+  .mm-barra-fija.mm-barra-oculta > :not(.mm-barra-ctl) { display:none !important; }
+  .mm-barra-ctl { position:absolute; right:18px; top:100%; z-index:2; display:flex; gap:2px; background:#fff; border:1px solid #e2e8f0; border-top:0;
+                  border-radius:0 0 10px 10px; padding:1px 4px 3px; box-shadow:0 4px 10px rgba(15,23,42,.10); }
+  .mm-barra-ctl button { border:0; background:none; font-size:.74rem; color:#475569; padding:2px 7px; border-radius:6px; white-space:nowrap; }
+  .mm-barra-ctl button:hover, .mm-barra-ctl button:focus-visible { background:#eef2ff; color:#1e3a8a; }
+  .mm-barra-ctl button.activo { color:#1d4ed8; font-weight:700; }
+  .mm-barra-oculta .mm-barra-ctl { border-top:1px solid #e2e8f0; border-radius:0 0 10px 10px; top:0; }
   /* La hoja del tamaño escogido (carta, oficio o personalizado): rayas donde termina cada página (aprox.) */
   .mm-hoja { max-width:var(--mm-ancho, 860px) !important; width:100%; min-height:var(--mm-alto, auto);
              background-image:repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--mm-alto, 99999px) - 2px),
@@ -102,7 +114,7 @@ window.addEventListener('mm-clave', function (e) {
 </div>
 <div class="mb-2">{% include 'materiales/_medidor.html' with med=med %}</div>
 
-<div class="mm-tarjeta py-2 mm-barra-fija" style="position:sticky;top:0;z-index:20">
+<div class="mm-tarjeta py-2 mm-barra-fija" id="mm-barra" style="top:0;z-index:20">
   <div class="row g-2 align-items-end">
     <div class="col-md-4"><input id="mm-titulo" class="form-control fw-bold" maxlength="150" value="{{ doc.titulo }}" placeholder="Título"></div>
     <div class="col-6 col-md-3"><select id="mm-area" class="form-select form-select-sm" aria-label="Área" title="Área (lista oficial de la Ley 115)">
@@ -387,6 +399,10 @@ window.addEventListener('mm-clave', function (e) {
       </form>
     </div>
     {% endif %}
+  </div>
+  <div class="mm-barra-ctl" role="group" aria-label="Barra de herramientas">
+    <button type="button" id="mm-barra-fijar" aria-pressed="true" title="Fija: la barra queda siempre arriba. Suelta: se va con la página y deja ver la hoja completa"><i class="fas fa-thumbtack me-1"></i><span>Fija</span></button>
+    <button type="button" id="mm-barra-ocultar" aria-expanded="true" aria-controls="mm-barra" title="Ocultar o mostrar la barra de herramientas"><i class="fas fa-chevron-up me-1"></i><span>Ocultar herramientas</span></button>
   </div>
 </div>
 

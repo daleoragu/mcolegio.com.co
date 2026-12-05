@@ -32,10 +32,9 @@ SECCIONES = {
                    ('Banco de preguntas', 'fa-box-archive', 'aula:banco', 'banco'),
                    ('Mi escala', 'fa-scale-balanced', 'aula:escala', 'escala'),
                    ('Compartido conmigo', 'fa-inbox', 'aula:compartidos', 'compartidos')],
-    'evaluaciones': [('Exámenes PuntoExacto', 'fa-barcode', 'puntoexacto:lista', 'examenes'),
-                     ('Nuevo examen', 'fa-plus', 'puntoexacto:crear', 'nuevo'),
-                     ('Unir exámenes', 'fa-layer-group', 'puntoexacto:unidas', 'unidas'),
-                     ('Archivados', 'fa-box-archive', '/puntoexacto/?archivados=1', 'archivados')],
+    # Evaluaciones no lleva pestañas: la lista de PuntoExacto ya tiene sus botones (Nuevo examen, Unir exámenes,
+    # Ver archivados) y cada página interna su botón «Mis exámenes»; las pestañas los repetían.
+    'evaluaciones': [],
 }
 
 _PLANEACION_AULA = {'instrumentos': 'rubricas', 'instrumento': 'rubricas', 'instrumento_accion': 'rubricas',
