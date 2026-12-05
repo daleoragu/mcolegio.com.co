@@ -80,6 +80,13 @@ class EnElColegio(ColegioDePrueba):
         self.assertRedirects(r, f'/materiales/{doc.pk}/', fetch_redirect_response=False)
         return doc
 
+    def test_nuevo_por_enlace_abre_las_plantillas(self):
+        # Entrar a /materiales/nuevo/ desde un enlace o marcador no deja una página en blanco ni crea nada
+        antes = Documento.objects.count()
+        r = self.profe.get('/materiales/nuevo/')
+        self.assertRedirects(r, '/materiales/?ver=crear', fetch_redirect_response=False)
+        self.assertEqual(Documento.objects.count(), antes)
+
     def test_crear_guardar_imagen_y_exportar(self):
         self.assertContains(self.profe.get('/materiales/'), 'Guía por momentos')
         doc = self.crear()

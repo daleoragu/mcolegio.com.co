@@ -304,9 +304,11 @@ def clasificar(request, a):
     return redirect(destino)
 
 
-@require_POST
 @vista
 def nuevo(request, a):
+    if request.method != 'POST':
+        # Un enlace o marcador a esta dirección: se abre la lista de plantillas en vez de una página en blanco.
+        return redirect(reverse('materiales:lista') + '?ver=crear')
     tipo = request.POST.get('tipo') or 'libre'
     if tipo not in dict(Documento.TIPOS):
         tipo = 'libre'
