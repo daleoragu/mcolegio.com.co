@@ -1759,6 +1759,7 @@ def procesar_foto(request, examen_id):
         """Lee la foto con cada reparto posible y se queda con la mejor lectura (código leído y pocas dudas)."""
         mejor, error = None, None
         giro_mejor = estado_giro['girada']
+        lecturas = []                      # todas las lecturas, con la orientación en que se hicieron
         for pp in orden:
             try:
                 r, _ = leer_derecha_o_girada(pp)
@@ -1768,6 +1769,7 @@ def procesar_foto(request, examen_id):
             except Exception as e:
                 error = error or f'No se pudo leer la foto ({type(e).__name__}).'
                 continue
+            lecturas.append((r, estado_giro['girada']))
             if mejor is None or calidad(r) < calidad(mejor):
                 mejor, giro_mejor = r, estado_giro['girada']
             if r['leido'] and len(r['dudas']) <= max(2, examen.numero_preguntas // 10):
@@ -1783,9 +1785,10 @@ def procesar_foto(request, examen_id):
                         r2 = leer_con(gemela)
                     except Exception:
                         r2 = None
-                    if r2 and r2['leido'] and (len(r2['dudas']), -r2['claridad']) < (len(r['dudas']), -r['claridad']) \
+                    if r2 and (len(r2['dudas']), -r2['claridad']) < (len(r['dudas']), -r['claridad']) \
                             and r2['claridad'] > r['claridad']:
-                        mejor = r2
+                        # Si con la gemela no se lee el código, el estudiante es el que dijo el código con este.
+                        mejor = r2 if r2['leido'] else dict(r2, leido=r['leido'], como=r['como'])
                     else:
                         mejor = r
                     cache.set(f'pe_reparto_{examen.id}', mejor['por_pagina'], 6 * 3600)
@@ -1793,6 +1796,19 @@ def procesar_foto(request, examen_id):
                     mejor = r
                 giro_mejor = estado_giro['girada']
                 break                      # código leído y lectura limpia: es este reparto
+        else:
+            # Ningún reparto dio código y lectura limpia a la vez. Con poca resolución (la cámara del celular,
+            # las esquinas marcadas a mano) el código puede no leerse con el reparto correcto y sí con otro, que
+            # tiene las burbujas corridas: la nota salía con dudas y equivocada. Si otra lectura de la misma foto,
+            # en la misma orientación, sale más limpia, las burbujas son las de esa; el estudiante, el del código
+            # (lo que dice el código no depende del reparto).
+            if mejor is not None and mejor['leido'] and mejor['dudas']:
+                limpias = [(r, g) for r, g in lecturas
+                           if not r['leido'] and g == giro_mejor and len(r['dudas']) < len(mejor['dudas'])
+                           and r['claridad'] > mejor['claridad']]
+                if limpias:
+                    r, _ = min(limpias, key=lambda x: (len(x[0]['dudas']), -x[0]['claridad']))
+                    mejor = dict(r, leido=mejor['leido'], como=mejor['como'])
         if estado_giro['girada'] != giro_mejor:
             girar()                        # la foto queda en la orientación de la mejor lectura
         return mejor, error
