@@ -379,7 +379,7 @@
     function cuerpoActual() {
         return {
             titulo: $('#mm-titulo').value, area: $('#mm-area').value, asignatura: ($('#mm-asignatura') || {}).value || '', grado: $('#mm-grado').value,
-            periodo: $('#mm-periodo').value, contenido: datos, version: CFG.version
+            periodo: $('#mm-periodo').value, contenido: datos, version: CFG.version, tipo: tipoActual
         };
     }
     function borrador(valor) {
@@ -1459,9 +1459,9 @@
     // Deshacer y rehacer (todo el documento: textos, bloques, opciones…)
     // Cada cambio deja una «foto»; lo que se escribe seguido queda en una sola.
     // -------------------------------------------------------------------
-    var historial = [], futuro = [], foto = null, esperaFoto = null, restaurando = false;
+    var historial = [], futuro = [], foto = null, esperaFoto = null, restaurando = false, tipoActual = CFG.tipo || 'libre';
     var btnDeshacer = $('#mm-deshacer'), btnRehacer = $('#mm-rehacer');
-    function fotoActual() { return JSON.stringify({ bloques: datos.bloques, opciones: datos.opciones, anotaciones: datos.anotaciones || [] }); }
+    function fotoActual() { return JSON.stringify({ bloques: datos.bloques, opciones: datos.opciones, anotaciones: datos.anotaciones || [], tipo: tipoActual }); }
     function botonesHist() {
         if (btnDeshacer) btnDeshacer.disabled = !(historial.length || esperaFoto);
         if (btnRehacer) btnRehacer.disabled = !futuro.length;
@@ -1482,6 +1482,7 @@
         restaurando = true;
         var d = JSON.parse(f);
         datos.bloques = d.bloques; datos.opciones = d.opciones; datos.anotaciones = d.anotaciones || []; foto = f;
+        if (d.tipo && d.tipo !== tipoActual) { tipoActual = d.tipo; pintarTipo(); }
         pintarOpciones(); pintar(); cambio();
         document.dispatchEvent(new Event('mm-restaurado'));
         restaurando = false;
@@ -1489,6 +1490,59 @@
     }
     function deshacer() { cerrarFoto(); if (!historial.length) return; futuro.push(foto); restaurar(historial.pop()); estado('Deshecho · guardando…'); }
     function rehacer() { cerrarFoto(); if (!futuro.length) return; historial.push(foto); restaurar(futuro.pop()); estado('Rehecho · guardando…'); }
+    // -------------------------------------------------------------------
+    // Plantillas: cambiar el documento a otra plantilla, o agregar sus secciones al final.
+    // Es un cambio más de la hoja: queda en el historial y Ctrl+Z lo quita.
+    // -------------------------------------------------------------------
+    function pintarTipo() {
+        var llenar = $('#mm-ia-acciones [data-ia="llenar"]');
+        if (llenar) llenar.classList.toggle('d-none', (CFG.formatos || []).indexOf(tipoActual) < 0);
+        var cuad = $('#mm-cuad-panel');
+        if (cuad) {
+            cuad.classList.toggle('d-none', tipoActual !== 'cuadernillo');
+            ['sesion', 'duracion', 'horario', 'aviso', 'fin'].forEach(function (k) { var c = $('#mm-c-' + k); if (c) c.value = datos.opciones[k] || ''; });
+            var p = $('#mm-c-portada'); if (p) p.checked = !!datos.opciones.portada;
+        }
+    }
+    var modalPl = $('#mm-plantillas');
+    if (modalPl) {
+        var btnPl = $('#mm-pl-aplicar'), errPl = $('#mm-pl-error');
+        modalPl.addEventListener('change', function () { btnPl.disabled = !modalPl.querySelector('input[name=mm-pl]:checked'); });
+        modalPl.addEventListener('show.bs.modal', function () { errPl.textContent = ''; });
+        btnPl.addEventListener('click', function () {
+            var op = modalPl.querySelector('input[name=mm-pl]:checked');
+            if (!op) return;
+            var agregar = modalPl.querySelector('input[name=mm-pl-modo]:checked').value === 'agregar';
+            var cuerpo = new FormData();
+            cuerpo.append('tipo', op.value);
+            if (op.getAttribute('data-base')) cuerpo.append('base', op.getAttribute('data-base'));
+            btnPl.disabled = true; errPl.textContent = '';
+            fetch(CFG.plantilla, { method: 'POST', body: cuerpo, credentials: 'same-origin', headers: { 'X-CSRFToken': CFG.csrf } })
+                .then(function (r) { return r.json(); })
+                .then(function (p) {
+                    if (!p.ok) throw new Error(p.error || 'No se pudo traer la plantilla.');
+                    cerrarFoto();                          // lo de antes queda como un paso de deshacer
+                    if (agregar) {
+                        datos.bloques = datos.bloques.concat(p.bloques);
+                    } else {
+                        // Se queda lo que es del documento y no de la plantilla: su color y su tamaño de hoja
+                        var o = p.opciones || {};
+                        if (datos.opciones.color) o.color = datos.opciones.color;
+                        if (datos.opciones.papel) o.papel = datos.opciones.papel;
+                        datos.bloques = p.bloques; datos.opciones = o; datos.anotaciones = [];
+                        tipoActual = p.tipo;
+                    }
+                    pintarOpciones(); pintarTipo(); pintar(); cambio(); cerrarFoto();
+                    document.dispatchEvent(new Event('mm-restaurado'));
+                    if (window.bootstrap) bootstrap.Modal.getOrCreateInstance(modalPl).hide();
+                    estado((agregar ? 'Secciones de «' + p.nombre + '» agregadas' : 'Ahora con la plantilla «' + p.nombre + '»') + ' · Ctrl+Z para deshacer');
+                    if (agregar) { var ult = caja.querySelector('[data-id="' + p.bloques[0].id + '"]'); if (ult) ult.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+                    else window.scrollTo({ top: 0, behavior: 'smooth' });
+                })
+                .catch(function (e) { errPl.textContent = e.message || 'No se pudo traer la plantilla. Revise la conexión.'; })
+                .then(function () { btnPl.disabled = false; });
+        });
+    }
     if (btnDeshacer) { btnDeshacer.addEventListener('mousedown', function (e) { e.preventDefault(); }); btnDeshacer.addEventListener('click', deshacer); }
     if (btnRehacer) { btnRehacer.addEventListener('mousedown', function (e) { e.preventDefault(); }); btnRehacer.addEventListener('click', rehacer); }
     document.addEventListener('keydown', function (e) {

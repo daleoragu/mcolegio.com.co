@@ -65,6 +65,7 @@ urlpatterns = [
     path('<int:pk>/', views.editor, name='editor'),
     path('<int:pk>/guardar/', views.guardar, name='guardar'),
     path('<int:pk>/accion/', views.accion, name='accion'),
+    path('<int:pk>/plantilla/', views.plantilla, name='plantilla'),
     path('<int:pk>/pdf/', views.pdf, name='pdf'),
     path('<int:pk>/imprimir/', views.imprimir, name='imprimir'),
     path('<int:pk>/word/', views.word, name='word'),

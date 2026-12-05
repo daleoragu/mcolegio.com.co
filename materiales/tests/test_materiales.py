@@ -87,6 +87,38 @@ class EnElColegio(ColegioDePrueba):
         self.assertRedirects(r, '/materiales/?ver=crear', fetch_redirect_response=False)
         self.assertEqual(Documento.objects.count(), antes)
 
+    def test_cambiar_de_plantilla_en_el_editor(self):
+        doc = self.crear()
+        pagina = self.profe.get(f'/materiales/{doc.pk}/')
+        self.assertContains(pagina, 'id="mm-plantillas-btn"')
+        self.assertContains(pagina, 'Estudio de caso')
+        # Pedir la plantilla no cambia nada todavía: solo trae sus secciones
+        r = self.profe.post(f'/materiales/{doc.pk}/plantilla/', {'tipo': 'taller'})
+        self.assertEqual(r.status_code, 200)
+        p = r.json()
+        self.assertTrue(p['ok'])
+        self.assertEqual(p['nombre'], 'Taller')
+        self.assertTrue(p['bloques'])
+        doc.refresh_from_db()
+        self.assertEqual(doc.tipo, 'guia_momentos')
+        # El editor la pone en la hoja y la guarda con el tipo nuevo
+        r = self.profe.post(f'/materiales/{doc.pk}/guardar/', json.dumps({
+            'titulo': doc.titulo, 'area': '', 'grado': '', 'periodo': '', 'version': doc.version, 'tipo': 'taller',
+            'contenido': {'bloques': p['bloques'], 'opciones': p['opciones']}}), content_type='application/json')
+        self.assertTrue(r.json()['ok'])
+        doc.refresh_from_db()
+        self.assertEqual(doc.tipo, 'taller')
+        self.assertEqual(doc.titulo, 'Fracciones')
+        # Un tipo que no existe no se guarda ni se sirve
+        self.profe.post(f'/materiales/{doc.pk}/guardar/', json.dumps({
+            'titulo': doc.titulo, 'version': doc.version, 'tipo': 'otra_cosa', 'contenido': doc.contenido}),
+            content_type='application/json')
+        doc.refresh_from_db()
+        self.assertEqual(doc.tipo, 'taller')
+        self.assertEqual(self.profe.post(f'/materiales/{doc.pk}/plantilla/', {'tipo': 'otra_cosa'}).status_code, 400)
+        # Un formato del colegio que no existe tampoco
+        self.assertEqual(self.profe.post(f'/materiales/{doc.pk}/plantilla/', {'tipo': 'institucional', 'base': 999999}).status_code, 404)
+
     def test_crear_guardar_imagen_y_exportar(self):
         self.assertContains(self.profe.get('/materiales/'), 'Guía por momentos')
         doc = self.crear()

@@ -574,6 +574,13 @@ def editor(request, a, pk):
         'aulas': a.aulas(), 'nube': _nube(a), 'tipos': Documento.TIPOS, 'nube_docente': _nube_docente(request),
         'destinos': _destinos_examen(a), 'modos_pregunta': B.MODOS_PREGUNTA, 'colores': B.COLORES,
         'es_formato': doc.tipo in plantillas.FORMATOS,
+        # Botón «Plantillas»: las mismas que en «Crear», por grupos, y los formatos del colegio
+        'plantillas_grupos': [('Guías y actividades', [t for t in Documento.TIPOS if t[0] not in MODELOS
+                                                       and t[0] not in plantillas.FORMATOS and t[0] != 'institucional']),
+                              ('Modelos pedagógicos', [t for t in Documento.TIPOS if t[0] in MODELOS]),
+                              ('Formatos', [t for t in Documento.TIPOS if t[0] in plantillas.FORMATOS])],
+        'plantillas_colegio': a.plantillas_formato().exclude(pk=doc.pk).only('pk', 'titulo')[:30],
+        'formatos_json': json.dumps(sorted(plantillas.FORMATOS)),
         'areas_lista': AREAS_LISTA, 'asignaturas': sugerencias_asignatura(request, a),
         'colores_texto': [('c', 'Color de letra'), ('f', 'Relleno')],
         'fuentes': B.FUENTES, 'tamanos': B.TAMANOS,
@@ -595,6 +602,29 @@ def _contexto_ia(request, a, doc=None):
     if doc is not None:
         datos['compartidos'] = list(MaterialCompartido.objects.filter(documento=doc))
     return datos
+
+
+@require_POST
+@vista
+def plantilla(request, a, pk):
+    """Las secciones de otra plantilla para el documento abierto (botón «Plantillas» del editor). No guarda nada:
+    el editor las pone en la hoja (en lugar de lo que había, o al final) y se guardan con lo demás, así que
+    Ctrl+Z las quita."""
+    from .views_equipo import doc_equipo
+    doc, rol = doc_equipo(a, pk)
+    if rol == 'ver':
+        return JsonResponse({'ok': False, 'error': 'Puede ver este material, pero no editarlo.'}, status=403)
+    tipo = request.POST.get('tipo') or ''
+    if tipo not in dict(Documento.TIPOS):
+        return JsonResponse({'ok': False, 'error': 'Esa plantilla no existe.'}, status=400)
+    base = None
+    if tipo == 'institucional':
+        base = a.plantillas_formato().exclude(pk=doc.pk).filter(pk=request.POST.get('base') or 0).first()
+        if base is None:
+            return JsonResponse({'ok': False, 'error': 'Ese formato ya no está disponible.'}, status=404)
+    contenido = _con_mi_color(request.user, plantillas.contenido_inicial(tipo, base), base, area=doc.area, grado=doc.grado)
+    return JsonResponse({'ok': True, 'tipo': tipo, 'nombre': base.titulo if base else dict(Documento.TIPOS)[tipo],
+                         'bloques': contenido['bloques'], 'opciones': contenido['opciones']})
 
 
 @require_POST
@@ -626,6 +656,8 @@ def guardar(request, a, pk):
         doc.asignatura = B.texto_plano(datos.get('asignatura'), 80)
     doc.grado = B.texto_plano(datos.get('grado'), 40)
     doc.periodo = B.texto_plano(datos.get('periodo'), 40)
+    if datos.get('tipo') in dict(Documento.TIPOS):     # cambió de plantilla en el editor (botón «Plantillas»)
+        doc.tipo = datos['tipo']
     doc.version += 1
     doc.editado_por = request.user
     doc.save()
