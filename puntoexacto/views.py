@@ -242,7 +242,8 @@ def crear(request):
             form.save_m2m()
             _sincronizar_preguntas(examen)
             _aplicar_opciones(examen, request.POST.get('opciones_por_pregunta'))
-        messages.success(request, 'Examen creado. Ahora defina la clave.')
+        messages.success(request, 'Examen creado. Ahora escriba las preguntas (botón «Escribir el examen») o defina la clave; '
+                                  'la hoja se ajusta en «Datos y hoja».')
         return redirect('puntoexacto:clave', examen_id=examen.id)
     return render(request, 'puntoexacto/crear.html', {
         'form': form, 'examen': None, 'opciones_actuales': '{}'})

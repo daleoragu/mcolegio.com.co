@@ -7,6 +7,7 @@
     .pe-dos { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,440px);
               gap:20px; align-items:start; }
     @media (max-width:1100px) { .pe-dos { grid-template-columns:1fr; } }
+    .pe-dos.pe-una { grid-template-columns:minmax(0,820px); }
     .pe-previa { position:sticky; top:16px; }
     .pe-previa iframe { width:100%; height:620px; border:1px solid #e3e6ec;
                         border-radius:8px; background:#f4f5f7; }
@@ -21,7 +22,7 @@
     .pe-chip-op.distinta .num { color:#2d4a6b; }
 </style>
 
-<div class="pe-dos">
+<div class="pe-dos{% if not examen %} pe-una{% endif %}">
 <form method="post" class="pe-tarjeta" id="pe-form">
     {% csrf_token %}
     <input type="hidden" name="opciones_por_pregunta" id="pe-ops" value="{{ opciones_actuales }}">
@@ -64,6 +65,14 @@
         {% endif %}
     </div>
 
+    {% if not examen %}
+    <div class="pe-aviso mt-4 mb-0">
+        <i class="fas fa-circle-info me-1"></i> La hoja (número de preguntas, opciones y cómo se imprime) se arma
+        después, dentro del examen: al escribir las preguntas en el editor se cuentan solas, y en
+        <strong>Datos y hoja</strong> puede ajustarla con la vista previa.
+    </div>
+    <div hidden>
+    {% endif %}
     <h5 class="mt-4">La hoja</h5>
     <div class="row g-3">
         <div class="col-md-4">
@@ -110,6 +119,7 @@
             derecha, para no quitarle espacio a las burbujas.
         </div>
     </div>
+    {% if not examen %}</div>{% endif %}
 
     <h5 class="mt-4">Cómo se calcula la nota</h5>
     <div class="row g-3">
@@ -150,6 +160,7 @@
     </div>
 </form>
 
+{% if examen %}
 <div class="pe-tarjeta pe-previa">
     <div class="d-flex align-items-center justify-content-between mb-1">
         <h6 class="mb-0">Así va a salir la hoja</h6>
@@ -183,8 +194,24 @@
         </div>
     </div>
 </div>
+{% endif %}
 </div>
 
+<script>
+// Las dos notas del descuento solo aparecen con ese método.
+(function () {
+    var elMetodo = document.getElementById('id_metodo');
+    function verDescuento() {
+        var si = elMetodo && elMetodo.value === 'descuento';
+        document.querySelectorAll('.pe-solo-descuento').forEach(function (d) {
+            d.style.display = si ? '' : 'none';
+        });
+    }
+    if (elMetodo) { elMetodo.addEventListener('change', verDescuento); }
+    verDescuento();
+})();
+</script>
+{% if examen %}
 <script>
 (function () {
     var base = "{% url 'puntoexacto:vista_previa' %}";
@@ -324,19 +351,9 @@
         });
     });
 
-    // Las dos notas del descuento solo aparecen con ese método.
-    var elMetodo = campo('metodo');
-    function verDescuento() {
-        var si = elMetodo && elMetodo.value === 'descuento';
-        document.querySelectorAll('.pe-solo-descuento').forEach(function (d) {
-            d.style.display = si ? '' : 'none';
-        });
-    }
-    if (elMetodo) { elMetodo.addEventListener('change', verDescuento); }
-    verDescuento();
-
     pintarChips();
     refrescar();
 })();
 </script>
+{% endif %}
 {% endblock %}
