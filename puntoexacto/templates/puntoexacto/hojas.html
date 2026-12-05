@@ -5,6 +5,7 @@
 {% block content %}
 <div class="pe-barra">
     <a href="{% url 'puntoexacto:clave' examen_id=examen.id %}" class="btn btn-outline-secondary">Clave</a>
+    <a href="{% url 'puntoexacto:editar' examen_id=examen.id %}" class="btn btn-outline-secondary" title="Número de preguntas, opciones, hojas por página y vista previa"><i class="fas fa-sliders me-1"></i>Ajustar la hoja</a>
     <a href="{% url 'puntoexacto:resultados' examen_id=examen.id %}" class="btn btn-outline-secondary">Resultados</a>
     <a href="{% url 'puntoexacto:formas' examen_id=examen.id %}" class="btn btn-outline-secondary">Formas{% if examen.formas.exists %} ({{ examen.formas.count|add:1 }}){% endif %}</a>
     {% if hojas %}
