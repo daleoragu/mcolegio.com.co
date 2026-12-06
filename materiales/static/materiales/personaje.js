@@ -416,7 +416,7 @@
     }
     var ESPECIES = {
         buho: function (L, E, pose) {
-            var cu = '#8b5a2b', b = tono(cu, -0.4), panza = '#f3dcb5', g = E.gesto, s = '';
+            var cu = E.c1 || '#8b5a2b', b = tono(cu, -0.4), panza = E.c2 || '#f3dcb5', g = E.gesto, s = '';
             s += e(200, 292, 118, 198, { fill: cu, stroke: b, stroke_width: 3 });
             s += e(200, 364, 76, 112, { fill: panza, stroke: tono(panza, -0.25), stroke_width: 2.5 });
             [[182, 300], [218, 300], [200, 330], [182, 360], [218, 360], [200, 390], [182, 420], [218, 420]].forEach(function (q) {
@@ -436,7 +436,7 @@
             return s + brazos({ piel: cu, sinManga: true, ala: true }, pose, E);
         },
         robot: function (L, E, pose) {
-            var m = '#cbd5e1', o = '#64748b', g = E.gesto, s = '', luz = '#38bdf8';
+            var m = E.c1 || '#cbd5e1', o = tono(m, -0.45), g = E.gesto, s = '', luz = E.c2 || '#38bdf8';
             s += '<rect x="154" y="420" width="34" height="62" fill="' + o + '"/><rect x="212" y="420" width="34" height="62" fill="' + o + '"/>' +
                  '<rect x="140" y="478" width="58" height="24" rx="9" fill="' + m + '" stroke="' + o + '" stroke-width="3"/>' +
                  '<rect x="202" y="478" width="58" height="24" rx="9" fill="' + m + '" stroke="' + o + '" stroke-width="3"/>';
@@ -458,7 +458,7 @@
             return s + brazos({ piel: '#94a3b8', sinManga: true }, pose, E);
         },
         lapiz: function (L, E, pose) {
-            var am = '#facc15', b = '#a16207', g = E.gesto, s = '';
+            var am = E.c1 || '#facc15', b = tono(am, -0.4), g = E.gesto, s = '', bo = E.c2 || '#f9a8d4';
             [176, 224].forEach(function (x) {
                 s += p('M' + x + ',462 L' + x + ',492', { stroke: TINTA, stroke_width: 6, stroke_linecap: 'round' }) +
                      e(x + (x < 200 ? -6 : 6), 497, 20, 10, { fill: '#2563eb', stroke: TINTA, stroke_width: 2.5 });
@@ -470,14 +470,14 @@
                  p('M140,150 L150,140 L160,150 L170,140 L180,150 L190,140 L200,150 L210,140 L220,150 L230,140 L240,150 L250,140 L260,150', { fill: am, stroke: b, stroke_width: 2.5, stroke_linejoin: 'round' });
             s += '<rect x="136" y="412" width="128" height="24" rx="3" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/>' +
                  p('M136,420 L264,420 M136,428 L264,428', { stroke: '#94a3b8', stroke_width: 2 }) +
-                 p('M140,436 L260,436 L260,452 C260,464 252,468 240,468 L160,468 C148,468 140,464 140,452 Z', { fill: '#f9a8d4', stroke: '#db2777', stroke_width: 3 });
+                 p('M140,436 L260,436 L260,452 C260,464 252,468 240,468 L160,468 C148,468 140,464 140,452 Z', { fill: bo, stroke: tono(bo, -0.35), stroke_width: 3 });
             s += ojoGrande(176, 228, 17, g, 'L', '#2563eb') + ojoGrande(224, 228, 17, g, 'R', '#2563eb');
             s += e(164, 262, 10, 6, { fill: '#fb7185', fill_opacity: 0.35 }) + e(236, 262, 10, 6, { fill: '#fb7185', fill_opacity: 0.35 });
             s += bocaSimple(200, 264, 18, g);
             return s + brazos({ piel: '#1f2937', sinManga: true, fino: true }, pose, E);
         },
         gato: function (L, E, pose) {
-            var pe = '#f59e0b', b = tono(pe, -0.4), cl = '#fde7c2', g = E.gesto, s = '';
+            var pe = E.c1 || '#f59e0b', b = tono(pe, -0.4), cl = '#fde7c2', g = E.gesto, s = '', ra = E.c2 || b;
             s += p('M262,440 C344,430 352,330 318,300', { fill: 'none', stroke: b, stroke_width: 24, stroke_linecap: 'round' }) +
                  p('M262,440 C344,430 352,330 318,300', { fill: 'none', stroke: pe, stroke_width: 17, stroke_linecap: 'round' });
             s += e(170, 482, 28, 20, { fill: pe, stroke: b, stroke_width: 3 }) + e(230, 482, 28, 20, { fill: pe, stroke: b, stroke_width: 3 }) +
@@ -486,17 +486,108 @@
             s += p('M128,112 L130,30 L192,78 Z M272,112 L270,30 L208,78 Z', { fill: pe, stroke: b, stroke_width: 3, stroke_linejoin: 'round' }) +
                  p('M140,96 L142,52 L176,80 Z M260,96 L258,52 L224,80 Z', { fill: '#f9a8d4' });
             s += e(200, 152, 98, 86, { fill: pe, stroke: b, stroke_width: 3 });
-            s += p('M200,68 L200,96 M178,72 L182,94 M222,72 L218,94', { stroke: b, stroke_width: 5, stroke_linecap: 'round' });
+            s += p('M200,68 L200,96 M178,72 L182,94 M222,72 L218,94', { stroke: ra, stroke_width: 5, stroke_linecap: 'round' });
             s += e(200, 196, 38, 24, { fill: cl });
             s += ojoGrande(164, 146, 21, g, 'L', '#16a34a') + ojoGrande(236, 146, 21, g, 'R', '#16a34a');
             s += p('M191,180 L209,180 L200,190 Z', { fill: '#f472b6', stroke: '#be185d', stroke_width: 2, stroke_linejoin: 'round' });
             s += p('M150,188 L104,180 M150,196 L102,200 M250,188 L296,180 M250,196 L298,200', { stroke: TINTA, stroke_width: 2.5, stroke_linecap: 'round' });
             s += bocaSimple(200, 196, 14, g);
             return s + brazos({ piel: pe, sinManga: true }, pose, E);
+        },
+        perro: function (L, E, pose) {
+            var pe = E.c1 || '#c08a4a', b = tono(pe, -0.4), or = E.c2 || '#7c4a1e', cl = '#fdf0dc', g = E.gesto, s = '';
+            // Cola que se mueve (hacia arriba) y patas
+            s += p('M266,430 C318,420 330,380 322,340', { fill: 'none', stroke: b, stroke_width: 22, stroke_linecap: 'round' }) +
+                 p('M266,430 C318,420 330,380 322,340', { fill: 'none', stroke: pe, stroke_width: 15, stroke_linecap: 'round' });
+            s += e(170, 484, 28, 18, { fill: cl, stroke: b, stroke_width: 3 }) + e(230, 484, 28, 18, { fill: cl, stroke: b, stroke_width: 3 });
+            s += e(200, 362, 86, 110, { fill: pe, stroke: b, stroke_width: 3 }) + e(200, 386, 50, 70, { fill: cl }) +
+                 e(244, 330, 22, 28, { fill: or, fill_opacity: 0.85 });
+            // Collar con placa
+            s += p('M142,262 Q200,290 258,262', { fill: 'none', stroke: '#dc2626', stroke_width: 12, stroke_linecap: 'round' }) + c(200, 284, 9, { fill: '#facc15', stroke: '#a16207', stroke_width: 2 });
+            // Cabeza con orejas caídas
+            s += e(200, 156, 96, 88, { fill: pe, stroke: b, stroke_width: 3 }) + e(232, 128, 30, 24, { fill: or, fill_opacity: 0.85 });
+            s += p('M112,108 C80,120 82,210 106,228 C120,236 136,220 134,190 C132,160 140,124 112,108 Z', { fill: or, stroke: tono(or, -0.35), stroke_width: 3, stroke_linejoin: 'round' }) +
+                 p('M288,108 C320,120 318,210 294,228 C280,236 264,220 266,190 C268,160 260,124 288,108 Z', { fill: or, stroke: tono(or, -0.35), stroke_width: 3, stroke_linejoin: 'round' });
+            s += e(200, 196, 50, 36, { fill: cl, stroke: tono(cl, -0.2), stroke_width: 2 });
+            s += ojoGrande(166, 146, 19, g, 'L', '#7c4a1e') + ojoGrande(234, 146, 19, g, 'R', '#7c4a1e');
+            s += e(200, 180, 16, 11, { fill: TINTA }) + e(195, 176, 5, 3, { fill: '#ffffff', fill_opacity: 0.6 });
+            if (g === 'feliz' || g === 'risa') s += p('M190,212 Q200,240 210,212 Z', { fill: '#f472b6', stroke: '#be185d', stroke_width: 2, stroke_linejoin: 'round' });
+            s += bocaSimple(200, 204, 16, g);
+            return s + brazos({ piel: pe, sinManga: true }, pose, E);
+        },
+        tortuga: function (L, E, pose) {
+            var pi = E.c1 || '#86efac', b = tono(pi, -0.45), ca = E.c2 || '#15803d', bc = tono(ca, -0.35), g = E.gesto, s = '';
+            s += e(162, 480, 30, 22, { fill: pi, stroke: b, stroke_width: 3 }) + e(238, 480, 30, 22, { fill: pi, stroke: b, stroke_width: 3 });
+            // Caparazón (detrás) y pecho
+            s += e(200, 360, 122, 128, { fill: ca, stroke: bc, stroke_width: 4 });
+            [[120, 300], [280, 300], [104, 380], [296, 380], [126, 452], [274, 452]].forEach(function (q) {
+                s += c(q[0], q[1], 22, { fill: tono(ca, 0.18), stroke: bc, stroke_width: 2.5 });
+            });
+            s += e(200, 372, 74, 104, { fill: '#fde68a', stroke: '#ca8a04', stroke_width: 3 }) +
+                 p('M134,330 L266,330 M128,372 L272,372 M134,414 L266,414 M200,270 L200,474', { stroke: '#ca8a04', stroke_width: 2.5 });
+            s += '<rect x="176" y="214" width="48" height="50" rx="16" fill="' + pi + '" stroke="' + b + '" stroke-width="3"/>';
+            s += e(200, 158, 80, 74, { fill: pi, stroke: b, stroke_width: 3 }) + e(158, 186, 10, 6, { fill: '#fb7185', fill_opacity: 0.35 }) + e(242, 186, 10, 6, { fill: '#fb7185', fill_opacity: 0.35 });
+            s += ojoGrande(172, 146, 18, g, 'L', '#7c2d12') + ojoGrande(228, 146, 18, g, 'R', '#7c2d12');
+            s += bocaSimple(200, 190, 20, g);
+            // Gafitas de sabia
+            s += c(172, 146, 24, { fill: 'none', stroke: '#7c2d12', stroke_width: 3.5 }) + c(228, 146, 24, { fill: 'none', stroke: '#7c2d12', stroke_width: 3.5 }) +
+                 p('M196,144 Q200,140 204,144', { fill: 'none', stroke: '#7c2d12', stroke_width: 3.5 });
+            return s + brazos({ piel: pi, sinManga: true }, pose, E);
+        },
+        dinosaurio: function (L, E, pose) {
+            var pi = E.c1 || '#4ade80', b = tono(pi, -0.45), pu = E.c2 || '#f97316', g = E.gesto, s = '';
+            var puas = function (pts) { return pts.map(function (q) { return p('M' + (q[0] - 13) + ',' + q[1] + ' L' + q[0] + ',' + (q[1] - 24) + ' L' + (q[0] + 13) + ',' + q[1] + ' Z', { fill: pu, stroke: tono(pu, -0.35), stroke_width: 2.5, stroke_linejoin: 'round' }); }).join(''); };
+            // Cola con púas
+            s += puas([[300, 404], [326, 420], [348, 440]]);
+            s += p('M260,400 C320,400 360,430 380,470 C340,470 300,458 262,452 Z', { fill: pi, stroke: b, stroke_width: 3, stroke_linejoin: 'round' });
+            s += e(168, 482, 30, 22, { fill: pi, stroke: b, stroke_width: 3 }) + e(232, 482, 30, 22, { fill: pi, stroke: b, stroke_width: 3 }) +
+                 p('M152,494 l0,-7 M166,497 l0,-7 M180,494 l0,-7 M220,494 l0,-7 M234,497 l0,-7 M248,494 l0,-7', { stroke: '#ffffff', stroke_width: 4, stroke_linecap: 'round' });
+            s += e(200, 364, 90, 112, { fill: pi, stroke: b, stroke_width: 3 }) + e(200, 384, 54, 80, { fill: '#fef9c3' }) +
+                 p('M156,340 Q200,350 244,340 M152,380 Q200,392 248,380 M156,420 Q200,432 244,420', { fill: 'none', stroke: '#fde68a', stroke_width: 3 });
+            // Cabeza con púas
+            s += puas([[150, 86], [176, 70], [200, 64], [224, 70], [250, 86]]);
+            s += e(200, 158, 100, 86, { fill: pi, stroke: b, stroke_width: 3 }) + c(150, 120, 10, { fill: tono(pi, -0.15) }) + c(250, 116, 7, { fill: tono(pi, -0.15) });
+            s += c(186, 182, 3.5, { fill: b }) + c(214, 182, 3.5, { fill: b });
+            s += ojoGrande(162, 140, 21, g, 'L', '#ca8a04') + ojoGrande(238, 140, 21, g, 'R', '#ca8a04');
+            s += bocaSimple(200, 200, 30, g);
+            if (g === 'feliz' || g === 'guino') s += p('M182,207 l5,8 l5,-6 M208,206 l5,8 l5,-8', { fill: '#ffffff', stroke: TINTA, stroke_width: 1.5, stroke_linejoin: 'round' });
+            return s + brazos({ piel: pi, sinManga: true }, pose, E);
+        },
+        superheroe: function (L, E, pose) {
+            var tr = E.c1 || '#2563eb', bt = tono(tr, -0.35), ca = E.c2 || '#dc2626', bc = tono(ca, -0.35), g = E.gesto, s = '';
+            var piel = L.piel, bp = tono(piel, -0.35), mujer = L.genero === 'mujer';
+            // Capa (detrás de todo)
+            s += p('M136,256 C120,330 96,420 84,496 Q200,470 316,496 C304,420 280,330 264,256 Z', { fill: ca, stroke: bc, stroke_width: 3, stroke_linejoin: 'round' });
+            s += pelo(L, 'atras');
+            // Piernas con botas
+            s += '<rect x="152" y="420" width="44" height="72" rx="14" fill="' + tr + '" stroke="' + bt + '" stroke-width="3"/>' +
+                 '<rect x="204" y="420" width="44" height="72" rx="14" fill="' + tr + '" stroke="' + bt + '" stroke-width="3"/>' +
+                 '<rect x="150" y="452" width="48" height="44" rx="10" fill="' + ca + '" stroke="' + bc + '" stroke-width="3"/>' +
+                 '<rect x="202" y="452" width="48" height="44" rx="10" fill="' + ca + '" stroke="' + bc + '" stroke-width="3"/>' +
+                 e(172, 498, 30, 11, { fill: ca, stroke: bc, stroke_width: 3 }) + e(228, 498, 30, 11, { fill: ca, stroke: bc, stroke_width: 3 });
+            s += '<rect x="186" y="222" width="28" height="34" fill="' + piel + '" stroke="' + bp + '" stroke-width="3"/>';
+            var torso = mujer ? 'M132,268 C136,250 162,244 200,244 C238,244 264,250 268,268 C272,300 258,326 258,348 C258,370 282,402 284,420 C284,430 278,434 268,434 L132,434 C122,434 116,430 116,420 C118,402 142,370 142,348 C142,326 128,300 132,268 Z'
+                              : 'M126,268 C130,250 160,244 200,244 C240,244 270,250 274,268 L284,420 C284,430 278,434 268,434 L132,434 C122,434 116,430 116,420 Z';
+            s += p(torso, { fill: tr, stroke: bt, stroke_width: 3, stroke_linejoin: 'round' });
+            // Escudo en el pecho: una estrella, y el cinturón
+            s += c(200, 316, 32, { fill: '#facc15', stroke: '#a16207', stroke_width: 3 });
+            var pts = [];
+            for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 9 : 22; pts.push((200 + Math.cos(a) * r).toFixed(1) + ',' + (318 + Math.sin(a) * r).toFixed(1)); }
+            s += '<polygon points="' + pts.join(' ') + '" fill="' + ca + '" stroke="' + bc + '" stroke-width="2" stroke-linejoin="round"/>';
+            s += '<rect x="118" y="400" width="164" height="16" rx="4" fill="#facc15" stroke="#a16207" stroke-width="2.5"/><rect x="188" y="397" width="24" height="22" rx="4" fill="' + ca + '" stroke="#a16207" stroke-width="2.5"/>';
+            // Broches de la capa en los hombros
+            s += c(140, 262, 8, { fill: '#facc15', stroke: '#a16207', stroke_width: 2 }) + c(260, 262, 8, { fill: '#facc15', stroke: '#a16207', stroke_width: 2 });
+            // Cara, pelo y antifaz (con huecos para los ojos)
+            s += cara(L, g) + pelo(L, 'delante');
+            var hueco = function (x) { return 'M' + (x - 13) + ',154 a13,12 0 1,0 26,0 a13,12 0 1,0 -26,0 Z'; };
+            s += '<path fill-rule="evenodd" d="M140,150 C142,132 186,130 198,146 L202,146 C214,130 258,132 260,150 C262,170 238,176 222,170 L200,162 L178,170 C162,176 138,170 140,150 Z ' +
+                 hueco(170) + ' ' + hueco(230) + '" fill="' + tr + '" stroke="' + bt + '" stroke-width="2.5"/>';
+            return s + brazos({ piel: tr, sinManga: true }, pose, E);
+
         }
     };
     // Dónde queda la boca de cada uno (para la cola del globo)
-    var BOCA = { buho: 228, robot: 168, lapiz: 266, gato: 198 };
+    var BOCA = { buho: 228, robot: 168, lapiz: 266, gato: 198, perro: 204, tortuga: 190, dinosaurio: 200, superheroe: 200 };
     function bocaY(L) { return L.especie ? BOCA[L.especie] || 200 : L.nino ? 250 : 200; }
 
     function personaje(L, E) {
@@ -596,8 +687,15 @@
     // ------------------------------------------------------------------ la imagen completa
     // El personaje listo que se escogió (estudiantes, búho…) o el del docente
     function resolver(look, escena) {
-        var pre = (OPC.personajes || {})[(escena || {}).quien];
-        return pre ? Object.assign({}, OPC.look || {}, pre) : Object.assign({}, OPC.look || {}, look || {});
+        var E = escena || {}, pre = (OPC.personajes || {})[E.quien];
+        if (!pre) return Object.assign({}, OPC.look || {}, look || {});
+        var L = Object.assign({}, OPC.look || {}, pre);
+        // Los humanos listos (no los superhéroes, que usan los colores en su dibujo): ropa y lo de abajo
+        if (!L.especie) {
+            if (E.c1) { if (L.ropa === 'bata') L.c_ropa2 = E.c1; else L.c_ropa = E.c1; }
+            if (E.c2) L.c_pantalon = E.c2;
+        }
+        return L;
     }
     // Un pedazo del personaje (para las miniaturas de cada opción)
     function recorte(look, escena, vb) {
@@ -793,6 +891,18 @@
         g.appendChild(otro);
         return el('div', { class: 'mmp-fila', 'data-color': clave }, [el('div', { class: 'mmp-etq', text: ETIQ[clave] }), g]);
     }
+    // Colores de un personaje listo (traje del superhéroe, pelaje del perro…): van en la escena, no en «Mi personaje»
+    function grupoColorEsc(clave) {
+        var g = el('div', { class: 'mmp-colores', role: 'group' });
+        PALETA.forEach(function (col) {
+            g.appendChild(el('button', { type: 'button', class: 'mmp-color', 'data-k': clave, 'data-v': col, style: 'background:' + col, title: col, 'aria-label': col,
+                onclick: function () { est.escena[clave] = col; pintar(); } }));
+        });
+        var otro = el('input', { type: 'color', class: 'mmp-otro', 'data-k': clave, title: 'Otro color', 'aria-label': 'Otro color' });
+        otro.addEventListener('input', function () { est.escena[clave] = otro.value; pintar(); });
+        g.appendChild(otro);
+        return el('div', { class: 'mmp-fila' }, [el('div', { class: 'mmp-etq', 'data-etq-color': clave }), g]);
+    }
     function panel(id, hijos) { return el('div', { class: 'mmp-panel d-none', 'data-panel': id }, hijos); }
     function armar() {
         if (modal) return;
@@ -818,7 +928,7 @@
                     // El nombre sugerido cambia con el personaje, salvo que el docente haya escrito otro
                     var N = OPC.nombres || {}, actual = est.escena.nombre || '';
                     var sugerido = !actual || Object.keys(N).some(function (k) { return N[k] === actual; });
-                    est.escena.quien = o[0];
+                    est.escena.quien = o[0]; est.escena.c1 = ''; est.escena.c2 = '';
                     if (sugerido) { est.escena.nombre = N[o[0]] || ''; modal.querySelector('#mmp-nombre').value = est.escena.nombre; }
                     pintar();
                 } }, [el('img', { alt: '' }), el('span', { text: o[1] })]));
@@ -839,7 +949,12 @@
             pintar(true);
         });
         var paneles = [
-            panel('quien', [el('div', { class: 'small text-muted mb-2', text: '¿No quiere usar su propio personaje? Escoja uno listo: estudiantes, el búho profe, un robot… Su personaje no se borra.' }), quien]),
+            panel('quien', [el('div', { class: 'small text-muted mb-2', text: '¿No quiere usar su propio personaje? Escoja uno listo: estudiantes, animales, superhéroes… Su personaje no se borra.' }), quien,
+                el('div', { id: 'mmp-col-listo', class: 'mt-3 pt-2 border-top' }, [
+                    el('div', { class: 'mmp-etq mb-1', text: 'Colores de este personaje' }),
+                    grupoColorEsc('c1'), grupoColorEsc('c2'),
+                    el('button', { type: 'button', class: 'btn btn-sm btn-link px-0', text: 'Volver a sus colores de siempre',
+                                   onclick: function () { est.escena.c1 = ''; est.escena.c2 = ''; pintar(); } })])]),
             panel('escena', [
                 el('div', { class: 'mmp-etq mb-1', text: 'Pose' }), poses,
                 grupoOpciones('Cara', S.gesto || [], 'escena', 'gesto'),
@@ -926,6 +1041,9 @@
             else if (ZONA_ESC[k]) mini(b, recorte(est.look, Object.assign({}, est.escena, { pose: 'parado' }, cambio), ZONA_ESC[k](L0)));
             else mini(b, recorte(Object.assign({}, est.look, cambio), { pose: 'parado', gesto: est.escena.gesto }, ZONA[k]));
         });
+        var etq = (OPC.colores_listos || {})[est.escena.quien];
+        modal.querySelector('#mmp-col-listo').classList.toggle('d-none', propio || !etq);
+        if (etq) ['c1', 'c2'].forEach(function (k, i) { modal.querySelector('[data-etq-color="' + k + '"]').textContent = etq[i]; });
         var conCarne = !L0.especie && L0.accesorio === 'carnet';
         modal.querySelector('#mmp-nota-carne').classList.toggle('d-none', est.escena.nombre_en !== 'carne' || conCarne);
         modal.querySelector('#mmp-mejillas').checked = !!est.look.mejillas;

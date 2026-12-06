@@ -120,6 +120,13 @@ class ColorDocumentos(TestCase):
 
 
 class JuegosEnLaSalaYEnVivo(MisJuegos):
+    def setUp(self):
+        super().setUp()
+        # El muro cuenta las publicaciones del día en la caché por número de usuario: otra prueba que corrió antes
+        # pudo dejar lleno el conteo de un usuario con el mismo número.
+        from django.core.cache import cache
+        cache.clear()
+
     def test_compartir_en_la_sala_probar_e_importar(self):
         from chat.models import Publicacion
         from chat.views_colegas import perfil_de

@@ -360,7 +360,6 @@ class PistasDeLaCamara(UnaSolaIdaAlServidor):
         sin = self.c.post(self.url('escanear/foto/'), {'foto': SimpleUploadedFile('h.jpg', datos, 'image/jpeg')}).json()
         con = self.c.post(self.url('escanear/foto/'), {'foto': SimpleUploadedFile('h.jpg', datos, 'image/jpeg'),
                                                        'marcas': json.dumps(pistas)}).json()
-        print('SIN pistas:', sin.get('ok'), {int(k): v for k, v in sin.get('respuestas', {}).items() if v}, len(sin.get('dudas', [])))
         self.assertTrue(con['ok'], con)
         self.assertEqual({int(k): v for k, v in con['respuestas'].items() if v}, marcadas)
         self.assertEqual(con['dudas'], [])
@@ -393,8 +392,6 @@ class MarcaPegadaAlBorde(UnaSolaIdaAlServidor):
         datos = b.getvalue()
         # Dónde quedaron las marcas (como las vería la cámara): se buscan en la imagen con el motor del servidor.
         sin = self.c.post(self.url('escanear/foto/'), {'foto': SimpleUploadedFile('h.jpg', datos, 'image/jpeg')}).json()
-        print('SIN pistas:', sin.get('ok'), sin.get('error'), {int(k): v for k, v in sin.get('respuestas', {}).items() if v}, len(sin.get('dudas', [])))
-        open('/tmp/claude-0/-home-user-mcolegio-com-co/992cef15-1ebd-50c5-a051-1131c8cc80c9/scratchpad/caso/borde.jpg', 'wb').write(datos)
 
 
 class FotoConFondo(UnaSolaIdaAlServidor):
@@ -427,9 +424,6 @@ class FotoConFondo(UnaSolaIdaAlServidor):
         sin = self.c.post(self.url('escanear/foto/'), {'foto': SimpleUploadedFile('h.jpg', datos, 'image/jpeg')}).json()
         con = self.c.post(self.url('escanear/foto/'), {'foto': SimpleUploadedFile('h.jpg', datos, 'image/jpeg'),
                                                        'marcas': json.dumps(pistas)}).json()
-        print('SIN pistas:', sin.get('ok'), sin.get('error'), {int(k): v for k, v in sin.get('respuestas', {}).items() if v}, len(sin.get('dudas', [])))
-        print('CON pistas:', con.get('ok'), {int(k): v for k, v in con.get('respuestas', {}).items() if v}, len(con.get('dudas', [])))
-        open('/tmp/claude-0/-home-user-mcolegio-com-co/992cef15-1ebd-50c5-a051-1131c8cc80c9/scratchpad/caso/fondo.jpg', 'wb').write(datos)
         self.assertEqual({int(k): v for k, v in con['respuestas'].items() if v}, marcadas)
 
 

@@ -1,20 +1,18 @@
-mcolegio · Mejoras 0126 (6 de diciembre de 2026)
-Rama: mejoras-sabana-y-pegado · commit 5ded5f5
+mcolegio · Mejoras 0127 (6 de diciembre de 2026)
+Rama: mejoras-sabana-y-pegado · commit 04da81c
 
 Qué trae
-Portada nueva de mcolegio.com.co, con el estilo de Mi Salón Virtual:
-  - Barra corta: Para colegios, Para docentes, Colegios, Contacto y el botón «Ingresar».
-  - «Ingresar» abre una ventana que pregunta cómo entrar:
-      · Por mi colegio: lista de colegios con buscador (nombre o municipio, sin importar tildes).
-        Cada colegio lleva a su portal (su dominio propio o nombre.mcolegio.com.co).
-      · Docente independiente: va directo a la página de entrada de Mi Salón Virtual.
-  - Debajo de la portada quedan a la vista las mismas dos opciones.
-  - La dirección mcolegio.com.co/#ingresar abre la ventana de una vez (sirve para compartir).
-La portada de Mi Salón Virtual también tiene el botón «Ingresar» con la misma ventana.
+Mi personaje, personajes listos nuevos:
+  - Perrito, Tortuga sabia, Dinosaurio, Superhéroe y Superheroína.
+  - Cada personaje listo trae dos colores que el docente puede cambiar
+    (al superhéroe: el traje y la capa/botas), con «Volver a sus colores de siempre».
+  - Nombres sugeridos para cada uno (se pueden cambiar).
+Pruebas:
+  - Se quitaron unas líneas de depuración en puntoexacto/test_camara.py.
+  - test_juegos_colores.py limpia la caché antes de cada prueba.
 
 Al publicar
-- Copiar los archivos en las mismas carpetas del proyecto (templates/landing/_ingresar.html es nuevo).
-- No hay migraciones nuevas ni archivos estáticos nuevos (no hace falta collectstatic).
-- Reiniciar la aplicación (cambiaron archivos .py).
-- Requiere el zip 0125 ya publicado.
-- static/css/landing.css ya no lo usa la portada; se puede dejar.
+- Copiar los archivos en las mismas carpetas del proyecto.
+- Archivo estático cambiado (personaje.js): correr collectstatic.
+- No hay migraciones nuevas. Reiniciar la aplicación (cambiaron archivos .py).
+- Requiere los zips 0125 y 0126 ya publicados.
