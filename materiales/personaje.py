@@ -17,21 +17,59 @@ RASGOS = {
     'barba': [('no', 'Sin barba'), ('barba', 'Barba'), ('bigote', 'Bigote'), ('candado', 'Candado')],
     'ropa': [('camiseta', 'Camiseta'), ('camisa', 'Camisa'), ('saco', 'Saco'), ('bata', 'Bata'),
              ('sueter', 'Suéter'), ('vestido', 'Vestido')],
+    'manga': [('auto', 'Según la prenda'), ('corta', 'Corta'), ('larga', 'Larga')],
+    'por_dentro': [('fuera', 'Por fuera'), ('dentro', 'Por dentro, con correa')],
+    'abajo': [('pantalon', 'Pantalón'), ('jean', 'Jean'), ('bermuda', 'Bermuda'), ('falda', 'Falda')],
+    'zapatos': [('formales', 'Formales'), ('tenis', 'Tenis'), ('botas', 'Botas'), ('baletas', 'Baletas'),
+                ('sandalias', 'Sandalias')],
+    'sombrero': [('no', 'Nada'), ('gorra', 'Gorra'), ('sombrero', 'Sombrero'), ('gorro', 'Gorro de lana'),
+                 ('diadema', 'Diadema'), ('birrete', 'Birrete de grado')],
     'accesorio': [('no', 'Nada'), ('carnet', 'Carné'), ('corbata', 'Corbata'), ('corbatin', 'Corbatín'),
                   ('collar', 'Collar'), ('panoleta', 'Pañoleta')],
 }
-COLORES = ('piel', 'c_pelo', 'c_ojos', 'c_ropa', 'c_ropa2', 'c_pantalon', 'c_acc', 'c_gafas')
+COLORES = ('piel', 'c_pelo', 'c_ojos', 'c_ropa', 'c_ropa2', 'c_pantalon', 'c_acc', 'c_gafas', 'c_zapatos', 'c_sombrero')
 PIELES = ['#fde3cf', '#f6cfa8', '#e9b58a', '#d49a6a', '#b07548', '#8a5530', '#5e3a22']
 LOOK_DEFECTO = {
     'cabello': 'corto', 'ojos': 'puntos', 'cejas': 'finas', 'gafas': 'no', 'barba': 'no', 'ropa': 'saco',
-    'accesorio': 'carnet', 'mejillas': True,
+    'accesorio': 'carnet', 'mejillas': True, 'manga': 'auto', 'por_dentro': 'fuera', 'abajo': 'pantalon',
+    'zapatos': 'formales', 'sombrero': 'no',
     'piel': '#e9b58a', 'c_pelo': '#3b2416', 'c_ojos': '#5b3a1e', 'c_ropa': '#1f3a68', 'c_ropa2': '#f8fafc',
-    'c_pantalon': '#334155', 'c_acc': '#dc2626', 'c_gafas': '#1f2937',
+    'c_pantalon': '#334155', 'c_acc': '#dc2626', 'c_gafas': '#1f2937', 'c_zapatos': '#3f2a1d', 'c_sombrero': '#1f3a68',
 }
+
+# Personajes listos, por si el docente no quiere usar el suyo. Los humanos son el mismo muñeco con otra ropa (los
+# estudiantes, con proporciones de niño); los demás tienen su propio dibujo. Todos son dibujos propios de mcolegio.
+_UNIFORME = {'ropa': 'camisa', 'c_ropa': '#f8fafc', 'por_dentro': 'dentro', 'c_pantalon': '#1e3a8a', 'zapatos': 'formales',
+             'c_zapatos': '#111827', 'accesorio': 'no', 'barba': 'no', 'mejillas': True, 'manga': 'corta'}
+PERSONAJES = [
+    ('yo', 'Mi personaje', None),
+    ('nino', 'Estudiante (niño)', dict(_UNIFORME, nino=True, cabello='corto', c_pelo='#2b1a0e', piel='#d49a6a', ojos='grandes')),
+    ('nina', 'Estudiante (niña)', dict(_UNIFORME, nino=True, cabello='cola', c_pelo='#3b2416', piel='#f6cfa8', ojos='pestanas',
+                                       abajo='falda', c_acc='#dc2626', zapatos='baletas')),
+    ('deportista', 'Estudiante deportista', dict(_UNIFORME, nino=True, ropa='camiseta', c_ropa='#15803d', por_dentro='fuera',
+                                                  abajo='bermuda', c_pantalon='#f8fafc', zapatos='tenis', c_zapatos='#f8fafc',
+                                                  sombrero='gorra', c_sombrero='#dc2626', cabello='rapado', piel='#8a5530')),
+    ('lectora', 'Estudiante con gafas', dict(_UNIFORME, nino=True, ropa='sueter', c_ropa='#7c3aed', c_ropa2='#f8fafc',
+                                             cabello='trenzas', c_pelo='#111827', c_acc='#f2d16b', piel='#b07548',
+                                             gafas='redondas', c_gafas='#be185d', abajo='jean', c_pantalon='#2563eb',
+                                             zapatos='tenis', c_zapatos='#be185d', manga='larga')),
+    ('abuelo', 'Abuelo sabio', {'cabello': 'calvo', 'c_pelo': '#e5e7eb', 'barba': 'barba', 'gafas': 'redondas', 'ropa': 'sueter',
+                                'c_ropa': '#a0522d', 'c_ropa2': '#f8fafc', 'c_pantalon': '#6b7280', 'piel': '#f6cfa8',
+                                'accesorio': 'no', 'sombrero': 'sombrero', 'c_sombrero': '#d4a056'}),
+    ('cientifica', 'Científica', {'cabello': 'rizos', 'c_pelo': '#111827', 'ropa': 'bata', 'c_ropa2': '#0f766e', 'piel': '#5e3a22',
+                                  'gafas': 'cuadradas', 'c_gafas': '#0f766e', 'accesorio': 'carnet', 'c_acc': '#0f766e',
+                                  'zapatos': 'tenis', 'c_zapatos': '#0f766e', 'barba': 'no'}),
+    ('buho', 'Búho profe', {'especie': 'buho'}),
+    ('robot', 'Robot ayudante', {'especie': 'robot'}),
+    ('lapiz', 'Lápiz animado', {'especie': 'lapiz'}),
+    ('gato', 'Gato curioso', {'especie': 'gato'}),
+]
+QUIEN = [(k, n) for k, n, _ in PERSONAJES]
 
 # Lo que hace en la imagen
 ESCENA = {
-    'pose': [('saludar', 'Saludando'), ('explicar', 'Explicando'), ('senalar', 'Señalando'), ('pensar', 'Pensando'),
+    'quien': QUIEN,
+    'pose': [('parado', 'De pie'), ('saludar', 'Saludando'), ('explicar', 'Explicando'), ('senalar', 'Señalando'), ('pensar', 'Pensando'),
              ('celebrar', 'Celebrando'), ('leer', 'Leyendo'), ('pulgar', '¡Muy bien!'), ('lupa', 'Con lupa'),
              ('puntero', 'Con puntero')],
     'gesto': [('feliz', 'Feliz'), ('risa', 'Riendo'), ('sorprendido', 'Sorprendido'), ('guino', 'Guiño'),
@@ -40,7 +78,7 @@ ESCENA = {
               ('grito', '¡Atención!'), ('tablero', 'Tablero')],
     'lado': [('derecha', 'Globo a la derecha'), ('izquierda', 'Globo a la izquierda')],
 }
-ESCENA_DEFECTO = {'pose': 'saludar', 'gesto': 'feliz', 'globo': 'dialogo', 'lado': 'derecha',
+ESCENA_DEFECTO = {'quien': 'yo', 'pose': 'saludar', 'gesto': 'feliz', 'globo': 'dialogo', 'lado': 'derecha',
                   'texto': '¡Hola! Hoy vamos a aprender algo nuevo.'}
 MAX_TEXTO = 160
 _HEX = re.compile(r'^#[0-9a-fA-F]{6}$')
@@ -49,7 +87,7 @@ _HEX = re.compile(r'^#[0-9a-fA-F]{6}$')
 def opciones():
     """Lo que el editor necesita para armar el creador (va en un json_script)."""
     return {'rasgos': RASGOS, 'escena': ESCENA, 'pieles': PIELES, 'look': LOOK_DEFECTO, 'escena_defecto': ESCENA_DEFECTO,
-            'max_texto': MAX_TEXTO}
+            'max_texto': MAX_TEXTO, 'personajes': {k: v for k, _, v in PERSONAJES if v}}
 
 
 def _elegir(d, clave, lista, defecto):

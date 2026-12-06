@@ -169,6 +169,28 @@ class EnElColegio(ColegioDePrueba):
         malo = self.profe.post('/materiales/personaje/guardar/', json.dumps({'png': 'data:image/png;base64,AAAA'}), content_type='application/json')
         self.assertEqual(malo.status_code, 400)
 
+    def test_personaje_prendas_y_personajes_listos(self):
+        from materiales import personaje as P
+        look = P.limpiar_look({'por_dentro': 'dentro', 'abajo': 'falda', 'zapatos': 'tenis', 'sombrero': 'gorra',
+                               'manga': 'corta', 'c_zapatos': '#FFFFFF', 'c_sombrero': 'azul'})
+        self.assertEqual((look['por_dentro'], look['abajo'], look['zapatos'], look['sombrero'], look['manga']),
+                         ('dentro', 'falda', 'tenis', 'gorra', 'corta'))
+        self.assertEqual((look['c_zapatos'], look['c_sombrero']), ('#ffffff', P.LOOK_DEFECTO['c_sombrero']))
+        # Un look guardado antes (sin las prendas nuevas) se completa con lo de siempre
+        viejo = P.limpiar_look({'cabello': 'afro'})
+        self.assertEqual((viejo['zapatos'], viejo['por_dentro'], viejo['sombrero']), ('formales', 'fuera', 'no'))
+        self.assertEqual(P.limpiar_escena({'quien': 'buho'})['quien'], 'buho')
+        self.assertEqual(P.limpiar_escena({'quien': 'dragon'})['quien'], 'yo')
+        self.assertEqual(P.limpiar_escena({'pose': 'parado'})['pose'], 'parado')
+        listos = P.opciones()['personajes']
+        self.assertNotIn('yo', listos)
+        self.assertTrue(listos['nina']['nino'])
+        # Los rasgos de los personajes listos existen de verdad
+        for k, rasgos in listos.items():
+            for clave, v in rasgos.items():
+                if clave in P.RASGOS:
+                    self.assertIn(v, dict(P.RASGOS[clave]), (k, clave))
+
     def test_imagen_con_texto_al_lado_en_word_y_pdf(self):
         import io as _io
         import zipfile
