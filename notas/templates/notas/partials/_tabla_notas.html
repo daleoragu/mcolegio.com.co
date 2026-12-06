@@ -47,6 +47,7 @@
             <div id="error-porcentajes" class="text-danger small mt-2" style="display: none;">La suma debe ser exactamente 100% (o 0% si es informativa).</div>
         </div>
         {% endif %}
+        {% if permiso_nodos %}{% include "notas/partials/_panel_nodos.html" %}{% endif %}
         
         <div id="mensaje-indicadores" class="p-3" style="display: none;"></div>
 

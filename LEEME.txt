@@ -1,18 +1,24 @@
-mcolegio · Mejoras 0127 (6 de diciembre de 2026)
-Rama: mejoras-sabana-y-pegado · commit 04da81c
+mcolegio · Mejoras 0129 (6 de diciembre de 2026)
+Rama: mejoras-sabana-y-pegado · commits 33935d7 y 4e74ab6
+Reemplaza al zip 0128 (ese traía el proyecto completo). Este trae solo los
+archivos que cambiaron después del zip 0127.
 
 Qué trae
-Mi personaje, personajes listos nuevos:
-  - Perrito, Tortuga sabia, Dinosaurio, Superhéroe y Superheroína.
-  - Cada personaje listo trae dos colores que el docente puede cambiar
-    (al superhéroe: el traje y la capa/botas), con «Volver a sus colores de siempre».
-  - Nombres sugeridos para cada uno (se pueden cambiar).
+Nodos de evaluación:
+  - En Configuración de calificaciones el administrador habilita
+    «Permitir que los docentes trabajen por nodos».
+  - Cada docente, en su asignatura, agrupa los componentes en nodos con su
+    porcentaje (p. ej. Académico 70 %: Saber y Hacer; Formativo 30 %: Ser).
+    Las definitivas se recalculan solas y el boletín se ve igual.
+Arreglos:
+  - El avatar del menú superior muestra las iniciales del usuario (ya no usa
+    una imagen de un servicio externo).
+  - Los interruptores de Configuración de calificaciones quedan dentro de su recuadro.
 Pruebas:
-  - Se quitaron unas líneas de depuración en puntoexacto/test_camara.py.
-  - test_juegos_colores.py limpia la caché antes de cada prueba.
+  - notas/tests/test_nodos.py (7 pruebas).
 
 Al publicar
 - Copiar los archivos en las mismas carpetas del proyecto.
-- Archivo estático cambiado (personaje.js): correr collectstatic.
-- No hay migraciones nuevas. Reiniciar la aplicación (cambiaron archivos .py).
-- Requiere los zips 0125 y 0126 ya publicados.
+- Hay una migración nueva (notas 0067): correr «python manage.py migrate».
+- No hay archivos estáticos cambiados. Reiniciar la aplicación.
+- Requiere el zip 0127 ya publicado.

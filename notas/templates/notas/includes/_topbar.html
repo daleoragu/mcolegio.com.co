@@ -170,7 +170,8 @@
                 {% elif user|has_group:"Estudiantes" and user.estudiante.ficha and user.estudiante.ficha.foto %}
                     <img src="{{ user.estudiante.ficha.foto.url }}" alt="Foto de Perfil" class="user-photo">
                 {% else %}
-                    <img src="https://placehold.co/100x100/EBF4FF/0056b3?text={{ user|get_initials }}" alt="Foto de Perfil" class="user-photo">
+                    <span class="user-photo d-inline-flex align-items-center justify-content-center fw-bold" role="img" aria-label="Foto de Perfil"
+                          style="background:#EBF4FF;color:#0056b3;font-size:.8rem">{{ user|get_initials }}</span>
                 {% endif %}
             </a>
             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">

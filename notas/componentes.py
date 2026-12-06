@@ -124,12 +124,99 @@ def pesos(asignacion):
     """
     colegio = asignacion.colegio
     config = ConfiguracionCalificaciones.objects.filter(colegio=colegio).first()
+    lista = codigos(colegio)
+    if config and config.docente_puede_usar_nodos:
+        por_nodos = pesos_por_nodos(getattr(asignacion, 'nodos', None), lista)
+        if por_nodos is not None:
+            return por_nodos
     # Con permiso, la asignación manda solo si el docente ya puso sus porcentajes
     # (al guardarlos queda usar_ponderacion_equitativa=False). Mientras tanto
     # —y así quedan las asignaciones nuevas o importadas— sigue los de la materia.
     propios = config and config.docente_puede_modificar and not asignacion.usar_ponderacion_equitativa
     fuente = asignacion if propios else asignacion.materia
-    return pesos_de(fuente, codigos(colegio))
+    return pesos_de(fuente, lista)
+
+
+# ---------------------------------------------------------------------------
+# Nodos: grupos de componentes con su propio porcentaje
+# ---------------------------------------------------------------------------
+# Ej.: Académico 70 % (SABER 60, HACER 40) y Formativo 30 % (SER 100).
+# Pesos efectivos: SABER 42, HACER 28, SER 30. El boletín y la planilla siguen
+# mostrando los mismos componentes; solo cambia cuánto pesa cada uno.
+
+def _num(v):
+    try:
+        return Decimal(str(v).strip().replace(',', '.'))
+    except Exception:
+        return None
+
+
+def validar_nodos(nodos, lista_codigos):
+    """Lista de errores (texto) de unos nodos; vacía si están bien."""
+    errores = []
+    if not isinstance(nodos, list) or not nodos:
+        return ['No hay nodos.']
+    vistos = set()
+    total = Decimal('0')
+    for i, nodo in enumerate(nodos, 1):
+        if not isinstance(nodo, dict):
+            errores.append(f'El nodo {i} no es válido.')
+            continue
+        nombre = str(nodo.get('nombre') or '').strip() or f'Nodo {i}'
+        peso = _num(nodo.get('peso'))
+        if peso is None or peso < 0 or peso > 100:
+            errores.append(f'«{nombre}»: el porcentaje del nodo debe estar entre 0 y 100.')
+            continue
+        total += peso
+        comps = nodo.get('componentes') or {}
+        if not isinstance(comps, dict) or not comps:
+            errores.append(f'«{nombre}» no tiene componentes.')
+            continue
+        suma = Decimal('0')
+        for codigo, v in comps.items():
+            if codigo not in lista_codigos:
+                errores.append(f'«{nombre}»: el componente {codigo} no existe en el colegio.')
+            elif codigo in vistos:
+                errores.append(f'El componente {codigo} está en más de un nodo.')
+            vistos.add(codigo)
+            n = _num(v)
+            if n is None or n < 0:
+                errores.append(f'«{nombre}»: porcentaje no válido para {codigo}.')
+            else:
+                suma += n
+        if suma != 100:
+            errores.append(f'«{nombre}»: los componentes deben sumar 100 (suman {suma.normalize():f}).')
+    if total != 100:
+        errores.append(f'Los nodos deben sumar 100 (suman {total.normalize():f}).')
+    return errores
+
+
+def pesos_por_nodos(nodos, lista_codigos):
+    """{código: porcentaje efectivo} según los nodos, o None si no hay nodos válidos.
+    Los componentes que no estén en ningún nodo pesan 0."""
+    if not nodos or validar_nodos(nodos, lista_codigos):
+        return None
+    efectivos = {c: Decimal('0') for c in lista_codigos}
+    for nodo in nodos:
+        peso = _num(nodo['peso'])
+        for codigo, v in nodo['componentes'].items():
+            efectivos[codigo] = (peso * _num(v) / CIEN).quantize(Decimal('0.01'))
+    return efectivos
+
+
+def limpiar_nodos(nodos):
+    """Deja los nodos con nombre recortado y números como enteros o decimales cortos."""
+    def corto(v):
+        n = _num(v) or Decimal('0')
+        return int(n) if n == n.to_integral_value() else float(n.quantize(Decimal('0.01')))
+    limpios = []
+    for i, nodo in enumerate(nodos or [], 1):
+        if not isinstance(nodo, dict):
+            continue
+        limpios.append({'nombre': (str(nodo.get('nombre') or '').strip() or f'Nodo {i}')[:60],
+                        'peso': corto(nodo.get('peso')),
+                        'componentes': {str(c): corto(v) for c, v in (nodo.get('componentes') or {}).items()}})
+    return limpios
 
 
 def fijar_pesos(obj, valores, equitativa=None):

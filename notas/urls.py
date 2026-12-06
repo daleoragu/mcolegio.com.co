@@ -174,6 +174,7 @@ urlpatterns = [
 
     # --- Rutas para Docentes ---
     path('docente/ingresar-notas/', ingreso_notas_views.IngresoNotasView.as_view(), name='ingresar_notas_periodo'),
+    path('docente/ingresar-notas/nodos/', ingreso_notas_views.guardar_nodos, name='guardar_nodos'),
     path('docente/exportar-planillas/<int:docente_id>/<int:periodo_id>/', import_export_planillas_views.exportar_planillas_docente, name='exportar_planillas_docente'),
     path('docente/planillas/', planillas_views.mis_planillas, name='mis_planillas'),
     path('alertas-tempranas/', alertas_views.alertas_tempranas, name='alertas_tempranas'),
