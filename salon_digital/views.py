@@ -178,8 +178,10 @@ def landing(request):
     if cuenta:
         return redirect('aula:inicio')
     from . import social
+    from notas.views.portal_views import colegios_para_ingresar
     return render(request, 'salon_digital/landing.html', {
         'total_docentes': Cuenta.objects.filter(estado='verificada').count(),
+        'colegios_ingreso': colegios_para_ingresar(),
         'proveedores': social.disponibles(),
     })
 

@@ -111,6 +111,23 @@ def _contexto_diseno(request, colegio):
     return ctx
 
 
+def colegios_para_ingresar():
+    """Los colegios con su dirección, para el selector «Ingresar» de las portadas (mcolegio y Mi Salón Virtual)."""
+    lista = []
+    for c in Colegio.objects.order_by('nombre').only('nombre', 'slug', 'domain', 'escudo', 'ciudad', 'departamento'):
+        try:
+            escudo = c.escudo.url if c.escudo else ''
+        except Exception:
+            escudo = ''
+        lista.append({
+            'nombre': c.nombre,
+            'url': f'https://{c.domain}' if c.domain else f'https://{c.slug}.mcolegio.com.co',
+            'lugar': ', '.join(x for x in (c.ciudad, c.departamento) if x),
+            'escudo': escudo,
+        })
+    return lista
+
+
 def portal_vista(request):
     """
     Renderiza el portal público.
@@ -148,6 +165,7 @@ def portal_vista(request):
         url_docente, aviso_docente = _buscar_estatico('docente')
         return render(request, 'landing/index.html', {
             'colegios': todos_los_colegios,
+            'colegios_ingreso': colegios_para_ingresar(),
             # Si la imagen no está, llega None y el marcador dice por qué.
             'imagen_hero': url_hero, 'aviso_hero': aviso_hero,
             'imagen_docente': url_docente, 'aviso_docente': aviso_docente,
