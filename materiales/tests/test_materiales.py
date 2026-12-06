@@ -157,6 +157,27 @@ class EnElColegio(ColegioDePrueba):
         malo = self.profe.post('/materiales/personaje/guardar/', json.dumps({'png': 'data:image/png;base64,AAAA'}), content_type='application/json')
         self.assertEqual(malo.status_code, 400)
 
+    def test_imagen_con_texto_al_lado_en_word_y_pdf(self):
+        import io as _io
+        import zipfile
+        doc = self.crear(tipo='libre')
+        img = self.profe.post('/materiales/imagen/', {'imagen': png()}).json()['id']
+        bloques = [{'id': 'a', 'tipo': 'imagen', 'imagen': img, 'ancho': 40, 'ajuste': 'cuadrado', 'alinear': 'izquierda', 'pie': ''},
+                   {'id': 'b', 'tipo': 'texto', 'html': '<p>Texto al lado derecho</p>'},
+                   {'id': 'c', 'tipo': 'imagen', 'imagen': img, 'ancho': 40, 'ajuste': 'cuadrado', 'alinear': 'derecha', 'pie': ''},
+                   {'id': 'd', 'tipo': 'texto', 'html': '<p>Texto al lado izquierdo</p>'}]
+        self.profe.post(f'/materiales/{doc.pk}/guardar/', json.dumps({'titulo': 'Plantas', 'version': doc.version,
+                        'contenido': {'bloques': bloques, 'opciones': doc.contenido['opciones']}}), content_type='application/json')
+        r = self.profe.get(f'/materiales/{doc.pk}/word/')
+        xml = zipfile.ZipFile(_io.BytesIO(r.content)).read('word/document.xml').decode()
+        # Cada imagen pegada a su margen, con el texto alrededor, y la segunda empieza debajo de la primera
+        self.assertEqual(xml.count('<wp:wrapSquare'), 2)
+        self.assertIn('<wp:align>left</wp:align>', xml)
+        self.assertIn('<wp:align>right</wp:align>', xml)
+        self.assertEqual(xml.count('w:clear="all"'), 1)
+        self.assertLess(xml.index('Texto al lado derecho'), xml.index('w:clear="all"'))
+        self.assertEqual(self.profe.get(f'/materiales/{doc.pk}/pdf/?descargar=1').status_code, 200)
+
     def test_crear_guardar_imagen_y_exportar(self):
         self.assertContains(self.profe.get('/materiales/'), 'Guía por momentos')
         doc = self.crear()

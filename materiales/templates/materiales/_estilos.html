@@ -52,6 +52,7 @@
   .mm-hoja { position:relative; }
   .mm-hoja::after { content:""; display:block; clear:both; }
   .mm-bloque.mm-flota-left { float:left; margin-right:12px; z-index:3; }
+  .mm-bloque[data-tipo="imagen"]:not(.mm-libre):not(.mm-flota-left):not(.mm-flota-right), .mm-limpia { clear:both; }
   .mm-bloque.mm-flota-right { float:right; margin-left:12px; z-index:3; }
   .mm-bloque.mm-libre { min-height:0; }
   .mm-libre-caja { position:relative; height:0; container-type:inline-size; }

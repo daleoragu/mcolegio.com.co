@@ -465,6 +465,7 @@
         var i = activo ? indice(activo) : -1;
         datos.bloques.splice(i < 0 ? datos.bloques.length : i + 1, 0, b);
         activo = b.id;
+        if (b.tipo === 'imagen') recien = b.id;          // imagen recién puesta: se pregunta dónde va
         pintar();
         cambio();
         var nodo = caja.querySelector('[data-id="' + b.id + '"] .mm-edit, [data-id="' + b.id + '"] input');
@@ -659,12 +660,15 @@
             nodo.appendChild(DIBUJAR[b.tipo](b));
             nodo.addEventListener('focusin', function () { marcar(b.id); });
             nodo.addEventListener('mousedown', function () { marcar(b.id); });
+            // Una imagen con texto al lado empieza debajo de lo anterior (su texto no se sube junto a otra imagen)
+            if (b.tipo === 'imagen' && b.ajuste === 'cuadrado') caja.appendChild(el('div', { class: 'mm-limpia', 'aria-hidden': 'true' }));
             caja.appendChild(nodo);
         });
     }
     function marcar(bid) {
         if (activo === bid) return;
         activo = bid;
+        if (recien && recien !== bid) { recien = null; $$('.mm-pos-pregunta', caja).forEach(function (x) { x.remove(); }); }
         $$('.mm-bloque', caja).forEach(function (x) { x.classList.toggle('activo', x.getAttribute('data-id') === bid); });
     }
 
@@ -691,7 +695,56 @@
             b.imagen = j.id; pintar(); cambio(); estado('Imagen recortada');
         });
     }
-    var AJUSTES_IMG = [['linea', 'En línea con el texto'], ['cuadrado', 'Con el texto alrededor'], ['detras', 'Detrás del texto (fondo)'], ['delante', 'Delante del texto']];
+    // Dónde va la imagen y dónde se sigue escribiendo (los mismos ajustes que entienden el PDF y el Word)
+    var recien = null;
+    function dibujito(cual) {
+        var img = '#3b82f6', ln = '#94a3b8', r = function (x, y, w, h, c, o) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="1.5" fill="' + c + '"' + (o ? ' opacity="' + o + '"' : '') + '/>'; };
+        var lineas = function (x, w, ys) { return ys.map(function (y) { return r(x, y, w, 2.6, ln); }).join(''); };
+        var d = { abajo: r(13, 3, 18, 13, img) + lineas(4, 36, [20, 25, 30]),
+                  izq: r(4, 4, 16, 14, img) + lineas(23, 17, [5, 10, 15]) + lineas(4, 36, [22, 27]),
+                  der: r(24, 4, 16, 14, img) + lineas(4, 17, [5, 10, 15]) + lineas(4, 36, [22, 27]),
+                  fondo: r(8, 4, 28, 26, img, 0.3) + lineas(4, 36, [7, 13, 19, 25]),
+                  frente: lineas(4, 36, [7, 13, 19, 25]) + r(10, 8, 22, 18, img) }[cual];
+        return '<svg viewBox="0 0 44 34" width="44" height="34" aria-hidden="true">' + d + '</svg>';
+    }
+    var POSICIONES_IMG = [['abajo', 'Arriba, texto abajo'], ['izq', 'A la izquierda, texto al lado'], ['der', 'A la derecha, texto al lado'],
+                          ['fondo', 'Al fondo, detrás del texto'], ['frente', 'Al frente, encima del texto']];
+    function posicionDe(b) {
+        if (b.ajuste === 'cuadrado') return b.alinear === 'derecha' ? 'der' : 'izq';
+        if (b.ajuste === 'detras') return 'fondo';
+        if (b.ajuste === 'delante') return 'frente';
+        return 'abajo';
+    }
+    function ponerPosicion(b, cual) {
+        recien = null;
+        if (cual === 'abajo') { b.ajuste = 'linea'; b.alinear = 'centro'; }
+        if (cual === 'izq' || cual === 'der') { b.ajuste = 'cuadrado'; b.alinear = cual === 'izq' ? 'izquierda' : 'derecha'; if (!b.ancho || b.ancho > 55) b.ancho = 40; }
+        if (cual === 'fondo') { b.ajuste = 'detras'; if (!b.opacidad || b.opacidad >= 100) b.opacidad = 35; }
+        if (cual === 'frente') { b.ajuste = 'delante'; b.opacidad = 100; }
+        // Abajo o al lado: queda listo el párrafo para seguir escribiendo (si ya hay uno, se usa ese)
+        var t = null;
+        if (cual === 'abajo' || cual === 'izq' || cual === 'der') {
+            var i = indice(b.id), sig = datos.bloques[i + 1];
+            if (sig && sig.tipo === 'texto') t = sig;
+            else { t = nuevo('texto'); datos.bloques.splice(i + 1, 0, t); }
+            activo = t.id;
+        }
+        cambio(); pintar();
+        if (t) {
+            var e = caja.querySelector('[data-id="' + t.id + '"] .mm-edit');
+            if (e) { e.focus(); estado(cual === 'abajo' ? 'Siga escribiendo debajo de la imagen' : 'Escriba al lado de la imagen'); }
+        }
+    }
+    function botonesPosicion(b, grande) {
+        var actual = recien === b.id ? null : posicionDe(b);
+        return el('div', { class: 'mm-pos' + (grande ? ' mm-pos-grande' : ''), role: 'group', 'aria-label': '¿Dónde va la imagen?' },
+            POSICIONES_IMG.map(function (p) {
+                return el('button', { type: 'button', class: 'mm-pos-op' + (actual === p[0] ? ' active' : ''), title: p[1], 'aria-label': p[1],
+                    'aria-pressed': actual === p[0] ? 'true' : 'false', 'data-pos': p[0],
+                    html: dibujito(p[0]) + (grande ? '<span>' + p[1] + '</span>' : ''),
+                    onclick: function () { ponerPosicion(b, p[0]); } });
+            }));
+    }
     function bloqueImagen(b) {
         b.ajuste = b.ajuste || 'linea'; b.alinear = b.alinear || 'centro';
         var libre = b.ajuste === 'detras' || b.ajuste === 'delante';
@@ -715,19 +768,10 @@
             return el('button', { type: 'button', class: 'btn btn-outline-secondary' + (b.alinear === valor ? ' active' : ''), title: titulo, 'aria-label': titulo,
                 html: '<i class="fas ' + icono + '"></i>', onclick: function () { b.alinear = valor; cambio(); pintar(); } });
         }
-        var ajuste = el('select', { class: 'form-select form-select-sm', style: 'width:auto', 'aria-label': 'Ajuste con el texto' });
-        AJUSTES_IMG.forEach(function (a) { ajuste.appendChild(el('option', { value: a[0], text: a[1] })); });
-        ajuste.value = b.ajuste;
-        ajuste.addEventListener('change', function () {
-            b.ajuste = ajuste.value;
-            if (b.ajuste === 'detras' && (!b.opacidad || b.opacidad >= 100)) b.opacidad = 35;     // de fondo, como marca de agua
-            if (b.ajuste === 'cuadrado' && b.alinear === 'centro') b.alinear = 'izquierda';
-            cambio(); pintar();
-        });
-        var controles = [el('span', { text: 'Tamaño' }), rango, ajuste];
-        if (!libre) controles.push(el('div', { class: 'btn-group btn-group-sm', role: 'group', 'aria-label': 'Alinear' }, [
-            botonAlinear('izquierda', 'fa-align-left', 'A la izquierda'), b.ajuste === 'cuadrado' ? null : botonAlinear('centro', 'fa-align-center', 'Centrada'),
-            botonAlinear('derecha', 'fa-align-right', 'A la derecha')]));
+        var controles = [botonesPosicion(b, false), el('span', { text: 'Tamaño' }), rango];
+        // Las de antes, en línea pero a un lado, conservan su botón para centrarlas
+        if (b.ajuste === 'linea' && b.alinear !== 'centro') controles.push(el('div', { class: 'btn-group btn-group-sm', role: 'group', 'aria-label': 'Alinear' }, [
+            botonAlinear('izquierda', 'fa-align-left', 'A la izquierda'), botonAlinear('centro', 'fa-align-center', 'Centrada'), botonAlinear('derecha', 'fa-align-right', 'A la derecha')]));
         if (libre) {
             var op = el('input', { type: 'range', min: '10', max: '100', step: '5', class: 'form-range', style: 'max-width:110px', title: 'Transparencia' });
             op.value = b.opacidad || 100;
@@ -742,6 +786,10 @@
             html: '<i class="fas fa-pen-nib me-1"></i>' + (DIBUJOS[b.imagen] ? 'Editar dibujo' : 'Dibujar encima'),
             onclick: function () { activo = b.id; abrirDibujo(b); } }));
         var hijos = [caja, el('div', { class: 'mm-img-ajustes' }, controles)];
+        if (recien === b.id) hijos.unshift(el('div', { class: 'mm-pos-pregunta' }, [
+            el('div', { class: 'fw-bold small mb-1', html: '<i class="far fa-image me-1"></i>¿Dónde va la imagen? Así queda listo el texto para seguir escribiendo.' }),
+            botonesPosicion(b, true),
+            el('button', { type: 'button', class: 'btn btn-sm btn-link p-0 mt-1', text: 'Dejarla como está', onclick: function () { recien = null; pintar(); } })]));
         if (!libre) hijos.push(campo(b.pie, 'Pie de imagen (opcional)', function (v) { b.pie = v; }, 'form-control form-control-sm border-0 text-center fst-italic'));
         if (libre && GRAFICAS[b.imagen]) hijos.push(botonGrafica(b));
         return el('div', {}, hijos);
