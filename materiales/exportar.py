@@ -475,8 +475,9 @@ def _flotante(run, ajuste, alinear, x, y, opacidad=100):
     extent = inline.find(qn('wp:extent'))
     cx, cy = extent.get('cx'), extent.get('cy')
     if ajuste == 'cuadrado':
+        # Pegada al margen de su lado (no se sale de la hoja) y arriba de su párrafo
         lado = 'right' if alinear == 'derecha' else 'left'
-        pos = (f'<wp:positionH relativeFrom="column"><wp:align>{lado}</wp:align></wp:positionH>'
+        pos = (f'<wp:positionH relativeFrom="margin"><wp:align>{lado}</wp:align></wp:positionH>'
                '<wp:positionV relativeFrom="paragraph"><wp:posOffset>0</wp:posOffset></wp:positionV>')
         envoltura, detras = '<wp:wrapSquare wrapText="bothSides"/>', '0'
     else:
@@ -496,6 +497,16 @@ def _flotante(run, ajuste, alinear, x, y, opacidad=100):
         if blip is not None:
             blip.append(parse_xml(f'<a:alphaModFix {nsdecls("a")} amt="{int(opacidad * 1000)}"/>'))
     inline.getparent().replace(inline, anchor)
+
+
+def _limpiar_flotantes(p):
+    """Lo que sigue empieza debajo de las imágenes que van a un lado (en Word: salto que «limpia» el ajuste)."""
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    br = OxmlElement('w:br')
+    br.set(qn('w:type'), 'textWrapping')
+    br.set(qn('w:clear'), 'all')
+    p.add_run()._r.append(br)
 
 
 def _relleno_run(run, color):
@@ -714,8 +725,13 @@ def docx(doc, colegio=None, encabezado=None, docente='', modo=None, respuestas=F
             nueva._sectPr.append(col)
 
     with imagenes_en_disco(doc) as rutas:
+        flotante = False            # hay una imagen a un lado que el texto todavía puede estar rodeando
         for b in ctx['bloques']:
             t = b['tipo']
+            # Una sección, un título u otra imagen (no libre) empiezan debajo de la imagen que va a un lado
+            if flotante and (t in ('titulo', 'seccion') or (t == 'imagen' and (b.get('ajuste') or 'linea') in ('linea', 'cuadrado'))):
+                flotante = False
+                _limpiar_flotantes(w.add_paragraph())
             if t == 'titulo':
                 p = w.add_paragraph()
                 r = p.add_run(b['texto'])
@@ -739,6 +755,8 @@ def docx(doc, colegio=None, encabezado=None, docente='', modo=None, respuestas=F
                 alinear = {'izquierda': WD_ALIGN_PARAGRAPH.LEFT, 'derecha': WD_ALIGN_PARAGRAPH.RIGHT}.get(b.get('alinear'), WD_ALIGN_PARAGRAPH.CENTER)
                 p.alignment = alinear
                 ajuste = b.get('ajuste') or 'linea'
+                if ajuste == 'cuadrado':
+                    flotante = True
                 try:
                     ancho = util * b['ancho'] / 100 / (2 if ctx['columnas'] == 2 else 1)
                     run = p.add_run()

@@ -32,6 +32,16 @@
   .mmp-pose { border:1px solid #dee2e6; border-radius:10px; background:#fff; padding:4px 2px; font-size:.72rem; display:flex; flex-direction:column; align-items:center; }
   .mmp-pose img { width:56px; height:72px; object-fit:contain; }
   .mmp-pose.active { border-color:#0d6efd; background:#e7f1ff; font-weight:600; }
+  /* Dónde va la imagen */
+  .mm-pos { display:inline-flex; gap:3px; flex-wrap:wrap; }
+  .mm-pos-op { border:1px solid #cbd5e1; background:#fff; border-radius:7px; padding:1px 3px; line-height:0; }
+  .mm-pos-op svg { width:30px; height:23px; }
+  .mm-pos-op:hover { border-color:#86b7fe; background:#f5f9ff; }
+  .mm-pos-op.active { border-color:#0d6efd; background:#e7f1ff; box-shadow:0 0 0 1px #0d6efd; }
+  .mm-pos-pregunta { background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:8px 10px; margin-bottom:8px; }
+  .mm-pos-grande { display:grid; grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); gap:6px; width:100%; }
+  .mm-pos-grande .mm-pos-op { display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 4px; line-height:1.15; font-size:.74rem; }
+  .mm-pos-grande .mm-pos-op svg { width:44px; height:34px; }
   .mm-pl-grupo { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:6px; }
   .mm-pl-op { display:flex; align-items:center; border:1px solid #dee2e6; border-radius:8px; padding:7px 10px; cursor:pointer; font-size:.9rem; margin:0; }
   .mm-pl-op:hover { border-color:#86b7fe; background:#f5f9ff; }

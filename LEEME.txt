@@ -1,17 +1,19 @@
-mcolegio · Mejoras 0123 (5 de diciembre de 2026)
-Rama: mejoras-sabana-y-pegado · hasta el commit 6ec8c6d
+mcolegio · Mejoras 0124 (6 de diciembre de 2026)
+Rama: mejoras-sabana-y-pegado · commit 19584b7
 
 Qué trae
-1. PuntoExacto: «Nuevo examen» solo pide los datos y la nota; la hoja se ajusta dentro del examen.
-2. PuntoExacto: si el código de barras solo se lee con otro reparto, las burbujas salen de la lectura limpia.
-3. Materiales: entrar a /materiales/nuevo/ desde un enlace abre las plantillas (antes, página en blanco).
-4. Evaluaciones: sin las pestañas repetidas de «Elaborar examen»; quedan los botones de abajo.
-5. Editor de materiales: la barra de herramientas se puede dejar fija, suelta u oculta.
-6. Editor de materiales: botón «Plantillas» para cambiar a otra plantilla o agregar sus secciones (Ctrl+Z deshace).
-7. Mi personaje: el muñeco del docente con poses de profe y globos (diálogo, pensamiento, idea, ¡atención!, tablero).
-8. Mi personaje: «Parecerse a mi foto», la IA escoge los rasgos más parecidos (1 crédito; la foto no se guarda).
+Imágenes en el editor de materiales: al pegar o subir una imagen se escoge dónde va, con botones dibujados:
+  - Arriba, texto abajo
+  - A la izquierda, texto al lado
+  - A la derecha, texto al lado
+  - Al fondo (detrás del texto)
+  - Al frente (encima del texto)
+Al escoger, el cursor queda en el párrafo para seguir escribiendo. Los mismos botones quedan debajo de cada
+imagen. Dos imágenes seguidas al lado ya no se montan: cada una empieza debajo de la anterior, en el editor,
+el PDF y el Word (en Word ya no se sale del margen la imagen de la derecha).
 
 Al publicar
 - Copiar los archivos en las mismas carpetas del proyecto.
-- Hay una migración nueva: materiales/migrations/0016_imagen_personaje.py  →  python manage.py migrate
-- Archivos estáticos nuevos (personaje.js): python manage.py collectstatic
+- No hay migraciones nuevas.
+- Cambió un archivo estático (editor.js): python manage.py collectstatic
+- Requiere el zip 0123 ya publicado.
