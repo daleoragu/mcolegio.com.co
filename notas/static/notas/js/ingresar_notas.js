@@ -124,6 +124,82 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    // --- NODOS: partes de un componente con su porcentaje -----------------------
+    // Ej.: ACADÉMICO 70 % = Tareas 40 % + Evaluaciones 30 %. Cada columna de notas
+    // pertenece a un nodo (nodoCol) y las columnas de un nodo van juntas. El
+    // promedio del componente = cada nodo promediado × su peso (igual que el servidor).
+    let NODOS = {};
+    try { NODOS = JSON.parse((document.getElementById('nodos-data') || {}).textContent || '{}') || {}; }
+    catch (e) { NODOS = {}; }
+    if (Array.isArray(NODOS)) NODOS = {};
+    let nodoCol = porTipo();
+    try {
+        const pn = JSON.parse((document.getElementById('plan-nodos-json') || {}).textContent || '{}') || {};
+        for (const tipo of TIPOS) nodoCol[tipo] = Array.isArray(pn[tipo]) ? pn[tipo].slice() : [];
+    } catch (e) { /* sin nodos */ }
+    const tieneNodos = tipo => Array.isArray(NODOS[tipo]) && NODOS[tipo].length > 1;
+    const nombresNodos = tipo => (NODOS[tipo] || []).map(n => n.nombre);
+    const pesoNodo = (tipo, nombre) => { const n = (NODOS[tipo] || []).find(x => x.nombre === nombre); return n ? parseFloat(n.peso) || 0 : 0; };
+    function fmtPct(x) { return String(Math.round(x * 100) / 100).replace('.', ','); }
+    window.hayCambiosPlanilla = () => hayCambiosSinGuardar;
+
+    // Columnas de un componente como lista (descripcionesColumnas guarda un objeto por índice).
+    function cantidadColumnas(tipo) {
+        return tablaCalificaciones.querySelectorAll(`thead .th-nota[data-tipo="${tipo}"]`).length;
+    }
+    function asegurarNodos(tipo, n) {
+        if (!tieneNodos(tipo)) return;
+        const nombres = nombresNodos(tipo);
+        const lista = nodoCol[tipo] || [];
+        for (let i = 0; i < n; i++) if (!nombres.includes(lista[i])) lista[i] = nombres[nombres.length - 1];
+        lista.length = n;
+        nodoCol[tipo] = lista;
+    }
+    // Aplica un nuevo orden (perm[i] = índice viejo) a nombres, nodos y notas de cada estudiante.
+    function reordenar(tipo, perm) {
+        const desc = perm.map(i => descripcionesColumnas[tipo][i]);
+        descripcionesColumnas[tipo] = {};
+        desc.forEach((d, i) => { if (d !== undefined) descripcionesColumnas[tipo][i] = d; });
+        if (tieneNodos(tipo)) nodoCol[tipo] = perm.map(i => nodoCol[tipo][i]);
+        estudiantesData.forEach(est => {
+            const viejas = est.notas[tipo] || [];
+            est.notas[tipo] = perm.map(i => viejas[i] || { valor: '', descripcion: '' });
+        });
+    }
+    function reagrupar(tipo, n) {
+        if (!tieneNodos(tipo)) return;
+        asegurarNodos(tipo, n);
+        const orden = nombresNodos(tipo);
+        const perm = Array.from({ length: n }, (_, i) => i)
+            .sort((a, b) => (orden.indexOf(nodoCol[tipo][a]) - orden.indexOf(nodoCol[tipo][b])) || (a - b));
+        if (perm.some((v, i) => v !== i)) reordenar(tipo, perm);
+    }
+    function insertarColumna(tipo, pos, nombre, nodo) {
+        const n = cantidadColumnas(tipo);
+        const perm = [];
+        for (let i = 0; i <= n; i++) perm.push(i < pos ? i : (i === pos ? n : i - 1));
+        // la columna n (nueva, vacía) queda en pos
+        descripcionesColumnas[tipo][n] = nombre;
+        if (tieneNodos(tipo)) nodoCol[tipo][n] = nodo;
+        estudiantesData.forEach(est => {
+            if (!est.notas[tipo]) est.notas[tipo] = [];
+            while (est.notas[tipo].length < n) est.notas[tipo].push({ valor: '', descripcion: '' });
+            est.notas[tipo][n] = { valor: '', descripcion: '' };
+        });
+        reordenar(tipo, perm);
+    }
+    function quitarColumna(tipo, pos) {
+        const n = cantidadColumnas(tipo);
+        const perm = Array.from({ length: n }, (_, i) => i).filter(i => i !== pos);
+        reordenar(tipo, perm);
+    }
+    function nombreLibre(tipo, base) {
+        const usados = new Set(Object.values(descripcionesColumnas[tipo]));
+        let k = 1;
+        while (usados.has(`${base} ${k}`)) k++;
+        return `${base} ${k}`;
+    }
+
     // --- COMPONENTES QUE SE MUESTRAN ------------------------------------------
     // Solo los que tienen porcentaje (> 0 %). Una materia programada con un
     // solo componente al 100 % muestra solo ese. Si todos están en 0 %
@@ -249,27 +325,62 @@ document.addEventListener('DOMContentLoaded', function () {
             if (maxNotas[tipo] === 0) maxNotas[tipo] = 1;
         }
 
-        const visibles = tiposVisibles();
-        tiposPintados = visibles;
-        let headerHtml = `<thead class="table-light"><tr><th rowspan="2" class="text-center align-middle">#</th><th rowspan="2" class="align-middle">Estudiante</th>`;
+        const visibles = tiposPintados = tiposVisibles();
         for (const tipo of visibles) {
-            headerHtml += `<th colspan="${maxNotas[tipo] + (alFinal ? 0 : 1)}" class="text-center comp-${tipo}">${escaparHtml(etiquetaComponente(tipo))} <button class="btn btn-outline-success btn-sm btn-add-col ms-1" data-tipo="${tipo}" title="Añadir columna de nota">+</button><button class="btn btn-outline-danger btn-sm btn-remove-col ms-1" data-tipo="${tipo}" title="Quitar última columna">-</button></th>`;
+            if (!tieneNodos(tipo)) continue;
+            // Cada nodo con al menos una columna, y las de cada nodo juntas.
+            asegurarNodos(tipo, maxNotas[tipo]);
+            for (const nombre of nombresNodos(tipo)) {
+                if (nodoCol[tipo].includes(nombre)) continue;
+                descripcionesColumnas[tipo][maxNotas[tipo]] = nombreLibre(tipo, nombre);
+                nodoCol[tipo][maxNotas[tipo]] = nombre;
+                maxNotas[tipo]++;
+            }
+            estudiantesData.forEach(est => { while (est.notas[tipo].length < maxNotas[tipo]) est.notas[tipo].push({ valor: '', descripcion: '' }); });
+            reagrupar(tipo, maxNotas[tipo]);
+        }
+        const conNodos = visibles.some(tieneNodos);
+        const filasCab = conNodos ? 3 : 2;
+        const thNota = (tipo, i, rowspan) => {
+            const desc = escaparHtml(descripcionesColumnas[tipo][i] || '');
+            const ayuda = tieneNodos(tipo) ? 'Clic para nombrar esta columna o pasarla a otro nodo' : 'Clic para describir esta columna';
+            return `<th rowspan="${rowspan}" class="text-center th-nota" data-tipo="${tipo}" data-col-index="${i}" style="cursor: pointer;" title="${ayuda}">
+                      <span class="col-title text-primary"><i class="fas fa-edit me-1 small"></i>n${i + 1}</span><br>
+                      <span class="col-desc small fw-normal text-muted">${desc}</span>
+                    </th>`;
+        };
+        let headerHtml = `<thead class="table-light"><tr><th rowspan="${filasCab}" class="text-center align-middle">#</th><th rowspan="${filasCab}" class="align-middle">Estudiante</th>`;
+        for (const tipo of visibles) {
+            const botones = tieneNodos(tipo) ? '' : ` <button class="btn btn-outline-success btn-sm btn-add-col ms-1" data-tipo="${tipo}" title="Añadir columna de nota">+</button><button class="btn btn-outline-danger btn-sm btn-remove-col ms-1" data-tipo="${tipo}" title="Quitar última columna">-</button>`;
+            headerHtml += `<th colspan="${maxNotas[tipo] + (alFinal ? 0 : 1)}" class="text-center comp-${tipo}">${escaparHtml(etiquetaComponente(tipo))}${botones}</th>`;
         }
         if (alFinal) headerHtml += `<th colspan="${visibles.length}" class="text-center prom-grupo">Promedios por componente</th>`;
-        headerHtml += `<th rowspan="2" class="text-center align-middle">Definitiva</th><th rowspan="2" class="text-center align-middle">Inasistencias</th><th rowspan="2" class="text-center align-middle th-observacion">Observación<br><span class="small fw-normal text-muted">(opcional)</span></th></tr><tr>`;
+        headerHtml += `<th rowspan="${filasCab}" class="text-center align-middle">Definitiva</th><th rowspan="${filasCab}" class="text-center align-middle">Inasistencias</th><th rowspan="${filasCab}" class="text-center align-middle th-observacion">Observación<br><span class="small fw-normal text-muted">(opcional)</span></th></tr><tr>`;
 
+        const resto = filasCab - 1;   // filas de encabezado debajo del nombre del componente
+        let filaColumnasNodos = '';
         for (const tipo of visibles) {
-            for (let i = 0; i < maxNotas[tipo]; i++) {
-                const desc = escaparHtml(descripcionesColumnas[tipo][i] || '');
-                headerHtml += `<th class="text-center th-nota" data-tipo="${tipo}" data-col-index="${i}" style="cursor: pointer;" title="Clic para describir esta columna">
-                                 <span class="col-title text-primary"><i class="fas fa-edit me-1 small"></i>n${i + 1}</span><br>
-                                 <span class="col-desc small fw-normal text-muted">${desc}</span>
-                               </th>`;
+            if (tieneNodos(tipo)) {
+                // Fila 2: un título por nodo, con su porcentaje y sus botones; fila 3: sus columnas.
+                let i = 0;
+                while (i < maxNotas[tipo]) {
+                    const nombre = nodoCol[tipo][i];
+                    let j = i;
+                    while (j + 1 < maxNotas[tipo] && nodoCol[tipo][j + 1] === nombre) j++;
+                    headerHtml += `<th colspan="${j - i + 1}" class="text-center small th-nodo" style="background:#eef4ff">${escaparHtml(nombre)} <span class="fw-normal">${fmtPct(pesoNodo(tipo, nombre))} %</span><br>
+                        <button class="btn btn-outline-success btn-sm py-0 px-1 btn-add-col-nodo" data-tipo="${tipo}" data-nodo="${escaparHtml(nombre)}" title="Añadir columna a ${escaparHtml(nombre)}">+</button><button class="btn btn-outline-danger btn-sm py-0 px-1 ms-1 btn-remove-col-nodo" data-tipo="${tipo}" data-nodo="${escaparHtml(nombre)}" title="Quitar la última columna de ${escaparHtml(nombre)}">-</button></th>`;
+                    for (let k = i; k <= j; k++) filaColumnasNodos += thNota(tipo, k, 1);
+                    i = j + 1;
+                }
+            } else {
+                for (let i = 0; i < maxNotas[tipo]; i++) headerHtml += thNota(tipo, i, resto);
             }
-            if (!alFinal) headerHtml += `<th class="text-center align-middle prom-header">Prom.</th>`;
+            if (!alFinal) headerHtml += `<th rowspan="${resto}" class="text-center align-middle prom-header">Prom.</th>`;
         }
-        if (alFinal) for (const tipo of visibles) headerHtml += `<th class="text-center align-middle prom-header">Prom.<br><span class="small fw-normal">${escaparHtml(etiquetaComponente(tipo))}</span></th>`;
-        headerHtml += `</tr></thead>`;
+        if (alFinal) for (const tipo of visibles) headerHtml += `<th rowspan="${resto}" class="text-center align-middle prom-header">Prom.<br><span class="small fw-normal">${escaparHtml(etiquetaComponente(tipo))}</span></th>`;
+        headerHtml += `</tr>`;
+        if (conNodos) headerHtml += `<tr>${filaColumnasNodos}</tr>`;
+        headerHtml += `</thead>`;
 
         let bodyHtml = `<tbody>`;
         if (estudiantesData.length === 0) {
@@ -355,7 +466,28 @@ document.addEventListener('DOMContentLoaded', function () {
                     ? `Fuera de la escala del colegio (${NOTA_MIN} a ${NOTA_MAX}): no cuenta` : '';
             });
             // Igual que el servidor: promedio a 2 decimales; se muestra a 1.
-            const prom = count > 0 ? redondear(suma / count, 2) : 0;
+            let prom = count > 0 ? redondear(suma / count, 2) : 0;
+            if (tieneNodos(tipo)) {
+                // Cada nodo se promedia y pesa lo suyo; un nodo sin notas cuenta 0.
+                const porNodo = {};
+                inputs.forEach((input, i) => {
+                    const valor = parseFloat(input.value.replace(',', '.'));
+                    if (isNaN(valor) || valor < NOTA_MIN || valor > NOTA_MAX) return;
+                    const nodo = nodoCol[tipo][i];
+                    (porNodo[nodo] = porNodo[nodo] || []).push(valor);
+                });
+                let total = 0, pesos = 0;
+                const detalle = [];
+                NODOS[tipo].forEach(n => {
+                    const peso = parseFloat(n.peso) || 0;
+                    const lista = porNodo[n.nombre] || [];
+                    const p = lista.length ? redondear(lista.reduce((a, b) => a + b, 0) / lista.length, 2) : 0;
+                    total += p * peso; pesos += peso;
+                    detalle.push(`${n.nombre}: ${lista.length ? p.toFixed(2) : 'sin notas'}`);
+                });
+                prom = pesos > 0 ? redondear(total / pesos, 2) : 0;
+                promCelda.title = detalle.join(' · ');
+            }
             promCelda.dataset.valor = prom;
             promCelda.textContent = prom.toFixed(1);
         });
@@ -535,6 +667,30 @@ document.addEventListener('DOMContentLoaded', function () {
             renderizarTabla();
             window.actualizarStatus('pending');
         }
+        const btnAddNodo = e.target.closest('.btn-add-col-nodo');
+        const btnRemoveNodo = e.target.closest('.btn-remove-col-nodo');
+        if (btnAddNodo || btnRemoveNodo) {
+            sincronizarDatosDesdeDOM();
+            const b = btnAddNodo || btnRemoveNodo;
+            const tipo = b.dataset.tipo, nodo = b.dataset.nodo;
+            const indices = nodoCol[tipo].map((x, i) => x === nodo ? i : -1).filter(i => i >= 0);
+            if (btnAddNodo) {
+                insertarColumna(tipo, indices[indices.length - 1] + 1, nombreLibre(tipo, nodo), nodo);
+            } else {
+                if (indices.length < 2) { mostrarNotificacion(`«${nodo}» necesita al menos una columna.`, true); return; }
+                const ultima = indices[indices.length - 1];
+                const conNotas = estudiantesData.some(est => ((est.notas[tipo] || [])[ultima] || {}).valor);
+                if (conNotas && !confirm('Esa columna tiene notas. ¿Quitarla de todos modos?')) return;
+                quitarColumna(tipo, ultima);
+            }
+            renderizarTabla();
+            window.actualizarStatus('pending');
+            return;
+        }
+        if (thNota && tieneNodos(thNota.dataset.tipo)) {
+            editarColumnaConNodo(thNota.dataset.tipo, parseInt(thNota.dataset.colIndex, 10));
+            return;
+        }
         if (thNota) {
             const tipo = thNota.dataset.tipo;
             const colIndex = thNota.dataset.colIndex;
@@ -577,6 +733,52 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+    // Nombre de la columna y a qué nodo pertenece (solo en componentes con nodos).
+    function editarColumnaConNodo(tipo, i) {
+        const fondo = document.createElement('div');
+        fondo.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:2000;display:flex;align-items:center;justify-content:center';
+        const opciones = nombresNodos(tipo).map(n =>
+            `<option ${n === nodoCol[tipo][i] ? 'selected' : ''}>${escaparHtml(n)}</option>`).join('');
+        fondo.innerHTML = `<div class="bg-white rounded shadow p-3" style="width:min(380px,92vw)" role="dialog" aria-label="Columna de notas">
+            <h6 class="mb-3">Columna n${i + 1} de ${escaparHtml(etiquetaComponente(tipo))}</h6>
+            <label class="form-label small mb-1">Nombre (p. ej. «Taller 2»)</label>
+            <input class="form-control form-control-sm mb-2" data-campo="nombre" maxlength="60" value="${escaparHtml(descripcionesColumnas[tipo][i] || '')}">
+            <label class="form-label small mb-1">Nodo</label>
+            <select class="form-select form-select-sm mb-3" data-campo="nodo">${opciones}</select>
+            <div class="d-flex justify-content-end gap-2">
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-accion="cancelar">Cancelar</button>
+              <button type="button" class="btn btn-sm btn-primary" data-accion="aceptar">Aceptar</button>
+            </div></div>`;
+        document.body.appendChild(fondo);
+        const nombre = fondo.querySelector('[data-campo=nombre]');
+        nombre.focus(); nombre.select();
+        const cerrar = () => fondo.remove();
+        const aceptar = () => {
+            sincronizarDatosDesdeDOM();
+            const nuevoNombre = nombre.value.trim();
+            const nuevoNodo = fondo.querySelector('[data-campo=nodo]').value;
+            if (nuevoNombre) descripcionesColumnas[tipo][i] = nuevoNombre;
+            const cambiaNodo = nuevoNodo !== nodoCol[tipo][i];
+            if (cambiaNodo) {
+                const quedan = nodoCol[tipo].filter(x => x === nodoCol[tipo][i]).length;
+                if (quedan < 2) { mostrarNotificacion(`«${nodoCol[tipo][i]}» se quedaría sin columnas.`, true); cerrar(); return; }
+                nodoCol[tipo][i] = nuevoNodo;
+            }
+            cerrar();
+            renderizarTabla();
+            window.actualizarStatus('pending');
+        };
+        fondo.addEventListener('click', ev => {
+            const accion = ev.target.closest('[data-accion]')?.dataset.accion;
+            if (ev.target === fondo || accion === 'cancelar') cerrar();
+            if (accion === 'aceptar') aceptar();
+        });
+        fondo.addEventListener('keydown', ev => {
+            if (ev.key === 'Enter') aceptar();
+            if (ev.key === 'Escape') cerrar();
+        });
+    }
+
     // --- GUARDAR: lo usan el botón y el autoguardado -------------------------
     let guardando = false;
     let cambiosDuranteGuardado = false;
@@ -603,13 +805,15 @@ document.addEventListener('DOMContentLoaded', function () {
             periodo_id: asignacionData.periodoId,
             estudiantes: [],
             porcentajes: {},
-            plan: {}
+            plan: {},
+            plan_nodos: {}
         };
         // Las columnas tal como están en pantalla: se guardan como el plan de
         // notas, para que el Excel y la próxima apertura salgan iguales.
         for (const tipo of tiposPintados) {
             const n = tablaCalificaciones.querySelectorAll(`thead .th-nota[data-tipo="${tipo}"]`).length;
             payload.plan[tipo] = Array.from({ length: n }, (_, i) => descripcionesColumnas[tipo][i] || `Nota ${i + 1}`);
+            if (tieneNodos(tipo)) payload.plan_nodos[tipo] = nodoCol[tipo].slice(0, n);
         }
         
         if (document.getElementById('panel-ponderacion')) {

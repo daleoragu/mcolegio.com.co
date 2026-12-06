@@ -8,7 +8,7 @@ from django.template.loader import render_to_string
 from django.utils import timezone
 
 from ..models.academicos import InasistenciasManualesPeriodo
-from .columnas import configuracion, plan_completo
+from .columnas import configuracion, plan_completo, promedio_de_fila, tramos_de_nodos
 from .excel import aprobacion_de, escala_de, estudiantes_de
 from .guardar import CENTESIMA
 
@@ -34,8 +34,15 @@ def datos_planilla(colegio, periodo, asignacion, config=None, escala=None):
         asignacion=asignacion, periodo=periodo, estudiante__in=estudiantes)
         .values_list('estudiante_id', 'cantidad'))
 
-    componentes = [{'codigo': c, 'nombre': d['nombre'], 'peso': format(Decimal(d['peso']).normalize(), 'f'),
-                    'columnas': d['columnas']} for c, d in plan.items()]
+    def pct(v):
+        return format(Decimal(v).normalize(), 'f')
+
+    componentes = [{'codigo': c, 'nombre': d['nombre'], 'peso': pct(d['peso']), 'columnas': d['columnas'],
+                    # Nodos del componente con las columnas que abarca cada uno (para el encabezado).
+                    'nodos': [{'nombre': n, 'peso': pct(w), 'columnas': k2 - k1 + 1}
+                              for n, w, k1, k2 in tramos_de_nodos(d)] if d.get('nodos') else []}
+                   for c, d in plan.items()]
+    hay_nodos = any(c['nodos'] for c in componentes)
     filas = []
     for i, est in enumerate(estudiantes, start=1):
         celdas, total, alguna = [], Decimal('0'), False
@@ -43,7 +50,8 @@ def datos_planilla(colegio, periodo, asignacion, config=None, escala=None):
             valores = d['valores'].get(est.id, [None] * len(d['columnas']))
             valores = list(valores) + [None] * (len(d['columnas']) - len(valores))
             validas = [v for v in valores if v is not None]
-            prom = (sum(validas) / len(validas)).quantize(CENTESIMA, rounding=ROUND_HALF_UP) if validas else None
+            # Mismo cálculo que la planilla en línea: con nodos, promedio ponderado de los nodos.
+            prom = promedio_de_fila(d, valores) if validas else None
             if validas:
                 alguna = True
                 total += prom * Decimal(d['peso']) / 100
@@ -58,7 +66,7 @@ def datos_planilla(colegio, periodo, asignacion, config=None, escala=None):
             'fallas': fallas.get(est.id, ''), 'inclusion': getattr(est, 'es_inclusion', False),
         })
     total_columnas = sum(len(c['columnas']) + 1 for c in componentes)
-    return {'asignacion': asignacion, 'componentes': componentes, 'filas': filas,
+    return {'asignacion': asignacion, 'componentes': componentes, 'filas': filas, 'hay_nodos': hay_nodos,
             'total_columnas': total_columnas, 'escala': escala,
             'docente': asignacion.docente.user.get_full_name() if asignacion.docente_id else ''}
 

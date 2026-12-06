@@ -1,7 +1,8 @@
 {% comment %}
-  Nodos de evaluación: el docente agrupa los componentes (p. ej. Académico 70 %:
-  SABER y HACER; Formativo 30 %: SER) y reparte el porcentaje dentro de cada nodo.
-  La planilla y el boletín siguen con los mismos componentes; solo cambia su peso.
+  Nodos de evaluación: el docente parte un componente en nodos, cada uno con su
+  porcentaje de la definitiva. Ej.: ACADÉMICO 70 % = Tareas 40 % + Evaluaciones 30 %.
+  En la planilla cada nodo tiene sus columnas de notas. El boletín sigue mostrando
+  el componente con su porcentaje; solo cambia cómo se calcula su promedio.
 {% endcomment %}
 <div class="card-body border-bottom" id="panel-nodos" style="background:#f6f9ff">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
@@ -13,34 +14,16 @@
             {% if nodos_activos %}Editar nodos{% else %}Trabajar por nodos{% endif %}
         </button>
     </div>
-    <p class="text-muted small mb-0 mt-1" id="nodos-resumen"></p>
+    <p class="small mb-0 mt-1" id="nodos-resumen"></p>
 
     <div id="nodos-editor" class="mt-3" style="display:none">
-        <p class="small text-muted">
-            Cree los nodos (deben sumar 100 %) y diga a qué nodo pertenece cada componente y cuánto pesa dentro de él
-            (los componentes de cada nodo suman 100 %). La definitiva se calcula con esos pesos; el boletín no cambia.
+        <p class="small text-muted mb-2">
+            Parta un componente en nodos, cada uno con su porcentaje. Los nodos de un componente suman lo que
+            pesa el componente: por ejemplo, <strong>Académico 70 % = Tareas 40 % + Evaluaciones 30 %</strong>.
+            En la planilla cada nodo tiene sus propias columnas de notas. El boletín no cambia: sigue mostrando el componente.
         </p>
-        <div class="row g-3">
-            <div class="col-lg-5">
-                <div class="fw-bold small mb-1">Nodos</div>
-                <div id="nodos-lista"></div>
-                <button type="button" class="btn btn-sm btn-link px-0" id="nodos-agregar"><i class="fas fa-plus me-1"></i>Agregar nodo</button>
-            </div>
-            <div class="col-lg-7">
-                <div class="fw-bold small mb-1">Componentes</div>
-                <table class="table table-sm align-middle mb-1 bg-white">
-                    <thead><tr><th>Componente</th><th>Nodo</th><th style="width:110px">% en el nodo</th><th class="text-end">Pesa en la definitiva</th></tr></thead>
-                    <tbody id="nodos-componentes"></tbody>
-                </table>
-            </div>
-        </div>
+        <div class="row g-3" id="nodos-componentes"></div>
         <div id="nodos-errores" class="text-danger small mt-2"></div>
-        <div class="d-flex gap-2 mt-2">
-            <button type="button" class="btn btn-sm btn-primary" id="nodos-guardar"><i class="fas fa-save me-1"></i>Guardar nodos</button>
-            {% if nodos_activos %}
-            <button type="button" class="btn btn-sm btn-outline-danger" id="nodos-quitar">Quitar nodos</button>
-            {% endif %}
-        </div>
     </div>
 </div>
 {{ nodos_json|json_script:"nodos-data" }}
@@ -50,130 +33,133 @@
     const URL_GUARDAR = "{% url 'notas:guardar_nodos' %}";
     const ASIGNACION = {{ asignacion_seleccionada.id }};
     const comps = JSON.parse(document.getElementById('nodos-componentes-data').textContent);
-    let nodos = JSON.parse(document.getElementById('nodos-data').textContent);
+    const guardados = JSON.parse(document.getElementById('nodos-data').textContent) || {};
     const $ = id => document.getElementById(id);
     const num = v => parseFloat(String(v).replace(',', '.')) || 0;
+    const fmt = n => String(Math.round(n * 100) / 100).replace('.', ',');
     const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 
-    // asignado[codigo] = {nodo: índice, pct}
-    let asignado = {};
-    function desdeNodos() {
-        asignado = {};
-        nodos.forEach((n, i) => Object.entries(n.componentes || {}).forEach(([c, p]) => { asignado[c] = {nodo: i, pct: p}; }));
-    }
-    if (!nodos.length) {
-        nodos = [{nombre: 'Académico', peso: 70, componentes: {}}, {nombre: 'Formativo', peso: 30, componentes: {}}];
-        comps.forEach(c => { asignado[c.codigo] = {nodo: c.codigo === 'SER' ? 1 : 0, pct: ''}; });
-    } else { desdeNodos(); }
+    // borrador[tipo] = [{nombre, peso}] mientras se edita
+    const borrador = {};
+    comps.forEach(c => { borrador[c.tipo] = (guardados[c.tipo] || []).map(n => ({nombre: n.nombre, peso: n.peso})); });
 
-    function armar() {
-        return nodos.map((n, i) => {
-            const componentes = {};
-            comps.forEach(c => { const a = asignado[c.codigo]; if (a && a.nodo === i) componentes[c.codigo] = num(a.pct); });
-            return {nombre: n.nombre, peso: num(n.peso), componentes};
-        });
-    }
-    function errores(lista) {
+    function errores(c) {
+        const lista = borrador[c.tipo];
+        if (!lista.length) return [];
         const e = [];
-        const total = lista.reduce((s, n) => s + n.peso, 0);
-        if (Math.abs(total - 100) > 0.001) e.push(`Los nodos suman ${total} % (deben sumar 100 %).`);
-        lista.forEach(n => {
-            const cs = Object.values(n.componentes);
-            if (!cs.length) { e.push(`«${n.nombre}» no tiene componentes.`); return; }
-            const s = cs.reduce((a, b) => a + b, 0);
-            if (Math.abs(s - 100) > 0.001) e.push(`En «${n.nombre}» los componentes suman ${s} % (deben sumar 100 %).`);
-        });
+        if (lista.length < 2) e.push('Arme al menos dos nodos.');
+        const nombres = lista.map(n => n.nombre.trim().toLowerCase());
+        if (nombres.some(n => !n)) e.push('Cada nodo necesita un nombre.');
+        if (new Set(nombres).size !== nombres.length) e.push('Hay nodos con el mismo nombre.');
+        if (lista.some(n => num(n.peso) <= 0)) e.push('Cada nodo necesita un porcentaje mayor que 0.');
+        const suma = lista.reduce((s, n) => s + num(n.peso), 0);
+        if (Math.abs(suma - c.peso) > 0.01) e.push(`Los nodos suman ${fmt(suma)} % y ${c.nombre} pesa ${fmt(c.peso)} %.`);
         return e;
     }
-    function pintar() {
-        $('nodos-lista').innerHTML = nodos.map((n, i) => `
-            <div class="input-group input-group-sm mb-1">
-                <input class="form-control" data-i="${i}" data-campo="nombre" value="${esc(n.nombre)}" maxlength="60" aria-label="Nombre del nodo">
-                <input class="form-control" style="max-width:80px" type="number" min="0" max="100" data-i="${i}" data-campo="peso" value="${esc(n.peso)}" aria-label="Porcentaje del nodo">
-                <span class="input-group-text">%</span>
-                <button class="btn btn-outline-secondary" data-quitar="${i}" title="Quitar nodo" ${nodos.length < 2 ? 'disabled' : ''}>&times;</button>
-            </div>`).join('');
-        const opciones = sel => nodos.map((n, i) => `<option value="${i}" ${i === sel ? 'selected' : ''}>${esc(n.nombre)}</option>`).join('');
-        const lista = armar();
-        $('nodos-componentes').innerHTML = comps.map(c => {
-            const a = asignado[c.codigo] || {nodo: 0, pct: ''};
-            const efectivo = (num(lista[a.nodo] ? lista[a.nodo].peso : 0) * num(a.pct) / 100);
-            return `<tr><td class="fw-bold">${esc(c.nombre)}</td>
-                <td><select class="form-select form-select-sm" data-c="${c.codigo}" data-campo="nodo">${opciones(a.nodo)}</select></td>
-                <td><input class="form-control form-control-sm" type="number" min="0" max="100" data-c="${c.codigo}" data-campo="pct" value="${esc(a.pct)}"></td>
-                <td class="text-end">${Math.round(efectivo * 100) / 100} %</td></tr>`;
-        }).join('');
-        $('nodos-errores').innerHTML = errores(lista).map(esc).join('<br>');
-    }
-    function resumen() {
-        const lista = armar();
-        if (!{{ nodos_activos|yesno:"true,false" }}) {
-            $('nodos-resumen').textContent = 'Agrupe los componentes en nodos con su propio porcentaje (p. ej. Académico 70 % y Formativo 30 %).';
-            return;
+    function tarjeta(c) {
+        const lista = borrador[c.tipo];
+        const suma = lista.reduce((s, n) => s + num(n.peso), 0);
+        const e = errores(c);
+        const tieneGuardados = (guardados[c.tipo] || []).length > 0;
+        let cuerpo;
+        if (!lista.length) {
+            cuerpo = `<p class="small text-muted mb-2">Se promedia con todas sus notas, como siempre.</p>
+                <button type="button" class="btn btn-sm btn-outline-primary" data-partir="${c.tipo}"><i class="fas fa-code-branch me-1"></i>Partir en nodos</button>`;
+        } else {
+            cuerpo = lista.map((n, i) => `
+                <div class="input-group input-group-sm mb-1">
+                    <input class="form-control" data-t="${c.tipo}" data-i="${i}" data-campo="nombre" value="${esc(n.nombre)}" maxlength="40" placeholder="Nombre (p. ej. Tareas)" aria-label="Nombre del nodo">
+                    <input class="form-control text-end" style="max-width:80px" inputmode="decimal" data-t="${c.tipo}" data-i="${i}" data-campo="peso" value="${esc(n.peso)}" aria-label="Porcentaje del nodo">
+                    <span class="input-group-text">%</span>
+                    <button class="btn btn-outline-secondary" type="button" data-t="${c.tipo}" data-quitar="${i}" title="Quitar este nodo">&times;</button>
+                </div>`).join('') + `
+                <div class="d-flex justify-content-between align-items-center small mt-1">
+                    <button type="button" class="btn btn-sm btn-link px-0" data-agregar="${c.tipo}"><i class="fas fa-plus me-1"></i>Agregar nodo</button>
+                    <span class="fw-bold ${Math.abs(suma - c.peso) > 0.01 ? 'text-danger' : 'text-success'}" data-suma="${c.tipo}">Suman ${fmt(suma)} de ${fmt(c.peso)} %</span>
+                </div>
+                <div class="text-danger small" data-errores="${c.tipo}">${e.map(esc).join('<br>')}</div>`;
         }
-        const nombre = c => (comps.find(x => x.codigo === c) || {nombre: c}).nombre;
-        $('nodos-resumen').textContent = lista.map(n => `${n.nombre} ${n.peso} % (` +
-            Object.entries(n.componentes).map(([c, p]) => `${nombre(c)} ${p} %`).join(', ') + ')').join(' · ');
+        const botones = (lista.length || tieneGuardados) ? `
+            <div class="d-flex gap-2 mt-2">
+                ${lista.length ? `<button type="button" class="btn btn-sm btn-primary" data-guardar="${c.tipo}"><i class="fas fa-save me-1"></i>Guardar nodos de ${esc(c.nombre)}</button>` : ''}
+                ${tieneGuardados ? `<button type="button" class="btn btn-sm btn-outline-danger" data-sin="${c.tipo}">Quitar nodos</button>` : ''}
+            </div>` : '';
+        return `<div class="col-md-6 col-xl-4"><div class="border rounded bg-white p-2 h-100">
+            <div class="fw-bold mb-2">${esc(c.nombre)} <span class="badge bg-light text-dark border">${fmt(c.peso)} %</span></div>
+            ${cuerpo}${botones}</div></div>`;
+    }
+    function pintar() { $('nodos-componentes').innerHTML = comps.map(tarjeta).join(''); }
+    function resumen() {
+        const partes = comps.filter(c => (guardados[c.tipo] || []).length).map(c =>
+            `<strong>${esc(c.nombre)} ${fmt(c.peso)} %</strong> = ` +
+            guardados[c.tipo].map(n => `${esc(n.nombre)} ${fmt(n.peso)} %`).join(' + '));
+        $('nodos-resumen').innerHTML = partes.length ? partes.join(' · ')
+            : '<span class="text-muted">Parta un componente en nodos con su propio porcentaje (p. ej. Académico 70 % = Tareas 40 % + Evaluaciones 30 %).</span>';
     }
 
-    document.getElementById('panel-nodos').addEventListener('input', ev => {
+    const panel = $('panel-nodos');
+    panel.addEventListener('input', ev => {
         const t = ev.target;
-        if (t.dataset.i !== undefined) { nodos[+t.dataset.i][t.dataset.campo] = t.value; }
-        else if (t.dataset.c) {
-            asignado[t.dataset.c] = asignado[t.dataset.c] || {nodo: 0, pct: ''};
-            asignado[t.dataset.c][t.dataset.campo] = t.dataset.campo === 'nodo' ? +t.value : t.value;
-        } else { return; }
-        // No repintar mientras escribe en un campo de texto (perdería el cursor): solo sumas y errores.
-        if (t.tagName === 'SELECT') pintar();
-        else {
-            const lista = armar();
-            $('nodos-errores').innerHTML = errores(lista).map(esc).join('<br>');
-            document.querySelectorAll('#nodos-componentes tr').forEach((tr, k) => {
-                const a = asignado[comps[k].codigo] || {nodo: 0, pct: 0};
-                tr.lastElementChild.textContent = `${Math.round(num(lista[a.nodo] ? lista[a.nodo].peso : 0) * num(a.pct)) / 100} %`;
-            });
-            if (t.dataset.campo === 'nombre') document.querySelectorAll('#nodos-componentes select').forEach(s => {
-                s.options[+t.dataset.i].textContent = t.value;
-            });
+        if (!t.dataset.t) return;
+        borrador[t.dataset.t][+t.dataset.i][t.dataset.campo] = t.value;
+        // Sin repintar (perdería el cursor): solo la suma y los errores.
+        const c = comps.find(x => x.tipo === t.dataset.t);
+        const suma = borrador[c.tipo].reduce((s, n) => s + num(n.peso), 0);
+        const s = panel.querySelector(`[data-suma="${c.tipo}"]`);
+        s.textContent = `Suman ${fmt(suma)} de ${fmt(c.peso)} %`;
+        s.className = `fw-bold ${Math.abs(suma - c.peso) > 0.01 ? 'text-danger' : 'text-success'}`;
+        panel.querySelector(`[data-errores="${c.tipo}"]`).innerHTML = errores(c).map(esc).join('<br>');
+    });
+    panel.addEventListener('click', ev => {
+        const b = ev.target.closest('button');
+        if (!b) return;
+        const d = b.dataset;
+        if (d.partir) {
+            const c = comps.find(x => x.tipo === d.partir);
+            const mitad = Math.round(c.peso / 2 * 100) / 100;
+            borrador[d.partir] = [{nombre: 'Tareas', peso: Math.round((c.peso - mitad) * 100) / 100},
+                                  {nombre: 'Evaluaciones', peso: mitad}];
+            pintar();
+        } else if (d.agregar) {
+            borrador[d.agregar].push({nombre: '', peso: 0});
+            pintar();
+        } else if (d.quitar !== undefined) {
+            borrador[d.t].splice(+d.quitar, 1);
+            pintar();
+        } else if (d.guardar) {
+            const c = comps.find(x => x.tipo === d.guardar);
+            const e = errores(c);
+            if (e.length) { panel.querySelector(`[data-errores="${c.tipo}"]`).innerHTML = e.map(esc).join('<br>'); return; }
+            enviar(c, borrador[c.tipo].map(n => ({nombre: n.nombre.trim(), peso: num(n.peso)})));
+        } else if (d.sin) {
+            const c = comps.find(x => x.tipo === d.sin);
+            if (confirm(`¿Quitar los nodos de ${c.nombre}? Vuelve a promediarse con todas sus notas. Las notas no se borran.`)) enviar(c, []);
         }
     });
-    document.getElementById('panel-nodos').addEventListener('click', ev => {
-        const q = ev.target.closest('[data-quitar]');
-        if (!q) return;
-        const i = +q.dataset.quitar;
-        nodos.splice(i, 1);
-        Object.values(asignado).forEach(a => { if (a.nodo === i) a.nodo = 0; else if (a.nodo > i) a.nodo -= 1; });
-        pintar();
-    });
-    $('nodos-agregar').addEventListener('click', () => { nodos.push({nombre: `Nodo ${nodos.length + 1}`, peso: 0}); pintar(); });
     $('nodos-toggle').addEventListener('click', () => {
         const ed = $('nodos-editor');
         ed.style.display = ed.style.display === 'none' ? '' : 'none';
         if (ed.style.display === '') pintar();
     });
 
-    function enviar(lista) {
+    function enviar(c, lista) {
+        // Lo digitado en la planilla sin guardar se perdería al recargar.
+        if (window.hayCambiosPlanilla && window.hayCambiosPlanilla()) {
+            $('nodos-errores').textContent = 'Primero guarde las notas de la planilla (botón «Guardar Cambios») y luego los nodos.';
+            return;
+        }
         const token = (document.querySelector('[name=csrfmiddlewaretoken]') || {}).value
             || (document.cookie.match(/csrftoken=([^;]+)/) || [])[1] || '';
+        $('nodos-errores').textContent = '';
         return fetch(URL_GUARDAR, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-CSRFToken': token},
-                                   body: JSON.stringify({asignacion_id: ASIGNACION, nodos: lista})})
+                                   body: JSON.stringify({asignacion_id: ASIGNACION, componente: c.codigo, nodos: lista})})
             .then(r => r.json().then(d => ({ok: r.ok, d})))
             .then(({ok, d}) => {
                 if (!ok) { $('nodos-errores').textContent = d.message || 'No se pudo guardar.'; return; }
-                location.reload();   // las columnas y la definitiva se recalculan con los nuevos pesos
+                location.reload();   // las columnas y las definitivas salen con los nodos nuevos
             })
             .catch(() => { $('nodos-errores').textContent = 'No se pudo guardar. Revise la conexión.'; });
     }
-    $('nodos-guardar').addEventListener('click', () => {
-        const lista = armar();
-        const e = errores(lista);
-        if (e.length) { $('nodos-errores').innerHTML = e.map(esc).join('<br>'); return; }
-        enviar(lista);
-    });
-    const quitar = $('nodos-quitar');
-    if (quitar) quitar.addEventListener('click', () => {
-        if (confirm('¿Quitar los nodos? La asignatura vuelve a sus porcentajes normales.')) enviar([]);
-    });
     resumen();
 })();
 </script>

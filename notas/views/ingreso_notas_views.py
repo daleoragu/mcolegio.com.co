@@ -93,15 +93,14 @@ class IngresoNotasView(LoginRequiredMixin, View):
                 for codigo, peso in pesos_vigentes.items()
             ]
             if config.docente_puede_usar_nodos:
-                lista_codigos = list(pesos_vigentes)
-                nodos = asignacion_seleccionada.nodos or []
-                context['nodos_activos'] = _comp.pesos_por_nodos(nodos, lista_codigos) is not None
-                context['nodos_json'] = nodos if context['nodos_activos'] else []
+                # Nodos: partes de un componente con su porcentaje (Tareas 40 + Evaluaciones 30 = 70).
+                guardados = _comp.todos_los_nodos(asignacion_seleccionada, True)
+                context['nodos_json'] = {c.lower(): [{'nombre': n, 'peso': float(p)} for n, p in lista]
+                                         for c, lista in guardados.items()}
+                context['nodos_activos'] = bool(guardados)
                 context['componentes_nodos_json'] = [
-                    {'codigo': c['codigo'], 'nombre': c['nombre']} for c in lista_componentes]
-                if context['nodos_activos']:
-                    # Con nodos, los porcentajes salen de ellos: el panel viejo no aplica.
-                    context['permiso_modificar_porcentajes'] = False
+                    {'codigo': c['codigo'], 'tipo': c['tipo'], 'nombre': c['nombre'], 'peso': c['peso']}
+                    for c in lista_componentes if c['peso'] > 0]
             config_materia = {
                 'promedia': getattr(materia, 'promedia_en_boletin', True),
                 'componentes': lista_componentes,
@@ -152,10 +151,19 @@ class IngresoNotasView(LoginRequiredMixin, View):
             
             # Las columnas de cada componente (el plan de notas): la tabla las
             # usa para ubicar cada nota por su nombre y no por su posición.
-            plan_columnas = {}
+            # Con nodos, cada columna lleva además su nodo y salen agrupadas por nodo.
+            from ..planillas.columnas import plan_completo
+            completo = plan_completo(asignacion_seleccionada, periodo_seleccionado, config=config)
+            plan_columnas, plan_nodos = {}, {}
             for codigo in pesos_vigentes:
-                plan_columnas[codigo.lower()] = columnas_del_plan(asignacion_seleccionada, periodo_seleccionado, codigo, config=config)
+                if codigo in completo:
+                    plan_columnas[codigo.lower()] = completo[codigo]['columnas']
+                    if completo[codigo]['nodos']:
+                        plan_nodos[codigo.lower()] = completo[codigo]['nodos_columnas']
+                else:
+                    plan_columnas[codigo.lower()] = columnas_del_plan(asignacion_seleccionada, periodo_seleccionado, codigo, config=config)
             context['plan_notas'] = plan_columnas
+            context['plan_nodos'] = plan_nodos
 
             indicadores = IndicadorLogroPeriodo.objects.filter(asignacion=asignacion_seleccionada, periodo=periodo_seleccionado, colegio=request.colegio).order_by('id')
             
@@ -228,10 +236,13 @@ class IngresoNotasView(LoginRequiredMixin, View):
             # cómo se llama cada una): se guardan como el plan de notas, para que
             # el Excel y la próxima vez que se abra salgan iguales.
             plan_nuevo = data.get('plan') or {}
+            plan_nodos = data.get('plan_nodos') or {}
             for codigo in _comp.codigos(request.colegio):
                 columnas = plan_nuevo.get(codigo.lower())
                 if isinstance(columnas, list) and columnas:
-                    guardar_plan(asignacion, periodo, codigo, columnas)
+                    nodos_col = plan_nodos.get(codigo.lower())
+                    guardar_plan(asignacion, periodo, codigo, columnas,
+                                 nodos_col if isinstance(nodos_col, list) else None)
 
             # El cálculo vive en notas/planillas/guardar.py: es el mismo que usa
             # la subida del Excel, así las dos dan la misma definitiva.
@@ -274,8 +285,13 @@ def ajax_get_inasistencias_auto(request):
 
 @login_required
 def guardar_nodos(request):
-    """Guarda los nodos de una asignación (JSON: asignacion_id, nodos) y recalcula
-    las definitivas de los periodos abiertos. nodos = [] vuelve a los porcentajes normales."""
+    """Guarda los nodos de un componente en una asignación y recalcula las definitivas
+    de los periodos abiertos.
+
+    JSON: {asignacion_id, componente: "SABER", nodos: [{"nombre", "peso"}, …]}.
+    Los pesos son de la definitiva y suman lo que pesa el componente
+    (Tareas 40 + Evaluaciones 30 = Académico 70). nodos = [] quita los nodos.
+    """
     if request.method != 'POST':
         return JsonResponse({'status': 'error', 'message': 'Método no permitido.'}, status=405)
     try:
@@ -285,21 +301,31 @@ def guardar_nodos(request):
     asignacion = get_object_or_404(AsignacionDocente, id=data.get('asignacion_id'), colegio=request.colegio)
     if not es_admin(request) and asignacion.docente.user != request.user:
         return JsonResponse({'status': 'error', 'message': 'No tiene permiso.'}, status=403)
-    config = ConfiguracionCalificaciones.objects.filter(colegio=request.colegio).first()
-    if not (config and config.docente_puede_usar_nodos):
+    if not _comp.nodos_habilitados(request.colegio):
         return JsonResponse({'status': 'error', 'message': 'El colegio no tiene habilitados los nodos.'}, status=403)
+    codigo = str(data.get('componente') or '').upper()
+    pesos = _comp.pesos(asignacion)
+    if codigo not in pesos or pesos[codigo] <= 0:
+        return JsonResponse({'status': 'error', 'message': 'Ese componente no cuenta en esta asignatura.'}, status=400)
     nodos = data.get('nodos') or []
     if not isinstance(nodos, list):
         return JsonResponse({'status': 'error', 'message': 'Datos no válidos.'}, status=400)
-    if nodos:
-        nodos = _comp.limpiar_nodos(nodos)
-        errores = _comp.validar_nodos(nodos, _comp.codigos(request.colegio))
-        if errores:
-            return JsonResponse({'status': 'error', 'message': ' '.join(errores)}, status=400)
+    nodos = _comp.limpiar_nodos(nodos)
+    errores = _comp.validar_nodos(nodos, pesos[codigo], nombre_componente(asignacion, codigo))
+    if errores:
+        return JsonResponse({'status': 'error', 'message': ' '.join(errores)}, status=400)
     from ..planillas.guardar import recalcular_definitivas
+    from ..models.academicos import PlanNotas
     with transaction.atomic():
-        asignacion.nodos = nodos
+        todos = dict(asignacion.nodos) if isinstance(asignacion.nodos, dict) else {}
+        if nodos:
+            todos[codigo] = nodos
+        else:
+            todos.pop(codigo, None)
+        asignacion.nodos = todos
         asignacion.save(update_fields=['nodos'])
+        # Las columnas ya planeadas: las de un nodo que se renombró o quitó toman el reparto por defecto.
+        for plan in PlanNotas.objects.filter(asignacion=asignacion, componente=codigo, periodo__esta_activo=True):
+            guardar_plan(asignacion, plan.periodo, codigo, plan.columnas, plan.nodos)
         cambiadas = recalcular_definitivas(asignacion)
-    return JsonResponse({'status': 'ok', 'definitivas': cambiadas,
-                         'pesos': {c: float(p) for c, p in _comp.pesos(asignacion).items()}})
+    return JsonResponse({'status': 'ok', 'definitivas': cambiadas, 'nodos': nodos})
