@@ -15,6 +15,7 @@
     .notas thead th { background: {{ colegio.color_primario|default:'#193661' }}; color: {{ colegio.color_texto_primario|default:'#fff' }};
                       font-size: 7.5pt; font-weight: bold; }
     .notas thead tr.nombres th { background: #eef1f6; color: #111; font-weight: normal; font-size: 7pt; height: 62px; vertical-align: bottom; }
+    .notas thead tr.nodos th { background: #dfe6f2; color: #111; font-size: 7pt; }
     .notas thead tr.nombres th span { display: block; transform: rotate(-90deg); white-space: nowrap; width: 10px; margin: 0 auto 4px; }
     .notas td.nombre { text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .notas td.prom, .notas th.prom { background: #f3f5f9; font-weight: bold; }
@@ -44,10 +45,18 @@
             {% if estilo == 'final' %}{% for c in p.componentes %}<col style="width:34px">{% endfor %}{% endif %}
             <col style="width:36px"><col style="width:66px"><col style="width:34px"></colgroup>
         <thead>
-            <tr><th rowspan="2">N.</th><th rowspan="2">Estudiante</th>
+            {% with filas_enc=p.hay_nodos|yesno:"3,2" %}
+            <tr><th rowspan="{{ filas_enc }}">N.</th><th rowspan="{{ filas_enc }}">Estudiante</th>
                 {% for c in p.componentes %}<th colspan="{% if estilo == 'final' %}{{ c.columnas|length }}{% else %}{{ c.columnas|length|add:1 }}{% endif %}">{{ c.nombre }} ({{ c.peso }}%)</th>{% endfor %}
                 {% if estilo == 'final' %}<th colspan="{{ p.componentes|length }}" class="prom">Promedios</th>{% endif %}
-                <th rowspan="2">Final</th><th rowspan="2">Desempeño</th><th rowspan="2">Fallas</th></tr>
+                <th rowspan="{{ filas_enc }}">Final</th><th rowspan="{{ filas_enc }}">Desempeño</th><th rowspan="{{ filas_enc }}">Fallas</th></tr>
+            {% if p.hay_nodos %}
+            <tr class="nodos">
+                {% for c in p.componentes %}{% if c.nodos %}{% for n in c.nodos %}<th colspan="{{ n.columnas }}">{{ n.nombre|truncatechars:18 }} ({{ n.peso }}%)</th>{% endfor %}{% else %}<th colspan="{{ c.columnas|length }}"></th>{% endif %}{% if estilo != 'final' %}<th class="prom"></th>{% endif %}{% endfor %}
+                {% if estilo == 'final' %}{% for c in p.componentes %}<th class="prom"></th>{% endfor %}{% endif %}
+            </tr>
+            {% endif %}
+            {% endwith %}
             <tr class="nombres">
                 {% for c in p.componentes %}{% for n in c.columnas %}<th><span>{{ n|truncatechars:14 }}</span></th>{% endfor %}{% if estilo != 'final' %}<th class="prom"><span>Prom.</span></th>{% endif %}{% endfor %}
                 {% if estilo == 'final' %}{% for c in p.componentes %}<th class="prom"><span>{{ c.nombre|truncatechars:12 }}</span></th>{% endfor %}{% endif %}

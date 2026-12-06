@@ -125,10 +125,6 @@ def pesos(asignacion):
     colegio = asignacion.colegio
     config = ConfiguracionCalificaciones.objects.filter(colegio=colegio).first()
     lista = codigos(colegio)
-    if config and config.docente_puede_usar_nodos:
-        por_nodos = pesos_por_nodos(getattr(asignacion, 'nodos', None), lista)
-        if por_nodos is not None:
-            return por_nodos
     # Con permiso, la asignación manda solo si el docente ya puso sus porcentajes
     # (al guardarlos queda usar_ponderacion_equitativa=False). Mientras tanto
     # —y así quedan las asignaciones nuevas o importadas— sigue los de la materia.
@@ -138,11 +134,18 @@ def pesos(asignacion):
 
 
 # ---------------------------------------------------------------------------
-# Nodos: grupos de componentes con su propio porcentaje
+# Nodos: partes de un componente, cada una con su porcentaje
 # ---------------------------------------------------------------------------
-# Ej.: Académico 70 % (SABER 60, HACER 40) y Formativo 30 % (SER 100).
-# Pesos efectivos: SABER 42, HACER 28, SER 30. El boletín y la planilla siguen
-# mostrando los mismos componentes; solo cambia cuánto pesa cada uno.
+# Ej.: ACADÉMICO pesa 70 % y el docente lo parte en Tareas 40 % y Evaluaciones
+# 30 %. Cada columna de notas del componente pertenece a un nodo; el promedio
+# del componente es el de cada nodo por su peso:
+#     (prom. Tareas × 40 + prom. Evaluaciones × 30) / 70
+# El boletín sigue mostrando ACADÉMICO con su 70 %. Los porcentajes de los
+# nodos son de la definitiva (suman lo que pesa el componente); si después
+# cambia el porcentaje del componente, se reparten en la misma proporción.
+#
+# Se guardan en AsignacionDocente.nodos = {código: [{"nombre", "peso"}, …]} y
+# a qué nodo va cada columna, en PlanNotas.nodos (uno por columna).
 
 def _num(v):
     try:
@@ -151,72 +154,115 @@ def _num(v):
         return None
 
 
-def validar_nodos(nodos, lista_codigos):
-    """Lista de errores (texto) de unos nodos; vacía si están bien."""
+def nodos_habilitados(colegio):
+    config = ConfiguracionCalificaciones.objects.filter(colegio=colegio).first()
+    return bool(config and config.docente_puede_usar_nodos)
+
+
+def _nodos_guardados(asignacion):
+    datos = getattr(asignacion, 'nodos', None)
+    return datos if isinstance(datos, dict) else {}
+
+
+def nodos_de(asignacion, codigo, habilitados=None):
+    """[(nombre, peso Decimal)] del componente en esa asignación; [] si no tiene nodos
+    (o el colegio no los habilita)."""
+    if habilitados is None:
+        habilitados = nodos_habilitados(asignacion.colegio)
+    if not habilitados:
+        return []
+    salida = []
+    for n in _nodos_guardados(asignacion).get(codigo) or []:
+        if isinstance(n, dict):
+            peso = _num(n.get('peso'))
+            nombre = str(n.get('nombre') or '').strip()
+            if nombre and peso is not None and peso > 0:
+                salida.append((nombre, peso))
+    return salida
+
+
+def todos_los_nodos(asignacion, habilitados=None):
+    """{código: [(nombre, peso)]} solo de los componentes que tienen nodos."""
+    if habilitados is None:
+        habilitados = nodos_habilitados(asignacion.colegio)
+    salida = {}
+    for codigo in _nodos_guardados(asignacion):
+        lista = nodos_de(asignacion, codigo, habilitados)
+        if lista:
+            salida[codigo] = lista
+    return salida
+
+
+def validar_nodos(nodos, peso_componente, nombre_componente='el componente'):
+    """Errores (texto) de los nodos de un componente; [] si están bien.
+    nodos: [{"nombre", "peso"}]. Deben sumar lo que pesa el componente."""
     errores = []
     if not isinstance(nodos, list) or not nodos:
-        return ['No hay nodos.']
+        return errores                      # sin nodos: el componente se promedia como siempre
+    if len(nodos) < 2:
+        errores.append(f'{nombre_componente}: arme al menos dos nodos (con uno solo no hace falta).')
     vistos = set()
     total = Decimal('0')
     for i, nodo in enumerate(nodos, 1):
-        if not isinstance(nodo, dict):
-            errores.append(f'El nodo {i} no es válido.')
+        nombre = str((nodo or {}).get('nombre') or '').strip() if isinstance(nodo, dict) else ''
+        if not nombre:
+            errores.append(f'{nombre_componente}: el nodo {i} no tiene nombre.')
             continue
-        nombre = str(nodo.get('nombre') or '').strip() or f'Nodo {i}'
+        if nombre.lower() in vistos:
+            errores.append(f'{nombre_componente}: el nodo «{nombre}» está repetido.')
+        vistos.add(nombre.lower())
         peso = _num(nodo.get('peso'))
-        if peso is None or peso < 0 or peso > 100:
-            errores.append(f'«{nombre}»: el porcentaje del nodo debe estar entre 0 y 100.')
+        if peso is None or peso <= 0:
+            errores.append(f'{nombre_componente}: «{nombre}» necesita un porcentaje mayor que 0.')
             continue
         total += peso
-        comps = nodo.get('componentes') or {}
-        if not isinstance(comps, dict) or not comps:
-            errores.append(f'«{nombre}» no tiene componentes.')
-            continue
-        suma = Decimal('0')
-        for codigo, v in comps.items():
-            if codigo not in lista_codigos:
-                errores.append(f'«{nombre}»: el componente {codigo} no existe en el colegio.')
-            elif codigo in vistos:
-                errores.append(f'El componente {codigo} está en más de un nodo.')
-            vistos.add(codigo)
-            n = _num(v)
-            if n is None or n < 0:
-                errores.append(f'«{nombre}»: porcentaje no válido para {codigo}.')
-            else:
-                suma += n
-        if suma != 100:
-            errores.append(f'«{nombre}»: los componentes deben sumar 100 (suman {suma.normalize():f}).')
-    if total != 100:
-        errores.append(f'Los nodos deben sumar 100 (suman {total.normalize():f}).')
+    peso_componente = Decimal(str(peso_componente))
+    if not errores and abs(total - peso_componente) > Decimal('0.01'):
+        errores.append(f'{nombre_componente}: los nodos suman {total.normalize():f} % y el componente '
+                       f'pesa {peso_componente.normalize():f} %; deben ser iguales.')
     return errores
 
 
-def pesos_por_nodos(nodos, lista_codigos):
-    """{código: porcentaje efectivo} según los nodos, o None si no hay nodos válidos.
-    Los componentes que no estén en ningún nodo pesan 0."""
-    if not nodos or validar_nodos(nodos, lista_codigos):
-        return None
-    efectivos = {c: Decimal('0') for c in lista_codigos}
-    for nodo in nodos:
-        peso = _num(nodo['peso'])
-        for codigo, v in nodo['componentes'].items():
-            efectivos[codigo] = (peso * _num(v) / CIEN).quantize(Decimal('0.01'))
-    return efectivos
-
-
 def limpiar_nodos(nodos):
-    """Deja los nodos con nombre recortado y números como enteros o decimales cortos."""
+    """[{"nombre", "peso"}] con el nombre recortado y el peso corto (entero si se puede)."""
     def corto(v):
         n = _num(v) or Decimal('0')
         return int(n) if n == n.to_integral_value() else float(n.quantize(Decimal('0.01')))
     limpios = []
-    for i, nodo in enumerate(nodos or [], 1):
-        if not isinstance(nodo, dict):
-            continue
-        limpios.append({'nombre': (str(nodo.get('nombre') or '').strip() or f'Nodo {i}')[:60],
-                        'peso': corto(nodo.get('peso')),
-                        'componentes': {str(c): corto(v) for c, v in (nodo.get('componentes') or {}).items()}})
+    for nodo in nodos or []:
+        if isinstance(nodo, dict):
+            limpios.append({'nombre': ' '.join(str(nodo.get('nombre') or '').split())[:40],
+                            'peso': corto(nodo.get('peso'))})
     return limpios
+
+
+CENTESIMA = Decimal('0.01')
+
+
+def _redondo(x):
+    from decimal import ROUND_HALF_UP
+    return x.quantize(CENTESIMA, rounding=ROUND_HALF_UP)
+
+
+def promedio_componente(valores_por_nodo, nodos):
+    """Promedio del componente (Decimal a 2 decimales).
+
+    Sin nodos: valores_por_nodo = {None: [notas]} y es la media simple.
+    Con nodos: cada nodo se promedia (2 decimales) y pesa lo suyo; un nodo
+    todavía sin notas cuenta 0, igual que un componente sin notas.
+    """
+    if not nodos:
+        todas = [v for lista in valores_por_nodo.values() for v in lista]
+        return _redondo(sum(todas) / len(todas)) if todas else Decimal('0')
+    total_peso = sum(p for _, p in nodos)
+    if total_peso <= 0:
+        return Decimal('0')
+    suma = Decimal('0')
+    for nombre, peso in nodos:
+        lista = valores_por_nodo.get(nombre) or []
+        if lista:
+            suma += _redondo(sum(lista) / len(lista)) * peso
+    return _redondo(suma / total_peso)
 
 
 def fijar_pesos(obj, valores, equitativa=None):

@@ -1056,7 +1056,7 @@ def llevar_a_planilla(request, examen_id):
                     NotaDetallada.objects.create(
                         colegio=examen.colegio, calificacion_promedio=cal,
                         descripcion=etiqueta, valor_nota=datos['nota'])
-                    _recalcular_componente(cal)
+                    _recalcular_componente(cal, examen.asignacion)
                     creadas += 1
                 h.enviada_a_planilla = True
                 h.save(update_fields=['enviada_a_planilla'])
@@ -1100,18 +1100,22 @@ def _componentes_del_examen(examen):
     return [(c, examen.nombre_componente(c)) for c in lista]
 
 
-def _recalcular_componente(calificacion):
+def _recalcular_componente(calificacion, asignacion=None):
     """Deja el promedio del componente como lo dejaría la planilla.
 
-    Misma cuenta que ingreso_notas_views: media simple de sus notas detalladas,
-    redondeada a dos decimales. Si no coincidiera, el docente vería un número
-    aquí y otro allá.
+    Misma cuenta que la planilla (notas/planillas/columnas.promedio_notas): media
+    simple de sus notas detalladas, o por nodos si el docente partió el componente,
+    a dos decimales. Si no coincidiera, el docente vería un número aquí y otro allá.
     """
-    from django.db.models import Avg
+    from notas.planillas.columnas import promedio_notas
 
-    promedio = calificacion.notas_detalladas.aggregate(p=Avg('valor_nota'))['p']
-    calificacion.valor_nota = (Decimal(promedio).quantize(Decimal('0.01'), ROUND_HALF_UP)
-                               if promedio is not None else Decimal('0.00'))
+    notas = [(n.descripcion, n.valor_nota) for n in calificacion.notas_detalladas.all()]
+    if asignacion is not None:
+        promedio = promedio_notas(asignacion, calificacion.periodo, calificacion.tipo_nota, notas,
+                                  calificacion.estudiante_id)
+    else:
+        promedio = (sum(v for _, v in notas) / len(notas)) if notas else Decimal('0')
+    calificacion.valor_nota = Decimal(promedio).quantize(Decimal('0.01'), ROUND_HALF_UP)
     calificacion.save(update_fields=['valor_nota'])
 
 
@@ -1417,7 +1421,7 @@ def planilla_bloque(request, examen_id, bloque_id):
                 NotaDetallada.objects.create(
                     colegio=examen.colegio, calificacion_promedio=cal,
                     descripcion=etiqueta, valor_nota=f['nota'])
-                _recalcular_componente(cal)
+                _recalcular_componente(cal, f['asignacion'])
                 creadas += 1
 
         messages.success(request, f'Se agregó la columna «{etiqueta}» con {creadas} '

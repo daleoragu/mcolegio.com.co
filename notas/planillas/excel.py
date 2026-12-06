@@ -8,6 +8,11 @@ Diseño (basado en la planilla que usaba el docente):
   fila 4   nombre de cada nota (se puede cambiar) | Def
   fila 5+  un estudiante por fila
 
+Si algún componente está partido en nodos (Tareas 40 % + Evaluaciones 30 %),
+se agrega una fila: la 4 lleva el nombre de cada nodo con su porcentaje sobre
+sus columnas, la 5 el nombre de cada nota y los estudiantes empiezan en la 6.
+La «Def» de ese componente promedia cada nodo y lo pondera, como en línea.
+
 La definitiva de cada componente, la final y el desempeño son fórmulas que
 siguen la misma regla de la plataforma (notas/planillas/guardar.py), así el
 docente ve en Excel el mismo número que verá en línea.
@@ -31,7 +36,8 @@ from ..models.academicos import (AsignacionDocente, EscalaValoracion, IndicadorL
                                   InasistenciasManualesPeriodo, PeriodoAcademico)
 from ..models.perfiles import Estudiante
 from .columnas import (columnas_del_plan, componentes_activos, configuracion, limpiar_columnas,
-                       notas_guardadas, plan_completo)
+                       nodos_de_columnas, notas_guardadas, plan_completo, tramos_de_nodos, valores_por_nodo)
+from .. import componentes as _comp
 from .guardar import CENTESIMA, a_decimal, rango
 from ..permisos import es_admin_usuario
 
@@ -234,6 +240,10 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
     MINIMA, MAXIMA = escala[0][0], max(b for _, b, _ in escala)
     estudiantes = estudiantes_de(asignacion, periodo)
     plan = plan_completo(asignacion, periodo, estudiantes, config)
+    # Con nodos hay una fila más de títulos: 4 = nodos, 5 = nombres de las notas.
+    hay_nodos = any(d['nodos'] for d in plan.values())
+    fn = 5 if hay_nodos else 4          # fila de los nombres de las notas
+    fd = fn + 1                          # primera fila de estudiantes
     fallas = dict(InasistenciasManualesPeriodo.objects.filter(
         asignacion=asignacion, periodo=periodo, estudiante__in=estudiantes)
         .values_list('estudiante_id', 'cantidad'))
@@ -265,7 +275,7 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
     L = get_column_letter
 
     n_est = len(estudiantes)
-    fila_fin = FILA_DATOS + max(n_est, 1) - 1
+    fila_fin = fd + max(n_est, 1) - 1
 
     # --- Filas 1 y 2: encabezado institucional -------------------------------
     ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=ultima)
@@ -296,8 +306,9 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
     for columna, texto in ((1, 'N.'), (2, 'Estudiante'), (c_final, 'Final'),
                            (c_desemp, 'Desempeño'), (c_fallas, 'Fallas')):
         titulo(3, columna, texto)
-        titulo(4, columna, None)
-        ws.merge_cells(start_row=3, start_column=columna, end_row=4, end_column=columna)
+        for fila_t in range(4, fn + 1):
+            titulo(fila_t, columna, None)
+        ws.merge_cells(start_row=3, start_column=columna, end_row=fn, end_column=columna)
 
     largo = 6
     for codigo, datos in plan.items():
@@ -309,12 +320,20 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
             titulo(3, c, None)
         if hasta > ini:
             ws.merge_cells(start_row=3, start_column=ini, end_row=3, end_column=hasta)
+        if hay_nodos:
+            # Fila 4: el nombre de cada nodo sobre sus columnas (vacía si el componente no tiene nodos).
+            for c in range(ini, (fin if al_final else cdef) + 1):
+                titulo(4, c, None)
+            for nombre_nodo, peso_nodo, k1, k2 in tramos_de_nodos(datos):
+                titulo(4, ini + k1, f"{nombre_nodo} ({format(Decimal(peso_nodo).normalize(), 'f')}%)")
+                if k2 > k1:
+                    ws.merge_cells(start_row=4, start_column=ini + k1, end_row=4, end_column=ini + k2)
         for k, nombre_nota in enumerate(datos['columnas']):
-            celda = titulo(4, ini + k, nombre_nota)
+            celda = titulo(fn, ini + k, nombre_nota)
             celda.alignment = Alignment(horizontal='center', vertical='bottom', text_rotation=90, wrap_text=True)
             celda.protection = desbloqueada      # el docente puede renombrar la nota
             largo = max(largo, len(nombre_nota))
-        titulo(4, cdef, f"Def {datos['nombre'][:8]}" if al_final else 'Def')
+        titulo(fn, cdef, f"Def {datos['nombre'][:8]}" if al_final else 'Def')
     if al_final and plan:
         primera_def = min(m[2] for m in mapa.values())
         ultima_def = max(m[2] for m in mapa.values())
@@ -324,15 +343,19 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
         if ultima_def > primera_def:
             ws.merge_cells(start_row=3, start_column=primera_def, end_row=3, end_column=ultima_def)
         for codigo in plan:
-            ws.cell(4, mapa[codigo][2]).alignment = Alignment(horizontal='center', vertical='bottom', text_rotation=90,
+            if hay_nodos:
+                titulo(4, mapa[codigo][2], None)
+            ws.cell(fn, mapa[codigo][2]).alignment = Alignment(horizontal='center', vertical='bottom', text_rotation=90,
                                                               wrap_text=True)
     ws.row_dimensions[3].height = 22
-    ws.row_dimensions[4].height = max(36, min(120, largo * 6.2))
+    if hay_nodos:
+        ws.row_dimensions[4].height = 30
+    ws.row_dimensions[fn].height = max(36, min(120, largo * 6.2))
 
     # --- Datos ---------------------------------------------------------------
     letras_final = []
     for i, est in enumerate(estudiantes):
-        f = FILA_DATOS + i
+        f = fd + i
         ws.cell(f, 1, i + 1).alignment = Alignment(horizontal='center')
         nombre_est = f'{est.user.last_name} {est.user.first_name}'.strip().upper() or est.user.username
         ws.cell(f, 2, nombre_est)
@@ -352,8 +375,21 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
             # comillas (">=1.0"): Excel lee el texto con el idioma del equipo y, con
             # coma decimal (español), «1.0» no es un número y la definitiva salía vacía.
             validas = f'{rango},">="&{MINIMA},{rango},"<="&{MAXIMA}'
-            dfx = ws.cell(f, cdef, f'=IF(COUNTIFS({validas})=0,"",'
-                                   f'ROUND(AVERAGEIFS({rango},{validas}),2))')
+            if datos['nodos']:
+                # Cada nodo: su promedio (2 decimales; sin notas, 0) por su peso; todo sobre la suma de pesos.
+                partes, total_pesos = [], Decimal('0')
+                for _, peso_nodo, k1, k2 in tramos_de_nodos(datos):
+                    r = f'{L(ini + k1)}{f}:{L(ini + k2)}{f}'
+                    v = f'{r},">="&{MINIMA},{r},"<="&{MAXIMA}'
+                    partes.append(f'IF(COUNTIFS({v})=0,0,ROUND(AVERAGEIFS({r},{v}),2))*{_num(peso_nodo)}')
+                    total_pesos += Decimal(peso_nodo)
+                # Los pesos de todos los nodos, también los que no tienen columna (cuentan 0).
+                total_pesos = sum((p for _, p in datos['nodos']), Decimal('0')) or total_pesos
+                dfx = ws.cell(f, cdef, f'=IF(COUNTIFS({validas})=0,"",'
+                                       f'ROUND(({"+".join(partes)})/{_num(total_pesos)},2))')
+            else:
+                dfx = ws.cell(f, cdef, f'=IF(COUNTIFS({validas})=0,"",'
+                                       f'ROUND(AVERAGEIFS({rango},{validas}),2))')
             dfx.number_format, dfx.fill = '0.00', relleno_def
             dfx.font = Font(name=FUENTE, bold=True, size=10)
             dfx.alignment = Alignment(horizontal='center')
@@ -379,7 +415,7 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
         ws.cell(f, c_id, est.id)
 
     # Bordes y fuente en toda la tabla
-    for fila in ws.iter_rows(min_row=FILA_DATOS, max_row=fila_fin, min_col=1, max_col=ultima):
+    for fila in ws.iter_rows(min_row=fd, max_row=fila_fin, min_col=1, max_col=ultima):
         for celda in fila:
             celda.border = borde
             if celda.font is None or celda.font.name != FUENTE:
@@ -392,16 +428,16 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
                             error=f'Las notas van de {MINIMA} a {MAXIMA}. Use coma o punto para los decimales.')
         for codigo in plan:
             ini, fin, _ = mapa[codigo]
-            dv.add(f'{L(ini)}{FILA_DATOS}:{L(fin)}{fila_fin}')
+            dv.add(f'{L(ini)}{fd}:{L(fin)}{fila_fin}')
         ws.add_data_validation(dv)
         dvf = DataValidation(type='whole', operator='between', formula1='0', formula2='999', allow_blank=True,
                              showErrorMessage=True, errorTitle='Fallas', error='Escriba un número entero de fallas.')
-        dvf.add(f'{L(c_fallas)}{FILA_DATOS}:{L(c_fallas)}{fila_fin}')
+        dvf.add(f'{L(c_fallas)}{fd}:{L(c_fallas)}{fila_fin}')
         ws.add_data_validation(dvf)
 
         # --- Colores del desempeño, con la escala del colegio -----------------
-        rango_final = f'{L(c_final)}{FILA_DATOS}:{L(c_desemp)}{fila_fin}'
-        ref = f'${L(c_final)}{FILA_DATOS}'
+        rango_final = f'{L(c_final)}{fd}:{L(c_desemp)}{fila_fin}'
+        ref = f'${L(c_final)}{fd}'
         # Con la nota a una décima, como se lee: 2,95 se ve «3,0» y va con el desempeño del 3,0.
         # Así no quedan huecos entre un rango y el siguiente (2,9 → 3,0).
         for k, (a, b, _) in enumerate(escala):
@@ -417,14 +453,14 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
         # Casillas de nota que la plataforma no va a aceptar: en rojo.
         for codigo in plan:
             ini, fin, _ = mapa[codigo]
-            primera = f'{L(ini)}{FILA_DATOS}'
-            ws.conditional_formatting.add(f'{L(ini)}{FILA_DATOS}:{L(fin)}{fila_fin}', FormulaRule(
+            primera = f'{L(ini)}{fd}'
+            ws.conditional_formatting.add(f'{L(ini)}{fd}:{L(fin)}{fila_fin}', FormulaRule(
                 formula=[f'AND({primera}<>"",OR(NOT(ISNUMBER({primera})),{primera}<{MINIMA},{primera}>{MAXIMA}))'],
                 fill=_relleno('F8D7DA'), font=Font(color='842029', bold=True)))
         aprobar = aprobacion_de(colegio, asignacion)
         for codigo in plan:
             cdef = mapa[codigo][2]
-            ws.conditional_formatting.add(f'{L(cdef)}{FILA_DATOS}:{L(cdef)}{fila_fin}', CellIsRule(
+            ws.conditional_formatting.add(f'{L(cdef)}{fd}:{L(cdef)}{fila_fin}', CellIsRule(
                 operator='lessThan', formula=[str(aprobar)], font=Font(color='C00000', bold=True)))
 
     # --- Leyenda --------------------------------------------------------------
@@ -440,7 +476,9 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
 
     # --- Datos ocultos para subirla de vuelta --------------------------------
     meta = {'marca': MARCA, 'v': VERSION, 'asignacion': asignacion.id, 'periodo': periodo.id,
-            'fila': FILA_DATOS, 'comp': mapa, 'fallas': c_fallas, 'id': c_id}
+            'fila': fd, 'nombres': fn, 'comp': mapa, 'fallas': c_fallas, 'id': c_id}
+    if hay_nodos:
+        meta['nodos'] = {c: d['nodos_columnas'] for c, d in plan.items() if d['nodos']}
     ws.cell(3, c_id, 'ID')
     ws.cell(4, c_id, json.dumps(meta))
     ws.column_dimensions[L(c_id)].hidden = True
@@ -456,14 +494,14 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
     ws.column_dimensions[L(c_final)].width = 7.4
     ws.column_dimensions[L(c_desemp)].width = 12
     ws.column_dimensions[L(c_fallas)].width = 7
-    ws.freeze_panes = f'C{FILA_DATOS}'
+    ws.freeze_panes = f'C{fd}'
     ws.sheet_properties.tabColor = primario
     ws.page_setup.orientation = 'landscape'
     ws.page_setup.paperSize = ws.PAPERSIZE_LETTER
     ws.page_setup.fitToWidth = 1
     ws.page_setup.fitToHeight = 0
     ws.sheet_properties.pageSetUpPr.fitToPage = True
-    ws.print_title_rows = '3:4'
+    ws.print_title_rows = f'3:{fn}'
     ws.print_options.horizontalCentered = True
     ws.page_margins.left = ws.page_margins.right = 0.4
     # Protegida sin clave: evita borrar una fórmula por accidente, pero el
@@ -519,12 +557,12 @@ def _a_nota(valor, limites=None):
     return v.quantize(CENTESIMA, rounding=ROUND_HALF_UP), None
 
 
-def _definitiva(notas_por_comp, pesos):
-    """La misma cuenta de guardar.py, sin tocar la base: para la vista previa."""
+def _definitiva(promedios, pesos):
+    """La misma cuenta de guardar.py, sin tocar la base: para la vista previa.
+    promedios: {código: promedio del componente} (ya con sus nodos, si los tiene)."""
     total = Decimal('0')
     for codigo, peso in pesos.items():
-        validas = [v for _, v in notas_por_comp.get(codigo, [])]
-        prom = (sum(validas) / len(validas)).quantize(CENTESIMA, rounding=ROUND_HALF_UP) if validas else Decimal('0')
+        prom = promedios.get(codigo, Decimal('0'))
         total += prom * Decimal(peso) / 100
     return total.quantize(CENTESIMA, rounding=ROUND_HALF_UP)
 
@@ -582,9 +620,22 @@ def _leer_hoja(ws, meta, colegio, usuario):
 
     activos = {c: p for c, _, p in componentes_activos(asignacion)}
     mapa = {c: v for c, v in (meta.get('comp') or {}).items() if c in activos}
+    fila_nombres = meta.get('nombres', 4)
+    nodos_meta = meta.get('nodos') or {}
+    hoja['nodos'] = {}
+    nodos_vigentes = {}
     for codigo, (ini, fin, _) in mapa.items():
-        nombres = [ws.cell(4, c).value for c in range(ini, fin + 1)]
+        nombres = [ws.cell(fila_nombres, c).value for c in range(ini, fin + 1)]
         hoja['columnas'][codigo] = limpiar_columnas(nombres)
+        nodos_vigentes[codigo] = _comp.nodos_de(asignacion, codigo)
+        lista = nodos_meta.get(codigo)
+        if nodos_vigentes[codigo] or lista:
+            validos_n = [n for n, _ in nodos_vigentes[codigo]]
+            if not (isinstance(lista, list) and len(lista) == len(nombres) and set(lista) <= set(validos_n)):
+                hoja.update(estado='error', error='Los nodos de la asignatura cambiaron desde que se descargó '
+                                                  'este Excel. Descárguelo de nuevo.')
+                return hoja
+            hoja['nodos'][codigo] = lista
     faltan = [c for c in activos if c not in mapa]
     if faltan:
         hoja.update(estado='error', error='Los componentes de la asignatura cambiaron desde que se descargó '
@@ -619,8 +670,10 @@ def _leer_hoja(ws, meta, colegio, usuario):
             continue
         vistos.add(est_id)
         est = {'id': est_id, 'nombre': nombre or str(validos[est_id]), 'notas': {}, 'fallas': None}
+        promedios = {}
         for codigo, (ini, fin, _) in mapa.items():
             lista = []
+            por_columna = []
             for k, c in enumerate(range(ini, fin + 1)):
                 v, error = _a_nota(ws.cell(fila, c).value, limites)
                 if error:
@@ -628,7 +681,10 @@ def _leer_hoja(ws, meta, colegio, usuario):
                                            f'no se guarda.')
                 elif v is not None:
                     lista.append((hoja['columnas'][codigo][k], v))
+                por_columna.append(v if not error else None)
             est['notas'][codigo] = lista
+            promedios[codigo] = _comp.promedio_componente(
+                valores_por_nodo(por_columna, hoja['nodos'].get(codigo)), nodos_vigentes[codigo])
             hoja['notas'] += len(lista)
         if c_fallas:
             crudo = ws.cell(fila, c_fallas).value
@@ -641,7 +697,7 @@ def _leer_hoja(ws, meta, colegio, usuario):
             despues = sorted(est['notas'][codigo])
             cambia = cambia or antes != despues
         est['cambia'] = cambia
-        est['definitiva'] = _definitiva(est['notas'], activos)
+        est['definitiva'] = _definitiva(promedios, activos)
         est['definitiva_antes'] = def_actual.get(est_id)
         hoja['cambian'] += 1 if cambia else 0
         hoja['estudiantes'].append(est)
@@ -653,7 +709,11 @@ def _leer_hoja(ws, meta, colegio, usuario):
     hoja['faltan'] = faltan
     # Columnas renombradas o agregadas también son un cambio.
     for codigo in mapa:
-        if hoja['columnas'][codigo] != columnas_del_plan(asignacion, periodo, codigo):
+        actuales_col = columnas_del_plan(asignacion, periodo, codigo)
+        if hoja['columnas'][codigo] != actuales_col:
+            hoja['plan_cambia'] = True
+        elif codigo in hoja['nodos'] and hoja['nodos'][codigo] != nodos_de_columnas(
+                asignacion, periodo, codigo, actuales_col, nodos_vigentes[codigo]):
             hoja['plan_cambia'] = True
     return hoja
 
@@ -691,7 +751,7 @@ def aplicar(resultado, colegio, usuario):
         guardados = 0
         with transaction.atomic():
             for codigo, columnas in hoja.get('columnas', {}).items():
-                guardar_plan(asignacion, periodo, codigo, columnas)
+                guardar_plan(asignacion, periodo, codigo, columnas, (hoja.get('nodos') or {}).get(codigo))
             for est in hoja.get('estudiantes', []):
                 e = validos.get(est['id'])
                 if e is None or not est.get('cambia'):
@@ -700,5 +760,9 @@ def aplicar(resultado, colegio, usuario):
                          for c, lista in est.get('notas', {}).items()}
                 guardar_estudiante(colegio, asignacion, periodo, e, notas, inasistencias=est.get('fallas'))
                 guardados += 1
+            if hoja.get('plan_cambia'):
+                # Columnas renombradas o de otro nodo: los promedios de todos se recalculan.
+                from .guardar import recalcular_definitivas
+                recalcular_definitivas(asignacion)
         resumen.append((hoja.get('nombre') or hoja.get('titulo'), guardados))
     return resumen
