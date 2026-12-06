@@ -16,13 +16,13 @@
             <p class="card-text text-muted">
                 Activa esta opción para permitir que los docentes puedan ajustar los porcentajes para sus asignaturas. Si está desactivado, todos usarán los valores por defecto definidos abajo.
             </p>
-            <div class="form-check form-switch p-3 border rounded bg-light">
+            <div class="form-check form-switch p-3 ps-5 border rounded bg-light">
                 {{ form_global.docente_puede_modificar }}
                 <label class="form-check-label ms-2" for="{{ form_global.docente_puede_modificar.id_for_label }}">
                     <span class="fw-bold fs-5">Permitir que los docentes modifiquen los porcentajes</span>
                 </label>
             </div>
-            <div class="form-check form-switch p-3 border rounded bg-light mt-3">
+            <div class="form-check form-switch p-3 ps-5 border rounded bg-light mt-3">
                 {{ form_global.docente_puede_usar_nodos }}
                 <label class="form-check-label ms-2" for="{{ form_global.docente_puede_usar_nodos.id_for_label }}">
                     <span class="fw-bold fs-5">Permitir que los docentes trabajen por nodos</span>
@@ -65,7 +65,7 @@
                 Enciéndelo solo si en tu colegio los últimos periodos pesan más.
             </p>
 
-            <div class="form-check form-switch p-3 border rounded bg-light mb-3">
+            <div class="form-check form-switch p-3 ps-5 border rounded bg-light mb-3">
                 {{ form_global.ponderar_periodos }}
                 <label class="form-check-label ms-2" for="{{ form_global.ponderar_periodos.id_for_label }}">
                     <span class="fw-bold">Cada periodo vale un porcentaje distinto</span>
@@ -103,7 +103,7 @@
                 </table>
             </div>
 
-            <div class="form-check form-switch p-3 border rounded bg-light mt-3">
+            <div class="form-check form-switch p-3 ps-5 border rounded bg-light mt-3">
                 {{ form_global.exigir_periodos_completos }}
                 <label class="form-check-label ms-2" for="{{ form_global.exigir_periodos_completos.id_for_label }}">
                     <span class="fw-bold">No calcular la definitiva si falta algún periodo</span>
@@ -129,7 +129,7 @@
                     <i class="fas fa-tags me-1"></i>Componentes de evaluación</a>
             </div>
 
-            <div class="form-check form-switch p-3 border rounded bg-light">
+            <div class="form-check form-switch p-3 ps-5 border rounded bg-light">
                 {{ form_global.colapsar_area_unica }}
                 <label class="form-check-label ms-2" for="{{ form_global.colapsar_area_unica.id_for_label }}">
                     <span class="fw-bold">Unir área y asignatura cuando el área tiene una sola</span>
@@ -148,7 +148,7 @@
         </div>
         <div class="card-body p-4">
             <p class="text-muted">Cómo se comparan los estudiantes de inclusión con su curso. Sus notas y su boletín no cambian.</p>
-            <div class="form-check form-switch p-3 border rounded bg-light mb-3">
+            <div class="form-check form-switch p-3 ps-5 border rounded bg-light mb-3">
                 {{ form_global.inclusion_en_promedio_curso }}
                 <label class="form-check-label ms-2" for="{{ form_global.inclusion_en_promedio_curso.id_for_label }}">
                     <span class="fw-bold">{{ form_global.inclusion_en_promedio_curso.label }}</span>
