@@ -81,6 +81,26 @@
              max-height:calc(100vh - var(--mm-nav-top, 150px) - 12px); overflow-y:auto; justify-content:flex-start; }
   .mm-riel button { width:40px; height:38px; padding:0 !important; font-size:0 !important; display:flex; align-items:center; justify-content:center; flex:none; }
   .mm-riel button i { font-size:1rem; margin:0 !important; }
+  /* Atajos: la etiqueta de la barra de la izquierda, el atajo en el menú Insertar y la ventana «Comandos» */
+  .mm-atajo-tip { position:fixed; z-index:2000; transform:translateY(-50%); background:#0f172a; color:#fff; border-radius:8px; padding:5px 9px;
+                  font-size:.8rem; white-space:nowrap; pointer-events:none; box-shadow:0 4px 14px rgba(15,23,42,.25); display:flex; gap:8px; align-items:center; }
+  .mm-atajo-tip[hidden] { display:none; }
+  .mm-atajo-tip kbd, .mm-ins-kbd, .mm-cmd kbd { background:#e2e8f0; color:#0f172a; border-radius:5px; padding:1px 6px; font-size:.72rem; font-weight:700; box-shadow:inset 0 -1px 0 #94a3b8; }
+  .mm-insertar .dropdown-item { display:flex; align-items:center; }
+  .mm-ins-kbd { margin-left:auto; padding-left:6px; }
+  .mm-cmd { position:fixed; inset:0; z-index:2100; background:rgba(15,23,42,.35); display:flex; justify-content:center; align-items:flex-start; padding-top:12vh; }
+  .mm-cmd[hidden] { display:none; }
+  .mm-cmd-caja { width:min(560px,94vw); background:#fff; border-radius:14px; box-shadow:0 20px 50px rgba(15,23,42,.35); overflow:hidden; }
+  .mm-cmd-arriba { display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid #e2e8f0; color:#64748b; }
+  .mm-cmd-entrada { flex:1; border:0; outline:none; font-size:1rem; color:#0f172a; }
+  .mm-cmd-lista { max-height:52vh; overflow-y:auto; padding:6px; }
+  .mm-cmd-grupo { font-size:.7rem; font-weight:700; text-transform:uppercase; color:#64748b; padding:8px 8px 3px; }
+  .mm-cmd-fila { display:flex; width:100%; align-items:center; border:0; background:none; text-align:left; padding:7px 10px; border-radius:8px; font-size:.9rem; color:#0f172a; }
+  .mm-cmd-fila kbd { margin-left:auto; }
+  .mm-cmd-fila.on, .mm-cmd-fila:hover { background:#eef2ff; color:#1e2a78; }
+  .mm-cmd-nada { padding:14px; color:#64748b; font-size:.9rem; }
+  .mm-cmd-siempre { display:grid; grid-template-columns:repeat(2,1fr); gap:4px 12px; padding:2px 10px 8px; font-size:.82rem; color:#334155; }
+  .mm-cmd-pie { border-top:1px solid #e2e8f0; padding:7px 14px; font-size:.75rem; color:#64748b; background:#f8fafc; }
   @media (max-width: 1100px) { .mm-riel { display:none; } }
   /* Panel de navegación a la derecha (opcional) */
   .mm-nav { position:fixed; right:10px; top:var(--mm-nav-top, 150px); bottom:12px; width:270px; z-index:25; background:#fff; border:1px solid #e2e8f0;
@@ -170,6 +190,7 @@ window.addEventListener('mm-clave', function (e) {
       <button type="button" class="btn btn-outline-secondary mm-porta" data-porta="copy" title="Copiar (Ctrl+C)" aria-label="Copiar"><i class="far fa-copy"></i></button>
       <button type="button" class="btn btn-outline-secondary mm-porta" data-porta="paste" title="Pegar (Ctrl+V)" aria-label="Pegar"><i class="fas fa-paste"></i></button>
     </div>
+    {% if not solo_ver %}<button type="button" class="btn btn-sm btn-outline-secondary" id="mm-comandos" title="Buscar qué agregar o hacer, y ver los atajos del teclado (Ctrl+/)" aria-label="Comandos y atajos"><i class="fas fa-keyboard"></i></button>{% endif %}
     {% if not solo_ver %}<button type="button" class="btn btn-sm btn-outline-primary" id="mm-plantillas-btn" data-bs-toggle="modal" data-bs-target="#mm-plantillas"
       title="Cambiar el documento a otra plantilla o agregar sus secciones"><i class="fas fa-swatchbook me-1"></i>Plantillas</button>{% endif %}
     <div class="dropdown">
@@ -743,6 +764,7 @@ window.MM = {
 <script src="{% static 'materiales/imagenes.js' %}"></script>
 <script src="{% static 'materiales/impresion.js' %}"></script>
 <script src="{% static 'materiales/editor.js' %}"></script>
+{% if not solo_ver %}<script src="{% static 'materiales/atajos.js' %}"></script>{% endif %}
 <script src="{% static 'materiales/vistas.js' %}"></script>
 <script src="{% static 'materiales/anotar.js' %}"></script>
 <script src="{% static 'materiales/equipo.js' %}"></script>
