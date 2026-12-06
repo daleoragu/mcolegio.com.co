@@ -103,6 +103,7 @@ ACCIONES = {
     'retro': {'nombre': 'Retroalimentación sugerida', 'creditos': 1, 'tokens': 700},
     'revisar': {'nombre': 'Revisar el texto', 'creditos': 8, 'tokens': 5000},
     'llenar': {'nombre': 'Llenar el formato', 'creditos': 6, 'tokens': 9000},
+    'personaje': {'nombre': 'Mi personaje desde una foto', 'creditos': 1, 'tokens': 600},
 }
 AJUSTES_PIAR = {
     'lectura': 'lectura más sencilla: frases cortas, vocabulario cotidiano, una idea por oración',
@@ -180,13 +181,18 @@ def ejecutar(accion, datos, contexto):
     total_in = total_out = 0
     error = None
     for intento in range(2):
-        texto = mensaje if not error else (
-            f'{mensaje}\n\nTu respuesta anterior no sirvió por esto: {error}. Corrígela y devuelve solo el JSON.')
+        correccion = f'Tu respuesta anterior no sirvió por esto: {error}. Corrígela y devuelve solo el JSON.'
+        if isinstance(mensaje, list):           # con imagen: el mensaje va en partes
+            texto = mensaje if not error else mensaje + [{'type': 'text', 'text': correccion}]
+        else:
+            texto = mensaje if not error else f'{mensaje}\n\n{correccion}'
         respuesta, t_in, t_out = _llamar_api(SISTEMA, texto, ACCIONES[accion]['tokens'])
         total_in += t_in
         total_out += t_out
         try:
             obj = _json(respuesta)
+            if isinstance(obj, dict) and obj.get('rechazo') == 'sin_rostro':
+                raise FueraDeAlcance('No se ve bien una cara en la foto. Use una foto suya de frente, con buena luz.')
             if isinstance(obj, dict) and obj.get('rechazo'):
                 raise FueraDeAlcance('La IA solo prepara material educativo. Revise lo que escribió.')
             return VALIDAR[accion](obj, datos, contexto), total_in, total_out
@@ -367,8 +373,40 @@ def _v_llenar(obj, d, ctx):
     return {'reemplazar': bloques, 'llenas': llenas}
 
 
+def _p_personaje(d, ctx):
+    """La foto del docente: la IA solo escoge, entre las piezas del creador, las que más se parecen (como hacen las
+    apps de avatares). No dibuja nada ni dice quién es; la foto no se guarda."""
+    from . import personaje as P
+    opciones = {k: [v for v, _ in P.RASGOS[k]] for k in ('cabello', 'ojos', 'cejas', 'gafas', 'barba')}
+    texto = (
+        'En la imagen debe haber una persona adulta: es el docente, que quiere un personaje de caricatura parecido '
+        'a él para sus guías. Mira solo su apariencia visible y escoge, de cada lista, la opción que más se parece. '
+        'No identifiques a la persona ni describas nada más.\n'
+        f'Opciones: {json.dumps(opciones, ensure_ascii=False)}\n'
+        f'Tonos de piel (escoge el más cercano de esta lista): {json.dumps(P.PIELES)}\n'
+        'Devuelve solo este JSON: {"piel": "#hex de la lista", "cabello": "...", "c_pelo": "#hex del color del cabello '
+        '(gris o blanco si es canoso)", "ojos": "...", "c_ojos": "#hex", "cejas": "...", "gafas": "...", '
+        '"c_gafas": "#hex del marco", "barba": "..."}\n'
+        'Para "cabello", "calvo" si casi no tiene pelo arriba. Si el cabello largo está recogido, usa moño o cola. '
+        'Si no hay una cara humana visible, o es un niño o una niña, devuelve {"rechazo": "sin_rostro"}.')
+    tipo, datos = ctx['foto']
+    return [{'type': 'image', 'source': {'type': 'base64', 'media_type': tipo, 'data': datos}}, {'type': 'text', 'text': texto}]
+
+
+def _v_personaje(obj, d, ctx):
+    from . import personaje as P
+    if not isinstance(obj, dict):
+        raise ValueError('Debe ser un objeto JSON.')
+    claves = ('piel', 'cabello', 'c_pelo', 'ojos', 'c_ojos', 'cejas', 'gafas', 'c_gafas', 'barba')
+    if not any(k in obj for k in claves):
+        raise ValueError('Faltan los rasgos.')
+    limpio = P.limpiar_look(obj)
+    return {'look': {k: limpio[k] for k in claves}}
+
+
 PROMPTS = {'guia': _p_guia, 'actividad': _p_actividad, 'cuadernillo': _p_cuadernillo, 'piar': _p_piar,
-           'rubrica': _p_rubrica, 'retro': _p_retro, 'revisar': _p_revisar, 'llenar': _p_llenar}
+           'rubrica': _p_rubrica, 'retro': _p_retro, 'revisar': _p_revisar, 'llenar': _p_llenar,
+           'personaje': _p_personaje}
 
 
 # ---------------------------------------------------------------------------
@@ -487,4 +525,5 @@ def _v_revisar(obj, d, ctx):
 
 
 VALIDAR = {'guia': _v_bloques, 'actividad': _v_actividad, 'cuadernillo': _v_cuadernillo, 'piar': _v_piar,
-           'rubrica': _v_rubrica, 'retro': _v_retro, 'revisar': _v_revisar, 'llenar': _v_llenar}
+           'rubrica': _v_rubrica, 'retro': _v_retro, 'revisar': _v_revisar, 'llenar': _v_llenar,
+           'personaje': _v_personaje}

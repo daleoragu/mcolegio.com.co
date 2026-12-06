@@ -11,6 +11,41 @@
   body.mm-completo .page-wrapper { display:block !important; }
   body.mm-completo { background:#e9edf3; }
   body.mm-completo .mm-barra-fija { position:sticky; top:0; z-index:30; border-radius:0 0 12px 12px; box-shadow:0 4px 14px rgba(15,23,42,.12); margin:0 -12px 14px; }
+  /* La barra de herramientas: fija arriba (por defecto), suelta (se va con la página) u oculta (solo queda la pestaña para mostrarla) */
+  .mm-barra-fija { position:sticky; }
+  /* «Mi personaje» */
+  .mmp-cols { display:grid; grid-template-columns:minmax(260px,1fr) minmax(300px,1.1fr); gap:16px; align-items:start; }
+  @media (max-width: 900px) { .mmp-cols { grid-template-columns:1fr; } }
+  .mmp-vista { position:sticky; top:0; background:repeating-conic-gradient(#f1f5f9 0% 25%, #fff 0% 50%) 50%/22px 22px; border:1px solid #e2e8f0; border-radius:12px; padding:8px; }
+  .mmp-vista img { width:100%; height:auto; display:block; }
+  .mmp-fila { display:flex; gap:8px; align-items:flex-start; margin-bottom:8px; }
+  .mmp-etq { font-size:.78rem; font-weight:700; color:#475569; min-width:96px; padding-top:5px; }
+  .mmp-ops { display:flex; flex-wrap:wrap; gap:4px; }
+  .mmp-ops .btn { padding:2px 9px; border-radius:999px; }
+  .mmp-colores { display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+  .mmp-color { width:24px; height:24px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px #cbd5e1; padding:0; }
+  .mmp-color.active { box-shadow:0 0 0 2px #0d6efd; }
+  .mmp-otro { width:28px; height:26px; padding:0; border:0; background:none; }
+  .mmp-foto { display:grid; grid-template-columns:auto 1fr; gap:4px 10px; align-items:start; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:10px; margin-bottom:12px; }
+  .mmp-foto #mmp-foto-estado { grid-column:1 / -1; }
+  .mmp-poses { display:grid; grid-template-columns:repeat(auto-fill,minmax(84px,1fr)); gap:6px; margin-bottom:10px; }
+  .mmp-pose { border:1px solid #dee2e6; border-radius:10px; background:#fff; padding:4px 2px; font-size:.72rem; display:flex; flex-direction:column; align-items:center; }
+  .mmp-pose img { width:56px; height:72px; object-fit:contain; }
+  .mmp-pose.active { border-color:#0d6efd; background:#e7f1ff; font-weight:600; }
+  .mm-pl-grupo { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:6px; }
+  .mm-pl-op { display:flex; align-items:center; border:1px solid #dee2e6; border-radius:8px; padding:7px 10px; cursor:pointer; font-size:.9rem; margin:0; }
+  .mm-pl-op:hover { border-color:#86b7fe; background:#f5f9ff; }
+  .mm-pl-op:has(input:checked) { border-color:#0d6efd; background:#e7f1ff; font-weight:600; }
+  .mm-barra-fija.mm-barra-suelta { position:relative !important; }
+  .mm-barra-fija.mm-barra-oculta.mm-barra-suelta { position:sticky !important; }
+  .mm-barra-fija.mm-barra-oculta { padding:0 !important; min-height:0; border:0 !important; background:transparent !important; box-shadow:none !important; }
+  .mm-barra-fija.mm-barra-oculta > :not(.mm-barra-ctl) { display:none !important; }
+  .mm-barra-ctl { position:absolute; right:18px; top:100%; z-index:2; display:flex; gap:2px; background:#fff; border:1px solid #e2e8f0; border-top:0;
+                  border-radius:0 0 10px 10px; padding:1px 4px 3px; box-shadow:0 4px 10px rgba(15,23,42,.10); }
+  .mm-barra-ctl button { border:0; background:none; font-size:.74rem; color:#475569; padding:2px 7px; border-radius:6px; white-space:nowrap; }
+  .mm-barra-ctl button:hover, .mm-barra-ctl button:focus-visible { background:#eef2ff; color:#1e3a8a; }
+  .mm-barra-ctl button.activo { color:#1d4ed8; font-weight:700; }
+  .mm-barra-oculta .mm-barra-ctl { border-top:1px solid #e2e8f0; border-radius:0 0 10px 10px; top:0; }
   /* La hoja del tamaño escogido (carta, oficio o personalizado): rayas donde termina cada página (aprox.) */
   .mm-hoja { max-width:var(--mm-ancho, 860px) !important; width:100%; min-height:var(--mm-alto, auto);
              background-image:repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--mm-alto, 99999px) - 2px),
@@ -102,7 +137,7 @@ window.addEventListener('mm-clave', function (e) {
 </div>
 <div class="mb-2">{% include 'materiales/_medidor.html' with med=med %}</div>
 
-<div class="mm-tarjeta py-2 mm-barra-fija" style="position:sticky;top:0;z-index:20">
+<div class="mm-tarjeta py-2 mm-barra-fija" id="mm-barra" style="top:0;z-index:20">
   <div class="row g-2 align-items-end">
     <div class="col-md-4"><input id="mm-titulo" class="form-control fw-bold" maxlength="150" value="{{ doc.titulo }}" placeholder="Título"></div>
     <div class="col-6 col-md-3"><select id="mm-area" class="form-select form-select-sm" aria-label="Área" title="Área (lista oficial de la Ley 115)">
@@ -123,6 +158,8 @@ window.addEventListener('mm-clave', function (e) {
       <button type="button" class="btn btn-outline-secondary mm-porta" data-porta="copy" title="Copiar (Ctrl+C)" aria-label="Copiar"><i class="far fa-copy"></i></button>
       <button type="button" class="btn btn-outline-secondary mm-porta" data-porta="paste" title="Pegar (Ctrl+V)" aria-label="Pegar"><i class="fas fa-paste"></i></button>
     </div>
+    {% if not solo_ver %}<button type="button" class="btn btn-sm btn-outline-primary" id="mm-plantillas-btn" data-bs-toggle="modal" data-bs-target="#mm-plantillas"
+      title="Cambiar el documento a otra plantilla o agregar sus secciones"><i class="fas fa-swatchbook me-1"></i>Plantillas</button>{% endif %}
     <div class="dropdown">
       <button class="btn btn-sm btn-primary dropdown-toggle" data-bs-toggle="dropdown" type="button" title="Insertar debajo del bloque marcado"><i class="fas fa-plus me-1"></i>Insertar</button>
       <div class="dropdown-menu p-2 mm-insertar" style="width:min(580px,94vw)">
@@ -141,6 +178,7 @@ window.addEventListener('mm-clave', function (e) {
           <button type="button" class="dropdown-item" data-ins="imagen"><i class="far fa-image"></i>Imagen</button>
           <button type="button" class="dropdown-item" data-ins="grafica"><i class="fas fa-chart-line"></i>Gráfica de funciones o figuras</button>
           <button type="button" class="dropdown-item" data-ins="dibujo"><i class="fas fa-pen-nib"></i>Dibujo a mano alzada</button>
+          <button type="button" class="dropdown-item" data-ins="personaje"><i class="fas fa-user-astronaut"></i>Mi personaje con globo</button>
           <button type="button" class="dropdown-item" data-ins="hoja"><i class="far fa-file-pdf"></i>Hoja sobre un PDF o una imagen</button>
         </div>
         <div class="mm-ins-col">
@@ -261,7 +299,7 @@ window.addEventListener('mm-clave', function (e) {
         {{ colores_area|json_script:"mm-colores-area" }}
         <div class="form-check small"><input class="form-check-input" type="checkbox" id="mm-datos"><label class="form-check-label" for="mm-datos">Área, grado, periodo y docente</label></div>
         <div class="form-check small mb-2"><input class="form-check-input" type="checkbox" id="mm-nombre"><label class="form-check-label" for="mm-nombre">Renglón para el nombre del estudiante</label></div>
-        {% if doc.tipo == 'cuadernillo' %}
+        <div id="mm-cuad-panel"{% if doc.tipo != 'cuadernillo' %} class="d-none"{% endif %}>
         <hr class="my-2"><div class="small fw-bold mb-1">Cuadernillo</div>
         <div class="form-check small"><input class="form-check-input" type="checkbox" id="mm-c-portada"><label class="form-check-label" for="mm-c-portada">Portada</label></div>
         <input class="form-control form-control-sm mb-1" id="mm-c-sesion" placeholder="Sesión (ej.: sesión 1)" maxlength="60">
@@ -269,7 +307,7 @@ window.addEventListener('mm-clave', function (e) {
         <input class="form-control form-control-sm mb-1" id="mm-c-horario" placeholder="Horario (ej.: 6:30 a. m. a 8:45 a. m.)" maxlength="80">
         <textarea class="form-control form-control-sm mb-1" id="mm-c-aviso" rows="2" placeholder="Aviso de la portada" maxlength="300"></textarea>
         <input class="form-control form-control-sm mb-2" id="mm-c-fin" placeholder="Mensaje del final" maxlength="200">
-        {% endif %}
+        </div>
         <button type="button" class="btn btn-sm btn-outline-secondary w-100" id="mm-contar"><i class="fas fa-calculator me-1"></i>¿Cuántas páginas sale?</button>
         <div class="small mt-2" id="mm-paginas"></div>
       </div>
@@ -388,6 +426,10 @@ window.addEventListener('mm-clave', function (e) {
     </div>
     {% endif %}
   </div>
+  <div class="mm-barra-ctl" role="group" aria-label="Barra de herramientas">
+    <button type="button" id="mm-barra-fijar" aria-pressed="true" title="Fija: la barra queda siempre arriba. Suelta: se va con la página y deja ver la hoja completa"><i class="fas fa-thumbtack me-1"></i><span>Fija</span></button>
+    <button type="button" id="mm-barra-ocultar" aria-expanded="true" aria-controls="mm-barra" title="Ocultar o mostrar la barra de herramientas"><i class="fas fa-chevron-up me-1"></i><span>Ocultar herramientas</span></button>
+  </div>
 </div>
 
 <aside class="mm-nav" id="mm-nav" hidden aria-label="Navegación del documento">
@@ -404,6 +446,7 @@ window.addEventListener('mm-clave', function (e) {
         <button type="button" class="btn btn-sm btn-outline-secondary" data-nuevo="imagen"><i class="far fa-image me-1"></i>Imagen</button>
         <button type="button" class="btn btn-sm btn-outline-primary" data-nuevo="grafica"><i class="fas fa-chart-line me-1"></i>Gráfica</button>
         <button type="button" class="btn btn-sm btn-outline-primary" data-nuevo="dibujo"><i class="fas fa-pen-nib me-1"></i>Dibujo a mano alzada</button>
+        <button type="button" class="btn btn-sm btn-outline-primary" data-nuevo="personaje"><i class="fas fa-user-astronaut me-1"></i>Mi personaje</button>
         <button type="button" class="btn btn-sm btn-outline-secondary" data-nuevo="pregunta"><i class="fas fa-circle-question me-1"></i>Pregunta</button>
         <button type="button" class="btn btn-sm btn-outline-primary" data-nuevo="banco"><i class="fas fa-box-archive me-1"></i>Del banco</button>
         <button type="button" class="btn btn-sm btn-outline-primary" data-nuevo="hoja"><i class="far fa-file-pdf me-1"></i>Hoja sobre un PDF</button>
@@ -421,12 +464,46 @@ window.addEventListener('mm-clave', function (e) {
 <input type="file" id="mm-archivo" accept="image/*" multiple hidden>
 <input type="file" id="mm-archivo-hoja" accept="application/pdf,.pdf,image/*" multiple hidden>
 
+{% if not solo_ver %}
+<div class="modal fade" id="mm-plantillas" tabindex="-1" aria-hidden="true" aria-labelledby="mm-plantillas-titulo"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+    <div class="modal-header py-2"><h6 class="modal-title" id="mm-plantillas-titulo"><i class="fas fa-swatchbook me-1"></i>Plantillas</h6><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+    <div class="modal-body">
+      <p class="small text-muted mb-2">Escoja la plantilla. El título, el área, el grado y el color de su documento se quedan como están.</p>
+      <div id="mm-pl-lista">
+      {% for grupo, lista in plantillas_grupos %}
+        <div class="small fw-bold text-uppercase text-muted mt-2 mb-1">{{ grupo }}</div>
+        <div class="mm-pl-grupo">
+          {% for k, v in lista %}<label class="mm-pl-op"><input type="radio" name="mm-pl" value="{{ k }}" class="form-check-input me-2"><span>{{ v }}</span>{% if k == doc.tipo %}<span class="badge text-bg-light ms-auto">La actual</span>{% endif %}</label>{% endfor %}
+        </div>
+      {% endfor %}
+      {% if plantillas_colegio %}
+        <div class="small fw-bold text-uppercase text-muted mt-2 mb-1">{% if acceso.es_individual %}Mis formatos{% else %}Formatos del colegio{% endif %}</div>
+        <div class="mm-pl-grupo">
+          {% for f in plantillas_colegio %}<label class="mm-pl-op"><input type="radio" name="mm-pl" value="institucional" data-base="{{ f.pk }}" class="form-check-input me-2"><span><i class="fas fa-star text-warning me-1"></i>{{ f.titulo }}</span></label>{% endfor %}
+        </div>
+      {% endif %}
+      </div>
+      <hr>
+      <div class="small fw-bold mb-1">¿Qué hago con lo que ya escribió?</div>
+      <div class="form-check"><input class="form-check-input" type="radio" name="mm-pl-modo" id="mm-pl-cambiar" value="cambiar" checked>
+        <label class="form-check-label" for="mm-pl-cambiar"><b>Cambiar a esta plantilla</b> <span class="small text-muted">· la hoja queda con las secciones de la plantilla, en lugar de las de ahora</span></label></div>
+      <div class="form-check"><input class="form-check-input" type="radio" name="mm-pl-modo" id="mm-pl-agregar" value="agregar">
+        <label class="form-check-label" for="mm-pl-agregar"><b>Agregar sus secciones al final</b> <span class="small text-muted">· no se borra nada de lo suyo</span></label></div>
+      <div class="small text-muted mt-2"><i class="fas fa-rotate-left me-1"></i>Si no le gusta cómo quedó, use <b>Deshacer</b> (Ctrl+Z) y vuelve a lo de antes.</div>
+      <div class="small text-danger mt-2" id="mm-pl-error" role="alert"></div>
+    </div>
+    <div class="modal-footer py-2">
+      <button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">Cancelar</button>
+      <button type="button" class="btn btn-sm btn-primary" id="mm-pl-aplicar" disabled><i class="fas fa-check me-1"></i>Usar esta plantilla</button>
+    </div>
+</div></div></div>
+{% endif %}
 <div class="modal fade" id="mm-ia" tabindex="-1" aria-hidden="true" aria-labelledby="mm-ia-titulo"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
     <div class="modal-header py-2"><h6 class="modal-title" id="mm-ia-titulo"><i class="fas fa-wand-magic-sparkles me-1"></i>Asistente con IA</h6><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
     <div class="modal-body">
       {% if not ia_lista %}<div class="alert alert-warning small">El asistente todavía no está activo en la plataforma.</div>{% endif %}
       <div class="d-flex flex-wrap gap-1 mb-3" id="mm-ia-acciones" role="tablist">
-        {% if es_formato %}<button type="button" class="btn btn-sm btn-success" data-ia="llenar"><i class="fas fa-table me-1"></i>Llenar el formato</button>{% endif %}
+        <button type="button" class="btn btn-sm btn-success{% if not es_formato %} d-none{% endif %}" data-ia="llenar"><i class="fas fa-table me-1"></i>Llenar el formato</button>
         <button type="button" class="btn btn-sm btn-primary" data-ia="guia">Borrador de guía</button>
         <button type="button" class="btn btn-sm btn-outline-primary" data-ia="actividad">Actividad del banco</button>
         <button type="button" class="btn btn-sm btn-outline-primary" data-ia="cuadernillo">Cuadernillo tipo Saber</button>
@@ -607,6 +684,8 @@ window.addEventListener('mm-clave', function (e) {
 {{ graficas|json_script:"mm-graficas" }}
 {{ recortes|json_script:"mm-recortes" }}
 {{ dibujos|json_script:"mm-dibujos" }}
+{{ personajes|json_script:"mm-personajes" }}
+{{ personaje_opciones|json_script:"mm-personaje-opciones" }}
 {{ nube_docente|json_script:"mm-nube-config" }}
 {{ modos_pregunta|json_script:"mm-modos" }}
 {{ med|json_script:"mm-medidor-datos" }}
@@ -635,7 +714,12 @@ window.MM = {
     dba: "{% url 'materiales:dba_lista' %}",
     grafica: { vista: "{% url 'materiales:grafica_vista' %}", guardar: "{% url 'materiales:grafica_guardar' %}" },
     dibujo: { guardar: "{% url 'materiales:dibujo_guardar' %}", imagen: "{% url 'materiales:imagen' 0 %}" },
-    marcar: "{% url 'materiales:marcar' doc.pk %}"
+    marcar: "{% url 'materiales:marcar' doc.pk %}",
+    plantilla: "{% url 'materiales:plantilla' doc.pk %}",
+    personaje: { guardar: "{% url 'materiales:personaje_guardar' %}", look: {{ mi_personaje_json|safe }},
+                 ia: {% if ia_lista %}"{% url 'materiales:ia' accion='personaje' %}"{% else %}null{% endif %} },
+    tipo: "{{ doc.tipo }}",
+    formatos: {{ formatos_json|safe }}
 };
 </script>
 <script src="{% static 'materiales/colores.js' %}"></script>
@@ -643,6 +727,7 @@ window.MM = {
 <script src="{% static 'materiales/graficador.js' %}"></script>
 <script src="{% static 'materiales/tinta.js' %}"></script>
 <script src="{% static 'materiales/dibujo.js' %}"></script>
+<script src="{% static 'materiales/personaje.js' %}"></script>
 <script src="{% static 'materiales/imagenes.js' %}"></script>
 <script src="{% static 'materiales/impresion.js' %}"></script>
 <script src="{% static 'materiales/editor.js' %}"></script>

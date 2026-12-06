@@ -17,6 +17,26 @@
         // La barra de la izquierda solo muestra íconos: el nombre va en el globo de ayuda
         $$('#mm-agregar [data-nuevo]').forEach(function (b) { if (!b.title) b.title = (b.textContent || '').trim(); b.setAttribute('aria-label', b.title); });
 
+        // ------------------------------------------------------------ Barra de herramientas: fija, suelta u oculta
+        var barra = $('#mm-barra'), bFijar = $('#mm-barra-fijar'), bOcultar = $('#mm-barra-ocultar');
+        if (barra && bFijar && bOcultar) {
+            var fija = leer('mm-barra-fija') !== '0', oculta = leer('mm-barra-oculta') === '1';
+            var pintarBarra = function () {
+                barra.classList.toggle('mm-barra-suelta', !fija);
+                barra.classList.toggle('mm-barra-oculta', oculta);
+                bFijar.classList.toggle('activo', fija); bFijar.setAttribute('aria-pressed', fija ? 'true' : 'false');
+                bFijar.querySelector('span').textContent = fija ? 'Fija' : 'Suelta';
+                bFijar.hidden = oculta;
+                bOcultar.setAttribute('aria-expanded', oculta ? 'false' : 'true');
+                bOcultar.querySelector('i').className = 'fas ' + (oculta ? 'fa-chevron-down' : 'fa-chevron-up') + ' me-1';
+                bOcultar.querySelector('span').textContent = oculta ? 'Mostrar herramientas' : 'Ocultar herramientas';
+                window.dispatchEvent(new Event('scroll'));      // el panel y la barra de la izquierda se acomodan a la nueva altura
+            };
+            bFijar.addEventListener('click', function () { fija = !fija; guardar('mm-barra-fija', fija ? '1' : '0'); pintarBarra(); });
+            bOcultar.addEventListener('click', function () { oculta = !oculta; guardar('mm-barra-oculta', oculta ? '1' : '0'); pintarBarra(); });
+            pintarBarra();
+        }
+
         // ------------------------------------------------------------ Vista y zoom
         var vista = leer('mm-vista') === 'impresion' ? 'impresion' : 'edicion';
         var zoom = Math.max(40, Math.min(200, parseInt(leer('mm-zoom') || '100', 10) || 100));

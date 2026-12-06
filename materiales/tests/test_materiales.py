@@ -80,6 +80,83 @@ class EnElColegio(ColegioDePrueba):
         self.assertRedirects(r, f'/materiales/{doc.pk}/', fetch_redirect_response=False)
         return doc
 
+    def test_nuevo_por_enlace_abre_las_plantillas(self):
+        # Entrar a /materiales/nuevo/ desde un enlace o marcador no deja una página en blanco ni crea nada
+        antes = Documento.objects.count()
+        r = self.profe.get('/materiales/nuevo/')
+        self.assertRedirects(r, '/materiales/?ver=crear', fetch_redirect_response=False)
+        self.assertEqual(Documento.objects.count(), antes)
+
+    def test_cambiar_de_plantilla_en_el_editor(self):
+        doc = self.crear()
+        pagina = self.profe.get(f'/materiales/{doc.pk}/')
+        self.assertContains(pagina, 'id="mm-plantillas-btn"')
+        self.assertContains(pagina, 'Estudio de caso')
+        # Pedir la plantilla no cambia nada todavía: solo trae sus secciones
+        r = self.profe.post(f'/materiales/{doc.pk}/plantilla/', {'tipo': 'taller'})
+        self.assertEqual(r.status_code, 200)
+        p = r.json()
+        self.assertTrue(p['ok'])
+        self.assertEqual(p['nombre'], 'Taller')
+        self.assertTrue(p['bloques'])
+        doc.refresh_from_db()
+        self.assertEqual(doc.tipo, 'guia_momentos')
+        # El editor la pone en la hoja y la guarda con el tipo nuevo
+        r = self.profe.post(f'/materiales/{doc.pk}/guardar/', json.dumps({
+            'titulo': doc.titulo, 'area': '', 'grado': '', 'periodo': '', 'version': doc.version, 'tipo': 'taller',
+            'contenido': {'bloques': p['bloques'], 'opciones': p['opciones']}}), content_type='application/json')
+        self.assertTrue(r.json()['ok'])
+        doc.refresh_from_db()
+        self.assertEqual(doc.tipo, 'taller')
+        self.assertEqual(doc.titulo, 'Fracciones')
+        # Un tipo que no existe no se guarda ni se sirve
+        self.profe.post(f'/materiales/{doc.pk}/guardar/', json.dumps({
+            'titulo': doc.titulo, 'version': doc.version, 'tipo': 'otra_cosa', 'contenido': doc.contenido}),
+            content_type='application/json')
+        doc.refresh_from_db()
+        self.assertEqual(doc.tipo, 'taller')
+        self.assertEqual(self.profe.post(f'/materiales/{doc.pk}/plantilla/', {'tipo': 'otra_cosa'}).status_code, 400)
+        # Un formato del colegio que no existe tampoco
+        self.assertEqual(self.profe.post(f'/materiales/{doc.pk}/plantilla/', {'tipo': 'institucional', 'base': 999999}).status_code, 404)
+
+    def test_mi_personaje(self):
+        import base64
+        import io as _io
+
+        from PIL import Image as PILImage
+
+        from materiales.models import EncabezadoDocente, Imagen
+        doc = self.crear()
+        pagina = self.profe.get(f'/materiales/{doc.pk}/')
+        self.assertContains(pagina, 'data-nuevo="personaje"')
+        self.assertContains(pagina, 'id="mm-personaje-opciones"')
+        buf = _io.BytesIO()
+        PILImage.new('RGBA', (60, 40), (255, 0, 0, 0)).save(buf, 'PNG')
+        png = 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()
+        cuerpo = {'png': png, 'look': {'cabello': 'afro', 'piel': '#5E3A22', 'ropa': 'no-existe', 'c_ropa': 'red;x'},
+                  'escena': {'pose': 'pensar', 'globo': 'idea', 'texto': '  ¿Qué   pasaría si…? ', 'lado': 'otro'}}
+        r = self.profe.post('/materiales/personaje/guardar/', json.dumps(cuerpo), content_type='application/json')
+        j = r.json()
+        self.assertTrue(j['ok'], j)
+        img = Imagen.objects.get(pk=j['id'])
+        look, escena = img.personaje['look'], img.personaje['escena']
+        self.assertEqual((look['cabello'], look['piel'], look['ropa'], look['c_ropa']), ('afro', '#5e3a22', 'saco', '#1f3a68'))
+        self.assertEqual((escena['pose'], escena['globo'], escena['lado'], escena['texto']), ('pensar', 'idea', 'derecha', '¿Qué pasaría si…?'))
+        self.assertIn(self.profe.get(f'/materiales/imagen/{img.pk}/').status_code, (200, 302))
+        # Cómo se ve queda guardado para la próxima vez, y el editor lo trae
+        self.assertEqual(EncabezadoDocente.objects.get(usuario=self.u_docente).config['personaje']['cabello'], 'afro')
+        self.assertContains(self.profe.get(f'/materiales/{doc.pk}/'), '"cabello": "afro"')
+        # Editarlo reemplaza la misma imagen
+        cuerpo['imagen'] = img.pk
+        cuerpo['escena']['globo'] = 'dialogo'
+        j2 = self.profe.post('/materiales/personaje/guardar/', json.dumps(cuerpo), content_type='application/json').json()
+        self.assertEqual(j2['id'], img.pk)
+        img.refresh_from_db()
+        self.assertEqual(img.personaje['escena']['globo'], 'dialogo')
+        # Lo que no es un PNG no entra
+        malo = self.profe.post('/materiales/personaje/guardar/', json.dumps({'png': 'data:image/png;base64,AAAA'}), content_type='application/json')
+        self.assertEqual(malo.status_code, 400)
+
     def test_crear_guardar_imagen_y_exportar(self):
         self.assertContains(self.profe.get('/materiales/'), 'Guía por momentos')
         doc = self.crear()

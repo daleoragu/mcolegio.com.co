@@ -10,6 +10,7 @@
     var GRAFICAS = JSON.parse((document.getElementById('mm-graficas') || {}).textContent || '{}');
     var RECORTES = JSON.parse((document.getElementById('mm-recortes') || {}).textContent || '{}');
     var DIBUJOS = JSON.parse((document.getElementById('mm-dibujos') || {}).textContent || '{}');
+    var PERSONAJES = JSON.parse((document.getElementById('mm-personajes') || {}).textContent || '{}');
     var NUBE = JSON.parse(document.getElementById('mm-nube-config').textContent || '{}');
     datos.bloques = datos.bloques || [];
     datos.opciones = Object.assign({ columnas: 1, letra: 11, modo: 'normal', nombre_estudiante: true, datos: true }, datos.opciones || {});
@@ -379,7 +380,7 @@
     function cuerpoActual() {
         return {
             titulo: $('#mm-titulo').value, area: $('#mm-area').value, asignatura: ($('#mm-asignatura') || {}).value || '', grado: $('#mm-grado').value,
-            periodo: $('#mm-periodo').value, contenido: datos, version: CFG.version
+            periodo: $('#mm-periodo').value, contenido: datos, version: CFG.version, tipo: tipoActual
         };
     }
     function borrador(valor) {
@@ -581,7 +582,7 @@
             caja2.appendChild(editable(b.enunciado, b.modo === 'completar' ? 'Indicación (opcional): Completa con la palabra correcta' : 'Escriba la pregunta…', function (v) { b.enunciado = v; }, true));
             if (b.imagen && IMAGENES[b.imagen] && b.modo !== 'senalar') {
                 caja2.appendChild(el('div', { class: 'mm-img text-center' }, [el('img', { src: IMAGENES[b.imagen], alt: 'Imagen de la pregunta', style: 'width:45%' }),
-                    GRAFICAS[b.imagen] || DIBUJOS[b.imagen] ? null : el('button', { type: 'button', class: 'btn btn-sm btn-link', html: '<i class="fas fa-crop-simple me-1"></i>Recortar', onclick: function () { recortarDe(b); } }),
+                    GRAFICAS[b.imagen] || DIBUJOS[b.imagen] || PERSONAJES[b.imagen] ? null : el('button', { type: 'button', class: 'btn btn-sm btn-link', html: '<i class="fas fa-crop-simple me-1"></i>Recortar', onclick: function () { recortarDe(b); } }),
                     el('button', { type: 'button', class: 'btn btn-sm btn-link text-danger', text: 'Quitar imagen', onclick: function () { b.imagen = null; cambio(); pintar(); } })]));
             }
             caja2.appendChild((CUERPO[b.modo] || CUERPO.abierta)(b));
@@ -617,7 +618,7 @@
                 rango.value = b.ancho || 70;
                 rango.addEventListener('input', function () { b.ancho = +rango.value; img.style.width = b.ancho + '%'; cambio(); });
                 hijos.push(el('div', { class: 'mm-img text-center' }, [img, el('div', {}, [rango]),
-                    GRAFICAS[b.imagen] || DIBUJOS[b.imagen] ? null : el('button', { type: 'button', class: 'btn btn-sm btn-link', html: '<i class="fas fa-crop-simple me-1"></i>Recortar', onclick: function () { recortarDe(b); } }),
+                    GRAFICAS[b.imagen] || DIBUJOS[b.imagen] || PERSONAJES[b.imagen] ? null : el('button', { type: 'button', class: 'btn btn-sm btn-link', html: '<i class="fas fa-crop-simple me-1"></i>Recortar', onclick: function () { recortarDe(b); } }),
                     el('button', { type: 'button', class: 'btn btn-sm btn-link text-danger', text: 'Quitar imagen', onclick: function () { b.imagen = null; cambio(); pintar(); } })]));
             }
             hijos.push(editable(b.html, 'El texto, la receta, la biografía o la explicación de la gráfica…', function (v) { b.html = v; }));
@@ -674,6 +675,7 @@
             if (tipo === 'hoja') { $('#mm-archivo-hoja').click(); return; }
             if (tipo === 'grafica') { abrirGrafica(null); return; }
             if (tipo === 'dibujo') { abrirDibujo(null); return; }
+            if (tipo === 'personaje') { abrirPersonaje(null); return; }
             if (tipo === 'banco') { abrirBanco(); return; }
             insertar(nuevo(tipo));
         });
@@ -732,9 +734,11 @@
             op.addEventListener('input', function () { b.opacidad = +op.value; img.style.opacity = b.opacidad / 100; cambio(); });
             controles.push(el('span', { text: 'Opacidad' }), op, el('span', { class: 'text-muted', text: 'Arrástrela a donde la quiera.' }));
         }
-        if (!GRAFICAS[b.imagen] && !DIBUJOS[b.imagen]) controles.push(el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary py-0', html: '<i class="fas fa-crop-simple me-1"></i>Recortar',
+        if (PERSONAJES[b.imagen]) controles.push(el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary py-0',
+            html: '<i class="fas fa-user-astronaut me-1"></i>Editar personaje', onclick: function () { activo = b.id; abrirPersonaje(b); } }));
+        if (!GRAFICAS[b.imagen] && !DIBUJOS[b.imagen] && !PERSONAJES[b.imagen]) controles.push(el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary py-0', html: '<i class="fas fa-crop-simple me-1"></i>Recortar',
             onclick: function () { recortarDe(b); } }));
-        if (b.imagen && IMAGENES[b.imagen]) controles.push(el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary py-0',
+        if (b.imagen && IMAGENES[b.imagen] && !PERSONAJES[b.imagen]) controles.push(el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary py-0',
             html: '<i class="fas fa-pen-nib me-1"></i>' + (DIBUJOS[b.imagen] ? 'Editar dibujo' : 'Dibujar encima'),
             onclick: function () { activo = b.id; abrirDibujo(b); } }));
         var hijos = [caja, el('div', { class: 'mm-img-ajustes' }, controles)];
@@ -809,6 +813,17 @@
             if (b) { b.imagen = j.id; if (b.tipo === 'imagen' && !b.ancho) b.ancho = 70; pintar(); cambio(); }
             else { var n = nuevo('imagen'); n.imagen = j.id; n.ancho = 70; n.pie = ''; insertar(n); }
             estado('Dibujo guardado');
+        });
+    }
+    // «Mi personaje»: el muñeco del docente con su pose y su globo (nuevo, o editar uno que ya está en la guía)
+    function abrirPersonaje(b) {
+        if (!window.MMPersonaje) { estado('No cargó «Mi personaje».', true); return; }
+        var previo = b && b.imagen && PERSONAJES[b.imagen] ? { id: b.imagen, personaje: PERSONAJES[b.imagen] } : null;
+        window.MMPersonaje.abrir(previo, function (j) {
+            IMAGENES[j.id] = j.url; PERSONAJES[j.id] = j.personaje;
+            if (b) { b.imagen = j.id; pintar(); cambio(); }
+            else { var n = nuevo('imagen'); n.imagen = j.id; n.ancho = j.personaje.escena.globo === 'no' ? 30 : 70; n.pie = ''; insertar(n); }
+            estado('Personaje guardado');
         });
     }
     function botonGrafica(b) {
@@ -1459,9 +1474,9 @@
     // Deshacer y rehacer (todo el documento: textos, bloques, opciones…)
     // Cada cambio deja una «foto»; lo que se escribe seguido queda en una sola.
     // -------------------------------------------------------------------
-    var historial = [], futuro = [], foto = null, esperaFoto = null, restaurando = false;
+    var historial = [], futuro = [], foto = null, esperaFoto = null, restaurando = false, tipoActual = CFG.tipo || 'libre';
     var btnDeshacer = $('#mm-deshacer'), btnRehacer = $('#mm-rehacer');
-    function fotoActual() { return JSON.stringify({ bloques: datos.bloques, opciones: datos.opciones, anotaciones: datos.anotaciones || [] }); }
+    function fotoActual() { return JSON.stringify({ bloques: datos.bloques, opciones: datos.opciones, anotaciones: datos.anotaciones || [], tipo: tipoActual }); }
     function botonesHist() {
         if (btnDeshacer) btnDeshacer.disabled = !(historial.length || esperaFoto);
         if (btnRehacer) btnRehacer.disabled = !futuro.length;
@@ -1482,6 +1497,7 @@
         restaurando = true;
         var d = JSON.parse(f);
         datos.bloques = d.bloques; datos.opciones = d.opciones; datos.anotaciones = d.anotaciones || []; foto = f;
+        if (d.tipo && d.tipo !== tipoActual) { tipoActual = d.tipo; pintarTipo(); }
         pintarOpciones(); pintar(); cambio();
         document.dispatchEvent(new Event('mm-restaurado'));
         restaurando = false;
@@ -1489,6 +1505,59 @@
     }
     function deshacer() { cerrarFoto(); if (!historial.length) return; futuro.push(foto); restaurar(historial.pop()); estado('Deshecho · guardando…'); }
     function rehacer() { cerrarFoto(); if (!futuro.length) return; historial.push(foto); restaurar(futuro.pop()); estado('Rehecho · guardando…'); }
+    // -------------------------------------------------------------------
+    // Plantillas: cambiar el documento a otra plantilla, o agregar sus secciones al final.
+    // Es un cambio más de la hoja: queda en el historial y Ctrl+Z lo quita.
+    // -------------------------------------------------------------------
+    function pintarTipo() {
+        var llenar = $('#mm-ia-acciones [data-ia="llenar"]');
+        if (llenar) llenar.classList.toggle('d-none', (CFG.formatos || []).indexOf(tipoActual) < 0);
+        var cuad = $('#mm-cuad-panel');
+        if (cuad) {
+            cuad.classList.toggle('d-none', tipoActual !== 'cuadernillo');
+            ['sesion', 'duracion', 'horario', 'aviso', 'fin'].forEach(function (k) { var c = $('#mm-c-' + k); if (c) c.value = datos.opciones[k] || ''; });
+            var p = $('#mm-c-portada'); if (p) p.checked = !!datos.opciones.portada;
+        }
+    }
+    var modalPl = $('#mm-plantillas');
+    if (modalPl) {
+        var btnPl = $('#mm-pl-aplicar'), errPl = $('#mm-pl-error');
+        modalPl.addEventListener('change', function () { btnPl.disabled = !modalPl.querySelector('input[name=mm-pl]:checked'); });
+        modalPl.addEventListener('show.bs.modal', function () { errPl.textContent = ''; });
+        btnPl.addEventListener('click', function () {
+            var op = modalPl.querySelector('input[name=mm-pl]:checked');
+            if (!op) return;
+            var agregar = modalPl.querySelector('input[name=mm-pl-modo]:checked').value === 'agregar';
+            var cuerpo = new FormData();
+            cuerpo.append('tipo', op.value);
+            if (op.getAttribute('data-base')) cuerpo.append('base', op.getAttribute('data-base'));
+            btnPl.disabled = true; errPl.textContent = '';
+            fetch(CFG.plantilla, { method: 'POST', body: cuerpo, credentials: 'same-origin', headers: { 'X-CSRFToken': CFG.csrf } })
+                .then(function (r) { return r.json(); })
+                .then(function (p) {
+                    if (!p.ok) throw new Error(p.error || 'No se pudo traer la plantilla.');
+                    cerrarFoto();                          // lo de antes queda como un paso de deshacer
+                    if (agregar) {
+                        datos.bloques = datos.bloques.concat(p.bloques);
+                    } else {
+                        // Se queda lo que es del documento y no de la plantilla: su color y su tamaño de hoja
+                        var o = p.opciones || {};
+                        if (datos.opciones.color) o.color = datos.opciones.color;
+                        if (datos.opciones.papel) o.papel = datos.opciones.papel;
+                        datos.bloques = p.bloques; datos.opciones = o; datos.anotaciones = [];
+                        tipoActual = p.tipo;
+                    }
+                    pintarOpciones(); pintarTipo(); pintar(); cambio(); cerrarFoto();
+                    document.dispatchEvent(new Event('mm-restaurado'));
+                    if (window.bootstrap) bootstrap.Modal.getOrCreateInstance(modalPl).hide();
+                    estado((agregar ? 'Secciones de «' + p.nombre + '» agregadas' : 'Ahora con la plantilla «' + p.nombre + '»') + ' · Ctrl+Z para deshacer');
+                    if (agregar) { var ult = caja.querySelector('[data-id="' + p.bloques[0].id + '"]'); if (ult) ult.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+                    else window.scrollTo({ top: 0, behavior: 'smooth' });
+                })
+                .catch(function (e) { errPl.textContent = e.message || 'No se pudo traer la plantilla. Revise la conexión.'; })
+                .then(function () { btnPl.disabled = false; });
+        });
+    }
     if (btnDeshacer) { btnDeshacer.addEventListener('mousedown', function (e) { e.preventDefault(); }); btnDeshacer.addEventListener('click', deshacer); }
     if (btnRehacer) { btnRehacer.addEventListener('mousedown', function (e) { e.preventDefault(); }); btnRehacer.addEventListener('click', rehacer); }
     document.addEventListener('keydown', function (e) {
@@ -1578,6 +1647,7 @@
             if (tipo === 'hoja') { $('#mm-archivo-hoja').click(); return; }
             if (tipo === 'grafica') { abrirGrafica(null); return; }
             if (tipo === 'dibujo') { abrirDibujo(null); return; }
+            if (tipo === 'personaje') { abrirPersonaje(null); return; }
             if (tipo === 'banco') { abrirBanco(); return; }
             insertar(nuevo(tipo));
         },
