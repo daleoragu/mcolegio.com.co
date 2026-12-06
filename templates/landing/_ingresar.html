@@ -1,0 +1,129 @@
+{% comment %}Selector «Ingresar»: por el colegio (lista de colegios con buscador) o como docente independiente (Mi Salón Virtual).
+   Lo abre cualquier enlace con data-ingresar, o la dirección con #ingresar. Necesita colegios_ingreso en el contexto
+   (notas.views.portal_views.colegios_para_ingresar). Sin JavaScript, el enlace sigue a su href.{% endcomment %}
+<dialog class="ing" id="ingresar" aria-labelledby="ing-titulo">
+  <div class="ing-caja">
+    <button type="button" class="ing-cerrar" aria-label="Cerrar">&times;</button>
+
+    <div class="ing-paso" data-paso="inicio">
+      <h2 id="ing-titulo">¿Cómo quieres ingresar?</h2>
+      <p class="ing-bajada">Escoge cómo usas mcolegio.</p>
+      <div class="ing-opciones">
+        <button type="button" class="ing-op" data-ir="colegios">
+          <span class="ing-icono azul" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6M12 5V2l3 1.5L12 5"/></svg>
+          </span>
+          <span class="ing-texto">
+            <b>Por mi colegio</b>
+            <span>Docentes, estudiantes, familias y directivos de una institución.</span>
+          </span>
+          <span class="ing-flecha" aria-hidden="true">→</span>
+        </button>
+        <a class="ing-op" href="{% url 'salon_digital:entrar' %}">
+          <span class="ing-icono oro" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+          </span>
+          <span class="ing-texto">
+            <b>Docente independiente</b>
+            <span>Entra a Mi Salón Virtual con tu cuenta personal.</span>
+          </span>
+          <span class="ing-flecha" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="ing-nota">¿Aún no tienes Mi Salón Virtual? <a href="{% url 'salon_digital:registro' %}">Crea tu cuenta gratis</a></p>
+    </div>
+
+    <div class="ing-paso" data-paso="colegios" hidden>
+      <button type="button" class="ing-volver" data-ir="inicio">← Volver</button>
+      <h2>Busca tu colegio</h2>
+      <input type="search" class="ing-buscar" placeholder="Escribe el nombre o el municipio" aria-label="Buscar colegio" autocomplete="off">
+      <ul class="ing-lista">
+        {% for c in colegios_ingreso %}
+        <li><a href="{{ c.url }}" data-texto="{{ c.nombre }} {{ c.lugar }}">
+          <span class="ing-escudo">
+            {% if c.escudo %}<img src="{{ c.escudo }}" alt="" loading="lazy">{% else %}<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 3 6v2h18V6l-9-4zM5 10v8H3v2h18v-2h-2v-8h-2v8h-3v-8h-2v8H9v-8H5z"/></svg>{% endif %}
+          </span>
+          <span class="ing-texto"><b>{{ c.nombre }}</b>{% if c.lugar %}<span>{{ c.lugar }}</span>{% endif %}</span>
+          <span class="ing-flecha" aria-hidden="true">→</span>
+        </a></li>
+        {% endfor %}
+      </ul>
+      <p class="ing-sin" {% if colegios_ingreso %}hidden{% endif %}>
+        {% if colegios_ingreso %}No encontramos ese colegio.{% else %}Todavía no hay colegios en la lista.{% endif %}
+        Si tu colegio usa mcolegio, pide la dirección en la secretaría o
+        <a href="https://wa.me/573006034800?text=Hola%2C%20busco%20el%20portal%20de%20mi%20colegio" target="_blank" rel="noopener">escríbenos por WhatsApp</a>.
+      </p>
+    </div>
+  </div>
+</dialog>
+<style>
+  .ing { margin:auto; border:0; padding:0; border-radius:20px; width:min(520px, calc(100% - 24px)); max-height:min(640px, calc(100% - 24px));
+         box-shadow:0 30px 80px rgba(15,23,42,.35); font-family:'Inter',system-ui,'Segoe UI',Arial,sans-serif; color:#1d2433; }
+  .ing::backdrop { background:rgba(15,23,42,.55); backdrop-filter:blur(3px); }
+  .ing[open] { animation:ing-entra .18s ease-out; }
+  @keyframes ing-entra { from { transform:translateY(10px); opacity:0; } to { transform:none; opacity:1; } }
+  .ing-caja { position:relative; padding:28px 26px 24px; }
+  .ing h2 { font-size:1.45rem; font-weight:800; color:#1f3a68; letter-spacing:-.01em; margin:0 0 4px; }
+  .ing-bajada { color:#5b6474; margin:0 0 18px; }
+  .ing-cerrar { position:absolute; top:12px; right:14px; width:36px; height:36px; border-radius:50%; border:0; background:#f1f4f9;
+                color:#5b6474; font-size:1.5rem; line-height:1; cursor:pointer; }
+  .ing-cerrar:hover { background:#e3e7ef; }
+  .ing-opciones { display:grid; gap:12px; }
+  .ing-op, .ing-lista a { display:flex; align-items:center; gap:14px; width:100%; text-align:left; text-decoration:none; color:inherit;
+                          background:#fff; border:1.5px solid #e3e7ef; border-radius:14px; padding:16px; cursor:pointer; font:inherit;
+                          transition:border-color .15s, box-shadow .15s, transform .15s; }
+  .ing-op:hover, .ing-op:focus-visible, .ing-lista a:hover, .ing-lista a:focus-visible {
+      border-color:#2b4f8a; box-shadow:0 8px 22px rgba(31,58,104,.12); transform:translateY(-1px); outline:none; }
+  .ing-icono { flex:none; width:48px; height:48px; border-radius:12px; display:grid; place-items:center; }
+  .ing-icono svg { width:26px; height:26px; }
+  .ing-icono.azul { background:#e8eef8; color:#1f3a68; }
+  .ing-icono.oro { background:#fdf3dc; color:#b7791f; }
+  .ing-texto { flex:1; min-width:0; display:flex; flex-direction:column; }
+  .ing-texto b { font-size:1.02rem; }
+  .ing-texto span { color:#5b6474; font-size:.9rem; line-height:1.35; }
+  .ing-flecha { color:#2b4f8a; font-weight:700; font-size:1.1rem; }
+  .ing-nota { margin:16px 0 0; font-size:.92rem; color:#5b6474; text-align:center; }
+  .ing-nota a, .ing-sin a { color:#1f3a68; font-weight:700; }
+  .ing-volver { border:0; background:none; color:#2b4f8a; font:inherit; font-weight:600; padding:0; margin-bottom:10px; cursor:pointer; }
+  .ing-buscar { width:100%; font:inherit; font-size:1rem; padding:12px 14px; border:1.5px solid #cfd6e3; border-radius:12px; margin:10px 0 12px; }
+  .ing-buscar:focus { outline:none; border-color:#2b4f8a; box-shadow:0 0 0 3px rgba(43,79,138,.15); }
+  .ing-lista { list-style:none; margin:0; padding:0; display:grid; gap:8px; max-height:min(380px, 52vh); overflow-y:auto; }
+  .ing-lista a { padding:10px 12px; }
+  .ing-escudo { flex:none; width:42px; height:42px; border-radius:10px; background:#f1f4f9; display:grid; place-items:center; color:#1f3a68; overflow:hidden; }
+  .ing-escudo img { width:100%; height:100%; object-fit:contain; }
+  .ing-escudo svg { width:22px; height:22px; }
+  .ing-sin { margin:12px 0 0; color:#5b6474; font-size:.92rem; }
+  @media (max-width: 480px) { .ing-caja { padding:24px 16px 18px; } .ing h2 { font-size:1.25rem; } }
+</style>
+<script>
+(function () {
+  var d = document.getElementById('ingresar');
+  if (!d || typeof d.showModal !== 'function') return;     // navegador muy viejo: los enlaces siguen a su href
+  var buscar = d.querySelector('.ing-buscar'), items = d.querySelectorAll('.ing-lista li'), sin = d.querySelector('.ing-sin');
+  function paso(nombre) {
+    d.querySelectorAll('.ing-paso').forEach(function (p) { p.hidden = p.getAttribute('data-paso') !== nombre; });
+    if (nombre === 'colegios') { buscar.value = ''; filtrar(); setTimeout(function () { buscar.focus(); }, 30); }
+  }
+  function abrir(e) { if (e) e.preventDefault(); paso('inicio'); d.showModal(); }
+  function plano(t) { return (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  function filtrar() {
+    var q = plano(buscar.value).trim(), vistos = 0;
+    items.forEach(function (li) {
+      var si = !q || plano(li.firstElementChild.getAttribute('data-texto')).indexOf(q) >= 0;
+      li.hidden = !si; if (si) vistos++;
+    });
+    if (items.length) sin.hidden = vistos > 0;
+  }
+  document.querySelectorAll('[data-ingresar]').forEach(function (a) { a.addEventListener('click', abrir); });
+  d.querySelectorAll('[data-ir]').forEach(function (b) { b.addEventListener('click', function () { paso(b.getAttribute('data-ir')); }); });
+  d.querySelector('.ing-cerrar').addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });      // clic en el fondo oscuro
+  buscar.addEventListener('input', filtrar);
+  buscar.addEventListener('keydown', function (e) {                                  // Enter: el primero que quede
+    if (e.key !== 'Enter') return;
+    var primero = d.querySelector('.ing-lista li:not([hidden]) a');
+    if (primero) { e.preventDefault(); location.href = primero.href; }
+  });
+  if (location.hash === '#ingresar') abrir();
+})();
+</script>

@@ -56,6 +56,18 @@ class Bloques(SimpleTestCase):
         self.assertEqual(B.disposicion_opciones(['Porque hacía mucho sol en la mañana'] * 4, 'compacto'), 'dos')
         self.assertEqual(B.disposicion_opciones(['x' * 80] * 4, 'maximo'), 'lista')
 
+    def test_opciones_en_las_columnas_que_escoja_el_docente(self):
+        ops = ['Que hay que prepararse a tiempo'] * 4
+        self.assertEqual(B.disposicion_opciones(ops, 'normal', 2), 'cols')
+        self.assertEqual(B.columnas_opciones(ops, 2), 2)
+        self.assertEqual(B.columnas_opciones(ops, 9), 4)        # una columna por opción
+        self.assertEqual(B.columnas_opciones(['a', 'b'], 4), 2)  # no más columnas que opciones
+        self.assertEqual(B.disposicion_opciones(['3', '2'], 'normal', 1), 'lista')
+        self.assertEqual(B.disposicion_opciones(['3', '2'], 'normal', 0), 'fila')
+        limpio = B.limpiar({'bloques': [{'id': 'p', 'tipo': 'pregunta', 'modo': 'unica', 'opciones': ['a', 'b'], 'columnas_op': 7},
+                                        {'id': 'q', 'tipo': 'pregunta', 'modo': 'unica', 'opciones': ['a', 'b'], 'columnas_op': 9}]}, set())
+        self.assertEqual([b['columnas_op'] for b in limpio['bloques']], [0, 9])
+
 
 @override_settings(MEDIA_ROOT=MEDIA)
 class EnElColegio(ColegioDePrueba):
@@ -157,6 +169,41 @@ class EnElColegio(ColegioDePrueba):
         malo = self.profe.post('/materiales/personaje/guardar/', json.dumps({'png': 'data:image/png;base64,AAAA'}), content_type='application/json')
         self.assertEqual(malo.status_code, 400)
 
+    def test_personaje_prendas_y_personajes_listos(self):
+        from materiales import personaje as P
+        look = P.limpiar_look({'por_dentro': 'dentro', 'abajo': 'falda', 'zapatos': 'tenis', 'sombrero': 'gorra',
+                               'manga': 'corta', 'c_zapatos': '#FFFFFF', 'c_sombrero': 'azul'})
+        self.assertEqual((look['por_dentro'], look['abajo'], look['zapatos'], look['sombrero'], look['manga']),
+                         ('dentro', 'falda', 'tenis', 'gorra', 'corta'))
+        self.assertEqual((look['c_zapatos'], look['c_sombrero']), ('#ffffff', P.LOOK_DEFECTO['c_sombrero']))
+        # Un look guardado antes (sin las prendas nuevas) se completa con lo de siempre
+        viejo = P.limpiar_look({'cabello': 'afro'})
+        self.assertEqual((viejo['zapatos'], viejo['por_dentro'], viejo['sombrero']), ('formales', 'fuera', 'no'))
+        self.assertEqual(P.limpiar_escena({'quien': 'buho'})['quien'], 'buho')
+        self.assertEqual(P.limpiar_escena({'quien': 'dragon'})['quien'], 'yo')
+        self.assertEqual(P.limpiar_escena({'pose': 'parado'})['pose'], 'parado')
+        esc = P.limpiar_escena({'nombre': '  Profe   Ana  ' + 'x' * 40, 'nombre_en': 'carne', 'fondo': 'salon', 'adorno': 'estrellas',
+                                'encuadre': 'cara', 'mira': 'otro', 'objeto': 'globo', 'gesto': 'triste'})
+        self.assertTrue(esc['nombre'].startswith('Profe Ana x'))
+        self.assertEqual(len(esc['nombre']), P.MAX_NOMBRE)
+        self.assertEqual((esc['nombre_en'], esc['fondo'], esc['adorno'], esc['encuadre'], esc['mira'], esc['objeto'], esc['gesto']),
+                         ('carne', 'salon', 'estrellas', 'cara', 'otro', 'globo', 'triste'))
+        malo = P.limpiar_escena({'fondo': 'marte', 'encuadre': 'pies', 'objeto': 'espada'})
+        self.assertEqual((malo['fondo'], malo['encuadre'], malo['objeto'], malo['nombre']), ('no', 'entero', 'no', ''))
+        self.assertEqual(P.limpiar_look({'genero': 'mujer', 'zapatos': 'tacones'})['zapatos'], 'tacones')
+        self.assertEqual(P.limpiar_look({'genero': 'otro'})['genero'], 'hombre')
+        for g, base in P.INICIO_GENERO.items():
+            self.assertEqual(P.limpiar_look(base), dict(P.limpiar_look(base), **base), g)
+        self.assertEqual(set(P.NOMBRES), {k for k, _, v in P.PERSONAJES if v})
+        listos = P.opciones()['personajes']
+        self.assertNotIn('yo', listos)
+        self.assertTrue(listos['nina']['nino'])
+        # Los rasgos de los personajes listos existen de verdad
+        for k, rasgos in listos.items():
+            for clave, v in rasgos.items():
+                if clave in P.RASGOS:
+                    self.assertIn(v, dict(P.RASGOS[clave]), (k, clave))
+
     def test_imagen_con_texto_al_lado_en_word_y_pdf(self):
         import io as _io
         import zipfile
@@ -177,6 +224,42 @@ class EnElColegio(ColegioDePrueba):
         self.assertEqual(xml.count('w:clear="all"'), 1)
         self.assertLess(xml.index('Texto al lado derecho'), xml.index('w:clear="all"'))
         self.assertEqual(self.profe.get(f'/materiales/{doc.pk}/pdf/?descargar=1').status_code, 200)
+
+    def test_opciones_en_columnas_en_word_y_pdf(self):
+        import io as _io
+        import zipfile
+        doc = self.crear(tipo='libre')
+        bloques = [{'id': 'p', 'tipo': 'pregunta', 'modo': 'unica', 'enunciado': '¿Cuál?', 'columnas_op': 3,
+                    'opciones': ['Primera opción', 'Segunda opción', 'Tercera opción'], 'correcta': 0}]
+        self.profe.post(f'/materiales/{doc.pk}/guardar/', json.dumps({'titulo': 'Columnas', 'version': doc.version,
+                        'contenido': {'bloques': bloques, 'opciones': doc.contenido['opciones']}}), content_type='application/json')
+        doc.refresh_from_db()
+        self.assertEqual(doc.contenido['bloques'][0]['columnas_op'], 3)
+        xml = zipfile.ZipFile(_io.BytesIO(self.profe.get(f'/materiales/{doc.pk}/word/').content)).read('word/document.xml').decode()
+        tabla = [t for t in xml.split('<w:tbl>') if 'Tercera opción' in t][0].split('</w:tbl>')[0]
+        self.assertEqual(tabla.count('<w:tc>'), 3)            # una tabla de una fila y tres celdas, una por opción
+        self.assertEqual(self.profe.get(f'/materiales/{doc.pk}/pdf/?descargar=1').status_code, 200)
+
+    def test_pdf_sin_color_y_para_colorear(self):
+        from PIL import Image
+        from materiales import exportar
+        doc = self.crear(tipo='libre')
+        img = self.profe.post('/materiales/imagen/', {'imagen': png()}).json()['id']
+        bloques = [{'id': 'a', 'tipo': 'imagen', 'imagen': img, 'ancho': 40, 'pie': ''}]
+        self.profe.post(f'/materiales/{doc.pk}/guardar/', json.dumps({'titulo': 'Pintar', 'version': doc.version,
+                        'contenido': {'bloques': bloques, 'opciones': doc.contenido['opciones']}}), content_type='application/json')
+        for tinta, nombre in (('gris', 'sin-color'), ('colorear', 'para-colorear')):
+            r = self.profe.get(f'/materiales/{doc.pk}/pdf/?tinta={tinta}&descargar=1')
+            self.assertEqual(r.status_code, 200)
+            self.assertIn(f'-{nombre}.pdf', r['Content-Disposition'])
+        # Una imagen a color queda sin color: en gris, y en contornos negros sobre blanco para pintar
+        rojo = io.BytesIO(); Image.new('RGB', (60, 60), (220, 30, 30)).save(rojo, 'PNG')
+        for tinta in ('gris', 'colorear'):
+            im = Image.open(io.BytesIO(exportar.tinta_imagen(rojo.getvalue(), tinta))).convert('RGB')
+            self.assertTrue(all(r == g == b for r, g, b in im.getdata()))
+        cuadro = Image.open(io.BytesIO(exportar.tinta_imagen(rojo.getvalue(), 'colorear'))).convert('L')
+        self.assertEqual(cuadro.getpixel((30, 30)), 255)       # por dentro, blanco para pintar
+        self.assertEqual(exportar.tinta_imagen(b'no es imagen', 'gris'), b'no es imagen')
 
     def test_crear_guardar_imagen_y_exportar(self):
         self.assertContains(self.profe.get('/materiales/'), 'Guía por momentos')

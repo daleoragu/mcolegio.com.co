@@ -48,3 +48,25 @@ class DisenosPortal(ColegioDePrueba):
         for valor, _ in Colegio.LAYOUT_CHOICES:
             self.assertIn(f'value="{valor}"', h)
         self.assertIn('Ver en mi portal', h)
+
+
+class PortadaPrincipal(ColegioDePrueba):
+    """mcolegio.com.co y Mi Salón Virtual: «Ingresar» deja escoger entre el colegio y el docente independiente."""
+
+    def test_ingresar_por_colegio_o_como_docente(self):
+        Colegio.objects.filter(pk=self.a.pk).update(ciudad='Ibagué', departamento='Tolima', domain=None)
+        for url in ('/', '/salon_digital/'):
+            r = self.cliente(host='mcolegio.com.co').get(url)
+            self.assertEqual(r.status_code, 200, url)
+            h = r.content.decode()
+            self.assertIn('<dialog class="ing" id="ingresar"', h, url)
+            self.assertIn('data-ingresar', h, url)
+            self.assertIn('data-ir="colegios"', h, url)
+            self.assertIn('href="/salon_digital/entrar/"', h, url)              # docente independiente
+            self.assertIn(f'https://{self.a.slug}.mcolegio.com.co', h, url)     # cada colegio, a su portal
+            self.assertIn('Ibagué, Tolima', h, url)
+            self.assertNotIn('{#', h, url)
+            self.assertNotIn('Selector «Ingresar»', h, url)
+        # Con dominio propio, el enlace va a ese dominio
+        Colegio.objects.filter(pk=self.a.pk).update(domain='ejemplo-colegio.edu.co')
+        self.assertContains(self.cliente(host='mcolegio.com.co').get('/'), 'https://ejemplo-colegio.edu.co')

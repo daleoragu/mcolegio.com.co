@@ -15,6 +15,8 @@
   .fi-preg.parcial { border-color:#c9a227; background:#fffaf0; } .fi-preg.revisar { border-color:#0d6efd; background:#f3f7ff; }
   .fi-num { color:#1f3a68; font-weight:800; }
   .fi-op { display:flex; gap:8px; align-items:flex-start; margin:4px 0 4px 6px; }
+  .fi-ops.en-columnas { display:grid; column-gap:12px; }
+  @media (max-width:575px) { .fi-ops.en-columnas { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; } }
   .fi-hueco { display:inline-block; width:9em; margin:0 3px; }
   .fi-orden li { display:flex; align-items:center; gap:6px; border:1px solid #d6dbe6; border-radius:8px; padding:4px 8px; margin:4px 0; background:#fbfcfe; }
   .fi-img img { max-width:100%; border-radius:4px; }
@@ -157,10 +159,10 @@
                         </div>
                     {% endif %}
                 {% elif b.modo == 'unica' %}
-                    {% for l, o, bien in b.letras %}<label class="fi-op"><input type="radio" class="form-check-input mt-1" name="r-{{ b.id }}" value="{{ forloop.counter0 }}" {% if terminada %}disabled{% endif %} {% if b.mia == forloop.counter0 %}checked{% endif %}><span><b>{{ l }}.</b> {{ o|eq }}</span></label>{% endfor %}
+                    <div class="fi-ops{% if b.n_cols > 1 %} en-columnas" style="grid-template-columns:repeat({{ b.n_cols }}, minmax(0, 1fr)){% endif %}">{% for l, o, bien in b.letras %}<label class="fi-op"><input type="radio" class="form-check-input mt-1" name="r-{{ b.id }}" value="{{ forloop.counter0 }}" {% if terminada %}disabled{% endif %} {% if b.mia == forloop.counter0 %}checked{% endif %}><span><b>{{ l }}.</b> {{ o|eq }}</span></label>{% endfor %}</div>
                 {% elif b.modo == 'varias' %}
                     <div class="small text-muted">Marque todas las correctas.</div>
-                    {% for l, o, bien in b.letras %}<label class="fi-op"><input type="checkbox" class="form-check-input mt-1" name="r-{{ b.id }}" value="{{ forloop.counter0 }}" {% if terminada %}disabled{% endif %} {% if forloop.counter0 in b.mia %}checked{% endif %}><span><b>{{ l }}.</b> {{ o|eq }}</span></label>{% endfor %}
+                    <div class="fi-ops{% if b.n_cols > 1 %} en-columnas" style="grid-template-columns:repeat({{ b.n_cols }}, minmax(0, 1fr)){% endif %}">{% for l, o, bien in b.letras %}<label class="fi-op"><input type="checkbox" class="form-check-input mt-1" name="r-{{ b.id }}" value="{{ forloop.counter0 }}" {% if terminada %}disabled{% endif %} {% if forloop.counter0 in b.mia %}checked{% endif %}><span><b>{{ l }}.</b> {{ o|eq }}</span></label>{% endfor %}</div>
                 {% elif b.modo == 'vf' %}
                     <label class="fi-op d-inline-flex me-3"><input type="radio" class="form-check-input mt-1" name="r-{{ b.id }}" value="v" {% if terminada %}disabled{% endif %} {% if b.mia == True %}checked{% endif %}> Verdadero</label>
                     <label class="fi-op d-inline-flex"><input type="radio" class="form-check-input mt-1" name="r-{{ b.id }}" value="f" {% if terminada %}disabled{% endif %} {% if b.mia == False %}checked{% endif %}> Falso</label>

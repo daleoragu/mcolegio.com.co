@@ -1,19 +1,20 @@
-mcolegio · Mejoras 0124 (6 de diciembre de 2026)
-Rama: mejoras-sabana-y-pegado · commit 19584b7
+mcolegio · Mejoras 0126 (6 de diciembre de 2026)
+Rama: mejoras-sabana-y-pegado · commit 5ded5f5
 
 Qué trae
-Imágenes en el editor de materiales: al pegar o subir una imagen se escoge dónde va, con botones dibujados:
-  - Arriba, texto abajo
-  - A la izquierda, texto al lado
-  - A la derecha, texto al lado
-  - Al fondo (detrás del texto)
-  - Al frente (encima del texto)
-Al escoger, el cursor queda en el párrafo para seguir escribiendo. Los mismos botones quedan debajo de cada
-imagen. Dos imágenes seguidas al lado ya no se montan: cada una empieza debajo de la anterior, en el editor,
-el PDF y el Word (en Word ya no se sale del margen la imagen de la derecha).
+Portada nueva de mcolegio.com.co, con el estilo de Mi Salón Virtual:
+  - Barra corta: Para colegios, Para docentes, Colegios, Contacto y el botón «Ingresar».
+  - «Ingresar» abre una ventana que pregunta cómo entrar:
+      · Por mi colegio: lista de colegios con buscador (nombre o municipio, sin importar tildes).
+        Cada colegio lleva a su portal (su dominio propio o nombre.mcolegio.com.co).
+      · Docente independiente: va directo a la página de entrada de Mi Salón Virtual.
+  - Debajo de la portada quedan a la vista las mismas dos opciones.
+  - La dirección mcolegio.com.co/#ingresar abre la ventana de una vez (sirve para compartir).
+La portada de Mi Salón Virtual también tiene el botón «Ingresar» con la misma ventana.
 
 Al publicar
-- Copiar los archivos en las mismas carpetas del proyecto.
-- No hay migraciones nuevas.
-- Cambió un archivo estático (editor.js): python manage.py collectstatic
-- Requiere el zip 0123 ya publicado.
+- Copiar los archivos en las mismas carpetas del proyecto (templates/landing/_ingresar.html es nuevo).
+- No hay migraciones nuevas ni archivos estáticos nuevos (no hace falta collectstatic).
+- Reiniciar la aplicación (cambiaron archivos .py).
+- Requiere el zip 0125 ya publicado.
+- static/css/landing.css ya no lo usa la portada; se puede dejar.

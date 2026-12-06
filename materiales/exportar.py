@@ -30,26 +30,73 @@ def _leer(archivo):
         return None
 
 
+TINTAS = ('', 'gris', 'colorear')
+
+
+def tinta_imagen(datos, tinta, contorno=True):
+    """La imagen para imprimir sin color: 'gris' la pasa a escala de grises; 'colorear' deja solo los
+    contornos en negro sobre blanco, como una hoja para pintar (con contorno=False, los logos, solo gris).
+    Devuelve los bytes de un PNG (con la transparencia de la original), o los mismos datos si no se puede."""
+    if tinta not in ('gris', 'colorear'):
+        return datos
+    try:
+        from PIL import Image, ImageChops, ImageFilter, ImageOps
+        im = ImageOps.exif_transpose(Image.open(io.BytesIO(datos)))
+        im.thumbnail((1400, 1400))
+        rgba = im.convert('RGBA')
+        alfa = rgba.getchannel('A')
+        fondo = Image.new('RGB', rgba.size, 'white')
+        fondo.paste(rgba, mask=alfa)
+        if tinta == 'gris' or not contorno:
+            salida = ImageOps.grayscale(fondo).convert('LA')
+            salida.putalpha(alfa)
+        else:
+            suave = fondo.filter(ImageFilter.GaussianBlur(0.8))
+            # Un borde es donde cambia el color (en cualquiera de los tres canales) o donde termina la figura
+            bordes = [c.filter(ImageFilter.FIND_EDGES) for c in suave.split()]
+            borde = ImageChops.lighter(ImageChops.lighter(bordes[0], bordes[1]), bordes[2])
+            borde = ImageChops.lighter(borde, alfa.filter(ImageFilter.FIND_EDGES))
+            linea = borde.point(lambda v: 255 if v > 38 else 0)
+            # El filtro marca un borde falso en el marco de la imagen: se borra
+            marco = Image.new('L', linea.size, 0)
+            marco.paste(255, (2, 2, linea.width - 2, linea.height - 2))
+            linea = ImageChops.multiply(linea, marco).filter(ImageFilter.MaxFilter(3))
+            # Los trazos oscuros y delgados del dibujo (contornos, letras) quedan llenos, no huecos;
+            # las zonas oscuras grandes (cabello, pantalón) quedan en blanco para pintarlas
+            oscuro = ImageOps.grayscale(fondo).point(lambda v: 255 if v < 90 else 0)
+            grande = oscuro.filter(ImageFilter.MinFilter(7)).filter(ImageFilter.MaxFilter(9))
+            linea = ImageChops.lighter(linea, ImageChops.subtract(oscuro, grande))
+            # Por dentro de la figura, blanco para pintar; por fuera, transparente
+            salida = Image.merge('LA', (ImageOps.invert(linea), ImageChops.lighter(alfa, linea)))
+        out = io.BytesIO()
+        salida.save(out, 'PNG', optimize=True)
+        return out.getvalue()
+    except Exception:
+        return datos
+
+
 @contextmanager
-def imagenes_en_disco(doc, encabezado=None):
+def imagenes_en_disco(doc, encabezado=None, tinta=''):
     """Escribe en una carpeta temporal las imágenes del documento (y el logo del docente) para que
-    WeasyPrint las lea del disco y no tenga que pedirlas por internet. Devuelve {id: ruta}."""
+    WeasyPrint las lea del disco y no tenga que pedirlas por internet. Devuelve {id: ruta}.
+    Con tinta ('gris' o 'colorear') las imágenes salen sin color (ver tinta_imagen)."""
     usadas = B.imagenes_usadas(doc.contenido)
     with tempfile.TemporaryDirectory(prefix='material-') as carpeta:
         rutas = {}
         for img in Imagen.objects.filter(pk__in=usadas, propietario_id__in=doc.equipo_ids()):
             datos = _leer(img.archivo)
             if datos:
-                ruta = Path(carpeta) / f'{img.pk}{Path(img.archivo.name).suffix or ".jpg"}'
-                ruta.write_bytes(datos)
+                sufijo = '.png' if tinta else (Path(img.archivo.name).suffix or '.jpg')
+                ruta = Path(carpeta) / f'{img.pk}{sufijo}'
+                ruta.write_bytes(tinta_imagen(datos, tinta))
                 rutas[img.pk] = ruta
         for campo in ('logo', 'logo2'):
             archivo = getattr(encabezado, campo, None) if encabezado is not None else None
             if archivo:
                 datos = _leer(archivo)
                 if datos:
-                    ruta = Path(carpeta) / f'{campo}{Path(archivo.name).suffix or ".png"}'
-                    ruta.write_bytes(datos)
+                    ruta = Path(carpeta) / f'{campo}{".png" if tinta else (Path(archivo.name).suffix or ".png")}'
+                    ruta.write_bytes(tinta_imagen(datos, tinta, contorno=False))
                     rutas[campo] = ruta
         yield rutas
 
@@ -151,13 +198,28 @@ def _css(texto):
     return re.sub(r'["\\<>\n\r{}]', '', str(texto or ''))
 
 
+def _opciones_en_columnas(w, textos, n):
+    """Opciones en una tabla sin bordes de n columnas (Word no tiene «inline-block»)."""
+    from docx.shared import Pt
+    filas = -(-len(textos) // n)
+    t = w.add_table(rows=filas, cols=n)
+    for i, x in enumerate(textos):
+        celda = t.cell(i // n, i % n)
+        celda.text = x
+        for p in celda.paragraphs:
+            p.paragraph_format.space_after = Pt(1)
+    return t
+
+
 def _preparar_pregunta(b, modo):
     """Lo que necesita la plantilla para imprimir cada tipo de pregunta."""
     from . import calificar as C
     m = b['modo']
     b['correcta_texto'] = C.respuesta_correcta_texto(b)
     if m in ('unica', 'varias'):
-        b['disposicion'] = B.disposicion_opciones(b['opciones'], modo)
+        b['disposicion'] = B.disposicion_opciones(b['opciones'], modo, b.get('columnas_op') or 0)
+        b['n_cols'] = B.columnas_opciones(b['opciones'], b.get('columnas_op') or 0)
+        b['ancho_op'] = f'{100 / b["n_cols"] - 1.5:.2f}%' if b['n_cols'] > 1 else ''
         correctas = {b.get('correcta')} if m == 'unica' else set(b.get('correctas') or [])
         b['letras'] = [(l, o, i in correctas) for i, (l, o) in enumerate(zip('ABCDEF', b['opciones']))]
     elif m == 'completar':
@@ -286,8 +348,11 @@ def contexto(doc, modo=None, docente='', respuestas=False):
     }
 
 
-def _html(request, doc, modo, docente, colegio, encabezado, rutas, respuestas=False):
+def _html(request, doc, modo, docente, colegio, encabezado, rutas, respuestas=False, tinta=''):
     ctx = contexto(doc, modo, docente, respuestas)
+    if tinta in ('gris', 'colorear'):
+        # Sin color: títulos y franjas en negro, sin fondos de color (se ahorra tinta y se puede pintar)
+        ctx.update(tinta=tinta, color='#111111', color_claro='#ffffff', color_medio='#f1f1f1' if tinta == 'gris' else '#ffffff')
     from salon_digital.limites import marca_pdf
     pie_lineas = encabezado.pie['lineas'] if encabezado is not None and colegio is None else []
     ctx.update({'colegio': colegio, 'encabezado': encabezado, 'marca': marca_pdf(doc), 'pie_lineas': pie_lineas,
@@ -295,10 +360,11 @@ def _html(request, doc, modo, docente, colegio, encabezado, rutas, respuestas=Fa
     return render_to_string('materiales/documento_pdf.html', ctx, request=request)
 
 
-def pdf(request, doc, colegio=None, encabezado=None, docente='', modo=None, respuestas=False):
+def pdf(request, doc, colegio=None, encabezado=None, docente='', modo=None, respuestas=False, tinta=''):
     from weasyprint import HTML
-    with imagenes_en_disco(doc, encabezado) as rutas:
-        html = _html(request, doc, modo, docente, colegio, encabezado, rutas, respuestas)
+    tinta = tinta if tinta in TINTAS else ''
+    with imagenes_en_disco(doc, encabezado, tinta) as rutas:
+        html = _html(request, doc, modo, docente, colegio, encabezado, rutas, respuestas, tinta)
         return escribir_pdf(HTML(string=html, base_url=request.build_absolute_uri('/')))
 
 
@@ -580,6 +646,8 @@ def _pregunta_docx(w, b, ctx, rutas, util, Cm, RGBColor):
         elif b['disposicion'] == 'dos':
             for k in range(0, len(textos), 2):
                 _parrafo(w, '\t'.join(textos[k:k + 2]))
+        elif b['disposicion'] == 'cols':
+            _opciones_en_columnas(w, textos, b['n_cols'])
         else:
             for x in textos:
                 _parrafo(w, x).paragraph_format.left_indent = Cm(0.6)
