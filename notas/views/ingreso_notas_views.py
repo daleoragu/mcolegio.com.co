@@ -68,6 +68,7 @@ class IngresoNotasView(LoginRequiredMixin, View):
             'indicadores': [],
             'hay_indicadores': False,
             'permiso_modificar_porcentajes': config.docente_puede_modificar,
+            'permiso_nodos': config.docente_puede_usar_nodos,
         }
         from ..planillas.columnas import estilo_de
         context['estilo_planilla'], context['estilo_fijo'] = estilo_de(request.colegio, request.user, config)
@@ -91,6 +92,16 @@ class IngresoNotasView(LoginRequiredMixin, View):
                  'peso': float(peso), 'peso_entero': enteros.get(codigo, 0)}
                 for codigo, peso in pesos_vigentes.items()
             ]
+            if config.docente_puede_usar_nodos:
+                lista_codigos = list(pesos_vigentes)
+                nodos = asignacion_seleccionada.nodos or []
+                context['nodos_activos'] = _comp.pesos_por_nodos(nodos, lista_codigos) is not None
+                context['nodos_json'] = nodos if context['nodos_activos'] else []
+                context['componentes_nodos_json'] = [
+                    {'codigo': c['codigo'], 'nombre': c['nombre']} for c in lista_componentes]
+                if context['nodos_activos']:
+                    # Con nodos, los porcentajes salen de ellos: el panel viejo no aplica.
+                    context['permiso_modificar_porcentajes'] = False
             config_materia = {
                 'promedia': getattr(materia, 'promedia_en_boletin', True),
                 'componentes': lista_componentes,
@@ -260,3 +271,35 @@ def ajax_get_inasistencias_auto(request):
         return JsonResponse({'status': 'success', 'inasistencias_auto': cantidad})
     except Exception as e:
         return JsonResponse({'status': 'error', 'message': str(e)}, status=500)
+
+@login_required
+def guardar_nodos(request):
+    """Guarda los nodos de una asignación (JSON: asignacion_id, nodos) y recalcula
+    las definitivas de los periodos abiertos. nodos = [] vuelve a los porcentajes normales."""
+    if request.method != 'POST':
+        return JsonResponse({'status': 'error', 'message': 'Método no permitido.'}, status=405)
+    try:
+        data = json.loads(request.body or b'{}')
+    except ValueError:
+        return JsonResponse({'status': 'error', 'message': 'Datos no válidos.'}, status=400)
+    asignacion = get_object_or_404(AsignacionDocente, id=data.get('asignacion_id'), colegio=request.colegio)
+    if not es_admin(request) and asignacion.docente.user != request.user:
+        return JsonResponse({'status': 'error', 'message': 'No tiene permiso.'}, status=403)
+    config = ConfiguracionCalificaciones.objects.filter(colegio=request.colegio).first()
+    if not (config and config.docente_puede_usar_nodos):
+        return JsonResponse({'status': 'error', 'message': 'El colegio no tiene habilitados los nodos.'}, status=403)
+    nodos = data.get('nodos') or []
+    if not isinstance(nodos, list):
+        return JsonResponse({'status': 'error', 'message': 'Datos no válidos.'}, status=400)
+    if nodos:
+        nodos = _comp.limpiar_nodos(nodos)
+        errores = _comp.validar_nodos(nodos, _comp.codigos(request.colegio))
+        if errores:
+            return JsonResponse({'status': 'error', 'message': ' '.join(errores)}, status=400)
+    from ..planillas.guardar import recalcular_definitivas
+    with transaction.atomic():
+        asignacion.nodos = nodos
+        asignacion.save(update_fields=['nodos'])
+        cambiadas = recalcular_definitivas(asignacion)
+    return JsonResponse({'status': 'ok', 'definitivas': cambiadas,
+                         'pesos': {c: float(p) for c, p in _comp.pesos(asignacion).items()}})

@@ -140,3 +140,28 @@ def guardar_estudiante(colegio, asignacion, periodo, estudiante, notas_por_compo
             colegio=colegio, estudiante=estudiante, asignacion=asignacion, periodo=periodo,
             defaults={'cantidad': cantidad})
     return defaults['valor_nota']
+
+
+def recalcular_definitivas(asignacion):
+    """Vuelve a calcular la definitiva de los periodos abiertos con los porcentajes
+    vigentes (p. ej. después de cambiar los nodos), sin tocar las notas.
+    Solo cambia las definitivas que ya existían. Devuelve cuántas cambió."""
+    from ..models.academicos import PeriodoAcademico
+    colegio = asignacion.colegio
+    pesos = {c: Decimal(p) / Decimal(100) for c, p in _comp.pesos(asignacion).items() if p > 0}
+    periodos = PeriodoAcademico.objects.filter(colegio=colegio, esta_activo=True)
+    base = Calificacion.objects.filter(colegio=colegio, materia=asignacion.materia, periodo__in=periodos,
+                                       estudiante__curso=asignacion.curso)
+    componentes = {}
+    for est, per, tipo, valor in base.filter(tipo_nota__in=list(pesos)).values_list(
+            'estudiante_id', 'periodo_id', 'tipo_nota', 'valor_nota'):
+        componentes.setdefault((est, per), {})[tipo] = valor or Decimal('0')
+    cambiadas = 0
+    for cal in base.filter(tipo_nota='PROM_PERIODO'):
+        notas = componentes.get((cal.estudiante_id, cal.periodo_id), {})
+        nueva = sum((notas.get(c, Decimal('0')) * p for c, p in pesos.items()), Decimal('0'))
+        nueva = nueva.quantize(CENTESIMA, rounding=ROUND_HALF_UP)
+        if cal.valor_nota != nueva:
+            Calificacion.objects.filter(pk=cal.pk).update(valor_nota=nueva)
+            cambiadas += 1
+    return cambiadas

@@ -22,6 +22,14 @@
                     <span class="fw-bold fs-5">Permitir que los docentes modifiquen los porcentajes</span>
                 </label>
             </div>
+            <div class="form-check form-switch p-3 border rounded bg-light mt-3">
+                {{ form_global.docente_puede_usar_nodos }}
+                <label class="form-check-label ms-2" for="{{ form_global.docente_puede_usar_nodos.id_for_label }}">
+                    <span class="fw-bold fs-5">Permitir que los docentes trabajen por nodos</span>
+                    <span class="d-block text-muted small">Cada docente, en su asignatura, agrupa los componentes en nodos con su propio porcentaje
+                        (p. ej. Académico 70 %: Saber y Hacer; Formativo 30 %: Ser). La definitiva se calcula con esos pesos; el boletín se ve igual.</span>
+                </label>
+            </div>
         </div>
     </div>
 

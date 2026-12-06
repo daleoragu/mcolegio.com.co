@@ -107,6 +107,10 @@ class AsignacionDocente(models.Model):
     porcentaje_saber = models.PositiveIntegerField(default=40, validators=[MinValueValidator(0), MaxValueValidator(100)])
     porcentaje_hacer = models.PositiveIntegerField(default=30, validators=[MinValueValidator(0), MaxValueValidator(100)])
     pesos_componentes = models.JSONField(default=dict, blank=True, verbose_name="Porcentajes por componente")
+    # Nodos (si el colegio los habilita): grupos de componentes con su propio porcentaje,
+    # p. ej. [{"nombre": "Académico", "peso": 70, "componentes": {"SABER": 60, "HACER": 40}},
+    #         {"nombre": "Formativo", "peso": 30, "componentes": {"SER": 100}}]
+    nodos = models.JSONField(default=list, blank=True, verbose_name="Nodos de evaluación")
     class Meta:
         unique_together = ('docente', 'materia', 'curso', 'colegio')
         verbose_name = "Asignación Académica"; verbose_name_plural = "Asignaciones Académicas"; ordering = ['curso__nombre', 'materia__nombre']
@@ -325,6 +329,9 @@ class PublicacionBoletinFinal(models.Model):
 class ConfiguracionCalificaciones(models.Model):
     colegio = models.OneToOneField(Colegio, on_delete=models.CASCADE, related_name="configuracion_calificaciones", null=True)
     docente_puede_modificar = models.BooleanField(default=False, verbose_name="Permitir que los docentes modifiquen los porcentajes de calificación")
+    docente_puede_usar_nodos = models.BooleanField(
+        default=False, verbose_name="Permitir que los docentes agrupen los componentes en nodos",
+        help_text="Cada docente arma nodos (p. ej. Académico 70 % y Formativo 30 %) y reparte los componentes dentro de cada uno.")
     # Cómo se ve la planilla (en pantalla y en el PDF): lo decide el colegio o cada docente.
     ESTILOS_PLANILLA = [('docente', 'Cada docente escoge'),
                         ('junto', 'Todos: el promedio de cada componente junto a sus notas'),
