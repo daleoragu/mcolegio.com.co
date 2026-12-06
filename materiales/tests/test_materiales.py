@@ -195,6 +195,10 @@ class EnElColegio(ColegioDePrueba):
         for g, base in P.INICIO_GENERO.items():
             self.assertEqual(P.limpiar_look(base), dict(P.limpiar_look(base), **base), g)
         self.assertEqual(set(P.NOMBRES), {k for k, _, v in P.PERSONAJES if v})
+        self.assertEqual(set(P.COLORES_LISTOS), {k for k, _, v in P.PERSONAJES if v})
+        heroe = P.limpiar_escena({'quien': 'superheroe', 'c1': '#7C3AED', 'c2': 'rojo'})
+        self.assertEqual((heroe['c1'], heroe['c2']), ('#7c3aed', ''))
+        self.assertEqual(P.limpiar_escena({'quien': 'yo', 'c1': '#7c3aed'})['c1'], '')   # en el suyo, los colores van en el look
         listos = P.opciones()['personajes']
         self.assertNotIn('yo', listos)
         self.assertTrue(listos['nina']['nino'])

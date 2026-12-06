@@ -72,11 +72,28 @@ PERSONAJES = [
     ('robot', 'Robot ayudante', {'especie': 'robot'}),
     ('lapiz', 'Lápiz animado', {'especie': 'lapiz'}),
     ('gato', 'Gato curioso', {'especie': 'gato'}),
+    ('perro', 'Perrito', {'especie': 'perro'}),
+    ('tortuga', 'Tortuga sabia', {'especie': 'tortuga'}),
+    ('dinosaurio', 'Dinosaurio', {'especie': 'dinosaurio'}),
+    ('superheroe', 'Superhéroe', {'especie': 'superheroe', 'genero': 'hombre', 'cabello': 'corto', 'c_pelo': '#111827',
+                                  'piel': '#d49a6a', 'barba': 'no', 'gafas': 'no'}),
+    ('superheroina', 'Superheroína', {'especie': 'superheroe', 'genero': 'mujer', 'cabello': 'largo', 'c_pelo': '#7c2d12',
+                                      'piel': '#f6cfa8', 'ojos': 'pestanas', 'barba': 'no', 'gafas': 'no'}),
 ]
+# Los dos colores que se pueden cambiar en cada personaje listo (los estudiantes, la ropa y lo de abajo)
+COLORES_LISTOS = {
+    'nino': ('Camisa', 'Pantalón'), 'nina': ('Camisa', 'Falda'), 'deportista': ('Camiseta', 'Bermuda'),
+    'lectora': ('Suéter', 'Jean'), 'abuelo': ('Suéter', 'Pantalón'), 'cientifica': ('Camisa de adentro', 'Pantalón'),
+    'buho': ('Plumas', 'Pecho'), 'robot': ('Cuerpo', 'Luces'), 'lapiz': ('Lápiz', 'Borrador'), 'gato': ('Pelaje', 'Rayas'),
+    'perro': ('Pelaje', 'Orejas y manchas'), 'tortuga': ('Piel', 'Caparazón'), 'dinosaurio': ('Piel', 'Púas'),
+    'superheroe': ('Traje', 'Capa y botas'), 'superheroina': ('Traje', 'Capa y botas'),
+}
 QUIEN = [(k, n) for k, n, _ in PERSONAJES]
 # Un nombre sugerido para cada personaje listo (el docente lo cambia)
 NOMBRES = {'nino': 'Tomás', 'nina': 'Sofía', 'deportista': 'Mateo', 'lectora': 'Valentina', 'abuelo': 'Don Abelardo',
-           'cientifica': 'Doctora Luz', 'buho': 'Profe Búho', 'robot': 'Robi', 'lapiz': 'Lapicín', 'gato': 'Michi'}
+           'cientifica': 'Doctora Luz', 'buho': 'Profe Búho', 'robot': 'Robi', 'lapiz': 'Lapicín', 'gato': 'Michi',
+           'perro': 'Toby', 'tortuga': 'Doña Tuga', 'dinosaurio': 'Dino', 'superheroe': 'Súper Saber',
+           'superheroina': 'Capitana Saber'}
 
 # Lo que hace en la imagen
 ESCENA = {
@@ -102,7 +119,7 @@ ESCENA = {
     'encuadre': [('entero', 'Cuerpo entero'), ('medio', 'Medio cuerpo'), ('cara', 'Solo la cara')],
 }
 ESCENA_DEFECTO = {'quien': 'yo', 'pose': 'saludar', 'gesto': 'feliz', 'objeto': 'no', 'globo': 'dialogo', 'lado': 'derecha',
-                  'mira': 'globo', 'nombre_en': 'no', 'fondo': 'no', 'adorno': 'no', 'encuadre': 'entero', 'nombre': '',
+                  'mira': 'globo', 'nombre_en': 'no', 'fondo': 'no', 'adorno': 'no', 'encuadre': 'entero', 'nombre': '', 'c1': '', 'c2': '',
                   'texto': '¡Hola! Hoy vamos a aprender algo nuevo.'}
 MAX_TEXTO = 160
 MAX_NOMBRE = 30
@@ -113,7 +130,7 @@ def opciones():
     """Lo que el editor necesita para armar el creador (va en un json_script)."""
     return {'rasgos': RASGOS, 'escena': ESCENA, 'pieles': PIELES, 'look': LOOK_DEFECTO, 'escena_defecto': ESCENA_DEFECTO,
             'max_texto': MAX_TEXTO, 'max_nombre': MAX_NOMBRE, 'personajes': {k: v for k, _, v in PERSONAJES if v},
-            'nombres': NOMBRES, 'inicio_genero': INICIO_GENERO}
+            'nombres': NOMBRES, 'inicio_genero': INICIO_GENERO, 'colores_listos': COLORES_LISTOS}
 
 
 def _elegir(d, clave, lista, defecto):
@@ -136,4 +153,7 @@ def limpiar_escena(d):
     esc = {k: _elegir(d, k, lista, ESCENA_DEFECTO[k]) for k, lista in ESCENA.items()}
     esc['texto'] = ' '.join(str(d.get('texto') or '').split())[:MAX_TEXTO]
     esc['nombre'] = ' '.join(str(d.get('nombre') or '').split())[:MAX_NOMBRE]
+    for k in ('c1', 'c2'):          # colores del personaje listo ('' = los suyos)
+        v = d.get(k)
+        esc[k] = v.lower() if isinstance(v, str) and _HEX.match(v) and esc['quien'] != 'yo' else ''
     return esc
