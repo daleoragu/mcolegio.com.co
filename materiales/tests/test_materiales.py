@@ -205,6 +205,27 @@ class EnElColegio(ColegioDePrueba):
         self.assertEqual(tabla.count('<w:tc>'), 3)            # una tabla de una fila y tres celdas, una por opción
         self.assertEqual(self.profe.get(f'/materiales/{doc.pk}/pdf/?descargar=1').status_code, 200)
 
+    def test_pdf_sin_color_y_para_colorear(self):
+        from PIL import Image
+        from materiales import exportar
+        doc = self.crear(tipo='libre')
+        img = self.profe.post('/materiales/imagen/', {'imagen': png()}).json()['id']
+        bloques = [{'id': 'a', 'tipo': 'imagen', 'imagen': img, 'ancho': 40, 'pie': ''}]
+        self.profe.post(f'/materiales/{doc.pk}/guardar/', json.dumps({'titulo': 'Pintar', 'version': doc.version,
+                        'contenido': {'bloques': bloques, 'opciones': doc.contenido['opciones']}}), content_type='application/json')
+        for tinta, nombre in (('gris', 'sin-color'), ('colorear', 'para-colorear')):
+            r = self.profe.get(f'/materiales/{doc.pk}/pdf/?tinta={tinta}&descargar=1')
+            self.assertEqual(r.status_code, 200)
+            self.assertIn(f'-{nombre}.pdf', r['Content-Disposition'])
+        # Una imagen a color queda sin color: en gris, y en contornos negros sobre blanco para pintar
+        rojo = io.BytesIO(); Image.new('RGB', (60, 60), (220, 30, 30)).save(rojo, 'PNG')
+        for tinta in ('gris', 'colorear'):
+            im = Image.open(io.BytesIO(exportar.tinta_imagen(rojo.getvalue(), tinta))).convert('RGB')
+            self.assertTrue(all(r == g == b for r, g, b in im.getdata()))
+        cuadro = Image.open(io.BytesIO(exportar.tinta_imagen(rojo.getvalue(), 'colorear'))).convert('L')
+        self.assertEqual(cuadro.getpixel((30, 30)), 255)       # por dentro, blanco para pintar
+        self.assertEqual(exportar.tinta_imagen(b'no es imagen', 'gris'), b'no es imagen')
+
     def test_crear_guardar_imagen_y_exportar(self):
         self.assertContains(self.profe.get('/materiales/'), 'Guía por momentos')
         doc = self.crear()

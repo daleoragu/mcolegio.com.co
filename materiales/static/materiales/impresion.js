@@ -8,7 +8,7 @@
     window.ImpresionMM = function (CFG) {
         var $ = function (s) { return document.querySelector(s); };
         var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
-        var pv = { imp: '', blob: null, turno: 0 };
+        var pv = { imp: '', tinta: '', blob: null, turno: 0 };
         var AYUDA = {
             '': 'Una guía por hoja, como la ve en el editor.',
             '2': 'Cada hoja lleva 2 copias a media carta. Si la guía tiene varias páginas, imprima a doble cara y corte por la línea punteada.',
@@ -18,6 +18,7 @@
         function urlPrevia(descargar) {
             var q = [];
             if (pv.imp) q.push('impresion=' + pv.imp);
+            if (pv.tinta) q.push('tinta=' + pv.tinta);
             if ($('#mm-pv-resp') && $('#mm-pv-resp').checked) q.push('respuestas=1');
             if (descargar) q.push('descargar=1');
             return CFG.pdf + (q.length ? '?' + q.join('&') : '');
@@ -41,6 +42,9 @@
             $('#mm-pv-descargar').href = urlPrevia(true);
             $('#mm-pv-abrir').href = url;
             $$('.mm-ph button').forEach(function (b) { var on = b.dataset.imp === pv.imp; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+            $$('.mm-tinta button').forEach(function (b) { var on = b.dataset.tinta === pv.tinta; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+            var ayT = $('#mm-pv-tinta-ayuda');
+            if (ayT) { ayT.hidden = !pv.tinta; ayT.textContent = pv.tinta === 'colorear' ? 'Todo en blanco y negro, y las imágenes y personajes quedan en contorno para que los pinten.' : 'Todo en blanco y negro: gasta menos tinta y se fotocopia mejor.'; }
             fetch(url + (url.indexOf('?') > -1 ? '&' : '?') + 't=' + Date.now(), { credentials: 'same-origin' }).then(function (r) {
                 var paginas = parseInt(r.headers.get('X-Paginas'), 10) || 1, caras = parseInt(r.headers.get('X-Caras'), 10) || paginas;
                 return r.blob().then(function (b) { return { b: b, paginas: paginas, caras: caras }; });
@@ -60,6 +64,7 @@
         }
 
         $$('.mm-ph button').forEach(function (b) { b.addEventListener('click', function () { pv.imp = b.dataset.imp; cargarPrevia(); }); });
+        $$('.mm-tinta button').forEach(function (b) { b.addEventListener('click', function () { pv.tinta = b.dataset.tinta; cargarPrevia(); }); });
         if ($('#mm-pv-resp')) $('#mm-pv-resp').addEventListener('change', cargarPrevia);
         $('#mm-pv-est').addEventListener('input', function () { if (pv.paginas) cuentaHojas(pv.paginas, pv.caras); });
         return {

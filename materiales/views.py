@@ -808,7 +808,7 @@ def pdf(request, a, pk):
     doc, _ = doc_equipo(a, pk)
     respuestas = request.GET.get('respuestas') == '1'
     datos = exportar.pdf(request, doc, colegio=a.colegio, encabezado=a.encabezado(), docente=a.docente(),
-                         modo=request.GET.get('modo'), respuestas=respuestas)
+                         modo=request.GET.get('modo'), respuestas=respuestas, tinta=request.GET.get('tinta') or '')
     # Impresión: 2 o 4 guías por hoja (para cortar) o folleto (para doblar y grapar)
     impresion = request.GET.get('impresion') or ''
     nombre = exportar.nombre_archivo(doc, 'pdf')
@@ -817,6 +817,8 @@ def pdf(request, a, pk):
     if impresion in ('2', '4', 'folleto'):
         datos = imposicion.aplicar(datos, impresion)
         nombre = nombre[:-4] + ('-folleto.pdf' if impresion == 'folleto' else f'-{impresion}-por-hoja.pdf')
+    if request.GET.get('tinta') in ('gris', 'colorear'):
+        nombre = nombre[:-4] + ('-sin-color.pdf' if request.GET['tinta'] == 'gris' else '-para-colorear.pdf')
     r = HttpResponse(datos, content_type='application/pdf')
     # Para la vista previa de impresión: cuántas páginas tiene la guía y cuántas caras salen
     r['X-Paginas'], r['X-Caras'] = str(paginas), str(imposicion.contar(datos))

@@ -111,6 +111,17 @@
     .pistas b { color: {{ color }}; }
     .nota-archivo { font-style: italic; color: #444; margin-left: 14px; }
     .clave-docente { text-align: center; color: #198754; font-weight: bold; font-size: 9pt; border: 1px solid #198754; padding: 2px; margin-bottom: 4px; }
+{% if tinta %}
+    /* Sin color: nada de fondos ni letras de color; las franjas quedan con borde para pintarlas */
+    .seccion, .fin, .portada .horario { background: #fff !important; color: #000 !important; border: 1.2pt solid #000; }
+    .recuadro { background: #fff !important; border-color: #000 !important; }
+    table.clas th, table.sopa td.en { background: {% if tinta == 'gris' %}#eee{% else %}#fff{% endif %} !important; }
+    .rango { background: #fff !important; }
+    .ok, .resp, .clave-docente, .control, .lienzo .campo, table.cruci .l { color: #000 !important; }
+    .clave-docente, .lienzo .campo { border-color: #000 !important; }
+    .lienzo .zona { background: none !important; border-color: #000 !important; }
+    span[style], font, mark { color: #000 !important; background: none !important; }
+{% endif %}
 </style>
 {% if marcar %}{% load static %}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
