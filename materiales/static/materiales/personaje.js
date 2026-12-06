@@ -22,6 +22,7 @@
     function c(x, y, r, o) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" ' + at(o) + '/>'; }
     function e(x, y, rx, ry, o) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" ' + at(o) + '/>'; }
     var TINTA = '#1f2937';
+    var LETRA = "'Trebuchet MS', 'Segoe UI', Arial, sans-serif";
 
     // ------------------------------------------------------------------ el personaje (caja de 400 × 520)
     var HOMBRO = { L: [140, 272], R: [260, 272] };
@@ -149,7 +150,9 @@
         if (g === 'risa' || (g === 'guino' && lado === 'R')) {
             return p('M' + (x - 10) + ',' + (y + 3) + ' Q' + x + ',' + (y - 9) + ' ' + (x + 10) + ',' + (y + 3), { fill: 'none', stroke: t, stroke_width: 4, stroke_linecap: 'round' });
         }
-        var k = g === 'sorprendido' ? 1.25 : 1, dx = g === 'pensativo' ? 3 : 0, dy = g === 'pensativo' ? -4 : 0;
+        if (g === 'cansado') return p('M' + (x - 10) + ',' + y + ' L' + (x + 10) + ',' + y, { stroke: t, stroke_width: 4, stroke_linecap: 'round' }) +
+                                   p('M' + (x - 8) + ',' + (y + 7) + ' Q' + x + ',' + (y + 12) + ' ' + (x + 8) + ',' + (y + 7), { fill: 'none', stroke: tono(L.piel, -0.3), stroke_width: 2.5, stroke_linecap: 'round' });
+        var k = g === 'sorprendido' ? 1.25 : 1, dx = g === 'pensativo' ? 3 : 0, dy = g === 'pensativo' ? -4 : g === 'avergonzado' ? 4 : 0;
         if (L.ojos === 'grandes') {
             s += e(x, y, 12 * k, 13 * k, { fill: '#ffffff', stroke: t, stroke_width: 2 });
             s += c(x + dx, y + 1 + dy, 7.5, { fill: L.c_ojos }) + c(x + dx, y + 1 + dy, 3.8, { fill: '#0b0f19' });
@@ -168,12 +171,16 @@
         var piel = L.piel, borde = tono(piel, -0.35), s = '';
         s += c(122, 158, 15, { fill: piel, stroke: borde, stroke_width: 3 }) + c(278, 158, 15, { fill: piel, stroke: borde, stroke_width: 3 });
         s += p('M122,140 C122,80 158,62 200,62 C242,62 278,80 278,140 C278,200 245,236 200,236 C155,236 122,200 122,140 Z', { fill: piel, stroke: borde, stroke_width: 3 });
-        if (L.mejillas) s += e(152, 186, 12, 7, { fill: '#fb7185', fill_opacity: 0.3 }) + e(248, 186, 12, 7, { fill: '#fb7185', fill_opacity: 0.3 });
+        if (g === 'avergonzado') s += e(152, 186, 16, 9, { fill: '#f43f5e', fill_opacity: 0.45 }) + e(248, 186, 16, 9, { fill: '#f43f5e', fill_opacity: 0.45 });
+        else if (L.mejillas) s += e(152, 186, 12, 7, { fill: '#fb7185', fill_opacity: 0.3 }) + e(248, 186, 12, 7, { fill: '#fb7185', fill_opacity: 0.3 });
         s += ojo(170, 154, L, g, 'L') + ojo(230, 154, L, g, 'R');
         // Cejas
         var grosor = L.cejas === 'gruesas' ? 6 : 3.5, cb = tono(L.c_pelo, -0.1), alto = g === 'sorprendido' ? -8 : 0;
         var izq = g === 'serio' ? 'M156,132 L184,134' : 'M156,' + (134 + alto) + ' Q170,' + (124 + alto) + ' 184,' + (132 + alto);
         var der = g === 'pensativo' ? 'M216,124 Q230,114 244,124' : g === 'serio' ? 'M216,134 L244,132' : 'M216,' + (132 + alto) + ' Q230,' + (124 + alto) + ' 244,' + (134 + alto);
+        if (g === 'triste' || g === 'preocupado') { izq = 'M156,134 Q170,130 184,122'; der = 'M216,122 Q230,130 244,134'; }
+        if (g === 'enojado') { izq = 'M156,122 L184,136'; der = 'M216,136 L244,122'; }
+        if (g === 'cansado') { izq = 'M156,136 Q170,132 184,136'; der = 'M216,136 Q230,132 244,136'; }
         s += p(izq, { fill: 'none', stroke: cb, stroke_width: grosor, stroke_linecap: 'round' }) + p(der, { fill: 'none', stroke: cb, stroke_width: grosor, stroke_linecap: 'round' });
         // Nariz
         s += p('M195,174 Q200,181 205,174', { fill: 'none', stroke: borde, stroke_width: 3, stroke_linecap: 'round' });
@@ -183,11 +190,17 @@
         if (L.barba === 'bigote' || L.barba === 'candado' || L.barba === 'barba') s += p('M176,192 C184,180 196,184 200,188 C204,184 216,180 224,192 C214,195 206,193 200,195 C194,193 186,195 176,192 Z', bb);
         if (L.barba === 'candado') s += e(200, 226, 15, 11, bb);
         // Boca
-        var boca = '#7a2e2e';
+        var boca = L.genero === 'mujer' ? '#9f1239' : '#7a2e2e';
         if (g === 'risa') s += p('M178,198 Q200,232 222,198 Z', { fill: boca, stroke: boca, stroke_width: 3, stroke_linejoin: 'round' }) + p('M184,200 L216,200 L214,206 L186,206 Z', { fill: '#ffffff' }) + e(200, 216, 9, 5, { fill: '#f87171' });
         else if (g === 'sorprendido') s += e(200, 206, 8, 10, { fill: boca });
         else if (g === 'pensativo') s += p('M190,207 Q202,202 214,205', { fill: 'none', stroke: boca, stroke_width: 3.5, stroke_linecap: 'round' });
         else if (g === 'serio') s += p('M188,206 L212,206', { fill: 'none', stroke: boca, stroke_width: 3.5, stroke_linecap: 'round' });
+        else if (g === 'triste') s += p('M184,212 Q200,196 216,212', { fill: 'none', stroke: boca, stroke_width: 4, stroke_linecap: 'round' }) +
+                                      p('M158,168 q-6,10 0,14 q6,-4 0,-14 Z', { fill: '#7dd3fc', stroke: '#0284c7', stroke_width: 1.5 });
+        else if (g === 'enojado') s += p('M186,210 Q200,200 214,210', { fill: 'none', stroke: boca, stroke_width: 4.5, stroke_linecap: 'round' });
+        else if (g === 'preocupado') s += p('M184,207 q8,-6 16,0 q8,6 16,0', { fill: 'none', stroke: boca, stroke_width: 3.5, stroke_linecap: 'round' });
+        else if (g === 'avergonzado') s += p('M190,204 Q200,211 210,204', { fill: 'none', stroke: boca, stroke_width: 3.5, stroke_linecap: 'round' });
+        else if (g === 'cansado') s += e(200, 207, 7, 9, { fill: boca });
         else s += p('M182,200 Q200,218 218,200', { fill: 'none', stroke: boca, stroke_width: 4, stroke_linecap: 'round' });
         // Gafas
         var gf = { fill: '#ffffff', fill_opacity: 0.18, stroke: L.c_gafas, stroke_width: 4 };
@@ -206,6 +219,10 @@
             p('M' + (x - 9) + ',481 L' + (x + 7) + ',486 M' + (x - 9) + ',487 L' + (x + 7) + ',481', { stroke: z === '#f8fafc' ? TINTA : '#f8fafc', stroke_width: 2.5, stroke_linecap: 'round' });
         if (t === 'baletas') return e(x, 497, 26, 11, { fill: z, stroke: bz, stroke_width: 3 }) +
             p('M' + (x - 9) + ',487 l9,5 l9,-5 l0,10 l-9,-5 l-9,5 Z', { fill: tono(z, 0.3), stroke: bz, stroke_width: 1.5, stroke_linejoin: 'round' });
+        if (t === 'tacones') return '<rect x="' + (x - 26) + '" y="496" width="7" height="14" rx="2" fill="' + bz + '"/>' +
+            p('M' + (x - 28) + ',498 C' + (x - 28) + ',484 ' + (x + 6) + ',484 ' + (x + 28) + ',496 C' + (x + 30) + ',502 ' + (x + 24) + ',504 ' + (x + 18) + ',504 L' + (x - 18) + ',500 Z',
+              { fill: z, stroke: bz, stroke_width: 2.5, stroke_linejoin: 'round' }) +
+            p('M' + (x - 14) + ',490 q12,-4 24,1', { fill: 'none', stroke: '#ffffff', stroke_opacity: 0.5, stroke_width: 2.5, stroke_linecap: 'round' });
         if (t === 'sandalias') return p('M' + (x - 28) + ',505 L' + (x + 28) + ',505', { stroke: z, stroke_width: 5, stroke_linecap: 'round' }) +
             e(x, 498, 27, 10, { fill: L.piel, stroke: tono(L.piel, -0.35), stroke_width: 2.5 }) +
             p('M' + (x - 20) + ',496 L' + (x + 20) + ',496 M' + x + ',490 L' + x + ',504', { stroke: z, stroke_width: 5, stroke_linecap: 'round' });
@@ -238,8 +255,12 @@
         // Cuello
         s += '<rect x="186" y="222" width="28" height="34" fill="' + piel + '" stroke="' + bpiel + '" stroke-width="3"/>';
         // Torso
-        var torso = 'M126,268 C130,250 160,244 200,244 C240,244 270,250 274,268 L284,' + (finT - 14) + ' C284,' + (finT - 4) + ' 278,' + finT + ' 268,' + finT +
-                    ' L132,' + finT + ' C122,' + finT + ' 116,' + (finT - 4) + ' 116,' + (finT - 14) + ' Z';
+        var torso = L.genero === 'mujer' && L.ropa !== 'bata' && L.ropa !== 'saco'
+            ? 'M132,268 C136,250 162,244 200,244 C238,244 264,250 268,268 C272,300 258,326 258,348 C258,370 282,' + (finT - 32) + ' 284,' + (finT - 14) +
+              ' C284,' + (finT - 4) + ' 278,' + finT + ' 268,' + finT + ' L132,' + finT + ' C122,' + finT + ' 116,' + (finT - 4) + ' 116,' + (finT - 14) +
+              ' C118,' + (finT - 32) + ' 142,370 142,348 C142,326 128,300 132,268 Z'
+            : 'M126,268 C130,250 160,244 200,244 C240,244 270,250 274,268 L284,' + (finT - 14) + ' C284,' + (finT - 4) + ' 278,' + finT + ' 268,' + finT +
+              ' L132,' + finT + ' C122,' + finT + ' 116,' + (finT - 4) + ' 116,' + (finT - 14) + ' Z';
         s += p(torso, { fill: ropa, stroke: br, stroke_width: 3, stroke_linejoin: 'round' });
         if (L.ropa === 'vestido') s += p('M122,396 L278,396 L302,474 C302,480 298,482 292,482 L108,482 C102,482 98,480 98,474 Z', { fill: ropa, stroke: br, stroke_width: 3, stroke_linejoin: 'round' }) +
                                          p('M126,396 L274,396', { stroke: tono(ropa, -0.2), stroke_width: 6 });
@@ -275,7 +296,10 @@
         if (L.accesorio === 'panoleta') s += p('M172,246 Q200,262 228,246 L214,290 L200,276 L186,290 Z', { fill: ac, stroke: ba, stroke_width: 2.5, stroke_linejoin: 'round' });
         if (L.accesorio === 'carnet') s += p('M184,248 L196,322 M216,248 L204,322', { stroke: ac, stroke_width: 5, stroke_linecap: 'round' }) +
             '<rect x="182" y="320" width="36" height="46" rx="5" fill="#ffffff" stroke="' + TINTA + '" stroke-width="2.5"/>' +
-            '<rect x="182" y="320" width="36" height="10" rx="3" fill="' + ac + '"/>' + c(200, 342, 7, { fill: '#cbd5e1' }) + p('M190,358 L210,358', { stroke: '#cbd5e1', stroke_width: 3, stroke_linecap: 'round' });
+            '<rect x="182" y="320" width="36" height="10" rx="3" fill="' + ac + '"/>' + c(200, 342, 7, { fill: '#cbd5e1' }) +
+            (L.nombre_carne ? '<text x="200" y="361" text-anchor="middle" font-family="' + LETRA + '" font-weight="bold" font-size="' +
+                              Math.min(9, 34 / (L.nombre_carne.length * 0.56)).toFixed(1) + '" fill="' + TINTA + '">' + esc(L.nombre_carne) + '</text>'
+                            : p('M190,358 L210,358', { stroke: '#cbd5e1', stroke_width: 3, stroke_linecap: 'round' }));
         return s;
     }
 
@@ -308,10 +332,15 @@
     function ojoGrande(x, y, r, g, lado, iris) {
         if (g === 'risa' || (g === 'guino' && lado === 'R'))
             return p('M' + (x - r * 0.75) + ',' + (y + 4) + ' Q' + x + ',' + (y - r * 0.75) + ' ' + (x + r * 0.75) + ',' + (y + 4), { fill: 'none', stroke: TINTA, stroke_width: 5, stroke_linecap: 'round' });
-        var k = g === 'sorprendido' ? 1.12 : 1, dx = g === 'pensativo' ? r * 0.25 : 0, dy = g === 'pensativo' ? -r * 0.28 : 0;
+        var k = g === 'sorprendido' ? 1.12 : 1, dx = g === 'pensativo' ? r * 0.25 : 0, dy = g === 'pensativo' ? -r * 0.28 : g === 'avergonzado' || g === 'triste' ? r * 0.25 : 0;
         var s = c(x, y, (r * k).toFixed(1), { fill: '#ffffff', stroke: TINTA, stroke_width: 3 }) + c(x + dx, y + dy, (r * 0.52).toFixed(1), { fill: iris }) +
                 c(x + dx, y + dy, (r * 0.26).toFixed(1), { fill: '#0b0f19' }) + c((x + dx + r * 0.2).toFixed(1), (y + dy - r * 0.22).toFixed(1), (r * 0.13).toFixed(1), { fill: '#ffffff' });
         if (g === 'serio') s += p('M' + (x - r) + ',' + (y - r * 0.45) + ' L' + (x + r) + ',' + (y - r * 0.45), { stroke: TINTA, stroke_width: 5, stroke_linecap: 'round' });
+        if (g === 'cansado') s += p('M' + (x - r) + ',' + y + ' A' + r + ',' + r + ' 0 0 1 ' + (x + r) + ',' + y + ' Z', { fill: '#d1d5db', stroke: TINTA, stroke_width: 3 });
+        // Cejas: el lado de adentro sube (triste) o baja (enojado)
+        var f = lado === 'L' ? 1 : -1, ya = y - r * 1.25;
+        if (g === 'triste' || g === 'preocupado') s += p('M' + (x - f * r * 0.8) + ',' + ya + ' L' + (x + f * r * 0.8) + ',' + (ya - r * 0.4), { stroke: TINTA, stroke_width: 4.5, stroke_linecap: 'round' });
+        if (g === 'enojado') s += p('M' + (x - f * r * 0.8) + ',' + (ya - r * 0.4) + ' L' + (x + f * r * 0.8) + ',' + (ya + r * 0.1), { stroke: TINTA, stroke_width: 5, stroke_linecap: 'round' });
         return s;
     }
     function bocaSimple(x, y, w, g, color) {
@@ -320,10 +349,70 @@
         if (g === 'sorprendido') return e(x, y + 6, w * 0.4, w * 0.5, { fill: col });
         if (g === 'pensativo') return p('M' + (x - w * 0.5) + ',' + (y + 6) + ' Q' + (x + 2) + ',' + (y + 1) + ' ' + (x + w * 0.6) + ',' + (y + 4), l);
         if (g === 'serio') return p('M' + (x - w * 0.6) + ',' + (y + 5) + ' L' + (x + w * 0.6) + ',' + (y + 5), l);
+        if (g === 'triste' || g === 'enojado') return p('M' + (x - w * 0.8) + ',' + (y + w * 0.6) + ' Q' + x + ',' + (y - w * (g === 'triste' ? 0.3 : 0.05)) + ' ' + (x + w * 0.8) + ',' + (y + w * 0.6), l);
+        if (g === 'preocupado') return p('M' + (x - w * 0.7) + ',' + (y + 5) + ' q' + (w * 0.35) + ',-6 ' + (w * 0.7) + ',0 q' + (w * 0.35) + ',6 ' + (w * 0.7) + ',0', l);
+        if (g === 'avergonzado') return p('M' + (x - w * 0.5) + ',' + y + ' Q' + x + ',' + (y + w * 0.45) + ' ' + (x + w * 0.5) + ',' + y, l);
+        if (g === 'cansado') return e(x, y + 6, w * 0.35, w * 0.45, { fill: col });
         return p('M' + (x - w) + ',' + y + ' Q' + x + ',' + (y + w) + ' ' + (x + w) + ',' + y, l);
     }
-    function brazos(L, pose) {
-        return pose.cosa === 'libro' ? cosa(pose) + brazo('L', pose, L) + brazo('R', pose, L) : brazo('L', pose, L) + brazo('R', pose, L) + cosa(pose);
+    // Lo que sostiene en la otra mano (va detrás de la mano, para que parezca agarrado)
+    function objeto(que, m) {
+        var x = m[0], y = m[1], t = { stroke: TINTA, stroke_width: 3, stroke_linejoin: 'round' };
+        var o = function (extra) { return Object.assign({}, t, extra); };
+        switch (que) {
+            case 'lapiz': return '<rect x="' + (x - 7) + '" y="' + (y - 52) + '" width="14" height="10" rx="3" fill="#f9a8d4" stroke="' + TINTA + '" stroke-width="2.5"/>' +
+                '<rect x="' + (x - 7) + '" y="' + (y - 42) + '" width="14" height="62" fill="#facc15" stroke="' + TINTA + '" stroke-width="2.5"/>' +
+                p('M' + (x - 7) + ',' + (y + 20) + ' L' + x + ',' + (y + 40) + ' L' + (x + 7) + ',' + (y + 20) + ' Z', o({ fill: '#f5d0a9', stroke_width: 2.5 })) +
+                p('M' + (x - 2.5) + ',' + (y + 33) + ' L' + x + ',' + (y + 40) + ' L' + (x + 2.5) + ',' + (y + 33) + ' Z', { fill: '#374151' });
+            case 'regla': return '<rect x="' + (x - 9) + '" y="' + (y - 78) + '" width="18" height="118" rx="2" fill="#fde68a" stroke="' + TINTA + '" stroke-width="2.5"/>' +
+                p([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (i) { var yy = y - 72 + i * 10.5; return 'M' + (x - 9) + ',' + yy.toFixed(1) + ' l' + (i % 5 ? 5 : 9) + ',0'; }).join(' '), { stroke: TINTA, stroke_width: 1.6 });
+            case 'globo': return p('M' + x + ',' + (y - 6) + ' L' + x + ',' + (y - 20), { stroke: '#92400e', stroke_width: 6 }) +
+                p('M' + (x - 30) + ',' + (y - 50) + ' A34,34 0 0 0 ' + (x + 30) + ',' + (y - 50), { fill: 'none', stroke: '#92400e', stroke_width: 4 }) +
+                c(x, y - 54, 30, o({ fill: '#60a5fa' })) +
+                p('M' + (x - 18) + ',' + (y - 72) + ' q10,-6 16,4 q-4,10 -12,8 q-8,-2 -4,-12 Z M' + (x + 4) + ',' + (y - 50) + ' q14,-8 18,6 q-2,14 -12,10 q-10,-4 -6,-16 Z M' + (x - 22) + ',' + (y - 44) + ' q8,0 8,10 q-6,4 -10,-2 Z', { fill: '#22c55e', stroke: '#15803d', stroke_width: 1.5 });
+            case 'tableta': return '<rect x="' + (x - 32) + '" y="' + (y - 78) + '" width="64" height="90" rx="9" fill="#1f2937" stroke="' + TINTA + '" stroke-width="3"/>' +
+                '<rect x="' + (x - 26) + '" y="' + (y - 70) + '" width="52" height="70" rx="3" fill="#93c5fd"/>' +
+                p('M' + (x - 18) + ',' + (y - 58) + ' l36,0 M' + (x - 18) + ',' + (y - 48) + ' l28,0 M' + (x - 18) + ',' + (y - 38) + ' l32,0', { stroke: '#1d4ed8', stroke_width: 3, stroke_linecap: 'round' }) +
+                c(x, y + 6, 2.5, { fill: '#9ca3af' });
+            case 'calculadora': {
+                var bt = '';
+                for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) bt += '<rect x="' + (x - 17 + j * 12) + '" y="' + (y - 34 + i * 11) + '" width="9" height="8" rx="2" fill="' + (j === 2 ? '#f59e0b' : '#e2e8f0') + '"/>';
+                return '<rect x="' + (x - 23) + '" y="' + (y - 66) + '" width="46" height="72" rx="7" fill="#475569" stroke="' + TINTA + '" stroke-width="3"/>' +
+                       '<rect x="' + (x - 17) + '" y="' + (y - 60) + '" width="34" height="18" rx="2" fill="#bbf7d0"/>' + bt;
+            }
+            case 'matraz': return p('M' + (x - 8) + ',' + (y - 76) + ' L' + (x - 8) + ',' + (y - 48) + ' L' + (x - 30) + ',' + (y + 2) + ' C' + (x - 32) + ',' + (y + 10) + ' ' + (x - 26) + ',' + (y + 12) + ' ' + (x - 20) + ',' + (y + 12) +
+                ' L' + (x + 20) + ',' + (y + 12) + ' C' + (x + 26) + ',' + (y + 12) + ' ' + (x + 32) + ',' + (y + 10) + ' ' + (x + 30) + ',' + (y + 2) + ' L' + (x + 8) + ',' + (y - 48) + ' L' + (x + 8) + ',' + (y - 76) + ' Z', o({ fill: '#e0f2fe' })) +
+                p('M' + (x - 22) + ',' + (y - 14) + ' L' + (x + 22) + ',' + (y - 14) + ' L' + (x + 29) + ',' + (y + 3) + ' C' + (x + 30) + ',' + (y + 9) + ' ' + (x + 25) + ',' + (y + 10) + ' ' + (x + 20) + ',' + (y + 10) + ' L' + (x - 20) + ',' + (y + 10) + ' C' + (x - 25) + ',' + (y + 10) + ' ' + (x - 30) + ',' + (y + 9) + ' ' + (x - 29) + ',' + (y + 3) + ' Z', { fill: '#4ade80' }) +
+                c(x - 6, y - 4, 3, { fill: '#ffffff' }) + c(x + 8, y - 8, 2.5, { fill: '#ffffff' });
+            case 'pincel': return p('M' + x + ',' + (y + 24) + ' L' + (x + 10) + ',' + (y - 50), { stroke: '#92400e', stroke_width: 7, stroke_linecap: 'round' }) +
+                p('M' + (x + 6) + ',' + (y - 50) + ' L' + (x + 16) + ',' + (y - 50) + ' L' + (x + 15) + ',' + (y - 62) + ' L' + (x + 8) + ',' + (y - 62) + ' Z', o({ fill: '#cbd5e1', stroke_width: 2 })) +
+                p('M' + (x + 8) + ',' + (y - 62) + ' Q' + (x + 6) + ',' + (y - 80) + ' ' + (x + 14) + ',' + (y - 88) + ' Q' + (x + 18) + ',' + (y - 76) + ' ' + (x + 15) + ',' + (y - 62) + ' Z', o({ fill: '#dc2626', stroke_width: 2 }));
+            case 'balon': return c(x, y - 34, 30, o({ fill: '#ffffff' })) +
+                p('M' + x + ',' + (y - 44) + ' l10,7 l-4,12 l-12,0 l-4,-12 Z', { fill: TINTA }) +
+                p('M' + x + ',' + (y - 44) + ' L' + x + ',' + (y - 64) + ' M' + (x + 10) + ',' + (y - 37) + ' L' + (x + 28) + ',' + (y - 42) + ' M' + (x - 10) + ',' + (y - 37) + ' L' + (x - 28) + ',' + (y - 42) +
+                  ' M' + (x + 6) + ',' + (y - 25) + ' L' + (x + 16) + ',' + (y - 9) + ' M' + (x - 6) + ',' + (y - 25) + ' L' + (x - 16) + ',' + (y - 9), { stroke: TINTA, stroke_width: 2.5 });
+            case 'taza': return '<rect x="' + (x - 20) + '" y="' + (y - 46) + '" width="40" height="44" rx="6" fill="#f8fafc" stroke="' + TINTA + '" stroke-width="3"/>' +
+                p('M' + (x + 20) + ',' + (y - 38) + ' q16,0 16,14 q0,14 -16,14', { fill: 'none', stroke: TINTA, stroke_width: 3.5 }) +
+                '<rect x="' + (x - 20) + '" y="' + (y - 34) + '" width="40" height="10" fill="#dc2626"/>' +
+                p('M' + (x - 8) + ',' + (y - 54) + ' q-6,-8 0,-16 M' + (x + 6) + ',' + (y - 54) + ' q-6,-8 0,-16', { fill: 'none', stroke: '#94a3b8', stroke_width: 3, stroke_linecap: 'round' });
+            case 'manzana': return p('M' + x + ',' + (y - 18) + ' C' + (x - 34) + ',' + (y - 34) + ' ' + (x - 34) + ',' + (y - 74) + ' ' + (x - 12) + ',' + (y - 70) + ' C' + (x - 6) + ',' + (y - 68) + ' ' + (x + 6) + ',' + (y - 68) + ' ' + (x + 12) + ',' + (y - 70) +
+                ' C' + (x + 34) + ',' + (y - 74) + ' ' + (x + 34) + ',' + (y - 34) + ' ' + x + ',' + (y - 18) + ' Z', o({ fill: '#ef4444' })) +
+                p('M' + x + ',' + (y - 68) + ' L' + (x + 2) + ',' + (y - 80), { stroke: '#78350f', stroke_width: 4, stroke_linecap: 'round' }) +
+                p('M' + (x + 3) + ',' + (y - 76) + ' q12,-10 20,-2 q-10,8 -20,2 Z', o({ fill: '#22c55e', stroke_width: 2 })) +
+                p('M' + (x - 16) + ',' + (y - 56) + ' q2,-8 8,-8', { fill: 'none', stroke: '#ffffff', stroke_opacity: 0.7, stroke_width: 3, stroke_linecap: 'round' });
+        }
+        return '';
+    }
+    function brazos(L, pose, E) {
+        if (pose.cosa === 'libro') return cosa(pose) + brazo('L', pose, L) + brazo('R', pose, L);
+        var out = brazo('L', pose, L) + brazo('R', pose, L) + cosa(pose);
+        if (E && E.objeto && E.objeto !== 'no') {
+            // El objeto va por fuera del brazo y la mano lo agarra por delante
+            var m = pose.L[1], borde = tono(L.piel, -0.35), r = L.fino ? 9.3 : 15;
+            out += objeto(E.objeto, [m[0] - 22, m[1]]) +
+                   (L.ala ? e(m[0], m[1], 17, 21, { fill: L.piel, stroke: borde, stroke_width: 2.5 }) : c(m[0], m[1], r, { fill: L.piel, stroke: borde, stroke_width: 2.5 }));
+        }
+        return out;
     }
     var ESPECIES = {
         buho: function (L, E, pose) {
@@ -344,7 +433,7 @@
                 s += p('M' + (x - 16) + ',486 l6,16 M' + x + ',486 l0,18 M' + (x + 16) + ',486 l-6,16', { stroke: '#f59e0b', stroke_width: 7, stroke_linecap: 'round' });
             });
             s += '<g transform="translate(0,46)">' + sombrero({ sombrero: 'birrete' }) + '</g>';
-            return s + brazos({ piel: cu, sinManga: true, ala: true }, pose);
+            return s + brazos({ piel: cu, sinManga: true, ala: true }, pose, E);
         },
         robot: function (L, E, pose) {
             var m = '#cbd5e1', o = '#64748b', g = E.gesto, s = '', luz = '#38bdf8';
@@ -362,11 +451,11 @@
                  '<rect x="140" y="92" width="120" height="108" rx="16" fill="#0f172a"/>';
             [[172, 'L'], [228, 'R']].forEach(function (q) {
                 if (g === 'risa' || (g === 'guino' && q[1] === 'R')) s += p('M' + (q[0] - 12) + ',140 Q' + q[0] + ',124 ' + (q[0] + 12) + ',140', { fill: 'none', stroke: luz, stroke_width: 5, stroke_linecap: 'round' });
-                else if (g === 'serio') s += '<rect x="' + (q[0] - 13) + '" y="130" width="26" height="8" rx="3" fill="' + luz + '"/>';
+                else if (g === 'serio' || g === 'cansado') s += '<rect x="' + (q[0] - 13) + '" y="130" width="26" height="8" rx="3" fill="' + luz + '"/>';
                 else s += c(q[0] + (g === 'pensativo' ? 4 : 0), g === 'pensativo' ? 128 : 134, g === 'sorprendido' ? 15 : 12, { fill: luz });
             });
             s += bocaSimple(200, 168, 22, g, luz);
-            return s + brazos({ piel: '#94a3b8', sinManga: true }, pose);
+            return s + brazos({ piel: '#94a3b8', sinManga: true }, pose, E);
         },
         lapiz: function (L, E, pose) {
             var am = '#facc15', b = '#a16207', g = E.gesto, s = '';
@@ -385,7 +474,7 @@
             s += ojoGrande(176, 228, 17, g, 'L', '#2563eb') + ojoGrande(224, 228, 17, g, 'R', '#2563eb');
             s += e(164, 262, 10, 6, { fill: '#fb7185', fill_opacity: 0.35 }) + e(236, 262, 10, 6, { fill: '#fb7185', fill_opacity: 0.35 });
             s += bocaSimple(200, 264, 18, g);
-            return s + brazos({ piel: '#1f2937', sinManga: true, fino: true }, pose);
+            return s + brazos({ piel: '#1f2937', sinManga: true, fino: true }, pose, E);
         },
         gato: function (L, E, pose) {
             var pe = '#f59e0b', b = tono(pe, -0.4), cl = '#fde7c2', g = E.gesto, s = '';
@@ -403,7 +492,7 @@
             s += p('M191,180 L209,180 L200,190 Z', { fill: '#f472b6', stroke: '#be185d', stroke_width: 2, stroke_linejoin: 'round' });
             s += p('M150,188 L104,180 M150,196 L102,200 M250,188 L296,180 M250,196 L298,200', { stroke: TINTA, stroke_width: 2.5, stroke_linecap: 'round' });
             s += bocaSimple(200, 196, 14, g);
-            return s + brazos({ piel: pe, sinManga: true }, pose);
+            return s + brazos({ piel: pe, sinManga: true }, pose, E);
         }
     };
     // Dónde queda la boca de cada uno (para la cola del globo)
@@ -414,15 +503,14 @@
         var pose = POSES[E.pose] || POSES.saludar;
         if (L.especie && ESPECIES[L.especie]) return ESPECIES[L.especie](L, E, pose);
         var cabeza = cara(L, E.gesto) + pelo(L, 'delante') + sombrero(L);
-        if (!L.nino) return pelo(L, 'atras') + cuerpo(L) + cabeza + brazos(L, pose);
+        if (!L.nino) return pelo(L, 'atras') + cuerpo(L) + cabeza + brazos(L, pose, E);
         // Estudiante: cabeza más grande y cuerpo más bajito (proporciones de niño)
         var tc = 'translate(200,510) scale(0.92,0.84) translate(-200,-510)', th = 'translate(200,290) scale(1.12) translate(-200,-236)';
         return '<g transform="' + th + '">' + pelo(L, 'atras') + '</g><g transform="' + tc + '">' + cuerpo(L) + '</g>' +
-               '<g transform="' + th + '">' + cabeza + '</g><g transform="' + tc + '">' + brazos(L, pose) + '</g>';
+               '<g transform="' + th + '">' + cabeza + '</g><g transform="' + tc + '">' + brazos(L, pose, E) + '</g>';
     }
 
     // ------------------------------------------------------------------ globos
-    var LETRA = "'Trebuchet MS', 'Segoe UI', Arial, sans-serif";
     var medidor = null;
     function partir(texto, ancho, tam, negrilla) {
         medidor = medidor || document.createElement('canvas').getContext('2d');
@@ -515,22 +603,128 @@
     function recorte(look, escena, vb) {
         return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '">' + personaje(resolver(look, escena), escena) + '</svg>';
     }
+    // ------------------------------------------------------------------ fondo y adornos
+    var semilla = 7;
+    function azar() { semilla = (semilla * 9301 + 49297) % 233280; return semilla / 233280; }
+    function rc(x, y, w, h, f, extra) { return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + f + '"' + (extra || '') + '/>'; }
+    function tx(x, y, t, tam, f, extra) { return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-family="' + LETRA + '" font-size="' + tam.toFixed(1) + '" fill="' + f + '"' + (extra || '') + '>' + esc(t) + '</text>'; }
+    function fondo(tipo, x, y, w, h) {
+        semilla = 7;
+        var s = '', piso = y + h * 0.82, i;
+        if (tipo === 'salon') {
+            s += rc(x, y, w, h, '#fef3c7') + rc(x, piso, w, y + h - piso, '#d6a16b') + p('M' + x + ',' + piso + ' L' + (x + w) + ',' + piso, { stroke: '#a16207', stroke_width: 4 });
+            var tw = Math.min(w * 0.72, 640), bx = x + (w - tw) / 2, by = y + h * 0.07, bh = h * 0.44;
+            s += rc(bx - 10, by - 10, tw + 20, bh + 20, '#a16207', ' rx="8"') + rc(bx, by, tw, bh, '#1f5135') + rc(bx + tw * 0.1, by + bh + 4, tw * 0.2, 6, '#f8fafc', ' rx="3"');
+            var tam = Math.max(14, bh * 0.13);
+            s += tx(bx + tw * 0.06, by + bh * 0.3, '2 + 3 = 5', tam, '#f8fafc', ' opacity="0.75"') + tx(bx + tw * 0.62, by + bh * 0.3, 'A  B  C', tam, '#fde68a', ' opacity="0.75"') +
+                 tx(bx + tw * 0.06, by + bh * 0.75, '△  ○  □', tam, '#bfdbfe', ' opacity="0.75"') + tx(bx + tw * 0.62, by + bh * 0.75, '¡Hola!', tam, '#fbcfe8', ' opacity="0.75"');
+        } else if (tipo === 'biblioteca') {
+            s += rc(x, y, w, h, '#fde7c2');
+            var colores = ['#dc2626', '#2563eb', '#15803d', '#f59e0b', '#7c3aed', '#0f766e', '#be185d', '#ea580c'];
+            [0.04, 0.31, 0.58].forEach(function (f) {
+                var y0 = y + h * f, alto = h * 0.24, xx = x + 6;
+                while (xx < x + w - 10) {
+                    var bw = 12 + azar() * 14, bh2 = alto * (0.7 + azar() * 0.28);
+                    s += rc(xx, y0 + alto - bh2, bw, bh2, colores[Math.floor(azar() * colores.length)], ' stroke="#1f2937" stroke-width="1.5"');
+                    xx += bw + 2;
+                }
+                s += rc(x, y0 + alto, w, 10, '#92400e');
+            });
+            s += rc(x, piso, w, y + h - piso, '#b45309');
+        } else if (tipo === 'naturaleza') {
+            s += rc(x, y, w, h, '#bae6fd') + c((x + w * 0.1).toFixed(1), (y + h * 0.13).toFixed(1), (h * 0.07).toFixed(1), { fill: '#fde047', stroke: '#f59e0b', stroke_width: 3 });
+            [[0.32, 0.1], [0.72, 0.16]].forEach(function (q) {
+                var cx = x + w * q[0], cy = y + h * q[1];
+                s += e(cx, cy, 44, 18, { fill: '#ffffff' }) + c(cx - 16, cy - 10, 18, { fill: '#ffffff' }) + c(cx + 14, cy - 12, 22, { fill: '#ffffff' });
+            });
+            s += e((x + w * 0.2).toFixed(1), (y + h).toFixed(1), (w * 0.5).toFixed(1), (h * 0.32).toFixed(1), { fill: '#86efac' }) +
+                 e((x + w * 0.82).toFixed(1), (y + h).toFixed(1), (w * 0.55).toFixed(1), (h * 0.26).toFixed(1), { fill: '#4ade80' });
+            for (i = 0; i < 9; i++) {
+                var fx = x + azar() * w, fy = y + h * (0.86 + azar() * 0.1);
+                s += c(fx.toFixed(1), fy.toFixed(1), 5, { fill: ['#f43f5e', '#facc15', '#ffffff'][i % 3], stroke: '#15803d', stroke_width: 1.5 });
+            }
+        } else if (tipo === 'laboratorio') {
+            s += rc(x, y, w, h, '#e0f2fe');
+            for (i = x + 40; i < x + w; i += 40) s += p('M' + i.toFixed(1) + ',' + y + ' L' + i.toFixed(1) + ',' + piso, { stroke: '#bae6fd', stroke_width: 2 });
+            for (i = y + 40; i < piso; i += 40) s += p('M' + x + ',' + i.toFixed(1) + ' L' + (x + w) + ',' + i.toFixed(1), { stroke: '#bae6fd', stroke_width: 2 });
+            s += rc(x, piso - 8, w, 12, '#475569') + rc(x, piso + 4, w, y + h - piso, '#94a3b8');
+            [0.06, 0.9].forEach(function (f, j) {
+                var bx = x + w * f;
+                s += p('M' + (bx - 5) + ',' + (piso - 52) + ' L' + (bx - 5) + ',' + (piso - 36) + ' L' + (bx - 18) + ',' + (piso - 8) + ' L' + (bx + 18) + ',' + (piso - 8) + ' L' + (bx + 5) + ',' + (piso - 36) + ' L' + (bx + 5) + ',' + (piso - 52) + ' Z',
+                       { fill: j ? '#c4b5fd' : '#86efac', stroke: TINTA, stroke_width: 2.5, stroke_linejoin: 'round' });
+            });
+        } else if (tipo === 'espacio') {
+            s += rc(x, y, w, h, '#0f172a');
+            for (i = 0; i < 70; i++) s += c((x + azar() * w).toFixed(1), (y + azar() * h).toFixed(1), (0.8 + azar() * 2).toFixed(1), { fill: '#ffffff', fill_opacity: (0.5 + azar() * 0.5).toFixed(2) });
+            var px = x + w * 0.88, py = y + h * 0.17, pr = Math.max(18, h * 0.07);
+            s += c(px.toFixed(1), py.toFixed(1), pr.toFixed(1), { fill: '#f97316' }) + e(px.toFixed(1), py.toFixed(1), (pr * 1.7).toFixed(1), (pr * 0.4).toFixed(1), { fill: 'none', stroke: '#fde68a', stroke_width: 4 }) +
+                 c((x + w * 0.08).toFixed(1), (y + h * 0.82).toFixed(1), 26, { fill: '#e5e7eb' }) + c((x + w * 0.08 + 8).toFixed(1), (y + h * 0.82 - 6).toFixed(1), 6, { fill: '#cbd5e1' });
+        }
+        return s;
+    }
+    function adorno(tipo, x, y, t) {
+        if (tipo === 'estrellas') {
+            var pts = [];
+            for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? t * 0.45 : t; pts.push((x + Math.cos(a) * r).toFixed(1) + ',' + (y + Math.sin(a) * r).toFixed(1)); }
+            return '<polygon points="' + pts.join(' ') + '" fill="#facc15" stroke="#ca8a04" stroke-width="2.5" stroke-linejoin="round"/>';
+        }
+        if (tipo === 'preguntas') return tx(x - t * 0.55, y + t * 0.7, '?', t * 2.1, '#2563eb', ' font-weight="bold" stroke="#1e3a8a" stroke-width="1.5"');
+        if (tipo === 'corazones') return p('M' + x + ',' + (y + t * 0.85) + ' C' + (x - t * 1.4) + ',' + (y - t * 0.2) + ' ' + (x - t * 0.6) + ',' + (y - t * 1.2) + ' ' + x + ',' + (y - t * 0.4) +
+                                           ' C' + (x + t * 0.6) + ',' + (y - t * 1.2) + ' ' + (x + t * 1.4) + ',' + (y - t * 0.2) + ' ' + x + ',' + (y + t * 0.85) + ' Z', { fill: '#f43f5e', stroke: '#be123c', stroke_width: 2 });
+        if (tipo === 'chispas') return p('M' + x + ',' + (y - t) + ' Q' + x + ',' + y + ' ' + (x + t) + ',' + y + ' Q' + x + ',' + y + ' ' + x + ',' + (y + t) + ' Q' + x + ',' + y + ' ' + (x - t) + ',' + y + ' Q' + x + ',' + y + ' ' + x + ',' + (y - t) + ' Z',
+                                         { fill: '#fbbf24', stroke: '#d97706', stroke_width: 2, stroke_linejoin: 'round' });
+        if (tipo === 'notas') return e(x - 6, y + t * 0.6, t * 0.42, t * 0.32, { fill: '#7c3aed' }) +
+                                     p('M' + (x + t * 0.3 - 6) + ',' + (y + t * 0.6) + ' L' + (x + t * 0.3 - 6) + ',' + (y - t) + ' q' + (t * 0.5) + ',' + (t * 0.3) + ' ' + (t * 0.6) + ',' + (t * 0.9), { fill: 'none', stroke: '#7c3aed', stroke_width: 4, stroke_linecap: 'round' });
+        return '';
+    }
+    function anchoTexto(t, tam) {
+        medidor = medidor || document.createElement('canvas').getContext('2d');
+        medidor.font = 'bold ' + tam + 'px ' + LETRA;
+        return medidor.measureText(t).width;
+    }
+
     function svg(look, escena) {
         var E = Object.assign({}, OPC.escena_defecto || {}, escena || {}), L = resolver(look, E);
         var sin = E.globo === 'no', izq = E.lado === 'izquierda';
-        var W = sin ? 420 : 880, H = 540, cuerpoX = sin ? 10 : (izq ? 470 : 10), dy = 18;
-        var voltear = !sin && izq;           // mira (y señala) hacia el globo
+        var cuerpoX = sin ? 10 : (izq ? 470 : 10), dy = 18;
+        // Mira hacia el globo, salvo que el docente lo voltee
+        var voltear = sin ? E.mira === 'otro' : (izq !== (E.mira === 'otro'));
+        var by = bocaY(L), nombre = E.nombre || '', donde = nombre ? E.nombre_en : 'no';
+        if (donde === 'carne') {
+            if (!L.especie && L.accesorio === 'carnet') L = Object.assign({}, L, { nombre_carne: nombre }); else donde = 'placa';
+        }
+        // Encuadre: qué parte del dibujo se ve (coordenadas del muñeco, caja de 400 × 520)
+        var fx0 = 0, fx1 = 400, fy0 = -dy, fy1 = 522, holgura = 10;
+        if (E.encuadre === 'cara') { fx0 = 70; fx1 = 330; fy0 = by - 190; fy1 = by + 70; holgura = 6; }
+        else if (E.encuadre === 'medio') { fy1 = by + 190; }
+        var vx0 = cuerpoX + fx0 - holgura, vx1 = cuerpoX + fx1 + holgura, vt = dy + fy0, vb = dy + fy1;
         var figura = '<g transform="translate(' + (voltear ? cuerpoX + 400 : cuerpoX) + ',' + dy + ')' + (voltear ? ' scale(-1,1)' : '') + '">' + personaje(L, E) + '</g>';
+        // Adornos alrededor de la cabeza (sin voltear, para que «?» y las notas se lean bien)
+        var deco = '';
+        if (E.adorno && E.adorno !== 'no') [[70, -130, 22], [334, -142, 18], [52, 10, 16], [350, -4, 20], [86, 130, 14]].forEach(function (q) {
+            deco += adorno(E.adorno, cuerpoX + (voltear ? 400 - q[0] : q[0]), dy + by + q[1], q[2]);
+        });
         var out = '';
         if (!sin) {
-            var tab = E.globo === 'tablero';
-            var B = tab ? { x: izq ? 16 : 420, y: 40, w: 440, h: 260 } : { x: izq ? 16 : 404, y: 14, w: 460, h: 270 };
-            var by = bocaY(L);
+            var alto = vb - vt, tab = E.globo === 'tablero';
+            var B = tab ? { x: izq ? 16 : 420, y: vt + 40, w: 440, h: Math.min(260, alto - 80) } : { x: izq ? 16 : 404, y: vt + 14, w: 460, h: Math.min(270, alto - 40) };
             var meta = izq ? [cuerpoX + 400 - 300, dy + by - 22] : [cuerpoX + 300, dy + by - 22];
             if (E.globo === 'pensamiento' || E.globo === 'idea') meta = izq ? [cuerpoX + 400 - 270, dy + by - 114] : [cuerpoX + 270, dy + by - 114];
-            out = globo(E, B, meta);
+            out = globo(donde === 'globo' ? Object.assign({}, E, { texto: nombre + ': ' + (E.texto || '') }) : E, B, meta);
+            vx0 = Math.min(vx0, B.x - 16); vx1 = Math.max(vx1, B.x + B.w + 16);
         }
-        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">' + figura + out + '</svg>';
+        // Placa con el nombre, debajo del personaje
+        var placa = '';
+        if (donde === 'placa') {
+            vb += 58;
+            var pw = Math.min(380, anchoTexto(nombre, 26) + 44), pcx = cuerpoX + 200;
+            placa = '<rect x="' + (pcx - pw / 2).toFixed(1) + '" y="' + (vb - 52) + '" width="' + pw.toFixed(1) + '" height="44" rx="22" fill="#fff7ed" stroke="' + TINTA + '" stroke-width="3"/>' +
+                    '<text x="' + pcx + '" y="' + (vb - 21) + '" text-anchor="middle" font-family="' + LETRA + '" font-size="26" font-weight="bold" fill="' + TINTA + '">' + esc(nombre) + '</text>';
+        }
+        var W = vx1 - vx0, H = vb - vt;
+        var atras = E.fondo && E.fondo !== 'no' ? fondo(E.fondo, vx0, vt, W, H) : '';
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vx0 + ' ' + vt + ' ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">' +
+               atras + figura + deco + out + placa + '</svg>';
     }
     function dataURL(s) { return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s); }
     function aPNG(s, escala) {
@@ -563,7 +757,8 @@
     var PALETA = ['#111827', '#3b2416', '#6b3f1d', '#a0522d', '#d4a056', '#f2d16b', '#9ca3af', '#f8fafc', '#1f3a68', '#2563eb', '#0f766e',
                   '#15803d', '#7c3aed', '#be185d', '#dc2626', '#ea580c', '#334155', '#fbcfe8'];
     // Las pestañas: quién, qué hace y, para su personaje, una por cada parte (cada opción con su miniatura)
-    var PESTANAS = [['quien', 'fa-users', 'Personaje'], ['escena', 'fa-comment-dots', 'Pose y globo'], ['cara', 'fa-face-smile', 'Cara'],
+    var PESTANAS = [['quien', 'fa-users', 'Personaje'], ['escena', 'fa-comment-dots', 'Pose y globo'], ['mas', 'fa-wand-magic-sparkles', 'Nombre y fondo'],
+                    ['cara', 'fa-face-smile', 'Cara'],
                     ['cabello', 'fa-scissors', 'Cabello'], ['arriba', 'fa-shirt', 'Arriba'], ['abajo', 'fa-person', 'Abajo'],
                     ['zapatos', 'fa-shoe-prints', 'Zapatos'], ['accesorios', 'fa-glasses', 'Accesorios']];
     var DE_LOOK = ['cara', 'cabello', 'arriba', 'abajo', 'zapatos', 'accesorios'];
@@ -572,12 +767,15 @@
                  cabello: '64 8 272 340', sombrero: '74 14 252 196', ropa: '84 222 232 232', manga: '84 222 232 232',
                  por_dentro: '96 330 208 130', abajo: '92 380 216 132', zapatos: '128 454 144 58', accesorio: '128 226 144 150' };
 
-    function grupoOpciones(nombre, lista, obj, clave) {
-        var conMini = !!ZONA[clave];
+    // Opciones de la escena con miniatura: la cara y el objeto se ven de cerca; el fondo y los adornos, completos
+    var ZONA_ESC = { gesto: function (L) { var y = bocaY(L); return '92 ' + (y - 156) + ' 216 210'; }, objeto: function () { return '24 296 176 160'; } };
+    var COMPLETA = ['fondo', 'adorno'];
+    function grupoOpciones(nombre, lista, obj, clave, alEscoger) {
+        var conMini = !!(ZONA[clave] || ZONA_ESC[clave] || COMPLETA.indexOf(clave) >= 0);
         var g = el('div', { class: 'mmp-ops' + (conMini ? ' mmp-ops-mini' : ''), role: 'group', 'aria-label': nombre });
         lista.forEach(function (o) {
             var b = el('button', { type: 'button', class: conMini ? 'mmp-mini' : 'btn btn-sm btn-outline-secondary', 'data-k': clave, 'data-v': o[0],
-                                   title: o[1], onclick: function () { est[obj][clave] = o[0]; pintar(); } },
+                                   title: o[1], onclick: function () { if (alEscoger) alEscoger(o[0]); else est[obj][clave] = o[0]; pintar(); } },
                        conMini ? [el('img', { alt: '' }), el('span', { text: o[1] })] : null);
             if (!conMini) b.textContent = o[1];
             g.appendChild(b);
@@ -616,7 +814,14 @@
         var quien = el('div', { class: 'mmp-poses mmp-quien', role: 'group', 'aria-label': 'Personaje' });
         (S.quien || []).forEach(function (o) {
             quien.appendChild(el('button', { type: 'button', class: 'mmp-pose', 'data-k': 'quien', 'data-v': o[0], title: o[1],
-                onclick: function () { est.escena.quien = o[0]; pintar(); } }, [el('img', { alt: '' }), el('span', { text: o[1] })]));
+                onclick: function () {
+                    // El nombre sugerido cambia con el personaje, salvo que el docente haya escrito otro
+                    var N = OPC.nombres || {}, actual = est.escena.nombre || '';
+                    var sugerido = !actual || Object.keys(N).some(function (k) { return N[k] === actual; });
+                    est.escena.quien = o[0];
+                    if (sugerido) { est.escena.nombre = N[o[0]] || ''; modal.querySelector('#mmp-nombre').value = est.escena.nombre; }
+                    pintar();
+                } }, [el('img', { alt: '' }), el('span', { text: o[1] })]));
         });
         var poses = el('div', { class: 'mmp-poses', id: 'mmp-poses', role: 'group', 'aria-label': 'Pose' });
         (S.pose || []).forEach(function (o) {
@@ -626,15 +831,34 @@
         var texto = el('textarea', { class: 'form-control form-control-sm', id: 'mmp-texto', rows: 2, maxlength: OPC.max_texto || 160,
                                      placeholder: 'Lo que dice o piensa (ej.: ¿Qué pasaría si…?)' });
         texto.addEventListener('input', function () { est.escena.texto = texto.value; pintar(true); });
+        var nombre = el('input', { type: 'text', class: 'form-control form-control-sm', id: 'mmp-nombre', maxlength: OPC.max_nombre || 30,
+                                   placeholder: 'Ej.: Profe Ana', 'aria-label': 'Nombre del personaje' });
+        nombre.addEventListener('input', function () {
+            est.escena.nombre = nombre.value;
+            if (nombre.value && est.escena.nombre_en === 'no') est.escena.nombre_en = 'placa';   // si escribe un nombre, que se vea
+            pintar(true);
+        });
         var paneles = [
             panel('quien', [el('div', { class: 'small text-muted mb-2', text: '¿No quiere usar su propio personaje? Escoja uno listo: estudiantes, el búho profe, un robot… Su personaje no se borra.' }), quien]),
             panel('escena', [
                 el('div', { class: 'mmp-etq mb-1', text: 'Pose' }), poses,
                 grupoOpciones('Cara', S.gesto || [], 'escena', 'gesto'),
+                grupoOpciones('En la otra mano', S.objeto || [], 'escena', 'objeto'),
                 grupoOpciones('Globo', S.globo || [], 'escena', 'globo'),
                 el('div', { class: 'mmp-fila' }, [el('div', { class: 'mmp-etq', text: 'Texto' }), texto]),
-                grupoOpciones('Lado', S.lado || [], 'escena', 'lado')]),
-            panel('cara', [foto, grupoColor('piel', OPC.pieles || []),
+                grupoOpciones('Lado', S.lado || [], 'escena', 'lado'),
+                grupoOpciones('Mira', S.mira || [], 'escena', 'mira')]),
+            panel('mas', [
+                el('div', { class: 'mmp-fila' }, [el('div', { class: 'mmp-etq', text: 'Nombre' }), nombre]),
+                grupoOpciones('Dónde sale', S.nombre_en || [], 'escena', 'nombre_en'),
+                el('div', { class: 'small text-muted mb-2 d-none', id: 'mmp-nota-carne', text: 'Este personaje no lleva carné: el nombre sale en una placa abajo. Póngale el carné en «Accesorios».' }),
+                grupoOpciones('Fondo', S.fondo || [], 'escena', 'fondo'),
+                grupoOpciones('Adornos', S.adorno || [], 'escena', 'adorno'),
+                grupoOpciones('Encuadre', S.encuadre || [], 'escena', 'encuadre')]),
+            panel('cara', [
+                grupoOpciones('Empezar como', R.genero || [], 'look', 'genero', function (v) { Object.assign(est.look, (OPC.inicio_genero || {})[v] || { genero: v }); }),
+                el('div', { class: 'small text-muted mb-2', text: 'Pone un peinado y una ropa de partida y ajusta la silueta. Después puede cambiar lo que quiera en cada pestaña.' }),
+                foto, grupoColor('piel', OPC.pieles || []),
                 grupoOpciones('Ojos', R.ojos || [], 'look', 'ojos'), grupoColor('c_ojos', ['#5b3a1e', '#2b1a0e', '#1d4ed8', '#15803d', '#6b7280']),
                 grupoOpciones('Cejas', R.cejas || [], 'look', 'cejas'),
                 grupoOpciones('Barba', R.barba || [], 'look', 'barba'),
@@ -694,11 +918,16 @@
         if (est.tab === 'quien') modal.querySelectorAll('[data-k="quien"]').forEach(function (b) {
             mini(b, svg(est.look, { quien: b.getAttribute('data-v'), pose: 'saludar', gesto: 'feliz', globo: 'no' }));
         });
+        var L0 = resolver(est.look, est.escena);
         if (panelVisto) panelVisto.querySelectorAll('.mmp-mini').forEach(function (b) {
-            var k = b.getAttribute('data-k'), cambio = {};
-            cambio[k] = b.getAttribute('data-v');
-            mini(b, recorte(Object.assign({}, est.look, cambio), { pose: 'parado', gesto: est.escena.gesto }, ZONA[k]));
+            var k = b.getAttribute('data-k'), v = b.getAttribute('data-v'), cambio = {};
+            cambio[k] = v;
+            if (COMPLETA.indexOf(k) >= 0) mini(b, svg(est.look, Object.assign({}, est.escena, { globo: 'no', encuadre: 'entero', nombre_en: 'no' }, cambio)));
+            else if (ZONA_ESC[k]) mini(b, recorte(est.look, Object.assign({}, est.escena, { pose: 'parado' }, cambio), ZONA_ESC[k](L0)));
+            else mini(b, recorte(Object.assign({}, est.look, cambio), { pose: 'parado', gesto: est.escena.gesto }, ZONA[k]));
         });
+        var conCarne = !L0.especie && L0.accesorio === 'carnet';
+        modal.querySelector('#mmp-nota-carne').classList.toggle('d-none', est.escena.nombre_en !== 'carne' || conCarne);
         modal.querySelector('#mmp-mejillas').checked = !!est.look.mejillas;
         var conTexto = est.escena.globo !== 'no';
         modal.querySelector('#mmp-texto').closest('.mmp-fila').classList.toggle('d-none', !conTexto);
@@ -775,6 +1004,7 @@
                 escena: Object.assign({}, OPC.escena_defecto, previo.escena || {}),
                 tab: tieneLook ? 'escena' : 'cara' };      // la primera vez empieza por armar su personaje
         modal.querySelector('#mmp-texto').value = est.escena.texto || '';
+        modal.querySelector('#mmp-nombre').value = est.escena.nombre || '';
         modal.querySelector('#mmp-error').textContent = '';
         var fe = modal.querySelector('#mmp-foto-estado'); if (fe) fe.textContent = '';
         pintar();

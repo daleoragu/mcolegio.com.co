@@ -182,6 +182,19 @@ class EnElColegio(ColegioDePrueba):
         self.assertEqual(P.limpiar_escena({'quien': 'buho'})['quien'], 'buho')
         self.assertEqual(P.limpiar_escena({'quien': 'dragon'})['quien'], 'yo')
         self.assertEqual(P.limpiar_escena({'pose': 'parado'})['pose'], 'parado')
+        esc = P.limpiar_escena({'nombre': '  Profe   Ana  ' + 'x' * 40, 'nombre_en': 'carne', 'fondo': 'salon', 'adorno': 'estrellas',
+                                'encuadre': 'cara', 'mira': 'otro', 'objeto': 'globo', 'gesto': 'triste'})
+        self.assertTrue(esc['nombre'].startswith('Profe Ana x'))
+        self.assertEqual(len(esc['nombre']), P.MAX_NOMBRE)
+        self.assertEqual((esc['nombre_en'], esc['fondo'], esc['adorno'], esc['encuadre'], esc['mira'], esc['objeto'], esc['gesto']),
+                         ('carne', 'salon', 'estrellas', 'cara', 'otro', 'globo', 'triste'))
+        malo = P.limpiar_escena({'fondo': 'marte', 'encuadre': 'pies', 'objeto': 'espada'})
+        self.assertEqual((malo['fondo'], malo['encuadre'], malo['objeto'], malo['nombre']), ('no', 'entero', 'no', ''))
+        self.assertEqual(P.limpiar_look({'genero': 'mujer', 'zapatos': 'tacones'})['zapatos'], 'tacones')
+        self.assertEqual(P.limpiar_look({'genero': 'otro'})['genero'], 'hombre')
+        for g, base in P.INICIO_GENERO.items():
+            self.assertEqual(P.limpiar_look(base), dict(P.limpiar_look(base), **base), g)
+        self.assertEqual(set(P.NOMBRES), {k for k, _, v in P.PERSONAJES if v})
         listos = P.opciones()['personajes']
         self.assertNotIn('yo', listos)
         self.assertTrue(listos['nina']['nino'])
