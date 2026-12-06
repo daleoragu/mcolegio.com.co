@@ -58,6 +58,7 @@ MAX_BLOQUES = 300
 MAX_TEXTO = 20000
 MAX_CORTO = 600
 MAX_OPCIONES = 6
+COLUMNAS_OPCIONES = (0, 1, 2, 3, 4, 9)
 MAX_FILAS, MAX_COLUMNAS = 40, 8
 MAX_CELDA = 1500
 
@@ -601,6 +602,9 @@ def _limpiar_pregunta(b, imagenes_validas):
         indices = [i for i, o in enumerate(opciones) if o]
         nuevo = {viejo: k for k, viejo in enumerate(indices)}
         n['opciones'] = [opciones[i] for i in indices]
+        # Columnas de las opciones en la hoja: 0 automático, 1 a 4, o 9 = todas en una fila
+        c = _entero(b.get('columnas_op'), 0, 0, 9)
+        n['columnas_op'] = c if c in COLUMNAS_OPCIONES else 0
         if modo == 'unica':
             c = b.get('correcta')
             n['correcta'] = nuevo.get(c) if isinstance(c, int) else None
@@ -691,11 +695,24 @@ def imagenes_usadas(contenido):
     return salida
 
 
-def disposicion_opciones(opciones, modo):
+def columnas_opciones(opciones, columnas):
+    """Cuántas columnas pidió el docente para las opciones (0 = que lo decida la hoja)."""
+    if not opciones or not columnas:
+        return 0
+    return len(opciones) if columnas == 9 else min(columnas, len(opciones))
+
+
+def disposicion_opciones(opciones, modo, columnas=0):
     """Cómo van las opciones de una pregunta: 'fila' (todas en una línea), 'dos' (dos por dos) o
-    'lista' (una debajo de otra). Es lo que más espacio ahorra en un cuadernillo."""
+    'lista' (una debajo de otra). Es lo que más espacio ahorra en un cuadernillo.
+    Si el docente escogió las columnas, manda lo suyo: 'cols' (y columnas_opciones dice cuántas)."""
     if not opciones:
         return 'lista'
+    n = columnas_opciones(opciones, columnas)
+    if n == 1:
+        return 'lista'
+    if n > 1:
+        return 'cols'
     larga = max(len(o) for o in opciones)
     if modo == 'normal':
         return 'fila' if larga <= 8 else 'lista'

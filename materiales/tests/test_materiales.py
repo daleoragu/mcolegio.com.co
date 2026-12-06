@@ -56,6 +56,18 @@ class Bloques(SimpleTestCase):
         self.assertEqual(B.disposicion_opciones(['Porque hacía mucho sol en la mañana'] * 4, 'compacto'), 'dos')
         self.assertEqual(B.disposicion_opciones(['x' * 80] * 4, 'maximo'), 'lista')
 
+    def test_opciones_en_las_columnas_que_escoja_el_docente(self):
+        ops = ['Que hay que prepararse a tiempo'] * 4
+        self.assertEqual(B.disposicion_opciones(ops, 'normal', 2), 'cols')
+        self.assertEqual(B.columnas_opciones(ops, 2), 2)
+        self.assertEqual(B.columnas_opciones(ops, 9), 4)        # una columna por opción
+        self.assertEqual(B.columnas_opciones(['a', 'b'], 4), 2)  # no más columnas que opciones
+        self.assertEqual(B.disposicion_opciones(['3', '2'], 'normal', 1), 'lista')
+        self.assertEqual(B.disposicion_opciones(['3', '2'], 'normal', 0), 'fila')
+        limpio = B.limpiar({'bloques': [{'id': 'p', 'tipo': 'pregunta', 'modo': 'unica', 'opciones': ['a', 'b'], 'columnas_op': 7},
+                                        {'id': 'q', 'tipo': 'pregunta', 'modo': 'unica', 'opciones': ['a', 'b'], 'columnas_op': 9}]}, set())
+        self.assertEqual([b['columnas_op'] for b in limpio['bloques']], [0, 9])
+
 
 @override_settings(MEDIA_ROOT=MEDIA)
 class EnElColegio(ColegioDePrueba):
@@ -176,6 +188,21 @@ class EnElColegio(ColegioDePrueba):
         self.assertIn('<wp:align>right</wp:align>', xml)
         self.assertEqual(xml.count('w:clear="all"'), 1)
         self.assertLess(xml.index('Texto al lado derecho'), xml.index('w:clear="all"'))
+        self.assertEqual(self.profe.get(f'/materiales/{doc.pk}/pdf/?descargar=1').status_code, 200)
+
+    def test_opciones_en_columnas_en_word_y_pdf(self):
+        import io as _io
+        import zipfile
+        doc = self.crear(tipo='libre')
+        bloques = [{'id': 'p', 'tipo': 'pregunta', 'modo': 'unica', 'enunciado': '¿Cuál?', 'columnas_op': 3,
+                    'opciones': ['Primera opción', 'Segunda opción', 'Tercera opción'], 'correcta': 0}]
+        self.profe.post(f'/materiales/{doc.pk}/guardar/', json.dumps({'titulo': 'Columnas', 'version': doc.version,
+                        'contenido': {'bloques': bloques, 'opciones': doc.contenido['opciones']}}), content_type='application/json')
+        doc.refresh_from_db()
+        self.assertEqual(doc.contenido['bloques'][0]['columnas_op'], 3)
+        xml = zipfile.ZipFile(_io.BytesIO(self.profe.get(f'/materiales/{doc.pk}/word/').content)).read('word/document.xml').decode()
+        tabla = [t for t in xml.split('<w:tbl>') if 'Tercera opción' in t][0].split('</w:tbl>')[0]
+        self.assertEqual(tabla.count('<w:tc>'), 3)            # una tabla de una fila y tres celdas, una por opción
         self.assertEqual(self.profe.get(f'/materiales/{doc.pk}/pdf/?descargar=1').status_code, 200)
 
     def test_crear_guardar_imagen_y_exportar(self):

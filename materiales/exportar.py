@@ -151,13 +151,28 @@ def _css(texto):
     return re.sub(r'["\\<>\n\r{}]', '', str(texto or ''))
 
 
+def _opciones_en_columnas(w, textos, n):
+    """Opciones en una tabla sin bordes de n columnas (Word no tiene «inline-block»)."""
+    from docx.shared import Pt
+    filas = -(-len(textos) // n)
+    t = w.add_table(rows=filas, cols=n)
+    for i, x in enumerate(textos):
+        celda = t.cell(i // n, i % n)
+        celda.text = x
+        for p in celda.paragraphs:
+            p.paragraph_format.space_after = Pt(1)
+    return t
+
+
 def _preparar_pregunta(b, modo):
     """Lo que necesita la plantilla para imprimir cada tipo de pregunta."""
     from . import calificar as C
     m = b['modo']
     b['correcta_texto'] = C.respuesta_correcta_texto(b)
     if m in ('unica', 'varias'):
-        b['disposicion'] = B.disposicion_opciones(b['opciones'], modo)
+        b['disposicion'] = B.disposicion_opciones(b['opciones'], modo, b.get('columnas_op') or 0)
+        b['n_cols'] = B.columnas_opciones(b['opciones'], b.get('columnas_op') or 0)
+        b['ancho_op'] = f'{100 / b["n_cols"] - 1.5:.2f}%' if b['n_cols'] > 1 else ''
         correctas = {b.get('correcta')} if m == 'unica' else set(b.get('correctas') or [])
         b['letras'] = [(l, o, i in correctas) for i, (l, o) in enumerate(zip('ABCDEF', b['opciones']))]
     elif m == 'completar':
@@ -580,6 +595,8 @@ def _pregunta_docx(w, b, ctx, rutas, util, Cm, RGBColor):
         elif b['disposicion'] == 'dos':
             for k in range(0, len(textos), 2):
                 _parrafo(w, '\t'.join(textos[k:k + 2]))
+        elif b['disposicion'] == 'cols':
+            _opciones_en_columnas(w, textos, b['n_cols'])
         else:
             for x in textos:
                 _parrafo(w, x).paragraph_format.left_indent = Cm(0.6)

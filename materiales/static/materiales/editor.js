@@ -312,8 +312,19 @@
         return fila;
     }
 
+    // Cómo se reparten las opciones en la hoja: 0 = automático, 1 a 4 columnas, 9 = todas en una fila
+    var COLS_OP = [[0, 'Automático'], [1, 'Una debajo de otra'], [2, '2 columnas'], [3, '3 columnas'], [4, '4 columnas'], [9, 'Todas en una fila']];
+    function colsOp(b) { var c = +b.columnas_op || 0; return c === 9 ? Math.max(1, (b.opciones || []).length) : c; }
     function opcionesUI(b, varias) {
         var caja3 = el('div');
+        var rejilla = el('div', { class: 'mm-ops-rejilla' });
+        function ponerRejilla() {
+            var n = colsOp(b);
+            rejilla.style.gridTemplateColumns = n > 1 ? 'repeat(' + n + ', minmax(0, 1fr))' : '';
+            rejilla.classList.toggle('en-columnas', n > 1);
+        }
+        ponerRejilla();
+        caja3.appendChild(rejilla);
         var letras = 'ABCDEF';
         b.opciones = b.opciones || [];
         if (varias) b.correctas = b.correctas || [];
@@ -330,7 +341,9 @@
             var vistaOp = el('div');
             function verOp(v) { vistaOp.innerHTML = ''; if ((v || '').indexOf('\\(') >= 0) vistaOp.appendChild(EQ.vista(v)); }
             verOp(op);
-            caja3.appendChild(el('div', { class: 'mm-op' }, [marca, el('b', { text: letras[i] + '.' }),
+            var celdaOp = el('div', { class: 'mm-op-celda' });
+            rejilla.appendChild(celdaOp);
+            celdaOp.appendChild(el('div', { class: 'mm-op' }, [marca, el('b', { text: letras[i] + '.' }),
                 campo(op, 'Opción ' + letras[i], function (v) { b.opciones[i] = v; verOp(v); }, ''),
                 el('button', { type: 'button', class: 'btn btn-sm btn-link text-danger py-0', title: 'Quitar opción', html: '&times;',
                     onclick: function () {
@@ -339,12 +352,16 @@
                         else if (b.correcta === i) b.correcta = null; else if (b.correcta > i) b.correcta--;
                         cambio(); pintar();
                     } })]));
-            caja3.appendChild(vistaOp);
+            celdaOp.appendChild(vistaOp);
         });
+        var selCols = el('select', { class: 'form-select form-select-sm mm-ops-cols', title: 'Cómo se reparten las opciones en la hoja', 'aria-label': 'Columnas de las opciones' });
+        COLS_OP.forEach(function (c) { var o = el('option', { value: String(c[0]), text: c[1] }); if ((+b.columnas_op || 0) === c[0]) o.selected = true; selCols.appendChild(o); });
+        selCols.addEventListener('change', function () { b.columnas_op = +selCols.value; ponerRejilla(); cambio(); });
         caja3.appendChild(el('div', { class: 'd-flex gap-2 small' }, [
             b.opciones.length < 6 ? el('button', { type: 'button', class: 'btn btn-sm btn-link py-0', text: '+ opción',
                 onclick: function () { b.opciones.push(''); cambio(); pintar(); } }) : null,
-            el('span', { class: 'text-muted align-self-center', text: varias ? 'marque todas las correctas' : 'marque la correcta' })]));
+            el('span', { class: 'text-muted align-self-center', text: varias ? 'marque todas las correctas' : 'marque la correcta' }),
+            el('span', { class: 'ms-auto d-flex align-items-center gap-1' }, [el('i', { class: 'fas fa-table-columns text-muted', title: 'Columnas' }), selCols])]));
         return caja3;
     }
 
