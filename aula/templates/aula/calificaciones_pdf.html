@@ -14,12 +14,12 @@
   .enc-docente .arriba { text-align: center; }
   h1 { font-size: 12pt; text-align: center; margin: 4px 0 1px; }
   .datos { text-align: center; color: #444; font-size: 8pt; margin-bottom: 5px; }
-  table.pl { width: 100%; border-collapse: collapse; }
+  table.pl { width: 100%; border-collapse: collapse; table-layout: fixed; }
   table.pl th, table.pl td { border: 0.6pt solid #9aa6bb; padding: 2px 3px; text-align: center; }
   table.pl th { background: #1f3a68; color: #fff; font-size: 7.5pt; }
   table.pl th.grupo { background: #e9edf3; color: #1f3a68; }
   table.pl th.totales, table.pl .prom { background: #fff4d6; color: #111; font-weight: bold; }
-  table.pl td.nombre { text-align: left; white-space: nowrap; }
+  table.pl td.nombre { text-align: left; white-space: nowrap; overflow: hidden; }
   table.pl .peso td { color: #5b6474; font-style: italic; font-size: 7pt; }
   table.pl td.def { font-weight: bold; }
   tr { page-break-inside: avoid; }
@@ -27,6 +27,13 @@
   table.pl td.pierde { color: #b42318; font-weight: bold; }
   .conv { margin-top: 6px; font-size: 7.5pt; line-height: 1.5; page-break-inside: avoid; }
   .conv span { display: inline-block; margin-right: 12px; }
+  .conv b.cod { color: #fff; border-radius: 3px; padding: 0 4px; }
+  table.pl .izq { border-left: 1.8pt solid #374151; }
+  table.pl .der { border-right: 1.8pt solid #374151; }
+  table.pl tr.nodos th { color: #111; font-size: 7pt; }
+  /* Los totales en vertical (WeasyPrint no tiene writing-mode: se rota la caja). */
+  table.pl th.vert { height: 26mm; padding: 0; vertical-align: middle; overflow: hidden; }
+  table.pl th.vert div { width: 25mm; margin-left: -8mm; transform: rotate(-90deg); text-align: center; white-space: nowrap; overflow: hidden; }
 </style></head>
 <body>
 {% if pie_lineas %}<div class="pie-doc">{% for l in pie_lineas %}<div>{{ l }}</div>{% endfor %}</div>{% endif %}
@@ -34,20 +41,22 @@
 <h1>Planilla de calificaciones · {{ aula.titulo }}</h1>
 <div class="datos">{{ aula.subtitulo }} · Docente: {{ docente }} · Nota mínima para aprobar: <b>{{ aprobacion|floatformat:"-2" }}</b> (en rojo lo que no la alcanza) · {{ hoy|date:"j \d\e F \d\e Y"|lower }}{% if componentes %} · {% for c in componentes %}{{ c.nombre }} {{ c.pct }} %{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}</div>
 <table class="pl">
+  <colgroup><col style="width:8mm"><col style="width:52mm">{% for t, x in orden %}<col{% if t == 'prom' and estilo == 'final' %} style="width:9mm"{% endif %}>{% endfor %}<col style="width:16mm"><col style="width:20mm"></colgroup>
   <thead>
-    {% if grupos %}<tr><th class="grupo" colspan="2"></th>{% for g in grupos %}<th class="grupo{% if g.totales %} totales{% endif %}" colspan="{{ g.span }}">{{ g.nombre }}{% if g.porcentaje is not None %} ({{ g.pct }} %){% endif %}</th>{% endfor %}<th class="grupo" colspan="2"></th></tr>{% endif %}
-    <tr><th>N.º</th><th>Estudiante</th>{% for t, x in orden %}<th{% if t == 'prom' %} class="totales"{% endif %}>{% if t == 'col' %}{{ x.corto }}{% else %}Prom. {{ x.nombre }}{% endif %}</th>{% endfor %}<th>Definitiva</th><th>Desempeño</th></tr>
-    <tr class="peso"><td></td><td style="text-align:right">Peso</td>{% for t, x in orden %}<td>{% if t == 'col' %}{{ x.porcentaje }} %{% else %}{{ x.pct }} %{% endif %}</td>{% endfor %}<td></td><td></td></tr>
+    {% if grupos %}<tr><th class="grupo" colspan="2"></th>{% for g in grupos %}<th class="grupo izq der{% if g.totales %} totales{% endif %}" colspan="{{ g.span }}"{% if g.color %} style="background:#{{ g.color }};color:#fff"{% endif %}>{{ g.nombre }}{% if g.porcentaje is not None %} ({{ g.pct }} %){% endif %}</th>{% endfor %}<th class="grupo" colspan="2"></th></tr>{% endif %}
+    {% if fila_nodos %}<tr class="nodos"><th class="grupo" colspan="2">Nodos</th>{% for n in fila_nodos %}<th colspan="{{ n.span }}" style="background:#{{ n.tinte }}">{{ n.texto }}</th>{% endfor %}<th class="grupo" colspan="2"></th></tr>{% endif %}
+    <tr><th>N.º</th><th>Estudiante</th>{% for t, x in orden %}{% if t == 'col' %}<th class="{% if x.est.izq %}izq {% endif %}{% if x.est.der %}der{% endif %}"{% if x.est.claro %} style="background:#{{ x.est.claro }};color:#111"{% endif %}>{{ x.corto }}</th>{% else %}<th class="totales{% if x.est_prom.izq %} izq{% endif %}{% if x.est_prom.der %} der{% endif %}{% if estilo == 'final' %} vert{% endif %}" style="background:#{{ x.color }};color:#fff">{% if estilo == 'final' %}<div>{{ x.nombre }}</div>{% else %}Prom. {{ x.nombre }}{% endif %}</th>{% endif %}{% endfor %}<th>Definitiva</th><th>Desempeño</th></tr>
+    <tr class="peso"><td></td><td style="text-align:right">Peso</td>{% for t, x in orden %}{% if t == 'col' %}<td class="{% if x.est.izq %}izq {% endif %}{% if x.est.der %}der{% endif %}">{{ x.porcentaje }} %</td>{% else %}<td class="{% if x.est_prom.izq %}izq {% endif %}{% if x.est_prom.der %}der{% endif %}">{{ x.pct }} %</td>{% endif %}{% endfor %}<td></td><td></td></tr>
   </thead>
   <tbody>
   {% for f in filas %}<tr><td>{{ forloop.counter }}</td><td class="nombre">{{ f.nombre }}</td>
-    {% for v in f.vista %}<td class="{% if v.tipo == 'prom' %}prom{% endif %}{% if v.pierde %} pierde{% endif %}">{% if v.n is not None %}{{ v.n|floatformat:1 }}{% endif %}</td>{% endfor %}
+    {% for v in f.vista %}<td class="{% if v.tipo == 'prom' %}prom{% endif %}{% if v.pierde %} pierde{% endif %}{% if v.est.izq %} izq{% endif %}{% if v.est.der %} der{% endif %}"{% if v.est.tinte %} style="background:#{{ v.est.tinte }}"{% endif %}>{% if v.n is not None %}{{ v.n|floatformat:1 }}{% endif %}</td>{% endfor %}
     <td class="def{% if f.pierde %} pierde{% endif %}">{% if f.promedio is not None %}{{ f.promedio|floatformat:1 }}{% endif %}</td><td>{{ f.desempeno }}</td></tr>
   {% endfor %}
   </tbody>
 </table>
 {% if convenciones %}
 <div class="conv"><b>Convenciones:</b>
-  {% for x in convenciones %}<span><b>{{ x.corto }}</b>: {{ x.titulo }} <i>({{ x.tipo|lower }}{% if x.componente %} · {{ x.componente }}{% endif %})</i></span>{% endfor %}
+  {% for x in convenciones %}<span><b class="cod" style="background:#{{ x.color }}">{{ x.corto }}</b> {{ x.titulo }} <i>({{ x.tipo|lower }}{% if x.componente %} · {{ x.componente }}{% if x.nodo %} › {{ x.nodo }}{% endif %}{% endif %})</i></span>{% endfor %}
 </div>{% endif %}
 </body></html>

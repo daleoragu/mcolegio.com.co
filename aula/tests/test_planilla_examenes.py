@@ -261,3 +261,68 @@ class PlanillaConComponentes(ColegioDePrueba):
         profe.post(url, {'accion': 'componentes'})
         aula.refresh_from_db()
         self.assertEqual(logica.componentes_salon(aula), [])
+
+
+class PlanillaIndividualConNodosYColores(ColegioDePrueba):
+
+    def test_nodos_colores_y_vertical(self):
+        import json
+        cuenta, grupo, luis, sara, profe, aula = salon()
+        url = f'/aula/{aula.pk}/calificaciones/'
+        for t in ('Taller', 'Quiz', 'Exposición', 'Actitud'):
+            profe.post(url, {'accion': 'agregar', 'titulo': t})
+        taller, quiz, expo, actitud = (ColumnaManual.objects.get(titulo=t) for t in ('Taller', 'Quiz', 'Exposición', 'Actitud'))
+        # Saber 80 % = Tareas 50 % + Evaluaciones 30 %; Ser 20 % sin nodos
+        nodos = json.dumps([{'nombre': 'Tareas', 'porcentaje': '50'}, {'nombre': 'Evaluaciones', 'porcentaje': '30'}])
+        r = profe.post(url, {'accion': 'componentes', 'comp_id': ['', ''], 'comp_nombre': ['Saber', 'Ser'],
+                             'comp_pct': ['80', '20'], 'comp_nodos': [nodos, '[]']}, follow=True)
+        aula.refresh_from_db()
+        comps = logica.componentes_salon(aula)
+        self.assertEqual([n['nombre'] for n in comps[0]['nodos']], ['Tareas', 'Evaluaciones'])
+        self.assertNotEqual(comps[0]['color'], comps[1]['color'])
+        c1, c2 = comps[0]['id'], comps[1]['id']
+        profe.post(url, {'accion': 'guardar',
+                         f'comp-manual:{taller.pk}': f'{c1}|Tareas', f'comp-manual:{expo.pk}': f'{c1}|Tareas',
+                         f'comp-manual:{quiz.pk}': f'{c1}|Evaluaciones', f'comp-manual:{actitud.pk}': c2,
+                         f'n-{taller.pk}-i{luis.pk}': '5', f'n-{expo.pk}-i{luis.pk}': '3',
+                         f'n-{quiz.pk}-i{luis.pk}': '2', f'n-{actitud.pk}-i{luis.pk}': '5'})
+        aula.refresh_from_db()
+        datos = logica.tabla_calificaciones(aula)
+        luis_f = next(f for f in datos['filas'] if f['nombre'] == 'Pérez Luis')
+        # Saber = (4×50 + 2×30) / 80 = 3,25 → 3,3 ; definitiva = 3,25×80 % + 5×20 % ≈ 3,6
+        self.assertEqual(luis_f['comp_proms'][0], Decimal('3.3'))
+        self.assertEqual(luis_f['promedio'], Decimal('3.6'))
+        self.assertEqual([n['texto'] for n in datos['fila_nodos'] if n['texto']], ['Tareas (50 %)', 'Evaluaciones (30 %)'])
+        self.assertTrue(datos['orden'][0][1]['est']['izq'])
+        r = profe.get(url)
+        self.assertContains(r, 'Saber › Evaluaciones')
+        self.assertContains(r, f"background:#{comps[0]['color']}")
+        # Nodos que no suman lo del componente: aviso y no se guardan
+        malos = json.dumps([{'nombre': 'A', 'porcentaje': '10'}, {'nombre': 'B', 'porcentaje': '10'}])
+        r = profe.post(url, {'accion': 'componentes', 'comp_id': [c1, c2], 'comp_nombre': ['Saber', 'Ser'],
+                             'comp_pct': ['80', '20'], 'comp_nodos': [malos, '[]']}, follow=True)
+        self.assertContains(r, 'suman 20')
+        aula.refresh_from_db()
+        self.assertEqual(logica.componentes_salon(aula)[0]['nodos'], [])
+        # Vuelve con nodos y estilo «final»: Excel con color, nodos y totales en vertical; PDF con nombres en vertical
+        profe.post(url, {'accion': 'componentes', 'comp_id': [c1, c2], 'comp_nombre': ['Saber', 'Ser'],
+                         'comp_pct': ['80', '20'], 'comp_nodos': [nodos, '[]'], 'estilo': 'final'})
+        r = profe.get(url + '?formato=excel')
+        wb = openpyxl.load_workbook(io.BytesIO(r.content))
+        ws = wb['Planilla']
+        valores = [c.value for fila in ws.iter_rows() for c in fila]
+        self.assertIn('Tareas (50 %)', valores)
+        prom = next(c for fila in ws.iter_rows() for c in fila if c.value == 'Prom. Saber')
+        self.assertEqual(prom.alignment.text_rotation, 90)
+        n1 = next(c for fila in ws.iter_rows() for c in fila if c.value == 'N1')
+        self.assertNotEqual(n1.fill.start_color.rgb[-6:], '1F3A68')
+        self.assertEqual(n1.border.left.style, 'medium')
+        self.assertIn('Nodo', [c.value for c in wb['Convenciones'][1]])
+        r = profe.get(url)
+        self.assertContains(r, 'au-vert')
+        self.assertTrue(profe.get(url + '?formato=pdf').content.startswith(b'%PDF'))
+        # El Excel se vuelve a importar igual
+        from aula import importar
+        filas, _ = importar.leer_archivo(archivo=io.BytesIO(profe.get(url + '?formato=excel').content))
+        titulos = [c['titulo'] for c in importar.analizar(filas, Decimal(5))['columnas']]
+        self.assertIn('Quiz', titulos)

@@ -23,7 +23,9 @@
     .notas td.nombre { text-align: left; white-space: nowrap; overflow: hidden; }
     .notas td.prom { font-weight: bold; }
     .notas td.final { font-weight: bold; background: #e8edf5; }
-    .notas thead th.pnombre { font-size: 6.5pt; }
+    .notas thead th.pnombre { font-size: 7pt; height: 23mm; padding: 0; vertical-align: middle; overflow: hidden; }
+    /* El nombre del componente en vertical (WeasyPrint no tiene writing-mode: se rota la caja). */
+    .notas thead th.pnombre div { width: 22mm; margin-left: -7mm; transform: rotate(-90deg); text-align: center; white-space: nowrap; overflow: hidden; }
     .bajo { color: #b42318; font-weight: bold; }
     .firmas { margin-top: 26px; width: 100%; }
     .firmas td { width: 50%; padding-top: 30px; text-align: center; font-size: 8.5pt; }
@@ -48,7 +50,7 @@
     <table class="notas">
         <colgroup><col style="width:20px"><col style="width:210px">
             {% for c in p.componentes %}{% for n in c.columnas %}<col>{% endfor %}{% if estilo != 'final' %}<col style="width:32px">{% endif %}{% endfor %}
-            {% if estilo == 'final' %}{% for c in p.componentes %}<col style="width:44px">{% endfor %}{% endif %}
+            {% if estilo == 'final' %}{% for c in p.componentes %}<col style="width:30px">{% endfor %}{% endif %}
             <col style="width:34px"><col style="width:62px"><col style="width:32px"></colgroup>
         <thead>
             {% with filas_enc=p.hay_nodos|yesno:"3,2" %}
@@ -64,7 +66,7 @@
             {% endwith %}
             <tr class="codigos">
                 {% for c in p.componentes %}{% for n in c.codigos %}<th class="{% if forloop.first %}izq{% endif %}{% if estilo == 'final' and forloop.last %} der{% endif %}" style="background:{{ c.claro }}">{{ n }}</th>{% endfor %}{% if estilo != 'final' and not c.nodos %}<th class="comp der" style="background:{{ c.color }};color:#fff">Def</th>{% endif %}{% endfor %}
-                {% if estilo == 'final' %}{% for c in p.componentes %}<th class="comp pnombre{% if forloop.first %} izq{% endif %}{% if forloop.last %} der{% endif %}" style="background:{{ c.color }};color:#fff">{{ c.nombre }}</th>{% endfor %}{% endif %}
+                {% if estilo == 'final' %}{% for c in p.componentes %}<th class="comp pnombre{% if forloop.first %} izq{% endif %}{% if forloop.last %} der{% endif %}" style="background:{{ c.color }};color:#fff"><div>{{ c.nombre }}</div></th>{% endfor %}{% endif %}
             </tr>
         </thead>
         <tbody>

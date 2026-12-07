@@ -373,6 +373,8 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
         cab_def.fill = _relleno(color)
         cab_def.font = Font(name=FUENTE, bold=True, color='FFFFFF', size=9 if al_final else 10)
         if al_final:
+            # El nombre del componente en vertical: cabe completo sin ensanchar la columna.
+            cab_def.alignment = Alignment(horizontal='center', vertical='center', text_rotation=90, wrap_text=False)
             largo = max(largo, len(datos['nombre']))
         if hay_nodos and not al_final and datos.get('nodos'):
             # Con nodos, el «Def» del componente baja desde la fila de los nodos.
@@ -396,8 +398,8 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
     ws.row_dimensions[3].height = 30
     if hay_nodos:
         ws.row_dimensions[4].height = 30
-    # En la fila de títulos solo van N1, N2… (y con los «Def» al final, el nombre de cada componente).
-    ws.row_dimensions[fn].height = 30 if al_final and largo > 7 else 20
+    # En la fila de títulos solo van N1, N2… (y con los «Def» al final, el nombre de cada componente, en vertical).
+    ws.row_dimensions[fn].height = min(140, max(30, largo * 6.2 + 8)) if al_final else 20
 
     # --- Datos ---------------------------------------------------------------
     letras_final = []
@@ -603,7 +605,7 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
                     anchos[c] += falta / len(cols)
         for c, ancho in anchos.items():
             ws.column_dimensions[L(c)].width = round(ancho, 1)
-        ws.column_dimensions[L(cdef)].width = max(6.6, len(datos['nombre']) * 1.15 + 1) if al_final else round(ancho_def, 1)
+        ws.column_dimensions[L(cdef)].width = 6.6 if al_final else round(ancho_def, 1)
     ws.column_dimensions[L(c_final)].width = 7.4
     ws.column_dimensions[L(c_desemp)].width = 12
     ws.column_dimensions[L(c_fallas)].width = 7
