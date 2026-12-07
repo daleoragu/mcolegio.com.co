@@ -5,12 +5,15 @@ Diseño (basado en la planilla que usaba el docente):
   fila 1   escudo + nombre del colegio, en el color del colegio
   fila 2   docente · asignatura · curso · periodo
   fila 3   N. | Estudiante | COMPONENTE (peso %) … | Final | Desempeño | Fallas
-  fila 4   nombre de cada nota (se puede cambiar) | Def
+  fila 4   N1, N2, … (una por nota) | Def
   fila 5+  un estudiante por fila
+  abajo    Convenciones: N1 = nombre de la nota (se puede cambiar ahí)
+
+Cada componente va con su propio color y una línea gruesa a cada lado.
 
 Si algún componente está partido en nodos (Tareas 40 % + Evaluaciones 30 %),
 se agrega una fila: la 4 lleva el nombre de cada nodo con su porcentaje sobre
-sus columnas, la 5 el nombre de cada nota y los estudiantes empiezan en la 6.
+sus columnas, la 5 los N1, N2… y los estudiantes empiezan en la 6.
 La «Def» de ese componente promedia cada nodo y lo pondera, como en línea.
 
 La definitiva de cada componente, la final y el desempeño son fórmulas que
@@ -48,6 +51,9 @@ FUENTE = 'Arial'
 
 # Colores por puesto en la escala, de la más baja a la más alta: los mismos
 # tonos que usa la planilla en línea (rojo, amarillo, verde, azul).
+# Un color por componente (encabezado, su «Def» y un tinte suave en sus notas), para
+# distinguirlos de un vistazo. Lo usan el Excel y el PDF.
+COLORES_COMPONENTE = ['2F6DB5', '2E8B57', 'C2611F', '7B4FA0', '1F8A8A', 'B03A48', '8A6D1F', '4B5563']
 TONOS_ESCALA = [('F8D7DA', '842029'), ('FFF3CD', '664D03'), ('D1E7DD', '0F5132'), ('CFE2FF', '084298')]
 ESCALA_POR_DEFECTO = [(Decimal('1.0'), Decimal('2.9'), 'BAJO'), (Decimal('3.0'), Decimal('3.9'), 'BÁSICO'),
                       (Decimal('4.0'), Decimal('4.5'), 'ALTO'), (Decimal('4.6'), Decimal('5.0'), 'SUPERIOR')]
@@ -76,6 +82,19 @@ def _tono(k, total):
     if total <= 1:
         return TONOS_ESCALA[-1]
     return TONOS_ESCALA[round(k * (len(TONOS_ESCALA) - 1) / (total - 1))]
+
+
+def color_componente(k):
+    return COLORES_COMPONENTE[k % len(COLORES_COMPONENTE)]
+
+
+def codigos_de_notas(plan):
+    """{código del componente: ['N1', 'N2', …]}: numeradas de corrido, como en la convención de abajo."""
+    codigos, n = {}, 1
+    for codigo, datos in plan.items():
+        codigos[codigo] = [f'N{n + k}' for k in range(len(datos['columnas']))]
+        n += len(datos['columnas'])
+    return codigos
 
 
 def _relleno(color):
@@ -253,8 +272,6 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
     centro = Alignment(horizontal='center', vertical='center', wrap_text=True)
     cabecera = Font(name=FUENTE, bold=True, color=texto_primario, size=10)
     relleno_cab = _relleno(primario)
-    relleno_def = _relleno(_mezclar(primario, 0.85))
-    relleno_nodo = _relleno(_mezclar(primario, 0.72))      # los nodos, más claros que su componente
     relleno_final = _relleno(_mezclar(primario, 0.72))
     desbloqueada = Protection(locked=False)
 
@@ -274,6 +291,8 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
     c_final, c_desemp, c_fallas, c_id = col, col + 1, col + 2, col + 3
     ultima = c_fallas
     L = get_column_letter
+    color_de = {codigo: color_componente(k) for k, codigo in enumerate(plan)}
+    codigos = codigos_de_notas(plan)
 
     n_est = len(estudiantes)
     fila_fin = fd + max(n_est, 1) - 1
@@ -315,10 +334,15 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
     for codigo, datos in plan.items():
         ini, fin, cdef = mapa[codigo]
         peso = format(Decimal(datos['peso']).normalize(), 'f')
+        color = color_de[codigo]
         titulo(3, ini, f"{datos['nombre']} ({peso}%)")
         hasta = fin if al_final else cdef
         for c in range(ini + 1, hasta + 1):
             titulo(3, c, None)
+        for c in range(ini, hasta + 1):
+            for fila_t in range(3, fn):
+                ws.cell(fila_t, c).fill = _relleno(color)
+                ws.cell(fila_t, c).font = Font(name=FUENTE, bold=True, color='FFFFFF', size=10)
         if hasta > ini:
             ws.merge_cells(start_row=3, start_column=ini, end_row=3, end_column=hasta)
         if hay_nodos:
@@ -329,7 +353,7 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
             if tramos:
                 for nombre_nodo, peso_nodo, k1, k2 in tramos:
                     for c in range(ini + k1, ini + k2 + 1):
-                        ws.cell(4, c).fill = relleno_nodo
+                        ws.cell(4, c).fill = _relleno(_mezclar(color, 0.6))
                         ws.cell(4, c).font = Font(name=FUENTE, bold=True, color='1F2937', size=9)
                     ws.cell(4, ini + k1).value = f"{nombre_nodo} ({format(Decimal(peso_nodo).normalize(), 'f')}%)"
                     ws.cell(4, ini + k1).alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
@@ -340,16 +364,22 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
                 if hasta > ini:
                     ws.unmerge_cells(start_row=3, start_column=ini, end_row=3, end_column=hasta)
                 ws.merge_cells(start_row=3, start_column=ini, end_row=4, end_column=hasta)
-        for k, nombre_nota in enumerate(datos['columnas']):
-            celda = titulo(fn, ini + k, nombre_nota)
-            celda.alignment = Alignment(horizontal='center', vertical='bottom', text_rotation=90, wrap_text=True)
-            celda.protection = desbloqueada      # el docente puede renombrar la nota
-            largo = max(largo, len(nombre_nota))
-        titulo(fn, cdef, f"Def {datos['nombre'][:8]}" if al_final else 'Def')
+        # N1, N2…: el nombre de cada nota va abajo, en Convenciones (ahí se puede cambiar).
+        for k in range(len(datos['columnas'])):
+            celda = titulo(fn, ini + k, codigos[codigo][k])
+            celda.fill = _relleno(_mezclar(color, 0.55))
+            celda.font = Font(name=FUENTE, bold=True, color='1F2937', size=9)
+        cab_def = titulo(fn, cdef, datos['nombre'] if al_final else 'Def')
+        cab_def.fill = _relleno(color)
+        cab_def.font = Font(name=FUENTE, bold=True, color='FFFFFF', size=9 if al_final else 10)
+        if al_final:
+            largo = max(largo, len(datos['nombre']))
         if hay_nodos and not al_final and datos.get('nodos'):
             # Con nodos, el «Def» del componente baja desde la fila de los nodos.
             ws.cell(fn, cdef).value = None
-            titulo(4, cdef, 'Def').alignment = Alignment(horizontal='center', vertical='bottom')
+            d4 = titulo(4, cdef, 'Def')
+            d4.alignment = Alignment(horizontal='center', vertical='center')
+            d4.fill, d4.font = _relleno(color), Font(name=FUENTE, bold=True, color='FFFFFF', size=10)
             ws.merge_cells(start_row=4, start_column=cdef, end_row=fn, end_column=cdef)
     if al_final and plan:
         primera_def = min(m[2] for m in mapa.values())
@@ -361,13 +391,13 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
             ws.merge_cells(start_row=3, start_column=primera_def, end_row=3, end_column=ultima_def)
         for codigo in plan:
             if hay_nodos:
-                titulo(4, mapa[codigo][2], None)
-            ws.cell(fn, mapa[codigo][2]).alignment = Alignment(horizontal='center', vertical='bottom', text_rotation=90,
-                                                              wrap_text=True)
-    ws.row_dimensions[3].height = 22
+                t4 = titulo(4, mapa[codigo][2], None)
+                t4.fill = _relleno(color_de[codigo])
+    ws.row_dimensions[3].height = 30
     if hay_nodos:
         ws.row_dimensions[4].height = 30
-    ws.row_dimensions[fn].height = max(36, min(120, largo * 6.2))
+    # En la fila de títulos solo van N1, N2… (y con los «Def» al final, el nombre de cada componente).
+    ws.row_dimensions[fn].height = 30 if al_final and largo > 7 else 20
 
     # --- Datos ---------------------------------------------------------------
     letras_final = []
@@ -375,7 +405,7 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
         f = fd + i
         ws.cell(f, 1, i + 1).alignment = Alignment(horizontal='center')
         nombre_est = f'{est.user.last_name} {est.user.first_name}'.strip().upper() or est.user.username
-        ws.cell(f, 2, nombre_est)
+        ws.cell(f, 2, nombre_est).alignment = Alignment(vertical='center', shrink_to_fit=True)
         for codigo, datos in plan.items():
             ini, fin, cdef = mapa[codigo]
             valores = datos['valores'].get(est.id, [None] * len(datos['columnas']))
@@ -385,6 +415,7 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
                 celda.number_format = '0.0#'
                 celda.alignment = Alignment(horizontal='center')
                 celda.protection = desbloqueada
+                celda.fill = _relleno(_mezclar(color_de[codigo], 0.93))
             rango = f'{L(ini)}{f}:{L(fin)}{f}'
             # Solo cuentan las notas dentro de la escala, como en la plataforma: una
             # pegada fuera de rango (la validación no frena lo pegado) no cambia la definitiva.
@@ -407,7 +438,7 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
             else:
                 dfx = ws.cell(f, cdef, f'=IF(COUNTIFS({validas})=0,"",'
                                        f'ROUND(AVERAGEIFS({rango},{validas}),2))')
-            dfx.number_format, dfx.fill = '0.00', relleno_def
+            dfx.number_format, dfx.fill = '0.00', _relleno(_mezclar(color_de[codigo], 0.8))
             dfx.font = Font(name=FUENTE, bold=True, size=10)
             dfx.alignment = Alignment(horizontal='center')
         defs = [f'{L(mapa[c][2])}{f}' for c in plan]
@@ -437,6 +468,23 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
             celda.border = borde
             if celda.font is None or celda.font.name != FUENTE:
                 celda.font = Font(name=FUENTE, size=10, bold=celda.font.b if celda.font else False)
+
+    # Línea gruesa a cada lado de cada componente (sus notas y, en el estilo «junto», su «Def»).
+    grueso = Side(style='medium', color='374151')
+
+    def lado(columna, cual):
+        for fila_b in range(3, fila_fin + 1):
+            c = ws.cell(fila_b, columna)
+            b = c.border
+            c.border = Border(left=grueso if cual == 'izq' else b.left, right=grueso if cual == 'der' else b.right,
+                              top=b.top, bottom=b.bottom)
+    for codigo in plan:
+        ini, fin, cdef = mapa[codigo]
+        lado(ini, 'izq')
+        lado(fin if al_final else cdef, 'der')
+    if al_final and plan:
+        lado(min(m[2] for m in mapa.values()), 'izq')
+        lado(max(m[2] for m in mapa.values()), 'der')
 
     # --- Validación: solo notas dentro de la escala y fallas enteras ---------
     if n_est:
@@ -480,20 +528,47 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
             ws.conditional_formatting.add(f'{L(cdef)}{fd}:{L(cdef)}{fila_fin}', CellIsRule(
                 operator='lessThan', formula=[str(aprobar)], font=Font(color='C00000', bold=True)))
 
-    # --- Leyenda --------------------------------------------------------------
-    fila_ley = fila_fin + 2
+    # --- Convenciones: qué es cada N1, N2… (el nombre se puede cambiar aquí) -----
+    fila_conv = fila_fin + 2
+    tc = ws.cell(fila_conv, 1, 'Convenciones')
+    tc.font = Font(name=FUENTE, bold=True, size=10, color='1F2937')
+    ws.merge_cells(start_row=fila_conv, start_column=1, end_row=fila_conv, end_column=2)
+    conv = {}
+    f_c = fila_conv + 1
+    for codigo, datos in plan.items():
+        color = color_de[codigo]
+        peso = format(Decimal(datos['peso']).normalize(), 'f')
+        nodos_col = datos.get('nodos_columnas') or [None] * len(datos['columnas'])
+        conv[codigo] = []
+        for k, nombre_nota in enumerate(datos['columnas']):
+            a = ws.cell(f_c, 1, codigos[codigo][k])
+            a.font = Font(name=FUENTE, bold=True, size=9, color='FFFFFF')
+            a.fill, a.alignment, a.border = _relleno(color), Alignment(horizontal='center'), borde
+            b = ws.cell(f_c, 2, nombre_nota)
+            b.font = Font(name=FUENTE, size=10)
+            b.fill, b.border = _relleno(_mezclar(color, 0.93)), borde
+            b.alignment = Alignment(vertical='center', shrink_to_fit=True)
+            b.protection = desbloqueada          # el docente puede renombrar la nota
+            nodo = nodos_col[k] if k < len(nodos_col) else None
+            d = ws.cell(f_c, 3, f"{datos['nombre']} ({peso}%)" + (f' › {nodo}' if nodo else ''))
+            d.font = Font(name=FUENTE, italic=True, size=9, color=color)
+            conv[codigo].append(f_c)
+            f_c += 1
+
+    fila_ley = f_c + 1
     ws.merge_cells(start_row=fila_ley, start_column=1, end_row=fila_ley, end_column=ultima)
     ley = ws.cell(fila_ley, 1,
-                  f'Escriba notas de {MINIMA} a {MAXIMA} en las casillas blancas. «Def», «Final» y «Desempeño» '
-                  f'se calculan solos, igual que en la plataforma. Puede cambiar el nombre de cada nota en la fila '
-                  f'de títulos. Para guardarlo en la plataforma: Mis planillas › Subir Excel.')
+                  f'Escriba notas de {MINIMA} a {MAXIMA} en las casillas de cada componente. «Def», «Final» y '
+                  f'«Desempeño» se calculan solos, igual que en la plataforma. El nombre de cada nota (N1, N2…) se '
+                  f'cambia en Convenciones. Para guardarlo en la plataforma: Mis planillas › Subir Excel.')
     ley.font = Font(name=FUENTE, italic=True, size=9, color=secundario)
     ley.alignment = Alignment(wrap_text=True, vertical='top')
     ws.row_dimensions[fila_ley].height = 30
 
     # --- Datos ocultos para subirla de vuelta --------------------------------
     meta = {'marca': MARCA, 'v': VERSION, 'asignacion': asignacion.id, 'periodo': periodo.id,
-            'fila': fd, 'nombres': fn, 'comp': mapa, 'fallas': c_fallas, 'id': c_id}
+            'fila': fd, 'nombres': fn, 'comp': mapa, 'fallas': c_fallas, 'id': c_id,
+            'conv': conv, 'conv_col': 2}
     if hay_nodos:
         meta['nodos'] = {c: d['nodos_columnas'] for c, d in plan.items() if d['nodos']}
     ws.cell(3, c_id, 'ID')
@@ -502,12 +577,33 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
 
     # --- Medidas, impresión y protección --------------------------------------
     ws.column_dimensions['A'].width = 5
-    ws.column_dimensions['B'].width = 40
-    for codigo in plan:
+    # El nombre más largo cabe; si es muy largo, la letra se achica sola (shrink_to_fit).
+    nombres_largos = [len(f'{e.user.last_name} {e.user.first_name}') for e in estudiantes] + \
+        [len(n) for d in plan.values() for n in d['columnas']]
+    ws.column_dimensions['B'].width = max(30, min(44, max(nombres_largos, default=30) * 1.05 + 2))
+    for codigo, datos in plan.items():
         ini, fin, cdef = mapa[codigo]
-        for c in range(ini, fin + 1):
-            ws.column_dimensions[L(c)].width = 5.6
-        ws.column_dimensions[L(cdef)].width = 6.6
+        ancho_nota, ancho_def = 5.6, 6.6
+        # Que el título «COMPONENTE (peso %)» quepa en una línea sobre sus columnas.
+        titulo_c = len(datos['nombre']) + len(format(Decimal(datos['peso']).normalize(), 'f')) + 4
+        n_cols = fin - ini + 1 + (0 if al_final else 1)
+        actual = (fin - ini + 1) * ancho_nota + (0 if al_final else ancho_def)
+        necesita = titulo_c * 1.25 + 1
+        if actual < necesita:
+            extra = (necesita - actual) / n_cols
+            ancho_nota, ancho_def = ancho_nota + extra, ancho_def + (0 if al_final else extra)
+        anchos = {c: ancho_nota for c in range(ini, fin + 1)}
+        # Y que el nombre de cada nodo («Evaluaciones (30%)») quepa sobre sus columnas.
+        for nombre_nodo, peso_nodo, k1, k2 in (tramos_de_nodos(datos) if datos.get('nodos') else []):
+            texto = len(nombre_nodo) + len(format(Decimal(peso_nodo).normalize(), 'f')) + 3
+            cols = range(ini + k1, ini + k2 + 1)
+            falta = texto * 1.05 + 1 - sum(anchos[c] for c in cols)
+            if falta > 0:
+                for c in cols:
+                    anchos[c] += falta / len(cols)
+        for c, ancho in anchos.items():
+            ws.column_dimensions[L(c)].width = round(ancho, 1)
+        ws.column_dimensions[L(cdef)].width = max(6.6, len(datos['nombre']) * 1.15 + 1) if al_final else round(ancho_def, 1)
     ws.column_dimensions[L(c_final)].width = 7.4
     ws.column_dimensions[L(c_desemp)].width = 12
     ws.column_dimensions[L(c_fallas)].width = 7
@@ -641,8 +737,15 @@ def _leer_hoja(ws, meta, colegio, usuario):
     nodos_meta = meta.get('nodos') or {}
     hoja['nodos'] = {}
     nodos_vigentes = {}
+    # Los nombres de las notas: en Convenciones (desde que los títulos dicen N1, N2…) o,
+    # en los archivos de antes, en la fila de títulos.
+    conv, conv_col = meta.get('conv') or {}, meta.get('conv_col', 2)
     for codigo, (ini, fin, _) in mapa.items():
-        nombres = [ws.cell(fila_nombres, c).value for c in range(ini, fin + 1)]
+        filas_conv = conv.get(codigo)
+        if isinstance(filas_conv, list) and len(filas_conv) == fin - ini + 1:
+            nombres = [ws.cell(r, conv_col).value for r in filas_conv]
+        else:
+            nombres = [ws.cell(fila_nombres, c).value for c in range(ini, fin + 1)]
         hoja['columnas'][codigo] = limpiar_columnas(nombres)
         nodos_vigentes[codigo] = _comp.nodos_de(asignacion, codigo)
         lista = nodos_meta.get(codigo)

@@ -11,22 +11,28 @@
     .datos td { padding: 3px 6px; border: 1px solid #c9ced6; }
     .datos strong { color: {{ colegio.color_primario|default:'#193661' }}; }
     table.notas { width: 100%; border-collapse: collapse; table-layout: fixed; }
-    .notas th, .notas td { border: 1px solid #9aa4b2; padding: 2px 3px; text-align: center; }
+    .notas th, .notas td { border: 1px solid #9aa4b2; padding: 1.5px 2px; text-align: center; }
     .notas thead th { background: {{ colegio.color_primario|default:'#193661' }}; color: {{ colegio.color_texto_primario|default:'#fff' }};
                       font-size: 7.5pt; font-weight: bold; }
-    .notas thead tr.nombres th { background: #eef1f6; color: #111; font-weight: normal; font-size: 7pt; height: 62px; vertical-align: bottom; }
-    .notas thead tr.nodos th { background: #dfe6f2; color: #111; font-size: 7pt; }
-    .notas thead tr.nombres th span { display: block; transform: rotate(-90deg); white-space: nowrap; width: 10px; margin: 0 auto 4px; }
-    .notas td.nombre { text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .notas td.prom, .notas th.prom { background: #f3f5f9; font-weight: bold; }
+    /* Cada componente con su color y una línea gruesa a cada lado. */
+    .notas thead th.comp { color: #fff; }
+    .notas thead tr.codigos th { color: #1f2937; font-size: 7.5pt; }
+    .notas thead tr.nodos th { color: #1f2937; font-size: 7pt; }
+    .notas .izq { border-left: 2px solid #374151; }
+    .notas .der { border-right: 2px solid #374151; }
+    .notas td.nombre { text-align: left; white-space: nowrap; overflow: hidden; }
+    .notas td.prom { font-weight: bold; }
     .notas td.final { font-weight: bold; background: #e8edf5; }
-    .notas tbody tr:nth-child(even) td { background-color: #fafbfc; }
-    .notas tbody tr:nth-child(even) td.prom { background: #eef1f6; }
+    .notas thead th.pnombre { font-size: 6.5pt; }
     .bajo { color: #b42318; font-weight: bold; }
     .firmas { margin-top: 26px; width: 100%; }
     .firmas td { width: 50%; padding-top: 30px; text-align: center; font-size: 8.5pt; }
     .firmas span { display: inline-block; border-top: 1px solid #333; padding-top: 3px; min-width: 220px; }
     .escala { margin-top: 6px; font-size: 7.5pt; color: #444; }
+    .conv { margin-top: 6px; font-size: 7.5pt; line-height: 1.5; }
+    .conv span.c { display: inline-block; margin-right: 10px; white-space: nowrap; }
+    .conv b.n { color: #fff; padding: 0 3px; border-radius: 2px; }
+    .conv i { color: #555; }
 </style></head>
 <body>
 {% for p in planillas %}
@@ -40,39 +46,38 @@
         <td><strong>Periodo:</strong> {{ periodo.get_nombre_display }} {{ periodo.ano_lectivo }}</td>
     </tr></table>
     <table class="notas">
-        <colgroup><col style="width:22px"><col style="width:190px">
-            {% for c in p.componentes %}{% for n in c.columnas %}<col>{% endfor %}{% if estilo != 'final' %}<col style="width:34px">{% endif %}{% endfor %}
-            {% if estilo == 'final' %}{% for c in p.componentes %}<col style="width:34px">{% endfor %}{% endif %}
-            <col style="width:36px"><col style="width:66px"><col style="width:34px"></colgroup>
+        <colgroup><col style="width:20px"><col style="width:210px">
+            {% for c in p.componentes %}{% for n in c.columnas %}<col>{% endfor %}{% if estilo != 'final' %}<col style="width:32px">{% endif %}{% endfor %}
+            {% if estilo == 'final' %}{% for c in p.componentes %}<col style="width:44px">{% endfor %}{% endif %}
+            <col style="width:34px"><col style="width:62px"><col style="width:32px"></colgroup>
         <thead>
             {% with filas_enc=p.hay_nodos|yesno:"3,2" %}
             <tr><th rowspan="{{ filas_enc }}">N.</th><th rowspan="{{ filas_enc }}">Estudiante</th>
-                {% for c in p.componentes %}<th colspan="{% if estilo == 'final' %}{{ c.columnas|length }}{% else %}{{ c.columnas|length|add:1 }}{% endif %}">{{ c.nombre }} ({{ c.peso }}%)</th>{% endfor %}
-                {% if estilo == 'final' %}<th colspan="{{ p.componentes|length }}" class="prom">Promedios</th>{% endif %}
+                {% for c in p.componentes %}<th class="comp izq der" style="background:{{ c.color }}"{% if not c.nodos and p.hay_nodos %} rowspan="2"{% endif %} colspan="{% if estilo == 'final' %}{{ c.columnas|length }}{% else %}{{ c.columnas|length|add:1 }}{% endif %}">{{ c.nombre }} ({{ c.peso }}%)</th>{% endfor %}
+                {% if estilo == 'final' %}<th colspan="{{ p.componentes|length }}" class="izq der"{% if p.hay_nodos %} rowspan="2"{% endif %}>Promedios</th>{% endif %}
                 <th rowspan="{{ filas_enc }}">Final</th><th rowspan="{{ filas_enc }}">Desempeño</th><th rowspan="{{ filas_enc }}">Fallas</th></tr>
             {% if p.hay_nodos %}
             <tr class="nodos">
-                {% for c in p.componentes %}{% if c.nodos %}{% for n in c.nodos %}<th colspan="{{ n.columnas }}">{{ n.nombre|truncatechars:18 }} ({{ n.peso }}%)</th>{% endfor %}{% else %}<th colspan="{{ c.columnas|length }}"></th>{% endif %}{% if estilo != 'final' %}<th class="prom"></th>{% endif %}{% endfor %}
-                {% if estilo == 'final' %}{% for c in p.componentes %}<th class="prom"></th>{% endfor %}{% endif %}
+                {% for c in p.componentes %}{% if c.nodos %}{% for n in c.nodos %}<th colspan="{{ n.columnas }}" class="{% if forloop.first %}izq{% endif %}" style="background:{{ c.claro }}">{{ n.nombre }} ({{ n.peso }}%)</th>{% endfor %}{% if estilo != 'final' %}<th class="comp der" rowspan="2" style="background:{{ c.color }};color:#fff">Def</th>{% endif %}{% endif %}{% endfor %}
             </tr>
             {% endif %}
             {% endwith %}
-            <tr class="nombres">
-                {% for c in p.componentes %}{% for n in c.columnas %}<th><span>{{ n|truncatechars:14 }}</span></th>{% endfor %}{% if estilo != 'final' %}<th class="prom"><span>Prom.</span></th>{% endif %}{% endfor %}
-                {% if estilo == 'final' %}{% for c in p.componentes %}<th class="prom"><span>{{ c.nombre|truncatechars:12 }}</span></th>{% endfor %}{% endif %}
+            <tr class="codigos">
+                {% for c in p.componentes %}{% for n in c.codigos %}<th class="{% if forloop.first %}izq{% endif %}{% if estilo == 'final' and forloop.last %} der{% endif %}" style="background:{{ c.claro }}">{{ n }}</th>{% endfor %}{% if estilo != 'final' and not c.nodos %}<th class="comp der" style="background:{{ c.color }};color:#fff">Def</th>{% endif %}{% endfor %}
+                {% if estilo == 'final' %}{% for c in p.componentes %}<th class="comp pnombre{% if forloop.first %} izq{% endif %}{% if forloop.last %} der{% endif %}" style="background:{{ c.color }};color:#fff">{{ c.nombre }}</th>{% endfor %}{% endif %}
             </tr>
         </thead>
         <tbody>
         {% for f in p.filas %}
             <tr>
                 <td>{{ f.n }}</td>
-                <td class="nombre">{{ f.nombre }}{% if f.inclusion %} *{% endif %}</td>
-                {% for c in f.componentes %}
-                    {% for v in c.notas %}<td>{% if v is not None %}{{ v|floatformat:1 }}{% endif %}</td>{% endfor %}
-                    {% if estilo != 'final' %}<td class="prom">{% if c.promedio is not None %}{{ c.promedio|floatformat:1 }}{% endif %}</td>{% endif %}
-                {% endfor %}
-                {% if estilo == 'final' %}{% for c in f.componentes %}<td class="prom">{% if c.promedio is not None %}{{ c.promedio|floatformat:1 }}{% endif %}</td>{% endfor %}{% endif %}
-                <td class="final">{% if f.final is not None %}{{ f.final|floatformat:1 }}{% endif %}</td>
+                <td class="nombre" style="font-size:{{ f.tam }}pt">{{ f.nombre }}{% if f.inclusion %} *{% endif %}</td>
+                {% for c in f.componentes %}{% with comp=p.componentes|slice:forloop.counter|last %}
+                    {% for v in c.notas %}<td class="{% if forloop.first %}izq{% endif %}{% if estilo == 'final' and forloop.last %} der{% endif %}" style="background:{{ comp.tinte }}">{% if v is not None %}{{ v|floatformat:1 }}{% endif %}</td>{% endfor %}
+                    {% if estilo != 'final' %}<td class="prom der{% if c.bajo %} bajo{% endif %}" style="background:{{ comp.def }}">{% if c.promedio is not None %}{{ c.promedio|floatformat:1 }}{% endif %}</td>{% endif %}
+                {% endwith %}{% endfor %}
+                {% if estilo == 'final' %}{% for c in f.componentes %}{% with comp=p.componentes|slice:forloop.counter|last %}<td class="prom{% if forloop.first %} izq{% endif %}{% if forloop.last %} der{% endif %}{% if c.bajo %} bajo{% endif %}" style="background:{{ comp.def }}">{% if c.promedio is not None %}{{ c.promedio|floatformat:1 }}{% endif %}</td>{% endwith %}{% endfor %}{% endif %}
+                <td class="final{% if f.pierde %} bajo{% endif %}">{% if f.final is not None %}{{ f.final|floatformat:1 }}{% endif %}</td>
                 <td class="{% if f.pierde %}bajo{% endif %}">{{ f.desempeno }}</td>
                 <td>{{ f.fallas }}</td>
             </tr>
@@ -81,6 +86,8 @@
         {% endfor %}
         </tbody>
     </table>
+    <div class="conv"><strong>Convenciones:</strong>
+        {% for n in p.convenciones %}<span class="c"><b class="n" style="background:{{ n.color }}">{{ n.codigo }}</b> {{ n.nombre }} <i>({{ n.de }})</i></span>{% endfor %}</div>
     <div class="escala">Escala: {% for a, b, n in p.escala %}{{ n }} {{ a|floatformat:1 }}–{{ b|floatformat:1 }}{% if not forloop.last %} · {% endif %}{% endfor %}
         {% if p.filas %} · * Estudiante de inclusión{% endif %}</div>
     <table class="firmas"><tr>

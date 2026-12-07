@@ -9,7 +9,7 @@ from django.utils import timezone
 
 from ..models.academicos import InasistenciasManualesPeriodo
 from .columnas import configuracion, plan_completo, promedio_de_fila, tramos_de_nodos
-from .excel import aprobacion_de, escala_de, estudiantes_de
+from .excel import _mezclar, aprobacion_de, codigos_de_notas, color_componente, escala_de, estudiantes_de
 from .guardar import CENTESIMA
 
 
@@ -21,6 +21,17 @@ def _desempeno(nota, escala):
         if desde <= nota <= hasta:
             return nombre
     return ''
+
+
+# Ancho de la columna del estudiante en el PDF (px) y letra normal (pt): un nombre más
+# largo se imprime con letra más pequeña para que quepa completo, sin cortarlo.
+ANCHO_NOMBRE, LETRA = 210, 8.0
+
+
+def _tam_nombre(nombre):
+    # Mayúsculas en Arial: ~0,68 em por letra; 1 pt = 1,333 px; 6 px de relleno.
+    cabe = (ANCHO_NOMBRE - 6) / (max(len(nombre), 1) * 0.68 * 1.333)
+    return f'{max(5.5, min(LETRA, cabe)):.1f}'
 
 
 def datos_planilla(colegio, periodo, asignacion, config=None, escala=None):
@@ -37,11 +48,24 @@ def datos_planilla(colegio, periodo, asignacion, config=None, escala=None):
     def pct(v):
         return format(Decimal(v).normalize(), 'f')
 
+    codigos = codigos_de_notas(plan)
     componentes = [{'codigo': c, 'nombre': d['nombre'], 'peso': pct(d['peso']), 'columnas': d['columnas'],
+                    # N1, N2…: en el encabezado va el código; el nombre, en las convenciones de abajo.
+                    'codigos': codigos[c],
+                    # Un color por componente (el mismo del Excel) y sus tintes.
+                    'color': '#' + color_componente(k), 'claro': '#' + _mezclar(color_componente(k), 0.55),
+                    'tinte': '#' + _mezclar(color_componente(k), 0.93), 'def': '#' + _mezclar(color_componente(k), 0.8),
                     # Nodos del componente con las columnas que abarca cada uno (para el encabezado).
                     'nodos': [{'nombre': n, 'peso': pct(w), 'columnas': k2 - k1 + 1}
                               for n, w, k1, k2 in tramos_de_nodos(d)] if d.get('nodos') else []}
-                   for c, d in plan.items()]
+                   for k, (c, d) in enumerate(plan.items())]
+    convenciones = []
+    for comp, (c, d) in zip(componentes, plan.items()):
+        nodos_col = d.get('nodos_columnas') or []
+        for k, nombre in enumerate(d['columnas']):
+            nodo = nodos_col[k] if k < len(nodos_col) else None
+            convenciones.append({'codigo': comp['codigos'][k], 'nombre': nombre, 'color': comp['color'],
+                                 'de': comp['nombre'] + (f' · {nodo}' if nodo else '')})
     hay_nodos = any(c['nodos'] for c in componentes)
     filas = []
     for i, est in enumerate(estudiantes, start=1):
@@ -55,10 +79,13 @@ def datos_planilla(colegio, periodo, asignacion, config=None, escala=None):
             if validas:
                 alguna = True
                 total += prom * Decimal(d['peso']) / 100
-            celdas.append({'notas': valores, 'promedio': prom})
+            celdas.append({'notas': valores, 'promedio': prom,
+                           # En rojo, como la final, con el valor que se imprime (una décima).
+                           'bajo': prom is not None and prom.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP) < aprobacion})
         final = total.quantize(CENTESIMA, rounding=ROUND_HALF_UP) if alguna else None
+        nombre = f'{est.user.last_name} {est.user.first_name}'.strip().upper() or est.user.username
         filas.append({
-            'n': i, 'nombre': f'{est.user.last_name} {est.user.first_name}'.strip().upper() or est.user.username,
+            'n': i, 'nombre': nombre, 'tam': _tam_nombre(nombre),
             'componentes': celdas, 'final': final,
             'desempeno': _desempeno(final, escala) if final is not None else '',
             # En rojo lo que queda por debajo de la nota de aprobación del colegio, se llame como se llame.
@@ -67,6 +94,7 @@ def datos_planilla(colegio, periodo, asignacion, config=None, escala=None):
         })
     total_columnas = sum(len(c['columnas']) + 1 for c in componentes)
     return {'asignacion': asignacion, 'componentes': componentes, 'filas': filas, 'hay_nodos': hay_nodos,
+            'convenciones': convenciones,
             'total_columnas': total_columnas, 'escala': escala,
             'docente': asignacion.docente.user.get_full_name() if asignacion.docente_id else ''}
 

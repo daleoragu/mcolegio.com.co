@@ -1,3 +1,4 @@
+import re
 # notas/tests/test_planillas.py
 """Plan de notas, cálculo de la definitiva y el Excel de ida y vuelta."""
 import io
@@ -99,6 +100,55 @@ class ExcelIdaYVuelta(ColegioDePrueba):
         ana = self.estudiantes[0]
         self.assertEqual(definitiva(ana, self.p1), next(e['definitiva'] for e in hoja['estudiantes'] if e['id'] == ana.id))
 
+    def _meta(self, ws):
+        import json
+        return next(json.loads(c.value) for c in ws[4] if isinstance(c.value, str) and 'mcolegio' in c.value)
+
+    def test_titulos_con_codigos_y_nombres_en_convenciones(self):
+        """Como la planilla de muestra: N1, N2… arriba y el nombre de cada nota abajo, en Convenciones."""
+        for estilo in ('junto', 'final'):
+            libro = openpyxl.load_workbook(io.BytesIO(generar_libro(self.a, self.p1, [self.asig], estilo=estilo)))
+            ws = libro[libro.sheetnames[1]]
+            meta = self._meta(ws)
+            ini, fin, _ = meta['comp']['SABER']
+            codigos = [ws.cell(meta['nombres'], c).value for c in range(ini, fin + 1)]
+            self.assertTrue(all(re.fullmatch(r'N\d+', x) for x in codigos), codigos)
+            filas = meta['conv']['SABER']
+            self.assertEqual(len(filas), fin - ini + 1)
+            self.assertEqual([ws.cell(r, 1).value for r in filas], codigos)
+            self.assertTrue(all(ws.cell(r, 2).value for r in filas))
+            self.assertIn('Convenciones', [ws.cell(r, 1).value for r in range(1, ws.max_row + 1)])
+            # Cada componente con su color en el título
+            colores = {ws.cell(3, meta['comp'][c][0]).fill.start_color.rgb for c in meta['comp']}
+            self.assertEqual(len(colores), len(meta['comp']))
+
+    def test_renombrar_en_convenciones(self):
+        libro = self.bajar()
+        ws = libro[libro.sheetnames[1]]
+        meta = self._meta(ws)
+        ws.cell(meta['conv']['SABER'][0], meta['conv_col'], 'Quiz de fracciones')
+        ws.cell(meta['fila'], meta['comp']['SABER'][0], 4.5)
+        hoja = self.subir(libro)['hojas'][0]
+        self.assertEqual(hoja['estado'], 'ok')
+        self.assertEqual(hoja['columnas']['SABER'][0], 'Quiz de fracciones')
+
+    def test_excel_de_antes_sin_convenciones(self):
+        """Un archivo descargado antes (nombres en la fila de títulos, sin Convenciones) se sigue leyendo."""
+        import json
+        libro = self.bajar()
+        ws = libro[libro.sheetnames[1]]
+        meta = self._meta(ws)
+        ini, fin, _ = meta['comp']['SABER']
+        for k, c in enumerate(range(ini, fin + 1)):
+            ws.cell(meta['nombres'], c, f'Nota vieja {k + 1}')
+        for c in ws[4]:
+            if isinstance(c.value, str) and 'mcolegio' in c.value:
+                m = json.loads(c.value); m.pop('conv'); m.pop('conv_col')
+                c.value = json.dumps(m)
+        hoja = self.subir(libro)['hojas'][0]
+        self.assertEqual(hoja['estado'], 'ok')
+        self.assertEqual(hoja['columnas']['SABER'][0], 'Nota vieja 1')
+
     def test_otro_docente_no_puede_subir_la_planilla(self):
         from django.contrib.auth.models import User
         from notas.models import Docente
@@ -196,6 +246,15 @@ class PlanillasPDFyAsistencia(ColegioDePrueba):
         self.assertEqual(fila['final'], Decimal('4.10'))
         self.assertEqual(fila['desempeno'], 'ALTO')
         self.assertEqual([c['nombre'] for c in d['componentes']][:2], ['SABER', 'HACER'][:2])
+        # Convenciones con N1, N2… de corrido y el nombre de cada nota; un color por componente
+        conv = d['convenciones']
+        self.assertEqual([n['codigo'] for n in conv], [f'N{k}' for k in range(1, len(conv) + 1)])
+        self.assertIn('Taller', [n['nombre'] for n in conv])
+        self.assertEqual(len({c['color'] for c in d['componentes']}), len(d['componentes']))
+        # Un nombre muy largo sale con letra más pequeña, completo
+        from notas.planillas.pdf import _tam_nombre
+        self.assertLess(float(_tam_nombre('HERNANDEZ MUÑOZ VALERIN ALEJANDRA DE LOS ANGELES')), 8)
+        self.assertEqual(_tam_nombre('ARIAS LUIS'), '8.0')
 
     def test_pdf_de_otro_docente_no(self):
         from notas.models import Docente
