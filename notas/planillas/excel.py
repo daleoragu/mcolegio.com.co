@@ -254,6 +254,7 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
     cabecera = Font(name=FUENTE, bold=True, color=texto_primario, size=10)
     relleno_cab = _relleno(primario)
     relleno_def = _relleno(_mezclar(primario, 0.85))
+    relleno_nodo = _relleno(_mezclar(primario, 0.72))      # los nodos, más claros que su componente
     relleno_final = _relleno(_mezclar(primario, 0.72))
     desbloqueada = Protection(locked=False)
 
@@ -321,19 +322,35 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
         if hasta > ini:
             ws.merge_cells(start_row=3, start_column=ini, end_row=3, end_column=hasta)
         if hay_nodos:
-            # Fila 4: el nombre de cada nodo sobre sus columnas (vacía si el componente no tiene nodos).
+            # Fila 4: el nombre de cada nodo sobre sus columnas, debajo del nombre del componente.
+            tramos = tramos_de_nodos(datos) if datos.get('nodos') else []
             for c in range(ini, (fin if al_final else cdef) + 1):
                 titulo(4, c, None)
-            for nombre_nodo, peso_nodo, k1, k2 in tramos_de_nodos(datos):
-                titulo(4, ini + k1, f"{nombre_nodo} ({format(Decimal(peso_nodo).normalize(), 'f')}%)")
-                if k2 > k1:
-                    ws.merge_cells(start_row=4, start_column=ini + k1, end_row=4, end_column=ini + k2)
+            if tramos:
+                for nombre_nodo, peso_nodo, k1, k2 in tramos:
+                    for c in range(ini + k1, ini + k2 + 1):
+                        ws.cell(4, c).fill = relleno_nodo
+                        ws.cell(4, c).font = Font(name=FUENTE, bold=True, color='1F2937', size=9)
+                    ws.cell(4, ini + k1).value = f"{nombre_nodo} ({format(Decimal(peso_nodo).normalize(), 'f')}%)"
+                    ws.cell(4, ini + k1).alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
+                    if k2 > k1:
+                        ws.merge_cells(start_row=4, start_column=ini + k1, end_row=4, end_column=ini + k2)
+            else:
+                # Sin nodos: el título del componente ocupa las dos filas sobre sus notas.
+                if hasta > ini:
+                    ws.unmerge_cells(start_row=3, start_column=ini, end_row=3, end_column=hasta)
+                ws.merge_cells(start_row=3, start_column=ini, end_row=4, end_column=hasta)
         for k, nombre_nota in enumerate(datos['columnas']):
             celda = titulo(fn, ini + k, nombre_nota)
             celda.alignment = Alignment(horizontal='center', vertical='bottom', text_rotation=90, wrap_text=True)
             celda.protection = desbloqueada      # el docente puede renombrar la nota
             largo = max(largo, len(nombre_nota))
         titulo(fn, cdef, f"Def {datos['nombre'][:8]}" if al_final else 'Def')
+        if hay_nodos and not al_final and datos.get('nodos'):
+            # Con nodos, el «Def» del componente baja desde la fila de los nodos.
+            ws.cell(fn, cdef).value = None
+            titulo(4, cdef, 'Def').alignment = Alignment(horizontal='center', vertical='bottom')
+            ws.merge_cells(start_row=4, start_column=cdef, end_row=fn, end_column=cdef)
     if al_final and plan:
         primera_def = min(m[2] for m in mapa.values())
         ultima_def = max(m[2] for m in mapa.values())
