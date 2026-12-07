@@ -292,6 +292,26 @@ class EstiloDeLaPlanilla(ColegioDePrueba):
         self.assertEqual(capturado.get('estilo'), 'final')
         self.assertIn(b'%PDF', r.content[:8])
         self.assertIn('Promedios', real('notas/planillas/planilla_notas_pdf.html', capturado))
+        # Blanco y negro: sin rellenos de color (y la opción en Mis planillas)
+        with mock.patch.object(pdf_mod, 'render_to_string', espiar):
+            r = profe.get(f'/docente/planillas/{self.p1.id}/pdf/{self.asig.id}/?bn=1')
+        self.assertTrue(capturado.get('bn'))
+        self.assertIn('background: #fff !important', real('notas/planillas/planilla_notas_pdf.html', capturado))
+        self.assertIn(b'%PDF', r.content[:8])
+        h = profe.get(f'/docente/planillas/?periodo={self.p1.id}').content.decode()
+        self.assertIn('Blanco y negro', h); self.assertIn('pdf-notas', h)
+
+    def test_celdas_angostas_que_no_cortan_el_titulo(self):
+        from notas.planillas.pdf import ANCHO_NOTA, anchos_columnas
+        # Varias notas: el ancho justo para la nota
+        self.assertEqual(anchos_columnas({'nombre': 'SABER', 'peso': '50', 'columnas': ['a', 'b', 'c'], 'nodos': []}), [ANCHO_NOTA] * 3)
+        # Una sola nota con un título largo: la columna se ensancha lo necesario
+        una = anchos_columnas({'nombre': 'CONVIVENCIA', 'peso': '20', 'columnas': ['a'], 'nodos': []}, al_final=True)
+        self.assertGreater(una[0], ANCHO_NOTA)
+        # Un nodo de una columna con nombre largo
+        n = anchos_columnas({'nombre': 'SABER', 'peso': '50', 'columnas': ['a', 'b', 'c'],
+                             'nodos': [{'nombre': 'Tareas', 'peso': '20', 'columnas': 2}, {'nombre': 'Evaluaciones', 'peso': '30', 'columnas': 1}]})
+        self.assertGreater(n[2], ANCHO_NOTA)
 
     def test_el_administrador_fija_el_estilo_para_todos(self):
         from notas.models.academicos import ConfiguracionCalificaciones

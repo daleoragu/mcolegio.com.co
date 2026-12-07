@@ -262,7 +262,8 @@ def descargar_pdf(request, periodo_id, asignacion_id=None):
     if asignaciones is None:
         return nombre
     try:
-        datos = pdf_mod.generar(request, request.colegio, periodo, asignaciones)
+        datos = pdf_mod.generar(request, request.colegio, periodo, asignaciones,
+                                blanco_negro=request.GET.get('bn') == '1')
     except ImportError:
         return HttpResponse('El servidor no tiene instalada la librería para PDF (WeasyPrint).', status=500)
     respuesta = HttpResponse(datos, content_type='application/pdf')

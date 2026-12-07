@@ -1185,6 +1185,27 @@ def excel_calificaciones(aula):
     return salida.getvalue()
 
 
+def _anchos_pdf(datos):
+    """Ancho (mm) de cada columna del PDF: lo justo para «4,5», salvo que el título de su
+    componente o de su nodo necesite más (se reparte entre sus columnas)."""
+    from notas.planillas.pdf import _necesita
+    final = datos['estilo'] == 'final'
+    anchos = [9 if t == 'col' else (8.5 if final else 11) for t, _ in datos['orden']]
+
+    def ajustar(filas, px_letra):
+        k = 0
+        for g in filas:
+            texto = g.get('texto') if 'texto' in g else (g['nombre'] + (f" ({g['pct']}%)" if g.get('porcentaje') is not None else ''))
+            if texto:
+                falta = _necesita(texto, px_letra) * 0.265 - sum(anchos[k:k + g['span']])
+                for i in range(k, k + g['span']):
+                    anchos[i] += max(0, falta) / g['span']
+            k += g['span']
+    ajustar(datos['fila_nodos'], 4.6)
+    ajustar(datos['grupos'], 6.2)
+    return [f'{a:.1f}' for a in anchos]
+
+
 def pdf_calificaciones(request, aula):
     """La planilla en PDF (horizontal), con el encabezado y el pie de página del docente."""
     import tempfile
@@ -1194,6 +1215,7 @@ def pdf_calificaciones(request, aula):
     from materiales.models import EncabezadoDocente
     enc = EncabezadoDocente.objects.filter(usuario=request.user).first() if aula.es_salon else None
     datos = tabla_calificaciones(aula)
+    datos['anchos'] = _anchos_pdf(datos)
     with tempfile.TemporaryDirectory(prefix='planilla-') as carpeta:
         rutas = {}
         for campo in ('logo', 'logo2'):
@@ -1208,7 +1230,7 @@ def pdf_calificaciones(request, aula):
                     pass
         html = render_to_string('aula/calificaciones_pdf.html', dict(
             datos, aula=aula, encabezado=enc, rutas=rutas, hoy=timezone.localdate(),
-            docente=request.user.get_full_name() or request.user.username,
+            docente=request.user.get_full_name() or request.user.username, bn=request.GET.get('bn') == '1',
             pie_lineas=enc.pie['lineas'] if enc else []), request=request)
         return HTML(string=html, base_url=request.build_absolute_uri('/')).write_pdf()
 

@@ -10,7 +10,10 @@
     .datos { width: 100%; border-collapse: collapse; margin: 4px 0 8px; font-size: 9pt; }
     .datos td { padding: 3px 6px; border: 1px solid #c9ced6; }
     .datos strong { color: {{ colegio.color_primario|default:'#193661' }}; }
-    table.notas { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    /* Las celdas de nota, del ancho justo para «4,5»: la tabla no se estira a toda la hoja. */
+    table.notas { border-collapse: collapse; table-layout: fixed; width: 1px; }
+    .notas thead th { overflow: hidden; }
+    .notas thead tr.nodos th { font-size: 6.5pt; line-height: 1.1; }
     .notas th, .notas td { border: 1px solid #9aa4b2; padding: 1.5px 2px; text-align: center; }
     .notas thead th { background: {{ colegio.color_primario|default:'#193661' }}; color: {{ colegio.color_texto_primario|default:'#fff' }};
                       font-size: 7.5pt; font-weight: bold; }
@@ -35,6 +38,15 @@
     .conv span.c { display: inline-block; margin-right: 10px; white-space: nowrap; }
     .conv b.n { color: #fff; padding: 0 3px; border-radius: 2px; }
     .conv i { color: #555; }
+
+    {% if bn %}/* Blanco y negro: sin rellenos de color; los componentes se distinguen por las líneas gruesas. */
+    .notas th, .notas td, .notas thead th, .conv b.n { background: #fff !important; color: #000 !important; }
+    .notas thead tr:first-child th, .notas thead th.comp { border-bottom: 1.5px solid #000; }
+    .notas th, .notas td { border-color: #555; }
+    .notas .izq { border-left: 2px solid #000; } .notas .der { border-right: 2px solid #000; }
+    .bajo { color: #000 !important; text-decoration: underline; }
+    .conv b.n { border: 1px solid #000; }
+    .datos strong { color: #000; }{% endif %}
 </style></head>
 <body>
 {% for p in planillas %}
@@ -49,9 +61,9 @@
     </tr></table>
     <table class="notas">
         <colgroup><col style="width:20px"><col style="width:210px">
-            {% for c in p.componentes %}{% for n in c.columnas %}<col>{% endfor %}{% if estilo != 'final' %}<col style="width:32px">{% endif %}{% endfor %}
-            {% if estilo == 'final' %}{% for c in p.componentes %}<col style="width:30px">{% endfor %}{% endif %}
-            <col style="width:34px"><col style="width:62px"><col style="width:32px"></colgroup>
+            {% for c in p.componentes %}{% for w in c.anchos %}<col style="width:{{ w }}px">{% endfor %}{% if estilo != 'final' %}<col style="width:28px">{% endif %}{% endfor %}
+            {% if estilo == 'final' %}{% for c in p.componentes %}<col style="width:28px">{% endfor %}{% endif %}
+            <col style="width:30px"><col style="width:60px"><col style="width:34px"></colgroup>
         <thead>
             {% with filas_enc=p.hay_nodos|yesno:"3,2" %}
             <tr><th rowspan="{{ filas_enc }}">N.</th><th rowspan="{{ filas_enc }}">Estudiante</th>

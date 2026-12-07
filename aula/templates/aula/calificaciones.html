@@ -16,7 +16,7 @@
             {% endif %}
             <a class="btn btn-sm btn-outline-primary" href="{% url 'aula:importar' aula.pk %}"><i class="fas fa-file-import me-1"></i>Importar notas</a>
             <a class="btn btn-sm btn-success" href="?formato=excel"><i class="fas fa-file-excel me-1"></i>Excel</a>
-            <a class="btn btn-sm btn-outline-danger" href="?formato=pdf" target="_blank"><i class="far fa-file-pdf me-1"></i>PDF</a>
+            <div class="btn-group btn-group-sm"><a class="btn btn-outline-danger" href="?formato=pdf" target="_blank"><i class="far fa-file-pdf me-1"></i>PDF</a><a class="btn btn-outline-secondary" href="?formato=pdf&bn=1" target="_blank" title="Sin colores de relleno, para imprimir">Blanco y negro</a></div>
         </div>
     </div>
     {% if not aula.es_salon %}<p class="small text-muted">Estas son las notas del aula: tareas, actividades, cuestionarios y exámenes PuntoExacto. Para que cuenten en el boletín, use «Pasar a la planilla» en cada una.</p>
