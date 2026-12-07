@@ -1,22 +1,26 @@
-mcolegio · mejoras 0133 · Planillas de notas en Excel y PDF
+Mejoras mcolegio 0134 (solo los archivos que cambiaron desde la 0133)
 
-Qué cambia
-- Títulos de las notas como N1, N2, N3… (horizontales, ya no se cortan).
-- Debajo de la tabla, «Convenciones»: qué es cada N1, N2… con su componente y nodo.
-  En el Excel, el nombre de cada nota se cambia ahí (casilla editable).
-- Cada componente con su propio color (título, «Def» y un tinte suave en sus notas)
-  y una línea gruesa a cada lado. Los nodos, en un tono más claro del mismo color.
-- Las columnas se ensanchan lo necesario para que quepa el título del componente
-  y el de cada nodo (p. ej. «PERSONAL (15%)», «Evaluaciones (30%)»).
-- El nombre del estudiante sale completo: si es largo, la letra se achica.
-- Los Excel descargados antes de esta mejora se siguen subiendo sin problema.
+1. Planilla del plan individual (Mi salón) igual a la del colegio
+   - Cada componente con su color: encabezado, títulos N1, N2…, celdas y promedio.
+   - Líneas gruesas a los lados de cada componente y de los totales (pantalla, Excel y PDF).
+   - Nodos dentro de un componente: en «Lo que evalúo», botón «Nodos» junto a cada componente
+     (ej.: Saber 40 % = Tareas 25 % + Evaluaciones 15 %). Los nodos deben sumar lo del componente.
+     En la planilla, cada columna escoge «Saber › Tareas» o «Saber › Evaluaciones»; el componente
+     promedia sus nodos con su porcentaje. Una fila «Nodos» sale sobre las columnas.
+   - Convenciones con el código en el color de su componente y el nodo.
+   - El Excel sale en horizontal, ajustado al ancho de la hoja y con una décima.
 
-Archivos (4)
+2. Estilo «todos los totales al final»: el nombre de cada componente va en VERTICAL, así cabe
+   completo sin ensanchar la columna. Aplica a la planilla del colegio (Excel y PDF) y a la del
+   plan individual (pantalla, Excel y PDF).
+
+Archivos:
+  aula/logica.py
+  aula/templates/aula/calificaciones.html
+  aula/templates/aula/calificaciones_pdf.html
+  aula/tests/test_planilla_examenes.py
   notas/planillas/excel.py
-  notas/planillas/pdf.py
   notas/templates/notas/planillas/planilla_notas_pdf.html
-  notas/tests/test_planillas.py
 
-Cómo instalar
-1. Copie los archivos encima de los del servidor, respetando las carpetas.
-2. Reinicie la aplicación. No hay migraciones ni collectstatic.
+No hay migraciones (los nodos se guardan en el campo planilla que ya existe).
+Después de copiar: reiniciar el servidor.

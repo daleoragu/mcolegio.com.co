@@ -705,12 +705,36 @@ def _pct(d):
     return texto.replace('.', ',')
 
 
+def _colores(k):
+    """Los mismos colores por componente de la planilla del colegio (encabezado, títulos, celdas, promedio)."""
+    from notas.planillas.excel import _mezclar, color_componente
+    color = color_componente(k)
+    return {'color': color, 'claro': _mezclar(color, 0.55), 'tinte': _mezclar(color, 0.93), 'prom': _mezclar(color, 0.8)}
+
+
+def _nodos_validos(nodos):
+    """[{'nombre', 'porcentaje' (Decimal), 'pct'}] o [] si no sirven (menos de dos, sin nombre, repetidos)."""
+    out, vistos = [], set()
+    for n in nodos or []:
+        try:
+            nombre = ' '.join(str(n.get('nombre') or '').split())[:40]
+            pct = Decimal(str(n.get('porcentaje')))
+        except Exception:
+            return []
+        if not nombre or nombre.lower() in vistos or pct <= 0:
+            return []
+        vistos.add(nombre.lower())
+        out.append({'nombre': nombre, 'porcentaje': pct, 'pct': _pct(pct)})
+    return out if len(out) >= 2 else []
+
+
 def componentes_salon(aula):
     out = []
     for c in (aula.planilla or {}).get('componentes') or []:
         try:
             pct = Decimal(str(c['porcentaje']))
-            out.append({'id': str(c['id']), 'nombre': str(c['nombre'])[:40], 'porcentaje': pct, 'pct': _pct(pct)})
+            out.append({'id': str(c['id']), 'nombre': str(c['nombre'])[:40], 'porcentaje': pct, 'pct': _pct(pct),
+                        'nodos': _nodos_validos(c.get('nodos')), **_colores(len(out))})
         except Exception:
             continue
     return out
@@ -749,34 +773,74 @@ def tabla_calificaciones(aula):
     estilo = estilo_planilla(aula)
     asignacion = (aula.planilla or {}).get('asignacion') or {}
     ids = [c['id'] for c in comps]
+    nodo_pedido = (aula.planilla or {}).get('nodo') or {}
     if comps:
         for c in columnas:
             c['comp'] = asignacion.get(c['clave']) if asignacion.get(c['clave']) in ids else ids[0]
-        columnas.sort(key=lambda c: ids.index(c['comp']))          # agrupadas por componente (orden estable)
+            c['nodo'] = None
+        por_id = {x['id']: x for x in comps}
+        for comp in comps:                         # cada columna, en su nodo (lo escogido o el reparto por defecto)
+            if not comp['nodos']:
+                continue
+            from notas.planillas.columnas import repartir_columnas
+            nombres = [n['nombre'] for n in comp['nodos']]
+            suyas = [c for c in columnas if c['comp'] == comp['id']]
+            defecto = repartir_columnas(len(suyas), nombres)
+            for i, c in enumerate(suyas):
+                c['nodo'] = nodo_pedido.get(c['clave']) if nodo_pedido.get(c['clave']) in nombres else defecto[i]
+
+        def _llave(c):
+            comp = por_id[c['comp']]
+            nombres = [n['nombre'] for n in comp['nodos']]
+            return (ids.index(c['comp']), nombres.index(c['nodo']) if c['nodo'] in nombres else 0)
+        columnas.sort(key=_llave)                  # agrupadas por componente y nodo (orden estable)
     for i, c in enumerate(columnas, 1):              # encabezado corto: N1, N2… (el nombre va en las convenciones)
         c['corto'] = f'N{i}'
     total_pesos = sum(c['peso'] for c in columnas)
     for c in columnas:
         if comps:
-            del_comp = sum(x['peso'] for x in columnas if x['comp'] == c['comp'])
-            c['porcentaje'] = (c['peso'] * 100 / del_comp).quantize(Decimal('1')) if del_comp else 0
+            del_grupo = sum(x['peso'] for x in columnas if x['comp'] == c['comp'] and x['nodo'] == c['nodo'])
+            c['porcentaje'] = (c['peso'] * 100 / del_grupo).quantize(Decimal('1')) if del_grupo else 0
         else:
             c['porcentaje'] = (c['peso'] * 100 / total_pesos).quantize(Decimal('1')) if total_pesos else 0
-    # Qué va en cada columna de la tabla y los grupos de la fila de arriba
-    orden, grupos = [], []
+        c['est'] = {}
+    # Qué va en cada columna de la tabla, los grupos de la fila de arriba y la fila de los nodos
+    orden, grupos, fila_nodos = [], [], []
+    hay_nodos = any(c['nodos'] for c in comps)
     if comps:
         for comp in comps:
             suyas = [c for c in columnas if c['comp'] == comp['id']]
             comp['n_columnas'] = len(suyas)
+            for c in suyas:
+                c['est'] = {'color': comp['color'], 'claro': comp['claro'], 'tinte': comp['tinte']}
+            comp['est_prom'] = {'color': comp['color'], 'claro': comp['claro'], 'tinte': comp['prom'], 'prom': True}
             orden += [('col', c) for c in suyas]
+            # la fila de los nodos: cada nodo sobre sus columnas
+            if comp['nodos']:
+                for n in comp['nodos']:
+                    cuantas = sum(1 for c in suyas if c['nodo'] == n['nombre'])
+                    if cuantas:
+                        fila_nodos.append({'texto': f"{n['nombre']} ({n['pct']} %)", 'span': cuantas, 'tinte': comp['claro']})
+            elif suyas:
+                fila_nodos.append({'texto': '', 'span': len(suyas), 'tinte': comp['tinte']})
             if estilo == 'junto':
                 orden.append(('prom', comp))
-                grupos.append({'nombre': comp['nombre'], 'porcentaje': comp['porcentaje'], 'pct': comp['pct'], 'span': len(suyas) + 1})
+                fila_nodos.append({'texto': '', 'span': 1, 'tinte': comp['prom']})
+                grupos.append({'nombre': comp['nombre'], 'porcentaje': comp['porcentaje'], 'pct': comp['pct'],
+                               'span': len(suyas) + 1, 'color': comp['color']})
+                (suyas[0]['est'] if suyas else comp['est_prom'])['izq'] = True
+                comp['est_prom']['der'] = True
             elif suyas:
-                grupos.append({'nombre': comp['nombre'], 'porcentaje': comp['porcentaje'], 'pct': comp['pct'], 'span': len(suyas)})
+                grupos.append({'nombre': comp['nombre'], 'porcentaje': comp['porcentaje'], 'pct': comp['pct'],
+                               'span': len(suyas), 'color': comp['color']})
+                suyas[0]['est']['izq'] = True
+                suyas[-1]['est']['der'] = True
         if estilo == 'final':
             orden += [('prom', comp) for comp in comps]
+            fila_nodos += [{'texto': '', 'span': 1, 'tinte': comp['prom']} for comp in comps]
             grupos.append({'nombre': 'Totales por componente', 'porcentaje': None, 'span': len(comps), 'totales': True})
+            comps[0]['est_prom']['izq'] = True
+            comps[-1]['est_prom']['der'] = True
     else:
         orden = [('col', c) for c in columnas]
     suma_pct = sum(c['porcentaje'] for c in comps)
@@ -788,16 +852,26 @@ def tabla_calificaciones(aula):
         if comps:
             proms = {}
             for comp in comps:
-                proms[comp['id']] = _promedio([(nota_de[c['clave']], c['peso']) for c in columnas if c['comp'] == comp['id']],
-                                              faltantes_minima, minima)
+                suyas = [c for c in columnas if c['comp'] == comp['id']]
+                if comp['nodos']:                  # cada nodo promedia sus columnas y pesa su porcentaje
+                    pares = []
+                    for n in comp['nodos']:
+                        del_nodo = [c for c in suyas if c['nodo'] == n['nombre']]
+                        if del_nodo:
+                            pares.append((_promedio([(nota_de[c['clave']], c['peso']) for c in del_nodo],
+                                                    faltantes_minima, minima), n['porcentaje']))
+                    proms[comp['id']] = _promedio(pares, faltantes_minima, minima)
+                else:
+                    proms[comp['id']] = _promedio([(nota_de[c['clave']], c['peso']) for c in suyas],
+                                                  faltantes_minima, minima)
             con_nota = [(proms[c['id']], c['porcentaje']) for c in comps if c['porcentaje'] > 0
                         and (proms[c['id']] is not None or (faltantes_minima and c.get('n_columnas')))]
             prom = _promedio(con_nota, faltantes_minima, minima)
         else:
             proms = {}
             prom = _promedio([(n, c['peso']) for c, n in zip(columnas, fila)], faltantes_minima, minima)
-        vista = [{'tipo': 'col', 'col': x, 'n': nota_de[x['clave']]} if t == 'col' else
-                 {'tipo': 'prom', 'comp': x, 'n': proms.get(x['id'])} for t, x in orden]
+        vista = [{'tipo': 'col', 'col': x, 'n': nota_de[x['clave']], 'est': x['est']} if t == 'col' else
+                 {'tipo': 'prom', 'comp': x, 'n': proms.get(x['id']), 'est': x['est_prom']} for t, x in orden]
         for v in vista:
             v['pierde'] = v['n'] is not None and Decimal(v['n']) < aprueba
         filas.append({'persona': p, 'clave': clave_de(p), 'nombre': nombre_de(p), 'notas': fila,
@@ -806,11 +880,13 @@ def tabla_calificaciones(aula):
                       'pierde': prom is not None and Decimal(prom) < aprueba})
     nombre_comp = {c['id']: c['nombre'] for c in comps}
     convenciones = [{'corto': c['corto'], 'titulo': c['titulo'], 'tipo': c['tipo'], 'url': c.get('url'),
-                     'manual_pk': c['manual'].pk if c.get('manual') else None,
+                     'manual_pk': c['manual'].pk if c.get('manual') else None, 'nodo': c.get('nodo') or '',
+                     'color': c['est'].get('color', '1F3A68'),
                      'componente': nombre_comp.get(c.get('comp'), ''), 'porcentaje': c['porcentaje']} for c in columnas]
     return {'columnas': columnas, 'filas': filas, 'faltantes_minima': faltantes_minima, 'componentes': comps, 'convenciones': convenciones,
             'aprobacion': aprueba, 'perdiendo': sum(1 for f in filas if f['pierde']),
             'estilo': estilo, 'orden': orden, 'grupos': grupos, 'suma_porcentajes': suma_pct,
+            'fila_nodos': fila_nodos if hay_nodos else [], 'hay_nodos': hay_nodos,
             'plantillas_componentes': PLANTILLAS_COMPONENTES}
 
 
@@ -824,7 +900,9 @@ def guardar_componentes(aula, datos):
     else:
         nuevos, usados = [], set()
         anteriores = {str(c.get('id')) for c in plan.get('componentes') or []}
-        for cid, nombre, pct in zip(datos.getlist('comp_id'), datos.getlist('comp_nombre'), datos.getlist('comp_pct')):
+        ids_, nombres_, pcts_ = datos.getlist('comp_id'), datos.getlist('comp_nombre'), datos.getlist('comp_pct')
+        nodos_ = datos.getlist('comp_nodos') + [''] * len(ids_)
+        for cid, nombre, pct, nodos_txt in zip(ids_, nombres_, pcts_, nodos_):
             nombre = ' '.join((nombre or '').split())[:40]
             if not nombre:
                 continue
@@ -842,7 +920,13 @@ def guardar_componentes(aula, datos):
                     n += 1
                 cid = f'c{n}'
             usados.add(cid)
-            nuevos.append({'id': cid, 'nombre': nombre, 'porcentaje': float(valor)})
+            nuevo = {'id': cid, 'nombre': nombre, 'porcentaje': float(valor)}
+            nodos, error = _leer_nodos(nodos_txt, nombre, valor)
+            if error:
+                errores.append(error)
+            if nodos:
+                nuevo['nodos'] = nodos
+            nuevos.append(nuevo)
         nuevos = nuevos[:8]
     plan['componentes'] = nuevos
     if datos.get('estilo') in ('junto', 'final'):
@@ -856,6 +940,33 @@ def guardar_componentes(aula, datos):
         errores.append(f'Los porcentajes suman {_pct(total)} %. Ajústelos para que sumen 100 % '
                        '(mientras tanto, la definitiva se calcula en proporción).')
     return errores
+
+
+def _leer_nodos(texto, componente, pct_componente):
+    """([{'nombre', 'porcentaje'}], error) desde el JSON del editor. Los nodos de un componente
+    suman lo que pesa el componente (Saber 40 % = Tareas 25 % + Evaluaciones 15 %)."""
+    import json
+    try:
+        crudos = json.loads(texto) if texto else []
+    except ValueError:
+        return [], None
+    crudos = [n for n in crudos if isinstance(n, dict) and (str(n.get('nombre') or '').strip() or str(n.get('porcentaje') or '').strip())]
+    if not crudos:
+        return [], None
+    nodos = []
+    for n in crudos[:8]:
+        try:
+            pct = _numero_nota(n.get('porcentaje'))
+        except ValueError:
+            pct = None
+        nodos.append({'nombre': ' '.join(str(n.get('nombre') or '').split())[:40], 'porcentaje': float(pct) if pct else 0})
+    if not _nodos_validos(nodos):
+        return [], (f'Los nodos de «{componente}» no se guardaron: arme al menos dos, cada uno con nombre distinto '
+                    'y porcentaje mayor que 0.')
+    suma = sum(Decimal(str(n['porcentaje'])) for n in nodos)
+    if suma != Decimal(pct_componente):
+        return [], f'Los nodos de «{componente}» suman {_pct(suma)} % y el componente pesa {_pct(pct_componente)} %: no se guardaron.'
+    return nodos, None
 
 
 def _numero_nota(texto):
@@ -887,14 +998,20 @@ def guardar_planilla(aula, datos):
             errores.append(f'El peso de «{c["titulo"]}» debe ser un número entre 0 y 100.')
             continue
         pesos[c['clave']] = float(peso)
-    ids = {c['id'] for c in componentes_salon(aula)}
+    comps = {c['id']: c for c in componentes_salon(aula)}
     asignacion = dict((aula.planilla or {}).get('asignacion') or {})
+    nodo_de = dict((aula.planilla or {}).get('nodo') or {})
     for c in columnas:
-        elegido = datos.get(f'comp-{c["clave"]}')
-        if elegido in ids:
-            asignacion[c['clave']] = elegido
+        elegido = datos.get(f'comp-{c["clave"]}') or ''
+        cid, _, nodo = elegido.partition('|')
+        if cid in comps:
+            asignacion[c['clave']] = cid
+            if nodo and nodo in [n['nombre'] for n in comps[cid]['nodos']]:
+                nodo_de[c['clave']] = nodo
+            else:
+                nodo_de.pop(c['clave'], None)
     aula.planilla = dict(aula.planilla or {}, pesos=dict((aula.planilla or {}).get('pesos', {}), **pesos),
-                         faltantes_minima=datos.get('faltantes_minima') == 'on', asignacion=asignacion)
+                         faltantes_minima=datos.get('faltantes_minima') == 'on', asignacion=asignacion, nodo=nodo_de)
     if datos.get('estilo') in ('junto', 'final'):
         aula.planilla['estilo'] = datos['estilo']
     aula.save(update_fields=['planilla'])
@@ -936,12 +1053,14 @@ def _texto_nota(n):
 
 
 def excel_calificaciones(aula):
-    """La planilla en Excel con el mismo orden de la pantalla (componentes y estilo incluidos).
+    """La planilla en Excel con el mismo orden de la pantalla (componentes, nodos, colores y estilo).
     Se puede llenar y volver a subir con «Importar notas»: los promedios y la definitiva no se importan."""
     import openpyxl
+    from openpyxl.comments import Comment
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
     from openpyxl.utils import get_column_letter
     datos = tabla_calificaciones(aula)
+    relleno = lambda c: PatternFill('solid', start_color=c)
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = 'Planilla'
@@ -949,62 +1068,117 @@ def excel_calificaciones(aula):
     ws['A1'].font = Font(bold=True, size=13)
     ws.append([f"Nota mínima para aprobar: {datos['aprobacion']} (en rojo lo que no la alcanza)"])
     ws['A2'].font = Font(italic=True, color='B42318')
-    azul, gris, crema = PatternFill('solid', start_color='1F3A68'), PatternFill('solid', start_color='E9EDF3'), PatternFill('solid', start_color='FFF4D6')
-    fino = Side(style='thin', color='B7C1D3')
-    fila_grupo = 3
+    azul, gris, crema = relleno('1F3A68'), relleno('E9EDF3'), relleno('FFF4D6')
+    fino, grueso = Side(style='thin', color='B7C1D3'), Side(style='medium', color='374151')
+    final = datos['estilo'] == 'final' and datos['componentes']
+    ancho_total = len(datos['orden']) + 4
+    fila = 3
     if datos['grupos']:
-        ws.append(['', ''] + [''] * len(datos['orden']) + ['', ''])
         col = 3
         for g in datos['grupos']:
-            ws.cell(row=fila_grupo, column=col, value=g['nombre'] + (f" ({g['pct']} %)" if g['porcentaje'] is not None else ''))
+            c = ws.cell(row=fila, column=col, value=g['nombre'] + (f" ({g['pct']} %)" if g['porcentaje'] is not None else ''))
             if g['span'] > 1:
-                ws.merge_cells(start_row=fila_grupo, start_column=col, end_row=fila_grupo, end_column=col + g['span'] - 1)
-            c = ws.cell(row=fila_grupo, column=col)
-            c.font, c.fill, c.alignment = Font(bold=True), (crema if g.get('totales') else gris), Alignment(horizontal='center')
+                ws.merge_cells(start_row=fila, start_column=col, end_row=fila, end_column=col + g['span'] - 1)
+            c.font = Font(bold=True, color='FFFFFF' if g.get('color') else '1F3A68')
+            c.fill = relleno(g['color']) if g.get('color') else (crema if g.get('totales') else gris)
+            c.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
             col += g['span']
-        fila_titulos = 4
-    else:
-        fila_titulos = 3
+        ws.row_dimensions[fila].height = 30
+        fila += 1
+    if datos['fila_nodos']:
+        ws.cell(row=fila, column=2, value='Nodos').font = Font(italic=True, color='5B6474')
+        col = 3
+        for n in datos['fila_nodos']:
+            c = ws.cell(row=fila, column=col, value=n['texto'] or None)
+            if n['span'] > 1:
+                ws.merge_cells(start_row=fila, start_column=col, end_row=fila, end_column=col + n['span'] - 1)
+            c.fill, c.font = relleno(n['tinte']), Font(bold=True, size=9)
+            c.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
+            col += n['span']
+        fila += 1
+    fila_titulos = fila
     titulos = ['N.º', 'Estudiante'] + [x['corto'] if t == 'col' else f"Prom. {x['nombre']}" for t, x in datos['orden']] + ['Definitiva', 'Desempeño']
-    ws.append(titulos)
-    for c in ws[fila_titulos]:
+    for k, v in enumerate(titulos, 1):
+        ws.cell(row=fila_titulos, column=k, value=v)
+    for k, c in enumerate(ws[fila_titulos][:len(titulos)], 1):
         c.font, c.fill = Font(bold=True, color='FFFFFF'), azul
         c.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
-    ws.append(['', 'Peso'] + [f"{x['porcentaje']} %" if t == 'col' else f"{x['pct']} %" for t, x in datos['orden']] + ['', ''])
-    for c in ws[fila_titulos + 1]:
+        if 3 <= k < 3 + len(datos['orden']):
+            t, x = datos['orden'][k - 3]
+            if t == 'col' and x['est'].get('claro'):
+                c.fill, c.font = relleno(x['est']['claro']), Font(bold=True, color='1F2937')
+            elif t == 'prom':
+                c.fill, c.font = relleno(x['color']), Font(bold=True, color='FFFFFF')
+                if final:      # los nombres en vertical: caben completos sin ensanchar la columna
+                    c.alignment = Alignment(horizontal='center', vertical='center', text_rotation=90, wrap_text=True)
+    if final:
+        largo = max([len(f"Prom. {x['nombre']}") for t, x in datos['orden'] if t == 'prom'] + [8])
+        ws.row_dimensions[fila_titulos].height = min(150, max(30, largo * 6.5))
+    for k, v in enumerate(['', 'Peso'] + [f"{x['porcentaje']} %" if t == 'col' else f"{x['pct']} %" for t, x in datos['orden']] + ['', ''], 1):
+        c = ws.cell(row=fila_titulos + 1, column=k, value=v)
         c.font, c.alignment = Font(italic=True, color='5B6474'), Alignment(horizontal='center')
     for i, f in enumerate(datos['filas'], 1):
         ws.append([i, f['nombre']] + [float(v['n']) if v['n'] is not None else None for v in f['vista']]
                   + [float(f['promedio']) if f['promedio'] is not None else None, f['desempeno']])
+        for k, v in enumerate(f['vista'] + [None], 3):      # una décima, como en pantalla
+            ws.cell(row=ws.max_row, column=k).number_format = '0.0'
         for k, v in enumerate(f['vista'], 3):
             celda = ws.cell(row=ws.max_row, column=k)
             if v['tipo'] == 'prom':
-                celda.font, celda.fill = Font(bold=True, color='B42318' if v['pierde'] else '000000'), crema
-            elif v['pierde']:
-                celda.font = Font(color='B42318')
+                celda.font = Font(bold=True, color='B42318' if v['pierde'] else '000000')
+                celda.fill = relleno(v['est']['tinte']) if v['est'].get('tinte') else crema
+            else:
+                if v['est'].get('tinte'):
+                    celda.fill = relleno(v['est']['tinte'])
+                if v['pierde']:
+                    celda.font = Font(color='B42318')
         ws.cell(row=ws.max_row, column=len(f['vista']) + 3).font = Font(bold=True, color='B42318' if f['pierde'] else '000000')
-    for fila in ws.iter_rows(min_row=fila_titulos, max_row=ws.max_row, max_col=len(titulos)):
-        for c in fila:
-            c.border = Border(left=fino, right=fino, top=fino, bottom=fino)
-            if c.column > 2:
-                c.alignment = Alignment(horizontal='center', vertical='center', wrap_text=c.row == fila_titulos)
+        ws.cell(row=ws.max_row, column=2).alignment = Alignment(shrink_to_fit=True, vertical='center')
+    # Bordes: finos, y gruesos a los lados de cada componente (y de los totales)
+    bordes = {}
+    for k, (t, x) in enumerate(datos['orden'], 3):
+        est = x['est'] if t == 'col' else x['est_prom']
+        bordes[k] = (grueso if est.get('izq') else fino, grueso if est.get('der') else fino)
+    for fila_ in ws.iter_rows(min_row=3, max_row=ws.max_row, max_col=len(titulos)):
+        for c in fila_:
+            if c.row < fila_titulos and not (3 <= c.column < 3 + len(datos['orden'])):
+                continue
+            izq, der = bordes.get(c.column, (fino, fino))
+            c.border = Border(left=izq, right=der, top=fino, bottom=fino)
+            if c.column > 2 and c.row > fila_titulos:
+                c.alignment = Alignment(horizontal='center', vertical='center')
     ws.column_dimensions['A'].width = 5
-    ws.column_dimensions['B'].width = 34
-    for k in range(3, len(titulos) + 1):
-        ws.column_dimensions[get_column_letter(k)].width = 12
+    ws.column_dimensions['B'].width = max(30, min(44, max([len(f['nombre']) for f in datos['filas']] + [10]) * 1.05 + 2))
+    anchos = {k: (8 if final and k < len(titulos) - 1 else 12) for k in range(3, len(titulos) + 1)}
+    col = 3
+    for n in datos['fila_nodos']:              # que el nombre del nodo quepa sobre sus columnas
+        if n['texto']:
+            falta = len(n['texto']) * 1.1 + 2 - sum(anchos[k] for k in range(col, col + n['span']))
+            for k in range(col, col + n['span']):
+                anchos[k] += max(0, falta) / n['span']
+        col += n['span']
+    for k, ancho in anchos.items():
+        ws.column_dimensions[get_column_letter(k)].width = round(ancho, 1)
+    ws.page_setup.orientation = 'landscape'
+    ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 0
+    ws.sheet_properties.pageSetUpPr.fitToPage = True
     ws.freeze_panes = ws.cell(row=fila_titulos + 2, column=3)
     for k, (t, x) in enumerate(datos['orden'], 3):           # el nombre completo, como nota de la celda
         if t == 'col':
-            from openpyxl.comments import Comment
             ws.cell(row=fila_titulos, column=k).comment = Comment(f"{x['titulo']} ({x['tipo']})", 'mcolegio')
     # Convenciones: qué es cada N (al subir el Excel con «Importar notas», N1, N2… se leen con su nombre)
     wc = wb.create_sheet('Convenciones')
-    wc.append(['Columna', 'Qué es', 'Tipo'] + (['Componente'] if datos['componentes'] else []) + ['Peso'])
+    hay_nodos = datos['hay_nodos']
+    wc.append(['Columna', 'Qué es', 'Tipo'] + (['Componente'] if datos['componentes'] else [])
+              + (['Nodo'] if hay_nodos else []) + ['Peso'])
     for c in wc[1]:
         c.font, c.fill = Font(bold=True, color='FFFFFF'), azul
     for x in datos['convenciones']:
-        wc.append([x['corto'], x['titulo'], x['tipo']] + ([x['componente']] if datos['componentes'] else []) + [f"{x['porcentaje']} %"])
-    for letra, ancho in zip('ABCDE', (10, 46, 14, 20, 10)):
+        wc.append([x['corto'], x['titulo'], x['tipo']] + ([x['componente']] if datos['componentes'] else [])
+                  + ([x['nodo']] if hay_nodos else []) + [f"{x['porcentaje']} %"])
+        c = wc.cell(row=wc.max_row, column=1)
+        c.fill, c.font, c.alignment = relleno(x['color']), Font(bold=True, color='FFFFFF'), Alignment(horizontal='center')
+    for letra, ancho in zip('ABCDEF', (10, 46, 14, 20, 18, 10)):
         wc.column_dimensions[letra].width = ancho
     salida = io.BytesIO()
     wb.save(salida)
