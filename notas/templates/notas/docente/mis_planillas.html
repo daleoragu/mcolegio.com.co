@@ -103,10 +103,34 @@
     <div class="mp-modo">
         <h6><i class="fas fa-file-pdf me-2 text-danger"></i>En PDF, para imprimir</h6>
         <p>Planilla de notas y de asistencia con el encabezado del colegio, lista para imprimir, firmar o archivar.</p>
-        <a class="btn btn-danger btn-sm" target="_blank" href="{% url 'notas:descargar_planillas_pdf' periodo.id %}{% if docentes %}?docente={{ docente.id }}{% endif %}">
+        <a class="btn btn-danger btn-sm pdf-notas" target="_blank" href="{% url 'notas:descargar_planillas_pdf' periodo.id %}{% if docentes %}?docente={{ docente.id }}{% endif %}">
             <i class="fas fa-file-pdf me-1"></i>Notas: todas en un PDF
         </a>
+        <div class="btn-group btn-group-sm ms-1 mp-bn" role="group" aria-label="Color del PDF">
+            <input type="radio" class="btn-check" name="pdf-bn" id="pdf-color" value="0" checked>
+            <label class="btn btn-outline-secondary" for="pdf-color">A color</label>
+            <input type="radio" class="btn-check" name="pdf-bn" id="pdf-bn" value="1">
+            <label class="btn btn-outline-secondary" for="pdf-bn">Blanco y negro</label>
+        </div>
     </div>
+    <script>
+    // PDF a color o en blanco y negro (se recuerda en este equipo): agrega ?bn=1 a los PDF de notas.
+    (function () {
+      var bn = false;
+      try { bn = localStorage.getItem('mc-pdf-bn') === '1'; } catch (e) {}
+      function aplicar() {
+        document.querySelectorAll('a.pdf-notas').forEach(function (a) {
+          var u = new URL(a.href, location.href); if (bn) u.searchParams.set('bn', '1'); else u.searchParams.delete('bn'); a.href = u.toString();
+        });
+      }
+      document.addEventListener('DOMContentLoaded', function () {
+        document.getElementById(bn ? 'pdf-bn' : 'pdf-color').checked = true; aplicar();
+        document.querySelectorAll('input[name=pdf-bn]').forEach(function (r) {
+          r.addEventListener('change', function () { bn = r.value === '1'; try { localStorage.setItem('mc-pdf-bn', bn ? '1' : '0'); } catch (e) {} aplicar(); });
+        });
+      });
+    })();
+    </script>
 </div>
 
 {% if not periodo.esta_activo %}
@@ -130,7 +154,7 @@
                 <i class="fas fa-globe me-1"></i>En línea</a>
             <a class="btn btn-outline-success btn-sm" href="{% url 'notas:descargar_planilla' periodo.id f.a.id %}">
                 <i class="fas fa-file-excel me-1"></i>Excel</a>
-            <a class="btn btn-outline-danger btn-sm" target="_blank" href="{% url 'notas:descargar_planilla_pdf' periodo.id f.a.id %}">
+            <a class="btn btn-outline-danger btn-sm pdf-notas" target="_blank" href="{% url 'notas:descargar_planilla_pdf' periodo.id f.a.id %}">
                 <i class="fas fa-file-pdf me-1"></i>PDF</a>
             {% if f.componentes %}
             <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#cfg-{{ f.a.id }}" aria-expanded="false">

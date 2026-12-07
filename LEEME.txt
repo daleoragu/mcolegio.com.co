@@ -1,26 +1,27 @@
-Mejoras mcolegio 0134 (solo los archivos que cambiaron desde la 0133)
+Mejoras mcolegio 0135 (solo los archivos que cambiaron desde la 0134)
 
-1. Planilla del plan individual (Mi salón) igual a la del colegio
-   - Cada componente con su color: encabezado, títulos N1, N2…, celdas y promedio.
-   - Líneas gruesas a los lados de cada componente y de los totales (pantalla, Excel y PDF).
-   - Nodos dentro de un componente: en «Lo que evalúo», botón «Nodos» junto a cada componente
-     (ej.: Saber 40 % = Tareas 25 % + Evaluaciones 15 %). Los nodos deben sumar lo del componente.
-     En la planilla, cada columna escoge «Saber › Tareas» o «Saber › Evaluaciones»; el componente
-     promedia sus nodos con su porcentaje. Una fila «Nodos» sale sobre las columnas.
-   - Convenciones con el código en el color de su componente y el nodo.
-   - El Excel sale en horizontal, ajustado al ancho de la hoja y con una décima.
+1. PDF de notas en BLANCO Y NEGRO
+   - Mis planillas: junto a «Notas: todas en un PDF» hay un selector «A color / Blanco y negro».
+     Lo escogido se aplica a todos los PDF de notas de la página y se recuerda en ese equipo.
+   - Planilla del plan individual (Mi salón): botón «Blanco y negro» al lado del PDF.
+   - Sin rellenos de color: los componentes se separan con las líneas gruesas, y las notas que no
+     aprueban salen subrayadas (en lugar de rojo).
+   - Por enlace: agregar ?bn=1 a la dirección del PDF.
 
-2. Estilo «todos los totales al final»: el nombre de cada componente va en VERTICAL, así cabe
-   completo sin ensanchar la columna. Aplica a la planilla del colegio (Excel y PDF) y a la del
-   plan individual (pantalla, Excel y PDF).
+2. Celdas de nota más ANGOSTAS en el PDF
+   - Cada nota ocupa lo justo para «4,5»; la tabla ya no se estira a toda la hoja.
+   - Si un componente o un nodo tiene pocas columnas y un título largo, esas columnas se
+     ensanchan solo lo necesario para que el título no se corte.
 
 Archivos:
   aula/logica.py
   aula/templates/aula/calificaciones.html
   aula/templates/aula/calificaciones_pdf.html
   aula/tests/test_planilla_examenes.py
-  notas/planillas/excel.py
+  notas/planillas/pdf.py
+  notas/views/planillas_views.py
   notas/templates/notas/planillas/planilla_notas_pdf.html
+  notas/templates/notas/docente/mis_planillas.html
+  notas/tests/test_planillas.py
 
-No hay migraciones (los nodos se guardan en el campo planilla que ya existe).
-Después de copiar: reiniciar el servidor.
+Sin migraciones. Después de copiar: reiniciar el servidor.

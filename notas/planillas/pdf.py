@@ -34,7 +34,39 @@ def _tam_nombre(nombre):
     return f'{max(5.5, min(LETRA, cabe)):.1f}'
 
 
-def datos_planilla(colegio, periodo, asignacion, config=None, escala=None):
+# Anchos (px) de las celdas: la nota «4,5» cabe en 24 px; el «Def» y cada promedio, en 28.
+ANCHO_NOTA, ANCHO_DEF = 24, 28
+
+
+def _necesita(texto, px_letra):
+    """Ancho para un título que puede partirse en dos renglones (sin cortar palabras)."""
+    palabra = max((len(p) for p in texto.split()), default=0)
+    return max(palabra * px_letra, len(texto) * px_letra / 2) + 6
+
+
+def _repartir(anchos, desde, hasta, falta):
+    if falta > 0:
+        for k in range(desde, hasta + 1):
+            anchos[k] += falta / (hasta - desde + 1)
+
+
+def anchos_columnas(componente, al_final=False):
+    """El ancho de cada columna de nota: lo justo para la nota, salvo que el título del
+    componente o de un nodo necesite más (se reparte entre sus columnas)."""
+    n = len(componente['columnas'])
+    anchos = [ANCHO_NOTA] * n
+    k = 0
+    for nodo in componente['nodos']:
+        _repartir(anchos, k, k + nodo['columnas'] - 1,
+                  _necesita(f"{nodo['nombre']} ({nodo['peso']}%)", 4.6) - ANCHO_NOTA * nodo['columnas'])
+        k += nodo['columnas']
+    if n:
+        hay = sum(anchos) + (0 if al_final else ANCHO_DEF)
+        _repartir(anchos, 0, n - 1, _necesita(f"{componente['nombre']} ({componente['peso']}%)", 5.4) - hay)
+    return [round(a) for a in anchos]
+
+
+def datos_planilla(colegio, periodo, asignacion, config=None, escala=None, al_final=False):
     """Todo lo de una asignación, listo para dibujar."""
     config = config or configuracion(colegio)
     escala = escala or escala_de(colegio, asignacion)
@@ -59,6 +91,8 @@ def datos_planilla(colegio, periodo, asignacion, config=None, escala=None):
                     'nodos': [{'nombre': n, 'peso': pct(w), 'columnas': k2 - k1 + 1}
                               for n, w, k1, k2 in tramos_de_nodos(d)] if d.get('nodos') else []}
                    for k, (c, d) in enumerate(plan.items())]
+    for comp in componentes:
+        comp['anchos'] = anchos_columnas(comp, al_final)
     convenciones = []
     for comp, (c, d) in zip(componentes, plan.items()):
         nodos_col = d.get('nodos_columnas') or []
@@ -99,17 +133,18 @@ def datos_planilla(colegio, periodo, asignacion, config=None, escala=None):
             'docente': asignacion.docente.user.get_full_name() if asignacion.docente_id else ''}
 
 
-def generar(request, colegio, periodo, asignaciones):
-    """Bytes del PDF con una página (o más) por asignación."""
+def generar(request, colegio, periodo, asignaciones, blanco_negro=False):
+    """Bytes del PDF con una página (o más) por asignación. blanco_negro: sin colores de relleno."""
     from weasyprint import HTML
     config = configuracion(colegio)
     # Cada asignación con su escala (la especial de la materia, si tiene).
-    planillas = [datos_planilla(colegio, periodo, a, config) for a in asignaciones]
-    escala = planillas[0]['escala'] if planillas else []
     from .columnas import estilo_de
+    estilo = estilo_de(colegio, request.user, config)[0]
+    planillas = [datos_planilla(colegio, periodo, a, config, al_final=estilo == 'final') for a in asignaciones]
+    escala = planillas[0]['escala'] if planillas else []
     html = render_to_string('notas/planillas/planilla_notas_pdf.html', {
         'colegio': colegio, 'periodo': periodo, 'planillas': planillas, 'escala': escala,
-        'estilo': estilo_de(colegio, request.user, config)[0],
-        'generado': timezone.localtime(),
+        'estilo': estilo,
+        'generado': timezone.localtime(), 'bn': blanco_negro,
     })
     return HTML(string=html, base_url=request.build_absolute_uri('/')).write_pdf()

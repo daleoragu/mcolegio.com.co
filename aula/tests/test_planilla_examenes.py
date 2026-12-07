@@ -321,6 +321,11 @@ class PlanillaIndividualConNodosYColores(ColegioDePrueba):
         r = profe.get(url)
         self.assertContains(r, 'au-vert')
         self.assertTrue(profe.get(url + '?formato=pdf').content.startswith(b'%PDF'))
+        self.assertTrue(profe.get(url + '?formato=pdf&bn=1').content.startswith(b'%PDF'))
+        self.assertContains(r, 'formato=pdf&bn=1')
+        aula.refresh_from_db()
+        anchos = logica._anchos_pdf(logica.tabla_calificaciones(aula))
+        self.assertEqual(len(anchos), len(logica.tabla_calificaciones(aula)['orden']))
         # El Excel se vuelve a importar igual
         from aula import importar
         filas, _ = importar.leer_archivo(archivo=io.BytesIO(profe.get(url + '?formato=excel').content))
