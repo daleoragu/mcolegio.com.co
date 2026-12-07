@@ -1,20 +1,22 @@
-MEJORAS mcolegio 0132 — Excel: nodos bajo el nombre del componente
-==================================================================
+mcolegio · mejoras 0133 · Planillas de notas en Excel y PDF
 
 Qué cambia
-- En la planilla de Excel, arriba va el componente (p. ej. SABER (50%)) y
-  debajo, en un color más claro, cada nodo con su porcentaje
-  (Tareas (30%), Evaluaciones (20%)) sobre sus columnas.
-- Un componente sin nodos ocupa las dos filas de título.
-- El «Def» de un componente con nodos baja desde la fila de los nodos.
-- Funciona igual con «promedio junto a cada componente» y «promedios al final».
-- Los Excel descargados antes se siguen pudiendo subir.
+- Títulos de las notas como N1, N2, N3… (horizontales, ya no se cortan).
+- Debajo de la tabla, «Convenciones»: qué es cada N1, N2… con su componente y nodo.
+  En el Excel, el nombre de cada nota se cambia ahí (casilla editable).
+- Cada componente con su propio color (título, «Def» y un tinte suave en sus notas)
+  y una línea gruesa a cada lado. Los nodos, en un tono más claro del mismo color.
+- Las columnas se ensanchan lo necesario para que quepa el título del componente
+  y el de cada nodo (p. ej. «PERSONAL (15%)», «Evaluaciones (30%)»).
+- El nombre del estudiante sale completo: si es largo, la letra se achica.
+- Los Excel descargados antes de esta mejora se siguen subiendo sin problema.
 
-Requiere las mejoras 0130 y 0131.
-
-Archivos (solo los que cambiaron desde la 0131)
+Archivos (4)
   notas/planillas/excel.py
+  notas/planillas/pdf.py
+  notas/templates/notas/planillas/planilla_notas_pdf.html
+  notas/tests/test_planillas.py
 
-Al instalar
-1. Copie el archivo sobre el proyecto (misma ruta).
-2. Reinicie la aplicación.
+Cómo instalar
+1. Copie los archivos encima de los del servidor, respetando las carpetas.
+2. Reinicie la aplicación. No hay migraciones ni collectstatic.
