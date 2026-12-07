@@ -7,6 +7,7 @@ Desde aquí, por cada asignatura:
   * descarga el Excel (una asignatura o todas) para trabajar sin internet;
   * sube el Excel de vuelta, con vista previa antes de guardar.
 """
+import json
 import re
 
 from django.contrib import messages
@@ -18,8 +19,9 @@ from django.views.decorators.http import require_POST
 
 from ..models import AsignacionDocente, Docente, PeriodoAcademico
 from ..planillas import excel as excel_mod
+from .. import componentes as _comp
 from ..planillas.columnas import (TOPE_COLUMNAS, columnas_del_plan, componentes_activos, configuracion,
-                                  guardar_plan, notas_guardadas)
+                                  guardar_plan, nodos_de_columnas, notas_guardadas)
 from ..permisos import es_admin, es_admin_usuario
 
 CLAVE_SESION = 'planilla_subida'
@@ -74,6 +76,7 @@ def mis_planillas(request):
     config = configuracion(request.colegio)
 
     filas = []
+    con_nodos = bool(config.docente_puede_usar_nodos)
     if periodo is not None:
         for a in asignaciones:
             componentes = []
@@ -84,9 +87,18 @@ def mis_planillas(request):
                 con_notas = set()
                 for notas in por_est.values():
                     con_notas.update(d for d, _ in notas)
+                nodos = _comp.nodos_de(a, codigo, con_nodos)
+                nodos_col = nodos_de_columnas(a, periodo, codigo, columnas, nodos) if nodos else []
+                nombres_nodos = [n for n, _ in nodos]
                 componentes.append({'codigo': codigo, 'nombre': nombre,
                                     'peso': format(peso.normalize(), 'f'), 'columnas': columnas,
-                                    'con_notas': sorted(con_notas)})
+                                    'con_notas': sorted(con_notas),
+                                    # Nodos del componente y el de cada columna (por posición), para el editor.
+                                    'nodos_json': json.dumps([{'nombre': n, 'peso': float(w)} for n, w in nodos]),
+                                    'nodos_texto': ' + '.join(f"{n} {format(w.normalize(), 'f')}%" for n, w in nodos),
+                                    'columnas_nodo': [{'nombre': col, 'nodo': nombres_nodos.index(nodos_col[i])}
+                                                      if nodos else {'nombre': col, 'nodo': None}
+                                                      for i, col in enumerate(columnas)]})
             filas.append({'a': a, 'componentes': componentes})
 
     from ..planillas.columnas import estilo_de
@@ -97,8 +109,38 @@ def mis_planillas(request):
         'docentes': (Docente.objects.filter(colegio=request.colegio).select_related('user')
                      .order_by('user__last_name') if es_admin(request) else None),
         'por_defecto': config.notas_por_componente, 'tope': TOPE_COLUMNAS,
-        'colegio': request.colegio,
+        'colegio': request.colegio, 'con_nodos': con_nodos,
     })
+
+
+def _nodos_pedidos(request, asignacion):
+    """Lee del formulario los nodos de cada componente y el nodo de cada columna.
+
+    Devuelve (nodos {código: [{nombre, peso}]} solo de los componentes que mandaron
+    nodos, nodo de cada columna {código: [nombre]}, errores)."""
+    if not _comp.nodos_habilitados(request.colegio):
+        return {}, {}, []
+    pesos = _comp.pesos(asignacion)
+    nodos, por_columna, errores = {}, {}, []
+    for codigo, nombre, _ in componentes_activos(asignacion):
+        if not request.POST.get(f'nodos_{codigo}'):
+            continue
+        lista = _comp.limpiar_nodos([{'nombre': n, 'peso': (p or '').replace(',', '.')} for n, p in zip(
+            request.POST.getlist(f'nodo_nombre_{codigo}'), request.POST.getlist(f'nodo_peso_{codigo}'))])
+        e = _comp.validar_nodos(lista, pesos.get(codigo, 0), nombre)
+        if e:
+            errores.extend(e)
+            continue
+        nodos[codigo] = lista
+        nombres = [n['nombre'] for n in lista]
+        columna = []
+        for v in request.POST.getlist(f'colnodo_{codigo}'):
+            try:
+                columna.append(nombres[int(v)])
+            except (ValueError, IndexError):
+                columna.append(None)          # guardar_plan le pone el de por defecto
+        por_columna[codigo] = columna
+    return nodos, por_columna, errores
 
 
 @login_required
@@ -110,7 +152,23 @@ def guardar_columnas(request, asignacion_id, periodo_id):
     if not _puede_editar(request, asignacion):
         return HttpResponseForbidden('Esta asignatura no es suya.')
     pedidas = {codigo: request.POST.getlist(f'col_{codigo}') for codigo, _, _ in componentes_activos(asignacion)}
-    _aplicar_columnas(request, asignacion, periodo, pedidas)
+    url = reverse('notas:mis_planillas') + f'?periodo={periodo.id}'
+    if es_admin(request) and asignacion.docente_id:
+        url += f'&docente={asignacion.docente_id}'
+    url += f'#asig-{asignacion.id}'
+    nodos, nodos_columnas, errores = _nodos_pedidos(request, asignacion)
+    if errores:
+        messages.error(request, 'No se guardó: ' + ' '.join(errores))
+        return redirect(url)
+    from django.db import transaction
+    from ..planillas.guardar import cambiar_nodos, recalcular_definitivas
+    with transaction.atomic():
+        for codigo, lista in nodos.items():
+            if lista != (asignacion.nodos or {}).get(codigo, []):
+                cambiar_nodos(asignacion, codigo, lista)
+        _aplicar_columnas(request, asignacion, periodo, pedidas, nodos_columnas)
+        if nodos or _comp.todos_los_nodos(asignacion):
+            recalcular_definitivas(asignacion)       # una columna pudo cambiar de nodo
     otras = []
     if request.POST.get('aplicar_todas') and asignacion.docente_id:
         # La misma cantidad y nombres de notas en todas las asignaturas del
@@ -125,13 +183,10 @@ def guardar_columnas(request, asignacion_id, periodo_id):
     else:
         messages.success(request, f'Columnas de {asignacion.curso.nombre} · {asignacion.materia.nombre} guardadas. '
                                   f'Así salen en línea y en el Excel.')
-    url = reverse('notas:mis_planillas') + f'?periodo={periodo.id}'
-    if es_admin(request) and asignacion.docente_id:
-        url += f'&docente={asignacion.docente_id}'
-    return redirect(url + f'#asig-{asignacion.id}')
+    return redirect(url)
 
 
-def _aplicar_columnas(request, asignacion, periodo, pedidas):
+def _aplicar_columnas(request, asignacion, periodo, pedidas, nodos_columnas=None):
     """Guarda las columnas pedidas ({código: [nombres]}) en una asignatura."""
     for codigo, nombre, _ in componentes_activos(asignacion):
         nombres = pedidas.get(codigo) or []
@@ -148,7 +203,7 @@ def _aplicar_columnas(request, asignacion, periodo, pedidas):
                 messages.warning(request, f'«{d}» de {nombre} en {asignacion.curso.nombre} · '
                                           f'{asignacion.materia.nombre} ya tiene notas, así que se dejó. '
                                           f'Bórrele las notas en la planilla en línea si quiere quitarla.')
-        guardar_plan(asignacion, periodo, codigo, limpios[:TOPE_COLUMNAS])
+        guardar_plan(asignacion, periodo, codigo, limpios[:TOPE_COLUMNAS], (nodos_columnas or {}).get(codigo))
 
 
 def _nombre_archivo(texto):

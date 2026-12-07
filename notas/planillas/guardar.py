@@ -176,3 +176,20 @@ def recalcular_definitivas(asignacion):
             Calificacion.objects.filter(pk=cal.pk).update(valor_nota=nueva)
             cambiadas += 1
     return cambiadas
+
+
+def cambiar_nodos(asignacion, codigo, nodos):
+    """Guarda los nodos (ya validados) de un componente y acomoda los planes de los
+    periodos abiertos: las columnas de un nodo que se renombró o quitó toman el reparto
+    por defecto. nodos = [] quita los nodos. No recalcula: llame recalcular_definitivas."""
+    from ..models.academicos import PlanNotas
+    from .columnas import guardar_plan
+    todos = dict(asignacion.nodos) if isinstance(asignacion.nodos, dict) else {}
+    if nodos:
+        todos[codigo] = nodos
+    else:
+        todos.pop(codigo, None)
+    asignacion.nodos = todos
+    asignacion.save(update_fields=['nodos'])
+    for plan in PlanNotas.objects.filter(asignacion=asignacion, componente=codigo, periodo__esta_activo=True):
+        guardar_plan(asignacion, plan.periodo, codigo, plan.columnas, plan.nodos)

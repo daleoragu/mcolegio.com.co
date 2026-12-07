@@ -199,3 +199,58 @@ class Nodos(ColegioDePrueba):
     def test_admin_habilita_en_configuracion(self):
         r = self.cliente(self.rectora).get('/admin/configuracion-calificaciones/')
         self.assertContains(r, 'trabajen por nodos')
+
+
+class NodosEnMisPlanillas(ColegioDePrueba):
+    """En Mis planillas («Configurar notas») también se parten los componentes y se escoge el nodo de cada columna."""
+
+    def setUp(self):
+        ConfiguracionCalificaciones.objects.update_or_create(colegio=self.a, defaults={'docente_puede_usar_nodos': True})
+
+    def url(self):
+        return f'/docente/planillas/{self.asig.id}/{self.p1.id}/columnas/'
+
+    def datos(self, **extra):
+        d = {'col_SABER': ['Taller 1', 'Taller 2', 'Quiz'], 'col_HACER': ['Nota 1'],
+             'nodos_SABER': '1', 'nodo_nombre_SABER': ['Tareas', 'Evaluaciones'], 'nodo_peso_SABER': ['40', '20'],
+             'colnodo_SABER': ['0', '0', '1']}
+        d.update(extra)
+        return d
+
+    def test_la_pagina_trae_el_editor(self):
+        r = self.cliente(self.u_docente).get(f'/docente/planillas/?periodo={self.p1.id}')
+        self.assertContains(r, 'data-nodos="[]"')
+        self.assertContains(r, 'class="mp-nodos"')
+
+    def test_guarda_nodos_y_columnas(self):
+        ana = self.estudiantes[0]
+        guardar_estudiante(self.a, self.asig, self.p1, ana,
+                           {'SABER': [('Taller 1', '4'), ('Taller 2', '5'), ('Quiz', '3')], 'HACER': [('Nota 1', '5')]})
+        self.assertEqual(definitiva(ana, self.p1), Decimal('4.40'))     # sin nodos: SABER = 4
+        r = self.cliente(self.u_docente).post(self.url(), self.datos(colnodo_SABER=['0', '1', '1']))
+        self.assertEqual(r.status_code, 302)
+        asig = AsignacionDocente.objects.get(pk=self.asig.pk)
+        self.assertEqual([n['nombre'] for n in asig.nodos['SABER']], ['Tareas', 'Evaluaciones'])
+        plan = PlanNotas.objects.get(asignacion=asig, periodo=self.p1, componente='SABER')
+        self.assertEqual(plan.columnas, ['Taller 1', 'Taller 2', 'Quiz'])
+        self.assertEqual(plan.nodos, ['Tareas', 'Evaluaciones', 'Evaluaciones'])
+        # Tareas 4; Evaluaciones (5+3)/2 = 4 → SABER 4 → igual 4,40; ahora Taller 2 a Tareas: (4,5·40 + 3·20)/60 = 4
+        r = self.cliente(self.u_docente).post(self.url(), self.datos(colnodo_SABER=['1', '0', '1']))
+        plan.refresh_from_db()
+        self.assertEqual(plan.columnas, ['Taller 2', 'Taller 1', 'Quiz'])     # agrupadas por nodo
+        # Tareas 5; Evaluaciones (4+3)/2 = 3,5 → SABER (5·40 + 3,5·20)/60 = 4,5 → 0,6·4,5 + 0,4·5 = 4,70
+        self.assertEqual(definitiva(ana, self.p1), Decimal('4.70'))
+        r = self.cliente(self.u_docente).get(f'/docente/planillas/?periodo={self.p1.id}')
+        self.assertContains(r, 'SABER 60% = Tareas 40% + Evaluaciones 20%')
+
+    def test_no_guarda_si_no_suman(self):
+        r = self.cliente(self.u_docente).post(self.url(), self.datos(nodo_peso_SABER=['40', '30']), follow=True)
+        self.assertContains(r, 'No se guardó')
+        self.assertEqual(AsignacionDocente.objects.get(pk=self.asig.pk).nodos, {})
+        self.assertFalse(PlanNotas.objects.filter(asignacion=self.asig, periodo=self.p1, componente='SABER').exists())
+
+    def test_quitar_nodos(self):
+        self.cliente(self.u_docente).post(self.url(), self.datos())
+        self.cliente(self.u_docente).post(self.url(), self.datos(nodo_nombre_SABER=[], nodo_peso_SABER=[], colnodo_SABER=[]))
+        self.assertEqual(AsignacionDocente.objects.get(pk=self.asig.pk).nodos, {})
+        self.assertEqual(PlanNotas.objects.get(asignacion=self.asig, periodo=self.p1, componente='SABER').nodos, [])

@@ -1,44 +1,20 @@
-MEJORAS mcolegio 0130 — Nodos dentro de cada componente
-=======================================================
+MEJORAS mcolegio 0132 — Excel: nodos bajo el nombre del componente
+==================================================================
 
 Qué cambia
-- El docente puede partir un componente del boletín en nodos con su propio
-  porcentaje. Ejemplo: ACADÉMICO 70 % = Tareas 40 % + Evaluaciones 30 %.
-- Cada columna de notas pertenece a un nodo. El promedio del componente es el
-  promedio ponderado de los nodos (un nodo sin notas cuenta 0).
-- El boletín no cambia: sigue mostrando ACADÉMICO, PERSONAL, SOCIAL...
-- Funciona igual en la planilla en línea, el Excel (descargar y subir), el PDF
-  de la planilla, PuntoExacto y el recálculo de definitivas.
-- Si cambian los nodos después de descargar un Excel, al subirlo avisa que se
-  descargue de nuevo.
+- En la planilla de Excel, arriba va el componente (p. ej. SABER (50%)) y
+  debajo, en un color más claro, cada nodo con su porcentaje
+  (Tareas (30%), Evaluaciones (20%)) sobre sus columnas.
+- Un componente sin nodos ocupa las dos filas de título.
+- El «Def» de un componente con nodos baja desde la fila de los nodos.
+- Funciona igual con «promedio junto a cada componente» y «promedios al final».
+- Los Excel descargados antes se siguen pudiendo subir.
 
-Archivos (solo los que cambiaron desde la 0129)
-  notas/componentes.py
-  notas/migrations/0068_nodos_dentro_del_componente.py
-  notas/models/academicos.py
-  notas/planillas/columnas.py
+Requiere las mejoras 0130 y 0131.
+
+Archivos (solo los que cambiaron desde la 0131)
   notas/planillas/excel.py
-  notas/planillas/guardar.py
-  notas/planillas/pdf.py
-  notas/static/notas/js/ingresar_notas.js
-  notas/templates/notas/partials/_panel_nodos.html
-  notas/templates/notas/partials/_tabla_notas.html
-  notas/templates/notas/planillas/planilla_notas_pdf.html
-  notas/tests/test_nodos.py
-  notas/views/ingreso_notas_views.py
-  puntoexacto/views.py
 
 Al instalar
-1. Copie los archivos sobre el proyecto (misma ruta).
-2. python manage.py migrate        (migración nueva 0068; los nodos con el
-                                     formato anterior se borran: hay que
-                                     volver a armarlos)
-3. python manage.py collectstatic   (cambió ingresar_notas.js)
-4. Reinicie la aplicación.
-
-Activarlo
-- Administrador: Configuración de calificaciones > «Permitir que los docentes
-  trabajen por nodos».
-- Docente: Ingresar notas > panel «Nodos de evaluación» > «Trabajar por nodos»
-  > en el componente, «Partir en nodos», ajuste nombres y porcentajes
-  (deben sumar lo que pesa el componente) > «Guardar nodos».
+1. Copie el archivo sobre el proyecto (misma ruta).
+2. Reinicie la aplicación.

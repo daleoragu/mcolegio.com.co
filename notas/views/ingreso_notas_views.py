@@ -314,18 +314,8 @@ def guardar_nodos(request):
     errores = _comp.validar_nodos(nodos, pesos[codigo], nombre_componente(asignacion, codigo))
     if errores:
         return JsonResponse({'status': 'error', 'message': ' '.join(errores)}, status=400)
-    from ..planillas.guardar import recalcular_definitivas
-    from ..models.academicos import PlanNotas
+    from ..planillas.guardar import cambiar_nodos, recalcular_definitivas
     with transaction.atomic():
-        todos = dict(asignacion.nodos) if isinstance(asignacion.nodos, dict) else {}
-        if nodos:
-            todos[codigo] = nodos
-        else:
-            todos.pop(codigo, None)
-        asignacion.nodos = todos
-        asignacion.save(update_fields=['nodos'])
-        # Las columnas ya planeadas: las de un nodo que se renombró o quitó toman el reparto por defecto.
-        for plan in PlanNotas.objects.filter(asignacion=asignacion, componente=codigo, periodo__esta_activo=True):
-            guardar_plan(asignacion, plan.periodo, codigo, plan.columnas, plan.nodos)
+        cambiar_nodos(asignacion, codigo, nodos)
         cambiadas = recalcular_definitivas(asignacion)
     return JsonResponse({'status': 'ok', 'definitivas': cambiadas, 'nodos': nodos})
