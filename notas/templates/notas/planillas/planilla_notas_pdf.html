@@ -11,9 +11,12 @@
     .datos td { padding: 3px 6px; border: 1px solid #c9ced6; }
     .datos strong { color: {{ colegio.color_primario|default:'#193661' }}; }
     /* Las celdas de nota, del ancho justo para «4,5»: la tabla no se estira a toda la hoja. */
-    table.notas { border-collapse: collapse; table-layout: fixed; width: 1px; }
+    table.notas { border-collapse: collapse; table-layout: fixed; width: 100%; }
     .notas thead th { overflow: hidden; }
     .notas thead tr.nodos th { font-size: 6.5pt; line-height: 1.1; }
+    /* Muchas notas: celdas angostas con letra más pequeña para que «4,5» y «N12» quepan. */
+    table.notas.apretada tbody td:not(.nombre) { font-size: 6.5pt; padding-left: 0; padding-right: 0; }
+    table.notas.apretada thead tr.codigos th { font-size: 5.5pt; padding-left: 0; padding-right: 0; }
     .notas th, .notas td { border: 1px solid #9aa4b2; padding: 1.5px 2px; text-align: center; }
     .notas thead th { background: {{ colegio.color_primario|default:'#193661' }}; color: {{ colegio.color_texto_primario|default:'#fff' }};
                       font-size: 7.5pt; font-weight: bold; }
@@ -59,10 +62,10 @@
         <td><strong>Curso:</strong> {{ p.asignacion.curso.nombre }}{% if p.asignacion.curso.sede %} · {{ p.asignacion.curso.sede }}{% endif %}</td>
         <td><strong>Periodo:</strong> {{ periodo.get_nombre_display }} {{ periodo.ano_lectivo }}</td>
     </tr></table>
-    <table class="notas">
-        <colgroup><col style="width:20px"><col style="width:210px">
-            {% for c in p.componentes %}{% for w in c.anchos %}<col style="width:{{ w }}px">{% endfor %}{% if estilo != 'final' %}<col style="width:28px">{% endif %}{% endfor %}
-            {% if estilo == 'final' %}{% for c in p.componentes %}<col style="width:28px">{% endfor %}{% endif %}
+    <table class="notas{% if p.apretada %} apretada{% endif %}">
+        <colgroup><col style="width:20px"><col style="width:{{ p.ancho_nombre }}px">
+            {% for c in p.componentes %}{% for w in c.anchos %}<col style="width:{{ w|stringformat:'.1f' }}px">{% endfor %}{% if estilo != 'final' %}<col style="width:{{ c.ancho_prom|stringformat:'.1f' }}px">{% endif %}{% endfor %}
+            {% if estilo == 'final' %}{% for c in p.componentes %}<col style="width:{{ c.ancho_prom|stringformat:'.1f' }}px">{% endfor %}{% endif %}
             <col style="width:30px"><col style="width:60px"><col style="width:34px"></colgroup>
         <thead>
             {% with filas_enc=p.hay_nodos|yesno:"3,2" %}

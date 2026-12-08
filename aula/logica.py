@@ -1185,10 +1185,13 @@ def excel_calificaciones(aula):
     return salida.getvalue()
 
 
+ANCHO_UTIL_MM, FIJAS_MM = 258, 8 + 52 + 13 + 19
+
+
 def _anchos_pdf(datos):
     """Ancho (mm) de cada columna del PDF: lo justo para «4,5», salvo que el título de su
     componente o de su nodo necesite más (se reparte entre sus columnas)."""
-    from notas.planillas.pdf import _necesita
+    from notas.planillas.pdf import _necesita, a_la_hoja
     final = datos['estilo'] == 'final'
     anchos = [9 if t == 'col' else (8.5 if final else 11) for t, _ in datos['orden']]
 
@@ -1203,6 +1206,18 @@ def _anchos_pdf(datos):
             k += g['span']
     ajustar(datos['fila_nodos'], 4.6)
     ajustar(datos['grupos'], 6.2)
+    # Toda la hoja: carta horizontal (259 mm útiles) menos N.º, estudiante, final y desempeño.
+    disponible, minimo, nombre = ANCHO_UTIL_MM - FIJAS_MM, 4.8, 52
+    falta = len(anchos) * minimo - disponible
+    if falta > 0:
+        # Muchas notas: la columna del estudiante cede hasta 38 mm y las notas bajan hasta 3,8 mm.
+        cede = min(falta, nombre - 38)
+        nombre -= cede
+        disponible += cede
+        minimo = max(3.8, min(minimo, disponible / len(anchos)))
+    anchos = a_la_hoja(anchos, disponible, minimo)
+    datos['ancho_nombre'] = f'{nombre:.1f}'
+    datos['apretada'] = min(anchos) < 5.3
     return [f'{a:.1f}' for a in anchos]
 
 
