@@ -313,6 +313,27 @@ class EstiloDeLaPlanilla(ColegioDePrueba):
                              'nodos': [{'nombre': 'Tareas', 'peso': '20', 'columnas': 2}, {'nombre': 'Evaluaciones', 'peso': '30', 'columnas': 1}]})
         self.assertGreater(n[2], ANCHO_NOTA)
 
+    def test_la_tabla_llena_el_ancho_de_la_hoja(self):
+        from notas.planillas.pdf import ANCHO_FIJAS, ANCHO_HOJA, ANCHO_MINIMO, a_la_hoja, ajustar_a_hoja
+        def comp(n):
+            return {'anchos': [24] * n}
+        # Pocas notas: se ensanchan hasta llenar la hoja, en proporción
+        pocas = [comp(2), comp(1)]
+        ajustar_a_hoja(pocas)
+        total = sum(sum(c['anchos']) + c['ancho_prom'] for c in pocas)
+        self.assertAlmostEqual(total, ANCHO_HOJA - ANCHO_FIJAS, delta=1)
+        self.assertGreater(pocas[0]['anchos'][0], 24)
+        # Muchas notas: se angostan para caber, sin bajar del mínimo
+        muchas = [comp(15), comp(15)]
+        ajustar_a_hoja(muchas)
+        total = sum(sum(c['anchos']) + c['ancho_prom'] for c in muchas)
+        self.assertAlmostEqual(total, ANCHO_HOJA - ANCHO_FIJAS, delta=1)
+        self.assertLess(muchas[0]['anchos'][0], 24)
+        self.assertGreaterEqual(min(muchas[0]['anchos']), ANCHO_MINIMO)
+        # Una columna que necesita más (un título largo) sigue siendo más ancha
+        r = a_la_hoja([24, 24, 60], 300, 18)
+        self.assertGreater(r[2], r[0]); self.assertAlmostEqual(sum(r), 300)
+
     def test_el_administrador_fija_el_estilo_para_todos(self):
         from notas.models.academicos import ConfiguracionCalificaciones
         from notas.planillas.columnas import estilo_de

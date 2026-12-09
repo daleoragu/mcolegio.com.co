@@ -15,7 +15,7 @@
   h1 { font-size: 12pt; text-align: center; margin: 4px 0 1px; }
   .datos { text-align: center; color: #444; font-size: 8pt; margin-bottom: 5px; }
   /* Las celdas de nota, del ancho justo: la tabla no se estira a toda la hoja. */
-  table.pl { border-collapse: collapse; table-layout: fixed; width: 1px; }
+  table.pl { border-collapse: collapse; table-layout: fixed; width: 100%; }
   table.pl th, table.pl td { border: 0.6pt solid #9aa6bb; padding: 2px 3px; text-align: center; }
   table.pl th { background: #1f3a68; color: #fff; font-size: 7.5pt; }
   table.pl th.grupo { background: #e9edf3; color: #1f3a68; }
@@ -36,6 +36,8 @@
   table.pl th.vert { height: 26mm; padding: 0; vertical-align: middle; overflow: hidden; }
   table.pl th.vert div { width: 25mm; margin-left: -8mm; transform: rotate(-90deg); text-align: center; white-space: nowrap; overflow: hidden; }
   table.pl thead th { overflow: hidden; }
+  table.pl.apretada tbody td:not(.nombre) { font-size: 6.5pt; padding-left: 0; padding-right: 0; }
+  table.pl.apretada thead th { font-size: 6pt; padding-left: 0; padding-right: 0; }
   {% if bn %}/* Blanco y negro: sin rellenos de color; los componentes se distinguen por las líneas gruesas. */
   table.pl th, table.pl td, .conv b.cod { background: #fff !important; color: #000 !important; }
   table.pl th, table.pl td { border-color: #555; }
@@ -48,8 +50,8 @@
 {% if encabezado and encabezado.tiene_algo %}{% include 'materiales/_encabezado_docente.html' %}{% endif %}
 <h1>Planilla de calificaciones · {{ aula.titulo }}</h1>
 <div class="datos">{{ aula.subtitulo }} · Docente: {{ docente }} · Nota mínima para aprobar: <b>{{ aprobacion|floatformat:"-2" }}</b> (en rojo lo que no la alcanza) · {{ hoy|date:"j \d\e F \d\e Y"|lower }}{% if componentes %} · {% for c in componentes %}{{ c.nombre }} {{ c.pct }} %{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}</div>
-<table class="pl">
-  <colgroup><col style="width:8mm"><col style="width:52mm">{% for w in anchos %}<col style="width:{{ w }}mm">{% endfor %}<col style="width:13mm"><col style="width:19mm"></colgroup>
+<table class="pl{% if apretada %} apretada{% endif %}">
+  <colgroup><col style="width:8mm"><col style="width:{{ ancho_nombre|default:'52' }}mm">{% for w in anchos %}<col style="width:{{ w }}mm">{% endfor %}<col style="width:13mm"><col style="width:19mm"></colgroup>
   <thead>
     {% if grupos %}<tr><th class="grupo" colspan="2"></th>{% for g in grupos %}<th class="grupo izq der{% if g.totales %} totales{% endif %}" colspan="{{ g.span }}"{% if g.color %} style="background:#{{ g.color }};color:#fff"{% endif %}>{{ g.nombre }}{% if g.porcentaje is not None %} <span style="white-space:nowrap">({{ g.pct }}&nbsp;%)</span>{% endif %}</th>{% endfor %}<th class="grupo" colspan="2"></th></tr>{% endif %}
     {% if fila_nodos %}<tr class="nodos"><th class="grupo" colspan="2">Nodos</th>{% for n in fila_nodos %}<th colspan="{{ n.span }}" style="background:#{{ n.tinte }}">{{ n.texto }}</th>{% endfor %}<th class="grupo" colspan="2"></th></tr>{% endif %}

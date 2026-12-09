@@ -1,27 +1,18 @@
-Mejoras mcolegio 0135 (solo los archivos que cambiaron desde la 0134)
+Mejoras 0136 — PDF de notas a todo el ancho de la hoja
 
-1. PDF de notas en BLANCO Y NEGRO
-   - Mis planillas: junto a «Notas: todas en un PDF» hay un selector «A color / Blanco y negro».
-     Lo escogido se aplica a todos los PDF de notas de la página y se recuerda en ese equipo.
-   - Planilla del plan individual (Mi salón): botón «Blanco y negro» al lado del PDF.
-   - Sin rellenos de color: los componentes se separan con las líneas gruesas, y las notas que no
-     aprueban salen subrayadas (en lugar de rojo).
-   - Por enlace: agregar ?bn=1 a la dirección del PDF.
-
-2. Celdas de nota más ANGOSTAS en el PDF
-   - Cada nota ocupa lo justo para «4,5»; la tabla ya no se estira a toda la hoja.
-   - Si un componente o un nodo tiene pocas columnas y un título largo, esas columnas se
-     ensanchan solo lo necesario para que el título no se corte.
-
-Archivos:
-  aula/logica.py
-  aula/templates/aula/calificaciones.html
-  aula/templates/aula/calificaciones_pdf.html
-  aula/tests/test_planilla_examenes.py
+Archivos (copiar encima de los existentes, misma ruta):
   notas/planillas/pdf.py
-  notas/views/planillas_views.py
   notas/templates/notas/planillas/planilla_notas_pdf.html
-  notas/templates/notas/docente/mis_planillas.html
+  aula/logica.py
+  aula/templates/aula/calificaciones_pdf.html
   notas/tests/test_planillas.py
 
-Sin migraciones. Después de copiar: reiniciar el servidor.
+Qué cambia:
+  - La tabla del PDF de notas (planilla del colegio y de Mi salón) ocupa
+    siempre todo el ancho de la hoja carta horizontal.
+  - Con pocas notas las celdas se ensanchan; con muchas se angostan en
+    proporción. Si son muchas, la columna del estudiante se reduce un poco
+    y la letra de las celdas baja para que todo quepa.
+  - Funciona igual en color y en blanco y negro.
+
+No requiere migraciones. Reiniciar la aplicación después de copiar.

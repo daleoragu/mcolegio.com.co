@@ -28,10 +28,10 @@ def _desempeno(nota, escala):
 ANCHO_NOMBRE, LETRA = 210, 8.0
 
 
-def _tam_nombre(nombre):
+def _tam_nombre(nombre, ancho=ANCHO_NOMBRE):
     # Mayúsculas en Arial: ~0,68 em por letra; 1 pt = 1,333 px; 6 px de relleno.
-    cabe = (ANCHO_NOMBRE - 6) / (max(len(nombre), 1) * 0.68 * 1.333)
-    return f'{max(5.5, min(LETRA, cabe)):.1f}'
+    cabe = (ancho - 6) / (max(len(nombre), 1) * 0.68 * 1.333)
+    return f'{max(5.0, min(LETRA, cabe)):.1f}'
 
 
 # Anchos (px) de las celdas: la nota «4,5» cabe en 24 px; el «Def» y cada promedio, en 28.
@@ -66,6 +66,60 @@ def anchos_columnas(componente, al_final=False):
     return [round(a) for a in anchos]
 
 
+def a_la_hoja(anchos, disponible, minimo):
+    """Reparte el ancho de la hoja entre las columnas de notas, en proporción a lo que cada una
+    necesita: con pocas notas se ensanchan hasta llenar la hoja; con muchas se angostan (sin bajar
+    de `minimo`) para que quepan. Así la tabla ocupa siempre todo el ancho."""
+    total = sum(anchos)
+    if not total or disponible <= 0:
+        return list(anchos)
+    salida = [a * disponible / total for a in anchos]
+    if min(salida) < minimo:
+        # Las que quedarían muy angostas se quedan en el mínimo; el resto se reparte entre las demás.
+        fijas = [a * disponible / total < minimo for a in anchos]
+        libre = disponible - minimo * sum(fijas)
+        resto = sum(a for a, f in zip(anchos, fijas) if not f)
+        salida = [minimo if f else (a * libre / resto if resto and libre > 0 else minimo)
+                  for a, f in zip(anchos, fijas)]
+    return salida
+
+
+# Ancho útil de la hoja carta horizontal (279,4 − 20 mm de márgenes) en px, y lo que ocupan
+# las columnas fijas: N.º, estudiante, final, desempeño y fallas.
+ANCHO_HOJA, ANCHO_FIJAS, ANCHO_MINIMO = 975, 20 + 210 + 30 + 60 + 34, 18
+# Con muchas notas, la columna del estudiante cede espacio hasta aquí (y el nombre va en letra
+# más pequeña) y cada nota puede bajar hasta ANCHO_APRETADO (con letra más pequeña).
+NOMBRE_MINIMO, ANCHO_APRETADO = 140, 14
+
+
+def ajustar_a_hoja(componentes):
+    """Pone en cada componente `anchos` (sus notas) y `ancho_prom` (su promedio) en px, de modo
+    que entre todas llenen la hoja. Devuelve el ancho de la columna del estudiante y si las
+    celdas quedaron apretadas (para usar letra más pequeña)."""
+    if not componentes:
+        return ANCHO_NOMBRE, False
+    base = []
+    for c in componentes:
+        base += list(c['anchos']) + [ANCHO_DEF]
+    nombre, minimo = ANCHO_NOMBRE, ANCHO_MINIMO
+    disponible = ANCHO_HOJA - ANCHO_FIJAS
+    falta = len(base) * minimo - disponible
+    if falta > 0:
+        # Primero cede la columna del nombre; si aún no cabe, las notas bajan del mínimo normal.
+        cede = min(falta, ANCHO_NOMBRE - NOMBRE_MINIMO)
+        nombre -= cede
+        disponible += cede
+        minimo = max(ANCHO_APRETADO, min(minimo, disponible / len(base)))
+    nuevos = a_la_hoja(base, disponible, minimo)
+    k = 0
+    for c in componentes:
+        n = len(c['anchos'])
+        c['anchos'] = [round(a, 1) for a in nuevos[k:k + n]]
+        c['ancho_prom'] = round(nuevos[k + n], 1)
+        k += n + 1
+    return nombre, min(nuevos) < 20
+
+
 def datos_planilla(colegio, periodo, asignacion, config=None, escala=None, al_final=False):
     """Todo lo de una asignación, listo para dibujar."""
     config = config or configuracion(colegio)
@@ -93,6 +147,7 @@ def datos_planilla(colegio, periodo, asignacion, config=None, escala=None, al_fi
                    for k, (c, d) in enumerate(plan.items())]
     for comp in componentes:
         comp['anchos'] = anchos_columnas(comp, al_final)
+    ancho_nombre, apretada = ajustar_a_hoja(componentes)
     convenciones = []
     for comp, (c, d) in zip(componentes, plan.items()):
         nodos_col = d.get('nodos_columnas') or []
@@ -119,7 +174,7 @@ def datos_planilla(colegio, periodo, asignacion, config=None, escala=None, al_fi
         final = total.quantize(CENTESIMA, rounding=ROUND_HALF_UP) if alguna else None
         nombre = f'{est.user.last_name} {est.user.first_name}'.strip().upper() or est.user.username
         filas.append({
-            'n': i, 'nombre': nombre, 'tam': _tam_nombre(nombre),
+            'n': i, 'nombre': nombre, 'tam': _tam_nombre(nombre, ancho_nombre),
             'componentes': celdas, 'final': final,
             'desempeno': _desempeno(final, escala) if final is not None else '',
             # En rojo lo que queda por debajo de la nota de aprobación del colegio, se llame como se llame.
@@ -128,6 +183,7 @@ def datos_planilla(colegio, periodo, asignacion, config=None, escala=None, al_fi
         })
     total_columnas = sum(len(c['columnas']) + 1 for c in componentes)
     return {'asignacion': asignacion, 'componentes': componentes, 'filas': filas, 'hay_nodos': hay_nodos,
+            'ancho_nombre': ancho_nombre, 'apretada': apretada,
             'convenciones': convenciones,
             'total_columnas': total_columnas, 'escala': escala,
             'docente': asignacion.docente.user.get_full_name() if asignacion.docente_id else ''}
