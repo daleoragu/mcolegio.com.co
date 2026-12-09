@@ -151,6 +151,12 @@
             <span class="app-label">Mi Salón Virtual</span>
         </a>
         {% endif %}
+        {% if 'acuerdos' in mods %}
+        <a href="{% url 'acuerdos:estudiante' %}" class="app-icon">
+            <div class="icon-container bg-est-boletin" style="background:#0f766e;"><i class="fas fa-handshake"></i></div>
+            <span class="app-label">Acuerdos pedagógicos</span>
+        </a>
+        {% endif %}
         {% if 'circulares' in mods %}
         <a href="{% url 'circulares:mis_circulares' %}" class="app-icon">
             <div class="icon-container bg-est-boletin" style="background:#2563eb;"><i class="fas fa-bullhorn"></i></div>

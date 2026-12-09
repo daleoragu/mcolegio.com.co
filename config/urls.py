@@ -41,6 +41,7 @@ urlpatterns = [
     path('actas/', include('actas.urls', namespace='actas')),
     path('certificados/', include('certificados.urls', namespace='certificados')),
     path('circulares/', include('circulares.urls', namespace='circulares')),
+    path('acuerdos/', include('acuerdos.urls', namespace='acuerdos')),
     path('chat/', include('chat.urls', namespace='chat')),
     path('copias/', include('copias.urls', namespace='copias')),
     path('votaciones/', include('votaciones.urls', namespace='votaciones')),

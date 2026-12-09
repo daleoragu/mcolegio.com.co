@@ -20,6 +20,8 @@ MODULOS = OrderedDict([
                       ('/certificados/',))),
     ('circulares', ('Circulares', 'Circulares a familias y docentes con confirmación de lectura.',
                     ('/circulares/',))),
+    ('acuerdos', ('Acuerdo pedagógico', 'Acuerdo de cada asignatura por periodo con sus porcentajes, nodos e indicadores; '
+                  'aprobación opcional de la administración.', ('/acuerdos/',))),
     ('calendario', ('Calendario escolar', 'Eventos del año (izadas, entregas, reuniones, festivos) con aviso y Google Calendar.',
                     ('/calendario/',))),
     ('actas', ('Actas', 'Actas de comisión de evaluación y actas libres.', ('/actas/',))),

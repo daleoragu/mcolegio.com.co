@@ -1,0 +1,79 @@
+{% extends 'notas/base.html' %}
+{% block page_title %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div><h4 class="mb-0"><i class="fas fa-gear me-2"></i>Acuerdo pedagógico · configuración</h4>
+        <p class="text-muted small mb-0">Cómo es el acuerdo en su colegio: el encabezado, el estilo, las secciones y si la administración lo aprueba.</p></div>
+    <a href="{% url 'acuerdos:revision' %}" class="btn btn-secondary btn-sm"><i class="fas fa-arrow-left me-1"></i>Revisión</a>
+</div>
+{% endblock %}
+{% block content %}
+{% include 'acuerdos/_estilos.html' %}
+<style>.ap-opc label { display:block; } .ap-opc input { margin-right:6px; } .ap-sec { border:1px solid #e5e7eb; border-radius:10px; padding:10px 12px; margin-bottom:8px; background:#fafbfc; }
+.ap-sec .mover { cursor:grab; color:#9ca3af; }</style>
+<form method="post">{% csrf_token %}
+<div class="row g-3">
+<div class="col-lg-6">
+  <div class="ap-tarjeta">
+    <h5>Aprobación</h5>
+    <div class="form-check">{{ form.requiere_aprobacion }}<label class="form-check-label" for="id_requiere_aprobacion">{{ form.requiere_aprobacion.label }}</label></div>
+    <div class="form-text">{{ form.requiere_aprobacion.help_text }}</div>
+  </div>
+  <div class="ap-tarjeta">
+    <h5>Encabezado</h5>
+    <div class="ap-opc">{% for r in form.encabezado %}<label>{{ r.tag }}{{ r.choice_label }} · <a href="{% url 'acuerdos:muestra' %}?encabezado={{ r.data.value }}" target="_blank" class="small">ver muestra</a></label>{% endfor %}</div>
+    <div class="form-text mb-2">«El encabezado del colegio» es el de <a href="{% url 'notas:encabezado_documentos' %}">Encabezado de documentos</a>. El de calidad se repite en cada página con estos datos:</div>
+    <div class="row g-2">
+        <div class="col-md-6"><label class="form-label small mb-0">{{ form.proceso.label }}</label>{{ form.proceso }}</div>
+        <div class="col-md-6"><label class="form-label small mb-0">{{ form.codigo.label }}</label>{{ form.codigo }}</div>
+        <div class="col-md-6"><label class="form-label small mb-0">{{ form.version.label }}</label>{{ form.version }}</div>
+        <div class="col-md-6"><label class="form-label small mb-0">{{ form.fecha_version.label }}</label>{{ form.fecha_version }}</div>
+    </div>
+  </div>
+  <div class="ap-tarjeta">
+    <h5>Estilo</h5>
+    <div class="ap-opc">{% for r in form.estilo %}<label>{{ r.tag }}{{ r.choice_label }} · <a href="{% url 'acuerdos:muestra' %}?estilo={{ r.data.value }}" target="_blank" class="small">ver muestra</a></label>{% endfor %}</div>
+    <div class="form-check mt-2">{{ form.docente_escoge_estilo }}<label class="form-check-label" for="id_docente_escoge_estilo">{{ form.docente_escoge_estilo.label }}</label></div>
+    <div class="form-check">{{ form.mostrar_notas }}<label class="form-check-label" for="id_mostrar_notas">{{ form.mostrar_notas.label }}</label></div>
+    <div class="form-check">{{ form.blanco_negro }}<label class="form-check-label" for="id_blanco_negro">{{ form.blanco_negro.label }}</label></div>
+  </div>
+  <div class="ap-tarjeta">
+    <h5>Título, introducción y firmas</h5>
+    <label class="form-label small mb-0">{{ form.titulo.label }}</label>{{ form.titulo }}
+    <label class="form-label small mb-0 mt-2">{{ form.introduccion.label }}</label>{{ form.introduccion }}<div class="form-text">{{ form.introduccion.help_text }}</div>
+    <div class="form-check mt-2">{{ form.firma_estudiante }}<label class="form-check-label" for="id_firma_estudiante">{{ form.firma_estudiante.label }}</label></div>
+    <div class="form-check">{{ form.firma_acudiente }}<label class="form-check-label" for="id_firma_acudiente">{{ form.firma_acudiente.label }}</label></div>
+  </div>
+</div>
+<div class="col-lg-6">
+  <div class="ap-tarjeta">
+    <h5>Secciones del acuerdo</h5>
+    <p class="text-muted small">Marque las que llevan los acuerdos de su colegio y arrástrelas para ordenarlas. Puede cambiarles el nombre y darles un texto inicial (el docente lo completa).</p>
+    <div id="ap-secciones">
+    {% for s in secciones %}
+    <div class="ap-sec" draggable="true"><input type="hidden" name="orden" value="{{ s.clave }}">
+        <div class="d-flex align-items-center gap-2"><i class="fas fa-grip-vertical mover"></i>
+            <input class="form-check-input mt-0" type="checkbox" name="activa_{{ s.clave }}" id="ac_{{ s.clave }}" {% if s.activa %}checked{% endif %}>
+            <label for="ac_{{ s.clave }}" class="fw-semibold">{{ s.titulo }}</label></div>
+        <input type="text" class="form-control form-control-sm mt-2" name="nombre_{{ s.clave }}" value="{{ s.nombre }}" placeholder="Otro nombre (opcional)" maxlength="60">
+        {% if s.clave == 'indicadores' %}<div class="form-text">Son los indicadores de logro del boletín de cada asignatura.</div>
+        {% else %}<textarea class="form-control form-control-sm mt-2" name="defecto_{{ s.clave }}" rows="2" placeholder="Texto inicial (opcional)">{{ s.defecto }}</textarea>{% endif %}
+    </div>
+    {% endfor %}
+    </div>
+  </div>
+</div>
+</div>
+<button class="btn btn-primary mb-4"><i class="fas fa-save me-1"></i>Guardar</button>
+</form>
+<script>
+(function () {
+  var caja = document.getElementById('ap-secciones'), arrastrado = null;
+  caja.querySelectorAll('.ap-sec').forEach(function (s) {
+    s.addEventListener('dragstart', function () { arrastrado = s; s.style.opacity = .5; });
+    s.addEventListener('dragend', function () { s.style.opacity = 1; arrastrado = null; });
+    s.addEventListener('dragover', function (e) { e.preventDefault(); if (!arrastrado || arrastrado === s) return;
+      var r = s.getBoundingClientRect(); caja.insertBefore(arrastrado, (e.clientY - r.top) > r.height / 2 ? s.nextSibling : s); });
+  });
+})();
+</script>
+{% endblock %}

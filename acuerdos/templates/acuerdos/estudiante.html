@@ -1,0 +1,13 @@
+{% extends 'notas/base.html' %}
+{% block page_title %}<h4 class="mb-0"><i class="fas fa-handshake me-2"></i>Acuerdos pedagógicos</h4>
+<p class="text-muted small mb-0">Cómo se evalúa cada asignatura en el periodo: los porcentajes, los indicadores y los compromisos.</p>{% endblock %}
+{% block content %}
+{% include 'acuerdos/_estilos.html' %}
+<form method="get" class="ap-tarjeta d-flex gap-2 align-items-end"><div><label class="form-label small mb-0">Periodo</label>
+    <select name="periodo" class="form-select form-select-sm" onchange="this.form.submit()">{% for p in periodos %}<option value="{{ p.id }}" {% if p.id == periodo.id %}selected{% endif %}>{{ p }}</option>{% endfor %}</select></div></form>
+<div class="ap-tarjeta p-0"><table class="table align-middle mb-0"><tbody>
+{% for f in filas %}<tr><td><b>{{ f.a.materia.nombre }}</b><br><small class="text-muted">{{ f.a.docente.user.get_full_name }}</small></td>
+    <td class="text-end">{% if f.acuerdo %}<a class="btn btn-sm btn-primary" target="_blank" href="{% url 'acuerdos:estudiante_pdf' f.acuerdo.id %}"><i class="fas fa-file-pdf me-1"></i>Ver acuerdo</a>{% else %}<span class="text-muted small">Todavía no está</span>{% endif %}</td></tr>
+{% empty %}<tr><td class="text-muted text-center py-4">No hay asignaturas en su curso.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
