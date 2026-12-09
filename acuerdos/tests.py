@@ -135,3 +135,59 @@ class Acuerdos(ColegioDePrueba):
         # Un acuerdo nuevo arranca con el texto por defecto.
         self.cliente(self.u_otro).get(self._url(self.asig_otro))
         self.assertEqual(AcuerdoPedagogico.objects.get(asignacion=self.asig_otro).textos, {'metodologia': 'Clases prácticas.'})
+
+    def test_cuadros_secciones_propias_y_formas(self):
+        rectora = self.cliente(self.rectora)
+        r = rectora.post('/acuerdos/configuracion/', {
+            'titulo': 'ACUERDO PEDAGÓGICO', 'estilo': 'tabla', 'encabezado': 'colegio', 'mostrar_notas': 'on',
+            'orden': ['cronograma', 'nueva1', 'compromisos', 'indicadores'],
+            'activa_cronograma': 'on', 'forma_cronograma': 'tabla', 'columnas_cronograma': 'Semana, Tema, Entrega',
+            'activa_nueva1': 'on', 'nombre_nueva1': 'Plan lector', 'forma_nueva1': 'texto',
+            'defecto_nueva1': 'Un libro por periodo.',
+            'activa_compromisos': 'on', 'forma_compromisos': 'lista', 'activa_indicadores': 'on',
+            'cuadro': ['Qué se evalúa', 'Fecha', ''], 'nivel_comp': 'on', 'nivel_nota': 'on',
+            'fijo_SABER': 'Lo que el estudiante conoce.'})
+        self.assertEqual(r.status_code, 302)
+        config = logica.config_de(self.a)
+        self.assertEqual(config.secciones_activas(), [('cronograma', 'Cronograma'), ('p1', 'Plan lector'),
+                                                      ('compromisos', 'Compromisos'),
+                                                      ('indicadores', 'Indicadores de desempeño')])
+        self.assertEqual(config.forma_de('cronograma'), ('tabla', ['Semana', 'Tema', 'Entrega']))
+        self.assertEqual(config.lista_cuadros(), [('', 'Qué se evalúa'), ('c2', 'Fecha')])
+        self.assertEqual(config.textos_por_defecto, {'p1': 'Un libro por periodo.'})
+        self.assertContains(rectora.get('/acuerdos/configuracion/'), 'Plan lector')
+
+        profe = self.cliente(self.u_docente)
+        pagina = profe.get(self._url())
+        self.assertContains(pagina, 'name="c2~nota|SABER|Quiz"')
+        self.assertNotContains(pagina, 'name="nodo|SABER|Tareas"')      # los nodos no se escriben en este colegio
+        self.assertContains(pagina, 'Lo que el estudiante conoce.')
+        profe.post(self._url(), {
+            'comp|SABER': 'Lo conceptual', 'nota|SABER|Quiz': 'Fracciones', 'c2~nota|SABER|Quiz': 'Semana 3',
+            'c9~nota|SABER|Quiz': 'no existe', 'nodo|SABER|Tareas': 'no se escribe',
+            'tab_cronograma__0': ['1', '2', ''], 'tab_cronograma__1': ['Fracciones', 'Decimales', ''],
+            'tab_cronograma__2': ['Taller', '', ''],
+            'sec_compromisos': '- Traer el cuaderno\nLlegar puntual\n', 'sec_p1': 'El principito', 'accion': 'guardar'})
+        ac = AcuerdoPedagogico.objects.get(asignacion=self.asig)
+        self.assertEqual(ac.detalle, {'comp|SABER': 'Lo conceptual', 'nota|SABER|Quiz': 'Fracciones',
+                                      'c2~nota|SABER|Quiz': 'Semana 3'})
+        self.assertEqual(ac.textos['cronograma'], [['1', 'Fracciones', 'Taller'], ['2', 'Decimales', '']])
+        pieza = logica.datos_pdf(self.asig, self.p1, ac, config)
+        secs = {s['clave']: s for s in pieza['secciones']}
+        self.assertEqual(secs['compromisos']['items'], ['Traer el cuaderno', 'Llegar puntual'])
+        self.assertEqual(secs['p1']['texto'], 'El principito')
+        quiz = pieza['componentes'][0]['nodos'][0]['notas'][1]
+        self.assertEqual([t['texto'] for t in quiz['textos']], ['Fracciones', 'Semana 3'])
+        for estilo in ('tabla', 'tarjetas', 'acta', 'compacto'):
+            r = profe.get(self._url(extra=f'pdf/?estilo={estilo}'))
+            self.assertTrue(r.content.startswith(b'%PDF'), estilo)
+        # Si el colegio cambia la forma, lo escrito se convierte.
+        self.assertEqual(logica.contenido(ac.textos['cronograma'], 'lista', []), ['1 · Fracciones · Taller', '2 · Decimales'])
+        # Quitar la sección propia.
+        rectora.post('/acuerdos/configuracion/', {'titulo': 'X', 'estilo': 'tabla', 'encabezado': 'colegio',
+                                                  'orden': ['p1', 'indicadores'], 'activa_p1': 'on',
+                                                  'nombre_p1': 'Plan lector', 'quitar_p1': 'on',
+                                                  'activa_indicadores': 'on', 'nivel_comp': 'on'})
+        config.refresh_from_db()
+        self.assertEqual(config.secciones_propias, [])
+        self.assertEqual(config.secciones, ['indicadores'])

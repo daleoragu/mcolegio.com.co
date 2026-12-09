@@ -9,7 +9,7 @@ from notas.permisos import es_admin
 from notas.planillas.columnas import configuracion as config_notas, plan_completo
 from notas.planillas.excel import _mezclar, aprobacion_de, color_componente, escala_de
 
-from .models import SECCIONES, AcuerdoPedagogico, ConfiguracionAcuerdo
+from .models import AcuerdoPedagogico, ConfiguracionAcuerdo
 
 LARGO_TEXTO = 4000      # cada sección
 LARGO_DETALLE = 600     # lo que va al lado de un componente, nodo o nota
@@ -24,8 +24,17 @@ def _pct(v):
     return format(Decimal(v).normalize(), 'f')
 
 
-def clave(*partes):
-    return '|'.join(str(p) for p in partes)
+def clave(*partes, cuadro=''):
+    """La clave del texto en el detalle: 'comp|SABER', 'nodo|SABER|Tareas'… El segundo cuadro y los demás
+    llevan su clave adelante: 'c2~comp|SABER'."""
+    base = '|'.join(str(p) for p in partes)
+    return f'{cuadro}~{base}' if cuadro else base
+
+
+def clave_valida(k, config):
+    cabeza, sep, resto = k.partition('|')
+    cuadro, _, nivel = cabeza.rpartition('~')
+    return bool(sep and resto) and nivel in config.lista_niveles() and cuadro in {c for c, _ in config.lista_cuadros()}
 
 
 def acuerdo_de(asignacion, periodo, crear=False):
@@ -40,7 +49,7 @@ def acuerdo_de(asignacion, periodo, crear=False):
     return acuerdo
 
 
-def estructura(asignacion, periodo, detalle=None, bn=False):
+def estructura(asignacion, periodo, detalle=None, bn=False, config=None):
     """Los componentes con su porcentaje, sus nodos y sus notas, como están en la planilla, y al lado
     de cada uno el texto del docente.
 
@@ -49,18 +58,33 @@ def estructura(asignacion, periodo, detalle=None, bn=False):
       'notas': [{'nombre', 'texto'}]   (las del componente sin nodos)}]
     """
     detalle = detalle or {}
+    config = config or config_de(asignacion.colegio)
+    cuadros, niveles = config.lista_cuadros(), config.lista_niveles()
+    fijos = config.textos_componentes or {}
+
+    def textos(*partes):
+        """Lo del docente en cada cuadro: 'texto' (el primero), 'textos' [{'titulo','clave','texto'}] y 'hay'."""
+        escribe = partes[0] in niveles
+        lista = [{'titulo': t, 'clave': clave(*partes, cuadro=c),
+                  'texto': detalle.get(clave(*partes, cuadro=c), '') if escribe else ''} for c, t in cuadros]
+        con_texto = [x for x in lista if x['texto']]
+        resumen = '; '.join((f"{x['titulo'].lower()}: " if len(lista) > 1 else '') + x['texto'].strip().rstrip('.')
+                            for x in con_texto)
+        return {'texto': lista[0]['texto'], 'textos': lista, 'hay': bool(con_texto), 'resumen': resumen,
+                'escribe': escribe}
+
     plan = plan_completo(asignacion, periodo, config=config_notas(asignacion.colegio))
     salida = []
     for k, (codigo, d) in enumerate(plan.items()):
         color = '#' + color_componente(k)
-        nota = lambda col: {'nombre': col, 'texto': detalle.get(clave('nota', codigo, col), '')}  # noqa: E731
-        comp = {'codigo': codigo, 'nombre': d['nombre'], 'peso': _pct(d['peso']),
+        nota = lambda col: {'nombre': col, **textos('nota', codigo, col)}  # noqa: E731
+        comp = {'codigo': codigo, 'nombre': d['nombre'], 'peso': _pct(d['peso']), 'fijo': fijos.get(codigo, ''),
                 'color': '#000000' if bn else color, 'claro': '#ffffff' if bn else '#' + _mezclar(color[1:], 0.88),
-                'texto': detalle.get(clave('comp', codigo), ''), 'nodos': [], 'notas': []}
+                **textos('comp', codigo), 'nodos': [], 'notas': []}
         if d.get('nodos'):
             for nombre, peso in d['nodos']:
                 comp['nodos'].append({
-                    'nombre': nombre, 'peso': _pct(peso), 'texto': detalle.get(clave('nodo', codigo, nombre), ''),
+                    'nombre': nombre, 'peso': _pct(peso), **textos('nodo', codigo, nombre),
                     'notas': [nota(c) for c, n in zip(d['columnas'], d['nodos_columnas']) if n == nombre]})
         else:
             comp['notas'] = [nota(c) for c in d['columnas']]
@@ -118,18 +142,27 @@ def docente_actual(request):
 def guardar(request, acuerdo, config, datos):
     """Guarda los textos que vienen del formulario. Devuelve los mensajes para el usuario."""
     avisos = []
-    claves_validas = {c for c, _, _ in SECCIONES if c != 'indicadores'}
     textos = dict(acuerdo.textos or {})
-    for c in claves_validas:
-        if f'sec_{c}' in datos:
+    for c, _, _ in config.catalogo():
+        if c == 'indicadores':
+            continue
+        forma, columnas = config.forma_de(c)
+        if forma == 'tabla' and f'tab_{c}__0' in datos:
+            filas = leer_cuadro(datos, c, len(columnas))
+            if filas:
+                textos[c] = filas
+            else:
+                textos.pop(c, None)
+        elif f'sec_{c}' in datos:
             texto = (datos.get(f'sec_{c}') or '').strip()[:LARGO_TEXTO]
             if texto:
                 textos[c] = texto
             else:
                 textos.pop(c, None)
-    detalle = {}
+    # Lo que ya no se ve (otro cuadro u otro nivel que el colegio quitó) se conserva por si lo vuelve a poner.
+    detalle = {k: v for k, v in (acuerdo.detalle or {}).items() if not clave_valida(k, config)}
     for k, v in datos.items():
-        if k.startswith(('comp|', 'nodo|', 'nota|')):
+        if '|' in k and clave_valida(k, config):
             v = (v or '').strip()[:LARGO_DETALLE]
             if v:
                 detalle[k] = v
@@ -147,6 +180,51 @@ def guardar(request, acuerdo, config, datos):
     acuerdo.save()
     _guardar_indicadores(acuerdo, datos)
     return avisos
+
+
+def leer_cuadro(datos, c, n_columnas):
+    """Las filas de una sección en cuadro: los campos tab_<c>__<columna> vienen en listas del mismo largo."""
+    lee = datos.getlist if hasattr(datos, 'getlist') else (lambda k: datos.get(k) or [])
+    columnas = [[(v or '').strip()[:LARGO_DETALLE] for v in lee(f'tab_{c}__{i}')] for i in range(n_columnas)]
+    filas = [list(f) for f in zip(*columnas)] if columnas else []
+    return [f for f in filas if any(f)][:60]
+
+
+def contenido(valor, forma, columnas):
+    """Lo guardado en una sección, como lo pide su forma: texto, lista de renglones o filas del cuadro.
+    Si el colegio cambió la forma después, se convierte lo que haya."""
+    if isinstance(valor, list):
+        filas = [[str(x) for x in f] if isinstance(f, list) else [str(f)] for f in valor]
+        if forma == 'tabla':
+            n = len(columnas)
+            return [(f + [''] * n)[:n] for f in filas]
+        renglones = [' · '.join(x for x in f if x) for f in filas]
+        return renglones if forma == 'lista' else '\n'.join(renglones)
+    texto = valor or ''
+    if forma == 'lista':
+        return [r.strip(' -•*\t') for r in texto.splitlines() if r.strip(' -•*\t')]
+    if forma == 'tabla':
+        return [([r] + [''] * len(columnas))[:len(columnas)] for r in texto.splitlines() if r.strip()]
+    return texto
+
+
+def secciones_de(config, textos, asignacion, periodo):
+    """Las secciones activas, cada una con su forma y lo que tiene:
+    [{'clave', 'titulo', 'ayuda', 'forma', 'columnas', 'texto', 'items', 'filas', 'vacia'}]"""
+    ayudas = {c: a for c, _, a in config.catalogo()}
+    salida = []
+    for c, titulo in config.secciones_activas():
+        forma, columnas = config.forma_de(c)
+        s = {'clave': c, 'titulo': titulo, 'ayuda': ayudas.get(c, ''), 'forma': forma, 'columnas': columnas,
+             'texto': '', 'items': [], 'filas': []}
+        if c == 'indicadores':
+            s['items'] = [i.descripcion for i in indicadores(asignacion, periodo)]
+        else:
+            valor = contenido((textos or {}).get(c), forma, columnas)
+            s[{'texto': 'texto', 'lista': 'items', 'tabla': 'filas'}[forma]] = valor
+        s['vacia'] = not (s['texto'] or s['items'] or s['filas'])
+        salida.append(s)
+    return salida
 
 
 def _guardar_indicadores(acuerdo, datos):
@@ -217,20 +295,17 @@ def datos_pdf(asignacion, periodo, acuerdo, config, estilo=None, bn=None):
     bn = config.blanco_negro if bn is None else bn
     estilo = estilo or (acuerdo.estilo if acuerdo and acuerdo.estilo else '') or config.estilo
     textos = (acuerdo.textos if acuerdo else None) or {}
-    secciones = []
-    for c, titulo in config.secciones_activas():
-        if c == 'indicadores':
-            items = [i.descripcion for i in indicadores(asignacion, periodo)]
-            secciones.append({'clave': c, 'titulo': titulo, 'items': items, 'texto': ''})
-        else:
-            secciones.append({'clave': c, 'titulo': titulo, 'texto': textos.get(c, ''), 'items': []})
+    secciones = secciones_de(config, textos, asignacion, periodo)
     escala = escala_de(asignacion.colegio, asignacion)
-    componentes = estructura(asignacion, periodo, acuerdo.detalle if acuerdo else {}, bn=bn)
+    componentes = estructura(asignacion, periodo, acuerdo.detalle if acuerdo else {}, bn=bn, config=config)
     return {
         'asignacion': asignacion, 'periodo': periodo, 'acuerdo': acuerdo, 'estilo': estilo,
         'componentes': componentes,
         'filas': filas_tabla(componentes, config.mostrar_notas),
         'hay_nodos': any(c['nodos'] for c in componentes),
+        'cuadros': config.lista_cuadros(),
+        'varios': len(config.lista_cuadros()) > 1,
+        'niveles': config.lista_niveles(),
         'total': _pct(sum((Decimal(c['peso']) for c in componentes), Decimal('0'))),
         'secciones': secciones,
         'escala': [{'desde': a, 'hasta': b, 'nombre': n} for a, b, n in escala],

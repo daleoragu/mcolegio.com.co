@@ -22,9 +22,31 @@ SECCIONES = [
     ('recursos', 'Recursos y materiales', 'Lo que el estudiante necesita.'),
     ('compromisos', 'Compromisos', 'Lo que se comprometen a hacer el estudiante y el docente.'),
     ('recuperacion', 'Actividades de apoyo y recuperación', 'Qué pasa con quien no alcanza los logros.'),
+    ('criterios', 'Criterios de evaluación', 'Qué se tiene en cuenta para calificar.'),
+    ('evidencias', 'Evidencias de aprendizaje', 'Lo que el estudiante entrega o muestra para demostrar lo aprendido.'),
+    ('dba', 'Derechos básicos de aprendizaje (DBA)', 'Los DBA que se trabajan en el periodo.'),
+    ('cronograma', 'Cronograma', 'Qué se hace cada semana y cuándo se entrega.'),
+    ('proyecto', 'Proyecto transversal', 'El proyecto con el que se articula la asignatura.'),
+    ('tareas', 'Tareas y trabajos', 'Cómo se dejan, cómo se entregan y qué pasa con las entregas tarde.'),
+    ('normas', 'Normas de clase', 'Los acuerdos de convivencia dentro del aula.'),
+    ('autoevaluacion', 'Autoevaluación y coevaluación', 'Cómo participa el estudiante en su propia evaluación.'),
+    ('inclusion', 'Flexibilización y ajustes razonables', 'Los ajustes para estudiantes con PIAR o necesidades particulares.'),
+    ('bibliografia', 'Bibliografía y enlaces', ''),
     ('observaciones', 'Observaciones', ''),
 ]
 SECCIONES_POR_DEFECTO = ['competencias', 'indicadores', 'metodologia', 'compromisos', 'recuperacion']
+
+# Cómo se llena cada sección: texto corrido, lista de puntos (un renglón = un punto) o un cuadro con columnas.
+FORMAS = [('texto', 'Texto'), ('lista', 'Lista de puntos'), ('tabla', 'Cuadro con columnas')]
+FORMAS_POR_DEFECTO = {
+    'recursos': {'forma': 'lista'}, 'compromisos': {'forma': 'lista'}, 'evidencias': {'forma': 'lista'},
+    'normas': {'forma': 'lista'}, 'bibliografia': {'forma': 'lista'}, 'criterios': {'forma': 'lista'},
+    'cronograma': {'forma': 'tabla', 'columnas': ['Semana', 'Tema', 'Actividades', 'Entrega']},
+}
+MAX_COLUMNAS = 6
+MAX_CUADROS = 4
+CUADRO_POR_DEFECTO = 'Qué se evalúa y cuándo'
+NIVELES = [('comp', 'Componentes'), ('nodo', 'Nodos'), ('nota', 'Notas (Taller 1, Quiz…)')]
 
 ESTILOS = [
     ('tabla', 'Tabla clásica'),
@@ -62,6 +84,14 @@ class ConfiguracionAcuerdo(models.Model):
     nombres_secciones = models.JSONField(default=dict, blank=True, help_text='{clave: título propio del colegio}')
     textos_por_defecto = models.JSONField(default=dict, blank=True,
                                           help_text='{clave: texto con el que arranca cada acuerdo nuevo}')
+    secciones_propias = models.JSONField(default=list, blank=True,
+                                         help_text='[{clave: "p1", titulo, ayuda}] secciones que creó el colegio')
+    formas = models.JSONField(default=dict, blank=True, help_text='{clave: {forma, columnas}}')
+    cuadros = models.JSONField(default=list, blank=True,
+                               help_text='Títulos de los cuadros que van al lado de cada componente, nodo o nota.')
+    niveles = models.JSONField(default=list, blank=True, help_text="Dónde escribe el docente: 'comp', 'nodo', 'nota'.")
+    textos_componentes = models.JSONField(default=dict, blank=True,
+                                          help_text='{codigo: descripción fija del componente que pone el colegio}')
     mostrar_notas = models.BooleanField(default=True, verbose_name='Mostrar las notas planeadas (Taller 1, Quiz…)')
     firma_estudiante = models.BooleanField(default=True, verbose_name='Firma del representante de los estudiantes')
     firma_acudiente = models.BooleanField(default=False, verbose_name='Firma del acudiente')
@@ -75,13 +105,40 @@ class ConfiguracionAcuerdo(models.Model):
     def __str__(self):
         return f'Acuerdo pedagógico · {self.colegio}'
 
+    def catalogo(self):
+        """Todas las secciones posibles: las de la plataforma y las que creó el colegio. [(clave, título, ayuda)]"""
+        propias = [(p['clave'], p.get('titulo') or 'Sección', p.get('ayuda', ''))
+                   for p in (self.secciones_propias or []) if p.get('clave')]
+        return list(SECCIONES) + propias
+
     def secciones_activas(self):
         """[(clave, título)] en el orden del colegio."""
-        validas = {c for c, _, _ in SECCIONES}
+        catalogo = self.catalogo()
+        validas = {c for c, _, _ in catalogo}
         claves = [c for c in (self.secciones or SECCIONES_POR_DEFECTO) if c in validas]
-        nombres = {c: t for c, t, _ in SECCIONES}
-        nombres.update({k: v for k, v in (self.nombres_secciones or {}).items() if v})
+        nombres = {c: t for c, t, _ in catalogo}
+        nombres.update({k: v for k, v in (self.nombres_secciones or {}).items() if v and k in validas})
         return [(c, nombres[c]) for c in claves]
+
+    def forma_de(self, clave):
+        """(forma, columnas) de una sección. Los indicadores siempre son lista."""
+        if clave == 'indicadores':
+            return 'lista', []
+        d = (self.formas or {}).get(clave) or FORMAS_POR_DEFECTO.get(clave) or {}
+        forma = d.get('forma') if d.get('forma') in dict(FORMAS) else 'texto'
+        columnas = [c for c in (d.get('columnas') or []) if c][:MAX_COLUMNAS] if forma == 'tabla' else []
+        if forma == 'tabla' and not columnas:
+            columnas = ['Columna 1', 'Columna 2']
+        return forma, columnas
+
+    def lista_cuadros(self):
+        """[(clave, título)] de los cuadros al lado de cada componente. El primero tiene clave '' (así quedan
+        los textos que ya existían)."""
+        titulos = [t for t in (self.cuadros or []) if t][:MAX_CUADROS] or [CUADRO_POR_DEFECTO]
+        return [('' if i == 0 else f'c{i + 1}', t) for i, t in enumerate(titulos)]
+
+    def lista_niveles(self):
+        return [n for n in (self.niveles or ['comp', 'nodo', 'nota']) if n in dict(NIVELES)]
 
 
 class AcuerdoPedagogico(models.Model):

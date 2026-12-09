@@ -10,5 +10,9 @@
 .ap-fila .ap-item small { color:#6b7280; }
 .ap-fila.ap-nota .ap-item { padding-left:18px; font-weight:400; }
 .ap-fila textarea { font-size:.88rem; min-height:38px; }
+.ap-cuadros { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:6px; }
+.ap-titulos { border-top:none; padding-bottom:0; } .ap-titulos small { font-weight:600; color:#6b7280; }
+.ap-tab textarea { min-height:32px; resize:vertical; }
+@media (max-width: 640px) { .ap-cuadros { grid-auto-flow:row; } .ap-titulos { display:none; } }
 @media (max-width: 640px) { .ap-fila { grid-template-columns: 1fr; gap:2px; } }
 </style>

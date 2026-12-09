@@ -25,19 +25,21 @@
     <h5 class="mb-1">Cómo se evalúa</h5>
     <p class="text-muted small">Los componentes, porcentajes, nodos y notas salen de su planilla{% if not componentes %} (todavía no hay componentes con porcentaje){% endif %}. Para cambiarlos use <a href="{% url 'notas:mis_planillas' %}?periodo={{ periodo.id }}">Mis planillas</a>.
         Al lado de cada uno escriba qué se evalúa, con qué evidencias y cuándo.</p>
+    {% if cuadros|length > 1 %}<div class="ap-fila ap-titulos"><div class="ap-item"></div><div class="ap-cuadros">{% for _, t in cuadros %}<small>{{ t }}</small>{% endfor %}</div></div>{% endif %}
     {% for c in componentes %}
     <div class="ap-comp" style="border-left-color:{{ c.color }}">
         <div class="ap-comp-cab" style="background:{{ c.claro }}; color:{{ c.color }}"><span>{{ c.nombre }}</span><span>{{ c.peso }} %</span></div>
-        <div class="ap-fila"><div class="ap-item"><b>{{ c.nombre }}</b> <small>en general</small></div>
-            <textarea name="comp|{{ c.codigo }}" class="form-control" rows="1" maxlength="{{ largo_detalle }}" placeholder="Qué abarca este componente…">{{ c.texto }}</textarea></div>
+        {% if c.fijo %}<div class="small text-muted px-2 pt-1">{{ c.fijo }}</div>{% endif %}
+        {% if c.escribe %}<div class="ap-fila"><div class="ap-item"><b>{{ c.nombre }}</b> <small>en general</small></div>
+            {% include 'acuerdos/_cuadros.html' with item=c ejemplo="Qué abarca este componente…" %}</div>{% endif %}
         {% for n in c.nodos %}
             <div class="ap-fila"><div class="ap-item"><b>{{ n.nombre }}</b> <small>{{ n.peso }} %</small></div>
-                <textarea name="nodo|{{ c.codigo }}|{{ n.nombre }}" class="form-control" rows="1" maxlength="{{ largo_detalle }}" placeholder="Qué se evalúa en {{ n.nombre|lower }}…">{{ n.texto }}</textarea></div>
+                {% if n.escribe %}{% include 'acuerdos/_cuadros.html' with item=n ejemplo="Qué se evalúa en este nodo…" %}{% endif %}</div>
             {% if config.mostrar_notas %}{% for x in n.notas %}<div class="ap-fila ap-nota"><div class="ap-item">{{ x.nombre }}</div>
-                <textarea name="nota|{{ c.codigo }}|{{ x.nombre }}" class="form-control" rows="1" maxlength="{{ largo_detalle }}" placeholder="Tema, evidencia o fecha…">{{ x.texto }}</textarea></div>{% endfor %}{% endif %}
+                {% if x.escribe %}{% include 'acuerdos/_cuadros.html' with item=x ejemplo="Tema, evidencia o fecha…" %}{% endif %}</div>{% endfor %}{% endif %}
         {% empty %}
             {% if config.mostrar_notas %}{% for x in c.notas %}<div class="ap-fila ap-nota"><div class="ap-item">{{ x.nombre }}</div>
-                <textarea name="nota|{{ c.codigo }}|{{ x.nombre }}" class="form-control" rows="1" maxlength="{{ largo_detalle }}" placeholder="Tema, evidencia o fecha…">{{ x.texto }}</textarea></div>{% endfor %}{% endif %}
+                {% if x.escribe %}{% include 'acuerdos/_cuadros.html' with item=x ejemplo="Tema, evidencia o fecha…" %}{% endif %}</div>{% endfor %}{% endif %}
         {% endfor %}
     </div>
     {% endfor %}
@@ -53,7 +55,17 @@
         <button type="button" class="btn btn-sm btn-outline-primary" onclick="var t=document.querySelector('#ap-nuevos textarea').cloneNode();t.value='';document.getElementById('ap-nuevos').appendChild(t);t.focus();"><i class="fas fa-plus me-1"></i>Otro indicador</button>
     {% else %}
         {% if s.ayuda %}<p class="text-muted small mb-2">{{ s.ayuda }}</p>{% endif %}
-        <textarea name="sec_{{ s.clave }}" class="form-control" rows="4">{{ s.texto }}</textarea>
+        {% if s.forma == 'tabla' %}
+            <div class="table-responsive"><table class="table table-sm table-bordered align-middle mb-2 ap-tab">
+                <thead class="table-light"><tr>{% for col in s.columnas %}<th class="small">{{ col }}</th>{% endfor %}</tr></thead>
+                <tbody>{% for f in s.filas %}<tr>{% for v in f %}<td class="p-1"><textarea name="tab_{{ s.clave }}__{{ forloop.counter0 }}" class="form-control form-control-sm border-0" rows="1">{{ v }}</textarea></td>{% endfor %}</tr>{% endfor %}</tbody>
+            </table></div>
+            <button type="button" class="btn btn-sm btn-outline-primary ap-otra-fila"><i class="fas fa-plus me-1"></i>Otra fila</button>
+            <span class="small text-muted ms-2">Las filas vacías no se guardan.</span>
+        {% else %}
+            {% if s.forma == 'lista' %}<p class="small text-muted mb-1">Un punto por renglón.</p>{% endif %}
+            <textarea name="sec_{{ s.clave }}" class="form-control" rows="4">{{ s.texto }}</textarea>
+        {% endif %}
     {% endif %}
 </div>
 {% endfor %}
@@ -71,5 +83,8 @@
 </div>
 </fieldset>
 </form>
-<script>document.querySelectorAll('.ap-fila textarea').forEach(function (t) { function ajustar() { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; } t.addEventListener('input', ajustar); ajustar(); });</script>
+<script>document.querySelectorAll('.ap-otra-fila').forEach(function (b) { b.addEventListener('click', function () {
+  var cuerpo = b.previousElementSibling.querySelector('tbody'), fila = cuerpo.lastElementChild.cloneNode(true);
+  fila.querySelectorAll('textarea').forEach(function (t) { t.value = ''; }); cuerpo.appendChild(fila); fila.querySelector('textarea').focus(); }); });
+document.querySelectorAll('.ap-fila textarea').forEach(function (t) { function ajustar() { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; } t.addEventListener('input', ajustar); ajustar(); });</script>
 {% endblock %}

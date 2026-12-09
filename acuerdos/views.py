@@ -11,7 +11,11 @@ from notas.models import AsignacionDocente, Curso, Docente, PeriodoAcademico
 from notas.permisos import admin_requerido, es_admin
 
 from . import logica
-from .models import ESTILOS, SECCIONES, AcuerdoPedagogico, ConfiguracionAcuerdo
+from notas.componentes import componentes as componentes_del_colegio
+
+from .models import ESTILOS, FORMAS, MAX_COLUMNAS, MAX_CUADROS, NIVELES, AcuerdoPedagogico, ConfiguracionAcuerdo
+
+LARGO_FIJO = 300
 
 
 def _periodo(request):
@@ -97,13 +101,16 @@ def editar(request, asignacion_id, periodo_id):
         else:
             messages.success(request, 'Acuerdo guardado.')
         return redirect(request.path)
-    secciones = []
-    for c, titulo in config.secciones_activas():
-        ayuda = next((a for k, _, a in SECCIONES if k == c), '')
-        secciones.append({'clave': c, 'titulo': titulo, 'ayuda': ayuda, 'texto': (acuerdo.textos or {}).get(c, '')})
+    secciones = logica.secciones_de(config, acuerdo.textos, asignacion, periodo)
+    for s in secciones:
+        if s['forma'] == 'lista':
+            s['texto'] = '\n'.join(s['items'])
+        if s['forma'] == 'tabla':
+            s['filas'] = s['filas'] + [[''] * len(s['columnas'])]     # siempre una fila libre al final
     return render(request, 'acuerdos/editar.html', {
         'colegio': request.colegio, 'config': config, 'a': asignacion, 'periodo': periodo, 'acuerdo': acuerdo,
-        'componentes': logica.estructura(asignacion, periodo, acuerdo.detalle),
+        'componentes': logica.estructura(asignacion, periodo, acuerdo.detalle, config=config),
+        'cuadros': config.lista_cuadros(), 'niveles': config.lista_niveles(),
         'secciones': secciones, 'indicadores': logica.indicadores(asignacion, periodo),
         'editable': editable, 'estilos': ESTILOS, 'es_admin': es_admin(request),
         'largo_detalle': logica.LARGO_DETALLE,
@@ -243,25 +250,82 @@ def configuracion(request):
     form = ConfiguracionForm(request.POST or None, instance=config)
     if request.method == 'POST' and form.is_valid():
         config = form.save(commit=False)
-        config.secciones = [c for c, _, _ in SECCIONES if request.POST.get(f'activa_{c}')] or ['indicadores']
-        orden = {c: i for i, c in enumerate(request.POST.getlist('orden'))}
-        config.secciones.sort(key=lambda c: orden.get(c, 99))
-        config.nombres_secciones = {c: request.POST.get(f'nombre_{c}', '').strip()[:60]
-                                    for c, _, _ in SECCIONES if request.POST.get(f'nombre_{c}', '').strip()}
-        config.textos_por_defecto = {c: request.POST.get(f'defecto_{c}', '').strip()[:logica.LARGO_TEXTO]
-                                     for c, _, _ in SECCIONES
-                                     if c != 'indicadores' and request.POST.get(f'defecto_{c}', '').strip()}
+        _guardar_secciones(config, request.POST)
+        _guardar_cuadros(config, request.POST, request.colegio)
         config.save()
         messages.success(request, 'Configuración guardada.')
         return redirect('acuerdos:configuracion')
     activas = config.secciones or [c for c, _ in config.secciones_activas()]
-    orden = activas + [c for c, _, _ in SECCIONES if c not in activas]
-    info = {c: (t, a) for c, t, a in SECCIONES}
-    secciones = [{'clave': c, 'titulo': info[c][0], 'ayuda': info[c][1], 'activa': c in activas,
-                  'nombre': (config.nombres_secciones or {}).get(c, ''),
-                  'defecto': (config.textos_por_defecto or {}).get(c, '')} for c in orden]
-    return render(request, 'acuerdos/configuracion.html', {'colegio': request.colegio, 'form': form, 'config': config,
-                                                           'secciones': secciones})
+    catalogo = config.catalogo()
+    orden = activas + [c for c, _, _ in catalogo if c not in activas]
+    info = {c: (t, a) for c, t, a in catalogo}
+    propias = {p['clave'] for p in (config.secciones_propias or [])}
+    secciones = []
+    for c in orden:
+        if c not in info:
+            continue
+        forma, columnas = config.forma_de(c)
+        secciones.append({'clave': c, 'titulo': info[c][0], 'ayuda': info[c][1], 'activa': c in activas,
+                          'propia': c in propias, 'forma': forma, 'columnas': ', '.join(columnas),
+                          'nombre': (config.nombres_secciones or {}).get(c, ''),
+                          'defecto': (config.textos_por_defecto or {}).get(c, '')})
+    cuadros = [t for _, t in config.lista_cuadros()]
+    componentes = [{'codigo': c.codigo, 'nombre': c.nombre, 'texto': (config.textos_componentes or {}).get(c.codigo, '')}
+                   for c in componentes_del_colegio(request.colegio)]
+    return render(request, 'acuerdos/configuracion.html', {
+        'colegio': request.colegio, 'form': form, 'config': config, 'secciones': secciones, 'formas': FORMAS,
+        'cuadros': cuadros + [''] * (MAX_CUADROS - len(cuadros)), 'niveles': NIVELES,
+        'niveles_activos': config.lista_niveles(), 'componentes': componentes, 'max_columnas': MAX_COLUMNAS})
+
+
+def _guardar_secciones(config, post):
+    """Secciones: cuáles van y en qué orden, su nombre, su forma, su texto inicial y las que creó el colegio."""
+    propias, usadas = [], set()
+    anteriores = {p['clave']: p for p in (config.secciones_propias or [])}
+    numero = max([int(k[1:]) for k in anteriores if k[1:].isdigit()] + [0])
+    orden, renombre = [], {}
+    for c in post.getlist('orden'):
+        if c in usadas:
+            continue
+        usadas.add(c)
+        if c in anteriores or c.startswith('nueva'):
+            titulo = post.get(f'nombre_{c}', '').strip()[:60]
+            if not titulo or post.get(f'quitar_{c}'):
+                continue                    # una sección propia sin nombre (o marcada para quitar) se elimina
+            if c.startswith('nueva'):
+                numero += 1
+                renombre[c] = f'p{numero}'
+            propias.append({'clave': renombre.get(c, c), 'titulo': titulo,
+                            'ayuda': post.get(f'ayuda_{c}', '').strip()[:150]})
+        orden.append(c)
+    config.secciones_propias = propias
+    validas = {c for c, _, _ in config.catalogo()}
+    def k(c):
+        return renombre.get(c, c)
+    config.secciones = [k(c) for c in orden if k(c) in validas and post.get(f'activa_{c}')] or ['indicadores']
+    config.nombres_secciones = {k(c): post.get(f'nombre_{c}', '').strip()[:60] for c in orden
+                                if k(c) in validas and k(c) not in {p['clave'] for p in propias} and post.get(f'nombre_{c}', '').strip()}
+    formas, defectos = {}, {}
+    for c in orden:
+        if k(c) not in validas or k(c) == 'indicadores':
+            continue
+        forma = post.get(f'forma_{c}', 'texto')
+        forma = forma if forma in dict(FORMAS) else 'texto'
+        columnas = [x.strip()[:40] for x in post.get(f'columnas_{c}', '').split(',') if x.strip()][:MAX_COLUMNAS]
+        formas[k(c)] = {'forma': forma, 'columnas': columnas} if forma == 'tabla' else {'forma': forma}
+        texto = post.get(f'defecto_{c}', '').strip()[:logica.LARGO_TEXTO]
+        if texto and forma != 'tabla':
+            defectos[k(c)] = texto
+    config.formas, config.textos_por_defecto = formas, defectos
+
+
+def _guardar_cuadros(config, post, colegio):
+    """Los cuadros al lado de cada componente, en qué niveles escribe el docente y la descripción fija de
+    cada componente."""
+    config.cuadros = [t.strip()[:50] for t in post.getlist('cuadro') if t.strip()][:MAX_CUADROS]
+    config.niveles = [n for n, _ in NIVELES if post.get(f'nivel_{n}')] or ['comp']
+    config.textos_componentes = {c.codigo: post.get(f'fijo_{c.codigo}', '').strip()[:LARGO_FIJO]
+                                 for c in componentes_del_colegio(colegio) if post.get(f'fijo_{c.codigo}', '').strip()}
 
 
 @admin_requerido

@@ -41,6 +41,10 @@
     h2.sec { font-size: 10pt; margin: 10px 0 4px; padding: 2px 0; border-bottom: 1.2px solid {% if bn %}#000{% else %}{{ prim }}{% endif %};
              color: {% if bn %}#000{% else %}{{ prim }}{% endif %}; page-break-after: avoid; }
     .sec-texto { text-align: justify; white-space: pre-line; margin: 0 0 4px; }
+    table.sec-tabla { width: 100%; border-collapse: collapse; margin: 2px 0 6px; font-size: 8.6pt; }
+    table.sec-tabla th { border: 1px solid #8f98a6; background: {% if bn %}#fff{% else %}#eef1f6{% endif %}; padding: 3px 5px; text-align: left; font-size: 8pt; }
+    table.sec-tabla td { border: 1px solid #b6bdc8; padding: 3px 5px; vertical-align: top; }
+    .fijo { font-style: italic; color: #4b5563; }
     ul.ind { margin: 2px 0 4px 16px; padding: 0; } ul.ind li { margin-bottom: 2px; }
     .vacio { color: #9aa1ab; font-style: italic; }
     .bloque { page-break-inside: avoid; }
@@ -64,6 +68,7 @@
     .tarjeta td { padding: 3px 8px; border-top: 1px solid #e3e6eb; vertical-align: top; }
     .tarjeta td.izq { width: 38%; font-weight: bold; }
     .tarjeta td.izq .pc { font-weight: normal; color: #555; }
+    .tarjeta tr.tit td { font-size: 7.8pt; font-weight: bold; color: #555; background: #f7f8fa; }
     .tarjeta td.nota { padding-left: 20px; font-weight: normal; }
 
     /* --- Estilo: acta --- */
@@ -135,13 +140,14 @@
             siguiente acuerdo pedagógico para el {{ p.periodo.get_nombre_display|lower }} de {{ p.periodo.ano_lectivo }}:</p>
         <p class="clausula"><b class="n">Primera. Evaluación.</b> La nota del periodo se obtiene así:</p>
         <ul class="acta-lista">
-        {% for c in p.componentes %}<li><b>{{ c.nombre }} ({{ c.peso }} %)</b>{% if c.texto %}: {{ c.texto }}{% endif %}
-            {% if c.nodos %}Se compone de: {% for n in c.nodos %}{{ n.nombre }} ({{ n.peso }} %){% if n.texto %}, {{ n.texto|lower|default:"" }}{% endif %}{% if config.mostrar_notas and n.notas %} [{% for x in n.notas %}{{ x.nombre }}{% if x.texto %}: {{ x.texto }}{% endif %}{% if not forloop.last %}; {% endif %}{% endfor %}]{% endif %}{% if not forloop.last %}; {% else %}.{% endif %}{% endfor %}
-            {% elif config.mostrar_notas and c.notas %}Notas: {% for x in c.notas %}{{ x.nombre }}{% if x.texto %} ({{ x.texto }}){% endif %}{% if not forloop.last %}; {% else %}.{% endif %}{% endfor %}{% endif %}</li>{% endfor %}
+        {% for c in p.componentes %}<li><b>{{ c.nombre }} ({{ c.peso }} %)</b>{% if c.fijo %}: {{ c.fijo|lower }}{% endif %}{% if c.hay %}{% if c.fijo %} {% else %}: {% endif %}{{ c.resumen|capfirst }}.{% endif %}
+            {% if c.nodos %} Se compone de: {% for n in c.nodos %}{{ n.nombre }} ({{ n.peso }} %){% if n.hay %}, {{ n.resumen|lower }}{% endif %}{% if config.mostrar_notas and n.notas %} [{% for x in n.notas %}{{ x.nombre }}{% if x.hay %}: {{ x.resumen }}{% endif %}{% if not forloop.last %}; {% endif %}{% endfor %}]{% endif %}{% if not forloop.last %}; {% else %}.{% endif %}{% endfor %}
+            {% elif config.mostrar_notas and c.notas %} Notas: {% for x in c.notas %}{{ x.nombre }}{% if x.hay %} ({{ x.resumen }}){% endif %}{% if not forloop.last %}; {% else %}.{% endif %}{% endfor %}{% endif %}</li>{% endfor %}
         </ul>
         {% for s in p.secciones %}
-        <p class="clausula"><b class="n">{% cycle 'Segunda' 'Tercera' 'Cuarta' 'Quinta' 'Sexta' 'Séptima' 'Octava' 'Novena' %}. {{ s.titulo }}.</b>
+        <p class="clausula"><b class="n">{% cycle 'Segunda' 'Tercera' 'Cuarta' 'Quinta' 'Sexta' 'Séptima' 'Octava' 'Novena' 'Décima' 'Undécima' 'Duodécima' 'Decimotercera' 'Decimocuarta' 'Decimoquinta' 'Decimosexta' 'Decimoséptima' 'Decimoctava' 'Decimonovena' 'Vigésima' %}. {{ s.titulo }}.</b>
             {% if s.items %}</p><ul class="acta-lista">{% for i in s.items %}<li>{{ i }}</li>{% endfor %}</ul>
+            {% elif s.filas %}</p>{% include 'acuerdos/_seccion_pdf.html' %}
             {% elif s.texto %}{{ s.texto|linebreaksbr }}</p>{% else %}<span class="vacio">Sin definir.</span></p>{% endif %}
         {% endfor %}
         <p class="clausula"><b class="n">Escala.</b> La valoración se hace con la escala del colegio{% for e in p.escala %}{% if forloop.first %}: {% endif %}{{ e.nombre|title }} de {{ e.desde|floatformat:"-1" }} a {{ e.hasta|floatformat:"-1" }}{% if not forloop.last %}; {% else %}.{% endif %}{% endfor %}
@@ -154,44 +160,44 @@
         {% for c in p.componentes %}
         <div class="tarjeta" style="border-left-color:{{ c.color }}">
             <div class="cab" style="background:{{ c.claro }}; color:{{ c.color }}">{{ c.nombre }} <span class="pc">{{ c.peso }} %</span></div>
-            {% if c.texto %}<div class="txt">{{ c.texto|linebreaksbr }}</div>{% endif %}
+            {% if c.fijo %}<div class="txt fijo">{{ c.fijo }}</div>{% endif %}
+            {% if c.hay %}<div class="txt">{% include 'acuerdos/_textos_pdf.html' with item=c varios=p.varios %}</div>{% endif %}
             <table>
+            {% if p.varios and c.nodos or p.varios and config.mostrar_notas and c.notas %}<tr class="tit"><td class="izq"></td>{% for _, t in p.cuadros %}<td>{{ t }}</td>{% endfor %}</tr>{% endif %}
             {% for n in c.nodos %}
-                <tr><td class="izq">{{ n.nombre }} <span class="pc">· {{ n.peso }} %</span></td><td>{{ n.texto|linebreaksbr|default:"" }}</td></tr>
-                {% if config.mostrar_notas %}{% for x in n.notas %}<tr><td class="izq nota">{{ x.nombre }}</td><td>{{ x.texto|linebreaksbr }}</td></tr>{% endfor %}{% endif %}
+                <tr><td class="izq">{{ n.nombre }} <span class="pc">· {{ n.peso }} %</span></td>{% for t in n.textos %}<td>{{ t.texto|linebreaksbr }}</td>{% endfor %}</tr>
+                {% if config.mostrar_notas %}{% for x in n.notas %}<tr><td class="izq nota">{{ x.nombre }}</td>{% for t in x.textos %}<td>{{ t.texto|linebreaksbr }}</td>{% endfor %}</tr>{% endfor %}{% endif %}
             {% empty %}
-                {% if config.mostrar_notas %}{% for x in c.notas %}<tr><td class="izq">{{ x.nombre }}</td><td>{{ x.texto|linebreaksbr }}</td></tr>{% endfor %}{% endif %}
+                {% if config.mostrar_notas %}{% for x in c.notas %}<tr><td class="izq">{{ x.nombre }}</td>{% for t in x.textos %}<td>{{ t.texto|linebreaksbr }}</td>{% endfor %}</tr>{% endfor %}{% endif %}
             {% endfor %}
             </table>
         </div>
         {% endfor %}
         {% for s in p.secciones %}<div class="bloque"><h2 class="sec">{{ s.titulo }}</h2>
-            {% if s.clave == 'indicadores' %}{% if s.items %}<ul class="ind">{% for i in s.items %}<li>{{ i }}</li>{% endfor %}</ul>{% else %}<p class="vacio">Sin indicadores registrados.</p>{% endif %}
-            {% elif s.texto %}<p class="sec-texto">{{ s.texto }}</p>{% else %}<p class="vacio">Sin definir.</p>{% endif %}</div>{% endfor %}
+            {% include 'acuerdos/_seccion_pdf.html' %}</div>{% endfor %}
 
     {# ===================== TABLA CLÁSICA Y COMPACTO ===================== #}
     {% else %}
-        {% if p.estilo == 'compacto' %}{% for s in p.secciones %}{% if s.clave == 'competencias' %}<h2 class="sec">{{ s.titulo }}</h2><p class="sec-texto">{{ s.texto|default:"—" }}</p>{% endif %}{% endfor %}{% endif %}
+        {% if p.estilo == 'compacto' %}{% for s in p.secciones %}{% if s.clave == 'competencias' %}<h2 class="sec">{{ s.titulo }}</h2>{% include 'acuerdos/_seccion_pdf.html' %}{% endif %}{% endfor %}{% endif %}
         <h2 class="sec">Componentes de evaluación</h2>
         <table class="eval">
             <thead><tr><th style="width:21%">Componente</th><th>%</th>
                 {% if p.hay_nodos %}<th style="width:18%">Nodo</th><th>%</th>{% endif %}
-                {% if config.mostrar_notas %}<th style="width:14%">Nota</th><th>Qué se evalúa y cuándo</th>{% endif %}</tr></thead>
+                {% if config.mostrar_notas %}<th style="width:14%">Nota</th>{% for _, t in p.cuadros %}<th>{{ t }}</th>{% endfor %}{% endif %}</tr></thead>
             <tbody>
             {% for f in p.filas %}<tr>
-                {% if f.comp %}<td class="comp" rowspan="{{ f.span_comp }}" style="border-left:4px solid {{ f.comp.color }}">{{ f.comp.nombre }}{% if f.comp.texto %}<span class="t">{{ f.comp.texto|linebreaksbr }}</span>{% endif %}</td>
+                {% if f.comp %}<td class="comp" rowspan="{{ f.span_comp }}" style="border-left:4px solid {{ f.comp.color }}">{{ f.comp.nombre }}{% if f.comp.fijo %}<span class="t fijo">{{ f.comp.fijo }}</span>{% endif %}{% include 'acuerdos/_textos_pdf.html' with item=f.comp varios=p.varios %}</td>
                     <td class="pct" rowspan="{{ f.span_comp }}">{{ f.comp.peso }} %</td>{% endif %}
-                {% if p.hay_nodos and f.abre_nodo %}{% if f.nodo %}<td rowspan="{{ f.span_nodo }}">{{ f.nodo.nombre }}{% if f.nodo.texto %}<span class="t">{{ f.nodo.texto|linebreaksbr }}</span>{% endif %}</td>
+                {% if p.hay_nodos and f.abre_nodo %}{% if f.nodo %}<td rowspan="{{ f.span_nodo }}">{{ f.nodo.nombre }}{% include 'acuerdos/_textos_pdf.html' with item=f.nodo varios=p.varios %}</td>
                     <td class="pct" rowspan="{{ f.span_nodo }}">{{ f.nodo.peso }} %</td>{% else %}<td rowspan="{{ f.span_nodo }}">—</td><td class="pct" rowspan="{{ f.span_nodo }}">—</td>{% endif %}{% endif %}
-                {% if config.mostrar_notas %}<td>{{ f.nota.nombre|default:"—" }}</td><td>{{ f.nota.texto|linebreaksbr }}</td>{% endif %}
+                {% if config.mostrar_notas %}<td>{{ f.nota.nombre|default:"—" }}</td>{% if f.nota %}{% for x in f.nota.textos %}<td>{{ x.texto|linebreaksbr }}</td>{% endfor %}{% else %}{% for _ in p.cuadros %}<td></td>{% endfor %}{% endif %}{% endif %}
             </tr>{% endfor %}
-            <tr class="total"><td>Total</td><td class="pct">{{ p.total }} %</td>{% if p.hay_nodos %}<td></td><td></td>{% endif %}{% if config.mostrar_notas %}<td></td><td></td>{% endif %}</tr>
+            <tr class="total"><td>Total</td><td class="pct">{{ p.total }} %</td>{% if p.hay_nodos %}<td></td><td></td>{% endif %}{% if config.mostrar_notas %}<td></td>{% for _ in p.cuadros %}<td></td>{% endfor %}{% endif %}</tr>
             </tbody>
         </table>
         <div class="{% if p.estilo == 'compacto' %}cols{% endif %}">
         {% for s in p.secciones %}{% if not p.estilo == 'compacto' or s.clave != 'competencias' %}<div class="bloque"><h2 class="sec">{{ s.titulo }}</h2>
-            {% if s.clave == 'indicadores' %}{% if s.items %}<ul class="ind">{% for i in s.items %}<li>{{ i }}</li>{% endfor %}</ul>{% else %}<p class="vacio">Sin indicadores registrados.</p>{% endif %}
-            {% elif s.texto %}<p class="sec-texto">{{ s.texto }}</p>{% else %}<p class="vacio">Sin definir.</p>{% endif %}</div>{% endif %}{% endfor %}
+            {% include 'acuerdos/_seccion_pdf.html' %}</div>{% endif %}{% endfor %}
         </div>
     {% endif %}
 

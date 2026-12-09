@@ -1,0 +1,1 @@
+{% for t in item.textos %}{% if t.texto %}<span class="t">{% if varios %}<i>{{ t.titulo }}:</i> {% endif %}{{ t.texto|linebreaksbr }}</span>{% endif %}{% endfor %}

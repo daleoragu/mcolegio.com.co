@@ -47,32 +47,83 @@
 <div class="col-lg-6">
   <div class="ap-tarjeta">
     <h5>Secciones del acuerdo</h5>
-    <p class="text-muted small">Marque las que llevan los acuerdos de su colegio y arrástrelas para ordenarlas. Puede cambiarles el nombre y darles un texto inicial (el docente lo completa).</p>
+    <p class="text-muted small">Marque las que llevan los acuerdos de su colegio y arrástrelas para ordenarlas. A cada una le puede cambiar el nombre, escoger cómo se llena (texto, lista de puntos o cuadro con columnas) y darle un texto inicial que el docente completa.</p>
     <div id="ap-secciones">
     {% for s in secciones %}
     <div class="ap-sec" draggable="true"><input type="hidden" name="orden" value="{{ s.clave }}">
         <div class="d-flex align-items-center gap-2"><i class="fas fa-grip-vertical mover"></i>
             <input class="form-check-input mt-0" type="checkbox" name="activa_{{ s.clave }}" id="ac_{{ s.clave }}" {% if s.activa %}checked{% endif %}>
-            <label for="ac_{{ s.clave }}" class="fw-semibold">{{ s.titulo }}</label></div>
-        <input type="text" class="form-control form-control-sm mt-2" name="nombre_{{ s.clave }}" value="{{ s.nombre }}" placeholder="Otro nombre (opcional)" maxlength="60">
+            <label for="ac_{{ s.clave }}" class="fw-semibold">{{ s.titulo }}</label>
+            {% if s.propia %}<span class="badge bg-info-subtle text-info-emphasis">propia</span>
+            <label class="ms-auto small text-danger"><input type="checkbox" name="quitar_{{ s.clave }}" class="form-check-input mt-0 me-1">Quitar</label>{% endif %}</div>
+        {% if s.propia %}
+            <input type="text" class="form-control form-control-sm mt-2" name="nombre_{{ s.clave }}" value="{{ s.titulo }}" placeholder="Nombre de la sección" maxlength="60" required>
+            <input type="text" class="form-control form-control-sm mt-1" name="ayuda_{{ s.clave }}" value="{{ s.ayuda }}" placeholder="Ayuda para el docente (opcional)" maxlength="150">
+        {% else %}
+            <input type="text" class="form-control form-control-sm mt-2" name="nombre_{{ s.clave }}" value="{{ s.nombre }}" placeholder="Otro nombre (opcional)" maxlength="60">
+        {% endif %}
         {% if s.clave == 'indicadores' %}<div class="form-text">Son los indicadores de logro del boletín de cada asignatura.</div>
-        {% else %}<textarea class="form-control form-control-sm mt-2" name="defecto_{{ s.clave }}" rows="2" placeholder="Texto inicial (opcional)">{{ s.defecto }}</textarea>{% endif %}
+        {% else %}
+            <div class="d-flex gap-2 mt-2 align-items-center flex-wrap">
+                <select name="forma_{{ s.clave }}" class="form-select form-select-sm ap-forma" style="max-width:190px">
+                    {% for v, n in formas %}<option value="{{ v }}" {% if s.forma == v %}selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+                <input type="text" class="form-control form-control-sm ap-columnas" name="columnas_{{ s.clave }}" value="{{ s.columnas }}" placeholder="Columnas separadas por coma: Semana, Tema, Entrega" style="flex:1; min-width:200px; {% if s.forma != 'tabla' %}display:none{% endif %}">
+            </div>
+            <textarea class="form-control form-control-sm mt-2 ap-defecto" name="defecto_{{ s.clave }}" rows="2" placeholder="Texto inicial (opcional){% if s.forma == 'lista' %}: un punto por renglón{% endif %}" {% if s.forma == 'tabla' %}style="display:none"{% endif %}>{{ s.defecto }}</textarea>
+        {% endif %}
     </div>
     {% endfor %}
     </div>
+    <button type="button" class="btn btn-sm btn-outline-primary" id="ap-nueva"><i class="fas fa-plus me-1"></i>Agregar una sección propia</button>
+    <div class="form-text">Por ejemplo «Salidas pedagógicas», «Uso del celular» o «Plan lector». Cada sección puede ser texto, lista de puntos o un cuadro con las columnas que usted defina.</div>
+  </div>
+  <div class="ap-tarjeta">
+    <h5>Cuadros al lado de cada componente</h5>
+    <p class="text-muted small">Lo que el docente escribe al lado de cada componente, nodo o nota. Puede tener hasta {{ cuadros|length }} cuadros, por ejemplo «Qué se evalúa», «Evidencias» y «Fecha».</p>
+    {% for t in cuadros %}<input type="text" class="form-control form-control-sm mb-1" name="cuadro" value="{{ t }}" maxlength="50" placeholder="{% if forloop.first %}Qué se evalúa y cuándo{% else %}Otro cuadro (opcional){% endif %}">{% endfor %}
+    <div class="mt-2 small fw-semibold">El docente escribe al lado de:</div>
+    {% for v, n in niveles %}<div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="nivel_{{ v }}" id="nv_{{ v }}" {% if v in niveles_activos %}checked{% endif %}><label class="form-check-label small" for="nv_{{ v }}">{{ n }}</label></div>{% endfor %}
+    <div class="form-text">Los nodos solo aparecen en las asignaturas que los usan. Las notas, si está marcado «Mostrar las notas planeadas».</div>
+  </div>
+  <div class="ap-tarjeta">
+    <h5>Descripción de cada componente</h5>
+    <p class="text-muted small">Opcional: un texto fijo del colegio que sale debajo del nombre del componente en todos los acuerdos (el docente no lo cambia). Ej.: Saber · «Lo que el estudiante conoce y comprende».</p>
+    {% for c in componentes %}<label class="form-label small mb-0">{{ c.nombre }}</label>
+    <input type="text" class="form-control form-control-sm mb-2" name="fijo_{{ c.codigo }}" value="{{ c.texto }}" maxlength="300">{% endfor %}
   </div>
 </div>
 </div>
 <button class="btn btn-primary mb-4"><i class="fas fa-save me-1"></i>Guardar</button>
 </form>
+<template id="ap-plantilla"><div class="ap-sec" draggable="true"><input type="hidden" name="orden" value="__K__">
+    <div class="d-flex align-items-center gap-2"><i class="fas fa-grip-vertical mover"></i>
+        <input class="form-check-input mt-0" type="checkbox" name="activa___K__" checked><span class="fw-semibold">Sección nueva</span></div>
+    <input type="text" class="form-control form-control-sm mt-2" name="nombre___K__" placeholder="Nombre de la sección" maxlength="60" required>
+    <input type="text" class="form-control form-control-sm mt-1" name="ayuda___K__" placeholder="Ayuda para el docente (opcional)" maxlength="150">
+    <div class="d-flex gap-2 mt-2 align-items-center flex-wrap">
+        <select name="forma___K__" class="form-select form-select-sm ap-forma" style="max-width:190px">{% for v, n in formas %}<option value="{{ v }}">{{ n }}</option>{% endfor %}</select>
+        <input type="text" class="form-control form-control-sm ap-columnas" name="columnas___K__" placeholder="Columnas separadas por coma" style="flex:1; min-width:200px; display:none"></div>
+    <textarea class="form-control form-control-sm mt-2 ap-defecto" name="defecto___K__" rows="2" placeholder="Texto inicial (opcional)"></textarea>
+</div></template>
 <script>
 (function () {
   var caja = document.getElementById('ap-secciones'), arrastrado = null;
-  caja.querySelectorAll('.ap-sec').forEach(function (s) {
+  function preparar(s) {
+    var f = s.querySelector('.ap-forma');
+    if (f) f.addEventListener('change', function () {
+      s.querySelector('.ap-columnas').style.display = f.value === 'tabla' ? '' : 'none';
+      s.querySelector('.ap-defecto').style.display = f.value === 'tabla' ? 'none' : '';
+    });
     s.addEventListener('dragstart', function () { arrastrado = s; s.style.opacity = .5; });
     s.addEventListener('dragend', function () { s.style.opacity = 1; arrastrado = null; });
     s.addEventListener('dragover', function (e) { e.preventDefault(); if (!arrastrado || arrastrado === s) return;
       var r = s.getBoundingClientRect(); caja.insertBefore(arrastrado, (e.clientY - r.top) > r.height / 2 ? s.nextSibling : s); });
+  }
+  caja.querySelectorAll('.ap-sec').forEach(preparar);
+  var n = 0, plantilla = document.getElementById('ap-plantilla').innerHTML;
+  document.getElementById('ap-nueva').addEventListener('click', function () {
+    n += 1; var d = document.createElement('div'); d.innerHTML = plantilla.replace(/__K__/g, 'nueva' + n);
+    var s = d.firstElementChild; caja.appendChild(s); preparar(s); s.querySelector('input[type=text]').focus();
   });
 })();
 </script>
