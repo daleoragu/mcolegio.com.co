@@ -207,3 +207,33 @@ class Acuerdos(ColegioDePrueba):
         self.assertContains(profe.get(self._url()), 'Taller 1')
         profe.post(self._url(), {'notas': 'si', 'accion': 'guardar'})
         self.assertIs(AcuerdoPedagogico.objects.get().mostrar_notas, False)
+
+    def test_sin_notas_dice_cuantas_notas_aproximadas(self):
+        from acuerdos.models import ConfiguracionAcuerdo
+        profe = self.cliente(self.u_docente)
+        profe.post(self._url(), {'notas': 'no', 'accion': 'guardar'})
+        r = profe.get(self._url())
+        self.assertContains(r, 'name="cant|SABER|Tareas"')
+        self.assertContains(r, 'notas aprox.')
+        # Sin escribir nada, sale lo de la planilla: Tareas tiene 2 notas y Evaluaciones 1.
+        ac = AcuerdoPedagogico.objects.get()
+        saber = next(c for c in logica.estructura(self.asig, self.p1, ac.detalle) if c['codigo'] == 'SABER')
+        self.assertEqual([n['cant_texto'] for n in saber['nodos']], ['aprox. 2 notas', 'aprox. 1 nota'])
+        # El docente lo cambia por un aproximado.
+        profe.post(self._url(), {'notas': 'no', 'cant|SABER|Tareas': '3 a 4', 'nodo|SABER|Tareas': 'Talleres en clase',
+                                 'accion': 'guardar'})
+        ac.refresh_from_db()
+        self.assertEqual(ac.detalle['cant|SABER|Tareas'], '3 a 4')
+        p = logica.datos_pdf(self.asig, self.p1, ac, logica.config_de(self.a))
+        self.assertTrue(p['ver_cantidad'])
+        saber = next(c for c in p['componentes'] if c['codigo'] == 'SABER')
+        self.assertEqual(saber['nodos'][0]['cant_texto'], 'aprox. 3 a 4 notas')
+        for estilo in ('tabla', 'tarjetas', 'acta', 'compacto'):
+            self.assertTrue(profe.get(self._url(extra=f'pdf/?estilo={estilo}')).content.startswith(b'%PDF'))
+        # Si se vacía, vuelve a lo de la planilla; y el colegio puede apagarlo.
+        profe.post(self._url(), {'notas': 'no', 'cant|SABER|Tareas': '', 'accion': 'guardar'})
+        ac.refresh_from_db()
+        self.assertNotIn('cant|SABER|Tareas', ac.detalle)
+        ConfiguracionAcuerdo.objects.filter(colegio=self.a).update(cantidad_notas=False)
+        self.assertNotContains(profe.get(self._url()), 'notas aprox.')
+        self.assertFalse(logica.datos_pdf(self.asig, self.p1, ac, logica.config_de(self.a))['ver_cantidad'])

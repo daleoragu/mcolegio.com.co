@@ -13,6 +13,7 @@ from .models import AcuerdoPedagogico, ConfiguracionAcuerdo
 
 LARGO_TEXTO = 4000      # cada sección
 LARGO_DETALLE = 600     # lo que va al lado de un componente, nodo o nota
+LARGO_CANTIDAD = 30     # «3», «3 a 4», «una por semana»…
 
 
 def config_de(colegio):
@@ -73,6 +74,19 @@ def estructura(asignacion, periodo, detalle=None, bn=False, config=None):
         return {'texto': lista[0]['texto'], 'textos': lista, 'hay': bool(con_texto), 'resumen': resumen,
                 'escribe': escribe}
 
+    def cantidad(n, *partes):
+        """Cuántas notas lleva (aproximado): lo que escribió el docente o, si no, las de la planilla."""
+        k = clave('cant', *partes)
+        propio = (detalle.get(k) or '').strip()
+        valor = propio or (str(n) if n else '')
+        if not valor:
+            texto = ''
+        elif 'nota' in valor.lower():
+            texto = valor
+        else:
+            texto = f"aprox. {valor} {'nota' if valor == '1' else 'notas'}"
+        return {'cant_clave': k, 'cant_propia': propio, 'cant_planilla': n, 'cant_texto': texto}
+
     plan = plan_completo(asignacion, periodo, config=config_notas(asignacion.colegio))
     salida = []
     for k, (codigo, d) in enumerate(plan.items()):
@@ -83,11 +97,13 @@ def estructura(asignacion, periodo, detalle=None, bn=False, config=None):
                 **textos('comp', codigo), 'nodos': [], 'notas': []}
         if d.get('nodos'):
             for nombre, peso in d['nodos']:
-                comp['nodos'].append({
-                    'nombre': nombre, 'peso': _pct(peso), **textos('nodo', codigo, nombre),
-                    'notas': [nota(c) for c, n in zip(d['columnas'], d['nodos_columnas']) if n == nombre]})
+                notas = [nota(c) for c, n in zip(d['columnas'], d['nodos_columnas']) if n == nombre]
+                comp['nodos'].append({'nombre': nombre, 'peso': _pct(peso), **textos('nodo', codigo, nombre),
+                                      **cantidad(len(notas), codigo, nombre), 'notas': notas})
+            comp.update(cantidad(0, codigo))
         else:
             comp['notas'] = [nota(c) for c in d['columnas']]
+            comp.update(cantidad(len(comp['notas']), codigo))
         salida.append(comp)
     return salida
 
@@ -166,6 +182,14 @@ def guardar(request, acuerdo, config, datos):
             v = (v or '').strip()[:LARGO_DETALLE]
             if v:
                 detalle[k] = v
+    # Cuántas notas (aproximado) de cada componente o nodo: vacío = las de la planilla.
+    for k, v in datos.items():
+        if k.startswith('cant|') and k.count('|') in (1, 2):
+            v = (v or '').strip()[:LARGO_CANTIDAD]
+            if v:
+                detalle[k] = v
+            else:
+                detalle.pop(k, None)
     acuerdo.textos, acuerdo.detalle = textos, detalle
     if (config.docente_escoge_notas or es_admin(request)) and 'notas' in datos:
         acuerdo.mostrar_notas = {'si': True, 'no': False}.get(datos.get('notas'))
@@ -313,6 +337,7 @@ def datos_pdf(asignacion, periodo, acuerdo, config, estilo=None, bn=None):
         'componentes': componentes,
         'filas': filas_tabla(componentes, notas),
         'ver_notas': notas,
+        'ver_cantidad': not notas and config.cantidad_notas,
         'hay_nodos': any(c['nodos'] for c in componentes),
         'cuadros': config.lista_cuadros(),
         'varios': len(config.lista_cuadros()) > 1,

@@ -45,6 +45,7 @@
     table.sec-tabla th { border: 1px solid #8f98a6; background: {% if bn %}#fff{% else %}#eef1f6{% endif %}; padding: 3px 5px; text-align: left; font-size: 8pt; }
     table.sec-tabla td { border: 1px solid #b6bdc8; padding: 3px 5px; vertical-align: top; }
     .fijo { font-style: italic; color: #4b5563; }
+    .cant { display: block; font-weight: normal; font-size: 8pt; font-style: italic; color: #6b7280; margin-top: 2px; }
     ul.ind { margin: 2px 0 4px 16px; padding: 0; } ul.ind li { margin-bottom: 2px; }
     .vacio { color: #9aa1ab; font-style: italic; }
     .bloque { page-break-inside: avoid; }
@@ -141,7 +142,8 @@
         <p class="clausula"><b class="n">Primera. Evaluación.</b> La nota del periodo se obtiene así:</p>
         <ul class="acta-lista">
         {% for c in p.componentes %}<li><b>{{ c.nombre }} ({{ c.peso }} %)</b>{% if c.fijo %}: {{ c.fijo|lower }}{% endif %}{% if c.hay %}{% if c.fijo %} {% else %}: {% endif %}{{ c.resumen|capfirst }}.{% endif %}
-            {% if c.nodos %} Se compone de: {% for n in c.nodos %}{{ n.nombre }} ({{ n.peso }} %){% if n.hay %}, {{ n.resumen|lower }}{% endif %}{% if p.ver_notas and n.notas %} [{% for x in n.notas %}{{ x.nombre }}{% if x.hay %}: {{ x.resumen }}{% endif %}{% if not forloop.last %}; {% endif %}{% endfor %}]{% endif %}{% if not forloop.last %}; {% else %}.{% endif %}{% endfor %}
+            {% if c.nodos %} Se compone de: {% for n in c.nodos %}{{ n.nombre }} ({{ n.peso }} %){% if n.hay %}, {{ n.resumen|lower }}{% endif %}{% if p.ver_cantidad and n.cant_texto %}, {{ n.cant_texto }}{% endif %}{% if p.ver_notas and n.notas %} [{% for x in n.notas %}{{ x.nombre }}{% if x.hay %}: {{ x.resumen }}{% endif %}{% if not forloop.last %}; {% endif %}{% endfor %}]{% endif %}{% if not forloop.last %}; {% else %}.{% endif %}{% endfor %}
+            {% elif p.ver_cantidad and c.cant_texto %} Se califica con {{ c.cant_texto }}.
             {% elif p.ver_notas and c.notas %} Notas: {% for x in c.notas %}{{ x.nombre }}{% if x.hay %} ({{ x.resumen }}){% endif %}{% if not forloop.last %}; {% else %}.{% endif %}{% endfor %}{% endif %}</li>{% endfor %}
         </ul>
         {% for s in p.secciones %}
@@ -162,10 +164,11 @@
             <div class="cab" style="background:{{ c.claro }}; color:{{ c.color }}">{{ c.nombre }} <span class="pc">{{ c.peso }} %</span></div>
             {% if c.fijo %}<div class="txt fijo">{{ c.fijo }}</div>{% endif %}
             {% if c.hay %}<div class="txt">{% include 'acuerdos/_textos_pdf.html' with item=c varios=p.varios %}</div>{% endif %}
+            {% if p.ver_cantidad and not c.nodos and c.cant_texto %}<div class="txt cant">{{ c.cant_texto|capfirst }}</div>{% endif %}
             <table>
             {% if p.varios and c.nodos or p.varios and p.ver_notas and c.notas %}<tr class="tit"><td class="izq"></td>{% for _, t in p.cuadros %}<td>{{ t }}</td>{% endfor %}</tr>{% endif %}
             {% for n in c.nodos %}
-                <tr><td class="izq">{{ n.nombre }} <span class="pc">· {{ n.peso }} %</span></td>{% for t in n.textos %}<td>{{ t.texto|linebreaksbr }}</td>{% endfor %}</tr>
+                <tr><td class="izq">{{ n.nombre }} <span class="pc">· {{ n.peso }} %</span>{% if p.ver_cantidad and n.cant_texto %}<span class="t cant">{{ n.cant_texto|capfirst }}</span>{% endif %}</td>{% for t in n.textos %}<td>{{ t.texto|linebreaksbr }}</td>{% endfor %}</tr>
                 {% if p.ver_notas %}{% for x in n.notas %}<tr><td class="izq nota">{{ x.nombre }}</td>{% for t in x.textos %}<td>{{ t.texto|linebreaksbr }}</td>{% endfor %}</tr>{% endfor %}{% endif %}
             {% empty %}
                 {% if p.ver_notas %}{% for x in c.notas %}<tr><td class="izq">{{ x.nombre }}</td>{% for t in x.textos %}<td>{{ t.texto|linebreaksbr }}</td>{% endfor %}</tr>{% endfor %}{% endif %}
@@ -181,14 +184,14 @@
         {% if p.estilo == 'compacto' %}{% for s in p.secciones %}{% if s.clave == 'competencias' %}<h2 class="sec">{{ s.titulo }}</h2>{% include 'acuerdos/_seccion_pdf.html' %}{% endif %}{% endfor %}{% endif %}
         <h2 class="sec">Componentes de evaluación</h2>
         <table class="eval">
-            <thead><tr><th style="width:21%">Componente</th><th>%</th>
-                {% if p.hay_nodos %}<th style="width:18%">Nodo</th><th>%</th>{% endif %}
+            <thead><tr><th style="width:{% if p.ver_notas %}21{% elif p.hay_nodos %}44{% else %}88{% endif %}%">Componente</th><th style="width:{% if p.ver_notas %}auto{% else %}6%{% endif %}">%</th>
+                {% if p.hay_nodos %}<th style="width:{% if p.ver_notas %}18%{% else %}44%{% endif %}">Nodo</th><th style="width:{% if p.ver_notas %}auto{% else %}6%{% endif %}">%</th>{% endif %}
                 {% if p.ver_notas %}<th style="width:14%">Nota</th>{% for _, t in p.cuadros %}<th>{{ t }}</th>{% endfor %}{% endif %}</tr></thead>
             <tbody>
             {% for f in p.filas %}<tr>
-                {% if f.comp %}<td class="comp" rowspan="{{ f.span_comp }}" style="border-left:4px solid {{ f.comp.color }}">{{ f.comp.nombre }}{% if f.comp.fijo %}<span class="t fijo">{{ f.comp.fijo }}</span>{% endif %}{% include 'acuerdos/_textos_pdf.html' with item=f.comp varios=p.varios %}</td>
+                {% if f.comp %}<td class="comp" rowspan="{{ f.span_comp }}" style="border-left:4px solid {{ f.comp.color }}">{{ f.comp.nombre }}{% if f.comp.fijo %}<span class="t fijo">{{ f.comp.fijo }}</span>{% endif %}{% include 'acuerdos/_textos_pdf.html' with item=f.comp varios=p.varios %}{% if p.ver_cantidad and not f.comp.nodos and f.comp.cant_texto %}<span class="t cant">{{ f.comp.cant_texto|capfirst }}</span>{% endif %}</td>
                     <td class="pct" rowspan="{{ f.span_comp }}">{{ f.comp.peso }} %</td>{% endif %}
-                {% if p.hay_nodos and f.abre_nodo %}{% if f.nodo %}<td rowspan="{{ f.span_nodo }}">{{ f.nodo.nombre }}{% include 'acuerdos/_textos_pdf.html' with item=f.nodo varios=p.varios %}</td>
+                {% if p.hay_nodos and f.abre_nodo %}{% if f.nodo %}<td rowspan="{{ f.span_nodo }}">{{ f.nodo.nombre }}{% include 'acuerdos/_textos_pdf.html' with item=f.nodo varios=p.varios %}{% if p.ver_cantidad and f.nodo.cant_texto %}<span class="t cant">{{ f.nodo.cant_texto|capfirst }}</span>{% endif %}</td>
                     <td class="pct" rowspan="{{ f.span_nodo }}">{{ f.nodo.peso }} %</td>{% else %}<td rowspan="{{ f.span_nodo }}">—</td><td class="pct" rowspan="{{ f.span_nodo }}">—</td>{% endif %}{% endif %}
                 {% if p.ver_notas %}<td>{{ f.nota.nombre|default:"—" }}</td>{% if f.nota %}{% for x in f.nota.textos %}<td>{{ x.texto|linebreaksbr }}</td>{% endfor %}{% else %}{% for _ in p.cuadros %}<td></td>{% endfor %}{% endif %}{% endif %}
             </tr>{% endfor %}
