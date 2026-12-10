@@ -1,40 +1,27 @@
-Mejoras 0138 — Acuerdo pedagógico: cuadros y secciones a gusto del colegio
+Mejoras 0139 — Menú principal por áreas, con buscador
 
-Archivos (copiar encima, misma ruta; los nuevos van en la misma carpeta):
-  acuerdos/logica.py
-  acuerdos/migrations/0002_cuadros_y_secciones.py
-  acuerdos/models.py
-  acuerdos/templates/acuerdos/_cuadros.html
-  acuerdos/templates/acuerdos/_estilos.html
-  acuerdos/templates/acuerdos/_seccion_pdf.html
-  acuerdos/templates/acuerdos/_textos_pdf.html
-  acuerdos/templates/acuerdos/configuracion.html
-  acuerdos/templates/acuerdos/editar.html
-  acuerdos/templates/acuerdos/pdf.html
-  acuerdos/tests.py
-  acuerdos/views.py
+Archivos (copiar encima, misma ruta):
+  notas/templates/notas/includes/_topbar.html        (cambia)
+  notas/templates/notas/includes/_menu_grupos.html   (nuevo)
 
-Requiere haber instalado la 0137.
+No requiere migraciones. Reiniciar la aplicación después de copiar.
+(El menú del estudiante enlaza «Acuerdos pedagógicos»: si aún no instaló la
+0137, instálela antes o junto con esta.)
 
-Instalación:
-  1. Copiar los archivos.
-  2. python manage.py migrate acuerdos   (aplica la 0002)
-  3. Reiniciar la aplicación.
-
-Qué cambia (en Acuerdos pedagógicos > Configuración):
-  - Cuadros al lado de cada componente: hasta 4 (ej.: «Qué se evalúa»,
-    «Evidencias», «Fecha»). En el PDF salen como columnas.
-  - El colegio escoge si el docente escribe al lado de los componentes,
-    de los nodos y/o de las notas.
-  - Descripción fija de cada componente (ej.: Saber · «Lo que el
-    estudiante conoce y comprende»), igual en todos los acuerdos.
-  - Más secciones para escoger: criterios de evaluación, evidencias, DBA,
-    cronograma, proyecto transversal, tareas y trabajos, normas de clase,
-    autoevaluación, flexibilización y ajustes razonables, bibliografía.
-  - Secciones propias del colegio (ej.: «Plan lector», «Salidas
-    pedagógicas»), con nombre y ayuda para el docente.
-  - Cada sección se llena como texto, lista de puntos o cuadro con las
-    columnas que defina el colegio (ej.: Cronograma: Semana, Tema,
-    Actividades, Entrega). El docente agrega filas.
-  - Lo ya escrito se conserva: si el colegio cambia la forma de una
-    sección, el texto se convierte.
+Qué cambia:
+  - El «Menú principal» ahora se abre como un panel con las opciones en
+    grupos por área:
+      Académico · Notas y evaluación · Boletines y promoción ·
+      Asistencia y convivencia · Mi salón y portal · Comunicación
+      y, para el administrador, además: Estudiantes y matrícula ·
+      Configuración de notas · Institución · Paneles.
+    El estudiante y la familia: Académico · Convivencia · Trámites y
+    familia · El colegio · Comunicación.
+  - Buscador arriba: escriba parte del nombre (sin importar tildes) y
+    quedan solo las opciones que coinciden; con Enter abre la primera.
+    También busca por el nombre del grupo (ej.: «convivencia»).
+  - En el celular cada grupo se abre y se cierra con un toque; el grupo
+    de la página en la que está ya viene abierto.
+  - Están las mismas opciones de antes (ninguna se quitó) y cada quien ve
+    solo lo de su rol y los módulos activos del colegio. Los grupos sin
+    opciones no se muestran.
