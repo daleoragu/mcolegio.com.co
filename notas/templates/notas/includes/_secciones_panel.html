@@ -1,0 +1,52 @@
+<style>
+/* Íconos del panel agrupados por área (administrador, docente y estudiante). */
+.app-secciones { padding: 4px 0 12px; }
+.app-buscar { position: relative; max-width: 420px; margin: 0 0 14px; }
+.app-buscar i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #9ca3af; }
+.app-buscar input { width: 100%; border: 1px solid #d1d5db; border-radius: 10px; padding: 8px 12px 8px 36px; background: #fff; }
+.app-buscar input:focus { outline: none; border-color: var(--color-primario, #193661); box-shadow: 0 0 0 3px rgba(25, 54, 97, .12); }
+.app-seccion { background: #fff; border: 1px solid #e8eaef; border-radius: 14px; padding: 12px 16px 4px; margin-bottom: 16px;
+               box-shadow: 0 1px 3px rgba(16, 24, 40, .04); }
+.app-seccion-tit { font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 4px;
+                   color: var(--color-primario, #193661); display: flex; align-items: center; gap: 8px; }
+.app-seccion .app-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 18px 14px; padding: 10px 0 12px; }
+.app-sin-resultados { color: #6b7280; padding: 8px 2px 16px; }
+@media (max-width: 576px) {
+  .app-seccion { padding: 10px 10px 2px; }
+  .app-seccion .app-grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 14px 8px; }
+  .app-seccion .icon-container { width: 64px; height: 64px; font-size: 2rem; }
+  .app-seccion .app-label { font-size: .8rem; }
+}
+</style>
+<script>
+if (!window.__appSecciones) {
+  window.__appSecciones = true;
+  document.addEventListener('DOMContentLoaded', function () {
+    function sinTildes(t) { return (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); }
+    document.querySelectorAll('.app-secciones').forEach(function (caja) {
+      var secciones = Array.prototype.slice.call(caja.querySelectorAll('.app-seccion')).filter(function (s) {
+        if (!s.querySelector('.app-icon')) { s.remove(); return false; }   // sección sin opciones para este colegio o rol
+        return true;
+      });
+      var entrada = caja.querySelector('.app-buscar input'), nada = caja.querySelector('.app-sin-resultados');
+      entrada.addEventListener('input', function () {
+        var q = sinTildes(entrada.value), hay = 0;
+        secciones.forEach(function (s) {
+          var titulo = sinTildes(s.querySelector('.app-seccion-tit').textContent), visibles = 0;
+          s.querySelectorAll('.app-icon').forEach(function (a) {
+            var ve = !q || titulo.indexOf(q) >= 0 || sinTildes(a.textContent).indexOf(q) >= 0;
+            a.style.display = ve ? '' : 'none'; if (ve) visibles++;
+          });
+          s.style.display = visibles ? '' : 'none'; hay += visibles;
+        });
+        nada.classList.toggle('d-none', hay > 0);
+      });
+      entrada.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        var primero = Array.prototype.find.call(caja.querySelectorAll('.app-icon'), function (a) { return a.offsetParent !== null; });
+        if (primero) { e.preventDefault(); primero.click(); }
+      });
+    });
+  });
+}
+</script>

@@ -1,27 +1,31 @@
-Mejoras 0139 — Menú principal por áreas, con buscador
+Mejoras 0140 — Íconos del panel de inicio agrupados por área
 
-Archivos (copiar encima, misma ruta):
-  notas/templates/notas/includes/_topbar.html        (cambia)
-  notas/templates/notas/includes/_menu_grupos.html   (nuevo)
+Archivos (copiar encima, misma ruta; los nuevos van en la misma carpeta):
+  notas/templates/notas/admin_tools/admin_dashboard.html
+  notas/templates/notas/docente/_panel_docente_content.html
+  notas/templates/notas/docente/dashboard_docente.html
+  notas/templates/notas/estudiante/panel_estudiante.html
+  notas/templates/notas/admin_tools/_iconos_admin.html
+  notas/templates/notas/docente/_iconos_docente.html
+  notas/templates/notas/estudiante/_iconos_estudiante.html
+  notas/templates/notas/includes/_secciones_panel.html
 
 No requiere migraciones. Reiniciar la aplicación después de copiar.
-(El menú del estudiante enlaza «Acuerdos pedagógicos»: si aún no instaló la
-0137, instálela antes o junto con esta.)
 
 Qué cambia:
-  - El «Menú principal» ahora se abre como un panel con las opciones en
-    grupos por área:
-      Académico · Notas y evaluación · Boletines y promoción ·
-      Asistencia y convivencia · Mi salón y portal · Comunicación
-      y, para el administrador, además: Estudiantes y matrícula ·
-      Configuración de notas · Institución · Paneles.
-    El estudiante y la familia: Académico · Convivencia · Trámites y
-    familia · El colegio · Comunicación.
-  - Buscador arriba: escriba parte del nombre (sin importar tildes) y
-    quedan solo las opciones que coinciden; con Enter abre la primera.
-    También busca por el nombre del grupo (ej.: «convivencia»).
-  - En el celular cada grupo se abre y se cierra con un toque; el grupo
-    de la página en la que está ya viene abierto.
-  - Están las mismas opciones de antes (ninguna se quitó) y cada quien ve
-    solo lo de su rol y los módulos activos del colegio. Los grupos sin
-    opciones no se muestran.
+  - Los íconos del panel de inicio quedan en tarjetas por área, cada una
+    con su título:
+      Administrador: Académico · Notas y boletines · Estudiantes y
+        matrícula · Convivencia · Comunicación · Configuración de notas ·
+        Institución.
+      Docente (también la pestaña «Panel Docente» del administrador):
+        Notas y evaluación · Asistencia y convivencia · Mi salón ·
+        Organización y comunicación.
+      Estudiante y familia: Académico · Convivencia · Trámites y
+        familia · El colegio.
+  - Buscador encima de los íconos (sin importar tildes; también por el
+    nombre del grupo). Con Enter abre el primero.
+  - En el celular los íconos son un poco más pequeños para que quepan más.
+  - Están todos los íconos de antes. Nuevos en el panel del administrador:
+    «Acuerdos pedagógicos» (revisión) y «Chat» (si el módulo está activo).
+  - Una tarjeta sin íconos para ese colegio o rol no se muestra.
