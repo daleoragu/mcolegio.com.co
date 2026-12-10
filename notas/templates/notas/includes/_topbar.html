@@ -5,123 +5,179 @@
 <header class="topbar-new">
     <div class="topbar-section left">
          
-        <!-- Menú Principal Desplegable -->
+        <!-- Menú Principal: grupos por área, con buscador -->
         <div class="dropdown">
-            <button class="btn btn-outline-light dropdown-toggle" type="button" id="mainMenuDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <button class="btn btn-outline-light dropdown-toggle" type="button" id="mainMenuDropdown" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
                 <i class="fas fa-bars me-2"></i>
                 Menú Principal
             </button>
-            <ul class="dropdown-menu" aria-labelledby="mainMenuDropdown">
-                {# --- ENLACES COMUNES PARA TODOS --- #}
-                <li><a class="dropdown-item {% if request.resolver_match.url_name == 'dashboard' or request.resolver_match.url_name == 'panel_docente' or request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}" href="{% url 'notas:dashboard' %}"><i class="fas fa-home fa-fw me-2 text-muted"></i>Inicio</a></li>
-                
-                {# --- 1. COMUNICACIONES --- #}
-                {% if 'correo' in mods or 'chat' in mods %}<li><h6 class="dropdown-header">Comunicaciones</h6></li>{% endif %}
-                {% if 'chat' in mods %}<li><a class="dropdown-item {% if '/chat/' in request.path %}active{% endif %}" href="{% url 'chat:inicio' %}"><i class="fas fa-comments fa-fw me-2 text-muted"></i>Chat del colegio</a></li>{% endif %}
-                {% if 'correo' in mods %}<li><a class="dropdown-item {% if 'mensajes' in request.path %}active{% endif %}" href="{% url 'notas:bandeja_entrada' %}"><i class="fas fa-envelope fa-fw me-2 text-muted"></i>{{ colegio.nombre_correo|default:"Correo interno" }}</a></li>{% endif %}
-                
-                {# --- 2. PANEL DEL ESTUDIANTE --- #}
-                {% if user|has_group:"Estudiantes" or user.estudiante %}
-                    <li><hr class="dropdown-divider"></li>
-                    <li><h6 class="dropdown-header">Panel Estudiante</h6></li>
-                    {% for h in familia_hermanos %}<li><form method="post" action="{% url 'notas:cambiar_de_hijo' h.id %}">{% csrf_token %}<button class="dropdown-item"><i class="fas fa-right-left fa-fw me-2 text-primary"></i>Ver a {{ h.user.first_name }} <span class="text-muted small">{{ h.curso.nombre }}</span></button></form></li>{% endfor %}
-                    {% if user.estudiante %}<li><a class="dropdown-item {% if request.resolver_match.url_name == 'mi_familia' %}active{% endif %}" href="{% url 'notas:mi_familia' %}"><i class="fas fa-people-roof fa-fw me-2 text-muted"></i>Mi familia (hermanos)</a></li>{% endif %}
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'mi_observador' %}active{% endif %}" href="{% url 'notas:mi_observador' %}"><i class="fas fa-user-graduate fa-fw me-2 text-muted"></i>Mi Observador</a></li>
-                    {% if 'certificados' in mods %}<li><a class="dropdown-item {% if request.resolver_match.url_name == 'mis_certificados' %}active{% endif %}" href="{% url 'certificados:mis_certificados' %}"><i class="fas fa-award fa-fw me-2 text-muted"></i>Mis certificados</a></li>{% endif %}
-                    {% if 'cartera' in mods and colegio.config_cartera.familias_ven_estado %}<li><a class="dropdown-item {% if request.resolver_match.url_name == 'mi_cuenta' %}active{% endif %}" href="{% url 'cartera:mi_cuenta' %}"><i class="fas fa-wallet fa-fw me-2 text-muted"></i>Mi estado de cuenta</a></li>{% endif %}
-                    {% if 'circulares' in mods %}<li><a class="dropdown-item {% if request.resolver_match.app_name == 'circulares' %}active{% endif %}" href="{% url 'circulares:mis_circulares' %}"><i class="fas fa-bullhorn fa-fw me-2 text-muted"></i>Circulares</a></li>{% endif %}
-                    {% if 'salon' in mods %}<li><a class="dropdown-item {% if request.resolver_match.app_name == 'aula' %}active{% endif %}" href="{% url 'aula:inicio' %}"><i class="fas fa-chalkboard-user fa-fw me-2 text-muted"></i>Mi Salón Virtual</a></li>{% endif %}
-                    {% if 'horarios' in mods %}<li><a class="dropdown-item {% if request.resolver_match.url_name == 'mi_horario' %}active{% endif %}" href="{% url 'horarios:mi_horario' %}"><i class="fas fa-calendar-week fa-fw me-2 text-muted"></i>Horario de clases</a></li>{% endif %}
-                    {% if 'calendario' in mods %}<li><a class="dropdown-item {% if request.resolver_match.app_name == 'calendario' %}active{% endif %}" href="{% url 'calendario:inicio' %}"><i class="fas fa-calendar-days fa-fw me-2 text-muted"></i>Calendario escolar</a></li>{% endif %}
-                    {% if 'elecciones' in mods %}<li><a class="dropdown-item {% if request.resolver_match.app_name == 'votaciones' %}active{% endif %}" href="{% url 'votaciones:inicio' %}"><i class="fas fa-check-to-slot fa-fw me-2 text-muted"></i>Elecciones escolares</a></li>{% endif %}
-                    {% if 'piar' in mods and user.estudiante.es_inclusion %}<li><a class="dropdown-item {% if request.resolver_match.url_name == 'mi_piar' %}active{% endif %}" href="{% url 'piar:mi_piar' %}"><i class="fas fa-universal-access fa-fw me-2 text-muted"></i>Mi PIAR</a></li>{% endif %}
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'mi_boletin' %}active{% endif %}" href="{% url 'notas:mi_boletin' %}"><i class="fas fa-file-pdf fa-fw me-2 text-muted"></i>Mi Boletín</a></li>
-                    {% if user.estudiante %}
-                        {% if 'reporte_parcial' in mods %}<li><a class="dropdown-item {% if request.resolver_match.url_name == 'acta_reporte_parcial_estudiante' %}active{% endif %}" href="{% url 'notas:acta_reporte_parcial_estudiante' user.estudiante.id %}"><i class="fas fa-file-alt fa-fw me-2 text-muted"></i>Mi informe parcial</a></li>{% endif %}
-                    {% endif %}
-                {% endif %}
-
-                {# --- 3. GESTIÓN DOCENTE --- #}
-                {% if user|es_docente or user.es_admin_colegio %}
-                    <li><hr class="dropdown-divider"></li>
-                    <li><h6 class="dropdown-header">Gestión Docente</h6></li>
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'ingresar_notas_periodo' %}active{% endif %}" href="{% url 'notas:ingresar_notas_periodo' %}"><i class="fas fa-edit fa-fw me-2 text-muted"></i>Ingresar Notas</a></li>
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'mis_planillas' %}active{% endif %}" href="{% url 'notas:mis_planillas' %}"><i class="fas fa-table-cells fa-fw me-2 text-muted"></i>Mis planillas</a></li>
-                    {% if 'acuerdos' in mods %}<li><a class="dropdown-item {% if request.resolver_match.app_name == 'acuerdos' and request.resolver_match.url_name != 'revision' %}active{% endif %}" href="{% url 'acuerdos:inicio' %}"><i class="fas fa-handshake fa-fw me-2 text-muted"></i>Acuerdo pedagógico</a></li>{% endif %}
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'subir_planilla' %}active{% endif %}" href="{% url 'notas:subir_planilla' %}"><i class="fas fa-upload fa-fw me-2 text-muted"></i>Subir planilla de notas</a></li>
-                    {% if 'circulares' in mods %}<li><a class="dropdown-item {% if request.resolver_match.url_name == 'mis_circulares' %}active{% endif %}" href="{% url 'circulares:mis_circulares' %}"><i class="fas fa-bullhorn fa-fw me-2 text-muted"></i>{% if user.es_admin_colegio %}Circulares recibidas{% else %}Circulares{% endif %}</a></li>{% endif %}
-                    {% if 'estadisticas' in mods %}{% if user.es_admin_colegio or user.docente %}<li><a class="dropdown-item {% if request.resolver_match.url_name == 'alertas_tempranas' %}active{% endif %}" href="{% url 'notas:alertas_tempranas' %}"><i class="fas fa-triangle-exclamation fa-fw me-2 text-muted"></i>Alertas tempranas</a></li>{% endif %}{% endif %}
-                    {# PuntoExacto va junto a Ingresar Notas: de ahí salen las columnas de la planilla. #}
-                    {% if 'puntoexacto' in mods %}<li><a class="dropdown-item {% if 'puntoexacto' in request.path %}active{% endif %}" href="{% url 'puntoexacto:lista' %}"><i class="fas fa-list-check fa-fw me-2 text-muted"></i>PuntoExacto</a></li>{% endif %}
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'plan_mejoramiento' %}active{% endif %}" href="{% url 'notas:plan_mejoramiento' %}"><i class="fas fa-tasks fa-fw me-2 text-muted"></i>Planes de Mejoramiento</a></li>
-                    {% if 'horarios' in mods %}<li><a class="dropdown-item {% if request.resolver_match.url_name == 'mi_horario' %}active{% endif %}" href="{% url 'horarios:mi_horario' %}"><i class="fas fa-calendar-week fa-fw me-2 text-muted"></i>Mi horario</a></li>{% endif %}
-                    {% if 'calendario' in mods %}<li><a class="dropdown-item {% if request.resolver_match.app_name == 'calendario' %}active{% endif %}" href="{% url 'calendario:inicio' %}"><i class="fas fa-calendar-days fa-fw me-2 text-muted"></i>Calendario escolar</a></li>{% endif %}
-                    {% if 'piar' in mods %}<li><a class="dropdown-item {% if request.resolver_match.app_name == 'piar' %}active{% endif %}" href="{% url 'piar:panel' %}"><i class="fas fa-universal-access fa-fw me-2 text-muted"></i>PIAR (inclusión)</a></li>{% endif %}
-                    {% if 'reporte_parcial' in mods %}<li><a class="dropdown-item {% if request.resolver_match.url_name == 'reporte_parcial' %}active{% endif %}" href="{% url 'notas:reporte_parcial' %}"><i class="fas fa-file-alt fa-fw me-2 text-muted"></i>Reporte Parcial (Docente)</a></li>{% endif %}
-                    {% if 'reporte_parcial' in mods %}<li><a class="dropdown-item {% if request.resolver_match.url_name == 'lista_estudiantes_reporte' %}active{% endif %}" href="{% url 'notas:lista_estudiantes_reporte' %}"><i class="fas fa-user-times fa-fw me-2 text-muted"></i>Reporte Estudiantes</a></li>{% endif %}
-                    {% if 'reporte_parcial' in mods %}{% if user.es_admin_colegio or user.docente %}<li><a class="dropdown-item {% if request.resolver_match.url_name == 'sabana_reporte_parcial' %}active{% endif %}" href="{% url 'notas:sabana_reporte_parcial' %}"><i class="fas fa-table-list fa-fw me-2 text-muted"></i>Sábana Reporte Parcial</a></li>{% endif %}{% endif %}
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'asistencia' %}active{% endif %}" href="{% url 'notas:asistencia' %}"><i class="fas fa-user-check fa-fw me-2 text-muted"></i>Toma de Asistencia</a></li>
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'vista_kiosko_asistencia' %}active{% endif %}" href="{% url 'notas:vista_kiosko_asistencia' %}"><i class="fas fa-qrcode fa-fw me-2 text-muted"></i>Kiosko de asistencia (QR)</a></li>
-                    {% if 'permisos' in mods %}<li><a class="dropdown-item {% if request.resolver_match.url_name == 'permisos' %}active{% endif %}" href="{% url 'notas:permisos' %}"><i class="fas fa-door-open fa-fw me-2 text-muted"></i>Permisos de salida</a></li>{% endif %}
-                    {% if user.es_admin_colegio or user.docente.cursos_dirigidos.all %}<li><a class="dropdown-item {% if request.resolver_match.url_name == 'excusas' %}active{% endif %}" href="{% url 'notas:excusas' %}"><i class="fas fa-file-medical fa-fw me-2 text-muted"></i>Excusas de fallas</a></li>{% endif %}
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'consulta_asistencia' %}active{% endif %}" href="{% url 'notas:consulta_asistencia' %}"><i class="fas fa-clipboard-list fa-fw me-2 text-muted"></i>Consultar Asistencia</a></li>
-                    <li><a class="dropdown-item {% if 'observador' in request.path %}active{% endif %}" href="{% url 'notas:observador_selector' %}"><i class="fas fa-eye fa-fw me-2 text-muted"></i>Observador</a></li>
-                    <li><a class="dropdown-item {% if 'boletin' in request.path %}active{% endif %}" href="{% url 'notas:selector_boletin' %}"><i class="fas fa-file-invoice fa-fw me-2 text-muted"></i>Generar Boletines</a></li>
-                    <li><a class="dropdown-item {% if 'sabana' in request.path %}active{% endif %}" href="{% url 'notas:selector_sabana' %}"><i class="fas fa-table fa-fw me-2 text-muted"></i>Sábana de Notas</a></li>
-                    {% if 'estadisticas' in mods %}<li><a class="dropdown-item {% if request.resolver_match.url_name == 'panel_estadisticas' %}active{% endif %}" href="{% url 'notas:panel_estadisticas' %}"><i class="fas fa-chart-pie fa-fw me-2 text-muted"></i>Estadísticas</a></li>{% endif %}
-                    {% if 'portal' in mods %}<li><a class="dropdown-item {% if 'configuracion-portal' in request.path %}active{% endif %}" href="{% url 'notas:configuracion_portal' %}"><i class="fas fa-newspaper fa-fw me-2 text-muted"></i>Gestionar Portal</a></li>{% endif %}
-                    {% if 'salon' in mods %}<li><a class="dropdown-item {% if request.resolver_match.app_name == 'aula' %}active{% endif %}" href="{% url 'aula:inicio' %}"><i class="fas fa-chalkboard-user fa-fw me-2 text-muted"></i>Mi Salón Virtual</a></li><li><a class="dropdown-item {% if request.resolver_match.app_name == 'materiales' %}active{% endif %}" href="{% url 'materiales:lista' %}"><i class="fas fa-book-open-reader fa-fw me-2 text-muted"></i>Mis materiales</a></li>{% endif %}
-                    {# Actas: el docente con el rol (lo da el administrador en Actas); el administrador la tiene abajo. #}
-                    {% if 'actas' in mods %}{% if not user.es_admin_colegio and user.docente.rol_actas %}<li><a class="dropdown-item {% if request.resolver_match.app_name == 'actas' %}active{% endif %}" href="{% url 'actas:lista' %}"><i class="fas fa-file-contract fa-fw me-2 text-muted"></i>Actas</a></li>{% endif %}{% endif %}
-                {% endif %}
-            
-                {# --- 4. PANEL DE ADMINISTRACIÓN --- #}
-                {% if user.es_admin_colegio %}
-                    <li><hr class="dropdown-divider"></li>
-                    <li><h6 class="dropdown-header">Paneles</h6></li>
-                    <li><a class="dropdown-item" href="{% url 'notas:admin_dashboard' %}"><i class="fas fa-user-shield fa-fw me-2 text-muted"></i>Panel de Administración</a></li>
-                    {% if user.is_superuser %}<li><a class="dropdown-item {% if request.resolver_match.url_name == 'modulos_colegios' %}active{% endif %}" href="{% url 'notas:modulos_colegios' %}"><i class="fas fa-toggle-on fa-fw me-2 text-muted"></i>Módulos de los colegios</a></li>{% endif %}
-                    {% if user.is_superuser %}<li><a class="dropdown-item" href="{% url 'notas:probar_correo' %}"><i class="fas fa-envelope-circle-check fa-fw me-2 text-muted"></i>Probar el correo</a></li>{% endif %}
-                    {% if user.is_superuser %}<li><a class="dropdown-item" href="/materiales/creditos/plataforma/"><i class="fas fa-wand-magic-sparkles fa-fw me-2 text-muted"></i>IA, saldo y biblioteca</a></li>{% endif %}
-                    <li><a class="dropdown-item" href="{% url 'notas:admin_dashboard' %}#docente"><i class="fas fa-chalkboard-teacher fa-fw me-2 text-muted"></i>Panel Docente</a></li>
-                    <li><a class="dropdown-item" href="{% url 'notas:admin_dashboard' %}#estudiante"><i class="fas fa-user-graduate fa-fw me-2 text-muted"></i>Panel Estudiante</a></li>
-                    <li><hr class="dropdown-divider"></li>
-                    <li><h6 class="dropdown-header">Administración</h6></li>
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'gestion_asignacion_academica' %}active{% endif %}" href="{% url 'notas:gestion_asignacion_academica' %}"><i class="fas fa-sitemap fa-fw me-2 text-muted"></i>Asignación Académica</a></li>
-                    {% if 'prematricula' in mods %}<li><a class="dropdown-item {% if request.resolver_match.app_name == 'prematricula' %}active{% endif %}" href="{% url 'prematricula:panel' %}"><i class="fas fa-file-signature fa-fw me-2 text-muted"></i>Prematrícula</a></li>{% endif %}
-                    {% if 'horarios' in mods %}<li><a class="dropdown-item {% if request.resolver_match.app_name == 'horarios' and request.resolver_match.url_name != 'mi_horario' and request.resolver_match.url_name != 'reemplazos' %}active{% endif %}" href="{% url 'horarios:panel' %}"><i class="fas fa-calendar-week fa-fw me-2 text-muted"></i>Horarios</a></li>{% endif %}
-                    {% if 'horarios' in mods %}<li><a class="dropdown-item {% if request.resolver_match.url_name == 'reemplazos' %}active{% endif %}" href="{% url 'horarios:reemplazos' %}"><i class="fas fa-people-arrows fa-fw me-2 text-muted"></i>Reemplazos</a></li>{% endif %}
-                    {% if 'calendario' in mods %}<li><a class="dropdown-item {% if request.resolver_match.app_name == 'calendario' %}active{% endif %}" href="{% url 'calendario:inicio' %}"><i class="fas fa-calendar-days fa-fw me-2 text-muted"></i>Calendario escolar</a></li>{% endif %}
-                    {% if 'simat' in mods %}<li><a class="dropdown-item {% if request.resolver_match.app_name == 'simat' %}active{% endif %}" href="{% url 'simat:panel' %}"><i class="fas fa-landmark fa-fw me-2 text-muted"></i>SIMAT</a></li>{% endif %}
-                    {% if 'cartera' in mods %}<li><a class="dropdown-item {% if request.resolver_match.app_name == 'cartera' %}active{% endif %}" href="{% url 'cartera:panel' %}"><i class="fas fa-cash-register fa-fw me-2 text-muted"></i>Cartera y pensiones</a></li>{% endif %}
-                    {% if 'actas' in mods %}<li><a class="dropdown-item {% if request.resolver_match.app_name == 'actas' %}active{% endif %}" href="{% url 'actas:lista' %}"><i class="fas fa-file-contract fa-fw me-2 text-muted"></i>Actas</a></li>{% endif %}
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'gestion_sedes' %}active{% endif %}" href="{% url 'notas:gestion_sedes' %}"><i class="fas fa-school fa-fw me-2 text-muted"></i>Sedes</a></li>
-                    <li><a class="dropdown-item {% if 'importacion' in request.path %}active{% endif %}" href="{% url 'notas:importacion_datos' %}"><i class="fas fa-file-import fa-fw me-2 text-muted"></i>Importar Datos</a></li>
-                    <li><a class="dropdown-item {% if 'gestion-estudiantes' in request.path %}active{% endif %}" href="{% url 'notas:gestion_estudiantes' %}"><i class="fas fa-users-cog fa-fw me-2 text-muted"></i>Gestión de Estudiantes</a></li>
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'familias' %}active{% endif %}" href="{% url 'notas:familias' %}"><i class="fas fa-people-roof fa-fw me-2 text-muted"></i>Familias (hermanos)</a></li>
-                    <li><a class="dropdown-item {% if 'gestion-docente' in request.path %}active{% endif %}" href="{% url 'notas:gestion_docentes' %}"><i class="fas fa-chalkboard-teacher fa-fw me-2 text-muted"></i>Gestión de Docentes</a></li>
-                    <li><a class="dropdown-item {% if 'gestion-materias' in request.path %}active{% endif %}" href="{% url 'notas:gestion_materias' %}"><i class="fas fa-book fa-fw me-2 text-muted"></i>Gestión de Materias</a></li>
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'gestion_areas' %}active{% endif %}" href="{% url 'notas:gestion_areas' %}"><i class="fas fa-layer-group fa-fw me-2 text-muted"></i>Áreas</a></li>
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'administradores_colegio' %}active{% endif %}" href="{% url 'notas:administradores_colegio' %}"><i class="fas fa-user-shield fa-fw me-2 text-muted"></i>Administradores</a></li>
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'panel_control_periodos' %}active{% endif %}" href="{% url 'notas:panel_control_periodos' %}"><i class="fas fa-calendar-alt fa-fw me-2 text-muted"></i>Control de Plazos</a></li>
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'panel_publicacion' %}active{% endif %}" href="{% url 'notas:panel_publicacion' %}"><i class="fas fa-paper-plane fa-fw me-2 text-muted"></i>Publicar Boletines</a></li>
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'panel_control_promocion' %}active{% endif %}" href="{% url 'notas:panel_control_promocion' %}"><i class="fas fa-gavel fa-fw me-2 text-muted"></i>Regla de Promoción</a></li>
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'promocion_anual' %}active{% endif %}" href="{% url 'notas:promocion_anual' %}"><i class="fas fa-graduation-cap fa-fw me-2 text-muted"></i>Promoción de fin de año</a></li>
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'configuracion_escala_valoracion' %}active{% endif %}" href="{% url 'notas:configuracion_escala_valoracion' %}"><i class="fas fa-ruler-combined fa-fw me-2 text-muted"></i>Escala de Valoración</a></li>
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'escalas_especiales' %}active{% endif %}" href="{% url 'notas:escalas_especiales' %}"><i class="fas fa-layer-group fa-fw me-2 text-muted"></i>Escalas especiales por materia</a></li>
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'encabezado_documentos' %}active{% endif %}" href="{% url 'notas:encabezado_documentos' %}"><i class="fas fa-heading fa-fw me-2 text-muted"></i>Encabezado de Documentos</a></li>
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'componentes_evaluacion' %}active{% endif %}" href="{% url 'notas:componentes_evaluacion' %}"><i class="fas fa-tags fa-fw me-2 text-muted"></i>Componentes de Evaluación</a></li>
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'configuracion_calificaciones' %}active{% endif %}" href="{% url 'notas:configuracion_calificaciones' %}"><i class="fas fa-percentage fa-fw me-2 text-muted"></i>Permisos de Porcentajes</a></li>
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'gestion_ponderacion_areas' %}active{% endif %}" href="{% url 'notas:gestion_ponderacion_areas' %}"><i class="fas fa-balance-scale fa-fw me-2 text-muted"></i>Ponderación de Áreas</a></li>
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'impresion_masiva_carnets' %}active{% endif %}" href="{% url 'notas:impresion_masiva_carnets' %}"><i class="fas fa-id-card fa-fw me-2 text-muted"></i>Imprimir Carnets</a></li>
-                    {% if 'certificados' in mods %}<li><a class="dropdown-item {% if 'certificado' in request.path %}active{% endif %}" href="{% url 'certificados:panel' %}"><i class="fas fa-award fa-fw me-2 text-muted"></i>Certificados</a></li>{% endif %}
-                    {% if 'certificados' in mods %}<li><a class="dropdown-item {% if request.resolver_match.url_name == 'libro' %}active{% endif %}" href="{% url 'certificados:libro' %}"><i class="fas fa-book fa-fw me-2 text-muted"></i>Libro final de calificaciones</a></li>{% endif %}
-                    {% if 'circulares' in mods %}<li><a class="dropdown-item {% if 'circulares/gestion' in request.path %}active{% endif %}" href="{% url 'circulares:lista' %}"><i class="fas fa-bullhorn fa-fw me-2 text-muted"></i>Circulares (enviar)</a></li>{% endif %}
-                    {% if 'acuerdos' in mods %}<li><a class="dropdown-item {% if request.resolver_match.url_name == 'revision' and request.resolver_match.app_name == 'acuerdos' %}active{% endif %}" href="{% url 'acuerdos:revision' %}"><i class="fas fa-clipboard-check fa-fw me-2 text-muted"></i>Acuerdos pedagógicos</a></li>{% endif %}
-                    {% if 'elecciones' in mods %}<li><a class="dropdown-item {% if request.resolver_match.app_name == 'votaciones' %}active{% endif %}" href="{% url 'votaciones:inicio' %}"><i class="fas fa-check-to-slot fa-fw me-2 text-muted"></i>Elecciones escolares</a></li>{% endif %}
-                    <li><a class="dropdown-item {% if request.resolver_match.url_name == 'personalizacion_portal' %}active{% endif %}" href="{% url 'notas:personalizacion_portal' %}"><i class="fas fa-palette fa-fw me-2 text-muted"></i>Personalizar Portal</a></li>
-                {% endif %}
-            </ul>
+            <div class="dropdown-menu mc-mega" aria-labelledby="mainMenuDropdown">
+                <div class="mc-mega-cab">
+                    <a class="dropdown-item mc-inicio {% if request.resolver_match.url_name == 'dashboard' or request.resolver_match.url_name == 'panel_docente' or request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}" href="{% url 'notas:dashboard' %}"><i class="fas fa-home fa-fw me-2 text-muted"></i>Inicio</a>
+                    <div class="mc-buscar"><i class="fas fa-magnifying-glass"></i><input type="search" id="mc-buscar" placeholder="Buscar en el menú…" autocomplete="off" aria-label="Buscar en el menú"></div>
+                </div>
+                <div class="mc-sin-resultados d-none">No hay opciones con ese nombre.</div>
+                <div class="mc-mega-grid">
+{% if user|has_group:"Estudiantes" or user.estudiante %}
+                <section class="mc-grupo" data-grupo="est-academico">
+                    <button type="button" class="mc-grupo-tit"><i class="fas fa-book-open fa-fw me-2"></i>Académico<i class="fas fa-chevron-down mc-flecha"></i></button>
+                    <div class="mc-grupo-items">
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'mi_boletin' %}active{% endif %}" href="{% url 'notas:mi_boletin' %}"><i class="fas fa-file-pdf fa-fw me-2 text-muted"></i>Mi Boletín</a>
+                        {% if user.estudiante %}{% if 'reporte_parcial' in mods %}<a class="dropdown-item {% if request.resolver_match.url_name == 'acta_reporte_parcial_estudiante' %}active{% endif %}" href="{% url 'notas:acta_reporte_parcial_estudiante' user.estudiante.id %}"><i class="fas fa-file-alt fa-fw me-2 text-muted"></i>Mi informe parcial</a>{% endif %}{% endif %}
+                        {% if 'salon' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'aula' %}active{% endif %}" href="{% url 'aula:inicio' %}"><i class="fas fa-chalkboard-user fa-fw me-2 text-muted"></i>Mi Salón Virtual</a>{% endif %}
+                        {% if 'acuerdos' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'acuerdos' %}active{% endif %}" href="{% url 'acuerdos:estudiante' %}"><i class="fas fa-handshake fa-fw me-2 text-muted"></i>Acuerdos pedagógicos</a>{% endif %}
+                        {% if 'horarios' in mods %}<a class="dropdown-item {% if request.resolver_match.url_name == 'mi_horario' %}active{% endif %}" href="{% url 'horarios:mi_horario' %}"><i class="fas fa-calendar-week fa-fw me-2 text-muted"></i>Horario de clases</a>{% endif %}
+                        {% if 'piar' in mods and user.estudiante.es_inclusion %}<a class="dropdown-item {% if request.resolver_match.url_name == 'mi_piar' %}active{% endif %}" href="{% url 'piar:mi_piar' %}"><i class="fas fa-universal-access fa-fw me-2 text-muted"></i>Mi PIAR</a>{% endif %}
+                    </div>
+                </section>
+                <section class="mc-grupo" data-grupo="est-convivencia">
+                    <button type="button" class="mc-grupo-tit"><i class="fas fa-scale-balanced fa-fw me-2"></i>Convivencia<i class="fas fa-chevron-down mc-flecha"></i></button>
+                    <div class="mc-grupo-items">
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'mi_observador' %}active{% endif %}" href="{% url 'notas:mi_observador' %}"><i class="fas fa-user-graduate fa-fw me-2 text-muted"></i>Mi Observador</a>
+                    </div>
+                </section>
+                <section class="mc-grupo" data-grupo="est-tramites">
+                    <button type="button" class="mc-grupo-tit"><i class="fas fa-folder-open fa-fw me-2"></i>Trámites y familia<i class="fas fa-chevron-down mc-flecha"></i></button>
+                    <div class="mc-grupo-items">
+                        {% for h in familia_hermanos %}<form method="post" action="{% url 'notas:cambiar_de_hijo' h.id %}">{% csrf_token %}<button class="dropdown-item"><i class="fas fa-right-left fa-fw me-2 text-primary"></i>Ver a {{ h.user.first_name }} <span class="text-muted small">{{ h.curso.nombre }}</span></button></form>{% endfor %}
+                        {% if user.estudiante %}<a class="dropdown-item {% if request.resolver_match.url_name == 'mi_familia' %}active{% endif %}" href="{% url 'notas:mi_familia' %}"><i class="fas fa-people-roof fa-fw me-2 text-muted"></i>Mi familia (hermanos)</a>{% endif %}
+                        {% if 'certificados' in mods %}<a class="dropdown-item {% if request.resolver_match.url_name == 'mis_certificados' %}active{% endif %}" href="{% url 'certificados:mis_certificados' %}"><i class="fas fa-award fa-fw me-2 text-muted"></i>Mis certificados</a>{% endif %}
+                        {% if 'cartera' in mods and colegio.config_cartera.familias_ven_estado %}<a class="dropdown-item {% if request.resolver_match.url_name == 'mi_cuenta' %}active{% endif %}" href="{% url 'cartera:mi_cuenta' %}"><i class="fas fa-wallet fa-fw me-2 text-muted"></i>Mi estado de cuenta</a>{% endif %}
+                    </div>
+                </section>
+                <section class="mc-grupo" data-grupo="est-colegio">
+                    <button type="button" class="mc-grupo-tit"><i class="fas fa-school fa-fw me-2"></i>El colegio<i class="fas fa-chevron-down mc-flecha"></i></button>
+                    <div class="mc-grupo-items">
+                        {% if 'circulares' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'circulares' %}active{% endif %}" href="{% url 'circulares:mis_circulares' %}"><i class="fas fa-bullhorn fa-fw me-2 text-muted"></i>Circulares</a>{% endif %}
+                        {% if 'calendario' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'calendario' %}active{% endif %}" href="{% url 'calendario:inicio' %}"><i class="fas fa-calendar-days fa-fw me-2 text-muted"></i>Calendario escolar</a>{% endif %}
+                        {% if 'elecciones' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'votaciones' %}active{% endif %}" href="{% url 'votaciones:inicio' %}"><i class="fas fa-check-to-slot fa-fw me-2 text-muted"></i>Elecciones escolares</a>{% endif %}
+                    </div>
+                </section>
+{% if not user|es_docente and not user.es_admin_colegio %}
+{% if 'correo' in mods or 'chat' in mods %}
+                <section class="mc-grupo" data-grupo="est-comunicacion">
+                    <button type="button" class="mc-grupo-tit"><i class="fas fa-comments fa-fw me-2"></i>Comunicación<i class="fas fa-chevron-down mc-flecha"></i></button>
+                    <div class="mc-grupo-items">
+                        {% if 'chat' in mods %}<a class="dropdown-item {% if '/chat/' in request.path %}active{% endif %}" href="{% url 'chat:inicio' %}"><i class="fas fa-comments fa-fw me-2 text-muted"></i>Chat del colegio</a>{% endif %}
+                        {% if 'correo' in mods %}<a class="dropdown-item {% if 'mensajes' in request.path %}active{% endif %}" href="{% url 'notas:bandeja_entrada' %}"><i class="fas fa-envelope fa-fw me-2 text-muted"></i>{{ colegio.nombre_correo|default:"Correo interno" }}</a>{% endif %}
+                    </div>
+                </section>
+{% endif %}
+{% endif %}
+{% endif %}
+{% if user|es_docente or user.es_admin_colegio %}
+                <section class="mc-grupo" data-grupo="academico">
+                    <button type="button" class="mc-grupo-tit"><i class="fas fa-book-open fa-fw me-2"></i>Académico<i class="fas fa-chevron-down mc-flecha"></i></button>
+                    <div class="mc-grupo-items">
+                        {% if user.es_admin_colegio %}<a class="dropdown-item {% if request.resolver_match.url_name == 'gestion_asignacion_academica' %}active{% endif %}" href="{% url 'notas:gestion_asignacion_academica' %}"><i class="fas fa-sitemap fa-fw me-2 text-muted"></i>Asignación Académica</a><a class="dropdown-item {% if 'gestion-materias' in request.path %}active{% endif %}" href="{% url 'notas:gestion_materias' %}"><i class="fas fa-book fa-fw me-2 text-muted"></i>Gestión de Materias</a><a class="dropdown-item {% if request.resolver_match.url_name == 'gestion_areas' %}active{% endif %}" href="{% url 'notas:gestion_areas' %}"><i class="fas fa-layer-group fa-fw me-2 text-muted"></i>Áreas</a>{% endif %}
+                        {% if user.es_admin_colegio %}{% if 'horarios' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'horarios' and request.resolver_match.url_name != 'mi_horario' and request.resolver_match.url_name != 'reemplazos' %}active{% endif %}" href="{% url 'horarios:panel' %}"><i class="fas fa-calendar-week fa-fw me-2 text-muted"></i>Horarios</a>{% endif %}{% if 'horarios' in mods %}<a class="dropdown-item {% if request.resolver_match.url_name == 'reemplazos' %}active{% endif %}" href="{% url 'horarios:reemplazos' %}"><i class="fas fa-people-arrows fa-fw me-2 text-muted"></i>Reemplazos</a>{% endif %}{% else %}{% if 'horarios' in mods %}<a class="dropdown-item {% if request.resolver_match.url_name == 'mi_horario' %}active{% endif %}" href="{% url 'horarios:mi_horario' %}"><i class="fas fa-calendar-week fa-fw me-2 text-muted"></i>Mi horario</a>{% endif %}{% endif %}
+                        {% if user.es_admin_colegio %}{% if 'calendario' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'calendario' %}active{% endif %}" href="{% url 'calendario:inicio' %}"><i class="fas fa-calendar-days fa-fw me-2 text-muted"></i>Calendario escolar</a>{% endif %}<a class="dropdown-item {% if request.resolver_match.url_name == 'panel_control_periodos' %}active{% endif %}" href="{% url 'notas:panel_control_periodos' %}"><i class="fas fa-calendar-alt fa-fw me-2 text-muted"></i>Control de Plazos</a>{% else %}{% if 'calendario' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'calendario' %}active{% endif %}" href="{% url 'calendario:inicio' %}"><i class="fas fa-calendar-days fa-fw me-2 text-muted"></i>Calendario escolar</a>{% endif %}{% endif %}
+                        {% if user.es_admin_colegio %}{% if 'acuerdos' in mods %}<a class="dropdown-item {% if request.resolver_match.url_name == 'revision' and request.resolver_match.app_name == 'acuerdos' %}active{% endif %}" href="{% url 'acuerdos:revision' %}"><i class="fas fa-clipboard-check fa-fw me-2 text-muted"></i>Acuerdos pedagógicos</a>{% endif %}{% else %}{% if 'acuerdos' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'acuerdos' and request.resolver_match.url_name != 'revision' %}active{% endif %}" href="{% url 'acuerdos:inicio' %}"><i class="fas fa-handshake fa-fw me-2 text-muted"></i>Acuerdo pedagógico</a>{% endif %}{% endif %}
+                    </div>
+                </section>
+                <section class="mc-grupo" data-grupo="notas">
+                    <button type="button" class="mc-grupo-tit"><i class="fas fa-pen-to-square fa-fw me-2"></i>Notas y evaluación<i class="fas fa-chevron-down mc-flecha"></i></button>
+                    <div class="mc-grupo-items">
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'ingresar_notas_periodo' %}active{% endif %}" href="{% url 'notas:ingresar_notas_periodo' %}"><i class="fas fa-edit fa-fw me-2 text-muted"></i>Ingresar Notas</a>
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'mis_planillas' %}active{% endif %}" href="{% url 'notas:mis_planillas' %}"><i class="fas fa-table-cells fa-fw me-2 text-muted"></i>Mis planillas</a>
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'subir_planilla' %}active{% endif %}" href="{% url 'notas:subir_planilla' %}"><i class="fas fa-upload fa-fw me-2 text-muted"></i>Subir planilla de notas</a>
+                        {% if 'puntoexacto' in mods %}<a class="dropdown-item {% if 'puntoexacto' in request.path %}active{% endif %}" href="{% url 'puntoexacto:lista' %}"><i class="fas fa-list-check fa-fw me-2 text-muted"></i>PuntoExacto</a>{% endif %}
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'plan_mejoramiento' %}active{% endif %}" href="{% url 'notas:plan_mejoramiento' %}"><i class="fas fa-tasks fa-fw me-2 text-muted"></i>Planes de Mejoramiento</a>
+                        {% if 'reporte_parcial' in mods %}<a class="dropdown-item {% if request.resolver_match.url_name == 'reporte_parcial' %}active{% endif %}" href="{% url 'notas:reporte_parcial' %}"><i class="fas fa-file-alt fa-fw me-2 text-muted"></i>Reporte Parcial (Docente)</a>{% endif %}
+                        {% if 'reporte_parcial' in mods %}<a class="dropdown-item {% if request.resolver_match.url_name == 'lista_estudiantes_reporte' %}active{% endif %}" href="{% url 'notas:lista_estudiantes_reporte' %}"><i class="fas fa-user-times fa-fw me-2 text-muted"></i>Reporte Estudiantes</a>{% endif %}
+                        {% if 'reporte_parcial' in mods %}{% if user.es_admin_colegio or user.docente %}<a class="dropdown-item {% if request.resolver_match.url_name == 'sabana_reporte_parcial' %}active{% endif %}" href="{% url 'notas:sabana_reporte_parcial' %}"><i class="fas fa-table-list fa-fw me-2 text-muted"></i>Sábana Reporte Parcial</a>{% endif %}{% endif %}
+                        {% if 'estadisticas' in mods %}<a class="dropdown-item {% if request.resolver_match.url_name == 'panel_estadisticas' %}active{% endif %}" href="{% url 'notas:panel_estadisticas' %}"><i class="fas fa-chart-pie fa-fw me-2 text-muted"></i>Estadísticas</a>{% endif %}
+                    </div>
+                </section>
+                <section class="mc-grupo" data-grupo="boletines">
+                    <button type="button" class="mc-grupo-tit"><i class="fas fa-file-invoice fa-fw me-2"></i>Boletines y promoción<i class="fas fa-chevron-down mc-flecha"></i></button>
+                    <div class="mc-grupo-items">
+                        <a class="dropdown-item {% if 'boletin' in request.path %}active{% endif %}" href="{% url 'notas:selector_boletin' %}"><i class="fas fa-file-invoice fa-fw me-2 text-muted"></i>Generar Boletines</a>
+                        <a class="dropdown-item {% if 'sabana' in request.path %}active{% endif %}" href="{% url 'notas:selector_sabana' %}"><i class="fas fa-table fa-fw me-2 text-muted"></i>Sábana de Notas</a>
+                        {% if user.es_admin_colegio %}<a class="dropdown-item {% if request.resolver_match.url_name == 'panel_publicacion' %}active{% endif %}" href="{% url 'notas:panel_publicacion' %}"><i class="fas fa-paper-plane fa-fw me-2 text-muted"></i>Publicar Boletines</a><a class="dropdown-item {% if request.resolver_match.url_name == 'promocion_anual' %}active{% endif %}" href="{% url 'notas:promocion_anual' %}"><i class="fas fa-graduation-cap fa-fw me-2 text-muted"></i>Promoción de fin de año</a>{% if 'certificados' in mods %}<a class="dropdown-item {% if request.resolver_match.url_name == 'libro' %}active{% endif %}" href="{% url 'certificados:libro' %}"><i class="fas fa-book fa-fw me-2 text-muted"></i>Libro final de calificaciones</a>{% endif %}{% if 'certificados' in mods %}<a class="dropdown-item {% if 'certificado' in request.path %}active{% endif %}" href="{% url 'certificados:panel' %}"><i class="fas fa-award fa-fw me-2 text-muted"></i>Certificados</a>{% endif %}{% endif %}
+                    </div>
+                </section>
+                <section class="mc-grupo" data-grupo="convivencia">
+                    <button type="button" class="mc-grupo-tit"><i class="fas fa-user-check fa-fw me-2"></i>Asistencia y convivencia<i class="fas fa-chevron-down mc-flecha"></i></button>
+                    <div class="mc-grupo-items">
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'asistencia' %}active{% endif %}" href="{% url 'notas:asistencia' %}"><i class="fas fa-user-check fa-fw me-2 text-muted"></i>Toma de Asistencia</a>
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'vista_kiosko_asistencia' %}active{% endif %}" href="{% url 'notas:vista_kiosko_asistencia' %}"><i class="fas fa-qrcode fa-fw me-2 text-muted"></i>Kiosko de asistencia (QR)</a>
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'consulta_asistencia' %}active{% endif %}" href="{% url 'notas:consulta_asistencia' %}"><i class="fas fa-clipboard-list fa-fw me-2 text-muted"></i>Consultar Asistencia</a>
+                        {% if user.es_admin_colegio or user.docente.cursos_dirigidos.all %}<a class="dropdown-item {% if request.resolver_match.url_name == 'excusas' %}active{% endif %}" href="{% url 'notas:excusas' %}"><i class="fas fa-file-medical fa-fw me-2 text-muted"></i>Excusas de fallas</a>{% endif %}
+                        {% if 'permisos' in mods %}<a class="dropdown-item {% if request.resolver_match.url_name == 'permisos' %}active{% endif %}" href="{% url 'notas:permisos' %}"><i class="fas fa-door-open fa-fw me-2 text-muted"></i>Permisos de salida</a>{% endif %}
+                        <a class="dropdown-item {% if 'observador' in request.path %}active{% endif %}" href="{% url 'notas:observador_selector' %}"><i class="fas fa-eye fa-fw me-2 text-muted"></i>Observador</a>
+                        {% if 'estadisticas' in mods %}{% if user.es_admin_colegio or user.docente %}<a class="dropdown-item {% if request.resolver_match.url_name == 'alertas_tempranas' %}active{% endif %}" href="{% url 'notas:alertas_tempranas' %}"><i class="fas fa-triangle-exclamation fa-fw me-2 text-muted"></i>Alertas tempranas</a>{% endif %}{% endif %}
+                        {% if 'piar' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'piar' %}active{% endif %}" href="{% url 'piar:panel' %}"><i class="fas fa-universal-access fa-fw me-2 text-muted"></i>PIAR (inclusión)</a>{% endif %}
+                        {% if user.es_admin_colegio %}{% if 'elecciones' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'votaciones' %}active{% endif %}" href="{% url 'votaciones:inicio' %}"><i class="fas fa-check-to-slot fa-fw me-2 text-muted"></i>Elecciones escolares</a>{% endif %}{% endif %}
+                    </div>
+                </section>
+                <section class="mc-grupo" data-grupo="salon">
+                    <button type="button" class="mc-grupo-tit"><i class="fas fa-chalkboard-user fa-fw me-2"></i>Mi salón y portal<i class="fas fa-chevron-down mc-flecha"></i></button>
+                    <div class="mc-grupo-items">
+                        {% if 'salon' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'aula' %}active{% endif %}" href="{% url 'aula:inicio' %}"><i class="fas fa-chalkboard-user fa-fw me-2 text-muted"></i>Mi Salón Virtual</a>{% endif %}
+                        {% if 'salon' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'materiales' %}active{% endif %}" href="{% url 'materiales:lista' %}"><i class="fas fa-book-open-reader fa-fw me-2 text-muted"></i>Mis materiales</a>{% endif %}
+                        {% if 'portal' in mods %}<a class="dropdown-item {% if 'configuracion-portal' in request.path %}active{% endif %}" href="{% url 'notas:configuracion_portal' %}"><i class="fas fa-newspaper fa-fw me-2 text-muted"></i>Gestionar Portal</a>{% endif %}
+                    </div>
+                </section>
+                <section class="mc-grupo" data-grupo="comunicacion">
+                    <button type="button" class="mc-grupo-tit"><i class="fas fa-comments fa-fw me-2"></i>Comunicación<i class="fas fa-chevron-down mc-flecha"></i></button>
+                    <div class="mc-grupo-items">
+                        {% if 'chat' in mods %}<a class="dropdown-item {% if '/chat/' in request.path %}active{% endif %}" href="{% url 'chat:inicio' %}"><i class="fas fa-comments fa-fw me-2 text-muted"></i>Chat del colegio</a>{% endif %}
+                        {% if 'correo' in mods %}<a class="dropdown-item {% if 'mensajes' in request.path %}active{% endif %}" href="{% url 'notas:bandeja_entrada' %}"><i class="fas fa-envelope fa-fw me-2 text-muted"></i>{{ colegio.nombre_correo|default:"Correo interno" }}</a>{% endif %}
+                        {% if 'circulares' in mods %}<a class="dropdown-item {% if request.resolver_match.url_name == 'mis_circulares' %}active{% endif %}" href="{% url 'circulares:mis_circulares' %}"><i class="fas fa-bullhorn fa-fw me-2 text-muted"></i>{% if user.es_admin_colegio %}Circulares recibidas{% else %}Circulares{% endif %}</a>{% endif %}
+                        {% if user.es_admin_colegio %}{% if 'circulares' in mods %}<a class="dropdown-item {% if 'circulares/gestion' in request.path %}active{% endif %}" href="{% url 'circulares:lista' %}"><i class="fas fa-bullhorn fa-fw me-2 text-muted"></i>Circulares (enviar)</a>{% endif %}{% if 'actas' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'actas' %}active{% endif %}" href="{% url 'actas:lista' %}"><i class="fas fa-file-contract fa-fw me-2 text-muted"></i>Actas</a>{% endif %}{% else %}{% if 'actas' in mods %}{% if not user.es_admin_colegio and user.docente.rol_actas %}<a class="dropdown-item {% if request.resolver_match.app_name == 'actas' %}active{% endif %}" href="{% url 'actas:lista' %}"><i class="fas fa-file-contract fa-fw me-2 text-muted"></i>Actas</a>{% endif %}{% endif %}{% endif %}
+                    </div>
+                </section>
+{% endif %}
+{% if user.es_admin_colegio %}
+                <section class="mc-grupo" data-grupo="matricula">
+                    <button type="button" class="mc-grupo-tit"><i class="fas fa-users fa-fw me-2"></i>Estudiantes y matrícula<i class="fas fa-chevron-down mc-flecha"></i></button>
+                    <div class="mc-grupo-items">
+                        <a class="dropdown-item {% if 'gestion-estudiantes' in request.path %}active{% endif %}" href="{% url 'notas:gestion_estudiantes' %}"><i class="fas fa-users-cog fa-fw me-2 text-muted"></i>Gestión de Estudiantes</a>
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'familias' %}active{% endif %}" href="{% url 'notas:familias' %}"><i class="fas fa-people-roof fa-fw me-2 text-muted"></i>Familias (hermanos)</a>
+                        {% if 'prematricula' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'prematricula' %}active{% endif %}" href="{% url 'prematricula:panel' %}"><i class="fas fa-file-signature fa-fw me-2 text-muted"></i>Prematrícula</a>{% endif %}
+                        {% if 'simat' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'simat' %}active{% endif %}" href="{% url 'simat:panel' %}"><i class="fas fa-landmark fa-fw me-2 text-muted"></i>SIMAT</a>{% endif %}
+                        <a class="dropdown-item {% if 'importacion' in request.path %}active{% endif %}" href="{% url 'notas:importacion_datos' %}"><i class="fas fa-file-import fa-fw me-2 text-muted"></i>Importar Datos</a>
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'impresion_masiva_carnets' %}active{% endif %}" href="{% url 'notas:impresion_masiva_carnets' %}"><i class="fas fa-id-card fa-fw me-2 text-muted"></i>Imprimir Carnets</a>
+                    </div>
+                </section>
+                <section class="mc-grupo" data-grupo="config-notas">
+                    <button type="button" class="mc-grupo-tit"><i class="fas fa-sliders fa-fw me-2"></i>Configuración de notas<i class="fas fa-chevron-down mc-flecha"></i></button>
+                    <div class="mc-grupo-items">
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'componentes_evaluacion' %}active{% endif %}" href="{% url 'notas:componentes_evaluacion' %}"><i class="fas fa-tags fa-fw me-2 text-muted"></i>Componentes de Evaluación</a>
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'configuracion_calificaciones' %}active{% endif %}" href="{% url 'notas:configuracion_calificaciones' %}"><i class="fas fa-percentage fa-fw me-2 text-muted"></i>Permisos de Porcentajes</a>
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'gestion_ponderacion_areas' %}active{% endif %}" href="{% url 'notas:gestion_ponderacion_areas' %}"><i class="fas fa-balance-scale fa-fw me-2 text-muted"></i>Ponderación de Áreas</a>
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'configuracion_escala_valoracion' %}active{% endif %}" href="{% url 'notas:configuracion_escala_valoracion' %}"><i class="fas fa-ruler-combined fa-fw me-2 text-muted"></i>Escala de Valoración</a>
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'escalas_especiales' %}active{% endif %}" href="{% url 'notas:escalas_especiales' %}"><i class="fas fa-layer-group fa-fw me-2 text-muted"></i>Escalas especiales por materia</a>
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'panel_control_promocion' %}active{% endif %}" href="{% url 'notas:panel_control_promocion' %}"><i class="fas fa-gavel fa-fw me-2 text-muted"></i>Regla de Promoción</a>
+                    </div>
+                </section>
+                <section class="mc-grupo" data-grupo="institucion">
+                    <button type="button" class="mc-grupo-tit"><i class="fas fa-building-columns fa-fw me-2"></i>Institución<i class="fas fa-chevron-down mc-flecha"></i></button>
+                    <div class="mc-grupo-items">
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'gestion_sedes' %}active{% endif %}" href="{% url 'notas:gestion_sedes' %}"><i class="fas fa-school fa-fw me-2 text-muted"></i>Sedes</a>
+                        <a class="dropdown-item {% if 'gestion-docente' in request.path %}active{% endif %}" href="{% url 'notas:gestion_docentes' %}"><i class="fas fa-chalkboard-teacher fa-fw me-2 text-muted"></i>Gestión de Docentes</a>
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'administradores_colegio' %}active{% endif %}" href="{% url 'notas:administradores_colegio' %}"><i class="fas fa-user-shield fa-fw me-2 text-muted"></i>Administradores</a>
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'encabezado_documentos' %}active{% endif %}" href="{% url 'notas:encabezado_documentos' %}"><i class="fas fa-heading fa-fw me-2 text-muted"></i>Encabezado de Documentos</a>
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'personalizacion_portal' %}active{% endif %}" href="{% url 'notas:personalizacion_portal' %}"><i class="fas fa-palette fa-fw me-2 text-muted"></i>Personalizar Portal</a>
+                        {% if 'cartera' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'cartera' %}active{% endif %}" href="{% url 'cartera:panel' %}"><i class="fas fa-cash-register fa-fw me-2 text-muted"></i>Cartera y pensiones</a>{% endif %}
+                    </div>
+                </section>
+                <section class="mc-grupo" data-grupo="paneles">
+                    <button type="button" class="mc-grupo-tit"><i class="fas fa-table-columns fa-fw me-2"></i>Paneles<i class="fas fa-chevron-down mc-flecha"></i></button>
+                    <div class="mc-grupo-items">
+                        <a class="dropdown-item" href="{% url 'notas:admin_dashboard' %}"><i class="fas fa-user-shield fa-fw me-2 text-muted"></i>Panel de Administración</a>
+                        <a class="dropdown-item" href="{% url 'notas:admin_dashboard' %}#docente"><i class="fas fa-chalkboard-teacher fa-fw me-2 text-muted"></i>Panel Docente</a>
+                        <a class="dropdown-item" href="{% url 'notas:admin_dashboard' %}#estudiante"><i class="fas fa-user-graduate fa-fw me-2 text-muted"></i>Panel Estudiante</a>
+                        {% if user.is_superuser %}<a class="dropdown-item {% if request.resolver_match.url_name == 'modulos_colegios' %}active{% endif %}" href="{% url 'notas:modulos_colegios' %}"><i class="fas fa-toggle-on fa-fw me-2 text-muted"></i>Módulos de los colegios</a>{% endif %}
+                        {% if user.is_superuser %}<a class="dropdown-item" href="{% url 'notas:probar_correo' %}"><i class="fas fa-envelope-circle-check fa-fw me-2 text-muted"></i>Probar el correo</a>{% endif %}
+                        {% if user.is_superuser %}<a class="dropdown-item" href="/materiales/creditos/plataforma/"><i class="fas fa-wand-magic-sparkles fa-fw me-2 text-muted"></i>IA, saldo y biblioteca</a>{% endif %}
+                    </div>
+                </section>
+{% endif %}
+                </div>
+            </div>
+            {% include "notas/includes/_menu_grupos.html" %}
         </div>
     </div>
 

@@ -1,0 +1,67 @@
+<style>
+/* Menú principal por grupos: columnas en computador, grupos plegables en el celular. */
+.mc-mega { width: min(1040px, calc(100vw - 16px)); max-height: 82vh; overflow-y: auto; padding: 10px 12px 6px; }
+.mc-mega-cab { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; position: sticky; top: -10px; background: #fff; padding: 6px 0; z-index: 2; }
+.mc-mega-cab .mc-inicio { width: auto; border-radius: 8px; flex-shrink: 0; }
+.mc-buscar { position: relative; flex: 1; }
+.mc-buscar i { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #9ca3af; font-size: .85rem; }
+.mc-buscar input { width: 100%; border: 1px solid #d1d5db; border-radius: 8px; padding: 6px 10px 6px 30px; font-size: .9rem; }
+.mc-buscar input:focus { outline: none; border-color: var(--color-primario, #193661); box-shadow: 0 0 0 3px rgba(25, 54, 97, .12); }
+.mc-mega-grid { columns: 3 250px; column-gap: 14px; }
+.mc-grupo { break-inside: avoid; margin-bottom: 10px; border: 1px solid #eef0f3; border-radius: 10px; padding: 4px 4px 6px; background: #fcfcfd; }
+.mc-grupo-tit { all: unset; box-sizing: border-box; display: flex; align-items: center; width: 100%; padding: 5px 8px; font-size: .72rem; font-weight: 700;
+                text-transform: uppercase; letter-spacing: .04em; color: var(--color-primario, #193661); cursor: default; }
+.mc-grupo-tit .mc-flecha { margin-left: auto; display: none; transition: transform .15s; }
+.mc-mega .dropdown-item { border-radius: 6px; padding: 4px 8px; font-size: .9rem; white-space: normal; }
+.mc-mega form { margin: 0; }
+.mc-sin-resultados { color: #6b7280; font-size: .9rem; padding: 10px 8px; }
+.mc-mega.mc-buscando .mc-grupo-items { display: block !important; }
+@media (max-width: 767.98px) {
+  .mc-mega-grid { columns: 1; }
+  .mc-mega-cab { flex-direction: column; align-items: stretch; }
+  .mc-grupo-tit { cursor: pointer; font-size: .8rem; padding: 9px 8px; }
+  .mc-grupo-tit .mc-flecha { display: inline-block; }
+  .mc-grupo:not(.abierto) .mc-grupo-items { display: none; }
+  .mc-grupo.abierto .mc-flecha { transform: rotate(180deg); }
+}
+</style>
+<script>
+(function () {
+  var menu = document.querySelector('.mc-mega');
+  if (!menu) return;
+  var grupos = Array.prototype.slice.call(menu.querySelectorAll('.mc-grupo'));
+  var caja = document.getElementById('mc-buscar'), nada = menu.querySelector('.mc-sin-resultados');
+  // Un grupo sin opciones (por los módulos del colegio o el rol) no se muestra.
+  grupos = grupos.filter(function (g) {
+    if (!g.querySelector('.dropdown-item')) { g.remove(); return false; }
+    if (g.querySelector('.dropdown-item.active')) g.classList.add('abierto');
+    g.querySelector('.mc-grupo-tit').addEventListener('click', function () { g.classList.toggle('abierto'); });
+    return true;
+  });
+  function sinTildes(t) { return (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); }
+  function filtrar() {
+    var q = sinTildes(caja.value), hay = 0;
+    menu.classList.toggle('mc-buscando', !!q);
+    grupos.forEach(function (g) {
+      var titulo = sinTildes(g.querySelector('.mc-grupo-tit').textContent), visibles = 0;
+      g.querySelectorAll('.dropdown-item').forEach(function (a) {
+        var ve = !q || sinTildes(a.textContent).indexOf(q) >= 0 || titulo.indexOf(q) >= 0;
+        (a.closest('form') || a).style.display = ve ? '' : 'none';
+        if (ve) visibles++;
+      });
+      g.style.display = visibles ? '' : 'none';
+      hay += visibles;
+    });
+    nada.classList.toggle('d-none', hay > 0);
+  }
+  caja.addEventListener('input', filtrar);
+  caja.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    var primero = Array.prototype.find.call(menu.querySelectorAll('.mc-grupo a.dropdown-item'), function (a) { return a.offsetParent !== null; });
+    if (primero) { e.preventDefault(); primero.click(); }
+  });
+  var boton = document.getElementById('mainMenuDropdown');
+  boton.addEventListener('shown.bs.dropdown', function () { if (window.matchMedia('(min-width: 768px)').matches) caja.focus(); });
+  boton.addEventListener('hidden.bs.dropdown', function () { if (caja.value) { caja.value = ''; filtrar(); } });
+})();
+</script>
