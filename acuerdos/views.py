@@ -113,7 +113,7 @@ def editar(request, asignacion_id, periodo_id):
         'cuadros': config.lista_cuadros(), 'niveles': config.lista_niveles(),
         'secciones': secciones, 'indicadores': logica.indicadores(asignacion, periodo),
         'editable': editable, 'estilos': ESTILOS, 'es_admin': es_admin(request),
-        'largo_detalle': logica.LARGO_DETALLE,
+        'largo_detalle': logica.LARGO_DETALLE, 'ver_notas': logica.ver_notas(acuerdo, config),
     })
 
 
@@ -225,7 +225,7 @@ class ConfiguracionForm(forms.ModelForm):
     class Meta:
         model = ConfiguracionAcuerdo
         fields = ['titulo', 'requiere_aprobacion', 'estilo', 'docente_escoge_estilo', 'encabezado', 'proceso', 'codigo',
-                  'version', 'fecha_version', 'introduccion', 'mostrar_notas', 'firma_estudiante', 'firma_acudiente',
+                  'version', 'fecha_version', 'introduccion', 'mostrar_notas', 'docente_escoge_notas', 'firma_estudiante', 'firma_acudiente',
                   'blanco_negro']
         widgets = {
             'fecha_version': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'),

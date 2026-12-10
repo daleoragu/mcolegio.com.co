@@ -93,6 +93,8 @@ class ConfiguracionAcuerdo(models.Model):
     textos_componentes = models.JSONField(default=dict, blank=True,
                                           help_text='{codigo: descripción fija del componente que pone el colegio}')
     mostrar_notas = models.BooleanField(default=True, verbose_name='Mostrar las notas planeadas (Taller 1, Quiz…)')
+    docente_escoge_notas = models.BooleanField(
+        default=True, verbose_name='Cada docente decide si salen sus notas o solo los componentes y nodos')
     firma_estudiante = models.BooleanField(default=True, verbose_name='Firma del representante de los estudiantes')
     firma_acudiente = models.BooleanField(default=False, verbose_name='Firma del acudiente')
     blanco_negro = models.BooleanField(default=False, verbose_name='Sin colores (para fotocopiar)')
@@ -154,6 +156,7 @@ class AcuerdoPedagogico(models.Model):
     # Lo que va al lado de cada componente, nodo o nota: {'comp|SABER': …, 'nodo|SABER|Tareas': …, 'nota|SABER|Taller 1': …}
     detalle = models.JSONField(default=dict, blank=True)
     estilo = models.CharField(max_length=10, choices=ESTILOS, blank=True, help_text='Vacío: el del colegio.')
+    mostrar_notas = models.BooleanField(null=True, blank=True, help_text='Vacío: lo que diga el colegio.')
     estado = models.CharField(max_length=10, choices=ESTADOS, default=BORRADOR)
     enviado = models.DateTimeField(null=True, blank=True)
     revisado_por = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,

@@ -34,6 +34,8 @@
     <div class="ap-opc">{% for r in form.estilo %}<label>{{ r.tag }}{{ r.choice_label }} · <a href="{% url 'acuerdos:muestra' %}?estilo={{ r.data.value }}" target="_blank" class="small">ver muestra</a></label>{% endfor %}</div>
     <div class="form-check mt-2">{{ form.docente_escoge_estilo }}<label class="form-check-label" for="id_docente_escoge_estilo">{{ form.docente_escoge_estilo.label }}</label></div>
     <div class="form-check">{{ form.mostrar_notas }}<label class="form-check-label" for="id_mostrar_notas">{{ form.mostrar_notas.label }}</label></div>
+    <div class="form-check">{{ form.docente_escoge_notas }}<label class="form-check-label" for="id_docente_escoge_notas">{{ form.docente_escoge_notas.label }}</label></div>
+    <div class="form-text mb-2">Sin las notas, el docente solo escribe qué se evalúa en cada componente o nodo, y el acuerdo queda con menos cuadros.</div>
     <div class="form-check">{{ form.blanco_negro }}<label class="form-check-label" for="id_blanco_negro">{{ form.blanco_negro.label }}</label></div>
   </div>
   <div class="ap-tarjeta">

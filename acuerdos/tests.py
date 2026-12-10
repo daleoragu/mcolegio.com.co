@@ -191,3 +191,19 @@ class Acuerdos(ColegioDePrueba):
         config.refresh_from_db()
         self.assertEqual(config.secciones_propias, [])
         self.assertEqual(config.secciones, ['indicadores'])
+
+    def test_el_docente_decide_si_salen_las_notas(self):
+        from acuerdos.models import ConfiguracionAcuerdo
+        profe = self.cliente(self.u_docente)
+        self.assertContains(profe.get(self._url()), 'Taller 1')
+        profe.post(self._url(), {'notas': 'no', 'accion': 'guardar'})
+        ac = AcuerdoPedagogico.objects.get()
+        self.assertIs(ac.mostrar_notas, False)
+        self.assertNotContains(profe.get(self._url()), 'Taller 1')
+        self.assertFalse(logica.datos_pdf(self.asig, self.p1, ac, logica.config_de(self.a))['ver_notas'])
+        self.assertEqual(profe.get(self._url(extra='pdf/')).status_code, 200)
+        # Si el colegio no deja decidir al docente, manda lo del colegio.
+        ConfiguracionAcuerdo.objects.filter(colegio=self.a).update(docente_escoge_notas=False)
+        self.assertContains(profe.get(self._url()), 'Taller 1')
+        profe.post(self._url(), {'notas': 'si', 'accion': 'guardar'})
+        self.assertIs(AcuerdoPedagogico.objects.get().mostrar_notas, False)

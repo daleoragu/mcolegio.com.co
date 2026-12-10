@@ -35,10 +35,10 @@
         {% for n in c.nodos %}
             <div class="ap-fila"><div class="ap-item"><b>{{ n.nombre }}</b> <small>{{ n.peso }} %</small></div>
                 {% if n.escribe %}{% include 'acuerdos/_cuadros.html' with item=n ejemplo="Qué se evalúa en este nodo…" %}{% endif %}</div>
-            {% if config.mostrar_notas %}{% for x in n.notas %}<div class="ap-fila ap-nota"><div class="ap-item">{{ x.nombre }}</div>
+            {% if ver_notas %}{% for x in n.notas %}<div class="ap-fila ap-nota"><div class="ap-item">{{ x.nombre }}</div>
                 {% if x.escribe %}{% include 'acuerdos/_cuadros.html' with item=x ejemplo="Tema, evidencia o fecha…" %}{% endif %}</div>{% endfor %}{% endif %}
         {% empty %}
-            {% if config.mostrar_notas %}{% for x in c.notas %}<div class="ap-fila ap-nota"><div class="ap-item">{{ x.nombre }}</div>
+            {% if ver_notas %}{% for x in c.notas %}<div class="ap-fila ap-nota"><div class="ap-item">{{ x.nombre }}</div>
                 {% if x.escribe %}{% include 'acuerdos/_cuadros.html' with item=x ejemplo="Tema, evidencia o fecha…" %}{% endif %}</div>{% endfor %}{% endif %}
         {% endfor %}
     </div>
@@ -69,6 +69,15 @@
     {% endif %}
 </div>
 {% endfor %}
+
+{% if config.docente_escoge_notas or es_admin %}
+<div class="ap-tarjeta"><label class="form-label fw-semibold mb-1">Notas de la planilla en el acuerdo</label>
+    <select name="notas" class="form-select" style="max-width:460px">
+        <option value="" {% if acuerdo.mostrar_notas is None %}selected{% endif %}>Lo que diga el colegio ({% if config.mostrar_notas %}salen{% else %}no salen{% endif %})</option>
+        <option value="si" {% if acuerdo.mostrar_notas is True %}selected{% endif %}>Que salgan también las notas de la planilla</option>
+        <option value="no" {% if acuerdo.mostrar_notas is False %}selected{% endif %}>Solo componentes y nodos: menos cuadros</option></select>
+    <div class="form-text">Guarde para ver el cambio arriba y en el PDF.</div></div>
+{% endif %}
 
 {% if config.docente_escoge_estilo or es_admin %}
 <div class="ap-tarjeta"><label class="form-label fw-semibold mb-1">Estilo del PDF</label>

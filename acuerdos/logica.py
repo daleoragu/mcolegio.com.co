@@ -167,6 +167,8 @@ def guardar(request, acuerdo, config, datos):
             if v:
                 detalle[k] = v
     acuerdo.textos, acuerdo.detalle = textos, detalle
+    if (config.docente_escoge_notas or es_admin(request)) and 'notas' in datos:
+        acuerdo.mostrar_notas = {'si': True, 'no': False}.get(datos.get('notas'))
     estilo = datos.get('estilo', '')
     if config.docente_escoge_estilo or es_admin(request):
         acuerdo.estilo = estilo if estilo in dict(acuerdo._meta.get_field('estilo').choices) else ''
@@ -287,6 +289,13 @@ def visible_para_estudiantes(acuerdo, config):
     return bool(acuerdo.textos or acuerdo.detalle)
 
 
+def ver_notas(acuerdo, config):
+    """¿Salen las notas planeadas (Taller 1, Quiz…)? Lo del colegio, salvo que deje decidir al docente."""
+    if config.docente_escoge_notas and acuerdo is not None and acuerdo.mostrar_notas is not None:
+        return acuerdo.mostrar_notas
+    return config.mostrar_notas
+
+
 # ---------------------------------------------------------------------------
 # PDF
 # ---------------------------------------------------------------------------
@@ -298,10 +307,12 @@ def datos_pdf(asignacion, periodo, acuerdo, config, estilo=None, bn=None):
     secciones = secciones_de(config, textos, asignacion, periodo)
     escala = escala_de(asignacion.colegio, asignacion)
     componentes = estructura(asignacion, periodo, acuerdo.detalle if acuerdo else {}, bn=bn, config=config)
+    notas = ver_notas(acuerdo, config)
     return {
         'asignacion': asignacion, 'periodo': periodo, 'acuerdo': acuerdo, 'estilo': estilo,
         'componentes': componentes,
-        'filas': filas_tabla(componentes, config.mostrar_notas),
+        'filas': filas_tabla(componentes, notas),
+        'ver_notas': notas,
         'hay_nodos': any(c['nodos'] for c in componentes),
         'cuadros': config.lista_cuadros(),
         'varios': len(config.lista_cuadros()) > 1,
