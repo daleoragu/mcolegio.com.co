@@ -141,8 +141,8 @@
         <p class="clausula"><b class="n">Primera. Evaluación.</b> La nota del periodo se obtiene así:</p>
         <ul class="acta-lista">
         {% for c in p.componentes %}<li><b>{{ c.nombre }} ({{ c.peso }} %)</b>{% if c.fijo %}: {{ c.fijo|lower }}{% endif %}{% if c.hay %}{% if c.fijo %} {% else %}: {% endif %}{{ c.resumen|capfirst }}.{% endif %}
-            {% if c.nodos %} Se compone de: {% for n in c.nodos %}{{ n.nombre }} ({{ n.peso }} %){% if n.hay %}, {{ n.resumen|lower }}{% endif %}{% if config.mostrar_notas and n.notas %} [{% for x in n.notas %}{{ x.nombre }}{% if x.hay %}: {{ x.resumen }}{% endif %}{% if not forloop.last %}; {% endif %}{% endfor %}]{% endif %}{% if not forloop.last %}; {% else %}.{% endif %}{% endfor %}
-            {% elif config.mostrar_notas and c.notas %} Notas: {% for x in c.notas %}{{ x.nombre }}{% if x.hay %} ({{ x.resumen }}){% endif %}{% if not forloop.last %}; {% else %}.{% endif %}{% endfor %}{% endif %}</li>{% endfor %}
+            {% if c.nodos %} Se compone de: {% for n in c.nodos %}{{ n.nombre }} ({{ n.peso }} %){% if n.hay %}, {{ n.resumen|lower }}{% endif %}{% if p.ver_notas and n.notas %} [{% for x in n.notas %}{{ x.nombre }}{% if x.hay %}: {{ x.resumen }}{% endif %}{% if not forloop.last %}; {% endif %}{% endfor %}]{% endif %}{% if not forloop.last %}; {% else %}.{% endif %}{% endfor %}
+            {% elif p.ver_notas and c.notas %} Notas: {% for x in c.notas %}{{ x.nombre }}{% if x.hay %} ({{ x.resumen }}){% endif %}{% if not forloop.last %}; {% else %}.{% endif %}{% endfor %}{% endif %}</li>{% endfor %}
         </ul>
         {% for s in p.secciones %}
         <p class="clausula"><b class="n">{% cycle 'Segunda' 'Tercera' 'Cuarta' 'Quinta' 'Sexta' 'Séptima' 'Octava' 'Novena' 'Décima' 'Undécima' 'Duodécima' 'Decimotercera' 'Decimocuarta' 'Decimoquinta' 'Decimosexta' 'Decimoséptima' 'Decimoctava' 'Decimonovena' 'Vigésima' %}. {{ s.titulo }}.</b>
@@ -163,12 +163,12 @@
             {% if c.fijo %}<div class="txt fijo">{{ c.fijo }}</div>{% endif %}
             {% if c.hay %}<div class="txt">{% include 'acuerdos/_textos_pdf.html' with item=c varios=p.varios %}</div>{% endif %}
             <table>
-            {% if p.varios and c.nodos or p.varios and config.mostrar_notas and c.notas %}<tr class="tit"><td class="izq"></td>{% for _, t in p.cuadros %}<td>{{ t }}</td>{% endfor %}</tr>{% endif %}
+            {% if p.varios and c.nodos or p.varios and p.ver_notas and c.notas %}<tr class="tit"><td class="izq"></td>{% for _, t in p.cuadros %}<td>{{ t }}</td>{% endfor %}</tr>{% endif %}
             {% for n in c.nodos %}
                 <tr><td class="izq">{{ n.nombre }} <span class="pc">· {{ n.peso }} %</span></td>{% for t in n.textos %}<td>{{ t.texto|linebreaksbr }}</td>{% endfor %}</tr>
-                {% if config.mostrar_notas %}{% for x in n.notas %}<tr><td class="izq nota">{{ x.nombre }}</td>{% for t in x.textos %}<td>{{ t.texto|linebreaksbr }}</td>{% endfor %}</tr>{% endfor %}{% endif %}
+                {% if p.ver_notas %}{% for x in n.notas %}<tr><td class="izq nota">{{ x.nombre }}</td>{% for t in x.textos %}<td>{{ t.texto|linebreaksbr }}</td>{% endfor %}</tr>{% endfor %}{% endif %}
             {% empty %}
-                {% if config.mostrar_notas %}{% for x in c.notas %}<tr><td class="izq">{{ x.nombre }}</td>{% for t in x.textos %}<td>{{ t.texto|linebreaksbr }}</td>{% endfor %}</tr>{% endfor %}{% endif %}
+                {% if p.ver_notas %}{% for x in c.notas %}<tr><td class="izq">{{ x.nombre }}</td>{% for t in x.textos %}<td>{{ t.texto|linebreaksbr }}</td>{% endfor %}</tr>{% endfor %}{% endif %}
             {% endfor %}
             </table>
         </div>
@@ -183,16 +183,16 @@
         <table class="eval">
             <thead><tr><th style="width:21%">Componente</th><th>%</th>
                 {% if p.hay_nodos %}<th style="width:18%">Nodo</th><th>%</th>{% endif %}
-                {% if config.mostrar_notas %}<th style="width:14%">Nota</th>{% for _, t in p.cuadros %}<th>{{ t }}</th>{% endfor %}{% endif %}</tr></thead>
+                {% if p.ver_notas %}<th style="width:14%">Nota</th>{% for _, t in p.cuadros %}<th>{{ t }}</th>{% endfor %}{% endif %}</tr></thead>
             <tbody>
             {% for f in p.filas %}<tr>
                 {% if f.comp %}<td class="comp" rowspan="{{ f.span_comp }}" style="border-left:4px solid {{ f.comp.color }}">{{ f.comp.nombre }}{% if f.comp.fijo %}<span class="t fijo">{{ f.comp.fijo }}</span>{% endif %}{% include 'acuerdos/_textos_pdf.html' with item=f.comp varios=p.varios %}</td>
                     <td class="pct" rowspan="{{ f.span_comp }}">{{ f.comp.peso }} %</td>{% endif %}
                 {% if p.hay_nodos and f.abre_nodo %}{% if f.nodo %}<td rowspan="{{ f.span_nodo }}">{{ f.nodo.nombre }}{% include 'acuerdos/_textos_pdf.html' with item=f.nodo varios=p.varios %}</td>
                     <td class="pct" rowspan="{{ f.span_nodo }}">{{ f.nodo.peso }} %</td>{% else %}<td rowspan="{{ f.span_nodo }}">—</td><td class="pct" rowspan="{{ f.span_nodo }}">—</td>{% endif %}{% endif %}
-                {% if config.mostrar_notas %}<td>{{ f.nota.nombre|default:"—" }}</td>{% if f.nota %}{% for x in f.nota.textos %}<td>{{ x.texto|linebreaksbr }}</td>{% endfor %}{% else %}{% for _ in p.cuadros %}<td></td>{% endfor %}{% endif %}{% endif %}
+                {% if p.ver_notas %}<td>{{ f.nota.nombre|default:"—" }}</td>{% if f.nota %}{% for x in f.nota.textos %}<td>{{ x.texto|linebreaksbr }}</td>{% endfor %}{% else %}{% for _ in p.cuadros %}<td></td>{% endfor %}{% endif %}{% endif %}
             </tr>{% endfor %}
-            <tr class="total"><td>Total</td><td class="pct">{{ p.total }} %</td>{% if p.hay_nodos %}<td></td><td></td>{% endif %}{% if config.mostrar_notas %}<td></td>{% for _ in p.cuadros %}<td></td>{% endfor %}{% endif %}</tr>
+            <tr class="total"><td>Total</td><td class="pct">{{ p.total }} %</td>{% if p.hay_nodos %}<td></td><td></td>{% endif %}{% if p.ver_notas %}<td></td>{% for _ in p.cuadros %}<td></td>{% endfor %}{% endif %}</tr>
             </tbody>
         </table>
         <div class="{% if p.estilo == 'compacto' %}cols{% endif %}">

@@ -1,31 +1,14 @@
-Mejoras 0140 — Íconos del panel de inicio agrupados por área
+Mejora 0141 · Acuerdo pedagógico: notas sí o no
 
-Archivos (copiar encima, misma ruta; los nuevos van en la misma carpeta):
-  notas/templates/notas/admin_tools/admin_dashboard.html
-  notas/templates/notas/docente/_panel_docente_content.html
-  notas/templates/notas/docente/dashboard_docente.html
-  notas/templates/notas/estudiante/panel_estudiante.html
-  notas/templates/notas/admin_tools/_iconos_admin.html
-  notas/templates/notas/docente/_iconos_docente.html
-  notas/templates/notas/estudiante/_iconos_estudiante.html
-  notas/templates/notas/includes/_secciones_panel.html
+- En Configuración del acuerdo hay una casilla nueva: «Cada docente decide si salen sus notas
+  o solo los componentes y nodos».
+- El docente, al escribir su acuerdo, escoge en «Notas de la planilla en el acuerdo»:
+  lo que diga el colegio / que salgan también las notas / solo componentes y nodos (menos cuadros).
+- Si el colegio quita esa casilla, manda lo que el colegio marque en «Mostrar las notas planeadas».
+- Para que el administrador solo indique qué se evalúa en cada punto: quite «Mostrar las notas
+  planeadas», en «Dónde escribe el docente» deje solo componentes (o nodos), y use el texto fijo
+  de cada componente.
 
-No requiere migraciones. Reiniciar la aplicación después de copiar.
-
-Qué cambia:
-  - Los íconos del panel de inicio quedan en tarjetas por área, cada una
-    con su título:
-      Administrador: Académico · Notas y boletines · Estudiantes y
-        matrícula · Convivencia · Comunicación · Configuración de notas ·
-        Institución.
-      Docente (también la pestaña «Panel Docente» del administrador):
-        Notas y evaluación · Asistencia y convivencia · Mi salón ·
-        Organización y comunicación.
-      Estudiante y familia: Académico · Convivencia · Trámites y
-        familia · El colegio.
-  - Buscador encima de los íconos (sin importar tildes; también por el
-    nombre del grupo). Con Enter abre el primero.
-  - En el celular los íconos son un poco más pequeños para que quepan más.
-  - Están todos los íconos de antes. Nuevos en el panel del administrador:
-    «Acuerdos pedagógicos» (revisión) y «Chat» (si el módulo está activo).
-  - Una tarjeta sin íconos para ese colegio o rol no se muestra.
+Instalar: copiar los archivos sobre el proyecto y ejecutar
+    python manage.py migrate acuerdos
+(migración nueva: acuerdos/migrations/0003_notas_por_docente.py)
