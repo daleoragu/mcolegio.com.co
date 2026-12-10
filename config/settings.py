@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'actas',           # <--- Actas: comisión de evaluación y promoción, actas libres
     'certificados',    # <--- Certificados de estudio y de calificaciones con QR de verificación
     'circulares',      # <--- Circulares con confirmación de lectura
+    'acuerdos',        # <--- Acuerdo pedagógico por asignatura y periodo
     'cartera',         # <--- Cartera y pensiones (colegios privados)
     'piar',            # <--- PIAR, Decreto 1421 (inclusión)
     'simat',           # <--- Exportar / importar SIMAT

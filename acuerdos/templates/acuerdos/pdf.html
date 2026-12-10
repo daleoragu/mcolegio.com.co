@@ -1,0 +1,226 @@
+{% load marca %}<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>{{ config.titulo }}</title>
+{% with prim=colegio.color_primario|default:'#193661' %}
+<style>
+    @page { size: letter portrait; margin: {% if config.encabezado == 'calidad' %}40mm{% else %}14mm{% endif %} 15mm 16mm;
+            @bottom-right { content: "Página " counter(page) " de " counter(pages); font-family: Arial, Helvetica, sans-serif; font-size: 7.5pt; color: #666; }
+            @bottom-left { content: url("{% mcolegio_icono_uri 11 'mcolegio-logo.png' 45 %}") "  · {{ generado|date:'d/m/Y' }}"; font-family: Arial, Helvetica, sans-serif; font-size: 7.5pt; color: #888; vertical-align: middle; }
+            {% if config.encabezado == 'calidad' %}@top-center { content: element(sgc); vertical-align: bottom; padding-bottom: 3mm; }{% endif %} }
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 9.5pt; color: #1f2937; line-height: 1.35; }
+    .acuerdo { position: relative; page-break-after: always; }
+    .acuerdo:last-child { page-break-after: auto; }
+    .p { color: {% if bn %}#000{% else %}{{ prim }}{% endif %}; }
+
+    /* --- Encabezados --- */
+    .encabezado-con-bordes, .encabezado-sin-bordes { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+    .encabezado-con-bordes td, .encabezado-sin-bordes td { vertical-align: middle; padding: 0 4px; border: none; }
+    .escudo { max-width: 80px; max-height: {{ colegio.alto_logos_pdf|default:75 }}px; height: auto; width: auto; }
+    .sgc { position: running(sgc); width: 185mm; border-collapse: collapse; font-size: 8pt; }
+    .sgc .pg::after { content: counter(page) " de " counter(pages); }
+    .sgc td { border: 1px solid #555; padding: 3px 6px; }
+    .sgc .logo { width: 22mm; text-align: center; }
+    .sgc .logo img { max-width: 19mm; max-height: 19mm; }
+    .sgc .cen { text-align: center; }
+    .sgc .der { width: 42mm; }
+    .sgc .nom { font-size: 10pt; font-weight: bold; }
+    .sgc .tit { font-size: 10.5pt; font-weight: bold; letter-spacing: .5px; }
+    .franja { border-bottom: 3px solid {% if bn %}#000{% else %}{{ prim }}{% endif %}; padding-bottom: 4px; margin-bottom: 8px; }
+    .franja table { width: 100%; border-collapse: collapse; }
+    .franja img { max-height: 14mm; max-width: 16mm; }
+    .franja .nom { font-size: 11.5pt; font-weight: bold; }
+    .franja .sub { font-size: 8pt; color: #555; }
+
+    h1.titulo { text-align: center; font-size: 13.5pt; letter-spacing: 1px; margin: 6px 0 6px; }
+    .datos { width: 100%; border-collapse: collapse; margin: 2px 0 8px; font-size: 8.8pt; }
+    .datos td { border: 1px solid #c3c9d3; padding: 3px 6px; }
+    .datos b { color: {% if bn %}#000{% else %}{{ prim }}{% endif %}; }
+    .intro { text-align: justify; margin: 0 0 8px; font-size: 9pt; }
+    .borrador { border: 1.5px solid #b42318; color: #b42318; padding: 4px 8px; font-size: 8.5pt; margin: 0 0 8px; font-weight: bold; }
+    .marca { position: absolute; top: 90mm; left: 0; right: 0; text-align: center; font-size: 64pt; font-weight: bold;
+             color: rgba(180, 35, 24, .10); transform: rotate(-28deg); }
+    h2.sec { font-size: 10pt; margin: 10px 0 4px; padding: 2px 0; border-bottom: 1.2px solid {% if bn %}#000{% else %}{{ prim }}{% endif %};
+             color: {% if bn %}#000{% else %}{{ prim }}{% endif %}; page-break-after: avoid; }
+    .sec-texto { text-align: justify; white-space: pre-line; margin: 0 0 4px; }
+    table.sec-tabla { width: 100%; border-collapse: collapse; margin: 2px 0 6px; font-size: 8.6pt; }
+    table.sec-tabla th { border: 1px solid #8f98a6; background: {% if bn %}#fff{% else %}#eef1f6{% endif %}; padding: 3px 5px; text-align: left; font-size: 8pt; }
+    table.sec-tabla td { border: 1px solid #b6bdc8; padding: 3px 5px; vertical-align: top; }
+    .fijo { font-style: italic; color: #4b5563; }
+    ul.ind { margin: 2px 0 4px 16px; padding: 0; } ul.ind li { margin-bottom: 2px; }
+    .vacio { color: #9aa1ab; font-style: italic; }
+    .bloque { page-break-inside: avoid; }
+
+    /* --- Estilo: tabla clásica --- */
+    table.eval { width: 100%; border-collapse: collapse; margin: 4px 0 6px; font-size: 8.8pt; }
+    table.eval th { background: {% if bn %}#fff{% else %}{{ prim }}{% endif %}; color: {% if bn %}#000{% else %}{{ colegio.color_texto_primario|default:'#fff' }}{% endif %};
+                    border: 1px solid #555; padding: 3px 4px; font-size: 8pt; }
+    table.eval td { border: 1px solid #8f98a6; padding: 3px 5px; vertical-align: top; }
+    table.eval td.pct { text-align: center; font-weight: bold; white-space: nowrap; width: 11mm; }
+    table.eval td.comp { font-weight: bold; }
+    table.eval .t { display: block; font-weight: normal; font-size: 8pt; color: #374151; margin-top: 2px; }
+    table.eval tr.total td { font-weight: bold; background: #f1f3f6; }
+
+    /* --- Estilo: por componentes --- */
+    .tarjeta { border: 1px solid #c3c9d3; border-left: 5px solid; margin: 0 0 7px; page-break-inside: avoid; }
+    .tarjeta .cab { padding: 4px 8px; font-weight: bold; font-size: 10pt; }
+    .tarjeta .cab .pc { float: right; }
+    .tarjeta .txt { padding: 2px 8px 4px; font-size: 8.8pt; }
+    .tarjeta table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+    .tarjeta td { padding: 3px 8px; border-top: 1px solid #e3e6eb; vertical-align: top; }
+    .tarjeta td.izq { width: 38%; font-weight: bold; }
+    .tarjeta td.izq .pc { font-weight: normal; color: #555; }
+    .tarjeta tr.tit td { font-size: 7.8pt; font-weight: bold; color: #555; background: #f7f8fa; }
+    .tarjeta td.nota { padding-left: 20px; font-weight: normal; }
+
+    /* --- Estilo: acta --- */
+    .clausula { text-align: justify; margin: 0 0 7px; }
+    .clausula b.n { text-transform: uppercase; }
+    .acta-lista { margin: 2px 0 2px 16px; padding: 0; } .acta-lista li { margin-bottom: 2px; }
+
+    /* --- Estilo: compacto --- */
+    .compacto { font-size: 8.3pt; }
+    .compacto table.eval { font-size: 7.8pt; }
+    .compacto .cols { column-count: 2; column-gap: 7mm; }
+    .compacto h2.sec { font-size: 8.8pt; margin-top: 6px; }
+
+    .escala { margin: 8px 0 2px; font-size: 8pt; }
+    .escala table { border-collapse: collapse; }
+    .escala td { border: 1px solid #c3c9d3; padding: 2px 6px; }
+    .firmas { width: 100%; margin-top: 30px; border-collapse: collapse; page-break-inside: avoid; table-layout: fixed; }
+    .firmas td { text-align: center; vertical-align: top; padding: 26px 8px 0; font-size: 8.5pt; }
+    .firmas .linea { border-top: 1px solid #222; margin: 0 auto 3px; width: 88%; }
+    .aprobado { margin-top: 12px; border: 1.5px solid {% if bn %}#000{% else %}#15803d{% endif %}; color: {% if bn %}#000{% else %}#14532d{% endif %};
+                padding: 5px 10px; font-size: 8.8pt; page-break-inside: avoid; }
+    .pendiente { margin-top: 12px; border: 1px dashed #92400e; color: #92400e; padding: 4px 10px; font-size: 8.5pt; }
+</style></head>
+<body>
+{% if config.encabezado == 'calidad' %}
+{# Formato de calidad: se repite en cada página, con código, versión y página. #}
+<table class="sgc"><tr>
+    <td class="logo" rowspan="4">{% if colegio.escudo %}<img src="{{ colegio.escudo.url }}" alt="">{% endif %}</td>
+    <td class="cen nom">{{ colegio.nombre }}</td>
+    <td class="der">Código: <b>{{ config.codigo|default:"—" }}</b></td></tr>
+    <tr><td class="cen">Proceso: {{ config.proceso|default:"Gestión académica" }}</td>
+        <td class="der">Versión: <b>{{ config.version|default:"1" }}</b></td></tr>
+    <tr><td class="cen tit">{{ config.titulo }}</td>
+        <td class="der">Fecha: {% if config.fecha_version %}{{ config.fecha_version|date:"d/m/Y" }}{% else %}{{ generado|date:"d/m/Y" }}{% endif %}</td></tr>
+    <tr><td class="cen" style="font-size:7.5pt;color:#444">{{ colegio.linea_encabezado_2|default:""|striptags }}</td><td class="der">Página: <b class="pg"></b></td></tr>
+</table>
+{% endif %}
+
+{% for p in piezas %}
+<section class="acuerdo {{ p.estilo }}">
+    {% if p.borrador %}<div class="marca">BORRADOR</div>{% endif %}
+
+    {% if config.encabezado == 'colegio' %}
+        {% include "notas/fragmentos/encabezado_pdf.html" %}
+        <h1 class="titulo p">{{ config.titulo }}</h1>
+    {% elif config.encabezado == 'sencillo' %}
+        <div class="franja"><table><tr>
+            <td style="width:18mm">{% if colegio.escudo %}<img src="{{ colegio.escudo.url }}" alt="">{% endif %}</td>
+            <td><div class="nom p">{{ colegio.nombre }}</div><div class="sub">{{ config.titulo }} · {{ p.periodo.get_nombre_display }} {{ p.periodo.ano_lectivo }}</div></td>
+        </tr></table></div>
+    {% endif %}
+
+    <table class="datos"><tr>
+        <td><b>Asignatura:</b> {{ p.asignacion.materia.nombre }}</td>
+        <td><b>Curso:</b> {{ p.asignacion.curso.nombre }}</td>
+        <td><b>Periodo:</b> {{ p.periodo.get_nombre_display }} {{ p.periodo.ano_lectivo }}</td></tr>
+        <tr><td><b>Docente:</b> {{ p.docente|default:"—" }}</td>
+        <td><b>Intensidad:</b> {% if p.asignacion.intensidad_horaria_semanal %}{{ p.asignacion.intensidad_horaria_semanal }} h/semana{% else %}—{% endif %}</td>
+        <td><b>Fechas:</b> {{ p.periodo.fecha_inicio|date:"d/m/Y" }} a {{ p.periodo.fecha_fin|date:"d/m/Y" }}</td></tr>
+    </table>
+
+    {% if p.borrador %}<div class="borrador">Borrador: este acuerdo aún no ha sido aprobado por la administración del colegio.</div>{% endif %}
+    {% if config.introduccion %}<p class="intro">{{ config.introduccion|linebreaksbr }}</p>{% endif %}
+
+    {# ===================== ACTA CON CLÁUSULAS ===================== #}
+    {% if p.estilo == 'acta' %}
+        <p class="clausula">Entre {% if p.docente %}el (la) docente <b>{{ p.docente }}</b>{% else %}el docente{% endif %}, de la asignatura
+            <b>{{ p.asignacion.materia.nombre }}</b>, y los estudiantes del curso <b>{{ p.asignacion.curso.nombre }}</b> se establece el
+            siguiente acuerdo pedagógico para el {{ p.periodo.get_nombre_display|lower }} de {{ p.periodo.ano_lectivo }}:</p>
+        <p class="clausula"><b class="n">Primera. Evaluación.</b> La nota del periodo se obtiene así:</p>
+        <ul class="acta-lista">
+        {% for c in p.componentes %}<li><b>{{ c.nombre }} ({{ c.peso }} %)</b>{% if c.fijo %}: {{ c.fijo|lower }}{% endif %}{% if c.hay %}{% if c.fijo %} {% else %}: {% endif %}{{ c.resumen|capfirst }}.{% endif %}
+            {% if c.nodos %} Se compone de: {% for n in c.nodos %}{{ n.nombre }} ({{ n.peso }} %){% if n.hay %}, {{ n.resumen|lower }}{% endif %}{% if config.mostrar_notas and n.notas %} [{% for x in n.notas %}{{ x.nombre }}{% if x.hay %}: {{ x.resumen }}{% endif %}{% if not forloop.last %}; {% endif %}{% endfor %}]{% endif %}{% if not forloop.last %}; {% else %}.{% endif %}{% endfor %}
+            {% elif config.mostrar_notas and c.notas %} Notas: {% for x in c.notas %}{{ x.nombre }}{% if x.hay %} ({{ x.resumen }}){% endif %}{% if not forloop.last %}; {% else %}.{% endif %}{% endfor %}{% endif %}</li>{% endfor %}
+        </ul>
+        {% for s in p.secciones %}
+        <p class="clausula"><b class="n">{% cycle 'Segunda' 'Tercera' 'Cuarta' 'Quinta' 'Sexta' 'Séptima' 'Octava' 'Novena' 'Décima' 'Undécima' 'Duodécima' 'Decimotercera' 'Decimocuarta' 'Decimoquinta' 'Decimosexta' 'Decimoséptima' 'Decimoctava' 'Decimonovena' 'Vigésima' %}. {{ s.titulo }}.</b>
+            {% if s.items %}</p><ul class="acta-lista">{% for i in s.items %}<li>{{ i }}</li>{% endfor %}</ul>
+            {% elif s.filas %}</p>{% include 'acuerdos/_seccion_pdf.html' %}
+            {% elif s.texto %}{{ s.texto|linebreaksbr }}</p>{% else %}<span class="vacio">Sin definir.</span></p>{% endif %}
+        {% endfor %}
+        <p class="clausula"><b class="n">Escala.</b> La valoración se hace con la escala del colegio{% for e in p.escala %}{% if forloop.first %}: {% endif %}{{ e.nombre|title }} de {{ e.desde|floatformat:"-1" }} a {{ e.hasta|floatformat:"-1" }}{% if not forloop.last %}; {% else %}.{% endif %}{% endfor %}
+            La nota mínima para aprobar es {{ p.aprobacion|floatformat:"-2" }}.</p>
+        <p class="clausula">Para constancia firman quienes intervienen.</p>
+
+    {# ===================== POR COMPONENTES ===================== #}
+    {% elif p.estilo == 'tarjetas' %}
+        <h2 class="sec">Cómo se evalúa</h2>
+        {% for c in p.componentes %}
+        <div class="tarjeta" style="border-left-color:{{ c.color }}">
+            <div class="cab" style="background:{{ c.claro }}; color:{{ c.color }}">{{ c.nombre }} <span class="pc">{{ c.peso }} %</span></div>
+            {% if c.fijo %}<div class="txt fijo">{{ c.fijo }}</div>{% endif %}
+            {% if c.hay %}<div class="txt">{% include 'acuerdos/_textos_pdf.html' with item=c varios=p.varios %}</div>{% endif %}
+            <table>
+            {% if p.varios and c.nodos or p.varios and config.mostrar_notas and c.notas %}<tr class="tit"><td class="izq"></td>{% for _, t in p.cuadros %}<td>{{ t }}</td>{% endfor %}</tr>{% endif %}
+            {% for n in c.nodos %}
+                <tr><td class="izq">{{ n.nombre }} <span class="pc">· {{ n.peso }} %</span></td>{% for t in n.textos %}<td>{{ t.texto|linebreaksbr }}</td>{% endfor %}</tr>
+                {% if config.mostrar_notas %}{% for x in n.notas %}<tr><td class="izq nota">{{ x.nombre }}</td>{% for t in x.textos %}<td>{{ t.texto|linebreaksbr }}</td>{% endfor %}</tr>{% endfor %}{% endif %}
+            {% empty %}
+                {% if config.mostrar_notas %}{% for x in c.notas %}<tr><td class="izq">{{ x.nombre }}</td>{% for t in x.textos %}<td>{{ t.texto|linebreaksbr }}</td>{% endfor %}</tr>{% endfor %}{% endif %}
+            {% endfor %}
+            </table>
+        </div>
+        {% endfor %}
+        {% for s in p.secciones %}<div class="bloque"><h2 class="sec">{{ s.titulo }}</h2>
+            {% include 'acuerdos/_seccion_pdf.html' %}</div>{% endfor %}
+
+    {# ===================== TABLA CLÁSICA Y COMPACTO ===================== #}
+    {% else %}
+        {% if p.estilo == 'compacto' %}{% for s in p.secciones %}{% if s.clave == 'competencias' %}<h2 class="sec">{{ s.titulo }}</h2>{% include 'acuerdos/_seccion_pdf.html' %}{% endif %}{% endfor %}{% endif %}
+        <h2 class="sec">Componentes de evaluación</h2>
+        <table class="eval">
+            <thead><tr><th style="width:21%">Componente</th><th>%</th>
+                {% if p.hay_nodos %}<th style="width:18%">Nodo</th><th>%</th>{% endif %}
+                {% if config.mostrar_notas %}<th style="width:14%">Nota</th>{% for _, t in p.cuadros %}<th>{{ t }}</th>{% endfor %}{% endif %}</tr></thead>
+            <tbody>
+            {% for f in p.filas %}<tr>
+                {% if f.comp %}<td class="comp" rowspan="{{ f.span_comp }}" style="border-left:4px solid {{ f.comp.color }}">{{ f.comp.nombre }}{% if f.comp.fijo %}<span class="t fijo">{{ f.comp.fijo }}</span>{% endif %}{% include 'acuerdos/_textos_pdf.html' with item=f.comp varios=p.varios %}</td>
+                    <td class="pct" rowspan="{{ f.span_comp }}">{{ f.comp.peso }} %</td>{% endif %}
+                {% if p.hay_nodos and f.abre_nodo %}{% if f.nodo %}<td rowspan="{{ f.span_nodo }}">{{ f.nodo.nombre }}{% include 'acuerdos/_textos_pdf.html' with item=f.nodo varios=p.varios %}</td>
+                    <td class="pct" rowspan="{{ f.span_nodo }}">{{ f.nodo.peso }} %</td>{% else %}<td rowspan="{{ f.span_nodo }}">—</td><td class="pct" rowspan="{{ f.span_nodo }}">—</td>{% endif %}{% endif %}
+                {% if config.mostrar_notas %}<td>{{ f.nota.nombre|default:"—" }}</td>{% if f.nota %}{% for x in f.nota.textos %}<td>{{ x.texto|linebreaksbr }}</td>{% endfor %}{% else %}{% for _ in p.cuadros %}<td></td>{% endfor %}{% endif %}{% endif %}
+            </tr>{% endfor %}
+            <tr class="total"><td>Total</td><td class="pct">{{ p.total }} %</td>{% if p.hay_nodos %}<td></td><td></td>{% endif %}{% if config.mostrar_notas %}<td></td>{% for _ in p.cuadros %}<td></td>{% endfor %}{% endif %}</tr>
+            </tbody>
+        </table>
+        <div class="{% if p.estilo == 'compacto' %}cols{% endif %}">
+        {% for s in p.secciones %}{% if not p.estilo == 'compacto' or s.clave != 'competencias' %}<div class="bloque"><h2 class="sec">{{ s.titulo }}</h2>
+            {% include 'acuerdos/_seccion_pdf.html' %}</div>{% endif %}{% endfor %}
+        </div>
+    {% endif %}
+
+    {% if p.estilo != 'acta' %}
+    <div class="escala bloque"><b>Escala de valoración</b> (nota mínima para aprobar: {{ p.aprobacion|floatformat:"-2" }})
+        <table><tr>{% for e in p.escala %}<td>{{ e.nombre|title }}: {{ e.desde|floatformat:"-1" }} – {{ e.hasta|floatformat:"-1" }}</td>{% endfor %}</tr></table></div>
+    {% endif %}
+
+    <table class="firmas"><tr>
+        <td><div class="linea"></div><b>{{ p.docente|default:"&nbsp;" }}</b><br>Docente</td>
+        {% if config.firma_estudiante %}<td><div class="linea"></div><b>&nbsp;</b><br>Representante de los estudiantes · {{ p.asignacion.curso.nombre }}</td>{% endif %}
+        {% if config.firma_acudiente %}<td><div class="linea"></div><b>&nbsp;</b><br>Acudiente</td>{% endif %}
+    </tr></table>
+
+    {% if config.requiere_aprobacion %}
+        {% if p.acuerdo and p.acuerdo.aprobado %}
+        <div class="aprobado">&#10004; <b>Aprobado por</b> {{ p.acuerdo.revisado_por.get_full_name|default:p.acuerdo.revisado_por.username }}{% if p.acuerdo.cargo_revisor %}, {{ p.acuerdo.cargo_revisor }}{% endif %}
+            · {{ p.acuerdo.revisado|date:"d/m/Y" }}</div>
+        {% else %}
+        <div class="pendiente">Pendiente de aprobación por la administración del colegio.</div>
+        {% endif %}
+    {% endif %}
+</section>
+{% endfor %}
+</body></html>
+{% endwith %}

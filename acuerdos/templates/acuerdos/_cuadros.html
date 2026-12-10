@@ -1,0 +1,1 @@
+<div class="ap-cuadros">{% for t in item.textos %}<textarea name="{{ t.clave }}" class="form-control" rows="1" maxlength="{{ largo_detalle }}" placeholder="{% if item.textos|length > 1 %}{{ t.titulo }}{% else %}{{ ejemplo }}{% endif %}" title="{{ t.titulo }}">{{ t.texto }}</textarea>{% endfor %}</div>

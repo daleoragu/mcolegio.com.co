@@ -1,18 +1,40 @@
-Mejoras 0136 — PDF de notas a todo el ancho de la hoja
+Mejoras 0138 — Acuerdo pedagógico: cuadros y secciones a gusto del colegio
 
-Archivos (copiar encima de los existentes, misma ruta):
-  notas/planillas/pdf.py
-  notas/templates/notas/planillas/planilla_notas_pdf.html
-  aula/logica.py
-  aula/templates/aula/calificaciones_pdf.html
-  notas/tests/test_planillas.py
+Archivos (copiar encima, misma ruta; los nuevos van en la misma carpeta):
+  acuerdos/logica.py
+  acuerdos/migrations/0002_cuadros_y_secciones.py
+  acuerdos/models.py
+  acuerdos/templates/acuerdos/_cuadros.html
+  acuerdos/templates/acuerdos/_estilos.html
+  acuerdos/templates/acuerdos/_seccion_pdf.html
+  acuerdos/templates/acuerdos/_textos_pdf.html
+  acuerdos/templates/acuerdos/configuracion.html
+  acuerdos/templates/acuerdos/editar.html
+  acuerdos/templates/acuerdos/pdf.html
+  acuerdos/tests.py
+  acuerdos/views.py
 
-Qué cambia:
-  - La tabla del PDF de notas (planilla del colegio y de Mi salón) ocupa
-    siempre todo el ancho de la hoja carta horizontal.
-  - Con pocas notas las celdas se ensanchan; con muchas se angostan en
-    proporción. Si son muchas, la columna del estudiante se reduce un poco
-    y la letra de las celdas baja para que todo quepa.
-  - Funciona igual en color y en blanco y negro.
+Requiere haber instalado la 0137.
 
-No requiere migraciones. Reiniciar la aplicación después de copiar.
+Instalación:
+  1. Copiar los archivos.
+  2. python manage.py migrate acuerdos   (aplica la 0002)
+  3. Reiniciar la aplicación.
+
+Qué cambia (en Acuerdos pedagógicos > Configuración):
+  - Cuadros al lado de cada componente: hasta 4 (ej.: «Qué se evalúa»,
+    «Evidencias», «Fecha»). En el PDF salen como columnas.
+  - El colegio escoge si el docente escribe al lado de los componentes,
+    de los nodos y/o de las notas.
+  - Descripción fija de cada componente (ej.: Saber · «Lo que el
+    estudiante conoce y comprende»), igual en todos los acuerdos.
+  - Más secciones para escoger: criterios de evaluación, evidencias, DBA,
+    cronograma, proyecto transversal, tareas y trabajos, normas de clase,
+    autoevaluación, flexibilización y ajustes razonables, bibliografía.
+  - Secciones propias del colegio (ej.: «Plan lector», «Salidas
+    pedagógicas»), con nombre y ayuda para el docente.
+  - Cada sección se llena como texto, lista de puntos o cuadro con las
+    columnas que defina el colegio (ej.: Cronograma: Semana, Tema,
+    Actividades, Entrega). El docente agrega filas.
+  - Lo ya escrito se conserva: si el colegio cambia la forma de una
+    sección, el texto se convierte.

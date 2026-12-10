@@ -1,0 +1,5 @@
+{% if s.forma == 'tabla' %}{% if s.filas %}<table class="sec-tabla"><thead><tr>{% for col in s.columnas %}<th>{{ col }}</th>{% endfor %}</tr></thead>
+<tbody>{% for f in s.filas %}<tr>{% for v in f %}<td>{{ v|linebreaksbr }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>{% else %}<p class="vacio">Sin definir.</p>{% endif %}
+{% elif s.items %}<ul class="ind">{% for i in s.items %}<li>{{ i }}</li>{% endfor %}</ul>
+{% elif s.texto %}<p class="sec-texto">{{ s.texto }}</p>
+{% else %}<p class="vacio">{% if s.clave == 'indicadores' %}Sin indicadores registrados.{% else %}Sin definir.{% endif %}</p>{% endif %}
