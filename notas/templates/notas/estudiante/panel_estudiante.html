@@ -94,20 +94,6 @@
     </div>
     {% endif %}
 
-    <div class="app-grid">
-        <a href="{% url 'notas:mi_observador' %}" class="app-icon"><div class="icon-container bg-est-observador"><i class="fas fa-user-graduate"></i></div><span class="app-label">Mi Observador</span></a><a href="{% url 'notas:mis_excusas' %}" class="app-icon"><div class="icon-container bg-est-observador" style="background:linear-gradient(135deg,#0f766e,#115e59)"><i class="fas fa-file-medical"></i></div><span class="app-label">Mis excusas</span></a><a href="{% url 'notas:mi_carne' %}" class="app-icon"><div class="icon-container bg-est-observador" style="background:linear-gradient(135deg,#1d4ed8,#1e3a8a)"><i class="fas fa-id-badge"></i></div><span class="app-label">Mi carné</span></a>
-        {% if 'certificados' in mods %}<a href="{% url 'certificados:mis_certificados' %}" class="app-icon"><div class="icon-container bg-est-observador" style="background:#b7791f;"><i class="fas fa-award"></i></div><span class="app-label">Mis certificados</span></a>{% endif %}
-        {% if 'cartera' in mods and colegio.config_cartera.familias_ven_estado %}<a href="{% url 'cartera:mi_cuenta' %}" class="app-icon"><div class="icon-container bg-est-observador" style="background:#059669;"><i class="fas fa-wallet"></i></div><span class="app-label">Mi estado de cuenta</span></a>{% endif %}
-        {% if 'acuerdos' in mods %}<a href="{% url 'acuerdos:estudiante' %}" class="app-icon"><div class="icon-container bg-est-observador" style="background:#0f766e;"><i class="fas fa-handshake"></i></div><span class="app-label">Acuerdos pedagógicos</span></a>{% endif %}
-        {% if 'circulares' in mods %}<a href="{% url 'circulares:mis_circulares' %}" class="app-icon"><div class="icon-container bg-est-observador" style="background:#2563eb;"><i class="fas fa-bullhorn"></i></div><span class="app-label">Circulares</span></a>{% endif %}
-        {% if 'salon' in mods %}<a href="{% url 'aula:inicio' %}" class="app-icon"><div class="icon-container bg-est-observador" style="background:linear-gradient(135deg,#1f3a68,#2b4f8a);"><i class="fas fa-chalkboard-user"></i></div><span class="app-label">Mi Salón Virtual</span></a>{% endif %}
-        <a href="{% url 'notas:mi_familia' %}" class="app-icon"><div class="icon-container bg-est-observador" style="background:#7c3aed;"><i class="fas fa-people-roof"></i></div><span class="app-label">Mi familia</span></a>
-        {% if 'horarios' in mods %}<a href="{% url 'horarios:mi_horario' %}" class="app-icon"><div class="icon-container bg-planillas" style="background:linear-gradient(135deg,#4338ca,#3730a3);"><i class="fas fa-calendar-week"></i></div><span class="app-label">Mi horario</span></a>{% endif %}
-        {% if 'calendario' in mods %}<a href="{% url 'calendario:inicio' %}" class="app-icon"><div class="icon-container" style="background:linear-gradient(135deg,#0e7490,#155e75);"><i class="fas fa-calendar-days"></i></div><span class="app-label">Calendario</span></a>{% endif %}
-        <a href="{% url 'notas:mi_boletin' %}" class="app-icon"><div class="icon-container bg-est-boletin"><i class="fas fa-file-pdf"></i></div><span class="app-label">Mis Boletines</span></a>
-        {% if 'reporte_parcial' in mods %}{% if estudiante or user.estudiante %}<a href="{% url 'notas:acta_reporte_parcial_estudiante' estudiante.id|default:user.estudiante.id %}" class="app-icon"><div class="icon-container" style="background: linear-gradient(135deg, #a0522d, #8b4513);"><i class="fas fa-file-alt"></i></div><span class="app-label">Mi informe parcial</span></a>{% endif %}{% endif %}
-        {% if 'chat' in mods %}<a href="{% url 'chat:inicio' %}" class="app-icon"><div class="icon-container" style="background:linear-gradient(135deg,#198754,#0f5132);"><i class="fas fa-comments"></i></div><span class="app-label">Chat</span></a>{% endif %}
-        {% if 'correo' in mods %}<a href="{% url 'notas:bandeja_entrada' %}" class="app-icon"><div class="icon-container" style="background: linear-gradient(135deg, #dc3545, #b02130);"><i class="fas fa-envelope"></i></div><span class="app-label">{{ colegio.nombre_correo|default:"Correo interno" }}</span></a>{% endif %}
-    </div>
+    {% include "notas/estudiante/_iconos_estudiante.html" %}
 </div>
 {% endblock %}

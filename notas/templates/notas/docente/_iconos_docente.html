@@ -1,0 +1,57 @@
+{% include "notas/includes/_secciones_panel.html" %}
+<div class="app-secciones">
+<div class="app-buscar"><i class="fas fa-magnifying-glass"></i><input type="search" placeholder="Buscar una opción…" aria-label="Buscar una opción" autocomplete="off"></div>
+<div class="app-sin-resultados d-none">No hay opciones con ese nombre.</div>
+<section class="app-seccion" data-seccion="notas">
+    <h3 class="app-seccion-tit"><i class="fas fa-pen-to-square fa-fw"></i>Notas y evaluación</h3>
+    <div class="app-grid">
+        <a href="{% url 'notas:ingresar_notas_periodo' %}" class="app-icon"><div class="icon-container bg-notas"><i class="fas fa-edit"></i></div><span class="app-label">Ingresar Notas</span></a>
+        <a href="{% url 'notas:mis_planillas' %}" class="app-icon"><div class="icon-container bg-planillas"><i class="fas fa-table-cells"></i></div><span class="app-label">Mis planillas</span></a>
+        <a href="{% url 'notas:subir_planilla' %}" class="app-icon"><div class="icon-container bg-planillas"><i class="fas fa-upload"></i></div><span class="app-label">Subir planilla</span></a>
+        {% if 'acuerdos' in mods %}<a href="{% url 'acuerdos:inicio' %}" class="app-icon"><div class="icon-container bg-planillas" style="background:linear-gradient(135deg,#0f766e,#115e59);"><i class="fas fa-handshake"></i></div><span class="app-label">Acuerdo pedagógico</span></a>{% endif %}
+        {% if 'puntoexacto' in mods %}<a href="{% url 'puntoexacto:lista' %}" class="app-icon"><div class="icon-container bg-puntoexacto"><i class="fas fa-list-check"></i></div><span class="app-label">PuntoExacto</span></a>{% endif %}
+        <a href="{% url 'notas:plan_mejoramiento' %}" class="app-icon"><div class="icon-container bg-mejoramiento"><i class="fas fa-tasks"></i></div><span class="app-label">Nivelaciones</span></a>
+        <a href="{% url 'notas:selector_boletin' %}" class="app-icon"><div class="icon-container bg-boletin"><i class="fas fa-file-invoice"></i></div><span class="app-label">Boletines</span></a>
+        <a href="{% url 'notas:selector_sabana' %}" class="app-icon"><div class="icon-container bg-sabana"><i class="fas fa-table"></i></div><span class="app-label">Sábana de Notas</span></a>
+        {% if 'reporte_parcial' in mods %}<a href="{% url 'notas:reporte_parcial' %}" class="app-icon"><div class="icon-container bg-reporte"><i class="fas fa-file-alt"></i></div><span class="app-label">Reporte Parcial</span></a>{% endif %}
+        {% if 'reporte_parcial' in mods %}<a href="{% url 'notas:sabana_reporte_parcial' %}" class="app-icon"><div class="icon-container bg-reporte"><i class="fas fa-table-list"></i></div><span class="app-label">Sábana Reporte Parcial</span></a>{% endif %}
+        {% if 'reporte_parcial' in mods %}<a href="{% url 'notas:lista_estudiantes_reporte' %}" class="app-icon"><div class="icon-container bg-reporte-estudiantes"><i class="fas fa-user-times"></i></div><span class="app-label">Reporte Estudiantes</span></a>{% endif %}
+        {% if 'estadisticas' in mods %}<a href="{% url 'notas:panel_estadisticas' %}" class="app-icon"><div class="icon-container bg-stats"><i class="fas fa-chart-pie"></i></div><span class="app-label">Estadísticas</span></a>{% endif %}
+    </div>
+</section>
+<section class="app-seccion" data-seccion="convivencia">
+    <h3 class="app-seccion-tit"><i class="fas fa-user-check fa-fw"></i>Asistencia y convivencia</h3>
+    <div class="app-grid">
+        <a href="{% url 'notas:asistencia' %}" class="app-icon"><div class="icon-container bg-asistencia"><i class="fas fa-user-check"></i></div><span class="app-label">Asistencia</span></a>
+        <a href="{% url 'notas:vista_kiosko_asistencia' %}" class="app-icon"><div class="icon-container bg-asistencia"><i class="fas fa-qrcode"></i></div><span class="app-label">Kiosko QR</span></a>
+        <a href="{% url 'notas:consulta_asistencia' %}" class="app-icon"><div class="icon-container bg-consulta"><i class="fas fa-clipboard-list"></i></div><span class="app-label">Consultar Asist.</span></a>
+        {% if user.docente.cursos_dirigidos.all %}<a href="{% url 'notas:excusas' %}" class="app-icon"><div class="icon-container bg-asistencia" style="background:linear-gradient(135deg,#0f766e,#115e59)"><i class="fas fa-file-medical"></i></div><span class="app-label">Excusas</span></a>{% endif %}
+        {% if 'permisos' in mods %}<a href="{% url 'notas:permisos' %}" class="app-icon"><div class="icon-container bg-asistencia" style="background:linear-gradient(135deg,#ea580c,#9a3412)"><i class="fas fa-door-open"></i></div><span class="app-label">Permisos</span></a>{% endif %}
+        <a href="{% url 'notas:observador_selector' %}" class="app-icon"><div class="icon-container bg-observador"><i class="fas fa-eye"></i></div><span class="app-label">Observador</span></a>
+        {% if 'estadisticas' in mods %}{% if user.es_admin_colegio or user.docente %}<a href="{% url 'notas:alertas_tempranas' %}" class="app-icon"><div class="icon-container bg-alertas"><i class="fas fa-triangle-exclamation"></i></div><span class="app-label">Alertas tempranas</span></a>{% endif %}{% endif %}
+        {% if 'piar' in mods %}<a href="{% url 'piar:panel' %}" class="app-icon"><div class="icon-container bg-planillas" style="background:linear-gradient(135deg,#7c3aed,#6d28d9);"><i class="fas fa-universal-access"></i></div><span class="app-label">PIAR</span></a>{% endif %}
+        {% if user.docente.cursos_dirigidos.all %}<a href="{% url 'notas:solicitudes_ficha' %}" class="app-icon"><div class="icon-container bg-asistencia" style="background:linear-gradient(135deg,#7c3aed,#5b21b6)"><i class="fas fa-user-pen"></i></div><span class="app-label">Cambios de ficha</span></a>{% endif %}
+        {% if user.docente.cursos_dirigidos.all %}<a href="{% url 'notas:pines_carnet' %}" class="app-icon"><div class="icon-container bg-asistencia"><i class="fas fa-key"></i></div><span class="app-label">PIN del carné</span></a>{% endif %}
+    </div>
+</section>
+<section class="app-seccion" data-seccion="salon">
+    <h3 class="app-seccion-tit"><i class="fas fa-chalkboard-user fa-fw"></i>Mi salón</h3>
+    <div class="app-grid">
+        {% if 'salon' in mods %}<a href="{% url 'aula:inicio' %}" class="app-icon"><div class="icon-container bg-planillas" style="background:linear-gradient(135deg,#1f3a68,#2b4f8a);"><i class="fas fa-chalkboard-user"></i></div><span class="app-label">Mi Salón Virtual</span></a>{% endif %}
+        {% if 'salon' in mods %}<a href="{% url 'materiales:lista' %}" class="app-icon"><div class="icon-container bg-planillas" style="background:linear-gradient(135deg,#c0392b,#e0a520);"><i class="fas fa-book-open-reader"></i></div><span class="app-label">Mis materiales</span></a>{% endif %}
+        {% if 'portal' in mods %}<a href="{% url 'notas:configuracion_portal' %}" class="app-icon"><div class="icon-container bg-portal-gestion"><i class="fas fa-newspaper"></i></div><span class="app-label">Gestionar Portal</span></a>{% endif %}
+    </div>
+</section>
+<section class="app-seccion" data-seccion="organizacion">
+    <h3 class="app-seccion-tit"><i class="fas fa-calendar-days fa-fw"></i>Organización y comunicación</h3>
+    <div class="app-grid">
+        {% if 'horarios' in mods %}<a href="{% url 'horarios:mi_horario' %}" class="app-icon"><div class="icon-container bg-planillas" style="background:linear-gradient(135deg,#4338ca,#3730a3);"><i class="fas fa-calendar-week"></i></div><span class="app-label">Mi horario</span></a>{% endif %}
+        {% if 'calendario' in mods %}<a href="{% url 'calendario:inicio' %}" class="app-icon"><div class="icon-container" style="background:linear-gradient(135deg,#0e7490,#155e75);"><i class="fas fa-calendar-days"></i></div><span class="app-label">Calendario</span></a>{% endif %}
+        {% if 'circulares' in mods %}<a href="{% url 'circulares:mis_circulares' %}" class="app-icon"><div class="icon-container bg-planillas" style="background:#2563eb;"><i class="fas fa-bullhorn"></i></div><span class="app-label">Circulares</span></a>{% endif %}
+        {% if 'actas' in mods %}{% if user.es_admin_colegio or user.is_superuser or user.docente.rol_actas %}<a href="{% url 'actas:lista' %}" class="app-icon"><div class="icon-container" style="background:#475569;"><i class="fas fa-file-contract"></i></div><span class="app-label">Actas</span></a>{% endif %}{% endif %}
+        {% if 'correo' in mods %}<a href="{% url 'notas:bandeja_entrada' %}" class="app-icon"><div class="icon-container bg-mail"><i class="fas fa-envelope"></i></div><span class="app-label">{{ colegio.nombre_correo|default:"Correo interno" }}</span></a>{% endif %}
+        {% if 'chat' in mods %}<a href="{% url 'chat:inicio' %}" class="app-icon"><div class="icon-container" style="background:linear-gradient(135deg,#198754,#0f5132);"><i class="fas fa-comments"></i></div><span class="app-label">Chat</span></a>{% endif %}
+        <a href="{% url 'notas:mi_carne' %}" class="app-icon"><div class="icon-container bg-asistencia" style="background:linear-gradient(135deg,#1d4ed8,#1e3a8a)"><i class="fas fa-id-badge"></i></div><span class="app-label">Mi carné</span></a>
+    </div>
+</section>
+</div>
