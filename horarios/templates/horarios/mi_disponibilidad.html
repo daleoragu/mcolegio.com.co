@@ -14,6 +14,8 @@
     .di-celda[data-v="no"] { background:#fecaca; color:#7f1d1d; }
     .di-celda[data-v="pref"] { background:#fef08a; color:#713f12; }
     .di-celda:disabled { cursor:default; opacity:.8; }
+    .di-grupo { border:1px solid #cbd5e1; background:#f8fafc; border-radius:6px; padding:2px 8px; font-weight:600; font-size:.78rem; cursor:pointer; width:100%; }
+    .di-grupo:hover { background:#e0e7ff; }
     .di-ley span { display:inline-block; width:14px; height:14px; border-radius:4px; vertical-align:middle; margin:0 4px 0 10px; }
 </style>
 {% if not abierta %}
@@ -31,11 +33,11 @@
     {% for t in tablas %}
     {% if tablas|length > 1 %}<h6 class="fw-bold">{{ t.jornada.nombre }}</h6>{% endif %}
     <table class="ho-grid mb-3">
-        <thead><tr><th></th>{% for d, n in t.dias %}<th>{{ n }}</th>{% endfor %}</tr></thead>
+        <thead><tr><th>{% if abierta %}<button type="button" class="di-grupo" data-grupo="todo" title="Cambiar toda la semana: no puedo ↔ puedo">Todo</button>{% endif %}</th>{% for d, n in t.dias %}<th>{% if abierta %}<button type="button" class="di-grupo" data-grupo="col" data-col="{{ forloop.counter }}" title="Cambiar el día completo">{{ n }}</button>{% else %}{{ n }}{% endif %}</th>{% endfor %}</tr></thead>
         <tbody>
         {% for fila in t.filas %}
             {% if fila.franja.descanso %}<tr class="ho-descanso"><td></td><td colspan="{{ t.dias|length }}">{{ fila.franja.etiqueta|default:"Descanso" }} · {{ fila.franja.texto }}</td></tr>
-            {% else %}<tr><td class="ho-hora">{{ fila.franja.texto }}</td>
+            {% else %}<tr><td class="ho-hora">{% if abierta %}<button type="button" class="di-grupo" data-grupo="fila" title="Cambiar esta hora en todos los días">{{ fila.franja.texto }}</button>{% else %}{{ fila.franja.texto }}{% endif %}</td>
                 {% for c in fila.celdas %}<td style="padding:2px">
                     <input type="hidden" name="c_{{ c.clave }}" value="{{ c.valor }}">
                     <button type="button" class="di-celda" data-v="{{ c.valor }}" {% if not abierta %}disabled{% endif %}>{% if c.valor == 'no' %}No puedo{% elif c.valor == 'pref' %}Mejor no{% endif %}</button>
@@ -45,6 +47,7 @@
         </tbody>
     </table>
     {% endfor %}
+    {% if abierta %}<p class="ho-ayuda mb-1">Toque el día, la hora o «Todo» para cambiar el grupo completo (no puedo ↔ puedo).</p>{% endif %}
     <p class="ho-ayuda" id="di-cuenta"></p>
     <label class="d-flex gap-2 align-items-center mb-2"><input type="checkbox" name="dia_libre" value="1" {% if disp.dia_libre %}checked{% endif %} {% if not abierta %}disabled{% endif %}>
         <span>Si se puede, me gustaría tener un día de la semana sin clases</span></label>
@@ -62,11 +65,31 @@
         var el = document.getElementById('di-cuenta');
         el.textContent = n ? ('Marcó ' + n + ' de ' + total + ' horas como «no puedo».' + (n > total * 0.3 ? ' Son bastantes: si alguna no es indispensable, cámbiela a «mejor no».' : '')) : '';
     }
+    function poner(b, v) {
+        b.dataset.v = v; b.textContent = texto[v];
+        b.previousElementSibling.value = v;
+    }
     document.querySelectorAll('.di-celda').forEach(function (b) {
         b.addEventListener('click', function () {
-            var v = orden[(orden.indexOf(b.dataset.v || '') + 1) % 3];
-            b.dataset.v = v; b.textContent = texto[v];
-            b.previousElementSibling.value = v;
+            poner(b, orden[(orden.indexOf(b.dataset.v || '') + 1) % 3]);
+            contar();
+        });
+    });
+    // Día (columna), hora (fila) o toda la tabla: si todo ya estaba en «no puedo» queda libre; si no, todo en «no puedo».
+    document.querySelectorAll('.di-grupo').forEach(function (g) {
+        g.addEventListener('click', function () {
+            var tabla = g.closest('table'), celdas;
+            if (g.dataset.grupo === 'fila') {
+                celdas = g.closest('tr').querySelectorAll('.di-celda');
+            } else if (g.dataset.grupo === 'col') {
+                celdas = tabla.querySelectorAll('tbody tr:not(.ho-descanso) td:nth-child(' + (parseInt(g.dataset.col, 10) + 1) + ') .di-celda');
+            } else {
+                celdas = tabla.querySelectorAll('.di-celda');
+            }
+            celdas = Array.prototype.slice.call(celdas);
+            if (!celdas.length) return;
+            var v = celdas.every(function (b) { return b.dataset.v === 'no'; }) ? '' : 'no';
+            celdas.forEach(function (b) { poner(b, v); });
             contar();
         });
     });

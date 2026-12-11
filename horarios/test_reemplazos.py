@@ -2,6 +2,7 @@
 """Reemplazos y asistencia por hora. Sin horario publicado todo sigue como antes."""
 import datetime
 import json
+import os
 
 from django.contrib.auth.models import User
 
@@ -110,6 +111,14 @@ class Disponibilidad(Base):
         c.post('/horarios/disponibilidad/', {'pedir': '1', 'mensaje': 'Horario 2027', 'fecha_limite': '2026-11-20'})
         self.assertTrue(Notificacion.objects.filter(destinatario=self.u_docente, url='/horarios/mi-disponibilidad/').exists())
         self.assertContains(doc.get('/horarios/mi-horario/'), 'Marcar mi disponibilidad')
+        # Botones para cambiar el día, la hora o toda la semana de una vez
+        r = doc.get('/horarios/mi-disponibilidad/')
+        self.assertContains(r, 'data-grupo="todo"')
+        self.assertContains(r, 'data-grupo="col"')
+        self.assertContains(r, 'data-grupo="fila"')
+        if os.environ.get('GUARDAR_HTML_PRUEBA'):
+            with open(os.environ['GUARDAR_HTML_PRUEBA'], 'wb') as f:
+                f.write(r.content)
         clave = f'1-{self.f[0].id}'
         doc.post('/horarios/mi-disponibilidad/', {f'c_{clave}': 'no', f'c_2-{self.f[1].id}': 'pref',
                                                   f'c_3-{self.f[2].id}': 'no',            # descanso: no cuenta
