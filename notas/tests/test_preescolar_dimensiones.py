@@ -79,6 +79,18 @@ class BoletinPorDimensiones(ColegioDePrueba):
         capturado['html'] = html.call_args.kwargs.get('string') if html.call_args else ''
         return capturado
 
+    def test_marca_de_agua_por_nivel(self):
+        self.a.marca_agua = 'IMAGEN'
+        self.a.marca_agua_imagen = SimpleUploadedFile('m.png', png(), content_type='image/png')
+        self.a.marca_agua_documentos = {'boletin_preescolar': True, 'boletin_secundaria': False}
+        self.a.save()
+        self.assertIn('z-index: -1', self.pdf('DIMENSIONES')['html'])
+        self.assertIn('z-index: -1', self.pdf('CLASICO')['html'])
+        self.a.marca_agua_documentos = {'boletin_preescolar': False, 'boletin_primaria': True}
+        self.a.save()
+        self.assertNotIn('z-index: -1', self.pdf('DIMENSIONES')['html'])
+        self.assertNotIn('z-index: -1', self.pdf('CLASICO')['html'])
+
     def test_formato_de_siempre(self):
         c = self.pdf('CLASICO')
         self.assertEqual(c['plantilla'], 'notas/boletin/boletin_prescolar_pdf.html')
@@ -114,7 +126,7 @@ class MarcaDeAgua(ColegioDePrueba):
         self.assertTrue(uri.startswith('data:image/png;base64,'))
         img = Image.open(BytesIO(base64.b64decode(uri.split(',', 1)[1])))
         self.assertEqual(img.getpixel((5, 5))[3], 25)          # 255 × 10 %
-        self.assertTrue(self.a.marca_agua_para['boletin'])
+        self.assertTrue(self.a.marca_agua_para['boletin_secundaria'])
         self.assertFalse(self.a.marca_agua_para['observador'])
 
     def test_sale_en_el_certificado_y_respeta_los_documentos(self):
@@ -134,7 +146,6 @@ class MarcaDeAgua(ColegioDePrueba):
             'alto_logos_pdf': 65, 'marca_agua': 'IMAGEN', 'marca_agua_opacidad': 15, 'marca_agua_tamano': 60,
             'marca_agua_imagen': SimpleUploadedFile('m.png', png(), content_type='image/png'),
             'formato_boletin_preescolar': 'DIMENSIONES', 'mostrar_foto_estudiante_boletin': 'on',
-            'marca_doc_boletin': 'on', 'marca_doc_observador': 'on',
             **{f'linea_encabezado_{k}_fuente': 'Helvetica' for k in range(1, 6)},
             **{f'linea_encabezado_{k}_tamano': 9 for k in range(1, 6)},
         })
@@ -144,8 +155,9 @@ class MarcaDeAgua(ColegioDePrueba):
         self.assertEqual(self.a.marca_agua_opacidad, 15)
         self.assertEqual(self.a.formato_boletin_preescolar, 'DIMENSIONES')
         self.assertTrue(self.a.mostrar_foto_estudiante_boletin)
-        self.assertEqual(self.a.marca_agua_para, {'boletin': True, 'certificado': False,
-                                                  'informe_parcial': False, 'observador': True})
+        # En qué documentos sale ya no se escoge aquí sino en «Documentos»: quedan los de fábrica.
+        self.assertTrue(self.a.marca_agua_para['boletin_primaria'])
+        self.assertFalse(self.a.marca_agua_para['observador'])
 
     def test_escudo_sin_escudo_no_se_acepta(self):
         r = self.cliente(self.rectora).post(reverse('notas:encabezado_documentos'), {
@@ -198,3 +210,52 @@ class CertificadoEstiloCertifica(ColegioDePrueba):
         self.assertEqual(r.status_code, 302)
         cert = est.certificados.get()
         self.assertEqual(cert.contenido['solicitante'], 'el acudiente')
+
+
+class DocumentosDelColegio(ColegioDePrueba):
+    """La página «Documentos»: marca de agua por documento (boletines por nivel) y firma del director."""
+
+    def test_la_clave_vieja_vale_para_los_tres_niveles(self):
+        self.a.marca_agua = 'ESCUDO'
+        self.a.marca_agua_documentos = {'boletin': False, 'certificado': True}
+        self.assertEqual(self.a.marca_agua_boletin, {'PRE': False, 'PRI': False, 'BAS': False, 'MED': False})
+        self.a.marca_agua_documentos = {'boletin': False, 'boletin_primaria': True}
+        self.assertEqual(self.a.marca_agua_boletin, {'PRE': False, 'PRI': True, 'BAS': False, 'MED': False})
+        self.a.marca_agua = ''
+        self.assertFalse(any(self.a.marca_agua_boletin.values()))
+        self.assertTrue(self.a.marca_agua_elegida['boletin_primaria'])     # lo escogido se conserva
+
+    def test_la_pagina_lista_los_documentos(self):
+        r = self.cliente(self.rectora).get(reverse('notas:documentos_colegio'))
+        self.assertEqual(r.status_code, 200)
+        for texto in ('Boletín de preescolar', 'Boletín de básica primaria', 'Boletín de básica secundaria y media',
+                      'Informe parcial', 'Observador del estudiante', 'Carné estudiantil',
+                      'name="marca_doc_boletin_preescolar"', 'name="firma_director_boletin"',
+                      'Todavía no ha escogido la imagen'):
+            self.assertContains(r, texto)
+        self.assertContains(r, 'name="firma_director_boletin"', count=1)    # primaria y secundaria comparten
+        self.assertEqual(self.cliente(self.u_docente).get(reverse('notas:documentos_colegio')).status_code, 403)
+
+    def test_guardar(self):
+        self.a.firmas_director = {'libro': True}
+        self.a.save()
+        r = self.cliente(self.rectora).post(reverse('notas:documentos_colegio'), {
+            'marca_doc_boletin_preescolar': 'on', 'marca_doc_observador': 'on', 'firma_director_preescolar': 'on'})
+        self.assertEqual(r.status_code, 302)
+        self.a.refresh_from_db()
+        elegida = self.a.marca_agua_elegida
+        self.assertTrue(elegida['boletin_preescolar'])
+        self.assertFalse(elegida['boletin_primaria'])
+        self.assertFalse(elegida['boletin_secundaria'])
+        self.assertTrue(elegida['observador'])
+        self.assertFalse(elegida['certificado'])
+        self.assertTrue(self.a.firma_director['preescolar'])
+        self.assertFalse(self.a.firma_director['boletin'])
+
+    def test_plantillas_con_marca(self):
+        from django.template.loader import get_template
+        for plantilla in ('certificados/libro_pdf.html', 'actas/acta_pdf.html', 'piar/_pdf_base.html',
+                          'acuerdos/pdf.html', 'notas/boletin/boletin_pdf.html', 'notas/boletin/boletin_final_pdf.html',
+                          'notas/boletin/boletin_prescolar_final_pdf.html'):
+            get_template(plantilla)
+        self.assertIn('marca_agua_pdf', open(get_template('certificados/libro_pdf.html').origin.name).read())

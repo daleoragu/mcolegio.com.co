@@ -36,6 +36,7 @@
     .asis td.x { font-weight: bold; font-size: 12pt; }
 </style></head>
 <body>
+{% if colegio.marca_agua_para.acta %}{% include "notas/fragmentos/marca_agua_pdf.html" %}{% endif %}
 {% include 'notas/fragmentos/encabezado_pdf.html' %}
 <h1>ACTA N.º {{ acta.numero }} DE {{ acta.ano }}</h1>
 <h2 class="sub">{{ acta.titulo }}</h2>

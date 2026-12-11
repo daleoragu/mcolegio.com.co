@@ -1,0 +1,88 @@
+{% extends 'notas/base.html' %}
+{% block title %}Documentos{% endblock %}
+{% block page_title %}Documentos del colegio{% endblock %}
+{% block content %}
+<style>
+    .doc-card { background:#fff; border:1px solid #e3e6ec; border-radius:12px; padding:16px 18px; margin-bottom:14px; }
+    .doc-card h5 { font-weight:700; font-size:1rem; margin-bottom:10px; }
+    .doc-tabla { width:100%; border-collapse:collapse; }
+    .doc-tabla th { font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; color:#6c757d; font-weight:600;
+                    border-bottom:1px solid #e3e6ec; padding:6px 8px; }
+    .doc-tabla td { border-bottom:1px solid #f1f3f6; padding:9px 8px; vertical-align:middle; }
+    .doc-tabla tr.doc-grupo td { background:#f8f9fb; font-weight:700; font-size:.82rem; color:#334155; padding:6px 8px; }
+    .doc-tabla .form-switch { display:flex; justify-content:center; margin:0; }
+    .doc-detalle { font-size:.8rem; color:#6c757d; }
+    .doc-enc { font-size:.78rem; color:#475569; border-left:3px solid #c7d2fe; padding-left:8px; }
+    @media (max-width: 720px) {
+        .doc-tabla thead { display:none; }
+        .doc-tabla tr { display:grid; grid-template-columns:1fr auto auto; gap:4px 10px; padding:6px 0; border-bottom:1px solid #f1f3f6; }
+        .doc-tabla td { border:0; padding:2px 6px; }
+        .doc-tabla td.doc-nombre { grid-column:1 / -1; }
+        .doc-tabla tr.doc-grupo { display:block; }
+        .doc-tabla td[data-rotulo]::before { content:attr(data-rotulo); font-size:.7rem; color:#6c757d; display:block; }
+    }
+</style>
+
+<p class="text-muted">Todos los documentos que saca la plataforma y lo que su colegio puede cambiar de cada uno.</p>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="doc-card h-100">
+            <h5><i class="fas fa-heading me-2 text-primary"></i>Encabezado (el mismo en todos los documentos)</h5>
+            {% if lineas_encabezado %}
+            <div class="doc-enc mb-2">{% for l in lineas_encabezado %}<div>{{ l }}</div>{% endfor %}</div>
+            {% else %}<p class="small text-muted mb-2">Todavía no tiene líneas: sale solo el nombre del colegio.</p>{% endif %}
+            <p class="small mb-2">Logos: {% if colegio.logo_izquierdo %}izquierdo{% endif %}{% if colegio.logo_izquierdo and colegio.logo_derecho %} y {% endif %}{% if colegio.logo_derecho %}derecho{% endif %}{% if not colegio.logo_izquierdo and not colegio.logo_derecho %}ninguno{% endif %}.</p>
+            <a href="{% url 'notas:encabezado_documentos' %}" class="btn btn-outline-primary btn-sm"><i class="fas fa-pen me-1"></i>Editar encabezado</a>
+            <a href="{% url 'notas:encabezado_prueba' %}" target="_blank" class="btn btn-outline-secondary btn-sm"><i class="fas fa-file-pdf me-1"></i>PDF de prueba</a>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="doc-card h-100">
+            <h5><i class="fas fa-stamp me-2 text-primary"></i>Marca de agua</h5>
+            {% if colegio.marca_agua %}
+            <div class="d-flex gap-3 align-items-center mb-2">
+                {% if colegio.marca_agua_imagen_png %}<div style="width:70px;height:70px;border:1px solid #e3e6ec;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#fff"><img src="{{ colegio.marca_agua_imagen_png }}" alt="" style="max-width:60px;max-height:60px"></div>{% endif %}
+                <div class="small">{{ nombre_marca }} · intensidad {{ colegio.marca_agua_opacidad }} % · tamaño {{ colegio.marca_agua_tamano }} %<br>
+                    Escoja abajo en qué documentos sale.</div>
+            </div>
+            {% else %}
+            <div class="alert alert-warning small py-2 mb-2">Todavía no ha escogido la imagen de la marca de agua: aunque active documentos abajo, no saldrá hasta que la escoja.</div>
+            {% endif %}
+            <a href="{% url 'notas:encabezado_documentos' %}#marca-agua" class="btn btn-outline-primary btn-sm"><i class="fas fa-image me-1"></i>{% if colegio.marca_agua %}Cambiar imagen, intensidad o tamaño{% else %}Escoger la marca de agua{% endif %}</a>
+        </div>
+    </div>
+</div>
+
+<form method="post" class="mt-3">{% csrf_token %}
+<div class="doc-card">
+    <h5><i class="fas fa-file-alt me-2 text-primary"></i>Documento por documento</h5>
+    <div class="table-responsive-sm">
+    <table class="doc-tabla">
+        <thead><tr><th>Documento</th><th class="text-center">Marca de agua</th><th class="text-center">Firma del director(a) de grado</th><th>Opciones</th></tr></thead>
+        <tbody>
+        {% for g in grupos %}
+            <tr class="doc-grupo"><td colspan="4">{{ g.nombre }}</td></tr>
+            {% for d in g.docs %}
+            <tr>
+                <td class="doc-nombre"><div class="fw-semibold">{{ d.nombre }}</div>{% if d.detalle %}<div class="doc-detalle">{{ d.detalle }}</div>{% endif %}</td>
+                <td class="text-center" data-rotulo="Marca de agua">
+                    {% if d.marca %}<div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" name="marca_doc_{{ d.marca }}" id="marca_doc_{{ d.marca }}" aria-label="Marca de agua en {{ d.nombre }}" {% if d.marca_activa %}checked{% endif %}></div>
+                    {% else %}<span class="text-muted">—</span>{% endif %}
+                </td>
+                <td class="text-center" data-rotulo="Firma director(a)">
+                    {% if d.firma and not d.firma_repetida %}<div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" name="firma_director_{{ d.firma }}" id="firma_director_{{ d.firma }}" aria-label="Firma del director de grado en {{ d.nombre }}" {% if d.firma_activa %}checked{% endif %}></div>
+                    {% elif d.firma_repetida %}<span class="small text-muted">igual que arriba</span>
+                    {% else %}<span class="text-muted">—</span>{% endif %}
+                </td>
+                <td>{% for nombre, url in d.enlaces %}<a href="{{ url }}" class="btn btn-light btn-sm border me-1 mb-1">{{ nombre }}</a>{% endfor %}</td>
+            </tr>
+            {% endfor %}
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    <button class="btn btn-primary mt-3"><i class="fas fa-check me-1"></i>Guardar</button>
+</div>
+</form>
+{% endblock %}

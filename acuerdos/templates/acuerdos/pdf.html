@@ -94,6 +94,7 @@
     .pendiente { margin-top: 12px; border: 1px dashed #92400e; color: #92400e; padding: 4px 10px; font-size: 8.5pt; }
 </style></head>
 <body>
+{% if colegio.marca_agua_para.acuerdo %}{% include "notas/fragmentos/marca_agua_pdf.html" %}{% endif %}
 {% if config.encabezado == 'calidad' %}
 {# Formato de calidad: se repite en cada página, con código, versión y página. #}
 <table class="sgc"><tr>

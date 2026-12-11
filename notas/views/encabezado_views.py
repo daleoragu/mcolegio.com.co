@@ -101,11 +101,7 @@ def encabezado_documentos(request):
     form = EncabezadoForm(request.POST or None, request.FILES or None, instance=colegio)
     if request.method == 'POST':
         if form.is_valid():
-            colegio = form.save(commit=False)
-            from ..models.perfiles import MARCA_AGUA_DOCUMENTOS
-            colegio.marca_agua_documentos = {clave: request.POST.get(f'marca_doc_{clave}') == 'on'
-                                             for clave, _, _ in MARCA_AGUA_DOCUMENTOS}
-            colegio.save()
+            colegio = form.save()      # en qué documentos sale la marca se escoge en «Documentos»
             messages.success(request, 'Encabezado guardado. Ya sale así en boletines, actas, planillas y certificados.')
             if request.POST.get('siguiente') == 'pdf':
                 return redirect('notas:encabezado_prueba')
@@ -116,10 +112,11 @@ def encabezado_documentos(request):
               'cursiva': form[f'linea_encabezado_{k}_cursiva'], 'subrayado': form[f'linea_encabezado_{k}_subrayado']}
              for k in LINEAS]
     from ..models.perfiles import MARCA_AGUA_DOCUMENTOS
-    guardado = colegio.marca_agua_documentos if isinstance(colegio.marca_agua_documentos, dict) else {}
-    docs_marca = [{'clave': c, 'etiqueta': e, 'activo': bool(guardado.get(c, d))} for c, e, d in MARCA_AGUA_DOCUMENTOS]
+    elegida = colegio.marca_agua_elegida
+    docs_marca = [{'clave': c, 'etiqueta': e, 'activo': elegida[c]} for c, e, _ in MARCA_AGUA_DOCUMENTOS]
     return render(request, 'notas/admin_tools/encabezado_documentos.html', {
         'form': form, 'filas': filas, 'colegio': colegio, 'docs_marca': docs_marca,
+        'docs_con_marca': any(elegida.values()),
         'page_title': 'Encabezado de documentos'})
 
 

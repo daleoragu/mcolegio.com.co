@@ -23,12 +23,23 @@ FIRMA_DIRECTOR_DOCUMENTOS = [
 ]
 
 # En qué documentos sale la marca de agua: (clave, nombre, valor de fábrica).
+# Los boletines van por nivel; si un colegio guardó la clave vieja «boletin» (una sola casilla para todos),
+# esa es la que vale para los niveles que no haya tocado todavía.
 MARCA_AGUA_DOCUMENTOS = [
-    ('boletin', 'Boletines (de periodo, finales y de preescolar)', True),
+    ('boletin_preescolar', 'Boletines de preescolar (párvulos, prejardín, jardín y transición)', True),
+    ('boletin_primaria', 'Boletines de básica primaria (1.° a 5.°)', True),
+    ('boletin_secundaria', 'Boletines de básica secundaria y media (6.° a 11.°)', True),
     ('certificado', 'Certificados de estudio y de calificaciones', True),
     ('informe_parcial', 'Informe parcial (a mitad de periodo)', True),
+    ('libro', 'Libro final de calificaciones', False),
     ('observador', 'Observador del estudiante', False),
+    ('piar', 'PIAR', False),
+    ('acta', 'Actas (comisión de evaluación, consejo, reuniones)', False),
+    ('acuerdo', 'Acuerdo pedagógico', False),
 ]
+# Nivel del curso (Curso.nivel) → clave del boletín.
+MARCA_AGUA_NIVEL_BOLETIN = {'PRE': 'boletin_preescolar', 'PRI': 'boletin_primaria',
+                            'BAS': 'boletin_secundaria', 'MED': 'boletin_secundaria'}
 
 
 def _todos_los_modulos():
@@ -238,8 +249,24 @@ class Colegio(models.Model):
         """{documento: True/False}; en plantillas: {% if colegio.marca_agua_para.boletin %}."""
         if not self.marca_agua:
             return {clave: False for clave, _, _ in MARCA_AGUA_DOCUMENTOS}
+        return self.marca_agua_elegida
+
+    @property
+    def marca_agua_elegida(self):
+        """En qué documentos se escogió la marca de agua (aunque todavía no haya imagen)."""
         guardado = self.marca_agua_documentos if isinstance(self.marca_agua_documentos, dict) else {}
-        return {clave: bool(guardado.get(clave, defecto)) for clave, _, defecto in MARCA_AGUA_DOCUMENTOS}
+        out = {}
+        for clave, _, defecto in MARCA_AGUA_DOCUMENTOS:
+            if clave.startswith('boletin_') and clave not in guardado and 'boletin' in guardado:
+                defecto = guardado['boletin']
+            out[clave] = bool(guardado.get(clave, defecto))
+        return out
+
+    @property
+    def marca_agua_boletin(self):
+        """{nivel del curso: True/False}; en plantillas: {% if colegio.marca_agua_boletin|get_item:curso.nivel %}."""
+        para = self.marca_agua_para
+        return {nivel: para[clave] for nivel, clave in MARCA_AGUA_NIVEL_BOLETIN.items()}
 
     @property
     def marca_agua_imagen_png(self):

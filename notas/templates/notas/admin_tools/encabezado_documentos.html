@@ -108,12 +108,11 @@
             </div>
             <div class="col-md-4">
                 <div class="form-label fw-semibold">En qué documentos</div>
-                {% for d in docs_marca %}
-                <div class="form-check">
-                    <input class="form-check-input" type="checkbox" name="marca_doc_{{ d.clave }}" id="marca_doc_{{ d.clave }}" {% if d.activo %}checked{% endif %}>
-                    <label class="form-check-label" for="marca_doc_{{ d.clave }}">{{ d.etiqueta }}</label>
-                </div>
-                {% endfor %}
+                <ul class="small ps-3 mb-2">
+                {% for d in docs_marca %}{% if d.activo %}<li>{{ d.etiqueta }}</li>{% endif %}{% empty %}{% endfor %}
+                </ul>
+                {% if not docs_con_marca %}<p class="small text-muted mb-2">Todavía en ninguno.</p>{% endif %}
+                <a href="{% url 'notas:documentos_colegio' %}" class="btn btn-outline-primary btn-sm"><i class="fas fa-file-alt me-1"></i>Escoger en «Documentos»</a>
             </div>
             <div class="col-md-3 text-center">
                 <div class="small text-muted mb-1">Así se ve</div>
