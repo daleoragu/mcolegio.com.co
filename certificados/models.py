@@ -33,6 +33,16 @@ class ConfiguracionCertificados(models.Model):
         default=True, verbose_name='Mostrar las asignaturas de cada área',
         help_text='Si lo quita, el certificado de calificaciones solo lista las áreas.')
     mostrar_intensidad = models.BooleanField(default=True, verbose_name='Mostrar la intensidad horaria')
+    ESTILOS_ESTUDIO = [
+        ('CONSTANCIA', '«Hace constar que…», con la ciudad y la fecha al final'),
+        ('CERTIFICA', '«El suscrito rector… CERTIFICA: Que…», con la ciudad y la fecha arriba'),
+    ]
+    estilo_estudio = models.CharField(max_length=10, choices=ESTILOS_ESTUDIO, default='CONSTANCIA',
+                                      verbose_name='Estilo del certificado de estudio')
+    encabezado_certifica = models.CharField(
+        max_length=200, blank=True, verbose_name='Frase de quien certifica (estilo «CERTIFICA»)',
+        help_text='Por ejemplo: «LA SUSCRITA RECTORA DEL COLEGIO SAN JOSÉ». '
+                  'Si la deja vacía: «EL(LA) SUSCRITO(A) RECTOR(A) DE …» con el nombre del colegio.')
     texto_final = models.TextField(blank=True, verbose_name='Texto adicional (opcional)',
                                    help_text='Sale antes de las firmas. Por ejemplo, una nota sobre el plan de estudios.')
 

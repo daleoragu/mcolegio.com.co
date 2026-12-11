@@ -193,6 +193,7 @@ def get_datos_boletin_curso(colegio, curso, periodo, estudiante_especifico=None)
 
                 datos_materia = {
                     'nombre': materia.nombre, 'ih': asignacion.intensidad_horaria_semanal, 'docente': asignacion.docente,
+                    'materia': materia,
                     'ser': notas_materia_periodo.filter(tipo_nota='SER').first(), 'sab': notas_materia_periodo.filter(tipo_nota='SABER').first(),
                     'hac': notas_materia_periodo.filter(tipo_nota='HACER').first(), 'def': definitiva_valor_periodo,
                     # Una nota por cada componente del colegio, en el orden del encabezado.

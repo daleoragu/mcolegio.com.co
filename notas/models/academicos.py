@@ -46,6 +46,11 @@ class Materia(models.Model):
     # {código: porcentaje} de cada componente del colegio. Los tres de siempre
     # también quedan en porcentaje_ser/saber/hacer (ver notas/componentes.py).
     pesos_componentes = models.JSONField(default=dict, blank=True, verbose_name="Porcentajes por componente")
+    # Preescolar: la imagen que acompaña la dimensión en el boletín «por dimensiones».
+    # Si no hay, sale un dibujo de la plataforma según el nombre (cognitiva, corporal…).
+    imagen_boletin = models.ImageField(upload_to='dimensiones_boletin/', blank=True, null=True,
+                                       verbose_name="Imagen en el boletín de preescolar",
+                                       help_text="Opcional. Sale junto a la dimensión en el boletín por dimensiones.")
 
     def __str__(self): return self.nombre
     def clean(self):

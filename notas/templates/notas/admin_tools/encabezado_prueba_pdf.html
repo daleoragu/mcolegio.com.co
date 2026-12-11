@@ -9,6 +9,7 @@
     .raya { height: 9px; background: #eceef2; border-radius: 3px; margin: 9px 0; }
 </style></head>
 <body>
+{% if colegio.marca_agua %}{% include "notas/fragmentos/marca_agua_pdf.html" %}{% endif %}
 {% include 'notas/fragmentos/encabezado_pdf.html' %}
 <div class="muestra">
     <h1>DOCUMENTO DE PRUEBA</h1>

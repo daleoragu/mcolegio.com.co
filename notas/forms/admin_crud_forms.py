@@ -322,7 +322,7 @@ class MateriaForm(forms.ModelForm):
         fields = [
             'nombre', 'abreviatura', 'area', 'usar_ponderacion_equitativa', 
             'promedia_en_boletin', 
-            'etiqueta_ser', 'etiqueta_saber', 'etiqueta_hacer',
+            'etiqueta_ser', 'etiqueta_saber', 'etiqueta_hacer', 'imagen_boletin',
         ]
         widgets = {
             'nombre': forms.TextInput(attrs={'class': 'form-control'}),
@@ -332,7 +332,14 @@ class MateriaForm(forms.ModelForm):
             'etiqueta_ser': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'SER = el nombre del colegio'}),
             'etiqueta_saber': forms.TextInput(attrs={'class': 'form-control'}),
             'etiqueta_hacer': forms.TextInput(attrs={'class': 'form-control'}),
+            'imagen_boletin': forms.ClearableFileInput(attrs={'class': 'form-control form-control-sm',
+                                                              'accept': 'image/png,image/jpeg,image/webp'}),
         }
+    def clean_imagen_boletin(self):
+        f = self.cleaned_data.get('imagen_boletin')
+        if f and getattr(f, 'size', 0) > 2 * 1024 * 1024:
+            raise forms.ValidationError('La imagen pesa más de 2 MB; redúzcala.')
+        return f
     def __init__(self, *args, **kwargs):
         colegio = kwargs.pop('colegio', None)
         super().__init__(*args, **kwargs)

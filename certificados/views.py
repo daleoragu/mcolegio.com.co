@@ -70,7 +70,9 @@ def estudiante(request, estudiante_id):
 def generar(request, estudiante_id):
     est = get_object_or_404(Estudiante, id=estudiante_id, colegio=request.colegio)
     try:
-        cert = logica.emitir(est, request.POST.get('tipo'), request.POST.get('ano') or None, request.user)
+        cert = logica.emitir(est, request.POST.get('tipo'), request.POST.get('ano') or None, request.user,
+                             solicitante=request.POST.get('solicitante', ''),
+                             siguiente=request.POST.get('siguiente') == '1')
     except logica.SinDatos as e:
         messages.error(request, str(e))
         return redirect('certificados:estudiante', estudiante_id=est.id)
