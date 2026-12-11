@@ -83,3 +83,53 @@ class ColegioMiddleware:
 
         response = self.get_response(request)
         return response
+
+
+class AnoLectivoMiddleware:
+    """Año en consulta (menú de años). Si el usuario escogió un año pasado, durante la petición la carga
+    académica es la de ese año (notas/anos.py) y no se deja guardar nada: los años pasados son solo
+    para consultar. Las rutas que no son del año (salir, chat, mensajes, notificaciones) siguen libres."""
+    LIBRES = ('/ano-lectivo/', '/logout/', '/login', '/chat/', '/mensajeria/', '/notificaciones/', '/super-admin/',
+              '/i18n/', '/accounts/')
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        from .anos import clave_sesion, en_ano, ano_vigente
+        request.ano_consulta = None
+        colegio = getattr(request, 'colegio', None)
+        usuario = getattr(request, 'user', None)
+        if colegio is None or usuario is None or not usuario.is_authenticated or not hasattr(request, 'session'):
+            return self.get_response(request)
+        clave = clave_sesion(colegio)
+        ano = request.session.get(clave)
+        if ano:
+            try:
+                ano = int(ano)
+            except (TypeError, ValueError):
+                ano = None
+            if not ano or ano >= ano_vigente(colegio):
+                request.session.pop(clave, None)
+                ano = None
+        if not ano:
+            return self.get_response(request)
+        request.ano_consulta = ano
+        if request.method not in ('GET', 'HEAD', 'OPTIONS') and not request.path.startswith(self.LIBRES):
+            texto = (f'Está viendo el año {ano}, que es solo para consultar. '
+                     f'Vuelva a {ano_vigente(colegio)} en el menú de años para hacer cambios.')
+            pide_json = ('application/json' in request.headers.get('Accept', '')
+                         or request.headers.get('X-Requested-With') == 'XMLHttpRequest')
+            if pide_json:
+                from django.http import JsonResponse
+                return JsonResponse({'ok': False, 'error': texto}, status=403)
+            from django.contrib import messages
+            from django.shortcuts import redirect
+            from django.utils.http import url_has_allowed_host_and_scheme
+            messages.warning(request, texto)
+            volver = request.headers.get('Referer') or '/'
+            if not url_has_allowed_host_and_scheme(volver, allowed_hosts={request.get_host()}):
+                volver = '/'
+            return redirect(volver)
+        with en_ano(ano):
+            return self.get_response(request)

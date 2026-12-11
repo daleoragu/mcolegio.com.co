@@ -1,0 +1,107 @@
+{% extends 'notas/base.html' %}
+{% block title %}Diseño del carné{% endblock %}
+{% block page_title %}Diseño del carné{% endblock %}
+{% block content %}
+<style>
+{% include "notas/carnes/_estilos.html" %}
+    .dc-card { background: #fff; border: 1px solid #e3e6ec; border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+    .dc-card h5 { font-weight: 700; font-size: 1rem; margin-bottom: 10px; }
+    .dc-vista { position: sticky; top: 76px; }
+    .dc-par { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+    .dc-escala { width: calc(54mm * 1.45); height: calc(85.6mm * 1.45); }
+    .dc-escala .carnet { transform: scale(1.45); transform-origin: top left; box-shadow: 0 3px 10px rgba(16,24,40,.12); }
+    .dc-rotulo { text-align: center; font-size: .78rem; color: #6c757d; margin-top: 4px; }
+    .dc-disenos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+    .dc-disenos label { border: 1px solid #dee2e6; border-radius: 10px; padding: 8px 10px; cursor: pointer; font-size: .85rem; }
+    .dc-disenos input:checked + span { font-weight: 700; color: var(--bs-primary); }
+    .dc-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 4px 12px; }
+    input[type=color] { width: 56px; height: 34px; padding: 2px; }
+</style>
+
+<p class="text-muted">Así salen los carnés de su colegio: en la impresión de todos, en el carné de cada estudiante y en «Mi carné» del celular.</p>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <form method="post" id="dc-form">
+            {% csrf_token %}
+            <div class="dc-card">
+                <h5><i class="fas fa-palette me-2 text-primary"></i>Diseño y colores</h5>
+                <div class="dc-disenos mb-3">
+                    {% for valor, nombre in form.fields.diseno.choices %}
+                    <label><input type="radio" class="form-check-input me-1" name="diseno" value="{{ valor }}" {% if form.diseno.value == valor %}checked{% endif %}> <span>{{ nombre }}</span></label>
+                    {% endfor %}
+                </div>
+                <div class="d-flex flex-wrap gap-4 align-items-end">
+                    <div><label class="form-label small mb-1" for="id_color_principal">Color principal</label><br>{{ form.color_principal }}</div>
+                    <div><label class="form-label small mb-1" for="id_color_texto">Texto sobre el color</label><br>{{ form.color_texto }}</div>
+                    <div><label class="form-label small mb-1" for="id_forma_foto">Foto</label>{{ form.forma_foto }}</div>
+                    <button class="btn btn-link btn-sm" name="accion" value="colores_colegio" formnovalidate>Usar los colores del colegio</button>
+                </div>
+                {% for e in form.color_principal.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+                {% for e in form.color_texto.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            </div>
+
+            <div class="dc-card">
+                <h5><i class="fas fa-list-check me-2 text-primary"></i>Qué sale en el carné</h5>
+                <div class="dc-campos mb-3">
+                    {% for f in form %}{% if f.name|slice:":8" == "mostrar_" %}
+                    <div class="form-check">{{ f }}<label class="form-check-label" for="{{ f.id_for_label }}">{{ f.label }}</label></div>
+                    {% endif %}{% endfor %}
+                </div>
+                <div class="row g-2">
+                    <div class="col-sm-4"><label class="form-label small mb-1" for="id_vigencia">Texto de la vigencia</label>{{ form.vigencia }}<div class="form-text">Vacío = el año actual.</div></div>
+                    <div class="col-sm-4"><label class="form-label small mb-1" for="id_titulo_estudiante">Título (estudiantes)</label>{{ form.titulo_estudiante }}</div>
+                    <div class="col-sm-4"><label class="form-label small mb-1" for="id_titulo_docente">Título (docentes)</label>{{ form.titulo_docente }}</div>
+                </div>
+                <p class="small text-muted mt-2 mb-0">El RH y la EPS salen de la ficha de cada estudiante; si la ficha no los tiene, no salen.</p>
+            </div>
+
+            <div class="dc-card">
+                <h5><i class="fas fa-repeat me-2 text-primary"></i>Reverso</h5>
+                <div class="form-check form-switch mb-2">{{ form.con_reverso }}<label class="form-check-label" for="id_con_reverso">{{ form.con_reverso.label }}</label></div>
+                <div class="form-text mb-2">{{ form.con_reverso.help_text }} En la impresión sale una hoja de frentes y luego la de reversos, acomodada para que cada reverso caiga detrás de su carné.</div>
+                <label class="form-label small mb-1" for="id_texto_reverso">Texto del reverso</label>{{ form.texto_reverso }}
+                <div class="d-flex flex-wrap gap-4 mt-2">
+                    <div class="form-check">{{ form.reverso_firma }}<label class="form-check-label" for="id_reverso_firma">{{ form.reverso_firma.label }}</label></div>
+                    <div class="form-check">{{ form.reverso_contacto }}<label class="form-check-label" for="id_reverso_contacto">{{ form.reverso_contacto.label }}</label></div>
+                </div>
+                <p class="small text-muted mt-2 mb-0">La firma, el nombre del rector(a), la dirección y el teléfono se toman de los datos del colegio.</p>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-primary"><i class="fas fa-save me-1"></i>Guardar</button>
+                <a class="btn btn-outline-secondary" href="{% url 'notas:impresion_masiva_carnets' %}"><i class="fas fa-print me-1"></i>Ir a imprimir carnés</a>
+            </div>
+        </form>
+    </div>
+    <div class="col-lg-5">
+        <div class="dc-card dc-vista">
+            <h5 class="mb-3">Vista previa</h5>
+            <div class="dc-par">
+                <div><div class="dc-escala" id="dc-frente">{% include "notas/carnes/_frente.html" %}</div><div class="dc-rotulo">Frente</div></div>
+                <div id="dc-caja-reverso" {% if not conf.con_reverso %}style="display:none"{% endif %}><div class="dc-escala">{% include "notas/carnes/_reverso.html" with rid="" %}</div><div class="dc-rotulo">Reverso</div></div>
+            </div>
+            <p class="small text-muted text-center mt-3 mb-0">Los colores, el diseño y la foto cambian al instante; los demás datos, al guardar.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var form = document.getElementById('dc-form');
+    function valor(n) { var c = form.querySelector('[name="' + n + '"]:checked') || form.querySelector('[name="' + n + '"]'); return c ? c.value : ''; }
+    function pintar() {
+        document.querySelectorAll('.dc-vista .carnet').forEach(function (c) {
+            c.style.setProperty('--c1', valor('color_principal'));
+            c.style.setProperty('--c1t', valor('color_texto'));
+            c.classList.remove('d-clasico', 'd-moderno', 'd-sobrio');
+            c.classList.add('d-' + valor('diseno').toLowerCase());
+            c.classList.toggle('foto-cuadrada', valor('forma_foto') === 'CUADRADA' && !c.classList.contains('reverso'));
+        });
+        document.getElementById('dc-caja-reverso').style.display = form.querySelector('[name="con_reverso"]').checked ? '' : 'none';
+    }
+    form.addEventListener('input', pintar);
+    form.addEventListener('change', pintar);
+})();
+</script>
+{% endblock %}

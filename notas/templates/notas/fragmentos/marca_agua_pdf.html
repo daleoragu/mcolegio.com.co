@@ -1,0 +1,7 @@
+{% comment %}Marca de agua de los PDF: el escudo u otra imagen, ya aclarada, centrada detrás del texto de cada hoja.
+Se incluye solo si el colegio la activó para ese documento (colegio.marca_agua_para.boletin, etc.).{% endcomment %}
+{% with png=colegio.marca_agua_imagen_png %}{% if png %}
+<div style="position: fixed; top: 50%; left: 50%; width: {{ colegio.marca_agua_tamano|default:70 }}%; transform: translate(-50%, -50%); z-index: -1; text-align: center;">
+    <img src="{{ png }}" alt="" style="width: 100%; height: auto;">
+</div>
+{% endif %}{% endwith %}

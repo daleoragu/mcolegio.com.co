@@ -1,0 +1,16 @@
+{% comment %}Frente del carné. Variables: p (persona), conf, colegio.{% endcomment %}
+<div id="carnet-{{ p.id }}" class="carnet d-{{ conf.diseno|lower }}{% if conf.forma_foto == 'CUADRADA' %} foto-cuadrada{% endif %}">
+    <div class="carnet-header">
+        {% if colegio.escudo %}<img src="{{ colegio.escudo.url }}" alt="">{% elif colegio.logo_izquierdo %}<img src="{{ colegio.logo_izquierdo.url }}" alt="">{% endif %}
+        <h3>{{ colegio.nombre }}</h3>
+    </div>
+    <div class="carnet-body">
+        <img src="{{ p.foto }}" alt="" class="carnet-foto">
+        <h4 class="carnet-nombre">{{ p.nombre }}</h4>
+        {% if conf.mostrar_documento and p.documento %}<p class="carnet-documento">{{ p.documento }}</p>{% endif %}
+        {% if conf.mostrar_curso and p.linea %}<p class="carnet-curso">{{ p.linea }}</p>{% endif %}
+        {% if p.rh or p.eps %}<p class="carnet-extra">{% if p.rh %}<b>RH</b> {{ p.rh }}{% endif %}{% if p.rh and p.eps %} · {% endif %}{% if p.eps %}<b>EPS</b> {{ p.eps }}{% endif %}</p>{% endif %}
+        <div class="carnet-qr"><img src="data:image/png;base64,{{ p.qr }}" alt="QR"></div>
+    </div>
+    <div class="carnet-footer">{{ p.pie }}{% if p.vigencia %} · {{ p.vigencia }}{% endif %}</div>
+</div>

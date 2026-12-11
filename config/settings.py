@@ -67,6 +67,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'notas.middleware.ColegioMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
+    'notas.middleware.AnoLectivoMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
@@ -85,6 +86,7 @@ TEMPLATES = [
                 'notas.context_processors.contador_notificaciones',
                 'notas.context_processors.notificaciones_destacadas',
                 'notas.context_processors.colegio_context',
+                'notas.context_processors.anos_context',
                 'notas.context_processors.familia_context',
                 'puntoexacto.context_processors.base_puntoexacto',
                 'salon_digital.espacios.espacios',

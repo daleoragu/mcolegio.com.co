@@ -22,7 +22,7 @@
     .parcial { border: 1px dashed #b45309; color: #92400e; padding: 5px 8px; font-size: 9px; margin: 8px 0; }
     .firmas { width: 100%; margin-top: 54px; border-collapse: collapse; }
     .firmas td { width: 50%; text-align: center; vertical-align: top; padding: 0 16px; }
-    .linea { border-top: 1px solid #222; margin: 0 auto 3px; width: 85%; }
+    .linea { border-top: 1px solid #222; margin: 0 auto 3px; width: 85%; max-width: 250px; }
     .verificacion { margin-top: 26px; border: 1px solid #ccd3de; border-radius: 6px; padding: 8px 10px; page-break-inside: avoid; }
     .verificacion table { width: 100%; border-collapse: collapse; }
     .verificacion td { vertical-align: middle; font-size: 8.5px; color: #333; }
@@ -32,11 +32,12 @@
                transform: rotate(-30deg); font-weight: bold; }
 </style></head>
 <body>
+{% if colegio.marca_agua_para.certificado %}{% include "notas/fragmentos/marca_agua_pdf.html" %}{% endif %}
 {% if cert.anulado %}<div class="anulado">ANULADO</div>{% endif %}
 {% include "notas/fragmentos/encabezado_pdf.html" %}
 {% block cuerpo %}{% endblock %}
 {% if c.texto_final %}<p class="texto">{{ c.texto_final|linebreaksbr }}</p>{% endif %}
-<p class="texto">Se expide en {{ c.ciudad|default:"la ciudad" }}{% if c.departamento %} ({{ c.departamento }}){% endif %}, el {{ c.fecha }}.</p>
+{% if not c.estilo == 'CERTIFICA' or c.tipo != 'ESTUDIO' %}<p class="texto">Se expide en {{ c.ciudad|default:"la ciudad" }}{% if c.departamento %} ({{ c.departamento }}){% endif %}, el {{ c.fecha }}.</p>{% endif %}
 <table class="firmas"><tr>
     <td><div class="linea"></div><strong>{{ c.firma_nombre|default:"&nbsp;" }}</strong><br>{{ c.firma_cargo }}</td>
     {% if c.firma2_nombre %}<td><div class="linea"></div><strong>{{ c.firma2_nombre }}</strong><br>{{ c.firma2_cargo }}</td>{% endif %}

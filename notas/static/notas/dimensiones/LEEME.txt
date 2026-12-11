@@ -1,0 +1,7 @@
+Ilustraciones de fábrica del boletín de preescolar.
+
+Ponga aquí un archivo por dimensión, con estos nombres (png, webp o jpg):
+  cognitiva  comunicativa  corporal  socioafectiva  estetica  etica  comportamiento  otra
+Ejemplo: socioafectiva.png. Si falta alguno, se usa el dibujo SVG de la plataforma.
+La imagen que el colegio suba a una materia siempre tiene prioridad.
+Reinicie la aplicación después de cambiar estos archivos.

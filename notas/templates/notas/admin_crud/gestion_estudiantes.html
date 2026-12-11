@@ -42,6 +42,14 @@
                         {% endfor %}
                     </select>
                 </div>
+                <div>
+                    <label for="estado-filter" class="visually-hidden">Activos o retirados</label>
+                    <select name="estado" id="estado-filter" class="form-select" onchange="this.form.submit()">
+                        <option value="activos" {% if estado == 'activos' %}selected{% endif %}>Activos</option>
+                        <option value="retirados" {% if estado == 'retirados' %}selected{% endif %}>Retirados ({{ n_retirados }})</option>
+                        <option value="todos" {% if estado == 'todos' %}selected{% endif %}>Todos</option>
+                    </select>
+                </div>
                 <button type="submit" class="btn btn-secondary">Buscar</button>
             </form>
         </div>
@@ -64,6 +72,10 @@
                         <tr>
                             <td>
                                 <strong>{{ estudiante.user.last_name }}, {{ estudiante.user.first_name }}</strong>
+                                {% if not estudiante.is_active %}<div class="small text-muted"><span class="badge bg-secondary">Retirado(a)</span>
+                                    {% if estudiante.fecha_retiro %}{{ estudiante.fecha_retiro|date:"d/m/Y" }}{% endif %}
+                                    {% if estudiante.motivo_retiro %}· {{ estudiante.get_motivo_retiro_display }}{% endif %}
+                                    {% if estudiante.nota_retiro %}· {{ estudiante.nota_retiro }}{% endif %}</div>{% endif %}
                             </td>
                             <td>{{ estudiante.curso.nombre }}</td>
                             <td>{{ estudiante.user.username }}</td>
@@ -79,9 +91,17 @@
                                     <form action="{% url 'notas:restablecer_clave' estudiante.user.id %}" method="POST" class="d-inline" onsubmit="return confirm('¿Dar una contraseña temporal a {{ estudiante.user.get_full_name|escapejs }}? La actual deja de servir.')">{% csrf_token %}<input type="hidden" name="volver" value="{{ request.get_full_path }}"><button type="submit" class="btn btn-sm btn-outline-warning" title="Contraseña temporal"><i class="fas fa-key"></i></button></form>
                 <a href="{% url 'notas:editar_estudiante' estudiante.id %}" class="btn btn-sm btn-outline-info" title="Editar Estudiante"><i class="fas fa-pencil-alt"></i></a>
                                     
-                                    <form action="{% url 'notas:eliminar_estudiante' estudiante.id %}" method="POST" class="d-inline" onsubmit="return confirm('¿Estás seguro de que quieres eliminar a {{ estudiante.user.last_name|escapejs }} {{ estudiante.user.first_name|escapejs }}?')">
+                                    {% if estudiante.is_active %}
+                                    <button type="button" class="btn btn-sm btn-outline-secondary js-retirar" title="Retirar (traslado, deserción…): se conservan sus notas"
+                                            data-url="{% url 'notas:retirar_estudiante' estudiante.id %}" data-nombre="{{ estudiante.user.get_full_name }}"
+                                            data-bs-toggle="modal" data-bs-target="#retirarModal"><i class="fas fa-user-minus"></i></button>
+                                    {% else %}
+                                    <form action="{% url 'notas:reintegrar_estudiante' estudiante.id %}" method="POST" class="d-inline" onsubmit="return confirm('¿Volver a activar a {{ estudiante.user.get_full_name|escapejs }}?')">{% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-outline-success" title="Reintegrar (volver a activarlo)"><i class="fas fa-user-check"></i></button></form>
+                                    {% endif %}
+                                    <form action="{% url 'notas:eliminar_estudiante' estudiante.id %}" method="POST" class="d-inline" onsubmit="return confirm('¿Eliminar del todo a {{ estudiante.user.last_name|escapejs }} {{ estudiante.user.first_name|escapejs }}?\n\nSolo para estudiantes creados por error: si ya tiene notas no se elimina (use «Retirar»).')">
                                         {% csrf_token %}
-                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Eliminar Estudiante"><i class="fas fa-trash"></i></button>
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Eliminar (solo si se creó por error)"><i class="fas fa-trash"></i></button>
                                     </form>
                                 {% else %}
                                     <span class="badge bg-danger">Error de Datos</span>
@@ -139,4 +159,30 @@
         </div>
     </div>
 </div>
+<div class="modal fade" id="retirarModal" tabindex="-1" aria-labelledby="retirarTitulo" aria-hidden="true">
+  <div class="modal-dialog"><form method="post" id="retirarForm" class="modal-content">{% csrf_token %}
+    <div class="modal-header"><h5 class="modal-title" id="retirarTitulo">Retirar a <span id="retirarNombre"></span></h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+    <div class="modal-body">
+      <p class="small text-muted">No se borra nada: sus notas, asistencia y observador se conservan para certificados y el libro final.
+         Deja de salir en planillas, listas de asistencia y carnés. Si vuelve, use «Reintegrar».</p>
+      <label class="form-label" for="fecha_retiro">Fecha de retiro</label>
+      <input type="date" class="form-control mb-2" name="fecha_retiro" id="fecha_retiro" value="{{ hoy|date:'Y-m-d' }}" required>
+      <label class="form-label" for="motivo_retiro">Motivo</label>
+      <select class="form-select mb-2" name="motivo_retiro" id="motivo_retiro">{% for v, t in motivos_retiro %}<option value="{{ v }}">{{ t }}</option>{% endfor %}</select>
+      <label class="form-label" for="nota_retiro">Observación (opcional)</label>
+      <input type="text" class="form-control" name="nota_retiro" id="nota_retiro" maxlength="300" placeholder="Ej.: se traslada a otro colegio del municipio">
+    </div>
+    <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+      <button class="btn btn-secondary"><i class="fas fa-user-minus me-1"></i>Retirar</button></div>
+  </form></div>
+</div>
+<script>
+document.querySelectorAll('.js-retirar').forEach(function (b) {
+    b.addEventListener('click', function () {
+        document.getElementById('retirarForm').action = b.dataset.url;
+        document.getElementById('retirarNombre').textContent = b.dataset.nombre;
+    });
+});
+</script>
 {% endblock %}

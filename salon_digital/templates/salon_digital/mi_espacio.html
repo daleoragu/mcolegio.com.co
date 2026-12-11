@@ -59,7 +59,7 @@
       <div class="d-flex flex-wrap gap-2">
         <a class="btn btn-sm btn-outline-secondary" href="/chat/colegas/muro/?escribir=1"><i class="fas fa-share-nodes me-1"></i>Compartir recurso</a>
         <a class="btn btn-sm btn-outline-secondary" href="/chat/colegas/muro/?escribir=1"><i class="fas fa-pen-to-square me-1"></i>Escribir reflexión</a>
-        <a class="btn btn-sm btn-outline-secondary" href="{% url 'salon_digital:nueva_pagina' %}"><i class="fas fa-upload me-1"></i>Subir HTML / actividad</a>
+        {% if cuenta.activa %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'salon_digital:nueva_pagina' %}"><i class="fas fa-upload me-1"></i>Subir HTML / actividad</a>{% endif %}
       </div>
     </div>
     {% for t in pubs %}{% include 'chat/_muro_pub.html' with detalle=False %}
@@ -82,13 +82,14 @@
     {% else %}
     <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
       <p class="small text-muted mb-0 flex-grow-1">Cada página con su interruptor: <b>Pública</b> sale en su perfil <code>/p/{{ cuenta.slug }}</code>; <b>Solo con enlace</b> la ve quien tenga el enlace o el QR.</p>
-      <a class="btn btn-sm btn-primary" href="{% url 'salon_digital:nueva_pagina' %}"><i class="fas fa-upload me-1"></i>Subir .html / .zip</a>
+      {% if cuenta.activa %}<a class="btn btn-sm btn-primary" href="{% url 'salon_digital:nueva_pagina' %}"><i class="fas fa-upload me-1"></i>Subir .html / .zip</a>{% endif %}
     </div>
+    {% if not cuenta.activa %}{% include 'salon_digital/_falta_verificar.html' %}{% endif %}
     {% for p in paginas %}
     <div class="me-caja me-pag">
       <span class="mini"><i class="fas {% if p.tipo == 'sitio' %}fa-folder-tree{% else %}fa-code{% endif %}"></i></span>
       <div class="flex-grow-1" style="min-width:0">
-        <div class="small text-muted">{% if p.tipo == 'sitio' %}Sitio interactivo (.zip){% else %}HTML interactivo{% endif %}{% if p.grado %} · Grado {{ p.grado }}{% endif %}{% if not p.visible %} · <span class="text-danger">No publicada</span>{% endif %}</div>
+        <div class="small text-muted">{% if p.tipo == 'sitio' %}Sitio interactivo (.zip){% else %}HTML interactivo{% endif %}{% if p.grado %} · Grado {{ p.grado }}{% endif %}{% if not cuenta.activa %} · <span class="text-danger">Sin publicar hasta verificar su cuenta</span>{% elif not p.visible %} · <span class="text-danger">No publicada</span>{% endif %}</div>
         <b class="d-block">{{ p.titulo }}</b>
         {% if p.descripcion %}<div class="small text-truncate">{{ p.descripcion }}</div>{% endif %}
         <div class="small text-muted mt-1"><i class="far fa-eye me-1"></i>{{ p.visitas }} visita{{ p.visitas|pluralize }} · <i class="fas fa-square-poll-vertical me-1"></i>{{ p.total_sesiones }} resultado{{ p.total_sesiones|pluralize }}</div>

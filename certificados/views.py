@@ -70,7 +70,9 @@ def estudiante(request, estudiante_id):
 def generar(request, estudiante_id):
     est = get_object_or_404(Estudiante, id=estudiante_id, colegio=request.colegio)
     try:
-        cert = logica.emitir(est, request.POST.get('tipo'), request.POST.get('ano') or None, request.user)
+        cert = logica.emitir(est, request.POST.get('tipo'), request.POST.get('ano') or None, request.user,
+                             solicitante=request.POST.get('solicitante', ''),
+                             siguiente=request.POST.get('siguiente') == '1')
     except logica.SinDatos as e:
         messages.error(request, str(e))
         return redirect('certificados:estudiante', estudiante_id=est.id)
@@ -120,15 +122,32 @@ def configuracion(request):
     conf = ConfiguracionCertificados.de(request.colegio)
     from django import forms
 
+    colegio = request.colegio
+
     class Formulario(forms.ModelForm):
+        trato_rector = forms.ChoiceField(
+            choices=colegio.TRATOS_RECTOR, required=False, label='Rectoría: el cargo se escribe',
+            help_text='«El suscrito rector» o «La suscrita rectora» en certificados, boletines y carnés '
+                      '(cuando el cargo de quien firma es Rector(a)).')
+
         class Meta:
             model = ConfiguracionCertificados
             exclude = ['colegio']
             widgets = {'texto_final': forms.Textarea(attrs={'rows': 3}), 'modo_entrega': forms.RadioSelect}
 
+        def __init__(self, *a, **k):
+            super().__init__(*a, **k)
+            self.fields['trato_rector'].initial = colegio.trato_rector
+            orden = list(self.fields)
+            orden.remove('trato_rector')
+            orden.insert(orden.index('firma_cargo') + 1 if 'firma_cargo' in orden else 0, 'trato_rector')
+            self.order_fields(orden)
+
     form = Formulario(request.POST or None, instance=conf)
     if request.method == 'POST' and form.is_valid():
         form.save()
+        colegio.trato_rector = form.cleaned_data.get('trato_rector') or ''
+        colegio.save(update_fields=['trato_rector'])
         messages.success(request, 'Configuración de certificados guardada.')
         return redirect('certificados:panel')
     return render(request, 'certificados/configuracion.html', {'colegio': request.colegio, 'form': form})
@@ -314,6 +333,7 @@ def libro(request):
     rector = conf.firma_nombre.strip() or (colegio.admin_general.get_full_name() if colegio.admin_general_id else '')
     html = render_to_string('certificados/libro_pdf.html', {
         'colegio': colegio, 'ano': ano, 'secciones': secciones, 'conf': conf, 'rector': rector,
+        'cargo_firma': logica.cargo_y_suscrito(conf, colegio)[0],
         'folio_inicial': max(1, int(request.GET.get('folio') or 1))}, request=request)
     datos = HTML(string=html, base_url=request.build_absolute_uri('/')).write_pdf()
     nombre = f'Libro final {ano}' + (f' {cursos[0].nombre}' if curso_id else '')

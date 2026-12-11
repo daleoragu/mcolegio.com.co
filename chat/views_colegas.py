@@ -622,7 +622,7 @@ def compartibles(request, uid):
         items.append({'tipo': 'actividad', 'id': a.pk, 'titulo': a.titulo, 'grupo': 'Actividades', 'de': a.aula.nombre})
     for c in ClaseInvertida.objects.filter(aula__in=aulas).select_related('aula').order_by('-pk')[:60]:
         items.append({'tipo': 'invertida', 'id': c.pk, 'titulo': c.titulo, 'grupo': 'Clases invertidas', 'de': c.aula.nombre})
-    for pg in PaginaPublicada.objects.filter(propietario__usuario=request.user, tipo='html').order_by('-pk')[:60]:
+    for pg in PaginaPublicada.objects.filter(propietario__usuario=request.user, propietario__estado='verificada', tipo='html').order_by('-pk')[:60]:
         items.append({'tipo': 'pagina', 'id': pg.pk, 'titulo': pg.titulo, 'grupo': 'Talleres y actividades HTML', 'de': ''})
     return JsonResponse({'items': items})
 

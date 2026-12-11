@@ -412,11 +412,22 @@ class Proyecto:
         return nuevo == 'no_puede'
 
     def marcar_dia(self, did, dia, estado):
+        for x, y in self.casillas_docente(did, dia=dia):
+            self.poner_celda(did, x, y, estado)
+
+    def casillas_docente(self, did, dia=None, fid=None, todo=False):
+        """(día, franja) de las horas de clase del docente: las de un día, las de una franja en todos sus días, o
+        todas (todo=True)."""
+        out = []
         for j in self.jornadas_de_docente(did):
-            if dia in j['dias']:
+            for d in j['dias']:
+                if not todo and dia is not None and d != dia:
+                    continue
                 for f in j['franjas']:
-                    if not f['descanso']:
-                        self.poner_celda(did, dia, f['id'], estado)
+                    if f['descanso'] or (not todo and fid is not None and f['id'] != fid):
+                        continue
+                    out.append((d, f['id']))
+        return out
 
     def jornadas_de_docente(self, did):
         return [self.datos.jornadas[j] for j in self.datos.jornadas_de_docente(did)]

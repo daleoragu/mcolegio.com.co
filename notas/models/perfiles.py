@@ -22,6 +22,30 @@ FIRMA_DIRECTOR_DOCUMENTOS = [
     ('acta_comision', 'Actas de comisión (traer a los directores como asistentes)', True),
 ]
 
+# En qué documentos sale la marca de agua: (clave, nombre, valor de fábrica).
+# Los boletines van por nivel; si un colegio guardó la clave vieja «boletin» (una sola casilla para todos),
+# esa es la que vale para los niveles que no haya tocado todavía.
+MARCA_AGUA_DOCUMENTOS = [
+    ('boletin_preescolar', 'Boletines de preescolar (párvulos, prejardín, jardín y transición)', True),
+    ('boletin_primaria', 'Boletines de básica primaria (1.° a 5.°)', True),
+    ('boletin_secundaria', 'Boletines de básica secundaria y media (6.° a 11.°)', True),
+    ('certificado', 'Certificados de estudio y de calificaciones', True),
+    ('informe_parcial', 'Informe parcial (a mitad de periodo)', True),
+    ('libro', 'Libro final de calificaciones', False),
+    ('observador', 'Observador del estudiante', False),
+    ('piar', 'PIAR', False),
+    ('acta', 'Actas (comisión de evaluación, consejo, reuniones)', False),
+    ('acuerdo', 'Acuerdo pedagógico', False),
+]
+# Nivel del curso (Curso.nivel) → clave del boletín.
+MARCA_AGUA_NIVEL_BOLETIN = {'PRE': 'boletin_preescolar', 'PRI': 'boletin_primaria',
+                            'BAS': 'boletin_secundaria', 'MED': 'boletin_secundaria'}
+
+
+def _ano_de_hoy():
+    import datetime
+    return datetime.date.today().year
+
 
 def _todos_los_modulos():
     """Un colegio nuevo arranca con el plan Completo (ver notas/modulos.py)."""
@@ -67,6 +91,12 @@ class Colegio(models.Model):
     nit = models.CharField(max_length=50, blank=True, verbose_name="NIT del Colegio")
     resolucion_aprobacion = models.CharField(max_length=255, blank=True, verbose_name="Resolución de Aprobación")
     nombre_rector = models.CharField(max_length=255, blank=True, null=True, verbose_name="Nombre Completo del Rector(a)")
+    # Año lectivo que se está trabajando (ver notas/anos.py). Cambia con «Abrir año nuevo».
+    ano_vigente = models.PositiveIntegerField(default=_ano_de_hoy, verbose_name='Año lectivo vigente')
+    # Cómo se nombra el cargo en los documentos: «el suscrito rector» o «la suscrita rectora».
+    TRATOS_RECTOR = [('', 'Rector(a) (sin especificar)'), ('M', 'Rector'), ('F', 'Rectora')]
+    trato_rector = models.CharField(max_length=1, choices=TRATOS_RECTOR, blank=True, default='',
+                                    verbose_name='El cargo se escribe')
     direccion = models.CharField(max_length=255, blank=True, verbose_name="Dirección Física")
     ciudad = models.CharField(max_length=100, blank=True, null=True, verbose_name="Ciudad")
     departamento = models.CharField(max_length=100, blank=True, null=True, verbose_name="Departamento")
@@ -199,8 +229,99 @@ class Colegio(models.Model):
         help_text='En qué documentos sale la firma del director(a) de grado. '
                   'Lo que no esté aquí usa el valor de fábrica.')
 
+    # --- Marca de agua de los documentos en PDF ---
+    MARCA_AGUA_CHOICES = [('', 'Sin marca de agua'), ('ESCUDO', 'El escudo del colegio'),
+                          ('IMAGEN', 'Otra imagen (la que suba aquí)')]
+    marca_agua = models.CharField(max_length=6, choices=MARCA_AGUA_CHOICES, blank=True, default='',
+                                  verbose_name='Marca de agua')
+    marca_agua_imagen = models.ImageField(upload_to='logos_colegios/', blank=True, null=True,
+                                          verbose_name='Imagen de la marca de agua')
+    marca_agua_opacidad = models.PositiveSmallIntegerField(
+        default=12, verbose_name='Intensidad de la marca de agua (%)',
+        help_text='Entre 4 y 40. Con 10 a 15 se ve sin estorbar la lectura.')
+    marca_agua_tamano = models.PositiveSmallIntegerField(
+        default=70, verbose_name='Tamaño de la marca de agua (% del ancho de la hoja)')
+    marca_agua_documentos = models.JSONField(default=dict, blank=True,
+                                             verbose_name='Documentos con marca de agua')
+
+    # --- Boletín de preescolar ---
+    FORMATO_PREESCOLAR = [
+        ('CLASICO', 'Tabla de indicadores de logro (el de siempre)'),
+        ('DIMENSIONES', 'Por dimensiones: docente, fallas, horas, carita e imagen de cada dimensión'),
+    ]
+    formato_boletin_preescolar = models.CharField(
+        max_length=12, choices=FORMATO_PREESCOLAR, default='CLASICO', verbose_name='Formato del boletín de preescolar')
+
     def __str__(self):
         return self.nombre
+
+    @property
+    def cargo_rector(self):
+        """«Rector», «Rectora» o «Rector(a)» si no se ha dicho."""
+        return {'M': 'Rector', 'F': 'Rectora'}.get(self.trato_rector, 'Rector(a)')
+
+    @property
+    def suscrito_rector(self):
+        """Para certificados: «El suscrito rector» / «La suscrita rectora»."""
+        return {'M': 'El suscrito rector', 'F': 'La suscrita rectora'}.get(
+            self.trato_rector, 'El(la) suscrito(a) rector(a)')
+
+    @property
+    def marca_agua_para(self):
+        """{documento: True/False}; en plantillas: {% if colegio.marca_agua_para.boletin %}."""
+        if not self.marca_agua:
+            return {clave: False for clave, _, _ in MARCA_AGUA_DOCUMENTOS}
+        return self.marca_agua_elegida
+
+    @property
+    def marca_agua_elegida(self):
+        """En qué documentos se escogió la marca de agua (aunque todavía no haya imagen)."""
+        guardado = self.marca_agua_documentos if isinstance(self.marca_agua_documentos, dict) else {}
+        out = {}
+        for clave, _, defecto in MARCA_AGUA_DOCUMENTOS:
+            if clave.startswith('boletin_') and clave not in guardado and 'boletin' in guardado:
+                defecto = guardado['boletin']
+            out[clave] = bool(guardado.get(clave, defecto))
+        return out
+
+    @property
+    def marca_agua_boletin(self):
+        """{nivel del curso: True/False}; en plantillas: {% if colegio.marca_agua_boletin|get_item:curso.nivel %}."""
+        para = self.marca_agua_para
+        return {nivel: para[clave] for nivel, clave in MARCA_AGUA_NIVEL_BOLETIN.items()}
+
+    @property
+    def marca_agua_imagen_png(self):
+        """La marca de agua ya aclarada, como data URI PNG (o '' si no hay imagen).
+
+        Se aclara aquí, en los píxeles, y no con «opacity» en el PDF: así sale igual en
+        cualquier lector y en cualquier impresora.
+        """
+        if hasattr(self, '_marca_agua_png'):
+            return self._marca_agua_png
+        self._marca_agua_png = ''
+        archivo = (self.marca_agua_imagen if self.marca_agua == 'IMAGEN'
+                   else (self.escudo or self.logo_izquierdo) if self.marca_agua == 'ESCUDO' else None)
+        if not archivo:
+            return ''
+        try:
+            import base64
+            from io import BytesIO
+            from PIL import Image
+            with archivo.open('rb') as f:
+                img = Image.open(f)
+                img.load()
+            img = img.convert('RGBA')
+            img.thumbnail((1200, 1200))
+            factor = max(4, min(40, int(self.marca_agua_opacidad or 12))) / 100
+            alfa = img.getchannel('A').point(lambda a: int(a * factor))
+            img.putalpha(alfa)
+            salida = BytesIO()
+            img.save(salida, format='PNG', optimize=True)
+            self._marca_agua_png = 'data:image/png;base64,' + base64.b64encode(salida.getvalue()).decode()
+        except Exception:
+            self._marca_agua_png = ''
+        return self._marca_agua_png
 
     @property
     def firma_director(self):
@@ -570,7 +691,21 @@ class Estudiante(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, verbose_name="Usuario de Login")
     curso = models.ForeignKey(Curso, on_delete=models.SET_NULL, null=True, blank=True, verbose_name="Curso Asignado")
     is_active = models.BooleanField(default=True, verbose_name="¿Estudiante Activo?")
-    
+    # Retiro: el estudiante NO se borra (sus notas, asistencia y observador siguen sirviendo para
+    # certificados y para el libro final); solo deja de salir en planillas, listas y carnés.
+    MOTIVOS_RETIRO = [
+        ('TRASLADO', 'Traslado a otro colegio'),
+        ('CAMBIO_DOMICILIO', 'Cambio de domicilio'),
+        ('DESERCION', 'Deserción (dejó de venir)'),
+        ('SALUD', 'Salud'),
+        ('ECONOMICO', 'Motivos económicos'),
+        ('OTRO', 'Otro'),
+    ]
+    fecha_retiro = models.DateField(null=True, blank=True, verbose_name='Fecha de retiro')
+    motivo_retiro = models.CharField(max_length=20, choices=MOTIVOS_RETIRO, blank=True, default='',
+                                     verbose_name='Motivo del retiro')
+    nota_retiro = models.CharField(max_length=300, blank=True, default='', verbose_name='Observación del retiro')
+
     # NUEVO CAMPO AÑADIDO PARA INCLUSIÓN
     es_inclusion = models.BooleanField(default=False, verbose_name="Estudiante de Inclusión", help_text="Marcar si el estudiante pertenece al programa de inclusión. Cómo entra al puesto y al promedio del curso se define en la configuración de calificaciones.")
 

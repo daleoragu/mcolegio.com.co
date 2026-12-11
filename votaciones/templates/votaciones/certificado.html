@@ -40,7 +40,7 @@
     ejerció su derecho al voto en la elección del gobierno escolar realizada el <b>{{ voto.creado|date:"j \d\e F \d\e Y" }}</b>.
     <br>¡Gracias por participar en la democracia de nuestro colegio!
   </div>
-  <div class="firmas"><div>{{ colegio.nombre_rector|default:"Rector(a)" }}<br><small>Rector(a)</small></div><div>Comité electoral escolar</div></div>
+  <div class="firmas"><div>{{ colegio.nombre_rector|default:colegio.cargo_rector }}<br><small>{{ colegio.cargo_rector }}</small></div><div>Comité electoral escolar</div></div>
   <div class="pie">
     <div>Código de verificación: <span class="codigo">{{ codigo }}</span><br>Verifíquelo en {{ verificar }}</div>
     <div>Expedido con la plataforma mcolegio</div>

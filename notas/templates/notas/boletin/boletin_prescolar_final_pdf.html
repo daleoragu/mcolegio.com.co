@@ -74,6 +74,7 @@
     </style>
 </head>
 <body>
+{% if colegio.marca_agua_boletin|get_item:curso.nivel %}{% include "notas/fragmentos/marca_agua_pdf.html" %}{% endif %}
 {% for boletin in boletines %}
     <div class="boletin">
         <header class="encabezado">

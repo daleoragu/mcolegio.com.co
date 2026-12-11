@@ -1,0 +1,6 @@
+{# Carita del desempeño (SUPERIOR, ALTO, BASICO, BAJO). Variable: v. #}
+{% if v == 'SUPERIOR' %}<svg viewBox="0 0 24 24" class="carita"><circle cx="12" cy="12" r="11" fill="#22c55e"/><circle cx="8.5" cy="9.5" r="1.4" fill="#111"/><circle cx="15.5" cy="9.5" r="1.4" fill="#111"/><path d="M6.5 13.5c2.5 4 8.5 4 11 0" stroke="#111" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+{% elif v == 'ALTO' %}<svg viewBox="0 0 24 24" class="carita"><circle cx="12" cy="12" r="11" fill="#86efac"/><circle cx="8.5" cy="9.5" r="1.4" fill="#111"/><circle cx="15.5" cy="9.5" r="1.4" fill="#111"/><path d="M7.5 14.5c2 2 7 2 9 0" stroke="#111" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+{% elif v == 'BASICO' %}<svg viewBox="0 0 24 24" class="carita"><circle cx="12" cy="12" r="11" fill="#facc15"/><circle cx="8.5" cy="9.5" r="1.4" fill="#111"/><circle cx="15.5" cy="9.5" r="1.4" fill="#111"/><path d="M8 15h8" stroke="#111" stroke-width="1.6" stroke-linecap="round"/></svg>
+{% elif v == 'BAJO' %}<svg viewBox="0 0 24 24" class="carita"><circle cx="12" cy="12" r="11" fill="#ef4444"/><circle cx="8.5" cy="9.5" r="1.4" fill="#111"/><circle cx="15.5" cy="9.5" r="1.4" fill="#111"/><path d="M7.5 17c2-2.6 7-2.6 9 0" stroke="#111" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+{% endif %}

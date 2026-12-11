@@ -24,20 +24,22 @@
 <div class="ap-tarjeta">
     <h5 class="mb-1">Cómo se evalúa</h5>
     <p class="text-muted small">Los componentes, porcentajes, nodos y notas salen de su planilla{% if not componentes %} (todavía no hay componentes con porcentaje){% endif %}. Para cambiarlos use <a href="{% url 'notas:mis_planillas' %}?periodo={{ periodo.id }}">Mis planillas</a>.
-        Al lado de cada uno escriba qué se evalúa, con qué evidencias y cuándo.</p>
+        Al lado de cada uno escriba qué se evalúa, con qué evidencias y cuándo.
+        {% if ver_cantidad %}No hace falta nombrar cada nota: basta con resumir qué se evalúa en cada nodo y cuántas notas lleva, más o menos (si lo deja vacío, salen las de su planilla).{% endif %}</p>
     {% if cuadros|length > 1 %}<div class="ap-fila ap-titulos"><div class="ap-item"></div><div class="ap-cuadros">{% for _, t in cuadros %}<small>{{ t }}</small>{% endfor %}</div></div>{% endif %}
     {% for c in componentes %}
     <div class="ap-comp" style="border-left-color:{{ c.color }}">
         <div class="ap-comp-cab" style="background:{{ c.claro }}; color:{{ c.color }}"><span>{{ c.nombre }}</span><span>{{ c.peso }} %</span></div>
         {% if c.fijo %}<div class="small text-muted px-2 pt-1">{{ c.fijo }}</div>{% endif %}
-        {% if c.escribe %}<div class="ap-fila"><div class="ap-item"><b>{{ c.nombre }}</b> <small>en general</small></div>
+        {% if c.escribe %}<div class="ap-fila"><div class="ap-item"><b>{{ c.nombre }}</b> <small>en general</small>{% if ver_cantidad and not c.nodos %}{% include 'acuerdos/_cantidad.html' with item=c %}{% endif %}</div>
             {% include 'acuerdos/_cuadros.html' with item=c ejemplo="Qué abarca este componente…" %}</div>{% endif %}
         {% for n in c.nodos %}
-            <div class="ap-fila"><div class="ap-item"><b>{{ n.nombre }}</b> <small>{{ n.peso }} %</small></div>
-                {% if n.escribe %}{% include 'acuerdos/_cuadros.html' with item=n ejemplo="Qué se evalúa en este nodo…" %}{% endif %}</div>
+            <div class="ap-fila"><div class="ap-item"><b>{{ n.nombre }}</b> <small>{{ n.peso }} %</small>{% if ver_cantidad %}{% include 'acuerdos/_cantidad.html' with item=n %}{% endif %}</div>
+                {% if n.escribe %}{% include 'acuerdos/_cuadros.html' with item=n ejemplo="Qué se evalúa y cómo, en resumen (ej.: talleres en clase y una tarea por semana)…" %}{% endif %}</div>
             {% if ver_notas %}{% for x in n.notas %}<div class="ap-fila ap-nota"><div class="ap-item">{{ x.nombre }}</div>
                 {% if x.escribe %}{% include 'acuerdos/_cuadros.html' with item=x ejemplo="Tema, evidencia o fecha…" %}{% endif %}</div>{% endfor %}{% endif %}
         {% empty %}
+            {% if ver_cantidad and not c.escribe %}<div class="ap-fila"><div class="ap-item">Cuántas notas{% include 'acuerdos/_cantidad.html' with item=c %}</div><div></div></div>{% endif %}
             {% if ver_notas %}{% for x in c.notas %}<div class="ap-fila ap-nota"><div class="ap-item">{{ x.nombre }}</div>
                 {% if x.escribe %}{% include 'acuerdos/_cuadros.html' with item=x ejemplo="Tema, evidencia o fecha…" %}{% endif %}</div>{% endfor %}{% endif %}
         {% endfor %}

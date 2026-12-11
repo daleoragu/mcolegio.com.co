@@ -88,6 +88,59 @@
         <p class="small text-muted mt-2 mb-0">PNG o JPG de máximo 2 MB. Para quitar un logo, marque «Borrar» junto al archivo.</p>
     </div>
 
+
+    <div class="en-card" id="marca-agua">
+        <h5><i class="fas fa-stamp me-2 text-primary"></i>Marca de agua</h5>
+        <p class="small text-muted">Una imagen clara detrás del texto de cada hoja, como en los documentos de Word del colegio.</p>
+        <div class="row g-3 align-items-start">
+            <div class="col-md-5">
+                <label class="form-label fw-semibold" for="{{ form.marca_agua.id_for_label }}">Qué imagen</label>
+                {{ form.marca_agua }}{% for e in form.marca_agua.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+                <div class="mt-2" id="ma-propia">
+                    <label class="form-label small mb-1">Imagen propia (PNG con fondo transparente queda mejor)</label>
+                    {% if colegio.marca_agua_imagen %}<div class="en-logo-actual"><img src="{{ colegio.marca_agua_imagen.url }}" alt=""></div>{% endif %}
+                    {{ form.marca_agua_imagen }}{% for e in form.marca_agua_imagen.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+                </div>
+                <label class="form-label small mt-3 mb-0" for="{{ form.marca_agua_opacidad.id_for_label }}">Intensidad: <b id="ma-op-val">{{ form.marca_agua_opacidad.value }}</b> %</label>
+                {{ form.marca_agua_opacidad }}
+                <label class="form-label small mb-0" for="{{ form.marca_agua_tamano.id_for_label }}">Tamaño: <b id="ma-tam-val">{{ form.marca_agua_tamano.value }}</b> % del ancho</label>
+                {{ form.marca_agua_tamano }}
+            </div>
+            <div class="col-md-4">
+                <div class="form-label fw-semibold">En qué documentos</div>
+                <ul class="small ps-3 mb-2">
+                {% for d in docs_marca %}{% if d.activo %}<li>{{ d.etiqueta }}</li>{% endif %}{% empty %}{% endfor %}
+                </ul>
+                {% if not docs_con_marca %}<p class="small text-muted mb-2">Todavía en ninguno.</p>{% endif %}
+                <a href="{% url 'notas:documentos_colegio' %}" class="btn btn-outline-primary btn-sm"><i class="fas fa-file-alt me-1"></i>Escoger en «Documentos»</a>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="small text-muted mb-1">Así se ve</div>
+                <div id="ma-hoja" style="position:relative;width:120px;height:155px;margin:0 auto;border:1px solid #d6dae1;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.08);overflow:hidden">
+                    <img id="ma-img" alt="" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)"
+                         data-escudo="{% if colegio.escudo %}{{ colegio.escudo.url }}{% elif colegio.logo_izquierdo %}{{ colegio.logo_izquierdo.url }}{% endif %}"
+                         data-propia="{% if colegio.marca_agua_imagen %}{{ colegio.marca_agua_imagen.url }}{% endif %}">
+                    <div style="position:absolute;inset:14px 12px;background:repeating-linear-gradient(#fff0 0 7px,#9ca3af55 7px 8px)"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="en-card" id="boletines">
+        <h5><i class="fas fa-child-reaching me-2 text-primary"></i>Boletines</h5>
+        <div class="row g-3">
+            <div class="col-md-7">
+                <label class="form-label fw-semibold" for="{{ form.formato_boletin_preescolar.id_for_label }}">Formato del boletín de preescolar</label>
+                {{ form.formato_boletin_preescolar }}
+                <div class="form-text">«Por dimensiones» pone cada dimensión en su bloque: docente, fallas, horas, desempeño con carita, una imagen y los indicadores. La imagen de cada dimensión se cambia en Materias.</div>
+            </div>
+            <div class="col-md-5">
+                <div class="form-check form-switch mt-md-4">{{ form.mostrar_foto_estudiante_boletin }}<label class="form-check-label" for="{{ form.mostrar_foto_estudiante_boletin.id_for_label }}">Foto del estudiante en el boletín</label></div>
+                <div class="form-check form-switch">{{ form.mostrar_firma_rector_boletin }}<label class="form-check-label" for="{{ form.mostrar_firma_rector_boletin.id_for_label }}">Firma del rector(a) en el boletín</label></div>
+            </div>
+        </div>
+    </div>
+
     <div class="d-flex flex-wrap gap-2">
         <button class="btn btn-primary"><i class="fas fa-save me-1"></i>Guardar</button>
         <button class="btn btn-outline-danger" name="siguiente" value="pdf" formtarget="_blank"><i class="fas fa-file-pdf me-1"></i>Guardar y ver PDF de prueba</button>
@@ -131,6 +184,25 @@
             pintar();
         });
     }
+    // Marca de agua: vista pequeña con la intensidad y el tamaño escogidos.
+    var maImg = document.getElementById('ma-img'), maArchivo = null;
+    function marca() {
+        var tipo = campo('marca_agua').value;
+        document.getElementById('ma-propia').style.display = tipo === 'IMAGEN' ? '' : 'none';
+        var src = tipo === 'IMAGEN' ? (maArchivo || maImg.dataset.propia) : tipo === 'ESCUDO' ? maImg.dataset.escudo : '';
+        if (src) { maImg.src = src; maImg.style.display = ''; } else { maImg.removeAttribute('src'); maImg.style.display = 'none'; }
+        var op = campo('marca_agua_opacidad').value, tam = campo('marca_agua_tamano').value;
+        maImg.style.opacity = op / 100; maImg.style.width = tam + '%';
+        document.getElementById('ma-op-val').textContent = op;
+        document.getElementById('ma-tam-val').textContent = tam;
+    }
+    campo('marca_agua_imagen').addEventListener('change', function () {
+        var f = this.files[0]; if (!f) return;
+        var r = new FileReader(); r.onload = function () { maArchivo = r.result; marca(); }; r.readAsDataURL(f);
+    });
+    form.addEventListener('input', marca);
+    form.addEventListener('change', marca);
+    marca();
     logo('logo_izquierdo', document.getElementById('en-img-izq'));
     logo('logo_derecho', document.getElementById('en-img-der'));
     form.addEventListener('input', pintar);

@@ -28,9 +28,13 @@ class SinDatos(Exception):
 # Años y datos
 # ---------------------------------------------------------------------------
 def ano_actual(colegio):
+    """El año vigente del colegio (si no tiene periodos de ese año, el de sus periodos más recientes)."""
+    vigente = colegio.ano_vigente
+    if vigente and PeriodoAcademico.objects.filter(colegio=colegio, ano_lectivo=vigente).exists():
+        return vigente
     ano = (PeriodoAcademico.objects.filter(colegio=colegio)
            .order_by('-ano_lectivo').values_list('ano_lectivo', flat=True).first())
-    return ano or timezone.localdate().year
+    return ano or vigente or timezone.localdate().year
 
 
 def anos_disponibles(estudiante):
@@ -177,30 +181,57 @@ def contenido_calificaciones(estudiante, ano):
     }
 
 
-def contenido_estudio(estudiante):
+def contenido_estudio(estudiante, siguiente=False):
+    """Certificado de estudio del año en curso o, con «siguiente», del año que viene.
+
+    El del año siguiente sirve para quien ya está matriculado para el otro año: dice
+    el grado que sigue (el que cursará), no el actual.
+    """
     if not estudiante.is_active or not estudiante.curso_id:
         raise SinDatos('El certificado de estudio es para estudiantes matriculados. '
                        'Para un exalumno, saque el certificado de calificaciones del año que necesite.')
-    return {'tipo': 'ESTUDIO', 'ano': ano_actual(estudiante.colegio), 'grado': _nombre_grado(estudiante.curso),
-            **_datos_estudiante(estudiante)}
+    ano = ano_actual(estudiante.colegio)
+    grado = _nombre_grado(estudiante.curso)
+    if siguiente:
+        g = estudiante.curso.grado
+        if g is None or (g + 1) not in NOMBRE_GRADO:
+            raise SinDatos('Este curso no tiene un grado siguiente para certificar.')
+        ano, grado = ano + 1, NOMBRE_GRADO[g + 1]
+    return {'tipo': 'ESTUDIO', 'ano': ano, 'grado': grado, **_datos_estudiante(estudiante)}
+
+
+CARGOS_RECTOR = ('', 'rector(a)', 'rector', 'rectora', 'rector (a)')
+
+
+def cargo_y_suscrito(conf, colegio):
+    """(cargo, «El suscrito …») de quien firma. Si firma rectoría, sale «Rector»/«Rectora» según el colegio;
+    si es otro cargo escrito a mano (ej.: Secretaria), se respeta tal cual."""
+    cargo = (conf.firma_cargo or '').strip()
+    if cargo.lower() in CARGOS_RECTOR:
+        return colegio.cargo_rector, colegio.suscrito_rector
+    return cargo, f'El(la) suscrito(a) {cargo}'
 
 
 def _datos_colegio(colegio):
     conf = ConfiguracionCertificados.de(colegio)
     rector = conf.firma_nombre.strip() or (colegio.admin_general.get_full_name() if colegio.admin_general_id else '')
+    cargo, suscrito = cargo_y_suscrito(conf, colegio)
     return {
         'colegio': colegio.nombre, 'resolucion': colegio.resolucion_aprobacion or '', 'dane': colegio.dane or '',
         'nit': colegio.nit or '', 'ciudad': colegio.ciudad or '', 'departamento': colegio.departamento or '',
-        'firma_nombre': rector.upper(), 'firma_cargo': conf.firma_cargo,
+        'firma_nombre': rector.upper(), 'firma_cargo': cargo, 'suscrito': suscrito,
         'firma2_nombre': conf.firma2_nombre.strip().upper(), 'firma2_cargo': conf.firma2_cargo,
         'texto_final': conf.texto_final.strip(),
+        'estilo': conf.estilo_estudio,
+        'quien_certifica': (conf.encabezado_certifica.strip()
+                            or f'{suscrito} DE {colegio.nombre}').upper(),
     }
 
 
-def emitir(estudiante, tipo, ano=None, usuario=None):
+def emitir(estudiante, tipo, ano=None, usuario=None, solicitante='', siguiente=False):
     """Arma el certificado, lo guarda con su código y lo devuelve."""
     if tipo == 'ESTUDIO':
-        contenido = contenido_estudio(estudiante)
+        contenido = contenido_estudio(estudiante, siguiente=siguiente)
         ano = contenido['ano']
     elif tipo == 'CALIFICACIONES':
         if ano is None:
@@ -211,6 +242,8 @@ def emitir(estudiante, tipo, ano=None, usuario=None):
     hoy = timezone.localdate()
     contenido.update(_datos_colegio(estudiante.colegio))
     contenido['fecha'] = f'{hoy.day} de {MESES[hoy.month - 1]} de {hoy.year}'
+    contenido['fecha_arriba'] = f'{MESES[hoy.month - 1]} {hoy.day} de {hoy.year}'
+    contenido['solicitante'] = ' '.join((solicitante or '').split())[:150]
     return CertificadoEmitido.objects.create(
         colegio=estudiante.colegio, estudiante=estudiante, tipo=tipo, ano_lectivo=ano,
         contenido=contenido, emitido_por=usuario if usuario and usuario.is_authenticated else None)

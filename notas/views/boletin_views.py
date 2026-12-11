@@ -154,6 +154,14 @@ def generar_boletin_vista(request):
             pdf_filename = f'boletines_pre_{curso.nombre}_{periodo.get_nombre_display()}.pdf'
             context = { "boletines": boletines_data, "curso": curso, "periodo": periodo, "colegio": request.colegio, "ajustes": ajustes_colegio(request.colegio),
                         "componentes": componentes_colegio(request.colegio) }
+            if request.colegio.formato_boletin_preescolar == 'DIMENSIONES':
+                # El formato «por dimensiones»: un bloque por dimensión con docente, fallas, horas, carita e imagen.
+                from ..boletin import dimensiones
+                dimensiones.preparar(boletines_data)
+                hoy = datetime.date.today()
+                template_path = 'notas/boletin/boletin_prescolar_dimensiones_pdf.html'
+                context.update({'escala_caritas': dimensiones.ESCALA_CARITAS,
+                                'fecha_informe': f'{hoy.day:02d}/{hoy.month:02d}/{hoy.year}'})
 
     # --- Cursos normales (primaria, básica, media) ---
     else:

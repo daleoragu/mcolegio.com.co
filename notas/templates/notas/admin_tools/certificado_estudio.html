@@ -78,7 +78,7 @@
         <p class="signature-name">
             {{ colegio.admin_general.get_full_name|default:'[Nombre del Rector]'|upper }}
         </p>
-        <p>Rector(a)</p>
+        <p>{{ colegio.cargo_rector }}</p>
     </div>
 </body>
 </html>

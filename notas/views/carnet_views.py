@@ -57,6 +57,48 @@ def _puede_ver_carnet(request, estudiante):
 
 
 # ==============================================================================
+# DATOS DE CADA CARNÉ (los usan el individual, la impresión masiva y Mi carné)
+# ==============================================================================
+
+def _ficha(persona):
+    try:
+        return persona.ficha
+    except Exception:
+        return None
+
+
+def persona_estudiante(request, est, conf, caja=6):
+    from django.templatetags.static import static
+    ficha = _ficha(est)
+    return {
+        'id': f'e{est.id}', 'nombre': est.user.get_full_name() or est.user.username,
+        'foto': ficha.foto.url if ficha and ficha.foto else static('img/default-user.png'),
+        'documento': (f"{ficha.get_tipo_documento_display()}: {ficha.numero_documento}"
+                      if ficha and ficha.numero_documento else ''),
+        'linea': f"Curso {est.curso.nombre}" if est.curso_id else '',
+        'rh': (ficha.grupo_sanguineo or '') if ficha and conf.mostrar_rh else '',
+        'eps': (ficha.eps or '') if ficha and conf.mostrar_eps else '',
+        'pie': conf.titulo_estudiante, 'vigencia': conf.texto_vigencia(),
+        'qr': _qr_base64(url_carnet(request, est), caja=caja, borde=2)}
+
+
+def persona_docente(request, doc, conf, cursos_dirigidos=None, caja=6):
+    from django.templatetags.static import static
+    ficha = _ficha(doc)
+    dirige = cursos_dirigidos if cursos_dirigidos is not None else list(
+        doc.cursos_dirigidos.values_list('nombre', flat=True))
+    return {
+        'id': f'd{doc.id}', 'nombre': doc.user.get_full_name() or doc.user.username,
+        'foto': ficha.foto.url if ficha and ficha.foto else static('img/default-user.png'),
+        'documento': f"C.C.: {ficha.numero_documento}" if ficha and ficha.numero_documento else '',
+        'linea': ('Director(a) de grupo ' + ', '.join(dirige)) if dirige else 'Docente',
+        'rh': '', 'eps': '',
+        'pie': conf.titulo_docente, 'vigencia': conf.texto_vigencia(),
+        'qr': _qr_base64(request.build_absolute_uri(
+            reverse('notas:carnet_qr', args=[doc.asegurar_codigo_carnet()])), caja=caja, borde=2)}
+
+
+# ==============================================================================
 # CARNÉ INDIVIDUAL E IMPRESIÓN MASIVA
 # ==============================================================================
 
@@ -72,10 +114,13 @@ def generar_carnet_estudiante(request, estudiante_id):
         estudiante.asegurar_codigo_carnet(nuevo=True)
         messages.success(request, 'Se cambió el código del carné. El carné anterior ya no sirve: imprima este.')
         return redirect('notas:generar_carnet_estudiante', estudiante_id=estudiante.id)
+    from ..models import ConfiguracionCarne
+    conf = ConfiguracionCarne.de(request.colegio)
     return render(request, 'notas/docente/carnet_estudiante.html', {
         'colegio': request.colegio,
         'estudiante': estudiante,
-        'qr_image': _qr_base64(url_carnet(request, estudiante)),
+        'conf': conf,
+        'p': persona_estudiante(request, estudiante, conf, caja=8),
         'puede_cambiar': es_admin(request),
     })
 
@@ -86,56 +131,109 @@ def impresion_masiva_carnets(request):
     """Carnés de estudiantes (por curso) o de docentes, para imprimir uno o todos."""
     if not request.colegio:
         return HttpResponseNotFound("<h1>Colegio no configurado</h1>")
-    from django.templatetags.static import static
+    from ..models import ConfiguracionCarne
+    conf = ConfiguracionCarne.de(request.colegio)
     tipo = 'docentes' if request.GET.get('tipo') == 'docentes' else 'estudiantes'
     cursos = Curso.objects.filter(colegio=request.colegio).order_by('nombre')
     curso_seleccionado_id = request.GET.get('curso_id')
-    foto_vacia = static('img/default-user.png')
     personas = []
     if tipo == 'estudiantes':
         estudiantes = Estudiante.objects.filter(colegio=request.colegio, is_active=True).select_related('user', 'curso', 'ficha')
         if curso_seleccionado_id:
             estudiantes = estudiantes.filter(curso_id=curso_seleccionado_id)
-        for est in estudiantes:
-            try:
-                ficha = est.ficha
-            except Exception:
-                ficha = None
-            personas.append({
-                'id': f'e{est.id}', 'nombre': est.user.get_full_name() or est.user.username,
-                'foto': ficha.foto.url if ficha and ficha.foto else foto_vacia,
-                'documento': (f"{ficha.get_tipo_documento_display()}: {ficha.numero_documento}"
-                              if ficha and ficha.numero_documento else 'Documento: No reg.'),
-                'linea': f"Curso: {est.curso.nombre}" if est.curso_id else 'Curso: N/A',
-                'pie': 'CARNET ESTUDIANTIL',
-                'qr': _qr_base64(url_carnet(request, est), caja=6, borde=2)})
+        personas = [persona_estudiante(request, est, conf) for est in estudiantes]
     else:
         directores = {}
         for c in cursos:
             if c.director_grado_id:
                 directores.setdefault(c.director_grado_id, []).append(c.nombre)
-        for doc in Docente.objects.filter(colegio=request.colegio, user__is_active=True).select_related('user', 'ficha'):
-            try:
-                ficha = doc.ficha
-            except Exception:
-                ficha = None
-            personas.append({
-                'id': f'd{doc.id}', 'nombre': doc.user.get_full_name() or doc.user.username,
-                'foto': ficha.foto.url if ficha and ficha.foto else foto_vacia,
-                'documento': f"C.C.: {ficha.numero_documento}" if ficha and ficha.numero_documento else 'Documento: No reg.',
-                'linea': ('Director(a) de grupo ' + ', '.join(directores[doc.id])) if doc.id in directores else 'Docente',
-                'pie': 'CARNET DOCENTE',
-                'qr': _qr_base64(request.build_absolute_uri(
-                    reverse('notas:carnet_qr', args=[doc.asegurar_codigo_carnet()])), caja=6, borde=2)})
+        personas = [persona_docente(request, doc, conf, directores.get(doc.id, []))
+                    for doc in Docente.objects.filter(colegio=request.colegio, user__is_active=True)
+                    .select_related('user', 'ficha')]
 
     return render(request, 'notas/admin_tools/impresion_masiva_carnets.html', {
         'colegio': request.colegio,
+        'conf': conf,
         'tipo': tipo,
         'personas': personas,
         'hojas': -(-len(personas) // 9),          # 9 carnés por hoja carta
         'cursos': cursos,
         'curso_seleccionado_id': curso_seleccionado_id,
     })
+
+
+@login_required
+@user_passes_test(es_admin_del_colegio, login_url='/admin/login/')
+def diseno_carnets(request):
+    """El diseño del carné del colegio: colores, datos que salen y el reverso, con vista previa."""
+    if not request.colegio:
+        return HttpResponseNotFound("<h1>Colegio no configurado</h1>")
+    import re
+    from django import forms
+    from ..models import ConfiguracionCarne
+    conf = ConfiguracionCarne.de(request.colegio)
+
+    class Formulario(forms.ModelForm):
+        class Meta:
+            model = ConfiguracionCarne
+            exclude = ['colegio']
+            widgets = {'texto_reverso': forms.Textarea(attrs={'rows': 3}),
+                       'color_principal': forms.TextInput(attrs={'type': 'color'}),
+                       'color_texto': forms.TextInput(attrs={'type': 'color'})}
+
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            for nombre, campo in self.fields.items():
+                w = campo.widget
+                if isinstance(w, forms.CheckboxInput):
+                    w.attrs['class'] = 'form-check-input'
+                elif isinstance(w, forms.Select):
+                    w.attrs['class'] = 'form-select form-select-sm'
+                elif nombre not in ('color_principal', 'color_texto'):
+                    w.attrs['class'] = 'form-control form-control-sm'
+
+        def clean(self):
+            datos = super().clean()
+            del_colegio = {'color_principal': request.colegio.color_primario or '#0D6EFD',
+                           'color_texto': request.colegio.color_texto_primario or '#FFFFFF'}
+            for campo in ('color_principal', 'color_texto'):
+                valor = (datos.get(campo) or '').strip()
+                if valor and not re.fullmatch(r'#[0-9a-fA-F]{6}', valor):
+                    self.add_error(campo, 'Use un color como #1A4F8B.')
+                elif valor.lower() == del_colegio[campo].lower():
+                    datos[campo] = ''          # igual al del colegio: sigue al colegio si este cambia
+            return datos
+
+    form = Formulario(request.POST or None, instance=conf,
+                      initial={'color_principal': conf.color, 'color_texto': conf.color_sobre})
+    if request.method == 'POST':
+        if request.POST.get('accion') == 'colores_colegio':
+            conf.color_principal = conf.color_texto = ''
+            conf.save(update_fields=['color_principal', 'color_texto'])
+            messages.success(request, 'El carné vuelve a usar los colores del colegio.')
+            return redirect('notas:diseno_carnets')
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Diseño del carné guardado. Así salen la impresión, el carné de cada uno y Mi carné.')
+            return redirect('notas:diseno_carnets')
+        messages.error(request, 'Revise los campos marcados.')
+        conf = ConfiguracionCarne.de(request.colegio)
+
+    # Vista previa con el primer estudiante (o un ejemplo si aún no hay).
+    est = (Estudiante.objects.filter(colegio=request.colegio, is_active=True)
+           .select_related('user', 'curso').order_by('curso__nombre', 'user__last_name').first())
+    if est is not None:
+        muestra = persona_estudiante(request, est, conf)
+    else:
+        from django.templatetags.static import static
+        muestra = {'id': 'muestra', 'nombre': 'Nombre del estudiante', 'foto': static('img/default-user.png'),
+                   'documento': 'Tarjeta de Identidad: 1000000000', 'linea': 'Curso 601',
+                   'rh': 'O+' if conf.mostrar_rh else '', 'eps': 'EPS' if conf.mostrar_eps else '',
+                   'pie': conf.titulo_estudiante, 'vigencia': conf.texto_vigencia(),
+                   'qr': _qr_base64('https://ejemplo', caja=6, borde=2)}
+    return render(request, 'notas/admin_tools/diseno_carnets.html', {
+        'colegio': request.colegio, 'conf': conf, 'form': form, 'p': muestra,
+        'page_title': 'Diseño del carné'})
 
 
 @login_required
@@ -148,26 +246,16 @@ def mi_carne(request):
     doc = None if est else Docente.objects.filter(user=request.user, colegio=request.colegio).first()
     if est is None and doc is None:
         return HttpResponseNotFound("<h1>El carné es para estudiantes y docentes del colegio</h1>")
-    persona = est or doc
-    try:
-        ficha = persona.ficha
-    except Exception:
-        ficha = None
-    if est is not None:
-        documento = (f"{ficha.get_tipo_documento_display()}: {ficha.numero_documento}"
-                     if ficha and ficha.numero_documento else '')
-        linea, pie = (f"Curso {est.curso.nombre}" if est.curso_id else ''), 'CARNÉ ESTUDIANTIL'
-    else:
-        documento = f"C.C.: {ficha.numero_documento}" if ficha and ficha.numero_documento else ''
-        dirige = list(doc.cursos_dirigidos.values_list('nombre', flat=True))
-        linea, pie = (('Director(a) de grupo ' + ', '.join(dirige)) if dirige else 'Docente'), 'CARNÉ DOCENTE'
-    url = request.build_absolute_uri(reverse('notas:carnet_qr', args=[persona.asegurar_codigo_carnet()]))
+    from ..models import ConfiguracionCarne
+    conf = ConfiguracionCarne.de(request.colegio)
+    p = (persona_estudiante(request, est, conf, caja=10) if est is not None
+         else persona_docente(request, doc, conf, caja=10))
     return render(request, 'notas/docente/mi_carne.html', {
-        'colegio': request.colegio, 'nombre': request.user.get_full_name() or request.user.username,
-        'foto': ficha.foto.url if ficha and ficha.foto else static('img/default-user.png'),
-        'documento': documento, 'linea': linea, 'pie': pie, 'es_estudiante': est is not None,
+        'colegio': request.colegio, 'conf': conf, 'p': p, 'nombre': p['nombre'], 'foto': p['foto'],
+        'documento': p['documento'] if conf.mostrar_documento else '',
+        'linea': p['linea'] if conf.mostrar_curso else '', 'pie': p['pie'], 'es_estudiante': est is not None,
         'activo': est.is_active if est else request.user.is_active,
-        'qr': _qr_base64(url, caja=10, borde=2)})
+        'qr': p['qr']})
 
 
 # ==============================================================================

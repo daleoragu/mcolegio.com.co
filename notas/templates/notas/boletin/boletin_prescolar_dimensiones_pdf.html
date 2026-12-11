@@ -1,0 +1,124 @@
+{% load nota_filters %}<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Informe de preescolar</title>
+<style>
+    @page { size: letter portrait; margin: 1.3cm 1.4cm 1.3cm;
+            @bottom-right { content: "Página " counter(page); font-family: Helvetica, Arial, sans-serif; font-size: 8px; color: #555; } }
+    body { font-family: Helvetica, Arial, sans-serif; font-size: {% if colegio.tamano_letra_boletin and colegio.tamano_letra_boletin > 10 %}{{ colegio.tamano_letra_boletin }}{% else %}10{% endif %}px; color: #222; line-height: 1.3; }
+    .boletin { page-break-after: always; }
+    .boletin:last-child { page-break-after: auto; }
+    .encabezado-con-bordes, .encabezado-sin-bordes { width: 100%; border-collapse: collapse; }
+    .encabezado-con-bordes td { border: 1px solid #000; vertical-align: middle; }
+    .encabezado-sin-bordes td { border: none; vertical-align: middle; }
+    .escudo { max-width: 100px; max-height: {{ colegio.alto_logos_pdf|default:65 }}px; height: auto; width: auto; }
+    .cabeza { width: 100%; border-collapse: collapse; margin: 6px 0 4px; }
+    .cabeza td { vertical-align: bottom; padding: 0; }
+    .nombre { font-size: 13px; font-weight: bold; }
+    .foto { width: 78px; height: 96px; object-fit: cover; border: 2px solid {{ colegio.color_primario|default:'#d32f2f' }}; }
+    .dim { width: 100%; border-collapse: collapse; margin-bottom: 0; page-break-inside: avoid; }
+    .dim td, .dim th { border: 1px solid #555; padding: 3px 5px; text-align: center; }
+    .dim th { font-weight: normal; font-size: .95em; background: #f3f4f6; }
+    .dim .nom { font-weight: bold; text-transform: uppercase; }
+    .dim .col-img { width: 26%; padding: 4px; }
+    .dim .col-img img { max-width: 100%; max-height: 88px; }
+    .dim .texto { text-align: left; vertical-align: top; padding: 5px 8px; }
+    .dim .texto p { margin: 0 0 3px; }
+    .dim .obs { font-style: italic; }
+    .carita-celda { width: 34px; }
+    .carita { width: 26px; height: 26px; }
+    .bloque { margin-bottom: 0; }
+    .obs-general td { border: 1px solid #555; padding: 5px 8px; vertical-align: top; }
+    .leyenda { width: 100%; margin-top: 12px; border-collapse: collapse; }
+    .leyenda td { text-align: center; font-size: .95em; padding: 2px; }
+    .leyenda .carita { width: 22px; height: 22px; vertical-align: middle; margin-right: 3px; }
+    .firmas { width: 100%; margin-top: 46px; border-collapse: collapse; page-break-inside: avoid; }
+    .firmas td { width: 50%; text-align: center; vertical-align: bottom; padding: 0 18px; }
+    .firmas .linea { border-top: 1px solid #222; margin: 0 auto 3px; width: 85%; }
+    .firmas img { max-height: 46px; max-width: 150px; display: block; margin: 0 auto -4px; }
+</style>
+</head>
+<body>
+{% if colegio.marca_agua_boletin|get_item:curso.nivel %}{% include "notas/fragmentos/marca_agua_pdf.html" %}{% endif %}
+{% for boletin in boletines %}
+<div class="boletin">
+    {% include "notas/fragmentos/encabezado_pdf.html" %}
+
+    <table class="cabeza"><tr>
+        <td>
+            <div class="nombre">{{ boletin.estudiante.user.last_name }} {{ boletin.estudiante.user.first_name }}</div>
+            <div><strong>Grado:</strong> {{ curso.nombre }}{% if curso.sede %} · {{ curso.sede.nombre }}{% endif %}
+                 &nbsp;&nbsp; <strong>{{ periodo.get_nombre_display }}</strong> · {{ periodo.ano_lectivo }}{% if fecha_informe %} &nbsp;&nbsp; <strong>Fecha:</strong> {{ fecha_informe }}{% endif %}</div>
+        </td>
+        {% if colegio.mostrar_foto_estudiante_boletin %}
+        <td style="width: 86px; text-align: right;">
+            {% if boletin.foto_estudiante_url %}<img class="foto" src="{{ boletin.foto_estudiante_url }}" alt="">{% endif %}
+        </td>
+        {% endif %}
+    </tr></table>
+
+    {% for d in boletin.dimensiones %}
+    <table class="dim">
+        {% if d.es_comportamiento %}
+        <tr><th colspan="2"></th><th colspan="3">DOCENTE</th><th colspan="2">DESEMPEÑO</th></tr>
+        <tr>
+            <td colspan="2" class="nom">{{ d.nombre }}</td>
+            <td colspan="3">{{ d.docente_nombre }}</td>
+            <td>{{ d.desempeno_txt|default:"—" }}</td>
+            <td class="carita-celda">{% with v=d.v_n %}{% include "notas/fragmentos/carita_desempeno.html" %}{% endwith %}</td>
+        </tr>
+        {% else %}
+        <tr><th colspan="2">DIMENSIÓN</th><th>DOCENTE</th><th style="width:9%">FALLAS</th><th style="width:7%">HRS</th><th style="width:14%">DESEMPEÑO</th><th class="carita-celda" rowspan="2" style="background:#fff">{% with v=d.v_n %}{% include "notas/fragmentos/carita_desempeno.html" %}{% endwith %}</th></tr>
+        <tr>
+            <td colspan="2" class="nom">{{ d.nombre }}</td>
+            <td>{{ d.docente_nombre }}</td>
+            <td>{{ d.inasistencias|default_if_none:"0" }}</td>
+            <td>{{ d.ih|default_if_none:"" }}</td>
+            <td>{{ d.desempeno_txt|default:"—" }}</td>
+        </tr>
+        {% endif %}
+        <tr>
+            <td class="col-img"><img src="{{ d.imagen }}" alt=""></td>
+            <td class="texto" colspan="6">
+                {% for logro in d.logros %}
+                    <p>{% if colegio.formatear_logros_automatico %}{% if d.v_n == 'SUPERIOR' %}Demuestra con excelencia que {{ logro.descripcion|lower }}.{% elif d.v_n == 'ALTO' %}Logra satisfactoriamente que {{ logro.descripcion|lower }}.{% elif d.v_n == 'BASICO' %}Está en proceso de lograr que {{ logro.descripcion|lower }}.{% elif d.v_n == 'BAJO' %}Se le dificulta lograr que {{ logro.descripcion|lower }}.{% else %}{{ logro.descripcion|capfirst }}{% endif %}{% else %}{{ logro.descripcion }}{% endif %}</p>
+                {% endfor %}
+                {% if d.observacion %}<p class="obs">{{ d.observacion }}</p>{% endif %}
+            </td>
+        </tr>
+    </table>
+    {% empty %}
+    <p style="padding: 12px; color: #b91c1c;">Este curso no tiene dimensiones (materias) asignadas para el periodo.</p>
+    {% endfor %}
+
+    <table class="dim obs-general" style="margin-top: 0;"><tr>
+        <td class="col-img" style="text-align:left; font-weight:bold;">OBSERVACIONES</td>
+        <td style="height: 42px;">{{ boletin.observacion_general|default:"" }}</td>
+    </tr></table>
+
+    <table class="leyenda"><tr>
+        {% for v, nombre in escala_caritas %}
+        <td>{% include "notas/fragmentos/carita_desempeno.html" %} Desempeño {{ nombre }}</td>
+        {% endfor %}
+    </tr></table>
+
+    <table class="firmas"><tr>
+        {% if colegio.mostrar_firma_rector_boletin or not colegio.firma_director.preescolar %}
+        <td>
+            {% if colegio.mostrar_firma_rector_boletin and colegio.firma_rector %}<img src="{{ colegio.firma_rector.url }}" alt="">{% endif %}
+            <div class="linea"></div>
+            {% if colegio.nombre_rector %}<strong>{{ colegio.nombre_rector|upper }}</strong><br>{% endif %}{{ colegio.cargo_rector }}
+        </td>
+        {% endif %}
+        {% if colegio.firma_director.preescolar %}
+        <td>
+            <div class="linea"></div>
+            {% if curso.director_grado %}<strong>{{ curso.director_grado.user.get_full_name|upper }}</strong><br>{% endif %}Director(a) de grupo
+        </td>
+        {% endif %}
+    </tr></table>
+</div>
+{% endfor %}
+</body>
+</html>

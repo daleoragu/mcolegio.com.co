@@ -95,6 +95,8 @@ class ConfiguracionAcuerdo(models.Model):
     mostrar_notas = models.BooleanField(default=True, verbose_name='Mostrar las notas planeadas (Taller 1, Quiz…)')
     docente_escoge_notas = models.BooleanField(
         default=True, verbose_name='Cada docente decide si salen sus notas o solo los componentes y nodos')
+    cantidad_notas = models.BooleanField(
+        default=True, verbose_name='Cuando no salen las notas, decir cuántas notas lleva cada componente o nodo (aproximado)')
     firma_estudiante = models.BooleanField(default=True, verbose_name='Firma del representante de los estudiantes')
     firma_acudiente = models.BooleanField(default=False, verbose_name='Firma del acudiente')
     blanco_negro = models.BooleanField(default=False, verbose_name='Sin colores (para fotocopiar)')

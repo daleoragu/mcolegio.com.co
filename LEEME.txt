@@ -1,14 +1,24 @@
-Mejora 0141 · Acuerdo pedagógico: notas sí o no
+mcolegio — mejoras 0147
+=======================
 
-- En Configuración del acuerdo hay una casilla nueva: «Cada docente decide si salen sus notas
-  o solo los componentes y nodos».
-- El docente, al escribir su acuerdo, escoge en «Notas de la planilla en el acuerdo»:
-  lo que diga el colegio / que salgan también las notas / solo componentes y nodos (menos cuadros).
-- Si el colegio quita esa casilla, manda lo que el colegio marque en «Mostrar las notas planeadas».
-- Para que el administrador solo indique qué se evalúa en cada punto: quite «Mostrar las notas
-  planeadas», en «Dónde escribe el docente» deje solo componentes (o nodos), y use el texto fijo
-  de cada componente.
+Copie la carpeta encima del proyecto (mismas rutas). No hay migraciones.
+Si usa collectstatic, córralo y reinicie la aplicación:
+    python manage.py collectstatic --noinput
 
-Instalar: copiar los archivos sobre el proyecto y ejecutar
-    python manage.py migrate acuerdos
-(migración nueva: acuerdos/migrations/0003_notas_por_docente.py)
+Qué cambia
+- Boletín de preescolar por dimensiones: cada dimensión trae su ilustración nueva
+  (cognitiva, comunicativa, corporal, socioafectiva, estética, ética, comportamiento y otra),
+  en notas/static/notas/dimensiones/. La imagen que el colegio suba a una materia sigue mandando.
+- El recuadro de la imagen en el boletín es un poco más alto para que se vean mejor.
+
+Archivos
+  notas/static/notas/dimensiones/cognitiva.jpg
+  notas/static/notas/dimensiones/comportamiento.jpg
+  notas/static/notas/dimensiones/comunicativa.jpg
+  notas/static/notas/dimensiones/corporal.jpg
+  notas/static/notas/dimensiones/estetica.jpg
+  notas/static/notas/dimensiones/etica.jpg
+  notas/static/notas/dimensiones/otra.jpg
+  notas/static/notas/dimensiones/socioafectiva.jpg
+  notas/templates/notas/boletin/boletin_prescolar_dimensiones_pdf.html
+  notas/tests/test_preescolar_dimensiones.py

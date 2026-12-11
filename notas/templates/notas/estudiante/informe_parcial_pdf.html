@@ -22,6 +22,7 @@
     .linea { border-top: 1px solid #222; margin-bottom: 3px; }
 </style></head>
 <body>
+{% if colegio.marca_agua_para.informe_parcial %}{% include "notas/fragmentos/marca_agua_pdf.html" %}{% endif %}
 {% include "notas/fragmentos/encabezado_pdf.html" %}
 <h1>INFORME PARCIAL DE DESEMPEÑO</h1>
 <table class="datos">

@@ -346,8 +346,11 @@ def configuracion_calificaciones_vista(request):
     from ..componentes import componentes as componentes_colegio
     lista_componentes = componentes_colegio(request.colegio)
 
-    ano_actual = PeriodoAcademico.objects.filter(colegio=request.colegio).aggregate(
-        maximo=Max('ano_lectivo'))['maximo']
+    from ..anos import ano_en_uso
+    ano_actual = ano_en_uso(request)
+    if not PeriodoAcademico.objects.filter(colegio=request.colegio, ano_lectivo=ano_actual).exists():
+        ano_actual = PeriodoAcademico.objects.filter(colegio=request.colegio).aggregate(
+            maximo=Max('ano_lectivo'))['maximo']
     periodos_colegio = PeriodoAcademico.objects.filter(
         colegio=request.colegio, ano_lectivo=ano_actual).order_by('orden')
 

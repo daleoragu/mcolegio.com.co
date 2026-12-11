@@ -63,7 +63,8 @@ def objeto(request, tipo, oid, recibido=False):
     if tipo == 'pagina':
         from salon_digital.models import PaginaPublicada
         obj = PaginaPublicada.objects.filter(pk=oid).select_related('propietario__usuario').first()
-        if obj is None or (not recibido and obj.propietario.usuario_id != request.user.pk):
+        if obj is None or not obj.propietario.verificada \
+                or (not recibido and obj.propietario.usuario_id != request.user.pk):
             raise Http404
         return obj
     modelo = {'actividad': Actividad, 'invertida': ClaseInvertida, 'publicacion': Publicacion}.get(tipo)

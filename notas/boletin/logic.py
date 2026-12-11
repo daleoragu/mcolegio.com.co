@@ -1,6 +1,7 @@
 # notas/boletin/logic.py
 # Este módulo contiene la lógica de negocio para calcular los datos de los boletines.
 
+from ..anos import con_carga_del_ano
 from collections import defaultdict
 from decimal import Decimal, ROUND_HALF_UP
 
@@ -67,6 +68,7 @@ def _area_en_bajo(colegio, desempeno, nota, niveles):
     return esc.pierde(nota, niveles=niveles)
 
 @calculo_en_lote
+@con_carga_del_ano
 def get_datos_boletin_curso(colegio, curso, periodo, estudiante_especifico=None):
     """
     Calcula los datos de los boletines para un curso y periodo, incluyendo
@@ -193,6 +195,7 @@ def get_datos_boletin_curso(colegio, curso, periodo, estudiante_especifico=None)
 
                 datos_materia = {
                     'nombre': materia.nombre, 'ih': asignacion.intensidad_horaria_semanal, 'docente': asignacion.docente,
+                    'materia': materia,
                     'ser': notas_materia_periodo.filter(tipo_nota='SER').first(), 'sab': notas_materia_periodo.filter(tipo_nota='SABER').first(),
                     'hac': notas_materia_periodo.filter(tipo_nota='HACER').first(), 'def': definitiva_valor_periodo,
                     # Una nota por cada componente del colegio, en el orden del encabezado.
@@ -260,6 +263,7 @@ def get_datos_boletin_curso(colegio, curso, periodo, estudiante_especifico=None)
     return datos_completos_estudiantes
 
 @calculo_en_lote
+@con_carga_del_ano
 def get_datos_boletin_final(colegio, curso, ano_lectivo, estudiante_especifico=None):
     promedio_minimo = None
     try:

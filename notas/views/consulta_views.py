@@ -13,6 +13,7 @@ from django.http import HttpResponseNotFound, JsonResponse
 MESES = ['', 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto',
          'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']
 
+from ..anos import periodos_en_uso
 from ..models import Docente, AsignacionDocente, Estudiante, Asistencia, PeriodoAcademico, Curso
 from ..permisos import es_admin, es_admin_usuario
 
@@ -102,7 +103,7 @@ def consulta_asistencia_vista(request):
         'matriz_asistencia': matriz_asistencia,
         'fecha_consulta': fecha_consulta,
         # CORRECCIÓN: Filtrar periodos académicos por colegio.
-        'periodos_academicos': PeriodoAcademico.objects.filter(colegio=request.colegio).order_by('-ano_lectivo', 'orden'),
+        'periodos_academicos': periodos_en_uso(request),
     })
 
     return render(request, 'notas/docente/consulta_asistencia.html', context)

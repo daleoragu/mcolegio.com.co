@@ -97,6 +97,15 @@ def prueba():
     assert p.siguiente_estado(d['id'], j['dias'][0], fr['id']) == 'libre'
     app._dia_docente(d['id'], j['dias'][-1])
     app._dia_docente(d['id'], j['dias'][-1])
+    # Hora completa (todos los días) y semana completa: no puede ↔ libre
+    app._grupo_docente(d['id'], fid=fr['id'])
+    assert all(p.estado_celda(d['id'], x, fr['id']) == 'no_puede' for x in j['dias'])
+    app._grupo_docente(d['id'], fid=fr['id'])
+    assert all(p.estado_celda(d['id'], x, fr['id']) == 'libre' for x in j['dias'])
+    app._grupo_docente(d['id'], todo=True)
+    assert all(p.estado_celda(d['id'], x, y) == 'no_puede' for x, y in p.casillas_docente(d['id'], todo=True))
+    app._grupo_docente(d['id'], todo=True)
+    assert all(p.estado_celda(d['id'], x, y) == 'libre' for x, y in p.casillas_docente(d['id'], todo=True))
     p.docente(d['id'])['dia_libre'] = True
     app._ver_docente()
     p.docente(d['id'])['sin_excluyente'] = False
@@ -108,6 +117,28 @@ def prueba():
     jc0 = D.jornadas[D.jornada_de_curso[c0['id']]]
     ult = [f for f in D.franjas_de(jc0['id']) if not f['descanso']][-1]
     assert p.alternar_celda_curso(c0['id'], jc0['dias'][-1], ult['id'])
+    p.alternar_celda_curso(c0['id'], jc0['dias'][-1], ult['id'])
+    # Botones de la cuadrícula: «Todo», el día (columna) y la hora (fila) cambian el grupo completo
+
+    def botones(w, texto):
+        out = [w] if isinstance(w, g.tk.Button) and w.cget('text') == texto else []
+        for h in w.winfo_children():
+            out += botones(h, texto)
+        return out
+    todas_c = [(x, f['id']) for x in jc0['dias'] for f in D.franjas_de(jc0['id']) if not f['descanso']]
+    botones(app.panel_cur, 'Todo')[0].invoke()
+    assert all(p.celda_curso(c0['id'], x, y) for x, y in todas_c)
+    botones(app.panel_cur, 'Todo')[0].invoke()
+    assert not any(p.celda_curso(c0['id'], x, y) for x, y in todas_c)
+    botones(app.panel_cur, g.nucleo.DIAS[jc0['dias'][0]])[0].invoke()
+    assert all(p.celda_curso(c0['id'], jc0['dias'][0], y) for x, y in todas_c)
+    assert not any(p.celda_curso(c0['id'], x, y) for x, y in todas_c if x != jc0['dias'][0])
+    botones(app.panel_cur, g.nucleo.DIAS[jc0['dias'][0]])[0].invoke()
+    botones(app.panel_cur, ult['inicio'])[0].invoke()
+    assert all(p.celda_curso(c0['id'], x, ult['id']) for x in jc0['dias'])
+    botones(app.panel_cur, ult['inicio'])[0].invoke()
+    assert not any(p.celda_curso(c0['id'], x, y) for x, y in todas_c)
+    p.alternar_celda_curso(c0['id'], jc0['dias'][-1], ult['id'])
     # 1. Marco: horas sin clase para todo el colegio
     jm = D.jornadas[sorted(D.jornadas)[0]]
     fm = [x for x in D.franjas_de(jm['id']) if not x['descanso']][0]

@@ -1,5 +1,6 @@
 # notas/models/academicos.py
 from django.db import models
+from django.db.models import F, Q
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator, MaxValueValidator
 from decimal import Decimal
@@ -46,6 +47,11 @@ class Materia(models.Model):
     # {código: porcentaje} de cada componente del colegio. Los tres de siempre
     # también quedan en porcentaje_ser/saber/hacer (ver notas/componentes.py).
     pesos_componentes = models.JSONField(default=dict, blank=True, verbose_name="Porcentajes por componente")
+    # Preescolar: la imagen que acompaña la dimensión en el boletín «por dimensiones».
+    # Si no hay, sale un dibujo de la plataforma según el nombre (cognitiva, corporal…).
+    imagen_boletin = models.ImageField(upload_to='dimensiones_boletin/', blank=True, null=True,
+                                       verbose_name="Imagen en el boletín de preescolar",
+                                       help_text="Opcional. Sale junto a la dimensión en el boletín por dimensiones.")
 
     def __str__(self): return self.nombre
     def clean(self):
@@ -96,7 +102,21 @@ class PeriodoAcademico(models.Model):
     def clean(self):
         if self.fecha_inicio >= self.fecha_fin: raise ValidationError("La fecha de inicio debe ser anterior a la fecha de fin.")
 
+class AsignacionesDelAno(models.Manager):
+    """La carga académica del año que se está trabajando (o del año pasado que se está consultando).
+    Para recorrer todos los años: AsignacionDocente.todas. Ver notas/anos.py."""
+    def get_queryset(self):
+        from ..anos import ano_consulta
+        qs = super().get_queryset()
+        ano = ano_consulta()
+        if ano:
+            return qs.filter(ano_lectivo=ano)
+        return qs.filter(Q(ano_lectivo=F('colegio__ano_vigente')) | Q(colegio__isnull=True))
+
+
 class AsignacionDocente(models.Model):
+    objects = AsignacionesDelAno()
+    todas = models.Manager()
     colegio = models.ForeignKey(Colegio, on_delete=models.CASCADE, related_name="asignaciones_docentes", null=True)
     docente = models.ForeignKey(Docente, on_delete=models.CASCADE, verbose_name="Docente")
     materia = models.ForeignKey(Materia, on_delete=models.CASCADE, verbose_name="Materia")
@@ -112,10 +132,21 @@ class AsignacionDocente(models.Model):
     #                                  {"nombre": "Evaluaciones", "peso": 30}]}   (el componente pesa 70)
     # A qué nodo va cada columna de notas queda en PlanNotas.nodos. Ver notas/componentes.py.
     nodos = models.JSONField(default=dict, blank=True, verbose_name="Nodos de evaluación")
+    # Año lectivo de esta carga. Se pone solo al crearla (el vigente, o el que se consulta).
+    ano_lectivo = models.PositiveIntegerField(null=True, blank=True, db_index=True, verbose_name="Año lectivo")
     class Meta:
-        unique_together = ('docente', 'materia', 'curso', 'colegio')
+        unique_together = ('docente', 'materia', 'curso', 'colegio', 'ano_lectivo')
+        base_manager_name = 'todas'
         verbose_name = "Asignación Académica"; verbose_name_plural = "Asignaciones Académicas"; ordering = ['curso__nombre', 'materia__nombre']
     def __str__(self): return f"{self.docente} - {self.materia} en {self.curso}"
+
+    def save(self, *args, **kwargs):
+        if self.ano_lectivo is None:
+            from ..anos import ano_consulta, ano_vigente
+            colegio = self.colegio if self.colegio_id else None
+            self.ano_lectivo = ano_consulta() or ano_vigente(colegio)
+        super().save(*args, **kwargs)
+
     def clean(self):
         super().clean()
         if not self.usar_ponderacion_equitativa:

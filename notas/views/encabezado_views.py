@@ -16,11 +16,16 @@ from ..models import Colegio
 from ..permisos import admin_requerido
 
 LINEAS = range(1, 6)
+SWITCHES = ('mostrar_foto_estudiante_boletin', 'mostrar_firma_rector_boletin')
+# Si no llegan (un formulario viejo abierto en otra pestaña), se quedan como estaban.
+OPCIONALES = ('formato_boletin_preescolar', 'marca_agua_opacidad', 'marca_agua_tamano')
 MAX_LOGO = 2 * 1024 * 1024
 
 
 def _campos():
-    campos = ['logo_izquierdo', 'logo_derecho', 'alto_logos_pdf', 'encabezado_pdf_sin_bordes']
+    campos = ['logo_izquierdo', 'logo_derecho', 'alto_logos_pdf', 'encabezado_pdf_sin_bordes',
+              'marca_agua', 'marca_agua_imagen', 'marca_agua_opacidad', 'marca_agua_tamano',
+              'formato_boletin_preescolar', 'mostrar_foto_estudiante_boletin', 'mostrar_firma_rector_boletin']
     for k in LINEAS:
         campos += [f'linea_encabezado_{k}', f'linea_encabezado_{k}_fuente', f'linea_encabezado_{k}_tamano',
                    f'linea_encabezado_{k}_negrilla', f'linea_encabezado_{k}_cursiva', f'linea_encabezado_{k}_subrayado']
@@ -34,14 +39,22 @@ class EncabezadoForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        for nombre in OPCIONALES:
+            self.fields[nombre].required = False
         for nombre, campo in self.fields.items():
             w = campo.widget
-            if isinstance(w, forms.CheckboxInput):
+            if nombre in SWITCHES:
+                w.attrs['class'] = 'form-check-input'
+            elif isinstance(w, forms.CheckboxInput):
                 w.attrs['class'] = 'btn-check'
             elif isinstance(w, forms.Select):
                 w.attrs['class'] = 'form-select form-select-sm'
             elif isinstance(w, forms.ClearableFileInput):
                 w.attrs.update({'class': 'form-control form-control-sm', 'accept': 'image/png,image/jpeg,image/webp'})
+            elif nombre == 'marca_agua_opacidad':
+                w.attrs.update({'class': 'form-range', 'type': 'range', 'min': 4, 'max': 40, 'step': 1})
+            elif nombre == 'marca_agua_tamano':
+                w.attrs.update({'class': 'form-range', 'type': 'range', 'min': 20, 'max': 100, 'step': 5})
             elif nombre.endswith('_tamano') or nombre == 'alto_logos_pdf':
                 w.attrs.update({'class': 'form-control form-control-sm', 'min': 5, 'max': 28 if nombre != 'alto_logos_pdf' else 160})
             else:
@@ -59,7 +72,21 @@ class EncabezadoForm(forms.ModelForm):
         alto = datos.get('alto_logos_pdf')
         if alto is not None and not 20 <= alto <= 160:
             self.add_error('alto_logos_pdf', 'Entre 20 y 160.')
-        for logo in ('logo_izquierdo', 'logo_derecho'):
+        for nombre in OPCIONALES:
+            if datos.get(nombre) in (None, ''):
+                datos[nombre] = getattr(self.instance, nombre)
+        op = datos.get('marca_agua_opacidad')
+        if op is not None and not 4 <= op <= 40:
+            self.add_error('marca_agua_opacidad', 'Entre 4 y 40.')
+        tam = datos.get('marca_agua_tamano')
+        if tam is not None and not 20 <= tam <= 100:
+            self.add_error('marca_agua_tamano', 'Entre 20 y 100.')
+        if datos.get('marca_agua') == 'IMAGEN' and not (datos.get('marca_agua_imagen') or self.instance.marca_agua_imagen):
+            self.add_error('marca_agua_imagen', 'Suba la imagen de la marca de agua o escoja el escudo.')
+        if datos.get('marca_agua') == 'ESCUDO' and not (self.instance.escudo or self.instance.logo_izquierdo
+                                                         or datos.get('logo_izquierdo')):
+            self.add_error('marca_agua', 'El colegio no tiene escudo cargado: suba el logo izquierdo o use «Otra imagen».')
+        for logo in ('logo_izquierdo', 'logo_derecho', 'marca_agua_imagen'):
             f = self.files.get(logo)
             if f is not None and f.size > MAX_LOGO:
                 self.add_error(logo, 'La imagen pesa más de 2 MB; redúzcala.')
@@ -74,7 +101,7 @@ def encabezado_documentos(request):
     form = EncabezadoForm(request.POST or None, request.FILES or None, instance=colegio)
     if request.method == 'POST':
         if form.is_valid():
-            form.save()
+            colegio = form.save()      # en qué documentos sale la marca se escoge en «Documentos»
             messages.success(request, 'Encabezado guardado. Ya sale así en boletines, actas, planillas y certificados.')
             if request.POST.get('siguiente') == 'pdf':
                 return redirect('notas:encabezado_prueba')
@@ -84,8 +111,13 @@ def encabezado_documentos(request):
               'tamano': form[f'linea_encabezado_{k}_tamano'], 'negrilla': form[f'linea_encabezado_{k}_negrilla'],
               'cursiva': form[f'linea_encabezado_{k}_cursiva'], 'subrayado': form[f'linea_encabezado_{k}_subrayado']}
              for k in LINEAS]
+    from ..models.perfiles import MARCA_AGUA_DOCUMENTOS
+    elegida = colegio.marca_agua_elegida
+    docs_marca = [{'clave': c, 'etiqueta': e, 'activo': elegida[c]} for c, e, _ in MARCA_AGUA_DOCUMENTOS]
     return render(request, 'notas/admin_tools/encabezado_documentos.html', {
-        'form': form, 'filas': filas, 'colegio': colegio, 'page_title': 'Encabezado de documentos'})
+        'form': form, 'filas': filas, 'colegio': colegio, 'docs_marca': docs_marca,
+        'docs_con_marca': any(elegida.values()),
+        'page_title': 'Encabezado de documentos'})
 
 
 @admin_requerido

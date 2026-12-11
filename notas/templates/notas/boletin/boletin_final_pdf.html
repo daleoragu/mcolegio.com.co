@@ -54,6 +54,7 @@
     </style>
 </head>
 <body>
+{% if colegio.marca_agua_boletin|get_item:curso.nivel %}{% include "notas/fragmentos/marca_agua_pdf.html" %}{% endif %}
 {% for boletin in boletines %}
     <div class="boletin">
         <header class="encabezado">
@@ -219,7 +220,7 @@
                         </div>
                         <div class="linea-firma" style="width: 40%;"></div>
                         <p style="margin: 0; text-transform: uppercase;">{{ director_nombre }}</p>
-                        <p style="margin: 0;"><strong>{% if colegio.firma_director.boletin %}Rector(a) y Director(a) de Grupo{% else %}Rector(a){% endif %}</strong></p>
+                        <p style="margin: 0;"><strong>{% if colegio.firma_director.boletin %}{{ colegio.cargo_rector }} y Director(a) de Grupo{% else %}{{ colegio.cargo_rector }}{% endif %}</strong></p>
                     </td>
                 {% else %}
                     {% if colegio.firma_director.boletin %}
@@ -240,7 +241,7 @@
                         </div>
                         <div class="linea-firma"></div>
                         <p style="margin: 0; text-transform: uppercase;">{{ rector_nombre|default_if_none:"NOMBRE DEL RECTOR(A)" }}</p>
-                        <p style="margin: 0;"><strong>Rector(a)</strong></p>
+                        <p style="margin: 0;"><strong>{{ colegio.cargo_rector }}</strong></p>
                     </td>
                     {% endif %}
                 {% endif %}

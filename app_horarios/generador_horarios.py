@@ -914,12 +914,10 @@ class App(tk.Tk):
                      bg=CARD, fg='#92400e', wraplength=360, justify='left').pack(anchor='w')
         jid = D.jornada_de_curso.get(a['curso'])
 
-        def siguiente(d, f):
-            nuevo = self.p.siguiente_estado_asig(a['id'], d, f)
-            self._refrescar_fila_asig(a['id'])
-            return nuevo
         self._rejilla(panel, [D.jornadas[jid]] if jid in D.jornadas else [],
-                      lambda d, f: self.p.estado_celda_asig(a['id'], d, f), siguiente, COLOR_AREA, TEXTO_AREA)
+                      lambda d, f: self.p.estado_celda_asig(a['id'], d, f),
+                      lambda d, f: self.p.siguiente_estado_asig(a['id'], d, f), COLOR_AREA, TEXTO_AREA,
+                      refrescar=lambda: self._refrescar_fila_asig(a['id']))
         hermanos = [b for b in D.asignaciones.values() if b['materia'] == a['materia'] and b['id'] != a['id']
                     and D.cursos.get(b['curso'], {}).get('grado') == D.cursos.get(a['curso'], {}).get('grado')
                     and D.jornada_de_curso.get(b['curso']) == jid]
@@ -1022,24 +1020,62 @@ class App(tk.Tk):
             tk.Label(t, text=titulo, bg=CARD, fg=TINTA, font=('Segoe UI', 11, 'bold')).pack(anchor='w', pady=(0, 6))
         return t
 
-    def _rejilla(self, padre, jornadas, estado, siguiente, colores, textos, ancho=10):
-        """Cuadrícula días × horas de cada jornada. estado(dia, fid) -> clave; siguiente(dia, fid) -> nueva clave."""
+    def _rejilla(self, padre, jornadas, estado, siguiente, colores, textos, ancho=10, refrescar=None):
+        """Cuadrícula días × horas de cada jornada. estado(dia, fid) -> clave; siguiente(dia, fid) -> nueva clave.
+        El nombre de cada día y la hora de cada fila son botones que cambian el día o la hora completa, y el botón
+        «Todo» de la esquina cambia toda la cuadrícula: si ya estaba todo bloqueado lo deja libre y si no, lo
+        bloquea. refrescar() se llama una sola vez al final de un cambio en grupo (así no se redibuja la lista
+        por cada casilla)."""
         D = self.p.datos
+        bloqueo = 'no_puede' if 'no_puede' in colores else [k for k in colores if k != 'libre'][0]
+        celdas = {}     # (dia, fid) -> etiqueta
+
+        def en_grupo(claves):
+            claves = [k for k in claves if k in celdas]
+            if not claves:
+                return
+            meta = 'libre' if all(estado(*k) == bloqueo for k in claves) else bloqueo
+            for k in claves:
+                for _ in range(len(colores) + 1):
+                    if estado(*k) == meta:
+                        break
+                    siguiente(*k)
+                est = estado(*k)
+                celdas[k].configure(bg=colores[est], text=textos[est])
+            if refrescar:
+                refrescar()
+        fondo = padre.cget('bg')
         for j in jornadas:
             if len(jornadas) > 1:
-                tk.Label(padre, text=j['nombre'], bg=padre.cget('bg'), font=('Segoe UI', 10, 'bold')).pack(
+                tk.Label(padre, text=j['nombre'], bg=fondo, font=('Segoe UI', 10, 'bold')).pack(
                     anchor='w', pady=(6, 2))
-            g = tk.Frame(padre, bg=padre.cget('bg'))
+            g = tk.Frame(padre, bg=fondo)
             g.pack(anchor='w')
+            franjas = [fr for fr in D.franjas_de(j['id']) if not fr['descanso']]
+            todas = [(dia, fr['id']) for dia in j['dias'] for fr in franjas]
+            b = tk.Button(g, text='Todo', width=6, relief='groove', bg=fondo, fg=TINTA, cursor='hand2',
+                          font=('Segoe UI', 8, 'bold'), command=lambda t=todas: en_grupo(t))
+            b.grid(row=0, column=0, padx=(0, 4), pady=(0, 2), sticky='ew')
+            self._ayuda_flotante(b, f'Cambiar toda la cuadrícula: «{textos[bloqueo] or bloqueo}» ↔ libre')
             for col, dia in enumerate(j['dias'], start=1):
-                tk.Label(g, text=nucleo.DIAS[dia], width=ancho + 1, bg=padre.cget('bg'), fg=TINTA,
-                         font=('Segoe UI', 9, 'bold')).grid(row=0, column=col)
+                b = tk.Button(g, text=nucleo.DIAS[dia], width=ancho, relief='groove', bg=fondo, fg=TINTA,
+                              cursor='hand2', font=('Segoe UI', 9, 'bold'),
+                              command=lambda dia=dia, frs=franjas: en_grupo([(dia, x['id']) for x in frs]))
+                b.grid(row=0, column=col, padx=1, pady=(0, 2), sticky='ew')
+                self._ayuda_flotante(b, 'Cambiar el día completo')
             for fila, fr in enumerate(D.franjas_de(j['id']), start=1):
-                tk.Label(g, text=fr['inicio'], width=6, anchor='e', bg=padre.cget('bg'), fg='#64748b').grid(
-                    row=fila, column=0, padx=4)
+                if fr['descanso']:
+                    tk.Label(g, text=fr['inicio'], width=6, anchor='e', bg=fondo, fg='#94a3b8').grid(
+                        row=fila, column=0, padx=4)
+                else:
+                    b = tk.Button(g, text=fr['inicio'], width=6, relief='groove', bg=fondo, fg='#475569',
+                                  cursor='hand2', font=('Segoe UI', 8),
+                                  command=lambda fid=fr['id'], ds=j['dias']: en_grupo([(d, fid) for d in ds]))
+                    b.grid(row=fila, column=0, padx=(0, 4), pady=1, sticky='ew')
+                    self._ayuda_flotante(b, 'Cambiar esta hora en todos los días')
                 for col, dia in enumerate(j['dias'], start=1):
                     if fr['descanso']:
-                        tk.Label(g, text='descanso', fg='#94a3b8', bg=padre.cget('bg'), width=ancho).grid(
+                        tk.Label(g, text='descanso', fg='#94a3b8', bg=fondo, width=ancho).grid(
                             row=fila, column=col)
                         continue
                     est = estado(dia, fr['id'])
@@ -1049,9 +1085,15 @@ class App(tk.Tk):
                     def tocar(e=None, c=c, dia=dia, fid=fr['id']):
                         nuevo = siguiente(dia, fid)
                         c.configure(bg=colores[nuevo], text=textos[nuevo])
+                        if refrescar:
+                            refrescar()
                     c.bind('<Button-1>', tocar)
                     c.tocar = tocar
                     c.grid(row=fila, column=col, padx=1, pady=1, ipady=3)
+                    celdas[(dia, fr['id'])] = c
+        if jornadas:
+            tk.Label(padre, text='Toque el día, la hora o «Todo» para cambiar el grupo completo.', bg=fondo,
+                     fg='#64748b', font=('Segoe UI', 8)).pack(anchor='w', pady=(2, 0))
 
     def _combo_salon(self, padre, actual, guardar, ancho=34):
         """Lista para escoger un salón propio: ninguno, un salón o cualquiera de una agrupación."""
@@ -1220,8 +1262,8 @@ class App(tk.Tk):
                  bg=CARD, fg=TINTA,
                  font=('Segoe UI', 10, 'bold')).pack(anchor='w', pady=(10, 4))
         self._rejilla(panel, self.p.jornadas_de_materia(mid), lambda d, f: self.p.estado_celda_materia(mid, d, f),
-                      lambda d, f: (self.p.siguiente_estado_materia(mid, d, f), self._llenar_materias())[0],
-                      COLOR_AREA, TEXTO_AREA)
+                      lambda d, f: self.p.siguiente_estado_materia(mid, d, f),
+                      COLOR_AREA, TEXTO_AREA, refrescar=self._llenar_materias)
 
     def _ver_area_sel(self):
         sel = self.lb_areas.curselection()
@@ -1561,7 +1603,8 @@ class App(tk.Tk):
                   f' · {", ".join(sedes)}', style='Ayuda.TLabel').pack(anchor='w')
         ttk.Label(self.panel_doc, text='Toque una casilla: verde = puede, rojo = no puede, amarillo = mejor no, '
                                        'naranja = mejor no (fuerte), azul = hora preferida (el generador procura '
-                                       'ponerle clase ahí). Toque el día para cambiar el día completo.',
+                                       'ponerle clase ahí). Toque el día, la hora o «Todo» para cambiar el día, la hora o la semana '
+                                       'completa (no puede ↔ puede).',
                   style='Ayuda.TLabel').pack(anchor='w', pady=(4, 6))
         r = self.p.docente(d['id'])
         if r.get('nota'):
@@ -1571,12 +1614,22 @@ class App(tk.Tk):
             ttk.Label(self.panel_doc, text=j['nombre'], style='Sub.TLabel').pack(anchor='w', pady=(6, 2))
             g = tk.Frame(self.panel_doc)
             g.pack(anchor='w')
+            b = tk.Button(g, text='Todo', width=7, relief='groove', font=('Segoe UI', 8, 'bold'),
+                          command=lambda: self._grupo_docente(d['id'], todo=True))
+            b.grid(row=0, column=0, padx=(0, 4))
+            self._ayuda_flotante(b, 'Cambiar toda la semana: no puede ↔ puede')
             for c, dia in enumerate(j['dias'], start=1):
                 tk.Button(g, text=nucleo.DIAS[dia], width=11, relief='groove',
                           command=lambda dia=dia: self._dia_docente(d['id'], dia)).grid(row=0, column=c, padx=1)
             fila = 1
             for fr in self.p.datos.franjas_de(j['id']):
-                tk.Label(g, text=fr['inicio'], width=7, anchor='e').grid(row=fila, column=0, padx=4)
+                if fr['descanso']:
+                    tk.Label(g, text=fr['inicio'], width=7, anchor='e').grid(row=fila, column=0, padx=4)
+                else:
+                    b = tk.Button(g, text=fr['inicio'], width=7, relief='groove',
+                                  command=lambda fid=fr['id']: self._grupo_docente(d['id'], fid=fid))
+                    b.grid(row=fila, column=0, padx=(0, 4), pady=1)
+                    self._ayuda_flotante(b, 'Cambiar esta hora en todos los días: no puede ↔ puede')
                 for c, dia in enumerate(j['dias'], start=1):
                     if fr['descanso']:
                         tk.Label(g, text='descanso', fg='#999', width=11).grid(row=fila, column=c)
@@ -1681,11 +1734,10 @@ class App(tk.Tk):
         jid = D.jornada_de_curso[c['id']]
 
         def siguiente(d, f):
-            nuevo = 'no_puede' if self.p.alternar_celda_curso(c['id'], d, f) else 'libre'
-            self._llenar_cursos()
-            return nuevo
+            return 'no_puede' if self.p.alternar_celda_curso(c['id'], d, f) else 'libre'
         self._rejilla(panel, [D.jornadas[jid]], lambda d, f: 'no_puede' if self.p.celda_curso(c['id'], d, f) else 'libre',
-                      siguiente, {'libre': BLOQ_LIBRE, 'no_puede': BLOQ_NO}, {'libre': 'Clase', 'no_puede': 'Sin clase'})
+                      siguiente, {'libre': BLOQ_LIBRE, 'no_puede': BLOQ_NO}, {'libre': 'Clase', 'no_puede': 'Sin clase'},
+                      refrescar=self._llenar_cursos)
 
     def _ver_area(self, area, panel=None):
         D = self.p.datos
@@ -1698,12 +1750,9 @@ class App(tk.Tk):
                              'amarillo = mejor no, azul = preferible (el generador procura ponerlas ahí). Vale para todos los cursos y docentes del área.', bg=CARD,
                  fg='#475569', wraplength=560, justify='left').pack(anchor='w', pady=(4, 6))
 
-        def siguiente(d, f):
-            nuevo = self.p.siguiente_estado_area(area, d, f)
-            self._llenar_areas()
-            return nuevo
         self._rejilla(panel, self.p.jornadas_de_area(area), lambda d, f: self.p.estado_celda_area(area, d, f),
-                      siguiente, COLOR_AREA, TEXTO_AREA)
+                      lambda d, f: self.p.siguiente_estado_area(area, d, f), COLOR_AREA, TEXTO_AREA,
+                      refrescar=self._llenar_areas)
     def _celda_area(self, area, dia, fid, boton):
         est = self.p.siguiente_estado_area(area, dia, fid)
         boton.configure(bg=COLOR_AREA[est], text=TEXTO_AREA[est])
@@ -1717,10 +1766,17 @@ class App(tk.Tk):
         boton.configure(bg=COLOR_ESTADO[est], text=TEXTO_ESTADO[est])
 
     def _dia_docente(self, did, dia):
-        estados = [self.p.estado_celda(did, dia, f['id']) for j in self.p.jornadas_de_docente(did) if dia in j['dias']
-                   for f in j['franjas'] if not f['descanso']]
-        nuevo = 'libre' if estados and all(e == 'no_puede' for e in estados) else 'no_puede'
-        self.p.marcar_dia(did, dia, nuevo)
+        self._grupo_docente(did, dia=dia)
+
+    def _grupo_docente(self, did, dia=None, fid=None, todo=False):
+        """Cambia de una vez un día, una hora (en todos los días) o la semana completa del docente: si todas esas
+        casillas ya estaban en «no puede» quedan libres; si no, todas quedan en «no puede»."""
+        claves = self.p.casillas_docente(did, dia=dia, fid=fid, todo=todo)
+        if not claves:
+            return
+        nuevo = 'libre' if all(self.p.estado_celda(did, x, y) == 'no_puede' for x, y in claves) else 'no_puede'
+        for x, y in claves:
+            self.p.poner_celda(did, x, y, nuevo)
         self._ver_docente()
 
     # --- 4. Reuniones y grupos -----------------------------------------------
@@ -2370,10 +2426,10 @@ class App(tk.Tk):
                 act['fijas'].remove(k)
             else:
                 act['fijas'].append(k)
-            self._llenar_tareas()
             return estado(d, f)
         self._rejilla(cuerpo, [D.jornadas[j] for j in jornadas], estado, siguiente,
-                      {'libre': BLOQ_LIBRE, 'fija': '#60a5fa'}, {'libre': '', 'fija': 'Actividad'})
+                      {'libre': BLOQ_LIBRE, 'fija': '#60a5fa'}, {'libre': '', 'fija': 'Actividad'},
+                      refrescar=self._llenar_tareas)
         ttk.Button(cuerpo, text='Listo', command=v.destroy).pack(anchor='e', pady=(10, 0))
 
     def _quitar_actividad(self):

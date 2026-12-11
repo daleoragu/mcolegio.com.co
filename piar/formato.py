@@ -249,7 +249,7 @@ def firmantes(piar, f, doc='piar', quienes=None, otros=None):
             d = est.curso.director_grado if est.curso_id and est.curso.director_grado_id else None
             salida.append({'nombre': d.user.get_full_name() if d else '', 'cargo': 'Director(a) de grupo'})
         elif clave == 'rector':
-            salida.append({'nombre': piar.colegio.nombre_rector or '', 'cargo': 'Rector(a)'})
+            salida.append({'nombre': piar.colegio.nombre_rector or '', 'cargo': piar.colegio.cargo_rector})
         elif clave == 'acudiente':
             nombre = (getattr(ficha, 'nombre_acudiente', '') or getattr(ficha, 'nombre_madre', '') or '') if ficha else ''
             salida.append({'nombre': nombre, 'cargo': 'Acudiente / familia'})

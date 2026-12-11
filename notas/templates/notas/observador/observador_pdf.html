@@ -125,6 +125,7 @@
     </style>
 </head>
 <body>
+{% if colegio.marca_agua_para.observador %}{% include "notas/fragmentos/marca_agua_pdf.html" %}{% endif %}
     <div class="header-wrapper">
          <header class="encabezado">
              {% include "notas/fragmentos/encabezado_pdf.html" %}

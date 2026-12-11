@@ -38,6 +38,8 @@ from .views import (
     componentes_views,
     importar_views,
     encabezado_views,
+    documentos_views,
+    anos_views,
     carnet_views,
     certificados_views,
     import_export_planillas_views,
@@ -87,6 +89,8 @@ urlpatterns = [
     path('admin/gestion-estudiantes/crear/', gestion_estudiantes_views.crear_estudiante_vista, name='crear_estudiante'),
     path('admin/gestion-estudiantes/editar/<int:estudiante_id>/', gestion_estudiantes_views.editar_estudiante_vista, name='editar_estudiante'),
     path('admin/gestion-estudiantes/eliminar/<int:estudiante_id>/', gestion_estudiantes_views.eliminar_estudiante_vista, name='eliminar_estudiante'),
+    path('admin/gestion-estudiantes/retirar/<int:estudiante_id>/', gestion_estudiantes_views.retirar_estudiante_vista, name='retirar_estudiante'),
+    path('admin/gestion-estudiantes/reintegrar/<int:estudiante_id>/', gestion_estudiantes_views.reintegrar_estudiante_vista, name='reintegrar_estudiante'),
     
     # --- Herramientas de Administración ---
     path('admin/panel-control-periodos/', admin_tools_views.panel_control_periodos_vista, name='panel_control_periodos'),
@@ -94,6 +98,9 @@ urlpatterns = [
     path('admin/configuracion-calificaciones/', admin_tools_views.configuracion_calificaciones_vista, name='configuracion_calificaciones'),
     path('admin/componentes-evaluacion/', componentes_views.componentes_evaluacion, name='componentes_evaluacion'),
     path('admin/encabezado-documentos/', encabezado_views.encabezado_documentos, name='encabezado_documentos'),
+    path('admin/documentos/', documentos_views.documentos_colegio, name='documentos_colegio'),
+    path('admin/anos-lectivos/', anos_views.anos_lectivos, name='anos_lectivos'),
+    path('ano-lectivo/cambiar/', anos_views.cambiar_ano, name='cambiar_ano'),
     path('admin/encabezado-documentos/prueba.pdf', encabezado_views.encabezado_prueba, name='encabezado_prueba'),
     path('admin/configuracion-escala/', admin_tools_views.configuracion_escala_valoracion_vista, name='configuracion_escala_valoracion'),
     path('admin/escalas-especiales/', escalas_views.escalas_especiales, name='escalas_especiales'),
@@ -274,6 +281,7 @@ urlpatterns = [
     path('c/<str:codigo>/salir/', carnet_views.carnet_salir, name='carnet_salir'),
     path('herramientas/pines-carnet/', carnet_views.pines_carnet, name='pines_carnet'),
     path('herramientas/imprimir-carnets/', carnet_views.impresion_masiva_carnets, name='impresion_masiva_carnets'),
+    path('herramientas/carnets/diseno/', carnet_views.diseno_carnets, name='diseno_carnets'),
     path('herramientas/certificados/', certificados_views.selector_certificados_vista, name='selector_certificados'),
     path('herramientas/certificados/generar/<int:estudiante_id>/', certificados_views.generar_certificado_estudio_pdf, name='generar_certificado_estudio'),
 

@@ -1,0 +1,21 @@
+{% comment %}Reverso del carné (el mismo para todos). Variables: conf, colegio, rid (id del elemento).{% endcomment %}
+<div {% if rid %}id="{{ rid }}"{% endif %} class="carnet reverso d-{{ conf.diseno|lower }}">
+    <div class="carnet-header">
+        {% if colegio.escudo %}<img src="{{ colegio.escudo.url }}" alt="">{% elif colegio.logo_izquierdo %}<img src="{{ colegio.logo_izquierdo.url }}" alt="">{% endif %}
+        <h3>{{ colegio.nombre }}</h3>
+    </div>
+    <div class="carnet-body">
+        {% if conf.texto_reverso %}<p class="carnet-reverso-texto">{{ conf.texto_reverso|linebreaksbr }}</p>{% endif %}
+        {% if conf.reverso_firma %}
+        <div class="carnet-firma">
+            {% if colegio.firma_rector %}<img src="{{ colegio.firma_rector.url }}" alt="">{% endif %}
+            <div class="linea"></div>
+            {% if colegio.nombre_rector %}<b>{{ colegio.nombre_rector }}</b><br>{% endif %}{{ colegio.cargo_rector }}
+        </div>
+        {% endif %}
+        {% if conf.reverso_contacto %}{% if colegio.direccion or colegio.telefono %}
+        <p class="carnet-contacto">{{ colegio.direccion }}{% if colegio.direccion and colegio.telefono %} · {% endif %}{% if colegio.telefono %}Tel. {{ colegio.telefono }}{% endif %}{% if colegio.ciudad %}<br>{{ colegio.ciudad }}{% endif %}</p>
+        {% endif %}{% endif %}
+    </div>
+    <div class="carnet-footer">{% if colegio.dane %}DANE {{ colegio.dane }}{% else %}&nbsp;{% endif %}</div>
+</div>

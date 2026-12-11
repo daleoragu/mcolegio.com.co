@@ -395,7 +395,7 @@ def crear_materia_vista(request, area_id=None):
         return HttpResponseNotFound("<h1>Colegio no configurado</h1>")
 
     if request.method == 'POST':
-        form = MateriaForm(request.POST, colegio=request.colegio)
+        form = MateriaForm(request.POST, request.FILES, colegio=request.colegio)
         if form.is_valid():
             materia = form.save(commit=False)
             materia.colegio = request.colegio
@@ -431,7 +431,7 @@ def editar_materia_vista(request, materia_id):
     materia = get_object_or_404(Materia, id=materia_id, colegio=request.colegio)
 
     if request.method == 'POST':
-        form = MateriaForm(request.POST, instance=materia, colegio=request.colegio)
+        form = MateriaForm(request.POST, request.FILES, instance=materia, colegio=request.colegio)
         if form.is_valid():
             form.save()
             area_seleccionada = form.cleaned_data.get('area')

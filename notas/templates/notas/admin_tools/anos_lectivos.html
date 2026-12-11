@@ -1,0 +1,67 @@
+{% extends 'notas/base.html' %}
+{% block title %}Años lectivos{% endblock %}
+{% block page_title %}Años lectivos{% endblock %}
+{% block content %}
+<style>
+    .al-card { background:#fff; border:1px solid #e3e6ec; border-radius:12px; padding:16px 18px; margin-bottom:14px; }
+    .al-card h5 { font-weight:700; font-size:1rem; margin-bottom:10px; }
+    .al-num { font-size:1.4rem; font-weight:700; line-height:1; }
+</style>
+
+<p class="text-muted">Cada año guarda su propia carga académica, sus periodos, indicadores y notas. El menú de años
+(arriba, junto a las notificaciones) deja ir a un año pasado a consultar; los años pasados no se pueden cambiar.</p>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="al-card h-100">
+            <h5><i class="fas fa-list me-2 text-primary"></i>Años del colegio</h5>
+            <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+                <thead><tr><th>Año</th><th class="text-center">Periodos</th><th class="text-center">Carga</th><th class="text-center">Notas</th><th></th></tr></thead>
+                <tbody>
+                {% for f in filas %}
+                <tr>
+                    <td class="fw-semibold">{{ f.ano }}{% if f.vigente %} <span class="badge bg-success">vigente</span>{% endif %}</td>
+                    <td class="text-center">{{ f.periodos }}</td><td class="text-center">{{ f.carga }}</td><td class="text-center">{{ f.notas }}</td>
+                    <td class="text-end">{% if not f.vigente %}
+                        <form method="post" action="{% url 'notas:cambiar_ano' %}">{% csrf_token %}<input type="hidden" name="ano" value="{{ f.ano }}"><input type="hidden" name="volver" value="{% url 'notas:dashboard' %}">
+                            <button class="btn btn-outline-secondary btn-sm">Consultar</button></form>{% endif %}</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="al-card">
+            <h5><i class="fas fa-calendar-plus me-2 text-primary"></i>Abrir el año {{ resumen.nuevo }}</h5>
+            <p class="small">Se crea {{ resumen.nuevo }} con lo que escoja de {{ resumen.ano }} como base (después se ajusta lo que cambie).
+               {{ resumen.ano }} queda guardado tal cual, para consultar. Hágalo cuando termine {{ resumen.ano }}: después de la promoción
+               o antes, como prefiera (la promoción de {{ resumen.ano }} se sigue pudiendo hacer).</p>
+            <form method="post">{% csrf_token %}<input type="hidden" name="accion" value="abrir">
+                <div class="form-check"><input class="form-check-input" type="checkbox" name="periodos" id="al-per" checked>
+                    <label class="form-check-label" for="al-per">Periodos ({{ resumen.periodos }}): mismos nombres y porcentajes, fechas corridas un año</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" name="carga" id="al-carga" checked>
+                    <label class="form-check-label" for="al-carga">Carga académica ({{ resumen.carga }} asignaciones): docente, materia, curso, intensidad y porcentajes</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" name="indicadores" id="al-ind" checked>
+                    <label class="form-check-label" for="al-ind">Indicadores de logro ({{ resumen.indicadores }}), en el mismo curso y periodo</label></div>
+                {% if resumen.periodos_nuevo %}<p class="small text-muted mt-2 mb-0">Ya hay {{ resumen.periodos_nuevo }} periodo(s) de {{ resumen.nuevo }}: se conservan y solo se crean los que falten.</p>{% endif %}
+                <label class="form-label small mt-3 mb-1" for="al-conf">Para confirmar escriba <strong>{{ resumen.nuevo }}</strong></label>
+                <div class="d-flex gap-2">
+                    <input type="text" inputmode="numeric" class="form-control form-control-sm" style="max-width:110px" name="confirmar" id="al-conf" autocomplete="off" required>
+                    <button class="btn btn-primary btn-sm"><i class="fas fa-calendar-plus me-1"></i>Abrir {{ resumen.nuevo }}</button>
+                </div>
+            </form>
+        </div>
+        <div class="al-card">
+            <h5><i class="fas fa-undo me-2 text-secondary"></i>Deshacer la apertura de {{ resumen.ano }}</h5>
+            {% if puede_deshacer %}
+            <p class="small mb-2">En {{ resumen.ano }} todavía no hay notas ni asistencia: se puede borrar lo que se copió y volver a {{ resumen.ano|add:"-1" }}.</p>
+            <form method="post" onsubmit="return confirm('¿Deshacer la apertura de {{ resumen.ano }}? Se borran sus periodos, su carga académica y sus indicadores, y el año vigente vuelve a ser {{ resumen.ano|add:"-1" }}.');">{% csrf_token %}
+                <input type="hidden" name="accion" value="deshacer"><button class="btn btn-outline-danger btn-sm">Deshacer</button></form>
+            {% else %}<p class="small text-muted mb-0">No disponible. {{ motivo_deshacer }}</p>{% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
