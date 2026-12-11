@@ -108,7 +108,7 @@
         <td>
             {% if colegio.mostrar_firma_rector_boletin and colegio.firma_rector %}<img src="{{ colegio.firma_rector.url }}" alt="">{% endif %}
             <div class="linea"></div>
-            {% if colegio.nombre_rector %}<strong>{{ colegio.nombre_rector|upper }}</strong><br>{% endif %}Rector(a)
+            {% if colegio.nombre_rector %}<strong>{{ colegio.nombre_rector|upper }}</strong><br>{% endif %}{{ colegio.cargo_rector }}
         </td>
         {% endif %}
         {% if colegio.firma_director.preescolar %}

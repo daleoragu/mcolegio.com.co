@@ -76,6 +76,15 @@ def documentos_colegio(request):
     colegio = getattr(request, 'colegio', None)
     if colegio is None:
         return HttpResponseNotFound('<h1>Colegio no configurado</h1>')
+    if request.method == 'POST' and request.POST.get('accion') == 'rectoria':
+        from django.utils.html import strip_tags
+        nombre = ' '.join(strip_tags(request.POST.get('nombre_rector') or '').split())[:255]
+        trato = request.POST.get('trato_rector') or ''
+        colegio.nombre_rector = nombre or None
+        colegio.trato_rector = trato if trato in dict(colegio.TRATOS_RECTOR) else ''
+        colegio.save(update_fields=['nombre_rector', 'trato_rector'])
+        messages.success(request, f'Rectoría guardada: en los documentos sale «{colegio.cargo_rector}».')
+        return redirect('notas:documentos_colegio')
     if request.method == 'POST':
         # Solo se tocan las claves que se muestran (un módulo apagado conserva lo que tenía).
         visibles = {d['marca'] for d in _documentos(colegio) if d['marca']}

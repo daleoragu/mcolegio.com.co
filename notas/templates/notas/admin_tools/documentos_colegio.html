@@ -54,6 +54,20 @@
     </div>
 </div>
 
+<div class="doc-card mt-3">
+    <h5><i class="fas fa-user-tie me-2 text-primary"></i>Rectoría</h5>
+    <form method="post" class="row g-2 align-items-end">{% csrf_token %}<input type="hidden" name="accion" value="rectoria">
+        <div class="col-md-6"><label class="form-label small mb-1" for="nombre_rector">Nombre del rector(a)</label>
+            <input type="text" class="form-control form-control-sm" name="nombre_rector" id="nombre_rector" maxlength="255" value="{{ colegio.nombre_rector|default:'' }}"></div>
+        <div class="col-md-4"><label class="form-label small mb-1" for="trato_rector">El cargo se escribe</label>
+            <select class="form-select form-select-sm" name="trato_rector" id="trato_rector">
+                {% for v, t in colegio.TRATOS_RECTOR %}<option value="{{ v }}" {% if v == colegio.trato_rector %}selected{% endif %}>{{ t }}</option>{% endfor %}
+            </select></div>
+        <div class="col-md-2"><button class="btn btn-outline-primary btn-sm w-100">Guardar</button></div>
+        <div class="col-12 small text-muted">En certificados sale «{{ colegio.suscrito_rector }}»; en boletines, carnés y PIAR, «{{ colegio.cargo_rector }}».</div>
+    </form>
+</div>
+
 <form method="post" class="mt-3">{% csrf_token %}
 <div class="doc-card">
     <h5><i class="fas fa-file-alt me-2 text-primary"></i>Documento por documento</h5>

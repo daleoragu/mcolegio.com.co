@@ -259,3 +259,54 @@ class DocumentosDelColegio(ColegioDePrueba):
                           'notas/boletin/boletin_prescolar_final_pdf.html'):
             get_template(plantilla)
         self.assertIn('marca_agua_pdf', open(get_template('certificados/libro_pdf.html').origin.name).read())
+
+
+class RectorORectora(ColegioDePrueba):
+
+    def test_el_certificado_dice_rectora(self):
+        from certificados.logica import emitir
+        from certificados.models import ConfiguracionCertificados
+        self.a.trato_rector = 'F'
+        self.a.save()
+        conf = ConfiguracionCertificados.de(self.a)
+        conf.firma_nombre = 'Marta Gómez'
+        conf.save()
+        cert = emitir(self.estudiantes[0], 'ESTUDIO')
+        self.assertEqual(cert.contenido['firma_cargo'], 'Rectora')
+        self.assertEqual(cert.contenido['suscrito'], 'La suscrita rectora')
+        contexto = {'cert': cert, 'c': cert.contenido, 'colegio': self.a, 'qr': '', 'url_verificar': ''}
+        html = render_to_string('certificados/pdf_estudio.html', contexto)
+        self.assertIn('La suscrita rectora de', html)
+        self.assertNotIn('suscrito(a)', html)
+
+    def test_sin_especificar_y_otro_cargo(self):
+        from certificados.logica import cargo_y_suscrito
+        from certificados.models import ConfiguracionCertificados
+        conf = ConfiguracionCertificados.de(self.a)
+        self.assertEqual(cargo_y_suscrito(conf, self.a), ('Rector(a)', 'El(la) suscrito(a) rector(a)'))
+        self.a.trato_rector = 'M'
+        self.assertEqual(cargo_y_suscrito(conf, self.a), ('Rector', 'El suscrito rector'))
+        conf.firma_cargo = 'Secretaria académica'
+        self.assertEqual(cargo_y_suscrito(conf, self.a)[0], 'Secretaria académica')
+
+    def test_se_guarda_desde_documentos(self):
+        r = self.cliente(self.rectora).post(reverse('notas:documentos_colegio'),
+                                            {'accion': 'rectoria', 'nombre_rector': 'Marta Gómez', 'trato_rector': 'F'})
+        self.assertEqual(r.status_code, 302)
+        self.a.refresh_from_db()
+        self.assertEqual((self.a.nombre_rector, self.a.cargo_rector), ('Marta Gómez', 'Rectora'))
+
+    def test_se_guarda_desde_certificados(self):
+        c = self.cliente(self.rectora)
+        r = c.get('/certificados/configuracion/')
+        self.assertContains(r, 'name="trato_rector"')
+        from certificados.models import ConfiguracionCertificados
+        form = r.context['form']
+        datos = {k: v for k, v in form.initial.items() if v is not None and not isinstance(v, bool)}
+        datos.update({k: 'on' for k, v in form.initial.items() if v is True})
+        datos['trato_rector'] = 'M'
+        r = c.post('/certificados/configuracion/', datos)
+        self.assertEqual(r.status_code, 302, r.content.decode()[:1500])
+        self.a.refresh_from_db()
+        self.assertEqual(self.a.trato_rector, 'M')
+        self.assertTrue(ConfiguracionCertificados.objects.filter(colegio=self.a).exists())

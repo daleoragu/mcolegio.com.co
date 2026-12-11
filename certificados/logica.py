@@ -196,18 +196,31 @@ def contenido_estudio(estudiante, siguiente=False):
     return {'tipo': 'ESTUDIO', 'ano': ano, 'grado': grado, **_datos_estudiante(estudiante)}
 
 
+CARGOS_RECTOR = ('', 'rector(a)', 'rector', 'rectora', 'rector (a)')
+
+
+def cargo_y_suscrito(conf, colegio):
+    """(cargo, «El suscrito …») de quien firma. Si firma rectoría, sale «Rector»/«Rectora» según el colegio;
+    si es otro cargo escrito a mano (ej.: Secretaria), se respeta tal cual."""
+    cargo = (conf.firma_cargo or '').strip()
+    if cargo.lower() in CARGOS_RECTOR:
+        return colegio.cargo_rector, colegio.suscrito_rector
+    return cargo, f'El(la) suscrito(a) {cargo}'
+
+
 def _datos_colegio(colegio):
     conf = ConfiguracionCertificados.de(colegio)
     rector = conf.firma_nombre.strip() or (colegio.admin_general.get_full_name() if colegio.admin_general_id else '')
+    cargo, suscrito = cargo_y_suscrito(conf, colegio)
     return {
         'colegio': colegio.nombre, 'resolucion': colegio.resolucion_aprobacion or '', 'dane': colegio.dane or '',
         'nit': colegio.nit or '', 'ciudad': colegio.ciudad or '', 'departamento': colegio.departamento or '',
-        'firma_nombre': rector.upper(), 'firma_cargo': conf.firma_cargo,
+        'firma_nombre': rector.upper(), 'firma_cargo': cargo, 'suscrito': suscrito,
         'firma2_nombre': conf.firma2_nombre.strip().upper(), 'firma2_cargo': conf.firma2_cargo,
         'texto_final': conf.texto_final.strip(),
         'estilo': conf.estilo_estudio,
         'quien_certifica': (conf.encabezado_certifica.strip()
-                            or f'EL(LA) SUSCRITO(A) {conf.firma_cargo} DE {colegio.nombre}').upper(),
+                            or f'{suscrito} DE {colegio.nombre}').upper(),
     }
 
 

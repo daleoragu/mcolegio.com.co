@@ -86,6 +86,10 @@ class Colegio(models.Model):
     nit = models.CharField(max_length=50, blank=True, verbose_name="NIT del Colegio")
     resolucion_aprobacion = models.CharField(max_length=255, blank=True, verbose_name="Resolución de Aprobación")
     nombre_rector = models.CharField(max_length=255, blank=True, null=True, verbose_name="Nombre Completo del Rector(a)")
+    # Cómo se nombra el cargo en los documentos: «el suscrito rector» o «la suscrita rectora».
+    TRATOS_RECTOR = [('', 'Rector(a) (sin especificar)'), ('M', 'Rector'), ('F', 'Rectora')]
+    trato_rector = models.CharField(max_length=1, choices=TRATOS_RECTOR, blank=True, default='',
+                                    verbose_name='El cargo se escribe')
     direccion = models.CharField(max_length=255, blank=True, verbose_name="Dirección Física")
     ciudad = models.CharField(max_length=100, blank=True, null=True, verbose_name="Ciudad")
     departamento = models.CharField(max_length=100, blank=True, null=True, verbose_name="Departamento")
@@ -243,6 +247,17 @@ class Colegio(models.Model):
 
     def __str__(self):
         return self.nombre
+
+    @property
+    def cargo_rector(self):
+        """«Rector», «Rectora» o «Rector(a)» si no se ha dicho."""
+        return {'M': 'Rector', 'F': 'Rectora'}.get(self.trato_rector, 'Rector(a)')
+
+    @property
+    def suscrito_rector(self):
+        """Para certificados: «El suscrito rector» / «La suscrita rectora»."""
+        return {'M': 'El suscrito rector', 'F': 'La suscrita rectora'}.get(
+            self.trato_rector, 'El(la) suscrito(a) rector(a)')
 
     @property
     def marca_agua_para(self):

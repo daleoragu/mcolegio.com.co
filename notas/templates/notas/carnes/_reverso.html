@@ -10,7 +10,7 @@
         <div class="carnet-firma">
             {% if colegio.firma_rector %}<img src="{{ colegio.firma_rector.url }}" alt="">{% endif %}
             <div class="linea"></div>
-            {% if colegio.nombre_rector %}<b>{{ colegio.nombre_rector }}</b><br>{% endif %}Rector(a)
+            {% if colegio.nombre_rector %}<b>{{ colegio.nombre_rector }}</b><br>{% endif %}{{ colegio.cargo_rector }}
         </div>
         {% endif %}
         {% if conf.reverso_contacto %}{% if colegio.direccion or colegio.telefono %}
