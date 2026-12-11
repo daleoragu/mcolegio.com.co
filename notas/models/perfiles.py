@@ -42,6 +42,11 @@ MARCA_AGUA_NIVEL_BOLETIN = {'PRE': 'boletin_preescolar', 'PRI': 'boletin_primari
                             'BAS': 'boletin_secundaria', 'MED': 'boletin_secundaria'}
 
 
+def _ano_de_hoy():
+    import datetime
+    return datetime.date.today().year
+
+
 def _todos_los_modulos():
     """Un colegio nuevo arranca con el plan Completo (ver notas/modulos.py)."""
     from notas.modulos import COMPLETO
@@ -86,6 +91,8 @@ class Colegio(models.Model):
     nit = models.CharField(max_length=50, blank=True, verbose_name="NIT del Colegio")
     resolucion_aprobacion = models.CharField(max_length=255, blank=True, verbose_name="Resolución de Aprobación")
     nombre_rector = models.CharField(max_length=255, blank=True, null=True, verbose_name="Nombre Completo del Rector(a)")
+    # Año lectivo que se está trabajando (ver notas/anos.py). Cambia con «Abrir año nuevo».
+    ano_vigente = models.PositiveIntegerField(default=_ano_de_hoy, verbose_name='Año lectivo vigente')
     # Cómo se nombra el cargo en los documentos: «el suscrito rector» o «la suscrita rectora».
     TRATOS_RECTOR = [('', 'Rector(a) (sin especificar)'), ('M', 'Rector'), ('F', 'Rectora')]
     trato_rector = models.CharField(max_length=1, choices=TRATOS_RECTOR, blank=True, default='',

@@ -20,7 +20,8 @@ LARGO_FIJO = 300
 
 def _periodo(request):
     """El periodo escogido, o el abierto más reciente, o el último."""
-    periodos = PeriodoAcademico.objects.filter(colegio=request.colegio).order_by('-ano_lectivo', 'orden')
+    from notas.anos import periodos_en_uso
+    periodos = periodos_en_uso(request)
     pid = request.GET.get('periodo') or request.POST.get('periodo')
     if pid and str(pid).isdigit():
         p = periodos.filter(id=pid).first()

@@ -52,3 +52,20 @@ def familia_context(request):
         return {'familia_hermanos': []}
     from .familia import hermanos
     return {'familia_hermanos': list(hermanos(est))}
+
+
+def anos_context(request):
+    """Menú de años (solo administración y docentes)."""
+    colegio = getattr(request, 'colegio', None)
+    user = getattr(request, 'user', None)
+    if colegio is None or user is None or not user.is_authenticated:
+        return {}
+    from .anos import ano_vigente, anos_del_colegio
+    from .views.anos_views import puede_cambiar_ano
+    datos = {'ano_vigente': ano_vigente(colegio), 'ano_consulta': getattr(request, 'ano_consulta', None)}
+    try:
+        if puede_cambiar_ano(user):
+            datos['anos_menu'] = anos_del_colegio(colegio)
+    except Exception:
+        pass
+    return datos

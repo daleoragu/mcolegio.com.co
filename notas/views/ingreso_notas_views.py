@@ -51,7 +51,8 @@ class IngresoNotasView(LoginRequiredMixin, View):
             except Docente.DoesNotExist:
                 return render(request, self.template_name, {'error_message': 'No tiene un perfil de docente asignado en este colegio.'})
 
-        periodos = PeriodoAcademico.objects.filter(colegio=request.colegio).order_by('-ano_lectivo', 'orden')
+        from ..anos import periodos_en_uso
+        periodos = periodos_en_uso(request)
         asignacion_id = request.GET.get('asignacion_id')
         periodo_id = request.GET.get('periodo_id')
         

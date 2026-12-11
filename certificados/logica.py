@@ -28,9 +28,13 @@ class SinDatos(Exception):
 # Años y datos
 # ---------------------------------------------------------------------------
 def ano_actual(colegio):
+    """El año vigente del colegio (si no tiene periodos de ese año, el de sus periodos más recientes)."""
+    vigente = colegio.ano_vigente
+    if vigente and PeriodoAcademico.objects.filter(colegio=colegio, ano_lectivo=vigente).exists():
+        return vigente
     ano = (PeriodoAcademico.objects.filter(colegio=colegio)
            .order_by('-ano_lectivo').values_list('ano_lectivo', flat=True).first())
-    return ano or timezone.localdate().year
+    return ano or vigente or timezone.localdate().year
 
 
 def anos_disponibles(estudiante):

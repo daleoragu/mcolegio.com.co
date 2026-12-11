@@ -192,6 +192,21 @@
     </div>
 
     <div class="topbar-section right">
+            {% if anos_menu %}
+            <div class="dropdown ms-3">
+                <button class="btn btn-sm {% if ano_consulta %}btn-warning{% else %}btn-outline-secondary{% endif %} dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Año lectivo">
+                    <i class="fas fa-calendar me-1"></i>{% if ano_consulta %}{{ ano_consulta }}{% else %}{{ ano_vigente }}{% endif %}
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><h6 class="dropdown-header">Año lectivo</h6></li>
+                    {% for a in anos_menu %}
+                    <li><form method="post" action="{% url 'notas:cambiar_ano' %}">{% csrf_token %}<input type="hidden" name="ano" value="{{ a }}"><input type="hidden" name="volver" value="{{ request.get_full_path }}">
+                        <button class="dropdown-item {% if a == ano_consulta %}active{% elif a == ano_vigente and not ano_consulta %}active{% endif %}">{{ a }}{% if a == ano_vigente %} · vigente{% else %} · consultar{% endif %}</button></form></li>
+                    {% endfor %}
+                    {% if user.es_admin_colegio %}<li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="{% url 'notas:anos_lectivos' %}"><i class="fas fa-calendar-plus fa-fw me-2 text-muted"></i>Años lectivos…</a></li>{% endif %}
+                </ul>
+            </div>
+            {% endif %}
             {% if 'chat' in mods and user.is_authenticated %}
             <div class="notification-bell ms-3">
                 <a href="{% url 'chat:inicio' %}" class="topbar-icon-link position-relative" title="Chat del colegio" aria-label="Chat del colegio">

@@ -25,6 +25,13 @@
             <!-- ===== INICIO DE LA CORRECCIÓN ===== -->
             <!-- Se añade el bloque para el título y los botones de la página. -->
             <!-- Aquí es donde aparecerá el botón "Crear Noticia". -->
+            {% if ano_consulta %}
+            <div class="alert alert-warning d-flex flex-wrap align-items-center gap-2 py-2" role="status">
+                <i class="fas fa-eye"></i><span>Está viendo el año <strong>{{ ano_consulta }}</strong>: solo consulta, no se guardan cambios.</span>
+                <form method="post" action="{% url 'notas:cambiar_ano' %}" class="ms-auto">{% csrf_token %}<input type="hidden" name="ano" value="{{ ano_vigente }}"><input type="hidden" name="volver" value="{{ request.get_full_path }}">
+                    <button class="btn btn-sm btn-dark">Volver a {{ ano_vigente }}</button></form>
+            </div>
+            {% endif %}
             <div class="page-header mb-4">
                 {% block page_title %}{% endblock %}
             </div>
