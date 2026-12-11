@@ -36,7 +36,7 @@ class DibujosDeLasDimensiones(ColegioDePrueba):
 
     def test_la_imagen_subida_manda_sobre_el_dibujo(self):
         m = Materia.objects.create(colegio=self.a, nombre='Cognitiva')
-        self.assertTrue(dimensiones.imagen_de(m).startswith('data:image/svg+xml'))
+        self.assertTrue(dimensiones.imagen_de(m).startswith('data:image/jpeg;base64,'))    # la de fábrica
         m.imagen_boletin = SimpleUploadedFile('cog.png', png(), content_type='image/png')
         m.save()
         self.assertTrue(dimensiones.imagen_de(m).startswith('data:image/png;base64,'))
@@ -54,6 +54,10 @@ class DibujosDeLasDimensiones(ColegioDePrueba):
                     self.assertTrue(dimensiones.dibujo('cognitiva').startswith('data:image/svg+xml'))
             finally:
                 dimensiones._ilustracion.cache_clear()
+
+    def test_hay_ilustracion_de_fabrica_para_cada_dimension(self):
+        for tipo in dimensiones._DIBUJOS:
+            self.assertTrue(dimensiones._ilustracion(tipo).startswith('data:image/jpeg;base64,'), tipo)
 
     def test_el_dibujo_socioafectivo_es_un_abrazo(self):
         svg = dimensiones._DIBUJOS['socioafectiva']
@@ -118,7 +122,7 @@ class BoletinPorDimensiones(ColegioDePrueba):
         self.assertEqual(c['plantilla'], 'notas/boletin/boletin_prescolar_dimensiones_pdf.html')
         html = c['html']
         for texto in ('COGNITIVA', 'COMUNICATIVA', 'FALLAS', 'HRS', 'Indicador de cognitiva', 'OBSERVACIONES',
-                      'Desempeño Superior', 'Desempeño Bajo', 'Pedro Profe', 'data:image/svg+xml'):
+                      'Desempeño Superior', 'Desempeño Bajo', 'Pedro Profe', 'data:image/jpeg;base64,'):
             self.assertIn(texto.lower(), html.lower(), texto)
         # Comportamiento: sin fallas ni horas, solo docente y desempeño.
         bloque = html.lower().split('comportamiento</td>')[0].rsplit('<table class="dim">', 1)[1]
