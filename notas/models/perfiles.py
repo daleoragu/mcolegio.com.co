@@ -669,7 +669,21 @@ class Estudiante(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, verbose_name="Usuario de Login")
     curso = models.ForeignKey(Curso, on_delete=models.SET_NULL, null=True, blank=True, verbose_name="Curso Asignado")
     is_active = models.BooleanField(default=True, verbose_name="¿Estudiante Activo?")
-    
+    # Retiro: el estudiante NO se borra (sus notas, asistencia y observador siguen sirviendo para
+    # certificados y para el libro final); solo deja de salir en planillas, listas y carnés.
+    MOTIVOS_RETIRO = [
+        ('TRASLADO', 'Traslado a otro colegio'),
+        ('CAMBIO_DOMICILIO', 'Cambio de domicilio'),
+        ('DESERCION', 'Deserción (dejó de venir)'),
+        ('SALUD', 'Salud'),
+        ('ECONOMICO', 'Motivos económicos'),
+        ('OTRO', 'Otro'),
+    ]
+    fecha_retiro = models.DateField(null=True, blank=True, verbose_name='Fecha de retiro')
+    motivo_retiro = models.CharField(max_length=20, choices=MOTIVOS_RETIRO, blank=True, default='',
+                                     verbose_name='Motivo del retiro')
+    nota_retiro = models.CharField(max_length=300, blank=True, default='', verbose_name='Observación del retiro')
+
     # NUEVO CAMPO AÑADIDO PARA INCLUSIÓN
     es_inclusion = models.BooleanField(default=False, verbose_name="Estudiante de Inclusión", help_text="Marcar si el estudiante pertenece al programa de inclusión. Cómo entra al puesto y al promedio del curso se define en la configuración de calificaciones.")
 

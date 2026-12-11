@@ -88,6 +88,8 @@ urlpatterns = [
     path('admin/gestion-estudiantes/crear/', gestion_estudiantes_views.crear_estudiante_vista, name='crear_estudiante'),
     path('admin/gestion-estudiantes/editar/<int:estudiante_id>/', gestion_estudiantes_views.editar_estudiante_vista, name='editar_estudiante'),
     path('admin/gestion-estudiantes/eliminar/<int:estudiante_id>/', gestion_estudiantes_views.eliminar_estudiante_vista, name='eliminar_estudiante'),
+    path('admin/gestion-estudiantes/retirar/<int:estudiante_id>/', gestion_estudiantes_views.retirar_estudiante_vista, name='retirar_estudiante'),
+    path('admin/gestion-estudiantes/reintegrar/<int:estudiante_id>/', gestion_estudiantes_views.reintegrar_estudiante_vista, name='reintegrar_estudiante'),
     
     # --- Herramientas de Administración ---
     path('admin/panel-control-periodos/', admin_tools_views.panel_control_periodos_vista, name='panel_control_periodos'),
