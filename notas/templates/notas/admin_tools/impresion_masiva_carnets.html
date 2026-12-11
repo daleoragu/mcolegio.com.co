@@ -15,23 +15,7 @@
 
 {# Estilos del carné: se usan en la muestra de la pantalla y en la hoja de impresión. #}
 <style id="cn-estilos-carne">
-    .carnet { width: 54mm; height: 85.6mm; box-sizing: border-box; background: #fff; border: .25mm solid #b9bfc9;
-              border-radius: 3mm; overflow: hidden; display: flex; flex-direction: column;
-              font-family: Helvetica, Arial, sans-serif; color: #222; break-inside: avoid; page-break-inside: avoid;
-              -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .carnet-header { background: {{ colegio.color_primario|default:'#0D6EFD' }}; color: {{ colegio.color_texto_primario|default:'#FFFFFF' }};
-                     display: flex; align-items: center; gap: 1.6mm; padding: 1.6mm 2mm; min-height: 12mm; }
-    .carnet-header img { width: 8.5mm; height: 8.5mm; object-fit: contain; background: #fff; border-radius: 50%; padding: .6mm; flex: 0 0 auto; }
-    .carnet-header h3 { margin: 0; font-size: 6.2pt; line-height: 1.15; font-weight: 700; text-transform: uppercase; }
-    .carnet-body { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 2mm 2.5mm 1mm; }
-    .carnet-foto { width: 19mm; height: 19mm; border-radius: 50%; object-fit: cover; border: .6mm solid #eef1f5; background: #f3f4f6; }
-    .carnet-nombre { margin: 1.4mm 0 .3mm; font-size: 8pt; line-height: 1.12; font-weight: 800; text-transform: uppercase;
-                     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .carnet-documento { margin: 0; font-size: 5.6pt; color: #555; }
-    .carnet-curso { margin: .6mm 0 1.2mm; font-size: 6.8pt; font-weight: 700; color: {{ colegio.color_primario|default:'#0D6EFD' }}; }
-    .carnet-qr img { width: 27mm; height: 27mm; display: block; image-rendering: pixelated; }
-    .carnet-footer { background: #f1f2f4; text-align: center; font-size: 5.2pt; letter-spacing: .3mm; color: #555; padding: 1.1mm;
-                     -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+{% include "notas/carnes/_estilos.html" %}
 </style>
 
 <div class="container py-4">
@@ -56,6 +40,7 @@
         <div class="d-flex flex-wrap gap-2 align-items-center">
             <button type="button" class="btn btn-success" onclick="imprimirCarnes(false)"><i class="fas fa-print me-1"></i>Imprimir todos ({{ personas|length }})</button>
             <button type="button" class="btn btn-outline-success" onclick="imprimirCarnes(true)"><i class="fas fa-check-square me-1"></i>Imprimir los marcados (<span id="cn-marcados">0</span>)</button>
+            <a href="{% url 'notas:diseno_carnets' %}" class="btn btn-outline-primary"><i class="fas fa-palette me-1"></i>Diseño del carné</a>
             <span class="small text-muted">Tamaño carné (5,4 × 8,6 cm) · <b>9 por hoja carta</b> · {{ hojas }} hoja{{ hojas|pluralize }} para todos.</span>
         </div>
         <div class="form-text">En la ventana de impresión deje la escala en 100 % («Tamaño real») y, si aparece, active «Gráficos de fondo» para que salga el color del colegio. El borde fino de cada carné es la línea de corte.</div>
@@ -100,22 +85,8 @@
     </div>
 
     <div class="cn-plantilla" aria-hidden="true">
-        {% for p in personas %}
-            <div id="carnet-{{ p.id }}" class="carnet">
-                <div class="carnet-header">
-                    {% if colegio.escudo %}<img src="{{ colegio.escudo.url }}" alt="">{% endif %}
-                    <h3>{{ colegio.nombre }}</h3>
-                </div>
-                <div class="carnet-body">
-                    <img src="{{ p.foto }}" alt="" class="carnet-foto">
-                    <h4 class="carnet-nombre">{{ p.nombre }}</h4>
-                    <p class="carnet-documento">{{ p.documento }}</p>
-                    <p class="carnet-curso">{{ p.linea }}</p>
-                    <div class="carnet-qr"><img src="data:image/png;base64,{{ p.qr }}" alt="QR"></div>
-                </div>
-                <div class="carnet-footer">{{ p.pie }} · {% now "Y" %}</div>
-            </div>
-        {% endfor %}
+        {% for p in personas %}{% include "notas/carnes/_frente.html" %}{% endfor %}
+        {% if conf.con_reverso %}{% include "notas/carnes/_reverso.html" with rid="carnet-reverso" %}{% endif %}
     </div>
 </div>
 
@@ -126,7 +97,8 @@
         @page { size: letter portrait; margin: 8mm; }
         html, body { margin: 0; padding: 0; background: #fff; }
         .hoja { display: grid; grid-template-columns: repeat(3, 54mm); grid-auto-rows: 85.6mm;
-                column-gap: 6mm; row-gap: 2mm; justify-content: center; }`;
+                column-gap: 6mm; row-gap: 2mm; justify-content: center; break-after: page; }
+        .hoja:last-child { break-after: auto; }`;
 
     function marcados() {
         return Array.from(document.querySelectorAll('.cn-marca:checked')).map(c => c.value);
@@ -144,20 +116,42 @@
         caja.innerHTML = '';
         const c = document.getElementById('carnet-' + id);
         if (c) caja.appendChild(c.cloneNode(true));
+        const r = document.getElementById('carnet-reverso');
+        if (r) { const copia = r.cloneNode(true); copia.removeAttribute('id'); caja.appendChild(copia); }
     };
 
     window.imprimirCarnes = function (soloMarcados, ids) {
         ids = ids || (soloMarcados ? marcados() : Array.from(document.querySelectorAll('.cn-marca')).map(c => c.value));
         if (!ids.length) { alert(soloMarcados ? 'Marque los carnés que quiere imprimir.' : 'No hay carnés para imprimir.'); return; }
-        const html = ids.map(id => (document.getElementById('carnet-' + id) || {}).outerHTML || '').join('');
+        const frente = id => (document.getElementById('carnet-' + id) || {}).outerHTML || '';
+        const reverso = document.getElementById('carnet-reverso');
+        let html;
+        if (!reverso) {
+            html = '<div class="hoja">' + ids.map(frente).join('') + '</div>';
+        } else {
+            // Por las dos caras: hoja de frentes y luego la de reversos, con cada fila al revés
+            // para que, al voltear la hoja por el borde largo, cada reverso caiga detrás de su carné.
+            const vacio = '<div class="carnet carnet-vacio"></div>';
+            html = '';
+            for (let i = 0; i < ids.length; i += 9) {
+                const grupo = ids.slice(i, i + 9);
+                html += '<div class="hoja">' + grupo.map(frente).join('') + '</div>';
+                let atras = '';
+                for (let f = 0; f < grupo.length; f += 3) {
+                    const fila = grupo.slice(f, f + 3).map(() => reverso.outerHTML);
+                    while (fila.length < 3) fila.push(vacio);
+                    atras += fila.reverse().join('');
+                }
+                html += '<div class="hoja">' + atras + '</div>';
+            }
+        }
         const marco = document.createElement('iframe');
         marco.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
         document.body.appendChild(marco);
         const doc = marco.contentDocument;
         doc.open();
         doc.write('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Carnés</title><style>' +
-                  document.getElementById('cn-estilos-carne').textContent + HOJA + '</style></head><body><div class="hoja">' +
-                  html + '</div></body></html>');
+                  document.getElementById('cn-estilos-carne').textContent + HOJA + '</style></head><body>' + html + '</body></html>');
         doc.close();
         const imagenes = Array.from(doc.images);
         let listas = 0;

@@ -207,7 +207,7 @@ class CarnetDocente(ColegioDePrueba):
     def test_imprimir_carnes_docentes(self):
         r = self.cliente(self.rectora).get('/herramientas/imprimir-carnets/?tipo=docentes')
         self.assertEqual(r.status_code, 200)
-        self.assertContains(r, 'CARNET DOCENTE')
+        self.assertContains(r, 'CARNÉ DOCENTE')
         self.assertContains(r, 'Pedro Profe')
         self.assertContains(r, 'Director(a) de grupo 601')
         self.docente.refresh_from_db()
@@ -222,7 +222,7 @@ class CarnetDocente(ColegioDePrueba):
 
     def test_estudiantes_sigue_igual(self):
         r = self.cliente(self.rectora).get('/herramientas/imprimir-carnets/')
-        self.assertContains(r, 'CARNET ESTUDIANTIL')
+        self.assertContains(r, 'CARNÉ ESTUDIANTIL')
         self.assertContains(r, 'Ana Prueba')
 
     def test_el_docente_no_marca_asistencia_en_el_kiosko(self):
@@ -254,3 +254,62 @@ class MiCarneDigital(ColegioDePrueba):
     def test_en_los_paneles(self):
         self.assertContains(self.cliente(self.estudiantes[0].user).get('/dashboard/', follow=True), '/mi-carne/')
         self.assertContains(self.cliente(self.u_docente).get('/dashboard/', follow=True), '/mi-carne/')
+
+
+class DisenoDelCarne(ColegioDePrueba):
+    """Cada colegio escoge el diseño, los colores, los datos y el reverso de sus carnés."""
+
+    def guardar(self, **datos):
+        base = {'diseno': 'MODERNO', 'color_principal': '#123456', 'color_texto': '#FFFFFF', 'forma_foto': 'CUADRADA',
+                'titulo_estudiante': 'IDENTIFICACIÓN ESTUDIANTIL', 'titulo_docente': 'CARNÉ DOCENTE',
+                'mostrar_documento': 'on', 'mostrar_curso': 'on', 'mostrar_rh': 'on', 'mostrar_vigencia': 'on',
+                'vigencia': 'Vigencia 2026', 'con_reverso': 'on', 'texto_reverso': 'Si lo encuentra, devuélvalo.',
+                'reverso_firma': 'on'}
+        base.update(datos)
+        return self.cliente(self.rectora).post('/herramientas/carnets/diseno/', base)
+
+    def test_solo_la_administracion(self):
+        self.assertEqual(self.cliente(self.u_docente).get('/herramientas/carnets/diseno/').status_code, 302)
+        r = self.cliente(self.rectora).get('/herramientas/carnets/diseno/')
+        self.assertContains(r, 'Vista previa')
+        self.assertContains(r, 'Ana Prueba')
+
+    def test_se_aplica_en_impresion_individual_y_mi_carne(self):
+        from notas.models import ConfiguracionCarne, FichaEstudiante
+        ana = self.estudiantes[0]
+        FichaEstudiante.objects.create(estudiante=ana, grupo_sanguineo='O+', eps='Salud Total', numero_documento='123')
+        self.assertEqual(self.guardar().status_code, 302)
+        conf = ConfiguracionCarne.de(self.a)
+        self.assertEqual(conf.diseno, 'MODERNO')
+        self.assertFalse(conf.mostrar_eps)
+        r = self.cliente(self.rectora).get('/herramientas/imprimir-carnets/')
+        for texto in ('IDENTIFICACIÓN ESTUDIANTIL', 'Vigencia 2026', 'd-moderno', 'foto-cuadrada', '#123456',
+                      '<b>RH</b> O+', 'id="carnet-reverso"', 'Si lo encuentra, devuélvalo.'):
+            self.assertContains(r, texto)
+        self.assertNotContains(r, 'Salud Total')
+        r = self.cliente(self.rectora).get(f'/carnet/generar/{ana.id}/')
+        self.assertContains(r, 'IDENTIFICACIÓN ESTUDIANTIL · Vigencia 2026')
+        self.assertContains(r, 'Reverso')
+        r = self.cliente(ana.user).get('/mi-carne/')
+        self.assertContains(r, 'IDENTIFICACIÓN ESTUDIANTIL · Vigencia 2026')
+        self.assertContains(r, '--c1: #123456')
+        self.assertContains(r, '<b>RH</b> O+')
+
+    def test_sin_documento_ni_curso(self):
+        self.guardar(mostrar_documento='', mostrar_curso='', con_reverso='')
+        r = self.cliente(self.estudiantes[0].user).get('/mi-carne/')
+        self.assertNotContains(r, 'Curso 601')
+        r = self.cliente(self.rectora).get('/herramientas/imprimir-carnets/')
+        self.assertNotContains(r, 'id="carnet-reverso"')
+        self.assertNotContains(r, 'class="carnet-curso"')
+
+    def test_el_color_igual_al_del_colegio_sigue_al_colegio(self):
+        from notas.models import ConfiguracionCarne
+        self.guardar(color_principal=self.a.color_primario)
+        self.assertEqual(ConfiguracionCarne.de(self.a).color_principal, '')
+        self.assertEqual(ConfiguracionCarne.de(self.a).color, self.a.color_primario)
+
+    def test_color_invalido(self):
+        r = self.guardar(color_principal='rojo')
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, 'Use un color como')

@@ -274,6 +274,7 @@ urlpatterns = [
     path('c/<str:codigo>/salir/', carnet_views.carnet_salir, name='carnet_salir'),
     path('herramientas/pines-carnet/', carnet_views.pines_carnet, name='pines_carnet'),
     path('herramientas/imprimir-carnets/', carnet_views.impresion_masiva_carnets, name='impresion_masiva_carnets'),
+    path('herramientas/carnets/diseno/', carnet_views.diseno_carnets, name='diseno_carnets'),
     path('herramientas/certificados/', certificados_views.selector_certificados_vista, name='selector_certificados'),
     path('herramientas/certificados/generar/<int:estudiante_id>/', certificados_views.generar_certificado_estudio_pdf, name='generar_certificado_estudio'),
 
