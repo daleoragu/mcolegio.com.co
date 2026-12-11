@@ -228,7 +228,7 @@ def insignias(u):
 # ---------------------------------------------------------------------------
 def _mis_paginas(user):
     from salon_digital.models import PaginaPublicada
-    return PaginaPublicada.objects.filter(propietario__usuario=user, visible=True).order_by('-actualizada_en')[:100]
+    return PaginaPublicada.objects.filter(propietario__usuario=user, propietario__estado='verificada', visible=True).order_by('-actualizada_en')[:100]
 
 
 def _mis_juegos(user):

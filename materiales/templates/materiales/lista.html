@@ -44,7 +44,7 @@
       <li><a class="dropdown-item" href="/chat/colegas/muro/?ver=guardados"><i class="fas fa-bookmark me-2 text-muted"></i>Mis guardados de la Sala</a></li>
       <li><a class="dropdown-item" href="{% url 'aula:compartidos' %}"><i class="fas fa-inbox me-2 text-muted"></i>Compartido conmigo</a></li>
       <li><hr class="dropdown-divider"></li>
-      <li><a class="dropdown-item" href="{% url 'salon_digital:nueva_pagina' %}"><i class="fas fa-code me-2 text-muted"></i>Página o juego HTML / ZIP</a></li>
+      {% if html_verificado %}<li><a class="dropdown-item" href="{% url 'salon_digital:nueva_pagina' %}"><i class="fas fa-code me-2 text-muted"></i>Página o juego HTML / ZIP</a></li>{% endif %}
       <li><a class="dropdown-item" href="{% url 'materiales:banco_pagina' %}"><i class="fas fa-file-excel me-2 text-muted"></i>Preguntas desde Excel (Banco de preguntas)</a></li>
     </ul>
   </div>
@@ -277,7 +277,9 @@
     <div class="mm-tarjeta" id="mis-html">
       <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
         <h6 class="mb-0 flex-grow-1"><i class="fas fa-code me-1"></i>Mis actividades HTML <span class="text-muted fw-normal small">({{ paginas_html|length }})</span></h6>
-        {% if puede_subir_html %}
+        {% if not html_verificado %}
+        <a href="{% url 'salon_digital:mi_cuenta' %}" class="btn btn-sm btn-outline-warning" title="Disponible cuando confirmemos que es docente">Verificar mi cuenta</a>
+        {% elif puede_subir_html %}
         <a href="{% url 'salon_digital:nueva_pagina' %}" class="btn btn-sm btn-primary"><i class="fas fa-upload me-1"></i>Subir HTML</a>
         <a href="{% url 'salon_digital:subir_varias' %}" class="btn btn-sm btn-outline-primary">Subir varias</a>
         {% else %}

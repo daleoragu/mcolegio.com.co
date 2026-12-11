@@ -41,6 +41,24 @@ class DibujosDeLasDimensiones(ColegioDePrueba):
         m.save()
         self.assertTrue(dimensiones.imagen_de(m).startswith('data:image/png;base64,'))
 
+    def test_la_ilustracion_de_fabrica_manda_sobre_el_svg(self):
+        import tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as carpeta:
+            with open(f'{carpeta}/socioafectiva.png', 'wb') as f:
+                f.write(png())
+            dimensiones._ilustracion.cache_clear()
+            try:
+                with mock.patch.object(dimensiones, '_CARPETA_FABRICA', carpeta):
+                    self.assertTrue(dimensiones.dibujo('socioafectiva').startswith('data:image/png;base64,'))
+                    self.assertTrue(dimensiones.dibujo('cognitiva').startswith('data:image/svg+xml'))
+            finally:
+                dimensiones._ilustracion.cache_clear()
+
+    def test_el_dibujo_socioafectivo_es_un_abrazo(self):
+        svg = dimensiones._DIBUJOS['socioafectiva']
+        self.assertIn('M48 46q18-8 40 0', svg)        # el brazo que rodea al compañero
+
 
 class BoletinPorDimensiones(ColegioDePrueba):
 

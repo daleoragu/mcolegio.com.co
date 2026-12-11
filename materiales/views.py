@@ -170,6 +170,7 @@ def lista(request, a):
     paginas_html = list(a.cuenta.paginas.all().annotate(n_sesiones=Count('sesiones'))) if a.cuenta is not None else []
     return render(request, 'materiales/lista.html', {
         'paginas_html': paginas_html, 'total_banco': filtro['total'] + len(paginas_html), 'puede_subir_html': a.cuenta is not None and a.cuenta.puede_publicar_otra(),
+        'html_verificado': a.cuenta is not None and a.cuenta.activa,
         'ver': ver, 'vista': vista,
         'base': a.base, 'acceso': a, 'documentos': filtro['pagina'], 'filtro': filtro, 'nube': _nube(a),
         'areas_lista': AREAS_LISTA, 'asignaturas': sugerencias_asignatura(request, a), 'volver': request.GET.urlencode(),

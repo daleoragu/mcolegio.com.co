@@ -1,0 +1,14 @@
+{# Aviso para cuentas sin verificar: las páginas HTML y los sitios .zip esperan a que confirmemos que es docente. #}
+<div class="alert alert-warning d-flex flex-wrap gap-2 align-items-center">
+  <div class="flex-grow-1">
+    <strong><i class="fas fa-user-check me-1"></i>Las páginas HTML y los sitios (.zip) estarán disponibles cuando confirmemos que es docente.</strong><br>
+    <span class="small">
+      {% if cuenta.estado == 'pendiente' %}Su documento está en revisión; le avisamos apenas quede aprobado.
+      {% elif cuenta.estado == 'rechazada' %}La verificación fue rechazada{% if cuenta.nota_revision %}: {{ cuenta.nota_revision }}{% endif %}. Puede enviar otro documento.
+      {% else %}Envíe su constancia laboral, diploma o carné docente.{% endif %}
+      Mientras tanto sus páginas quedan guardadas, pero nadie más las ve.
+    </span>
+  </div>
+  {% if cuenta.estado != 'pendiente' %}<a href="{% url 'salon_digital:mi_cuenta' %}" class="btn btn-sm btn-warning">Enviar constancia</a>
+  {% else %}<a href="{% url 'salon_digital:mi_cuenta' %}" class="btn btn-sm btn-outline-secondary">Ver mi cuenta</a>{% endif %}
+</div>

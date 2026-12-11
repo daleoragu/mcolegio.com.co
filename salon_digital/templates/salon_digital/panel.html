@@ -11,17 +11,15 @@
   </div>
   <div class="d-flex gap-2">
     <a href="{% url 'salon_digital:ayuda' %}" class="btn btn-outline-secondary">Cómo preparar un archivo</a>
+    {% if cuenta.activa %}
     <a href="{% url 'salon_digital:subir_varias' %}" class="btn btn-outline-primary">Publicar varias</a>
     <a href="{% url 'salon_digital:nueva_pagina' %}" class="btn btn-primary">Publicar una página</a>
+    {% endif %}
   </div>
 </div>
 
 {% if not cuenta.activa %}
-  <div class="alert alert-warning">
-    <strong>{{ cuenta.motivo_inactiva }}.</strong>
-    Mientras tanto no puedes publicar, pero tus páginas y resultados siguen aquí.
-    <a href="{% url 'salon_digital:mi_cuenta' %}" class="alert-link">Ir a mi cuenta</a>
-  </div>
+  {% include 'salon_digital/_falta_verificar.html' %}
 {% elif not cuenta.puede_publicar_otra %}
   <div class="alert alert-info">
     Ya usa las {{ cuenta.limite_paginas }} actividades de su plan {{ cuenta.nombre_nivel }}. Puede borrar una o
@@ -93,7 +91,7 @@
       {% empty %}
         <tr><td colspan="7" class="text-center text-muted py-5">
           Todavía no has publicado nada.<br>
-          <a href="{% url 'salon_digital:nueva_pagina' %}">Sube tu primera página</a>
+          {% if cuenta.activa %}<a href="{% url 'salon_digital:nueva_pagina' %}">Sube tu primera página</a>{% endif %}
         </td></tr>
       {% endfor %}
       </tbody>

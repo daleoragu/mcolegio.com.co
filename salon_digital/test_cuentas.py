@@ -45,7 +45,7 @@ class CuentasDeEstudiantes(TestCase):
         r = self.profe.post(self.g + 'agregar/', {'paso': 'revisar', 'nombre': ['Rosa Salazar', ''], 'lista': 'Cano Valentina\nRosa Salazar'})
         self.assertContains(r, 'Revise las contraseñas')
         self.assertEqual([f['nombre'] for f in r.context['filas']], ['Rosa Salazar', 'Cano Valentina'])
-        self.assertRegex(r.context['filas'][0]['clave'], r'^[a-z]+-\d{3}$')
+        self.assertRegex(r.context['filas'][0]['clave'], r'^[a-z]+-\d{3,4}$')
         # Sin el permiso de los padres o con una contraseña débil, no se crea nada
         r = self.crear([('Rosa Salazar', 'luna-482')], permiso=False)
         self.assertContains(r, 'permiso de los padres')

@@ -6,7 +6,9 @@ indicadores. La imagen es la que el colegio subió a la materia o, si no hay, un
 dibujo sencillo de la plataforma escogido por el nombre de la dimensión.
 """
 import base64
+import os
 import unicodedata
+from functools import lru_cache
 from urllib.parse import quote
 
 # Dibujos propios de la plataforma (SVG), uno por tipo de dimensión.
@@ -26,10 +28,16 @@ _DIBUJOS = {
 <circle cx="92" cy="60" r="14" fill="#fff" stroke="#111" stroke-width="2"/><path d="M92 46l5 9-5 6-5-6zM80 56l7 5M104 56l-7 5M86 73l3-6M98 73l-3-6" stroke="#111" stroke-width="2" fill="#111"/>
 <path d="M10 76h100" stroke="#10b981" stroke-width="4" stroke-linecap="round"/></svg>""",
     'socioafectiva': """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80">
-<circle cx="36" cy="22" r="10" fill="#f4c7a1"/><path d="M22 72V46a14 14 0 0 1 28 0v26z" fill="#3b82f6"/>
-<circle cx="84" cy="22" r="10" fill="#c68b59"/><path d="M70 72V46a14 14 0 0 1 28 0v26z" fill="#ec4899"/>
-<path d="M50 50h20" stroke="#f4c7a1" stroke-width="6" stroke-linecap="round"/>
-<path d="M60 18c-4-8-16-4-11 5l11 10 11-10c5-9-7-13-11-5z" fill="#ef4444"/></svg>""",
+<path d="M26 76V50a16 16 0 0 1 32 0v26z" fill="#3b82f6"/><path d="M62 76V50a16 16 0 0 1 32 0v26z" fill="#ec4899"/>
+<circle cx="40" cy="24" r="12" fill="#f4c7a1"/><path d="M28 22a12 12 0 0 1 24-2c-6 0-12-3-14-6-2 4-6 7-10 8z" fill="#7c4a1e"/>
+<circle cx="80" cy="24" r="12" fill="#c68b59"/><path d="M68 21a12 12 0 0 1 24 0c-3-1-6-4-7-7-4 4-11 6-17 7z" fill="#1f2937"/><circle cx="92" cy="30" r="4" fill="#1f2937"/>
+<circle cx="36" cy="25" r="1.6" fill="#1f2937"/><circle cx="45" cy="25" r="1.6" fill="#1f2937"/><path d="M36 30q4 4 9 0" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<circle cx="76" cy="25" r="1.6" fill="#1f2937"/><circle cx="85" cy="25" r="1.6" fill="#1f2937"/><path d="M75 30q5 4 9 0" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<circle cx="33" cy="29" r="2.4" fill="#f9a8a8" opacity=".7"/><circle cx="88" cy="29" r="2.4" fill="#f9a8a8" opacity=".7"/>
+<path d="M48 46q18-8 40 0" stroke="#f4c7a1" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="89" cy="47" r="4.5" fill="#f4c7a1"/>
+<path d="M72 58q-18 8-40 0" stroke="#c68b59" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="31" cy="57" r="4.5" fill="#c68b59"/>
+<path d="M60 12c-3-6-12-3-8 4l8 7 8-7c4-7-5-10-8-4z" fill="#ef4444"/>
+<path d="M14 14l3 3M106 14l-3 3M10 34h4M110 34h-4" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/></svg>""",
     'estetica': """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80">
 <path d="M52 8C24 8 6 26 8 46c2 18 22 28 36 22 8-3 4-12 12-14 8-2 16 4 24-4C96 34 82 8 52 8z" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
 <circle cx="30" cy="36" r="6" fill="#ef4444"/><circle cx="44" cy="22" r="6" fill="#3b82f6"/><circle cx="64" cy="22" r="6" fill="#10b981"/><circle cx="76" cy="38" r="6" fill="#8b5cf6"/>
@@ -75,8 +83,25 @@ def es_comportamiento(nombre):
     return tipo_de_dimension(nombre) == 'comportamiento'
 
 
+# Ilustraciones de fábrica: si existe notas/static/notas/dimensiones/<tipo>.png (o .webp/.jpg)
+# se usa esa imagen; si no, el dibujo SVG de arriba.
+_CARPETA_FABRICA = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'static', 'notas', 'dimensiones')
+_MIMES = (('.png', 'image/png'), ('.webp', 'image/webp'), ('.jpg', 'image/jpeg'))
+
+
+@lru_cache(maxsize=None)
+def _ilustracion(tipo):
+    for ext, mime in _MIMES:
+        ruta = os.path.join(_CARPETA_FABRICA, tipo + ext)
+        if os.path.isfile(ruta):
+            with open(ruta, 'rb') as f:
+                return f'data:{mime};base64,' + base64.b64encode(f.read()).decode()
+    return ''
+
+
 def dibujo(tipo):
-    return 'data:image/svg+xml;charset=utf-8,' + quote(_DIBUJOS.get(tipo, _DIBUJOS['otra']))
+    tipo = tipo if tipo in _DIBUJOS else 'otra'
+    return _ilustracion(tipo) or 'data:image/svg+xml;charset=utf-8,' + quote(_DIBUJOS[tipo])
 
 
 def imagen_de(materia, nombre=''):
