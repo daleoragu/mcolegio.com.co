@@ -17,6 +17,8 @@ from ..permisos import admin_requerido
 
 LINEAS = range(1, 6)
 SWITCHES = ('mostrar_foto_estudiante_boletin', 'mostrar_firma_rector_boletin')
+# Si no llegan (un formulario viejo abierto en otra pestaña), se quedan como estaban.
+OPCIONALES = ('formato_boletin_preescolar', 'marca_agua_opacidad', 'marca_agua_tamano')
 MAX_LOGO = 2 * 1024 * 1024
 
 
@@ -37,6 +39,8 @@ class EncabezadoForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        for nombre in OPCIONALES:
+            self.fields[nombre].required = False
         for nombre, campo in self.fields.items():
             w = campo.widget
             if nombre in SWITCHES:
@@ -68,6 +72,9 @@ class EncabezadoForm(forms.ModelForm):
         alto = datos.get('alto_logos_pdf')
         if alto is not None and not 20 <= alto <= 160:
             self.add_error('alto_logos_pdf', 'Entre 20 y 160.')
+        for nombre in OPCIONALES:
+            if datos.get(nombre) in (None, ''):
+                datos[nombre] = getattr(self.instance, nombre)
         op = datos.get('marca_agua_opacidad')
         if op is not None and not 4 <= op <= 40:
             self.add_error('marca_agua_opacidad', 'Entre 4 y 40.')
