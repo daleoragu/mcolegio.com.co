@@ -20,7 +20,7 @@ notas/boletin/dimensiones.py: diseno()).
     <tr><td class="col-img"><img src="{{ d.imagen }}" alt=""></td><td class="texto" colspan="{{ dz.colspan_texto_comp }}"></td></tr>
     {% endif %}
     {% else %}
-    <tr><th>DIMENSIÓN</th>{% if dz.docente %}<th>DOCENTE</th>{% endif %}{% if dz.fallas %}<th class="angosta">FALLAS</th>{% endif %}{% if dz.horas %}<th class="angosta">HRS</th>{% endif %}<th colspan="{{ dz.n_desempeno }}">DESEMPEÑO</th></tr>
+    <tr><th>{{ dz.nombre_bloque|upper }}</th>{% if dz.docente %}<th>DOCENTE</th>{% endif %}{% if dz.fallas %}<th class="angosta">FALLAS</th>{% endif %}{% if dz.horas %}<th class="angosta">HRS</th>{% endif %}<th colspan="{{ dz.n_desempeno }}">DESEMPEÑO</th></tr>
     <tr>
         <td class="nom">{{ d.nombre }}</td>
         {% if dz.docente %}<td>{{ d.docente_nombre }}</td>{% endif %}

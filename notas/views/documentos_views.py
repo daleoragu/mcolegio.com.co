@@ -126,7 +126,7 @@ def _diseno_desde_post(post):
         'desempeno': post.get('desempeno'), 'imagen': post.get('imagen'),
         'indicadores': post.get('indicadores'), 'por_fila': post.get('por_fila'),
         'color': '' if post.get('sin_color') == 'on' else post.get('color'),
-        'titulo': post.get('titulo'),
+        'titulo': post.get('titulo'), 'etiqueta': post.get('etiqueta'),
     })
 
 
@@ -151,6 +151,10 @@ def _muestra(request, colegio, diseno_guardar):
         ('Dimensión Estética', 'BASICO', 0, 2, ['Disfruta pintar y crear con diferentes materiales']),
         ('Comportamiento', 'ALTO', 0, 0, []),
     ]
+    if dimensiones.limpiar_diseno(diseno_guardar)['etiqueta'] != 'DIMENSION':
+        # Un colegio que trabaja por áreas ve nombres de áreas en la muestra.
+        areas = ['Matemáticas', 'Lengua castellana', 'Educación física', 'Ciencias naturales', 'Artística']
+        ejemplos = [(areas[i], *e[1:]) for i, e in enumerate(ejemplos[:5])] + ejemplos[5:]
     dims = []
     for nombre, v, fallas, ih, logros in ejemplos:
         dims.append({
@@ -205,5 +209,6 @@ def diseno_preescolar(request):
         'colegio': colegio, 'dz': dimensiones.diseno(colegio), 'page_title': 'Boletín de preescolar',
         'OPC_DESEMPENO': dimensiones.OPCIONES_DESEMPENO, 'OPC_IMAGEN': dimensiones.OPCIONES_IMAGEN,
         'OPC_INDICADORES': dimensiones.OPCIONES_INDICADORES, 'OPC_POR_FILA': dimensiones.OPCIONES_POR_FILA,
+        'OPC_ETIQUETA': dimensiones.OPCIONES_ETIQUETA,
         'propia': dimensiones.plantilla(colegio) != 'notas/boletin/boletin_prescolar_dimensiones_pdf.html',
     })

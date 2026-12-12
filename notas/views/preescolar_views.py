@@ -76,7 +76,8 @@ def valoracion_preescolar(request):
         periodo = next((p for p in periodos if p.esta_activo), periodos[-1])
 
     ctx = {'colegio': colegio, 'asignaciones': asignaciones, 'periodos': periodos, 'asignacion': asignacion,
-           'periodo': periodo, 'NIVELES': NIVELES, 'FRASES': FRASES, 'LARGO': LARGO_OBSERVACION}
+           'periodo': periodo, 'NIVELES': NIVELES, 'FRASES': FRASES, 'LARGO': LARGO_OBSERVACION,
+           'dz': dimensiones.diseno(colegio)}
     if not asignacion or not periodo:
         return render(request, 'notas/docente/valoracion_preescolar.html', ctx)
 
@@ -144,7 +145,6 @@ def valoracion_preescolar(request):
         'filas': filas, 'cerrado': cerrado, 'indicadores': indicadores,
         'imagen': dimensiones.imagen_de(materia, materia.nombre),
         'es_comportamiento': dimensiones.es_comportamiento(materia.nombre),
-        'formatear': colegio.formatear_logros_automatico,
         'marcados': sum(1 for f in filas if f['nivel']),
     })
     return render(request, 'notas/docente/valoracion_preescolar.html', ctx)

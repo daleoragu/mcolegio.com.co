@@ -26,13 +26,25 @@
 </div>
 
 <div class="dp-caja">
+    <h6>¿Cómo trabaja el colegio en preescolar?</h6>
+    <div class="d-flex flex-wrap gap-3 align-items-end">
+        <div><label class="form-label small mb-1" for="dp-etq">Cada bloque se llama</label>
+            <select class="form-select" name="etiqueta" id="dp-etq">
+                {% for v, txt in OPC_ETIQUETA %}<option value="{{ v }}"{% if dz.etiqueta == v %} selected{% endif %}>{{ txt }}</option>{% endfor %}
+            </select></div>
+        <button type="button" class="btn btn-outline-secondary" id="dp-areas"><i class="fas fa-table-list me-1"></i>Por áreas, sin imágenes</button>
+    </div>
+    <p class="small text-muted mb-0 mt-1">Si trabaja por áreas o asignaturas, lo normal es quitar las imágenes: los dibujos están pensados para las dimensiones.</p>
+</div>
+
+<div class="dp-caja">
     <h6>Qué columnas salen</h6>
     <div class="d-flex flex-wrap gap-4">
         <div class="form-check"><input class="form-check-input" type="checkbox" name="docente" id="c-doc"{% if dz.docente %} checked{% endif %}><label class="form-check-label" for="c-doc">Docente</label></div>
         <div class="form-check"><input class="form-check-input" type="checkbox" name="fallas" id="c-fal"{% if dz.fallas %} checked{% endif %}><label class="form-check-label" for="c-fal">Fallas</label></div>
         <div class="form-check"><input class="form-check-input" type="checkbox" name="horas" id="c-hrs"{% if dz.horas %} checked{% endif %}><label class="form-check-label" for="c-hrs">Horas (intensidad)</label></div>
     </div>
-    <p class="small text-muted mb-0 mt-1">El nombre de la dimensión y el desempeño salen siempre.</p>
+    <p class="small text-muted mb-0 mt-1">El nombre (de la dimensión, el área o la asignatura) y el desempeño salen siempre.</p>
 </div>
 
 <div class="dp-caja">
@@ -45,11 +57,11 @@
 
 <div class="row g-3">
     <div class="col-md-6"><div class="dp-caja h-100">
-        <h6>Imagen de cada dimensión</h6>
-        <select class="form-select" name="imagen" aria-label="Imagen de cada dimensión">
+        <h6>Imagen de cada bloque</h6>
+        <select class="form-select" name="imagen" aria-label="Imagen de cada bloque">
             {% for v, txt in OPC_IMAGEN %}<option value="{{ v }}"{% if dz.imagen == v %} selected{% endif %}>{{ txt }}</option>{% endfor %}
         </select>
-        <p class="small text-muted mb-0 mt-1">La imagen sale según el nombre de la dimensión; también puede subir una propia a cada materia.</p>
+        <p class="small text-muted mb-0 mt-1">La imagen sale según el nombre de la dimensión; también puede subir una propia a cada materia. Para áreas, mejor «Sin imagen».</p>
     </div></div>
     <div class="col-md-6"><div class="dp-caja h-100">
         <h6>Distribución</h6>
@@ -104,4 +116,11 @@
 </div>
 </div>
 </form>
+<script>
+document.getElementById('dp-areas').addEventListener('click', function () {
+    document.getElementById('dp-etq').value = 'AREA';
+    document.querySelector('select[name=imagen]').value = 'NINGUNA';
+    var f = document.getElementById('fmDIMENSIONES'); if (f) f.checked = true;
+});
+</script>
 {% endblock %}

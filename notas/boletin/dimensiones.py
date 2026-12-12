@@ -162,13 +162,14 @@ OPCIONES_INDICADORES = [
     ('REDACTADOS', 'Redactados según el desempeño («Demuestra con excelencia que…»)'),
     ('TAL_CUAL', 'Tal como los escribió el docente'),
 ]
+OPCIONES_ETIQUETA = [('DIMENSION', 'Dimensión'), ('AREA', 'Área'), ('ASIGNATURA', 'Asignatura')]
 OPCIONES_POR_FILA = [(1, 'Una dimensión por fila'), (2, 'Dos dimensiones por fila (cabe en menos hojas)')]
 TAMANO_IMAGEN = {'NORMAL': (26, 88), 'GRANDE': (32, 120), 'PEQUENA': (18, 55), 'NINGUNA': (0, 0)}
 LETRAS = {'SUPERIOR': 'S', 'ALTO': 'A', 'BASICO': 'Bs', 'BAJO': 'Bj'}
 
 DISENO_DEFECTO = {
     'docente': True, 'fallas': True, 'horas': True, 'desempeno': 'CARITA_TEXTO', 'imagen': 'NORMAL',
-    'indicadores': 'COLEGIO', 'por_fila': 1, 'color': '', 'leyenda': True, 'titulo': '',
+    'indicadores': 'COLEGIO', 'por_fila': 1, 'color': '', 'leyenda': True, 'titulo': '', 'etiqueta': 'DIMENSION',
 }
 
 
@@ -187,7 +188,7 @@ def limpiar_diseno(datos):
         if clave in datos:
             d[clave] = bool(datos[clave])
     for clave, opciones in (('desempeno', OPCIONES_DESEMPENO), ('imagen', OPCIONES_IMAGEN),
-                            ('indicadores', OPCIONES_INDICADORES)):
+                            ('indicadores', OPCIONES_INDICADORES), ('etiqueta', OPCIONES_ETIQUETA)):
         if datos.get(clave) in dict(opciones):
             d[clave] = datos[clave]
     try:
@@ -204,6 +205,8 @@ def diseno(colegio):
     """El diseño del colegio con todo lo que la plantilla necesita ya calculado."""
     d = limpiar_diseno(getattr(colegio, 'diseno_preescolar', None))
     d['ancho_imagen'], d['alto_imagen'] = TAMANO_IMAGEN[d['imagen']]
+    d['nombre_bloque'] = dict(OPCIONES_ETIQUETA)[d['etiqueta']]                 # «Dimensión», «Área»…
+    d['nombre_bloque_plural'] = {'DIMENSION': 'Dimensiones', 'AREA': 'Áreas', 'ASIGNATURA': 'Asignaturas'}[d['etiqueta']]
     d['con_imagen'] = d['imagen'] != 'NINGUNA'
     d['carita'] = d['desempeno'] in ('CARITA_TEXTO', 'CARITA')
     d['texto'] = d['desempeno'] in ('CARITA_TEXTO', 'LETRA', 'TEXTO')

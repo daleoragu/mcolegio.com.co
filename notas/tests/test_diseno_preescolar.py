@@ -55,6 +55,18 @@ class OpcionesDelDiseno(ColegioDePrueba):
             from weasyprint import HTML
             HTML(string=cuerpo, base_url='/').write_pdf(os.environ['GUARDAR_MUESTRA'])
 
+    def test_por_areas_sin_imagenes(self):
+        self.assertEqual(dimensiones.diseno(self.a)['nombre_bloque'], 'Dimensión')
+        c = self.cliente(self.rectora)
+        url = reverse('notas:diseno_preescolar')
+        self.assertContains(c.get(url), 'Por áreas, sin imágenes')
+        c.post(url, {'accion': 'guardar', 'formato': 'DIMENSIONES', 'etiqueta': 'AREA', 'imagen': 'NINGUNA',
+                     'desempeno': 'TEXTO', 'por_fila': '1'})
+        self.a.refresh_from_db()
+        dz = dimensiones.diseno(self.a)
+        self.assertEqual((dz['etiqueta'], dz['nombre_bloque'], dz['con_imagen']), ('AREA', 'Área', False))
+        self.assertEqual(dimensiones.limpiar_diseno({'etiqueta': 'RARA'})['etiqueta'], 'DIMENSION')
+
     def test_solo_administracion(self):
         self.assertEqual(self.cliente(self.u_docente).get(reverse('notas:diseno_preescolar')).status_code, 403)
 
@@ -82,6 +94,14 @@ class BoletinConDiseno(BoletinPorDimensiones):
         self.assertIn('INFORME DESCRIPTIVO', html)
         self.assertIn('#0a7d3b', html)
         self.assertIn('Bj</strong> =', html)
+
+    def test_por_areas_sin_imagen(self):
+        self.a.diseno_preescolar = {'etiqueta': 'AREA', 'imagen': 'NINGUNA'}
+        self.a.save()
+        html = self.pdf('DIMENSIONES')['html']
+        self.assertIn('>ÁREA<', html)
+        self.assertNotIn('>DIMENSIÓN<', html)
+        self.assertNotIn('class="col-img"', html)
 
     # Las pruebas heredadas ya corren en su clase.
     test_marca_de_agua_por_nivel = test_formato_de_siempre = test_formato_por_dimensiones = None

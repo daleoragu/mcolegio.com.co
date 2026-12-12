@@ -74,7 +74,7 @@
     {% for d in boletin.dimensiones %}{% include "notas/boletin/_dimension_pre.html" %}{% endfor %}
     {% endif %}
     {% if not boletin.dimensiones %}
-    <p style="padding: 12px; color: #b91c1c;">Este curso no tiene dimensiones (materias) asignadas para el periodo.</p>
+    <p style="padding: 12px; color: #b91c1c;">Este curso no tiene {{ dz.nombre_bloque_plural|lower }} (materias) asignadas para el periodo.</p>
     {% endif %}
 
     <table class="dim obs-general" style="margin-top: 0;"><tr>

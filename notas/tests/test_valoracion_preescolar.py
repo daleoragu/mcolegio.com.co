@@ -45,6 +45,18 @@ class ValoracionPreescolar(ColegioDePrueba):
                       'Descripción del estudiante', 'name="nivel_%d"' % self.nico.id):
             self.assertContains(r, texto)
 
+    def test_sigue_el_diseno_del_colegio(self):
+        r = self.cliente(self.u_docente).get(self.url())
+        self.assertContains(r, '>DIMENSIÓN<')
+        self.assertContains(r, 'class="vp-img"')
+        self.a.diseno_preescolar = {'etiqueta': 'AREA', 'imagen': 'NINGUNA', 'docente': False, 'horas': False}
+        self.a.save()
+        r = self.cliente(self.u_docente).get(self.url())
+        self.assertContains(r, '>ÁREA<')
+        self.assertContains(r, 'Descripción del estudiante en esta área')
+        for texto in ('class="vp-img"', '>DOCENTE<', '>HRS<', '<img src="data:'):
+            self.assertNotContains(r, texto)
+
     def test_guardar_y_sale_en_el_boletin(self):
         r = self.cliente(self.u_docente).post(self.url(), {
             f'nivel_{self.nico.id}': 'SUPERIOR', f'obs_{self.nico.id}': '  Participa   con entusiasmo. ',
@@ -75,7 +87,7 @@ class ValoracionPreescolar(ColegioDePrueba):
                                       fecha=datetime.date(2026, 3, dia), estado='A')
         r = self.cliente(self.u_docente).get(self.url())
         self.assertContains(r, '3 tomadas en asistencia')
-        self.assertContains(r, '<span class="vp-f">3</span>', html=False)
+        self.assertContains(r, '<td class="vp-f">3</td>', html=False)
         boletin = get_datos_boletin_curso(self.a, self.transicion, self.p1, self.nico)[0]
         self.assertEqual(boletin['areas'][0]['materias'][0]['inasistencias'], 3)
 
