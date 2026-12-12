@@ -1,13 +1,14 @@
 {% comment %}
 Un bloque del boletín de preescolar por dimensiones. Variables: d (la dimensión), dz (el diseño del colegio,
 notas/boletin/dimensiones.py: diseno()).
-{% endcomment %}
+{% endcomment %}{% load nota_filters %}
 <table class="dim">
     {% if d.es_comportamiento %}
-    <tr><th></th>{% if dz.docente %}<th>DOCENTE</th>{% endif %}<th colspan="{{ dz.n_desempeno }}">DESEMPEÑO</th></tr>
+    <tr><th></th>{% if dz.docente %}<th>DOCENTE</th>{% endif %}{% if dz.puesto %}<th class="angosta">NOTA</th>{% endif %}<th colspan="{{ dz.n_desempeno }}">DESEMPEÑO</th></tr>
     <tr>
         <td class="nom">{{ d.nombre }}</td>
         {% if dz.docente %}<td>{{ d.docente_nombre }}</td>{% endif %}
+        {% if dz.puesto %}<td class="nota"><strong>{{ d.def|coma_decimal|default:"—" }}</strong></td>{% endif %}
         {% if dz.texto %}<td>{% if dz.letra %}<strong>{{ d.letra|default:"—" }}</strong>{% if d.desempeno_txt %} · {% endif %}{% endif %}{{ d.desempeno_txt|default:"—" }}</td>{% endif %}
         {% if dz.carita %}<td class="carita-celda">{% with v=d.v_n %}{% include "notas/fragmentos/carita_desempeno.html" %}{% endwith %}</td>{% endif %}
     </tr>
@@ -20,12 +21,13 @@ notas/boletin/dimensiones.py: diseno()).
     <tr><td class="col-img"><img src="{{ d.imagen }}" alt=""></td><td class="texto" colspan="{{ dz.colspan_texto_comp }}"></td></tr>
     {% endif %}
     {% else %}
-    <tr><th>{{ dz.nombre_bloque|upper }}</th>{% if dz.docente %}<th>DOCENTE</th>{% endif %}{% if dz.fallas %}<th class="angosta">FALLAS</th>{% endif %}{% if dz.horas %}<th class="angosta">HRS</th>{% endif %}<th colspan="{{ dz.n_desempeno }}">DESEMPEÑO</th></tr>
+    <tr><th>{{ dz.nombre_bloque|upper }}</th>{% if dz.docente %}<th>DOCENTE</th>{% endif %}{% if dz.fallas %}<th class="angosta">FALLAS</th>{% endif %}{% if dz.horas %}<th class="angosta">HRS</th>{% endif %}{% if dz.puesto %}<th class="angosta">NOTA</th>{% endif %}<th colspan="{{ dz.n_desempeno }}">DESEMPEÑO</th></tr>
     <tr>
         <td class="nom">{{ d.nombre }}</td>
         {% if dz.docente %}<td>{{ d.docente_nombre }}</td>{% endif %}
         {% if dz.fallas %}<td>{{ d.inasistencias|default_if_none:"0" }}</td>{% endif %}
         {% if dz.horas %}<td>{{ d.ih|default_if_none:"" }}</td>{% endif %}
+        {% if dz.puesto %}<td class="nota"><strong>{{ d.def|coma_decimal|default:"—" }}</strong></td>{% endif %}
         {% if dz.texto %}<td>{% if dz.letra %}<strong>{{ d.letra|default:"—" }}</strong>{% if d.desempeno_txt %} · {% endif %}{% endif %}{{ d.desempeno_txt|default:"—" }}</td>{% endif %}
         {% if dz.carita %}<td class="carita-celda">{% with v=d.v_n %}{% include "notas/fragmentos/carita_desempeno.html" %}{% endwith %}</td>{% endif %}
     </tr>

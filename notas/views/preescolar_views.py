@@ -82,6 +82,9 @@ def valoracion_preescolar(request):
         return render(request, 'notas/docente/valoracion_preescolar.html', ctx)
 
     curso, materia = asignacion.curso, asignacion.materia
+    # La nota con que queda cada carita (sale en el boletín si el colegio muestra «Nota y puesto»).
+    ctx['valores'] = {v: str(valor_de_nivel(colegio, v, materia.id, curso.grado)).replace('.', ',')
+                      for v, _ in NIVELES}
     estudiantes = list(Estudiante.objects.filter(colegio=colegio, curso=curso, is_active=True)
                        .select_related('user').order_by('user__last_name', 'user__first_name'))
     cerrado = not periodo.esta_activo

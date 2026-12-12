@@ -123,6 +123,7 @@ def _diseno_desde_post(post):
     return dimensiones.limpiar_diseno({
         'docente': post.get('docente') == 'on', 'fallas': post.get('fallas') == 'on',
         'horas': post.get('horas') == 'on', 'leyenda': post.get('leyenda') == 'on',
+        'puesto': post.get('puesto') == 'on',
         'desempeno': post.get('desempeno'), 'imagen': post.get('imagen'),
         'indicadores': post.get('indicadores'), 'por_fila': post.get('por_fila'),
         'color': '' if post.get('sin_color') == 'on' else post.get('color'),
@@ -133,6 +134,7 @@ def _diseno_desde_post(post):
 def _muestra(request, colegio, diseno_guardar):
     """PDF con datos inventados y el diseño dado (guardado o no)."""
     import datetime
+    from decimal import Decimal
     from types import SimpleNamespace
 
     from django.http import HttpResponse
@@ -160,6 +162,7 @@ def _muestra(request, colegio, diseno_guardar):
         dims.append({
             'nombre': nombre, 'docente_nombre': 'Docente de ejemplo', 'inasistencias': fallas, 'ih': ih, 'v_n': v,
             'desempeno_txt': dimensiones.NOMBRES[v], 'letra': dimensiones.LETRAS[v],
+            'def': {'SUPERIOR': Decimal('4.8'), 'ALTO': Decimal('4.3'), 'BASICO': Decimal('3.5')}.get(v),
             'logros': [SimpleNamespace(descripcion=t) for t in logros],
             'observacion': 'Participa con entusiasmo en las actividades.' if v == 'SUPERIOR' else '',
             'imagen': dimensiones.dibujo(dimensiones.tipo_de_dimension(nombre)),
@@ -167,7 +170,8 @@ def _muestra(request, colegio, diseno_guardar):
         })
     estudiante = SimpleNamespace(user=SimpleNamespace(first_name='Estudiante', last_name='De Ejemplo'))
     boletin = {'estudiante': estudiante, 'dimensiones': dims, 'filas_dimensiones': dimensiones.en_filas(dims, 2),
-               'observacion_general': 'Texto de ejemplo para las observaciones generales.'}
+               'observacion_general': 'Texto de ejemplo para las observaciones generales.',
+               'promedio_general': Decimal('4.34'), 'puesto': 3}
     curso = SimpleNamespace(nombre='Transición A', sede=None, nivel='PRE', director_grado=None)
     periodo = SimpleNamespace(get_nombre_display='Primer periodo', ano_lectivo=ano_vigente(colegio))
     hoy = datetime.date.today()

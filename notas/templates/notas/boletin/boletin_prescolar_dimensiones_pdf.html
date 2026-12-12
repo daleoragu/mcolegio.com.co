@@ -77,6 +77,10 @@
     <p style="padding: 12px; color: #b91c1c;">Este curso no tiene {{ dz.nombre_bloque_plural|lower }} (materias) asignadas para el periodo.</p>
     {% endif %}
 
+    {% if dz.puesto and boletin.dimensiones %}<table class="dim promedio-pre"><tr>
+        <td style="text-align:left;"><strong>PROMEDIO DEL PERIODO:</strong> {{ boletin.promedio_general|coma_decimal|default:"—" }}</td>
+        {% if boletin.puesto %}<td style="width: 30%;"><strong>PUESTO:</strong> {{ boletin.puesto }}</td>{% endif %}
+    </tr></table>{% endif %}
     <table class="dim obs-general" style="margin-top: 0;"><tr>
         <td style="width: 22%; text-align:left; font-weight:bold;">OBSERVACIONES</td>
         <td style="height: 42px;">{{ boletin.observacion_general|default:"" }}</td>

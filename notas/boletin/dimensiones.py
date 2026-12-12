@@ -193,6 +193,8 @@ def en_boletin(nombre, dz):
 DISENO_DEFECTO = {
     'docente': True, 'fallas': True, 'horas': True, 'desempeno': 'CARITA_TEXTO', 'imagen': 'NORMAL',
     'indicadores': 'COLEGIO', 'por_fila': 1, 'color': '', 'leyenda': True, 'titulo': '', 'etiqueta': 'DIMENSION',
+    # Nota y puesto: para colegios que califican preescolar con números (planilla o Excel).
+    'puesto': False,
 }
 
 
@@ -207,7 +209,7 @@ def limpiar_diseno(datos):
     """Solo claves y valores conocidos; lo demás toma el valor por defecto."""
     d = dict(DISENO_DEFECTO)
     datos = datos if isinstance(datos, dict) else {}
-    for clave in ('docente', 'fallas', 'horas', 'leyenda'):
+    for clave in ('docente', 'fallas', 'horas', 'leyenda', 'puesto'):
         if clave in datos:
             d[clave] = bool(datos[clave])
     for clave, opciones in (('desempeno', OPCIONES_DESEMPENO), ('imagen', OPCIONES_IMAGEN),
@@ -237,8 +239,8 @@ def diseno(colegio):
     d['redactar'] = (d['indicadores'] == 'REDACTADOS' or
                      (d['indicadores'] == 'COLEGIO' and getattr(colegio, 'formatear_logros_automatico', False)))
     n_desemp = int(d['texto']) + int(d['carita'])
-    d['n_columnas'] = 1 + int(d['docente']) + int(d['fallas']) + int(d['horas']) + n_desemp
-    d['n_columnas_comp'] = 1 + int(d['docente']) + n_desemp
+    d['n_columnas'] = 1 + int(d['docente']) + int(d['fallas']) + int(d['horas']) + int(d['puesto']) + n_desemp
+    d['n_columnas_comp'] = 1 + int(d['docente']) + int(d['puesto']) + n_desemp
     d['colspan_texto'] = d['n_columnas'] - 1 if d['con_imagen'] else d['n_columnas']
     d['colspan_texto_comp'] = d['n_columnas_comp'] - 1 if d['con_imagen'] else d['n_columnas_comp']
     d['n_desempeno'] = n_desemp

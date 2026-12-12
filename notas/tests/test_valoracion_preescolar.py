@@ -163,3 +163,32 @@ class PreescolarEnLaPlanilla(MontajePreescolar):
         self.assertTrue(any(isinstance(v, str) and '!$D$2:$D$' in v for v in formulas), formula)
         self.assertTrue(all('!$D$' not in str(normal.cell(f, encabezados(normal)['Desempeño']).value)
                             for f in range(5, normal.max_row + 1)))
+
+
+class FallasYNotaEnLaValoracion(MontajePreescolar):
+
+    def test_boton_para_traer_las_fallas_de_asistencia(self):
+        r = self.cliente(self.u_docente).get(self.url())
+        self.assertContains(r, 'class="btn btn-outline-secondary vp-sync"', count=2)
+        self.assertContains(r, 'id="vp-sync-todas"')
+        self.assertContains(r, reverse('notas:get_inasistencias_auto'))
+
+    def test_nota_en_la_vista_previa_solo_con_nota_y_puesto(self):
+        r = self.cliente(self.u_docente).get(self.url())
+        self.assertNotContains(r, 'class="vp-nota"')
+        self.assertEqual(r.context['valores']['SUPERIOR'], '4,8')
+        self.a.diseno_preescolar = {'puesto': True}
+        self.a.save()
+        r = self.cliente(self.u_docente).get(self.url())
+        self.assertContains(r, 'class="vp-nota"')
+        self.assertContains(r, '<th>NOTA</th>')
+
+    def test_diseno_guarda_nota_y_puesto(self):
+        r = self.cliente(self.rectora).get(reverse('notas:diseno_preescolar'))
+        self.assertContains(r, 'name="puesto"')
+        r = self.cliente(self.rectora).post(reverse('notas:diseno_preescolar'), {'puesto': 'on', 'fallas': 'on'})
+        self.assertIn(r.status_code, (200, 302))
+        self.a.refresh_from_db()
+        self.assertTrue(self.a.diseno_preescolar['puesto'])
+        r = self.cliente(self.rectora).post(reverse('notas:diseno_preescolar'), {'puesto': 'on', 'accion': 'muestra'})
+        self.assertEqual(r['Content-Type'], 'application/pdf')
