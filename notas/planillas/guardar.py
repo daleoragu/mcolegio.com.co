@@ -169,7 +169,9 @@ def recalcular_definitivas(asignacion):
         componentes.setdefault((cal.estudiante_id, cal.periodo_id), {})[cal.tipo_nota] = valor
     cambiadas = 0
     for cal in base.filter(tipo_nota='PROM_PERIODO'):
-        notas = componentes.get((cal.estudiante_id, cal.periodo_id), {})
+        notas = componentes.get((cal.estudiante_id, cal.periodo_id))
+        if not notas:
+            continue        # sin componentes (valoración directa de preescolar, Excel viejo): se deja como está
         nueva = sum((notas.get(c, Decimal('0')) * p for c, p in pesos.items()), Decimal('0'))
         nueva = nueva.quantize(CENTESIMA, rounding=ROUND_HALF_UP)
         if cal.valor_nota != nueva:

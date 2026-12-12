@@ -8,7 +8,7 @@ from .views import (
     dashboard_views,
     admin_tools_views,
     ingreso_notas_views,
-    indicador_views,
+    indicador_views, preescolar_views,
     plan_mejoramiento_views,
     observador_views,
     asistencia_views,
@@ -182,6 +182,7 @@ urlpatterns = [
 
     # --- Rutas para Docentes ---
     path('docente/ingresar-notas/', ingreso_notas_views.IngresoNotasView.as_view(), name='ingresar_notas_periodo'),
+    path('docente/valoracion-preescolar/', preescolar_views.valoracion_preescolar, name='valoracion_preescolar'),
     path('docente/ingresar-notas/nodos/', ingreso_notas_views.guardar_nodos, name='guardar_nodos'),
     path('docente/exportar-planillas/<int:docente_id>/<int:periodo_id>/', import_export_planillas_views.exportar_planillas_docente, name='exportar_planillas_docente'),
     path('docente/planillas/', planillas_views.mis_planillas, name='mis_planillas'),

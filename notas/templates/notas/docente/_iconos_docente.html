@@ -6,6 +6,7 @@
     <h3 class="app-seccion-tit"><i class="fas fa-pen-to-square fa-fw"></i>Notas y evaluación</h3>
     <div class="app-grid">
         <a href="{% url 'notas:ingresar_notas_periodo' %}" class="app-icon"><div class="icon-container bg-notas"><i class="fas fa-edit"></i></div><span class="app-label">Ingresar Notas</span></a>
+        {% if tiene_preescolar %}<a href="{% url 'notas:valoracion_preescolar' %}" class="app-icon"><div class="icon-container bg-notas"><i class="fas fa-shapes"></i></div><span class="app-label">Valoración preescolar</span></a>{% endif %}
         <a href="{% url 'notas:mis_planillas' %}" class="app-icon"><div class="icon-container bg-planillas"><i class="fas fa-table-cells"></i></div><span class="app-label">Mis planillas</span></a>
         <a href="{% url 'notas:subir_planilla' %}" class="app-icon"><div class="icon-container bg-planillas"><i class="fas fa-upload"></i></div><span class="app-label">Subir planilla</span></a>
         {% if 'acuerdos' in mods %}<a href="{% url 'acuerdos:inicio' %}" class="app-icon"><div class="icon-container bg-planillas" style="background:linear-gradient(135deg,#0f766e,#115e59);"><i class="fas fa-handshake"></i></div><span class="app-label">Acuerdo pedagógico</span></a>{% endif %}

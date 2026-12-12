@@ -59,6 +59,12 @@
 {% endblock %}
 
 {% block content %}
+    {% if asignacion_seleccionada and asignacion_seleccionada.curso.nivel == 'PRE' %}
+    <div class="alert alert-info d-flex flex-wrap gap-2 align-items-center">
+        <div class="flex-grow-1"><strong>Esta es una dimensión de preescolar.</strong> Valórela con caritas y la descripción de cada estudiante, tal como sale en el boletín. Aquí puede seguir editando los indicadores.</div>
+        <a class="btn btn-sm btn-primary" href="{% url 'notas:valoracion_preescolar' %}?asignacion_id={{ asignacion_seleccionada.id }}&periodo_id={{ periodo_seleccionado.id }}"><i class="fas fa-shapes me-1"></i>Ir a la valoración de preescolar</a>
+    </div>
+    {% endif %}
     <div class="container-notas" 
         {% if asignacion_seleccionada and periodo_seleccionado %}
             data-csrf-token="{{ csrf_token }}"
