@@ -705,6 +705,9 @@ class Estudiante(models.Model):
     motivo_retiro = models.CharField(max_length=20, choices=MOTIVOS_RETIRO, blank=True, default='',
                                      verbose_name='Motivo del retiro')
     nota_retiro = models.CharField(max_length=300, blank=True, default='', verbose_name='Observación del retiro')
+    # A qué año lectivo corresponde el curso de hoy. Tras la promoción de diciembre el curso ya es el del año
+    # siguiente; con esto los certificados y el historial saben qué grado hizo en cada año.
+    ano_curso = models.PositiveIntegerField(null=True, blank=True, verbose_name='Año del curso actual')
 
     # NUEVO CAMPO AÑADIDO PARA INCLUSIÓN
     es_inclusion = models.BooleanField(default=False, verbose_name="Estudiante de Inclusión", help_text="Marcar si el estudiante pertenece al programa de inclusión. Cómo entra al puesto y al promedio del curso se define en la configuración de calificaciones.")
@@ -718,6 +721,15 @@ class Estudiante(models.Model):
     pin_carnet = models.CharField(max_length=6, blank=True, default='', verbose_name="PIN del carné")
     pin_fallidos = models.PositiveSmallIntegerField(default=0, editable=False)
     pin_bloqueado_hasta = models.DateTimeField(null=True, blank=True, editable=False)
+
+    def save(self, *args, **kwargs):
+        if self.ano_curso is None and self.curso_id and self.colegio_id:
+            # Estudiante nuevo: su curso es del año vigente, o del siguiente si la promoción del vigente ya se hizo.
+            vigente = self.colegio.ano_vigente
+            if vigente and HistorialMatricula.objects.filter(colegio_id=self.colegio_id, ano_lectivo=vigente).exists():
+                vigente += 1
+            self.ano_curso = vigente
+        super().save(*args, **kwargs)
 
     def __str__(self): 
         return self.user.get_full_name() or self.user.username
@@ -877,3 +889,33 @@ class HistorialMatricula(models.Model):
 
     def __str__(self):
         return f'{self.estudiante} · {self.ano_lectivo} · {self.curso_nombre} · {self.get_resultado_display()}'
+
+
+class PromocionAnticipada(models.Model):
+    """Promoción anticipada (Decreto 1290, art. 7): durante el año el estudiante pasa al grado siguiente.
+
+    Ese año queda matriculado en el grado de origen y termina en el de destino; los certificados lo dicen así.
+    """
+    colegio = models.ForeignKey(Colegio, on_delete=models.CASCADE, related_name='promociones_anticipadas')
+    estudiante = models.ForeignKey(Estudiante, on_delete=models.CASCADE, related_name='promociones_anticipadas')
+    ano_lectivo = models.PositiveIntegerField(verbose_name='Año lectivo')
+    curso_origen = models.ForeignKey(Curso, on_delete=models.SET_NULL, null=True, blank=True, related_name='+')
+    curso_origen_nombre = models.CharField(max_length=100, blank=True)
+    grado_origen = models.SmallIntegerField(null=True, blank=True)
+    curso_destino = models.ForeignKey(Curso, on_delete=models.SET_NULL, null=True, blank=True, related_name='+')
+    curso_destino_nombre = models.CharField(max_length=100, blank=True)
+    grado_destino = models.SmallIntegerField(null=True, blank=True)
+    fecha = models.DateField(verbose_name='Fecha de la promoción')
+    acta = models.CharField(max_length=60, blank=True, verbose_name='Acta o resolución')
+    observacion = models.CharField(max_length=300, blank=True, verbose_name='Observación')
+    registrado = models.DateTimeField(auto_now_add=True)
+    registrado_por = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='+')
+
+    class Meta:
+        unique_together = ('estudiante', 'ano_lectivo')
+        ordering = ['-ano_lectivo']
+        verbose_name = 'Promoción anticipada'
+        verbose_name_plural = 'Promociones anticipadas'
+
+    def __str__(self):
+        return f'{self.estudiante} · {self.ano_lectivo} · {self.curso_origen_nombre} → {self.curso_destino_nombre}'

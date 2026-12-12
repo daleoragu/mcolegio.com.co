@@ -5,14 +5,16 @@
 <p style="text-align:center; font-weight:bold; font-size:12.5px; margin-top:44px;">{{ c.quien_certifica }}</p>
 <p style="text-align:center; font-weight:bold; font-size:12.5px; margin:26px 0 30px;">CERTIFICA:</p>
 <p class="texto" style="font-size:12px;">Que <strong>{{ c.nombre }}</strong>{% if c.documento %}, identificado(a) con {{ c.tipo_documento }} N.° <strong>{{ c.documento }}</strong>{% endif %},
-    se encuentra matriculado(a) en {{ c.colegio }} en el grado <strong>{{ c.grado|lower }}</strong> para el año <strong>{{ c.ano }}</strong>.</p>
+    {% include 'certificados/_frase_estudio.html' with minus=True %}</p>
+{% if c.anticipada %}<p class="texto" style="font-size:12px; margin-top:14px;">{{ c.anticipada }}</p>{% endif %}
 {% if c.solicitante %}<p class="texto" style="font-size:12px; margin-top:22px;">El presente certificado se expide a solicitud de {{ c.solicitante }}.</p>{% endif %}
 <div style="height:30px"></div>
 {% else %}
 <h1 style="margin-top:40px">CERTIFICADO DE ESTUDIO</h1>
 <p class="texto" style="font-size:12px; margin-top:30px;">{% if c.firma_nombre %}{% if c.suscrito %}{{ c.suscrito }}{% else %}El(la) suscrito(a) {{ c.firma_cargo }}{% endif %} de{% else %}La{% endif %} <strong>{{ c.colegio|upper }}</strong>{% if c.resolucion %}, aprobada por {{ c.resolucion }}{% endif %}{% if c.dane %} y con código DANE {{ c.dane }}{% endif %}{% if c.resolucion or c.dane %},{% endif %}
     HACE CONSTAR que <strong>{{ c.nombre }}</strong>{% if c.documento %}, identificado(a) con {{ c.tipo_documento }} No. <strong>{{ c.documento }}</strong>{% endif %},
-    se encuentra matriculado(a) en esta institución en el grado <strong>{{ c.grado|upper }}</strong> para el año lectivo <strong>{{ c.ano }}</strong>.</p>
+    {% include 'certificados/_frase_estudio.html' with minus=False %}</p>
+{% if c.anticipada %}<p class="texto" style="font-size:12px; margin-top:14px;">{{ c.anticipada }}</p>{% endif %}
 <div style="height:40px"></div>
 {% if c.solicitante %}<p class="texto" style="font-size:12px;">El presente certificado se expide a solicitud de {{ c.solicitante }}.</p>{% endif %}
 {% endif %}

@@ -22,6 +22,7 @@
 </table>
 {% if c.parcial %}<div class="parcial">El año lectivo {{ c.ano }} está en curso: las valoraciones son las acumuladas a la fecha de expedición y pueden cambiar.</div>
 {% elif c.resultado %}<div class="resultado">Resultado del año: <strong>{{ c.resultado }}</strong>.</div>{% endif %}
+{% if c.anticipada %}<div class="resultado">{{ c.anticipada }}</div>{% endif %}
 {% if c.escala %}<p class="escala"><strong>Escala de valoración institucional (Decreto 1290 de 2009):</strong>
     {% for e in c.escala %}{{ e.nombre }} {{ e.min }} a {{ e.max }}{% if not forloop.last %} · {% endif %}{% endfor %}.</p>{% endif %}
 {% endblock %}

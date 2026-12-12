@@ -121,6 +121,7 @@ urlpatterns = [
     path('admin/gestion-academica/cursos/editar/<int:curso_id>/', gestion_academica_views.editar_curso_vista, name='editar_curso'),
     path('admin/gestion-academica/cursos/eliminar/<int:curso_id>/', gestion_academica_views.eliminar_curso_vista, name='eliminar_curso'),
     path('admin/gestion-academica/cursos/promocion/', promocion_views.promocion_anual, name='promocion_anual'),
+    path('admin/estudiantes/<int:estudiante_id>/promocion-anticipada/', promocion_views.promocion_anticipada, name='promocion_anticipada'),
     path('admin/gestion-academica/cursos/promocion/comision/<int:estudiante_id>/', comision_views.comision_estudiante, name='comision_estudiante'),
     path('admin/gestion-academica/cursos/promocion/permisos/', comision_views.permisos_comision, name='permisos_comision'),
     path('alertas-tempranas/pedir-permiso/', comision_views.pedir_permiso_comision, name='pedir_permiso_comision'),

@@ -58,8 +58,17 @@ def panel(request):
 def estudiante(request, estudiante_id):
     est = get_object_or_404(Estudiante.objects.select_related('user', 'curso'), id=estudiante_id,
                             colegio=request.colegio)
+    from notas.matriculas import CURSA, MATRICULADO
+    matriculas = logica.anos_estudio(est)
+    vigente = logica.ano_actual(request.colegio)
+    actual = next((m for m in matriculas if m.ano == vigente), None)
+    proyectar = (actual is not None and actual.estado == CURSA and actual.grado is not None
+                 and not any(m.ano == vigente + 1 for m in matriculas))
     return render(request, 'certificados/estudiante.html', {
         'colegio': request.colegio, 'est': est, 'anos': logica.anos_disponibles(est),
+        'matriculas': matriculas, 'proyectar_siguiente': proyectar, 'ano_siguiente': vigente + 1,
+        'MATRICULADO': MATRICULADO,
+        'anticipadas': est.promociones_anticipadas.all(),
         'emitidos': est.certificados.all(),
         'solicitudes': est.solicitudes_certificado.all()[:10],
     })

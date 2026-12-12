@@ -1,0 +1,9 @@
+{% spaceless %}{% comment %}
+La frase del certificado de estudio según el año: el que cursa, uno terminado o el siguiente (ya matriculado).
+Certificados viejos (sin «estado») dicen lo de siempre.
+{% endcomment %}
+{% with g=c.grado %}
+{% if c.estado == 'CURSO' %}cursó en {% if minus %}{{ c.colegio }}{% else %}esta institución{% endif %} el grado <strong>{% if minus %}{{ g|lower }}{% else %}{{ g|upper }}{% endif %}</strong> en el año lectivo <strong>{{ c.ano }}</strong>{% if c.resultado %} y {{ c.resultado }}{% endif %}.
+{% elif c.estado == 'MATRICULADO' %}se encuentra matriculado(a) en {% if minus %}{{ c.colegio }}{% else %}esta institución{% endif %} para cursar el grado <strong>{% if minus %}{{ g|lower }}{% else %}{{ g|upper }}{% endif %}</strong> en el año lectivo <strong>{{ c.ano }}</strong>.
+{% else %}se encuentra matriculado(a) en {% if minus %}{{ c.colegio }}{% else %}esta institución{% endif %} y cursa el grado <strong>{% if minus %}{{ g|lower }}{% else %}{{ g|upper }}{% endif %}</strong> en el año lectivo <strong>{{ c.ano }}</strong>.
+{% endif %}{% endwith %}{% endspaceless %}

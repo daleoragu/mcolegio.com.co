@@ -23,19 +23,35 @@
         </div>
         <div class="ce-tarjeta">
             <h5><i class="fas fa-id-card me-2 text-success"></i>Certificado de estudio</h5>
-            {% if est.is_active and est.curso %}
-            <p class="small text-muted">Certifica que está matriculado en {{ est.curso.nombre }}.</p>
+            {% if matriculas or proyectar_siguiente %}
             <form method="post" action="{% url 'certificados:generar' est.id %}" target="_blank">{% csrf_token %}
                 <input type="hidden" name="tipo" value="ESTUDIO">
-                <div class="d-flex flex-wrap gap-3 small mb-2">
-                    <label class="form-check"><input class="form-check-input" type="radio" name="siguiente" value="0" checked> Este año</label>
-                    <label class="form-check"><input class="form-check-input" type="radio" name="siguiente" value="1"> El año siguiente <span class="text-muted">(ya matriculado; sale el grado que sigue)</span></label>
-                </div>
+                <label class="form-label small mb-1" for="ce-ano-estudio">Año</label>
+                <select class="form-select form-select-sm mb-2" id="ce-ano-estudio" name="ano">
+                    {% if proyectar_siguiente %}<option value="{{ ano_siguiente }}">{{ ano_siguiente }} · matriculado para el grado siguiente</option>{% endif %}
+                    {% for m in matriculas %}
+                    <option value="{{ m.ano }}"{% if m.estado == 'CURSA' %} selected{% endif %}>{{ m.ano }} · {{ m.grado_y_curso }} · {% if m.estado == 'CURSA' %}lo cursa{% elif m.estado == 'MATRICULADO' %}matriculado{% else %}cursado{% endif %}</option>
+                    {% endfor %}
+                </select>
                 <label class="form-label small mb-1" for="ce-solicitante">Se expide a solicitud de <span class="text-muted">(opcional)</span></label>
                 <input class="form-control form-control-sm mb-2" id="ce-solicitante" name="solicitante" maxlength="150"
                        placeholder="Ej.: la madre de familia, Sra. …">
                 <button class="btn btn-success btn-sm"><i class="fas fa-file-pdf me-1"></i>Generar</button></form>
-            {% else %}<p class="text-muted small mb-0">Solo para estudiantes matriculados. Para un exalumno, use el de calificaciones.</p>{% endif %}
+            {% else %}<p class="text-muted small mb-0">No tiene matrícula registrada en ningún año.</p>{% endif %}
+        </div>
+        <div class="ce-tarjeta">
+            <h5><i class="fas fa-timeline me-2 text-secondary"></i>Grado por año</h5>
+            <table class="table table-sm small mb-1">
+                <thead><tr><th>Año</th><th>Grado</th><th>Estado</th></tr></thead>
+                <tbody>
+                {% for m in matriculas %}
+                <tr><td><strong>{{ m.ano }}</strong></td>
+                    <td>{{ m.grado_y_curso }}{% if m.anticipada %}<div class="text-muted">Se matriculó en {{ m.grado_matriculado|lower }}; promoción anticipada el {{ m.anticipada.fecha|date:"d/m/Y" }}{% if m.anticipada.acta %} ({{ m.anticipada.acta }}){% endif %}</div>{% endif %}</td>
+                    <td>{% if m.estado == 'CURSA' %}<span class="badge bg-primary">Lo cursa</span>{% elif m.estado == 'MATRICULADO' %}<span class="badge bg-info text-dark">Matriculado</span>{% else %}{{ m.resultado_txt }}{% endif %}</td></tr>
+                {% empty %}<tr><td colspan="3" class="text-muted">Sin registros.</td></tr>{% endfor %}
+                </tbody>
+            </table>
+            {% if est.is_active and est.curso %}<a class="small" href="{% url 'notas:promocion_anticipada' est.id %}"><i class="fas fa-forward me-1"></i>Promoción anticipada</a>{% endif %}
         </div>
     </div>
     <div class="col-lg-6">

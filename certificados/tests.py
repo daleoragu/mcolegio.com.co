@@ -74,8 +74,12 @@ class Certificados(ConNotas):
         ex = self.estudiantes[1]
         ex.is_active = False
         ex.save()
+        # Un retirado ya no «cursa»: el certificado dice que cursó ese año y se retiró.
+        c = logica.emitir(ex, 'ESTUDIO').contenido
+        self.assertEqual(c['estado'], 'CURSO')
+        self.assertIn('RETIRÓ', c['resultado'])
         with self.assertRaises(logica.SinDatos):
-            logica.emitir(ex, 'ESTUDIO')
+            logica.emitir(ex, 'ESTUDIO', 2019)
 
     # --- Excel ---------------------------------------------------------------
     def test_importar_anos_anteriores_y_crear_exalumno(self):
