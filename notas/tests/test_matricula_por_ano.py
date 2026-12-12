@@ -126,3 +126,82 @@ class MatriculaPorAno(ColegioDePrueba):
         self.assertContains(r, 'Grado por año')
         self.assertContains(r, '2027 · Tercero (301) · matriculado')
         self.assertContains(r, '2026 · Segundo (201) · cursado')
+
+
+class AnoConPromocionParcial(MatriculaPorAno):
+    """Solo un curso se promovió: el año 2026 no debe quedar «truncado» en libros ni en certificados."""
+
+    def promover_solo_segundo(self):
+        otro = self.crear_estudiante('tomas', curso=self.tercero)          # 301 aún sin promover
+        datos = {'ano': '2026', 'accion': 'promover', f'destino_{self.segundo.id}': str(self.tercero.id),
+                 f'resultado_{self.nina.id}': 'PROMOVIDO'}
+        datos[f'destino_{self.tercero.id}'] = ''
+        r = self.cliente(self.rectora).post(reverse('notas:promocion_anual'), datos)
+        self.assertEqual(r.status_code, 302)
+        self.nina.refresh_from_db()
+        return otro
+
+    def test_libro_lee_todos_los_cursos_del_ano(self):
+        from certificados import libro
+        from notas.boletin.logic import estudiantes_del_curso_en
+        otro = self.promover_solo_segundo()
+        self.assertEqual((self.nina.curso, self.nina.ano_curso), (self.tercero, 2027))
+        cursos = libro.cursos_del_ano(self.a, 2026)
+        self.assertIn(self.segundo, cursos)
+        self.assertIn(self.tercero, cursos)
+        # 301 de 2026: el que sigue ahí, no la que llegó promovida para 2027.
+        en_301 = list(estudiantes_del_curso_en(self.a, self.tercero, 2026))
+        self.assertEqual(en_301, [otro])
+        self.assertEqual(list(estudiantes_del_curso_en(self.a, self.segundo, 2026)), [self.nina])
+        self.assertEqual(list(estudiantes_del_curso_en(self.a, self.tercero, 2027)), [self.nina])
+
+    def test_certificados_buscan_el_curso_de_ese_ano(self):
+        self.promover_solo_segundo()
+        c = self.cliente(self.rectora)
+        r = c.get(reverse('certificados:panel'), {'ano': '2026', 'curso_id': self.segundo.id})
+        self.assertContains(r, 'Lina')
+        self.assertContains(r, 'Curso en 2026')
+        self.assertContains(r, '(hoy 301)')
+        r = c.get(reverse('certificados:panel'), {'ano': '2026', 'curso_id': self.tercero.id})
+        self.assertNotContains(r, 'Lina')
+        self.assertContains(r, 'Tomas')
+
+
+class PromocionConElAnoSiguienteCreado(MatriculaPorAno):
+    """Ya existen los periodos de 2027: la promoción debe ser la de 2026, y si quedó en 2027 se corrige."""
+
+    @classmethod
+    def setUpTestData(cls):
+        super().setUpTestData()
+        from notas.models import PeriodoAcademico
+        for p in list(PeriodoAcademico.objects.filter(colegio=cls.a, ano_lectivo=2026)):
+            p.pk = None
+            p.ano_lectivo = 2027
+            p.fecha_inicio = p.fecha_inicio.replace(year=2027)
+            p.fecha_fin = p.fecha_fin.replace(year=2027)
+            p.save()
+
+    def test_propone_el_ano_que_cursan(self):
+        r = self.cliente(self.rectora).get(reverse('notas:promocion_anual'))
+        self.assertEqual(r.context['ano'], 2026)
+
+    def test_no_promueve_en_un_ano_que_no_cursan_y_corrige_el_ano(self):
+        from notas.models import HistorialMatricula
+        c = self.cliente(self.rectora)
+        r = c.get(reverse('notas:promocion_anual') + '?ano=2027')
+        self.assertContains(r, 'todavía están cursando')
+        self.assertEqual(r.context['total_estudiantes'], 0)
+        # Una promoción que quedó escrita como 2027 (como pasó antes de este arreglo).
+        self.promover()
+        HistorialMatricula.objects.filter(colegio=self.a).update(ano_lectivo=2027)
+        Estudiante.objects.filter(pk=self.nina.pk).update(ano_curso=2028)
+        r = c.get(reverse('notas:promocion_anual') + '?ano=2027')
+        self.assertContains(r, 'Corregir el año')
+        r = c.post(reverse('notas:promocion_anual'), {'ano': '2027', 'accion': 'cambiar_ano', 'ano_nuevo': '2026'})
+        self.assertEqual(r.status_code, 302)
+        self.nina.refresh_from_db()
+        self.assertEqual(self.nina.ano_curso, 2027)
+        m26 = matriculas.matricula_en(self.nina, 2026)
+        self.assertEqual((m26.grado, m26.estado), (2, matriculas.CURSO))
+        self.assertEqual(matriculas.matricula_en(self.nina, 2027).estado, matriculas.MATRICULADO)
+        self.assertFalse(HistorialMatricula.objects.filter(colegio=self.a, ano_lectivo=2027).exists())
