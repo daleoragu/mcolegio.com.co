@@ -10,7 +10,7 @@ from django.contrib.auth.models import User
 from django.db import transaction
 from django.utils import timezone
 
-from notas.models import (Curso, EscalaValoracion, Estudiante, FichaEstudiante, HistorialMatricula,
+from notas.models import (Curso, EscalaValoracion, Estudiante, FichaEstudiante, HistorialMatricula, PromocionAnticipada,
                           PeriodoAcademico)
 from notas.models.perfiles import NOMBRE_GRADO
 
@@ -44,7 +44,10 @@ def anos_disponibles(estudiante):
     anos |= set(HistorialMatricula.objects.filter(estudiante=estudiante, curso__isnull=False)
                 .values_list('ano_lectivo', flat=True))
     if estudiante.is_active and estudiante.curso_id:
-        anos.add(ano_actual(colegio))
+        from notas.matriculas import ano_del_curso
+        ano = ano_del_curso(estudiante)
+        if ano <= ano_actual(colegio):      # el curso de un año que todavía no empieza no tiene notas
+            anos.add(ano)
     return sorted(anos, reverse=True)
 
 
@@ -132,8 +135,10 @@ def contenido_calificaciones(estudiante, ano):
     else:
         from notas.boletin.logic import get_datos_boletin_final
         curso = hist.curso if hist and hist.curso_id else None
-        if curso is None and ano == actual and estudiante.is_active:
-            curso = estudiante.curso
+        if curso is None and estudiante.curso_id:
+            from notas.matriculas import ano_del_curso
+            if ano_del_curso(estudiante) == ano:
+                curso = estudiante.curso
         if curso is None:
             raise SinDatos(f'No hay notas de {ano} para este estudiante.')
         datos, _ = get_datos_boletin_final(colegio, curso, ano, estudiante)
@@ -175,29 +180,63 @@ def contenido_calificaciones(estudiante, ano):
             s['nota'] = _texto_nota(s['nota'])
     return {
         'tipo': 'CALIFICACIONES', 'ano': ano, 'grado': grado, 'areas': areas, 'resultado': resultado,
+        'anticipada': texto_anticipada(PromocionAnticipada.objects.filter(estudiante=estudiante, ano_lectivo=ano).first()),
         'parcial': parcial, 'escala': escala_del_colegio(colegio),
         'mostrar_asignaturas': conf.mostrar_asignaturas, 'mostrar_intensidad': conf.mostrar_intensidad,
         **_datos_estudiante(estudiante),
     }
 
 
-def contenido_estudio(estudiante, siguiente=False):
-    """Certificado de estudio del año en curso o, con «siguiente», del año que viene.
+def _fecha_larga(f):
+    return f'{f.day} de {MESES[f.month - 1]} de {f.year}'
 
-    El del año siguiente sirve para quien ya está matriculado para el otro año: dice
-    el grado que sigue (el que cursará), no el actual.
+
+def texto_anticipada(p):
+    """«Fue promovido(a) anticipadamente del grado segundo al grado tercero el 3 de marzo de 2026 (Acta 04).»"""
+    if not p:
+        return ''
+    origen = NOMBRE_GRADO.get(p.grado_origen, p.curso_origen_nombre) if p.grado_origen is not None else p.curso_origen_nombre
+    destino = NOMBRE_GRADO.get(p.grado_destino, p.curso_destino_nombre) if p.grado_destino is not None else p.curso_destino_nombre
+    acta = f' ({p.acta})' if p.acta else ''
+    return (f'Fue promovido(a) anticipadamente del grado {origen.lower()} al grado {destino.lower()} '
+            f'el {_fecha_larga(p.fecha)}{acta}.')
+
+
+def anos_estudio(estudiante):
+    """Años de los que se puede sacar certificado de estudio (con el estado de cada uno)."""
+    from notas.matriculas import anos_de_estudio
+    return anos_de_estudio(estudiante)
+
+
+def contenido_estudio(estudiante, siguiente=False, ano=None):
+    """Certificado de estudio de un año: el que cursa, uno ya terminado o el año para el que ya está matriculado.
+
+    Sin año, es el año vigente. «siguiente» es el año que viene: si ya se hizo la promoción sale el curso
+    donde quedó; si no, el grado que sigue al actual.
     """
-    if not estudiante.is_active or not estudiante.curso_id:
-        raise SinDatos('El certificado de estudio es para estudiantes matriculados. '
-                       'Para un exalumno, saque el certificado de calificaciones del año que necesite.')
-    ano = ano_actual(estudiante.colegio)
-    grado = _nombre_grado(estudiante.curso)
+    from notas.matriculas import CURSA, CURSO, MATRICULADO, matricula_en
+    colegio = estudiante.colegio
+    vigente = ano_actual(colegio)
     if siguiente:
-        g = estudiante.curso.grado
+        ano = vigente + 1
+    ano = int(ano) if ano else vigente
+    m = matricula_en(estudiante, ano)
+    if m is None and siguiente:
+        actual = matricula_en(estudiante, vigente)
+        g = actual.grado if actual and actual.estado == CURSA else None
         if g is None or (g + 1) not in NOMBRE_GRADO:
-            raise SinDatos('Este curso no tiene un grado siguiente para certificar.')
-        ano, grado = ano + 1, NOMBRE_GRADO[g + 1]
-    return {'tipo': 'ESTUDIO', 'ano': ano, 'grado': grado, **_datos_estudiante(estudiante)}
+            raise SinDatos('Este estudiante no tiene un grado siguiente para certificar.')
+        return {'tipo': 'ESTUDIO', 'ano': ano, 'grado': NOMBRE_GRADO[g + 1], 'estado': MATRICULADO,
+                'resultado': '', 'anticipada': '', **_datos_estudiante(estudiante)}
+    if m is None:
+        if not estudiante.is_active and ano == vigente:
+            raise SinDatos('El certificado de estudio del año en curso es para estudiantes matriculados. '
+                           'Para un exalumno, escoja el año que cursó.')
+        raise SinDatos(f'No hay matrícula de {ano} para este estudiante.')
+    return {'tipo': 'ESTUDIO', 'ano': ano, 'grado': _nombre_grado(m.curso, m.curso_nombre), 'estado': m.estado,
+            'grado_matriculado': m.grado_matriculado if m.anticipada else '',
+            'resultado': RESULTADO_TEXTO.get(m.resultado, '') if m.estado == CURSO else '',
+            'anticipada': texto_anticipada(m.anticipada), **_datos_estudiante(estudiante)}
 
 
 CARGOS_RECTOR = ('', 'rector(a)', 'rector', 'rectora', 'rector (a)')
@@ -231,7 +270,7 @@ def _datos_colegio(colegio):
 def emitir(estudiante, tipo, ano=None, usuario=None, solicitante='', siguiente=False):
     """Arma el certificado, lo guarda con su código y lo devuelve."""
     if tipo == 'ESTUDIO':
-        contenido = contenido_estudio(estudiante, siguiente=siguiente)
+        contenido = contenido_estudio(estudiante, siguiente=siguiente, ano=ano)
         ano = contenido['ano']
     elif tipo == 'CALIFICACIONES':
         if ano is None:

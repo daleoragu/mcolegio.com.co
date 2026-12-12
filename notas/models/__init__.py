@@ -4,7 +4,7 @@
 # y los hace disponibles para que puedan ser importados desde 'notas.models'.
 
 from .perfiles import (Colegio, Curso, Docente, Estudiante, FichaEstudiante, FichaDocente,
-                       HistorialMatricula, AdministradorColegio, Sede, Familia)
+                       HistorialMatricula, PromocionAnticipada, AdministradorColegio, Sede, Familia)
 
 from .academicos import (
     AreaConocimiento, Materia, PeriodoAcademico, AsignacionDocente,
@@ -27,7 +27,7 @@ __all__ = [
     'ConfiguracionCarne',
     'Excusa', 'CambioFicha', 'SolicitudFicha', 'PermisoSalida', 'VerificacionPermiso',
     'Colegio', 'Curso', 'Docente', 'Estudiante', 'FichaEstudiante', 'FichaDocente',
-    'HistorialMatricula', 'AdministradorColegio', 'Sede', 'Familia',
+    'HistorialMatricula', 'PromocionAnticipada', 'AdministradorColegio', 'Sede', 'Familia',
     'AreaConocimiento', 'Materia', 'PeriodoAcademico', 'AsignacionDocente', 'EscalaValoracion', 
     'Calificacion', 'NotaDetallada', 'IndicadorLogroPeriodo', 'ReporteParcial', 'Observacion',
     'PlanDeMejoramiento', 'Asistencia', 'InasistenciasManualesPeriodo','PonderacionAreaMateria',

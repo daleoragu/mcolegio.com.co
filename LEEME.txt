@@ -1,24 +1,27 @@
-mcolegio — mejoras 0147
+mcolegio — mejoras 0149
 =======================
 
-Copie la carpeta encima del proyecto (mismas rutas). No hay migraciones.
-Si usa collectstatic, córralo y reinicie la aplicación:
-    python manage.py collectstatic --noinput
+Copie la carpeta encima del proyecto (mismas rutas) y reinicie la aplicación. No hay migraciones.
 
 Qué cambia
-- Boletín de preescolar por dimensiones: cada dimensión trae su ilustración nueva
-  (cognitiva, comunicativa, corporal, socioafectiva, estética, ética, comportamiento y otra),
-  en notas/static/notas/dimensiones/. La imagen que el colegio suba a una materia sigue mandando.
-- El recuadro de la imagen en el boletín es un poco más alto para que se vean mejor.
+- «Valoración de preescolar» (Notas y evaluación → Valoración de preescolar; también en Mis planillas,
+  botón «Valorar»). Para cada dimensión y estudiante:
+    · desempeño con caritas (Superior, Alto, Básico, Bajo);
+    · fallas;
+    · descripción del estudiante (hasta 600 caracteres), con frases de apoyo;
+    · al lado, cómo sale ese bloque en el boletín, que cambia mientras escribe.
+  Los indicadores se siguen editando en Ingresar notas (hay un enlace).
+- Sale solo a quien dicta en cursos de nivel Preescolar, o a la administración si el colegio tiene preescolar.
+- En Ingresar notas, al abrir una dimensión de preescolar sale un aviso con el botón a la pantalla nueva.
 
 Archivos
-  notas/static/notas/dimensiones/cognitiva.jpg
-  notas/static/notas/dimensiones/comportamiento.jpg
-  notas/static/notas/dimensiones/comunicativa.jpg
-  notas/static/notas/dimensiones/corporal.jpg
-  notas/static/notas/dimensiones/estetica.jpg
-  notas/static/notas/dimensiones/etica.jpg
-  notas/static/notas/dimensiones/otra.jpg
-  notas/static/notas/dimensiones/socioafectiva.jpg
-  notas/templates/notas/boletin/boletin_prescolar_dimensiones_pdf.html
-  notas/tests/test_preescolar_dimensiones.py
+  notas/context_processors.py
+  notas/planillas/guardar.py
+  notas/templates/notas/docente/_iconos_docente.html
+  notas/templates/notas/docente/ingresar_notas_periodo.html
+  notas/templates/notas/docente/mis_planillas.html
+  notas/templates/notas/docente/valoracion_preescolar.html
+  notas/templates/notas/includes/_topbar.html
+  notas/tests/test_valoracion_preescolar.py
+  notas/urls.py
+  notas/views/preescolar_views.py

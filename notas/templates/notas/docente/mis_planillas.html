@@ -150,7 +150,9 @@
     <div class="mp-tipos">
         <div class="mp-tipo">
             <span class="mp-tipo-nombre"><i class="fas fa-pen-to-square"></i>Notas</span>
-            <a class="btn btn-primary btn-sm" href="{% url 'notas:ingresar_notas_periodo' %}?asignacion_id={{ f.a.id }}&periodo_id={{ periodo.id }}{% if docentes %}&docente_id={{ docente.id }}{% endif %}">
+            {% if f.a.curso.nivel == 'PRE' %}<a class="btn btn-primary btn-sm" href="{% url 'notas:valoracion_preescolar' %}?asignacion_id={{ f.a.id }}&periodo_id={{ periodo.id }}">
+                <i class="fas fa-shapes me-1"></i>Valorar</a>{% endif %}
+            <a class="{% if f.a.curso.nivel == 'PRE' %}btn btn-outline-primary{% else %}btn btn-primary{% endif %} btn-sm" href="{% url 'notas:ingresar_notas_periodo' %}?asignacion_id={{ f.a.id }}&periodo_id={{ periodo.id }}{% if docentes %}&docente_id={{ docente.id }}{% endif %}">
                 <i class="fas fa-globe me-1"></i>En línea</a>
             <a class="btn btn-outline-success btn-sm" href="{% url 'notas:descargar_planilla' periodo.id f.a.id %}">
                 <i class="fas fa-file-excel me-1"></i>Excel</a>

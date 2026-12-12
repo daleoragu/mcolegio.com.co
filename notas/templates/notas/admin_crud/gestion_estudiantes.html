@@ -77,7 +77,7 @@
                                     {% if estudiante.motivo_retiro %}· {{ estudiante.get_motivo_retiro_display }}{% endif %}
                                     {% if estudiante.nota_retiro %}· {{ estudiante.nota_retiro }}{% endif %}</div>{% endif %}
                             </td>
-                            <td>{{ estudiante.curso.nombre }}</td>
+                            <td>{{ estudiante.curso.nombre }}{% if estudiante.ano_curso and ano_vigente and estudiante.ano_curso > ano_vigente %} <span class="badge bg-info text-dark" title="Ya promovido: es su curso del año {{ estudiante.ano_curso }}">{{ estudiante.ano_curso }}</span>{% endif %}</td>
                             <td>{{ estudiante.user.username }}</td>
                             <td class="text-end">
                                 {% if estudiante.user %}
@@ -90,6 +90,7 @@
 
                                     <form action="{% url 'notas:restablecer_clave' estudiante.user.id %}" method="POST" class="d-inline" onsubmit="return confirm('¿Dar una contraseña temporal a {{ estudiante.user.get_full_name|escapejs }}? La actual deja de servir.')">{% csrf_token %}<input type="hidden" name="volver" value="{{ request.get_full_path }}"><button type="submit" class="btn btn-sm btn-outline-warning" title="Contraseña temporal"><i class="fas fa-key"></i></button></form>
                 <a href="{% url 'notas:editar_estudiante' estudiante.id %}" class="btn btn-sm btn-outline-info" title="Editar Estudiante"><i class="fas fa-pencil-alt"></i></a>
+                <a href="{% url 'certificados:estudiante' estudiante.id %}" class="btn btn-sm btn-outline-secondary" title="Grado por año, certificados y promoción anticipada"><i class="fas fa-timeline"></i></a>
                                     
                                     {% if estudiante.is_active %}
                                     <button type="button" class="btn btn-sm btn-outline-secondary js-retirar" title="Retirar (traslado, deserción…): se conservan sus notas"

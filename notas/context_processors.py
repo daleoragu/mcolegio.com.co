@@ -68,4 +68,15 @@ def anos_context(request):
             datos['anos_menu'] = anos_del_colegio(colegio)
     except Exception:
         pass
+    try:
+        # ¿Mostrar «Valoración de preescolar»? A quien dicta en preescolar (o administra un colegio con preescolar).
+        from .models import AsignacionDocente, Curso
+        from .permisos import es_admin
+        if es_admin(request):
+            datos['tiene_preescolar'] = Curso.objects.filter(colegio=colegio, nivel='PRE').exists()
+        else:
+            datos['tiene_preescolar'] = AsignacionDocente.objects.filter(
+                colegio=colegio, docente__user=user, curso__nivel='PRE').exists()
+    except Exception:
+        pass
     return datos

@@ -123,7 +123,9 @@ def promocion_anual(request):
 
     cursos = sorted(Curso.objects.filter(colegio=colegio), key=_orden_curso)
     cursos_por_id = {c.id: c for c in cursos}
+    # Los matriculados para un año posterior (llegaron después de la promoción) no se promueven.
     estudiantes = list(Estudiante.objects.filter(colegio=colegio, is_active=True, curso__isnull=False)
+                       .exclude(ano_curso__gt=ano)
                        .select_related('user')
                        .order_by('user__last_name', 'user__first_name'))
     por_curso = {}
@@ -199,6 +201,8 @@ def _aplicar(request, colegio, ano, filas, url_ano):
                 estaba_activo=e.is_active, registrado_por=request.user))
             e.curso = queda_en
             e.is_active = activo
+            # El curso donde queda es el del año siguiente; graduados y retirados se quedan en el de este año.
+            e.ano_curso = ano + 1 if activo else ano
             cambiados.append(e)
             conteo[final] += 1
 
@@ -206,7 +210,7 @@ def _aplicar(request, colegio, ano, filas, url_ano):
         # Primero el historial: si algo falla después, no queda nadie movido
         # sin rastro de dónde estaba.
         HistorialMatricula.objects.bulk_create(registros)
-        Estudiante.objects.bulk_update(cambiados, ['curso', 'is_active'])
+        Estudiante.objects.bulk_update(cambiados, ['curso', 'is_active', 'ano_curso'])
 
     messages.success(
         request,
@@ -260,10 +264,64 @@ def _deshacer(request, colegio, ano, url_ano):
         if h.curso_id:
             e.curso_id = h.curso_id
         e.is_active = h.estaba_activo
+        e.ano_curso = ano
         estudiantes.append(e)
     with transaction.atomic():
-        Estudiante.objects.bulk_update(estudiantes, ['curso', 'is_active'])
+        Estudiante.objects.bulk_update(estudiantes, ['curso', 'is_active', 'ano_curso'])
         HistorialMatricula.objects.filter(colegio=colegio, ano_lectivo=ano).delete()
     messages.success(request, f'Se deshizo la promoción {ano}: {len(estudiantes)} estudiante(s) '
                               f'volvieron al curso donde estaban.')
     return redirect(url_ano)
+
+
+# ---------------------------------------------------------------------------
+# Promoción anticipada (Decreto 1290, art. 7): un estudiante, durante el año
+# ---------------------------------------------------------------------------
+@user_passes_test(es_personal_admin)
+def promocion_anticipada(request, estudiante_id):
+    import datetime
+
+    from django.shortcuts import get_object_or_404
+
+    from .. import matriculas
+    colegio = request.colegio
+    est = get_object_or_404(Estudiante.objects.select_related('user', 'curso'), pk=estudiante_id, colegio=colegio)
+    volver = reverse('certificados:estudiante', args=[est.id])
+    hecha = est.promociones_anticipadas.order_by('-ano_lectivo').first()
+
+    if request.method == 'POST' and request.POST.get('accion') == 'deshacer' and hecha:
+        try:
+            matriculas.deshacer_anticipada(hecha)
+            messages.success(request, f'Se deshizo la promoción anticipada: volvió a {hecha.curso_origen_nombre}.')
+        except matriculas.NoSePuede as e:
+            messages.error(request, str(e))
+        return redirect(volver)
+
+    cursos = list(matriculas.cursos_para_anticipada(est)) if est.curso_id else []
+    if request.method == 'POST':
+        destino = next((c for c in cursos if str(c.pk) == request.POST.get('destino')), None)
+        try:
+            fecha = datetime.date.fromisoformat(request.POST.get('fecha') or '')
+        except ValueError:
+            fecha = None
+        if destino is None or fecha is None:
+            messages.error(request, 'Escoja el curso al que pasa y la fecha.')
+        else:
+            try:
+                matriculas.promover_anticipadamente(est, destino, fecha, request.POST.get('acta', '').strip(),
+                                                    request.POST.get('observacion', '').strip(), request.user)
+                messages.success(request, f'{est} quedó en {destino.nombre}. En los certificados de este año sale '
+                                          f'que se matriculó en {hecha_txt(est)} y terminó en {destino.nombre}.')
+                return redirect(volver)
+            except matriculas.NoSePuede as e:
+                messages.error(request, str(e))
+
+    return render(request, 'notas/admin_crud/promocion_anticipada.html', {
+        'titulo': 'Promoción anticipada', 'est': est, 'cursos': cursos, 'hecha': hecha,
+        'ano': matriculas.ano_del_curso(est), 'hoy': datetime.date.today().isoformat(), 'volver': volver,
+    })
+
+
+def hecha_txt(est):
+    p = est.promociones_anticipadas.order_by('-ano_lectivo').first()
+    return p.curso_origen_nombre if p else ''

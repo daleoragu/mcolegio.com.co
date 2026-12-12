@@ -79,6 +79,7 @@
                     <button type="button" class="mc-grupo-tit"><i class="fas fa-pen-to-square fa-fw me-2"></i>Notas y evaluación<i class="fas fa-chevron-down mc-flecha"></i></button>
                     <div class="mc-grupo-items">
                         <a class="dropdown-item {% if request.resolver_match.url_name == 'ingresar_notas_periodo' %}active{% endif %}" href="{% url 'notas:ingresar_notas_periodo' %}"><i class="fas fa-edit fa-fw me-2 text-muted"></i>Ingresar Notas</a>
+                        {% if tiene_preescolar %}<a class="dropdown-item {% if request.resolver_match.url_name == 'valoracion_preescolar' %}active{% endif %}" href="{% url 'notas:valoracion_preescolar' %}"><i class="fas fa-shapes fa-fw me-2 text-muted"></i>Valoración de preescolar</a>{% endif %}
                         <a class="dropdown-item {% if request.resolver_match.url_name == 'mis_planillas' %}active{% endif %}" href="{% url 'notas:mis_planillas' %}"><i class="fas fa-table-cells fa-fw me-2 text-muted"></i>Mis planillas</a>
                         <a class="dropdown-item {% if request.resolver_match.url_name == 'subir_planilla' %}active{% endif %}" href="{% url 'notas:subir_planilla' %}"><i class="fas fa-upload fa-fw me-2 text-muted"></i>Subir planilla de notas</a>
                         {% if 'puntoexacto' in mods %}<a class="dropdown-item {% if 'puntoexacto' in request.path %}active{% endif %}" href="{% url 'puntoexacto:lista' %}"><i class="fas fa-list-check fa-fw me-2 text-muted"></i>PuntoExacto</a>{% endif %}

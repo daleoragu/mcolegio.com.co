@@ -8,7 +8,7 @@ from .views import (
     dashboard_views,
     admin_tools_views,
     ingreso_notas_views,
-    indicador_views,
+    indicador_views, preescolar_views,
     plan_mejoramiento_views,
     observador_views,
     asistencia_views,
@@ -121,6 +121,7 @@ urlpatterns = [
     path('admin/gestion-academica/cursos/editar/<int:curso_id>/', gestion_academica_views.editar_curso_vista, name='editar_curso'),
     path('admin/gestion-academica/cursos/eliminar/<int:curso_id>/', gestion_academica_views.eliminar_curso_vista, name='eliminar_curso'),
     path('admin/gestion-academica/cursos/promocion/', promocion_views.promocion_anual, name='promocion_anual'),
+    path('admin/estudiantes/<int:estudiante_id>/promocion-anticipada/', promocion_views.promocion_anticipada, name='promocion_anticipada'),
     path('admin/gestion-academica/cursos/promocion/comision/<int:estudiante_id>/', comision_views.comision_estudiante, name='comision_estudiante'),
     path('admin/gestion-academica/cursos/promocion/permisos/', comision_views.permisos_comision, name='permisos_comision'),
     path('alertas-tempranas/pedir-permiso/', comision_views.pedir_permiso_comision, name='pedir_permiso_comision'),
@@ -181,6 +182,7 @@ urlpatterns = [
 
     # --- Rutas para Docentes ---
     path('docente/ingresar-notas/', ingreso_notas_views.IngresoNotasView.as_view(), name='ingresar_notas_periodo'),
+    path('docente/valoracion-preescolar/', preescolar_views.valoracion_preescolar, name='valoracion_preescolar'),
     path('docente/ingresar-notas/nodos/', ingreso_notas_views.guardar_nodos, name='guardar_nodos'),
     path('docente/exportar-planillas/<int:docente_id>/<int:periodo_id>/', import_export_planillas_views.exportar_planillas_docente, name='exportar_planillas_docente'),
     path('docente/planillas/', planillas_views.mis_planillas, name='mis_planillas'),
