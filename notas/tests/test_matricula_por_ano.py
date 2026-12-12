@@ -107,6 +107,16 @@ class MatriculaPorAno(ColegioDePrueba):
         self.assertEqual(self.nina.curso, self.segundo)
         self.assertFalse(PromocionAnticipada.objects.exists())
 
+    def test_anticipada_nunca_ofrece_un_grado_menor(self):
+        """Sin curso del grado siguiente se ofrecen los mayores; nunca uno menor (ni preescolar)."""
+        self.assertEqual(list(matriculas.cursos_para_anticipada(self.nina)), [self.tercero])
+        Curso.objects.create(colegio=self.a, nombre='TRANSICIÓN A', grado=0, subgrupo='1')
+        Curso.objects.create(colegio=self.a, nombre='101', grado=1, subgrupo='1')
+        tercer = Estudiante.objects.get(pk=self.crear_estudiante('pedro', curso=self.tercero).pk)
+        self.assertEqual(list(matriculas.cursos_para_anticipada(tercer)),
+                         list(Curso.objects.filter(colegio=self.a, grado__gt=3).order_by('grado', 'orden', 'nombre')))
+        self.assertTrue(all(c.grado > 3 for c in matriculas.cursos_para_anticipada(tercer)))
+
     def test_anticipada_y_luego_fin_de_ano(self):
         matriculas.promover_anticipadamente(self.nina, self.tercero, datetime.date(2026, 3, 10))
         cuarto = Curso.objects.create(colegio=self.a, nombre='401', grado=4, subgrupo='1')
