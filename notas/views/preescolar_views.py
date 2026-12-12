@@ -16,7 +16,7 @@ from django.urls import reverse
 
 from .. import escalas
 from ..boletin import dimensiones
-from ..models import (AsignacionDocente, Calificacion, Docente, Estudiante, IndicadorLogroPeriodo,
+from ..models import (Asistencia, AsignacionDocente, Calificacion, Docente, Estudiante, IndicadorLogroPeriodo,
                       InasistenciasManualesPeriodo, PeriodoAcademico)
 from ..planillas.guardar import LARGO_OBSERVACION, limpiar_observacion
 from ..permisos import es_admin
@@ -76,7 +76,8 @@ def valoracion_preescolar(request):
         periodo = next((p for p in periodos if p.esta_activo), periodos[-1])
 
     ctx = {'colegio': colegio, 'asignaciones': asignaciones, 'periodos': periodos, 'asignacion': asignacion,
-           'periodo': periodo, 'NIVELES': NIVELES, 'FRASES': FRASES, 'LARGO': LARGO_OBSERVACION}
+           'periodo': periodo, 'NIVELES': NIVELES, 'FRASES': FRASES, 'LARGO': LARGO_OBSERVACION,
+           'dz': dimensiones.diseno(colegio)}
     if not asignacion or not periodo:
         return render(request, 'notas/docente/valoracion_preescolar.html', ctx)
 
@@ -124,19 +125,26 @@ def valoracion_preescolar(request):
         colegio=colegio, materia=materia, periodo=periodo, tipo_nota='PROM_PERIODO', estudiante__in=estudiantes)}
     fallas = dict(InasistenciasManualesPeriodo.objects.filter(
         colegio=colegio, asignacion=asignacion, periodo=periodo).values_list('estudiante_id', 'cantidad'))
+    # Las fallas tomadas día a día en «Toma de asistencia»: el boletín usa la mayor entre esas y las escritas aquí.
+    from django.db.models import Count
+    tomadas = dict(Asistencia.objects.filter(
+        colegio=colegio, asignacion=asignacion, estado='A', estudiante__in=estudiantes,
+        fecha__range=(periodo.fecha_inicio, periodo.fecha_fin)).values('estudiante_id')
+        .annotate(n=Count('id')).values_list('estudiante_id', 'n'))
     esc = escalas.de(colegio)
     filas = []
     for e in estudiantes:
         c = proms.get(e.id)
         nivel = _llano(esc.desempeno(c.valor_nota, materia.id, curso.grado)) if c else ''
-        filas.append({'e': e, 'nivel': nivel, 'obs': c.observacion if c else '', 'fallas': fallas.get(e.id, 0)})
+        manual, asistencia = fallas.get(e.id, 0), tomadas.get(e.id, 0)
+        filas.append({'e': e, 'nivel': nivel, 'obs': c.observacion if c else '', 'fallas': manual,
+                      'tomadas': asistencia, 'en_boletin': max(manual, asistencia)})
     indicadores = list(IndicadorLogroPeriodo.objects.filter(colegio=colegio, asignacion=asignacion, periodo=periodo)
                        .values_list('descripcion', flat=True))
     ctx.update({
         'filas': filas, 'cerrado': cerrado, 'indicadores': indicadores,
         'imagen': dimensiones.imagen_de(materia, materia.nombre),
         'es_comportamiento': dimensiones.es_comportamiento(materia.nombre),
-        'formatear': colegio.formatear_logros_automatico,
         'marcados': sum(1 for f in filas if f['nivel']),
     })
     return render(request, 'notas/docente/valoracion_preescolar.html', ctx)

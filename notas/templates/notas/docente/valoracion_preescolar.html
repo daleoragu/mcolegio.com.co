@@ -3,7 +3,7 @@
 {% block page_title %}
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
     <div><h4 class="mb-0"><i class="fas fa-shapes me-2 text-primary"></i>Valoración de preescolar</h4>
-        <p class="text-muted small mb-0">Por cada dimensión: el desempeño con la carita, las fallas y la descripción del estudiante. Así sale en el boletín.</p></div>
+        <p class="text-muted small mb-0">Por cada {{ dz.nombre_bloque|lower }}: el desempeño con la carita, las fallas y la descripción del estudiante. Así sale en el boletín.</p></div>
 </div>
 {% endblock %}
 {% block content %}
@@ -25,21 +25,20 @@
 .vp-frases{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .vp-frases button{font-size:.72rem;border:1px solid #d1d5db;background:#f9fafb;border-radius:999px;padding:1px 8px}
 .vp-cuenta{font-size:.72rem;color:#6b7280;text-align:right}
-.vp-prev{border:1px solid #9ca3af;font-size:.78rem;font-family:Arial,sans-serif}
-.vp-prev .cab{display:grid;grid-template-columns:1.2fr 1.2fr .5fr .5fr .8fr 40px;background:#f3f4f6;text-align:center;border-bottom:1px solid #9ca3af}
-.vp-prev .cab span,.vp-prev .val span{padding:2px 3px;border-right:1px solid #d1d5db}
-.vp-prev .val{display:grid;grid-template-columns:1.2fr 1.2fr .5fr .5fr .8fr 40px;text-align:center;border-bottom:1px solid #9ca3af;align-items:center}
-.vp-prev .val svg{width:22px;height:22px}
-.vp-prev .cuerpo{display:grid;grid-template-columns:90px 1fr}
-.vp-prev .cuerpo img{width:84px;height:56px;object-fit:contain;margin:3px}
-.vp-prev .cuerpo div{border-left:1px solid #9ca3af;padding:3px 6px}
+.vp-prev{width:100%;border-collapse:collapse;font-size:.78rem;font-family:Arial,sans-serif}
+.vp-prev td,.vp-prev th{border:1px solid var(--borde);padding:2px 4px;text-align:center;vertical-align:middle}
+.vp-prev .cab th{background:var(--fondo);color:var(--letra-cab);font-weight:700}
+.vp-prev .vp-cara svg{width:22px;height:22px}
+.vp-prev .vp-img{width:90px}
+.vp-prev .vp-img img{width:84px;height:56px;object-fit:contain}
+.vp-prev .vp-texto{text-align:left;padding:3px 6px}
 .vp-prev p{margin:0 0 2px}
 .vp-prev .obs{font-style:italic}
 .vp-pie{position:sticky;bottom:0;background:#fff;border-top:1px solid #e3e6ec;padding:10px 0;z-index:5}
 </style>
 
 <form method="get" class="vp-sel">
-    <div><label class="form-label small mb-1" for="vp-asig">Dimensión y curso</label>
+    <div><label class="form-label small mb-1" for="vp-asig">{{ dz.nombre_bloque }} y curso</label>
         <select class="form-select form-select-sm" name="asignacion_id" id="vp-asig" onchange="this.form.submit()">
             <option value="">— Escoja —</option>
             {% for a in asignaciones %}<option value="{{ a.pk }}"{% if asignacion and a.pk == asignacion.pk %} selected{% endif %}>{{ a.curso.nombre }} · {{ a.materia.nombre }}{% if request.user != a.docente.user %} ({{ a.docente.user.get_full_name }}){% endif %}</option>{% endfor %}
@@ -52,16 +51,16 @@
 </form>
 
 {% if not asignaciones %}
-<div class="alert alert-info">No tiene dimensiones de preescolar asignadas. Los cursos de preescolar son los que tienen el nivel «Preescolar».</div>
+<div class="alert alert-info">No tiene {{ dz.nombre_bloque_plural|lower }} de preescolar asignadas. Los cursos de preescolar son los que tienen el nivel «Preescolar».</div>
 {% elif not asignacion %}
-<div class="alert alert-light border">Escoja la dimensión y el curso para valorar a sus estudiantes.</div>
+<div class="alert alert-light border">Escoja {% if dz.etiqueta == "DIMENSION" %}la dimensión{% elif dz.etiqueta == "AREA" %}el área{% else %}la asignatura{% endif %} y el curso para valorar a sus estudiantes.</div>
 {% else %}
 
 <div class="vp-dim">
-    <img src="{{ imagen }}" alt="">
+    {% if dz.con_imagen %}<img src="{{ imagen }}" alt="">{% endif %}
     <div class="flex-grow-1">
         <div class="fw-bold">{{ asignacion.materia.nombre }} · {{ asignacion.curso.nombre }} · {{ periodo.nombre }}</div>
-        {% if indicadores %}<div class="small text-muted">Indicadores del periodo{% if formatear %} (en el boletín se redactan según el desempeño){% endif %}:</div>
+        {% if indicadores %}<div class="small text-muted">Indicadores del periodo{% if dz.redactar %} (en el boletín se redactan según el desempeño){% endif %}:</div>
         <ul>{% for i in indicadores %}<li>{{ i }}</li>{% endfor %}</ul>
         {% else %}<div class="small text-warning-emphasis">Este periodo no tiene indicadores.</div>{% endif %}
         <a class="small" href="{% url 'notas:ingresar_notas_periodo' %}?asignacion_id={{ asignacion.pk }}&periodo_id={{ periodo.pk }}">{% if indicadores %}Editar indicadores{% else %}Agregar indicadores{% endif %}</a>
@@ -84,11 +83,12 @@
         </div>
         {% if not es_comportamiento %}
         <div class="mt-2 d-flex align-items-center gap-2"><label class="small" for="f{{ f.e.id }}">Fallas</label>
-            <input type="number" min="0" max="999" class="form-control form-control-sm vp-fallas" name="fallas_{{ f.e.id }}" id="f{{ f.e.id }}" value="{{ f.fallas }}"{% if cerrado %} disabled{% endif %}></div>
+            <input type="number" min="0" max="999" class="form-control form-control-sm vp-fallas" name="fallas_{{ f.e.id }}" id="f{{ f.e.id }}" value="{{ f.fallas }}" data-tomadas="{{ f.tomadas }}"{% if cerrado %} disabled{% endif %}></div>
+        <div class="small text-muted">{% if f.tomadas %}{{ f.tomadas }} tomada{{ f.tomadas|pluralize }} en asistencia. {% endif %}En el boletín sale la mayor.</div>
         {% endif %}
     </div>
     <div>
-        <label class="form-label small mb-1" for="o{{ f.e.id }}">Descripción del estudiante en esta dimensión</label>
+        <label class="form-label small mb-1" for="o{{ f.e.id }}">Descripción del estudiante en {% if dz.etiqueta == "DIMENSION" %}esta dimensión{% elif dz.etiqueta == "AREA" %}esta área{% else %}esta asignatura{% endif %}</label>
         <textarea class="form-control form-control-sm vp-obs" rows="3" maxlength="{{ LARGO }}" name="obs_{{ f.e.id }}" id="o{{ f.e.id }}"
                   placeholder="Ej.: Participa con entusiasmo y reconoce los colores primarios."{% if cerrado %} disabled{% endif %}>{{ f.obs }}</textarea>
         <div class="d-flex justify-content-between align-items-start gap-2">
@@ -98,16 +98,18 @@
     </div>
     <div>
         <div class="small text-muted mb-1">Así sale en el boletín</div>
-        <div class="vp-prev">
-            {% if es_comportamiento %}
-            <div class="cab" style="grid-template-columns:1.2fr 1.6fr .8fr 40px"><span></span><span>DOCENTE</span><span>DESEMPEÑO</span><span></span></div>
-            <div class="val" style="grid-template-columns:1.2fr 1.6fr .8fr 40px"><span><b>{{ asignacion.materia.nombre|upper }}</b></span><span>{{ asignacion.docente.user.get_full_name }}</span><span class="vp-txt">—</span><span class="vp-cara"></span></div>
-            {% else %}
-            <div class="cab"><span>DIMENSIÓN</span><span>DOCENTE</span><span>FALLAS</span><span>HRS</span><span>DESEMPEÑO</span><span></span></div>
-            <div class="val"><span><b>{{ asignacion.materia.nombre|upper }}</b></span><span>{{ asignacion.docente.user.get_full_name }}</span><span class="vp-f">{{ f.fallas }}</span><span>{{ asignacion.intensidad_horaria_semanal|default_if_none:"" }}</span><span class="vp-txt">—</span><span class="vp-cara"></span></div>
-            {% endif %}
-            <div class="cuerpo"><img src="{{ imagen }}" alt=""><div class="vp-texto"></div></div>
-        </div>
+        <table class="vp-prev" style="--borde:{{ dz.borde }};--fondo:{{ dz.fondo_cabecera }};--letra-cab:{{ dz.texto_cabecera }}">
+            <tr class="cab">{% if es_comportamiento %}<th></th>{% else %}<th>{{ dz.nombre_bloque|upper }}</th>{% endif %}{% if dz.docente %}<th>DOCENTE</th>{% endif %}{% if not es_comportamiento %}{% if dz.fallas %}<th>FALLAS</th>{% endif %}{% if dz.horas %}<th>HRS</th>{% endif %}{% endif %}<th colspan="{{ dz.n_desempeno }}">DESEMPEÑO</th></tr>
+            <tr class="val">
+                <td><b>{{ asignacion.materia.nombre|upper }}</b></td>
+                {% if dz.docente %}<td>{{ asignacion.docente.user.get_full_name }}</td>{% endif %}
+                {% if not es_comportamiento %}{% if dz.fallas %}<td class="vp-f">{{ f.en_boletin }}</td>{% endif %}{% if dz.horas %}<td>{{ asignacion.intensidad_horaria_semanal|default_if_none:"" }}</td>{% endif %}{% endif %}
+                {% if dz.texto %}<td class="vp-txt">—</td>{% endif %}
+                {% if dz.carita %}<td class="vp-cara"></td>{% endif %}
+            </tr>
+            <tr class="cuerpo">{% if dz.con_imagen %}<td class="vp-img"><img src="{{ imagen }}" alt=""></td>{% endif %}<td class="vp-texto" colspan="{% if es_comportamiento %}{{ dz.colspan_texto_comp }}{% else %}{{ dz.colspan_texto }}{% endif %}"></td></tr>
+        </table>
+    </div>
     </div>
 </div>
 {% empty %}
@@ -126,7 +128,9 @@
 <script>
 (function () {
     var indicadores = JSON.parse(document.getElementById('vp-indicadores').textContent);
-    var formatear = {{ formatear|yesno:"true,false" }};
+    var formatear = {{ dz.redactar|yesno:"true,false" }};
+    var conLetra = {{ dz.letra|yesno:"true,false" }};
+    var LETRAS = {SUPERIOR: 'S', ALTO: 'A', BASICO: 'Bs', BAJO: 'Bj'};
     var caritas = {};
     document.getElementById('vp-caritas').content.querySelectorAll('span').forEach(function (s) {
         caritas[s.dataset.v] = {svg: s.innerHTML, txt: s.dataset.txt};
@@ -142,10 +146,11 @@
     function pintar(fila) {
         var marcado = fila.querySelector('input[type=radio]:checked');
         var v = marcado ? marcado.value : '';
-        fila.querySelector('.vp-txt').textContent = v ? caritas[v].txt : '—';
-        fila.querySelector('.vp-cara').innerHTML = v ? caritas[v].svg : '';
+        var txt = fila.querySelector('.vp-txt'), cara = fila.querySelector('.vp-cara');
+        if (txt) txt.textContent = v ? (conLetra ? LETRAS[v] + ' · ' : '') + caritas[v].txt : '—';
+        if (cara) cara.innerHTML = v ? caritas[v].svg : '';
         var f = fila.querySelector('.vp-fallas'), vf = fila.querySelector('.vp-f');
-        if (f && vf) vf.textContent = f.value || '0';
+        if (f && vf) vf.textContent = Math.max(parseInt(f.value || '0', 10) || 0, parseInt(f.dataset.tomadas || '0', 10));
         var caja = fila.querySelector('.vp-texto');
         caja.textContent = '';
         indicadores.forEach(function (i) {

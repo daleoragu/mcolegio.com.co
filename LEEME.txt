@@ -1,27 +1,27 @@
-mcolegio — mejoras 0149
-=======================
+MEJORAS 0152 - Preescolar por áreas y sin imágenes
+==================================================
 
-Copie la carpeta encima del proyecto (mismas rutas) y reinicie la aplicación. No hay migraciones.
+Qué trae
+- Documentos > Boletín de preescolar > Formato y diseño:
+  nueva casilla «¿Cómo trabaja el colegio en preescolar?» para escoger Dimensión, Área o Asignatura,
+  y el botón «Por áreas, sin imágenes», que lo deja listo en un clic (Área + sin imagen).
+- El boletín usa ese nombre en la cabecera de cada bloque (ÁREA, ASIGNATURA o DIMENSIÓN).
+- La muestra en PDF usa nombres de áreas cuando el colegio trabaja por áreas.
+- La pantalla «Valoración de preescolar» del docente sigue el diseño del colegio:
+  el nombre del bloque, sin imagen si el colegio las quitó, solo las columnas escogidas y las letras S/A/Bs/Bj.
 
-Qué cambia
-- «Valoración de preescolar» (Notas y evaluación → Valoración de preescolar; también en Mis planillas,
-  botón «Valorar»). Para cada dimensión y estudiante:
-    · desempeño con caritas (Superior, Alto, Básico, Bajo);
-    · fallas;
-    · descripción del estudiante (hasta 600 caracteres), con frases de apoyo;
-    · al lado, cómo sale ese bloque en el boletín, que cambia mientras escribe.
-  Los indicadores se siguen editando en Ingresar notas (hay un enlace).
-- Sale solo a quien dicta en cursos de nivel Preescolar, o a la administración si el colegio tiene preescolar.
-- En Ingresar notas, al abrir una dimensión de preescolar sale un aviso con el botón a la pantalla nueva.
+Cómo instalar
+1. Copie el contenido de la carpeta mejoras-mcolegio sobre el proyecto (respetando las rutas).
+2. No hay migraciones nuevas.
+3. Reinicie la aplicación.
 
 Archivos
-  notas/context_processors.py
-  notas/planillas/guardar.py
-  notas/templates/notas/docente/_iconos_docente.html
-  notas/templates/notas/docente/ingresar_notas_periodo.html
-  notas/templates/notas/docente/mis_planillas.html
-  notas/templates/notas/docente/valoracion_preescolar.html
-  notas/templates/notas/includes/_topbar.html
-  notas/tests/test_valoracion_preescolar.py
-  notas/urls.py
-  notas/views/preescolar_views.py
+- notas/boletin/dimensiones.py
+- notas/templates/notas/admin_tools/diseno_preescolar.html
+- notas/templates/notas/boletin/_dimension_pre.html
+- notas/templates/notas/boletin/boletin_prescolar_dimensiones_pdf.html
+- notas/templates/notas/docente/valoracion_preescolar.html
+- notas/tests/test_diseno_preescolar.py
+- notas/tests/test_valoracion_preescolar.py
+- notas/views/documentos_views.py
+- notas/views/preescolar_views.py

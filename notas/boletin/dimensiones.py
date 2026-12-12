@@ -138,8 +138,113 @@ def preparar(boletines):
                     'imagen': imagen_de(m.get('materia'), nombre),
                     'es_comportamiento': es_comportamiento(nombre),
                     'desempeno_txt': NOMBRES.get(m.get('v_n') or '', (m.get('v_n') or '').capitalize()),
+                    'letra': LETRAS.get(m.get('v_n') or '', (m.get('v_n') or '')[:2].capitalize()),
                 })
         # Comportamiento va al final, como en los informes de preescolar.
         dimensiones.sort(key=lambda d: d['es_comportamiento'])
         boletin['dimensiones'] = dimensiones
+        boletin['filas_dimensiones'] = en_filas(dimensiones, 2)
     return boletines
+
+
+# ---------------------------------------------------------------------------
+# Diseño que escoge cada colegio (Colegio.diseno_preescolar)
+# ---------------------------------------------------------------------------
+OPCIONES_DESEMPENO = [
+    ('CARITA_TEXTO', 'Carita y texto (Superior, Alto…)'),
+    ('CARITA', 'Solo la carita'),
+    ('LETRA', 'Letra (S, A, Bs, Bj) y texto'),
+    ('TEXTO', 'Solo el texto'),
+]
+OPCIONES_IMAGEN = [('NORMAL', 'Normal'), ('GRANDE', 'Grande'), ('PEQUENA', 'Pequeña'), ('NINGUNA', 'Sin imagen')]
+OPCIONES_INDICADORES = [
+    ('COLEGIO', 'Como en los demás boletines del colegio'),
+    ('REDACTADOS', 'Redactados según el desempeño («Demuestra con excelencia que…»)'),
+    ('TAL_CUAL', 'Tal como los escribió el docente'),
+]
+OPCIONES_ETIQUETA = [('DIMENSION', 'Dimensión'), ('AREA', 'Área'), ('ASIGNATURA', 'Asignatura')]
+OPCIONES_POR_FILA = [(1, 'Una dimensión por fila'), (2, 'Dos dimensiones por fila (cabe en menos hojas)')]
+TAMANO_IMAGEN = {'NORMAL': (26, 88), 'GRANDE': (32, 120), 'PEQUENA': (18, 55), 'NINGUNA': (0, 0)}
+LETRAS = {'SUPERIOR': 'S', 'ALTO': 'A', 'BASICO': 'Bs', 'BAJO': 'Bj'}
+
+DISENO_DEFECTO = {
+    'docente': True, 'fallas': True, 'horas': True, 'desempeno': 'CARITA_TEXTO', 'imagen': 'NORMAL',
+    'indicadores': 'COLEGIO', 'por_fila': 1, 'color': '', 'leyenda': True, 'titulo': '', 'etiqueta': 'DIMENSION',
+}
+
+
+def _color_valido(valor):
+    valor = (valor or '').strip()
+    if len(valor) == 7 and valor.startswith('#') and all(c in '0123456789abcdefABCDEF' for c in valor[1:]):
+        return valor.lower()
+    return ''
+
+
+def limpiar_diseno(datos):
+    """Solo claves y valores conocidos; lo demás toma el valor por defecto."""
+    d = dict(DISENO_DEFECTO)
+    datos = datos if isinstance(datos, dict) else {}
+    for clave in ('docente', 'fallas', 'horas', 'leyenda'):
+        if clave in datos:
+            d[clave] = bool(datos[clave])
+    for clave, opciones in (('desempeno', OPCIONES_DESEMPENO), ('imagen', OPCIONES_IMAGEN),
+                            ('indicadores', OPCIONES_INDICADORES), ('etiqueta', OPCIONES_ETIQUETA)):
+        if datos.get(clave) in dict(opciones):
+            d[clave] = datos[clave]
+    try:
+        if int(datos.get('por_fila', 1)) in (1, 2):
+            d['por_fila'] = int(datos.get('por_fila', 1))
+    except (TypeError, ValueError):
+        pass
+    d['color'] = _color_valido(datos.get('color'))
+    d['titulo'] = ' '.join(str(datos.get('titulo') or '').split())[:120]
+    return d
+
+
+def diseno(colegio):
+    """El diseño del colegio con todo lo que la plantilla necesita ya calculado."""
+    d = limpiar_diseno(getattr(colegio, 'diseno_preescolar', None))
+    d['ancho_imagen'], d['alto_imagen'] = TAMANO_IMAGEN[d['imagen']]
+    d['nombre_bloque'] = dict(OPCIONES_ETIQUETA)[d['etiqueta']]                 # «Dimensión», «Área»…
+    d['nombre_bloque_plural'] = {'DIMENSION': 'Dimensiones', 'AREA': 'Áreas', 'ASIGNATURA': 'Asignaturas'}[d['etiqueta']]
+    d['con_imagen'] = d['imagen'] != 'NINGUNA'
+    d['carita'] = d['desempeno'] in ('CARITA_TEXTO', 'CARITA')
+    d['texto'] = d['desempeno'] in ('CARITA_TEXTO', 'LETRA', 'TEXTO')
+    d['letra'] = d['desempeno'] == 'LETRA'
+    d['redactar'] = (d['indicadores'] == 'REDACTADOS' or
+                     (d['indicadores'] == 'COLEGIO' and getattr(colegio, 'formatear_logros_automatico', False)))
+    n_desemp = int(d['texto']) + int(d['carita'])
+    d['n_columnas'] = 1 + int(d['docente']) + int(d['fallas']) + int(d['horas']) + n_desemp
+    d['n_columnas_comp'] = 1 + int(d['docente']) + n_desemp
+    d['colspan_texto'] = d['n_columnas'] - 1 if d['con_imagen'] else d['n_columnas']
+    d['colspan_texto_comp'] = d['n_columnas_comp'] - 1 if d['con_imagen'] else d['n_columnas_comp']
+    d['n_desempeno'] = n_desemp
+    d['borde'] = d['color'] or '#555555'
+    d['fondo_cabecera'] = d['color'] or '#f3f4f6'
+    d['texto_cabecera'] = '#ffffff' if d['color'] else '#222222'
+    return d
+
+
+def plantilla(colegio):
+    """La plantilla del boletín por dimensiones: la propia del colegio si existe, si no la general.
+
+    Diseño propio (nivel 2): notas/templates/notas/boletin/colegios/<slug>/boletin_prescolar_dimensiones_pdf.html
+    """
+    from django.template import TemplateDoesNotExist
+    from django.template.loader import get_template
+    general = 'notas/boletin/boletin_prescolar_dimensiones_pdf.html'
+    slug = getattr(colegio, 'slug', '') or ''
+    if slug and all(c.isalnum() or c in '-_' for c in slug):
+        propia = f'notas/boletin/colegios/{slug}/boletin_prescolar_dimensiones_pdf.html'
+        try:
+            get_template(propia)
+            return propia
+        except TemplateDoesNotExist:
+            pass
+    return general
+
+
+def en_filas(dimensiones, por_fila):
+    """[[d1, d2], [d3, d4], …] para el diseño de dos por fila."""
+    por_fila = max(1, por_fila)
+    return [dimensiones[i:i + por_fila] for i in range(0, len(dimensiones), por_fila)]

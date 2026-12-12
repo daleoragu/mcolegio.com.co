@@ -1,0 +1,8 @@
+Diseños propios del boletín de preescolar por colegio (nivel 2).
+
+Para darle a un colegio un diseño hecho a su medida, cree:
+    notas/boletin/colegios/<slug del colegio>/boletin_prescolar_dimensiones_pdf.html
+Se puede partir de una copia de notas/boletin/boletin_prescolar_dimensiones_pdf.html.
+Recibe lo mismo: boletines (con .dimensiones y .filas_dimensiones), curso, periodo, colegio,
+dz (las opciones del colegio), escala_caritas, letras y fecha_informe.
+Si el archivo no existe, se usa el diseño general con las opciones del colegio.

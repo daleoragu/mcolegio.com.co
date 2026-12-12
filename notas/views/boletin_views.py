@@ -159,8 +159,9 @@ def generar_boletin_vista(request):
                 from ..boletin import dimensiones
                 dimensiones.preparar(boletines_data)
                 hoy = datetime.date.today()
-                template_path = 'notas/boletin/boletin_prescolar_dimensiones_pdf.html'
+                template_path = dimensiones.plantilla(request.colegio)
                 context.update({'escala_caritas': dimensiones.ESCALA_CARITAS,
+                                'dz': dimensiones.diseno(request.colegio), 'letras': dimensiones.LETRAS,
                                 'fecha_informe': f'{hoy.day:02d}/{hoy.month:02d}/{hoy.year}'})
 
     # --- Cursos normales (primaria, básica, media) ---

@@ -18,18 +18,23 @@
     .nombre { font-size: 13px; font-weight: bold; }
     .foto { width: 78px; height: 96px; object-fit: cover; border: 2px solid {{ colegio.color_primario|default:'#d32f2f' }}; }
     .dim { width: 100%; border-collapse: collapse; margin-bottom: 0; page-break-inside: avoid; }
-    .dim td, .dim th { border: 1px solid #555; padding: 3px 5px; text-align: center; }
-    .dim th { font-weight: normal; font-size: .95em; background: #f3f4f6; }
+    .dim td, .dim th { border: 1px solid {{ dz.borde }}; padding: 3px 5px; text-align: center; }
+    .dim th { font-weight: normal; font-size: .95em; background: {{ dz.fondo_cabecera }}; color: {{ dz.texto_cabecera }}; }
+    .dim th.angosta { width: 9%; }
+    .titulo-pre { text-align: center; font-weight: bold; font-size: 12px; margin: 4px 0 2px; color: {{ dz.color|default:'#222' }}; }
+    .rejilla { width: 100%; border-collapse: separate; border-spacing: 6px 0; margin: 0 -6px; }
+    .rejilla > tbody > tr > td { width: 50%; vertical-align: top; padding: 0 0 6px; }
+    .rejilla .dim { font-size: .92em; }
     .dim .nom { font-weight: bold; text-transform: uppercase; }
-    .dim .col-img { width: 26%; padding: 4px; }
-    .dim .col-img img { max-width: 100%; max-height: 88px; }
+    .dim .col-img { width: {{ dz.ancho_imagen }}%; padding: 4px; }
+    .dim .col-img img { max-width: 100%; max-height: {{ dz.alto_imagen }}px; }
     .dim .texto { text-align: left; vertical-align: top; padding: 5px 8px; }
     .dim .texto p { margin: 0 0 3px; }
     .dim .obs { font-style: italic; }
     .carita-celda { width: 34px; }
     .carita { width: 26px; height: 26px; }
     .bloque { margin-bottom: 0; }
-    .obs-general td { border: 1px solid #555; padding: 5px 8px; vertical-align: top; }
+    .obs-general td { border: 1px solid {{ dz.borde }}; padding: 5px 8px; vertical-align: top; }
     .leyenda { width: 100%; margin-top: 12px; border-collapse: collapse; }
     .leyenda td { text-align: center; font-size: .95em; padding: 2px; }
     .leyenda .carita { width: 22px; height: 22px; vertical-align: middle; margin-right: 3px; }
@@ -58,50 +63,30 @@
         {% endif %}
     </tr></table>
 
-    {% for d in boletin.dimensiones %}
-    <table class="dim">
-        {% if d.es_comportamiento %}
-        <tr><th colspan="2"></th><th colspan="3">DOCENTE</th><th colspan="2">DESEMPEÑO</th></tr>
-        <tr>
-            <td colspan="2" class="nom">{{ d.nombre }}</td>
-            <td colspan="3">{{ d.docente_nombre }}</td>
-            <td>{{ d.desempeno_txt|default:"—" }}</td>
-            <td class="carita-celda">{% with v=d.v_n %}{% include "notas/fragmentos/carita_desempeno.html" %}{% endwith %}</td>
-        </tr>
-        {% else %}
-        <tr><th colspan="2">DIMENSIÓN</th><th>DOCENTE</th><th style="width:9%">FALLAS</th><th style="width:7%">HRS</th><th style="width:14%">DESEMPEÑO</th><th class="carita-celda" rowspan="2" style="background:#fff">{% with v=d.v_n %}{% include "notas/fragmentos/carita_desempeno.html" %}{% endwith %}</th></tr>
-        <tr>
-            <td colspan="2" class="nom">{{ d.nombre }}</td>
-            <td>{{ d.docente_nombre }}</td>
-            <td>{{ d.inasistencias|default_if_none:"0" }}</td>
-            <td>{{ d.ih|default_if_none:"" }}</td>
-            <td>{{ d.desempeno_txt|default:"—" }}</td>
-        </tr>
-        {% endif %}
-        <tr>
-            <td class="col-img"><img src="{{ d.imagen }}" alt=""></td>
-            <td class="texto" colspan="6">
-                {% for logro in d.logros %}
-                    <p>{% if colegio.formatear_logros_automatico %}{% if d.v_n == 'SUPERIOR' %}Demuestra con excelencia que {{ logro.descripcion|lower }}.{% elif d.v_n == 'ALTO' %}Logra satisfactoriamente que {{ logro.descripcion|lower }}.{% elif d.v_n == 'BASICO' %}Está en proceso de lograr que {{ logro.descripcion|lower }}.{% elif d.v_n == 'BAJO' %}Se le dificulta lograr que {{ logro.descripcion|lower }}.{% else %}{{ logro.descripcion|capfirst }}{% endif %}{% else %}{{ logro.descripcion }}{% endif %}</p>
-                {% endfor %}
-                {% if d.observacion %}<p class="obs">{{ d.observacion }}</p>{% endif %}
-            </td>
-        </tr>
-    </table>
-    {% empty %}
-    <p style="padding: 12px; color: #b91c1c;">Este curso no tiene dimensiones (materias) asignadas para el periodo.</p>
+    {% if dz.titulo %}<div class="titulo-pre">{{ dz.titulo|upper }}</div>{% endif %}
+    {% if dz.por_fila == 2 %}
+    <table class="rejilla">
+    {% for fila in boletin.filas_dimensiones %}
+        <tr>{% for d in fila %}<td>{% include "notas/boletin/_dimension_pre.html" %}</td>{% endfor %}{% if fila|length == 1 %}<td></td>{% endif %}</tr>
     {% endfor %}
+    </table>
+    {% else %}
+    {% for d in boletin.dimensiones %}{% include "notas/boletin/_dimension_pre.html" %}{% endfor %}
+    {% endif %}
+    {% if not boletin.dimensiones %}
+    <p style="padding: 12px; color: #b91c1c;">Este curso no tiene {{ dz.nombre_bloque_plural|lower }} (materias) asignadas para el periodo.</p>
+    {% endif %}
 
     <table class="dim obs-general" style="margin-top: 0;"><tr>
-        <td class="col-img" style="text-align:left; font-weight:bold;">OBSERVACIONES</td>
+        <td style="width: 22%; text-align:left; font-weight:bold;">OBSERVACIONES</td>
         <td style="height: 42px;">{{ boletin.observacion_general|default:"" }}</td>
     </tr></table>
 
-    <table class="leyenda"><tr>
+    {% if dz.leyenda %}<table class="leyenda"><tr>
         {% for v, nombre in escala_caritas %}
-        <td>{% include "notas/fragmentos/carita_desempeno.html" %} Desempeño {{ nombre }}</td>
+        <td>{% if dz.carita %}{% include "notas/fragmentos/carita_desempeno.html" %}{% elif dz.letra %}<strong>{{ letras|get_item:v }}</strong> ={% endif %} Desempeño {{ nombre }}</td>
         {% endfor %}
-    </tr></table>
+    </tr></table>{% endif %}
 
     <table class="firmas"><tr>
         {% if colegio.mostrar_firma_rector_boletin or not colegio.firma_director.preescolar %}
