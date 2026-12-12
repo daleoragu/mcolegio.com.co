@@ -45,9 +45,11 @@
 <div class="ce-tarjeta">
     <h5><i class="fas fa-magnifying-glass me-2 text-primary"></i>Buscar estudiante</h5>
     <form method="get" class="row g-2 align-items-end">
-        <div class="col-md-5"><label class="form-label small mb-1" for="q">Nombre, apellido o documento</label>
+        <div class="col-md-4"><label class="form-label small mb-1" for="q">Nombre, apellido o documento</label>
             <input type="text" name="q" id="q" value="{{ q }}" class="form-control" placeholder="Ej.: Pérez, o 1110…" autofocus></div>
-        <div class="col-md-3"><label class="form-label small mb-1" for="curso_id">Curso</label>
+        <div class="col-md-2"><label class="form-label small mb-1" for="ce-ano">Año</label>
+            <select name="ano" id="ce-ano" class="form-select">{% for a in anos %}<option value="{{ a }}" {% if a == ano %}selected{% endif %}>{{ a }}</option>{% endfor %}</select></div>
+        <div class="col-md-2"><label class="form-label small mb-1" for="curso_id">Curso</label>
             <select name="curso_id" id="curso_id" class="form-select"><option value="">Todos</option>
                 {% for c in cursos %}<option value="{{ c.id }}" {% if c.id|stringformat:"s" == curso_id %}selected{% endif %}>{{ c.nombre }}</option>{% endfor %}
             </select></div>
@@ -58,12 +60,12 @@
     </form>
     {% if buscando %}
     <div class="table-responsive mt-3"><table class="table table-hover align-middle mb-0">
-        <thead class="table-light"><tr><th>Estudiante</th><th>Documento</th><th>Curso</th><th></th></tr></thead>
+        <thead class="table-light"><tr><th>Estudiante</th><th>Documento</th><th>{% if curso_del_ano %}Curso en {{ ano }}{% else %}Curso hoy{% endif %}</th><th></th></tr></thead>
         <tbody>
         {% for e in estudiantes %}
         <tr><td>{{ e.user.last_name }} {{ e.user.first_name }}{% if not e.is_active %} <span class="badge bg-secondary">Exalumno</span>{% endif %}</td>
             <td class="small">{{ e.ficha.numero_documento|default:"—" }}</td>
-            <td>{{ e.curso.nombre|default:"—" }}</td>
+            <td>{% if curso_del_ano %}{{ curso_del_ano.nombre }}{% if e.curso_id != curso_del_ano.id %} <span class="small text-muted">(hoy {{ e.curso.nombre|default:"sin curso" }})</span>{% endif %}{% else %}{{ e.curso.nombre|default:"—" }}{% endif %}</td>
             <td class="text-end"><a class="btn btn-primary btn-sm" href="{% url 'certificados:estudiante' e.id %}"><i class="fas fa-award me-1"></i>Certificados</a></td></tr>
         {% empty %}<tr><td colspan="4" class="text-muted">No se encontró ningún estudiante.{% if not exalumnos %} Si es un exalumno, marque «Incluir exalumnos y retirados».{% endif %}</td></tr>
         {% endfor %}

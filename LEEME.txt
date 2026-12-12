@@ -1,27 +1,30 @@
-MEJORAS 0152 - Preescolar por áreas y sin imágenes
-==================================================
+MEJORAS 0153 - Años: promoción con el año correcto
+=================================================
 
-Qué trae
-- Documentos > Boletín de preescolar > Formato y diseño:
-  nueva casilla «¿Cómo trabaja el colegio en preescolar?» para escoger Dimensión, Área o Asignatura,
-  y el botón «Por áreas, sin imágenes», que lo deja listo en un clic (Área + sin imagen).
-- El boletín usa ese nombre en la cabecera de cada bloque (ÁREA, ASIGNATURA o DIMENSIÓN).
-- La muestra en PDF usa nombres de áreas cuando el colegio trabaja por áreas.
-- La pantalla «Valoración de preescolar» del docente sigue el diseño del colegio:
-  el nombre del bloque, sin imagen si el colegio las quitó, solo las columnas escogidas y las letras S/A/Bs/Bj.
+Qué corrige
+- La pantalla de promoción proponía el último año con periodos (por ejemplo 2027 si ya se habían
+  creado esos periodos). Así la promoción quedaba escrita como 2027 y todo se corría un año
+  (2027 «promovido» y 2028 «matriculado»). Ahora propone el año que cursan los estudiantes y solo
+  promueve a los que cursan ese año.
+- Botón «Corregir el año» (Promoción de fin de año > abrir la promoción hecha): pasa una promoción ya
+  hecha al año correcto. Para el caso de hoy: abra la promoción 2027 y escoja 2026.
+  Queda: 2026 el grado cursado (Promovido) y 2027 el grado nuevo (Matriculado).
+- Libro final: lee todos los cursos del año, también los que todavía no se han promovido.
+- Boletines y planillas de un año: salen los estudiantes que estuvieron en ese curso ese año, no los
+  que llegaron por la promoción.
+- Certificados > Buscar estudiante: nuevo filtro «Año»; con un curso, salen los de ese curso en ese año.
 
 Cómo instalar
 1. Copie el contenido de la carpeta mejoras-mcolegio sobre el proyecto (respetando las rutas).
 2. No hay migraciones nuevas.
 3. Reinicie la aplicación.
+4. Vaya a Promoción de fin de año, abra la de 2027 y use «Corregir el año» → 2026.
 
 Archivos
-- notas/boletin/dimensiones.py
-- notas/templates/notas/admin_tools/diseno_preescolar.html
-- notas/templates/notas/boletin/_dimension_pre.html
-- notas/templates/notas/boletin/boletin_prescolar_dimensiones_pdf.html
-- notas/templates/notas/docente/valoracion_preescolar.html
-- notas/tests/test_diseno_preescolar.py
-- notas/tests/test_valoracion_preescolar.py
-- notas/views/documentos_views.py
-- notas/views/preescolar_views.py
+- certificados/libro.py
+- certificados/templates/certificados/panel.html
+- certificados/views.py
+- notas/boletin/logic.py
+- notas/templates/notas/admin_crud/promocion_anual.html
+- notas/tests/test_matricula_por_ano.py
+- notas/views/promocion_views.py

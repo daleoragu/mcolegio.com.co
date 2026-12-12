@@ -20,6 +20,7 @@ promoción se puede deshacer.
 from django.contrib import messages
 from django.contrib.auth.decorators import user_passes_test
 from django.db import transaction
+from django.db.models import Q
 from django.http import HttpResponseNotFound
 from django.shortcuts import redirect, render
 from django.urls import reverse
@@ -66,6 +67,56 @@ def _anos(colegio):
     return anos
 
 
+def _ano_por_defecto(colegio, anos):
+    """El año que están cursando los estudiantes (el que hay que promover), no el último con periodos:
+    si ya se crearon los periodos del año siguiente, antes la pantalla proponía ese y la promoción
+    quedaba escrita con un año de más."""
+    from django.db.models import Count
+    cursando = (Estudiante.objects.filter(colegio=colegio, is_active=True, curso__isnull=False, ano_curso__in=anos)
+                .values('ano_curso').annotate(n=Count('id')).order_by('ano_curso'))
+    sin_promover = [c['ano_curso'] for c in cursando
+                    if not HistorialMatricula.objects.filter(colegio=colegio, ano_lectivo=c['ano_curso']).exists()]
+    if sin_promover:
+        return sin_promover[0]
+    from ..anos import ano_vigente
+    vigente = ano_vigente(colegio)
+    if vigente in anos:
+        return vigente
+    return anos[0] if anos else 0
+
+
+def _cambiar_ano(request, colegio, ano, anos, url_ano):
+    """Pasa una promoción ya hecha a otro año (la que quedó escrita, por ejemplo, como 2027 siendo 2026)."""
+    try:
+        nuevo = int(request.POST.get('ano_nuevo') or 0)
+    except ValueError:
+        nuevo = 0
+    historial = list(HistorialMatricula.objects.filter(colegio=colegio, ano_lectivo=ano).select_related('estudiante'))
+    if not historial or nuevo not in anos or nuevo == ano:
+        messages.error(request, 'Escoja un año válido.')
+        return redirect(url_ano)
+    if HistorialMatricula.objects.filter(colegio=colegio, ano_lectivo__gt=ano).exists():
+        messages.error(request, f'Ya se hizo la promoción de un año posterior a {ano}: no se puede cambiar.')
+        return redirect(url_ano)
+    if HistorialMatricula.objects.filter(colegio=colegio, ano_lectivo=nuevo).exists():
+        messages.error(request, f'Ya hay una promoción de {nuevo}.')
+        return redirect(url_ano)
+    delta = nuevo - ano
+    estudiantes = []
+    for h in historial:
+        h.ano_lectivo = nuevo
+        e = h.estudiante
+        if e.ano_curso in (ano, ano + 1):
+            e.ano_curso += delta
+            estudiantes.append(e)
+    with transaction.atomic():
+        HistorialMatricula.objects.bulk_update(historial, ['ano_lectivo'])
+        Estudiante.objects.bulk_update(estudiantes, ['ano_curso'])
+    messages.success(request, f'La promoción quedó como la de {nuevo}: {len(historial)} estudiante(s) cursaron '
+                              f'{nuevo} y quedan matriculados para {nuevo + 1}.')
+    return redirect(reverse('notas:promocion_anual') + f'?ano={nuevo}')
+
+
 def _sugerencias(colegio, curso, ano):
     """{estudiante_id: {...}} con lo que dice el boletín final de ese año."""
     from ..boletin.logic import get_datos_boletin_final
@@ -105,9 +156,9 @@ def promocion_anual(request):
 
     anos = _anos(colegio)
     try:
-        ano = int(request.POST.get('ano') or request.GET.get('ano') or (anos[0] if anos else 0))
+        ano = int(request.POST.get('ano') or request.GET.get('ano') or _ano_por_defecto(colegio, anos))
     except ValueError:
-        ano = anos[0] if anos else 0
+        ano = _ano_por_defecto(colegio, anos)
     if not ano:
         messages.error(request, 'El colegio no tiene periodos académicos: no hay año que promover.')
         return redirect('notas:gestion_cursos')
@@ -118,14 +169,18 @@ def promocion_anual(request):
 
     if accion == 'deshacer':
         return _deshacer(request, colegio, ano, url_ano)
+    if accion == 'cambiar_ano':
+        return _cambiar_ano(request, colegio, ano, anos, url_ano)
     if historial.exists():
         return _resumen(request, colegio, ano, anos, historial)
 
     cursos = sorted(Curso.objects.filter(colegio=colegio), key=_orden_curso)
     cursos_por_id = {c.id: c for c in cursos}
-    # Los matriculados para un año posterior (llegaron después de la promoción) no se promueven.
-    estudiantes = list(Estudiante.objects.filter(colegio=colegio, is_active=True, curso__isnull=False)
-                       .exclude(ano_curso__gt=ano)
+    # Solo los que cursan ESE año: los matriculados para un año posterior (llegaron o pasaron después de la
+    # promoción) no se promueven, y los que siguen en un año anterior esperan la promoción de ese año.
+    activos = Estudiante.objects.filter(colegio=colegio, is_active=True, curso__isnull=False)
+    atrasados = sorted(set(activos.filter(ano_curso__lt=ano).values_list('ano_curso', flat=True)))
+    estudiantes = list(activos.filter(Q(ano_curso=ano) | Q(ano_curso__isnull=True))
                        .select_related('user')
                        .order_by('user__last_name', 'user__first_name'))
     por_curso = {}
@@ -175,7 +230,7 @@ def promocion_anual(request):
         'cursos': cursos, 'GRADUAR': GRADUAR,
         'sin_grado': [f['curso'] for f in filas if f['curso'].grado is None],
         'total_estudiantes': sum(len(f['estudiantes']) for f in filas),
-        'modo': 'planear',
+        'modo': 'planear', 'atrasados': atrasados,
     })
 
 
@@ -242,6 +297,8 @@ def _resumen(request, colegio, ano, anos, historial):
         'colegio': colegio, 'ano': ano, 'anos': anos,
         'resumen': list(filas.values()), 'modo': 'hecha',
         'puede_deshacer': not posterior,
+        'anos_para_cambiar': [] if posterior else [
+            a for a in anos if a != ano and not HistorialMatricula.objects.filter(colegio=colegio, ano_lectivo=a).exists()],
         'fecha': historial.order_by('registrado').first().registrado,
     })
 

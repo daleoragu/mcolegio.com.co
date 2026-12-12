@@ -6,7 +6,7 @@ o con todos los cursos del año en un solo PDF, con los folios numerados.
 from decimal import Decimal, ROUND_HALF_UP
 
 from notas.boletin.logic import get_datos_boletin_final
-from notas.models import Curso, FichaEstudiante, HistorialMatricula, PeriodoAcademico
+from notas.models import Curso, Estudiante, FichaEstudiante, HistorialMatricula, PeriodoAcademico
 
 RESULTADO = {'PROMOVIDO': 'Promovido', 'NO_PROMOVIDO': 'No promovido', 'GRADUADO': 'Graduado',
              'RETIRADO': 'Retirado', 'NO PROMOVIDO': 'No promovido'}
@@ -55,10 +55,15 @@ def datos_curso(colegio, curso, ano):
 
 
 def cursos_del_ano(colegio, ano):
-    """Cursos que tuvieron estudiantes ese año (por historial o, si es el año en curso, hoy)."""
-    con_historial = set(HistorialMatricula.objects.filter(colegio=colegio, ano_lectivo=ano, curso__isnull=False)
-                        .values_list('curso_id', flat=True))
+    """Cursos que tuvieron estudiantes ese año: los del historial (ya promovidos) y los que todavía tienen
+    estudiantes con ese año (cursos que aún no se promueven). Antes, en cuanto un curso se promovía, los
+    demás quedaban por fuera del libro."""
+    from django.db.models import Q
+    ids = set(HistorialMatricula.objects.filter(colegio=colegio, ano_lectivo=ano, curso__isnull=False)
+              .values_list('curso_id', flat=True))
+    ids |= set(Estudiante.objects.filter(colegio=colegio, is_active=True, curso__isnull=False)
+               .filter(Q(ano_curso=ano) | Q(ano_curso__isnull=True)).values_list('curso_id', flat=True))
     cursos = Curso.objects.filter(colegio=colegio)
-    if con_historial:
-        cursos = cursos.filter(id__in=con_historial)
+    if ids:
+        cursos = cursos.filter(id__in=ids)
     return list(cursos.order_by('orden', 'grado', 'nombre'))

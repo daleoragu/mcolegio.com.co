@@ -33,19 +33,22 @@ def estudiantes_del_curso_en(colegio, curso, ano_lectivo):
     graduaron), así que se toman del historial que la promoción dejó escrito.
     Sin esto, el boletín de un año pasado saldría con los estudiantes de hoy.
     """
+    from django.db.models import Q
+
     from ..models import HistorialMatricula
 
-    historial = HistorialMatricula.objects.filter(
-        colegio=colegio, curso=curso, ano_lectivo=ano_lectivo)
-    if historial.exists():
-        return Estudiante.objects.filter(
-            # Todos los que terminaron el año ahí, también los que se
-            # graduaron o no siguen en el colegio: ese año sí lo cursaron.
-            id__in=historial.values('estudiante_id')
-        ).select_related('user').order_by('user__last_name', 'user__first_name')
+    # Los que terminaron el año ahí (también los que se graduaron o ya no siguen: ese año sí lo cursaron)
+    # MÁS los que todavía están en el curso con ese año: un curso que aún no se promueve, o un estudiante
+    # que no se promovió con los demás. Los que llegaron de otro curso por la promoción traen el año
+    # siguiente (Estudiante.ano_curso) y no entran.
+    promovidos = HistorialMatricula.objects.filter(colegio=colegio, curso=curso, ano_lectivo=ano_lectivo)
+    ya_en_historial = HistorialMatricula.objects.filter(colegio=colegio, ano_lectivo=ano_lectivo)
+    hoy = (Q(curso=curso, is_active=True) & (Q(ano_curso=ano_lectivo) | Q(ano_curso__isnull=True))
+           & ~Q(id__in=ya_en_historial.values('estudiante_id')))
     return Estudiante.objects.filter(
-        curso=curso, colegio=colegio, is_active=True
+        Q(id__in=promovidos.values('estudiante_id')) | hoy, colegio=colegio,
     ).select_related('user').order_by('user__last_name', 'user__first_name')
+
 
 def _get_valoracion(colegio, nota, materia_id=None, grado=None, niveles=None):
     """

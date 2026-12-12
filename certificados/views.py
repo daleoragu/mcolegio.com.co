@@ -33,11 +33,20 @@ def panel(request):
     q = (request.GET.get('q') or '').strip()
     curso_id = request.GET.get('curso_id') or ''
     incluir = request.GET.get('exalumnos') == '1'
+    from notas.anos import ano_en_uso, anos_del_colegio
+    from notas.boletin.logic import estudiantes_del_curso_en
+    anos = anos_del_colegio(colegio)
+    ano = request.GET.get('ano') or ''
+    ano = int(ano) if ano.isdigit() and int(ano) in anos else ano_en_uso(request)
     estudiantes = Estudiante.objects.filter(colegio=colegio).select_related('user', 'curso', 'ficha')
-    if not incluir:
-        estudiantes = estudiantes.filter(is_active=True)
+    curso_del_ano = None
     if curso_id:
-        estudiantes = estudiantes.filter(curso_id=curso_id)
+        # El curso en ESE año: después de la promoción, los de Primero 2026 ya están en Segundo,
+        # pero siguen saliendo en Primero si se busca 2026 (también los que se graduaron o retiraron).
+        curso_del_ano = get_object_or_404(Curso, id=curso_id, colegio=colegio)
+        estudiantes = estudiantes.filter(id__in=estudiantes_del_curso_en(colegio, curso_del_ano, ano).values('id'))
+    elif not incluir:
+        estudiantes = estudiantes.filter(is_active=True)
     for palabra in q.split():
         estudiantes = estudiantes.filter(Q(user__first_name__icontains=palabra) | Q(user__last_name__icontains=palabra)
                                          | Q(ficha__numero_documento__icontains=palabra))
@@ -48,6 +57,7 @@ def panel(request):
     return render(request, 'certificados/panel.html', {
         'colegio': colegio, 'cursos': Curso.objects.filter(colegio=colegio).order_by('nombre'),
         'q': q, 'curso_id': curso_id, 'exalumnos': incluir, 'estudiantes': lista, 'buscando': buscando,
+        'anos': anos, 'ano': ano, 'curso_del_ano': curso_del_ano,
         'tope': len(lista) >= MAX_LISTA, 'pendientes': pendientes,
         'emitidos': CertificadoEmitido.objects.filter(colegio=colegio).select_related('estudiante__user')[:15],
         'conf': ConfiguracionCertificados.de(colegio),
