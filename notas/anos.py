@@ -180,12 +180,25 @@ def deshacer_apertura(colegio):
     return ano - 1
 
 
+def periodos_del_ano(colegio, ano=None, incluir=None):
+    """Periodos de un año: el dado, o el que se consulta en el menú, o el vigente. Si ese año no tiene
+    periodos, todos (como antes). `incluir`: el id de un periodo que debe estar aunque sea de otro año
+    (el que ya tiene guardado un registro que se está editando)."""
+    from django.db.models import Q
+    from .models import PeriodoAcademico
+    todos = PeriodoAcademico.objects.filter(colegio=colegio)
+    ano = ano or ano_consulta() or ano_vigente(colegio)
+    if not todos.filter(ano_lectivo=ano).exists():
+        return todos.order_by('-ano_lectivo', 'orden')
+    filtro = Q(ano_lectivo=ano)
+    if incluir:
+        filtro |= Q(id=incluir)
+    return todos.filter(filtro).order_by('-ano_lectivo', 'orden')
+
+
 def periodos_en_uso(request):
     """Periodos del año que se está trabajando o consultando (si ese año no tiene, todos, como antes)."""
-    from .models import PeriodoAcademico
-    todos = PeriodoAcademico.objects.filter(colegio=request.colegio)
-    del_ano = todos.filter(ano_lectivo=ano_en_uso(request))
-    return (del_ano if del_ano.exists() else todos).order_by('-ano_lectivo', 'orden')
+    return periodos_del_ano(request.colegio, ano_en_uso(request))
 
 
 @contextmanager

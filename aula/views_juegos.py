@@ -16,8 +16,8 @@ from .views import _Prohibido, _ctx, _guardar_archivo, _render, _url, vista_aula
 def _periodos(aula):
     if not aula.colegio_id:
         return []
-    from notas.models import PeriodoAcademico
-    return list(PeriodoAcademico.objects.filter(colegio=aula.colegio).order_by('-ano_lectivo', 'orden')[:8])
+    from notas.anos import periodos_del_ano
+    return list(periodos_del_ano(aula.colegio)[:8])
 
 
 def _leer_periodo_componente(request, obj, aula):

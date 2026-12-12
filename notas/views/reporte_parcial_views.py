@@ -228,7 +228,9 @@ def acta_reporte_parcial_estudiante(request, estudiante_id):
     ).order_by('periodo__ano_lectivo', 'periodo__orden', 'asignacion__materia__nombre')
 
     # Obtener todos los períodos para el selector
-    todos_los_periodos = PeriodoAcademico.objects.filter(colegio=request.colegio).order_by('-ano_lectivo', 'orden')
+    from ..anos import ano_en_uso, periodos_del_ano
+    todos_los_periodos = periodos_del_ano(request.colegio, ano_en_uso(request),
+                                          incluir=getattr(periodo_seleccionado, 'id', None))
 
     context = {
         'colegio': request.colegio,

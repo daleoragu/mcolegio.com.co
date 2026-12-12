@@ -526,8 +526,8 @@ def tarea_form(request, pk, tid=None):
     instrumentos = _instrumentos_disponibles(request, aula)
     periodos = []
     if aula.colegio_id:
-        from notas.models import PeriodoAcademico
-        periodos = list(PeriodoAcademico.objects.filter(colegio=aula.colegio).order_by('-ano_lectivo', 'orden')[:8])
+        from notas.anos import periodos_del_ano
+        periodos = list(periodos_del_ano(aula.colegio, incluir=tarea.periodo_id)[:8])
     componentes = logica.componentes_de(aula)
     if request.method == 'POST':
         nuevo = tarea.pk is None

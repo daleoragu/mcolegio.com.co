@@ -69,7 +69,8 @@ def _acta(request, acta_id):
 
 def _periodo_actual(colegio):
     hoy = datetime.date.today()
-    qs = PeriodoAcademico.objects.filter(colegio=colegio)
+    from notas.anos import periodos_del_ano
+    qs = periodos_del_ano(colegio).order_by()
     return (qs.filter(fecha_inicio__lte=hoy, fecha_fin__gte=hoy).first()
             or qs.filter(fecha_inicio__lte=hoy).order_by('-fecha_inicio').first()
             or qs.order_by('fecha_inicio').first())
