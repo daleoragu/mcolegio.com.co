@@ -1,30 +1,28 @@
-MEJORAS 0153 - Años: promoción con el año correcto
-=================================================
+MEJORAS 0154 - Promoción corrida un año: corregirla sin buscar
+==============================================================
+(Instale antes la 0153 si no la ha instalado.)
 
-Qué corrige
-- La pantalla de promoción proponía el último año con periodos (por ejemplo 2027 si ya se habían
-  creado esos periodos). Así la promoción quedaba escrita como 2027 y todo se corría un año
-  (2027 «promovido» y 2028 «matriculado»). Ahora propone el año que cursan los estudiantes y solo
-  promueve a los que cursan ese año.
-- Botón «Corregir el año» (Promoción de fin de año > abrir la promoción hecha): pasa una promoción ya
-  hecha al año correcto. Para el caso de hoy: abra la promoción 2027 y escoja 2026.
-  Queda: 2026 el grado cursado (Promovido) y 2027 el grado nuevo (Matriculado).
-- Libro final: lee todos los cursos del año, también los que todavía no se han promovido.
-- Boletines y planillas de un año: salen los estudiantes que estuvieron en ese curso ese año, no los
-  que llegaron por la promoción.
-- Certificados > Buscar estudiante: nuevo filtro «Año»; con un curso, salen los de ese curso en ese año.
+Qué trae
+- Promoción de fin de año: si la promoción quedó escrita como 2027 pero las notas son de 2026,
+  sale un aviso rojo «La promoción de 2027 parece ser la de 2026» con el botón «Pasarla a 2026».
+- Si el año nuevo ya se abrió («Abrir año nuevo») pero sus clases todavía no empiezan, el estudiante
+  sale «matriculado» para ese año (antes decía «cursa»).
+
+Qué hacer en el colegio
+1. Menú > Promoción de fin de año. Pulse «Pasarla a 2026» en el aviso rojo.
+   Queda: 2026 Segundo (Promovido) y 2027 Tercero (Matriculado).
+2. El año vigente del colegio es 2027 porque se usó «Abrir año nuevo». Por eso 2026 sale como
+   «solo consulta». Si quiere seguir trabajando 2026 (notas, ajustes), vuelva a 2026 desde la
+   pantalla de años («Deshacer la apertura»). Se puede mientras 2027 no tenga notas ni asistencia; se
+   borran los periodos y la carga copiados a 2027 y se vuelven a crear cuando abra el año otra vez.
 
 Cómo instalar
 1. Copie el contenido de la carpeta mejoras-mcolegio sobre el proyecto (respetando las rutas).
 2. No hay migraciones nuevas.
 3. Reinicie la aplicación.
-4. Vaya a Promoción de fin de año, abra la de 2027 y use «Corregir el año» → 2026.
 
 Archivos
-- certificados/libro.py
-- certificados/templates/certificados/panel.html
-- certificados/views.py
-- notas/boletin/logic.py
+- notas/matriculas.py
 - notas/templates/notas/admin_crud/promocion_anual.html
 - notas/tests/test_matricula_por_ano.py
 - notas/views/promocion_views.py
