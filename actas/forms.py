@@ -36,8 +36,8 @@ class ActaForm(forms.ModelForm):
         self.fields['estilo_firma'].required = False
         comision = self.instance.tipo == Acta.COMISION
         if comision:
-            self.fields['periodo'].queryset = PeriodoAcademico.objects.filter(colegio=colegio).order_by(
-                '-ano_lectivo', 'orden')
+            from notas.anos import periodos_del_ano
+            self.fields['periodo'].queryset = periodos_del_ano(colegio, incluir=self.instance.periodo_id)
             self.fields['periodo'].required = True
             self.fields['cursos'].queryset = Curso.objects.filter(colegio=colegio).order_by('grado', 'nombre')
             self.fields['sede'].queryset = Sede.objects.filter(colegio=colegio)

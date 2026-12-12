@@ -225,9 +225,8 @@ def crear(request):
         if valor.isdigit():
             inicial[campo] = int(valor)
     if inicial.get('asignacion') and request.colegio:
-        from notas.models.academicos import PeriodoAcademico
-        activo = next((p for p in PeriodoAcademico.objects.filter(colegio=request.colegio)
-                       .order_by('-ano_lectivo', 'orden') if p.esta_activo), None)
+        from notas.anos import periodos_del_ano
+        activo = next((p for p in periodos_del_ano(request.colegio) if p.esta_activo), None)
         if activo:
             inicial['periodo'] = activo.pk
     form = ExamenForm(request.POST or None, colegio=request.colegio, docente=docente, cuenta=cuenta,

@@ -62,8 +62,8 @@ class ExamenForm(forms.ModelForm):
                 asignaciones = asignaciones.filter(docente=docente)
             asignaciones = asignaciones.select_related('materia', 'curso').order_by(
                 'curso__orden', 'materia__nombre')
-            periodos = PeriodoAcademico.objects.filter(colegio=colegio).order_by(
-                '-ano_lectivo', 'orden')
+            from notas.anos import periodos_del_ano
+            periodos = periodos_del_ano(colegio, incluir=getattr(self.instance, 'periodo_id', None))
         self.fields['asignacion'].queryset = asignaciones
         self.fields['periodo'].queryset = periodos
         self.fields['asignacion'].empty_label = 'Seleccione asignatura y curso'

@@ -1,20 +1,19 @@
-MEJORAS 0154 - Promoción corrida un año: corregirla sin buscar
-==============================================================
-(Instale antes la 0153 si no la ha instalado.)
+MEJORAS 0155 - Solo los periodos del año que se trabaja
+=======================================================
 
 Qué trae
-- Promoción de fin de año: si la promoción quedó escrita como 2027 pero las notas son de 2026,
-  sale un aviso rojo «La promoción de 2027 parece ser la de 2026» con el botón «Pasarla a 2026».
-- Si el año nuevo ya se abrió («Abrir año nuevo») pero sus clases todavía no empiezan, el estudiante
-  sale «matriculado» para ese año (antes decía «cursa»).
-
-Qué hacer en el colegio
-1. Menú > Promoción de fin de año. Pulse «Pasarla a 2026» en el aviso rojo.
-   Queda: 2026 Segundo (Promovido) y 2027 Tercero (Matriculado).
-2. El año vigente del colegio es 2027 porque se usó «Abrir año nuevo». Por eso 2026 sale como
-   «solo consulta». Si quiere seguir trabajando 2026 (notas, ajustes), vuelva a 2026 desde la
-   pantalla de años («Deshacer la apertura»). Se puede mientras 2027 no tenga notas ni asistencia; se
-   borran los periodos y la carga copiados a 2027 y se vuelven a crear cuando abra el año otra vez.
+- Al abrir el año nuevo, estas pantallas muestran solo los periodos del año vigente:
+  * Control de periodos (abrir/cerrar ingreso de notas, reporte parcial, nivelaciones),
+    con la etiqueta «Periodos de 2027».
+  * Publicación de boletines y selector de boletines por periodo.
+  * Reporte de dificultades del estudiante.
+  * Actas de comisión (el periodo).
+  * Evaluaciones de PuntoExacto (el periodo).
+  * Tareas y juegos del salón (el periodo).
+  Las de ingreso de notas, planillas, sábana, valoración de preescolar y plan de mejoramiento ya
+  iban por año.
+- Para ver o manejar otro año: escójalo en el menú de años (arriba). Ese año queda en solo consulta.
+- Un registro guardado con un periodo de otro año conserva su periodo al editarlo.
 
 Cómo instalar
 1. Copie el contenido de la carpeta mejoras-mcolegio sobre el proyecto (respetando las rutas).
@@ -22,7 +21,16 @@ Cómo instalar
 3. Reinicie la aplicación.
 
 Archivos
-- notas/matriculas.py
-- notas/templates/notas/admin_crud/promocion_anual.html
-- notas/tests/test_matricula_por_ano.py
-- notas/views/promocion_views.py
+- actas/forms.py
+- actas/views.py
+- aula/views.py
+- aula/views_juegos.py
+- notas/anos.py
+- notas/templates/notas/admin_tools/panel_control_periodos.html
+- notas/tests/test_anos_lectivos.py
+- notas/views/admin_tools_views.py
+- notas/views/boletin_views.py
+- notas/views/publicacion_views.py
+- notas/views/reporte_parcial_views.py
+- puntoexacto/forms.py
+- puntoexacto/views.py

@@ -196,7 +196,9 @@ def panel_control_periodos_vista(request):
         
         return redirect('notas:panel_control_periodos')
 
-    periodos = PeriodoAcademico.objects.filter(colegio=request.colegio).order_by('-ano_lectivo', 'orden')
+    # Solo los periodos del año que se trabaja (o del que se consulta en el menú de años).
+    from ..anos import ano_en_uso, periodos_en_uso
+    periodos = periodos_en_uso(request)
     # Aviso si las fechas no van en el mismo orden que los periodos (ej.: el primero empieza después del segundo)
     por_ano = {}
     for p in periodos:
@@ -210,6 +212,7 @@ def panel_control_periodos_vista(request):
     context = {
         'periodos': periodos,
         'colegio': request.colegio,
+        'ano': ano_en_uso(request),
     }
     
     return render(request, 'notas/admin_tools/panel_control_periodos.html', context)

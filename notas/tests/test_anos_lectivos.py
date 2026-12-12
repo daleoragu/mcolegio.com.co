@@ -103,6 +103,19 @@ class MenuDeAnos(ColegioDePrueba):
         self.a.refresh_from_db()
         self.assertEqual(self.a.nombre_rector, 'Otro')
 
+    def test_controles_y_filtros_solo_del_ano_vigente(self):
+        from django.urls import reverse
+        c = self.cliente(self.rectora)
+        r = c.get(reverse('notas:panel_control_periodos'))
+        self.assertEqual({p.ano_lectivo for p in r.context['periodos']}, {self.ano + 1})
+        self.assertEqual({p.ano_lectivo for p in anos.periodos_del_ano(self.a)}, {self.ano + 1})
+        viejo = self.p1
+        self.assertIn(viejo, list(anos.periodos_del_ano(self.a, incluir=viejo.id)))
+        # Consultando el año pasado: los de ese año.
+        c.post('/ano-lectivo/cambiar/', {'ano': self.ano})
+        r = c.get(reverse('notas:panel_control_periodos'))
+        self.assertEqual({p.ano_lectivo for p in r.context['periodos']}, {self.ano})
+
     def test_el_docente_ve_su_carga_del_ano_consultado(self):
         c = self.cliente(self.u_docente)
         c.post('/ano-lectivo/cambiar/', {'ano': self.ano})
