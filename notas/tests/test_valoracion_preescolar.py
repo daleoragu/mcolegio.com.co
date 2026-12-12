@@ -67,6 +67,18 @@ class ValoracionPreescolar(ColegioDePrueba):
         c.refresh_from_db()
         self.assertEqual(c.valor_nota, Decimal('4.80'))
 
+    def test_fallas_de_la_toma_de_asistencia(self):
+        import datetime
+        from notas.models import Asistencia
+        for dia in (3, 4, 5):
+            Asistencia.objects.create(colegio=self.a, estudiante=self.nico, asignacion=self.asig_pre,
+                                      fecha=datetime.date(2026, 3, dia), estado='A')
+        r = self.cliente(self.u_docente).get(self.url())
+        self.assertContains(r, '3 tomadas en asistencia')
+        self.assertContains(r, '<span class="vp-f">3</span>', html=False)
+        boletin = get_datos_boletin_curso(self.a, self.transicion, self.p1, self.nico)[0]
+        self.assertEqual(boletin['areas'][0]['materias'][0]['inasistencias'], 3)
+
     def test_periodo_cerrado_no_guarda(self):
         self.p1.esta_activo = False
         self.p1.save()
