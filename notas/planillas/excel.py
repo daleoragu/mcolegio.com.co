@@ -216,14 +216,18 @@ def generar_libro(colegio, periodo, asignaciones, estilo='junto'):
     # Una por cada escala distinta (la del colegio y las especiales de algunas materias).
     hojas_escala = {}
 
+    from ..boletin import dimensiones
+    dz = dimensiones.diseno(colegio)
+
     def hoja_de_escala(escala):
         clave = tuple(escala)
         if clave not in hojas_escala:
             nombre_esc = 'Escala' if not hojas_escala else f'Escala{len(hojas_escala) + 1}'
             hoja_esc = libro.create_sheet(nombre_esc)
-            hoja_esc.append(['Desde', 'Hasta', 'Desempeño'])
+            # Columna D: cómo sale ese desempeño en el boletín de preescolar (carita o letra del colegio).
+            hoja_esc.append(['Desde', 'Hasta', 'Desempeño', 'En el boletín'])
             for a, b, n in escala:
-                hoja_esc.append([float(a), float(b), n])
+                hoja_esc.append([float(a), float(b), n, dimensiones.en_boletin(n, dz)])
             hoja_esc.sheet_state = 'hidden'
             hojas_escala[clave] = (nombre_esc, len(escala) + 1)
         return hojas_escala[clave]
@@ -257,6 +261,9 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
                   primario, texto_primario, secundario, hoja_escala='Escala', estilo='junto'):
     # La escala que declaró el colegio manda: de dónde a dónde van las notas.
     MINIMA, MAXIMA = escala[0][0], max(b for _, b, _ in escala)
+    # Preescolar: la columna de desempeño muestra cómo sale en el boletín (carita o letra del colegio).
+    es_pre = asignacion.curso.nivel == 'PRE'
+    col_desemp = 'D' if es_pre else 'C'
     estudiantes = estudiantes_de(asignacion, periodo)
     plan = plan_completo(asignacion, periodo, estudiantes, config)
     # Con nodos hay una fila más de títulos: 4 = nodos, 5 = nombres de las notas.
@@ -324,7 +331,7 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
         return celda
 
     for columna, texto in ((1, 'N.'), (2, 'Estudiante'), (c_final, 'Final'),
-                           (c_desemp, 'Desempeño'), (c_fallas, 'Fallas')):
+                           (c_desemp, 'En el boletín' if es_pre else 'Desempeño'), (c_fallas, 'Fallas')):
         titulo(3, columna, texto)
         for fila_t in range(4, fn + 1):
             titulo(fila_t, columna, None)
@@ -456,7 +463,7 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
         letra_final = f'{L(c_final)}{f}'
         desempeno = ws.cell(f, c_desemp,
                             f'=IF({letra_final}="","",IFERROR(LOOKUP(ROUND({letra_final},1),{hoja_escala}!$A$2:$A${fin_escala},'
-                            f'{hoja_escala}!$C$2:$C${fin_escala}),""))')
+                            f'{hoja_escala}!${col_desemp}$2:${col_desemp}${fin_escala}),""))')
         desempeno.alignment = Alignment(horizontal='center')
         desempeno.font = Font(name=FUENTE, bold=True, size=9)
         fa = ws.cell(f, c_fallas, fallas.get(est.id) or None)
@@ -561,11 +568,13 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
     ws.merge_cells(start_row=fila_ley, start_column=1, end_row=fila_ley, end_column=ultima)
     ley = ws.cell(fila_ley, 1,
                   f'Escriba notas de {MINIMA} a {MAXIMA} en las casillas de cada componente. «Def», «Final» y '
-                  f'«Desempeño» se calculan solos, igual que en la plataforma. El nombre de cada nota (N1, N2…) se '
-                  f'cambia en Convenciones. Para guardarlo en la plataforma: Mis planillas › Subir Excel.')
+                  f'«{"En el boletín" if es_pre else "Desempeño"}» se calculan solos, igual que en la plataforma. El nombre de cada nota (N1, N2…) se '
+                  f'cambia en Convenciones. Para guardarlo en la plataforma: Mis planillas › Subir Excel.'
+                  + (' «En el boletín» es el desempeño (carita o letra) con que saldrá cada estudiante en el '
+                     'boletín de preescolar, según su nota final.' if es_pre else ''))
     ley.font = Font(name=FUENTE, italic=True, size=9, color=secundario)
     ley.alignment = Alignment(wrap_text=True, vertical='top')
-    ws.row_dimensions[fila_ley].height = 30
+    ws.row_dimensions[fila_ley].height = 44 if es_pre else 30
 
     # --- Datos ocultos para subirla de vuelta --------------------------------
     meta = {'marca': MARCA, 'v': VERSION, 'asignacion': asignacion.id, 'periodo': periodo.id,
@@ -607,7 +616,7 @@ def _dibujar_hoja(ws, colegio, periodo, asignacion, config, escala, fin_escala,
             ws.column_dimensions[L(c)].width = round(ancho, 1)
         ws.column_dimensions[L(cdef)].width = 6.6 if al_final else round(ancho_def, 1)
     ws.column_dimensions[L(c_final)].width = 7.4
-    ws.column_dimensions[L(c_desemp)].width = 12
+    ws.column_dimensions[L(c_desemp)].width = 15 if es_pre else 12
     ws.column_dimensions[L(c_fallas)].width = 7
     ws.freeze_panes = f'C{fd}'
     ws.sheet_properties.tabColor = primario

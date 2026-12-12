@@ -167,6 +167,29 @@ OPCIONES_POR_FILA = [(1, 'Una dimensión por fila'), (2, 'Dos dimensiones por fi
 TAMANO_IMAGEN = {'NORMAL': (26, 88), 'GRANDE': (32, 120), 'PEQUENA': (18, 55), 'NINGUNA': (0, 0)}
 LETRAS = {'SUPERIOR': 'S', 'ALTO': 'A', 'BASICO': 'Bs', 'BAJO': 'Bj'}
 
+CARITA_EMOJI = {'SUPERIOR': '😄', 'ALTO': '🙂', 'BASICO': '😐', 'BAJO': '🙁'}
+
+
+def nivel_carita(nombre):
+    """'BÁSICO', 'Básico'… → 'BASICO' (la clave de la carita), o '' si no es uno de los cuatro niveles."""
+    llano = _llano(nombre).upper()
+    return llano if llano in NOMBRES else ''
+
+
+def en_boletin(nombre, dz):
+    """Cómo sale en el boletín de preescolar el desempeño `nombre` con el diseño `dz` (texto plano).
+
+    Lo usan la planilla en línea y el Excel para que el docente vea la carita/letra al poner la nota.
+    """
+    v = nivel_carita(nombre)
+    txt = NOMBRES.get(v) or (nombre or '').capitalize()
+    if dz.get('letra'):
+        return f"{LETRAS.get(v) or (nombre or '')[:2].capitalize()} · {txt}"
+    if dz.get('carita') and v:
+        return f'{CARITA_EMOJI[v]} {txt}'
+    return txt
+
+
 DISENO_DEFECTO = {
     'docente': True, 'fallas': True, 'horas': True, 'desempeno': 'CARITA_TEXTO', 'imagen': 'NORMAL',
     'indicadores': 'COLEGIO', 'por_fila': 1, 'color': '', 'leyenda': True, 'titulo': '', 'etiqueta': 'DIMENSION',

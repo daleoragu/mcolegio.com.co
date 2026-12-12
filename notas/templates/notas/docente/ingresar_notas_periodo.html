@@ -61,9 +61,12 @@
 {% block content %}
     {% if asignacion_seleccionada and asignacion_seleccionada.curso.nivel == 'PRE' %}
     <div class="alert alert-info d-flex flex-wrap gap-2 align-items-center">
-        <div class="flex-grow-1"><strong>Esta es una dimensión de preescolar.</strong> Valórela con caritas y la descripción de cada estudiante, tal como sale en el boletín. Aquí puede seguir editando los indicadores.</div>
+        <div class="flex-grow-1"><strong>Esta es una dimensión de preescolar.</strong> Puede poner las notas aquí o subirlas en Excel (Mis planillas): el sistema las convierte solo al desempeño del boletín, que se ve debajo de cada definitiva. Si prefiere escoger la carita y escribir la descripción de cada estudiante, use la valoración de preescolar.</div>
         <a class="btn btn-sm btn-primary" href="{% url 'notas:valoracion_preescolar' %}?asignacion_id={{ asignacion_seleccionada.id }}&periodo_id={{ periodo_seleccionado.id }}"><i class="fas fa-shapes me-1"></i>Ir a la valoración de preescolar</a>
     </div>
+    {{ pre_boletin|json_script:"pre-boletin-json" }}
+    <template id="pre-caritas"><span data-v="SUPERIOR">{% include "notas/fragmentos/carita_desempeno.html" with v="SUPERIOR" %}</span><span data-v="ALTO">{% include "notas/fragmentos/carita_desempeno.html" with v="ALTO" %}</span><span data-v="BASICO">{% include "notas/fragmentos/carita_desempeno.html" with v="BASICO" %}</span><span data-v="BAJO">{% include "notas/fragmentos/carita_desempeno.html" with v="BAJO" %}</span></template>
+    <style>.pre-boletin{display:block;font-size:.7rem;font-weight:600;line-height:1.1;margin-top:2px;white-space:nowrap}.pre-boletin svg{width:18px;height:18px;vertical-align:middle;margin-right:3px;background:#fff;border-radius:50%;padding:1px}</style>
     {% endif %}
     <div class="container-notas" 
         {% if asignacion_seleccionada and periodo_seleccionado %}
