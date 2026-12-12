@@ -423,3 +423,60 @@ class JuegoMaterial(models.Model):
     def nombre_tipo(self):
         from aula.models import JuegoAula
         return dict(JuegoAula.TIPOS).get(self.tipo, self.tipo)
+
+
+# ---------------------------------------------------------------------------
+# Mis presentaciones: diapositivas, pizarra animada a mano y lienzo con zoom
+# ---------------------------------------------------------------------------
+def _ruta_audio(instancia, nombre):
+    ext = os.path.splitext(nombre or '')[1].lower()[:6] or '.webm'
+    return f'materiales/{instancia.propietario_id}/audio/{uuid.uuid4().hex[:16]}{ext}'
+
+
+class Presentacion(models.Model):
+    """Una presentación del docente. El contenido es un JSON (ver presentaciones.py): escenas con sus elementos
+    (textos, imágenes, íconos y formas) y cómo entra cada uno. El mismo contenido se ve de tres formas:
+
+    - diapositivas: una tras otra, con transiciones, como las de siempre;
+    - pizarra: una mano dibuja cada elemento y la cámara recorre el tablero;
+    - lienzo: todas las ideas en un lienzo grande y la cámara vuela de una a otra con zoom.
+    """
+    ESTILOS = [('diapositivas', 'Diapositivas'), ('pizarra', 'Pizarra animada'), ('lienzo', 'Lienzo con zoom')]
+    propietario = models.ForeignKey(User, on_delete=models.CASCADE, related_name='presentaciones')
+    colegio = models.ForeignKey('notas.Colegio', on_delete=models.CASCADE, null=True, blank=True,
+                                related_name='presentaciones')
+    titulo = models.CharField(max_length=120)
+    estilo = models.CharField(max_length=12, choices=ESTILOS, default='diapositivas')
+    contenido = models.JSONField(default=dict, blank=True)
+    # Enlace para verla sin cuenta (lo que se envía al aula usa el mismo enlace).
+    token = models.CharField(max_length=32, unique=True, null=True, blank=True)
+    publica = models.BooleanField(default=False, help_text='Si el enlace para compartir está activo.')
+    enviados = models.JSONField(default=dict, blank=True, help_text="{'<aula_id>': <material_id>}")
+    version = models.PositiveIntegerField(default=0)
+    creado = models.DateTimeField(auto_now_add=True)
+    actualizado = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-actualizado']
+
+    def __str__(self):
+        return self.titulo
+
+    def asegurar_token(self):
+        if not self.token:
+            import secrets
+            self.token = secrets.token_urlsafe(16)
+        return self.token
+
+
+class AudioPresentacion(models.Model):
+    """La voz grabada de una escena o la música de fondo. Cuenta en la nube del docente."""
+    propietario = models.ForeignKey(User, on_delete=models.CASCADE, related_name='audios_presentaciones')
+    archivo = models.FileField(upload_to=_ruta_audio, storage=almacen.privado)
+    tipo_mime = models.CharField(max_length=40, default='audio/webm')
+    peso = models.PositiveIntegerField(default=0)
+    duracion = models.FloatField(default=0, help_text='Segundos.')
+    creado = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'Audio {self.pk}'

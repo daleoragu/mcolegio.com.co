@@ -105,10 +105,12 @@ def cuota_nube(user, cuenta):
 
 
 def usado_nube(user):
-    """Lo que ocupa: las imágenes de sus materiales y las de sus tableros de clase."""
+    """Lo que ocupa: las imágenes de sus materiales, las de sus tableros de clase y los audios de sus presentaciones."""
     from aula.models import ImagenTablero
+    from .models import AudioPresentacion
     return ((Imagen.objects.filter(propietario=user).aggregate(t=Sum('peso'))['t'] or 0)
-            + (ImagenTablero.objects.filter(tablero__autor=user).aggregate(t=Sum('peso'))['t'] or 0))
+            + (ImagenTablero.objects.filter(tablero__autor=user).aggregate(t=Sum('peso'))['t'] or 0)
+            + (AudioPresentacion.objects.filter(propietario=user).aggregate(t=Sum('peso'))['t'] or 0))
 
 
 def vista(fn):

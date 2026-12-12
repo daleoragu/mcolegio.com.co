@@ -1,0 +1,671 @@
+/* Motor de Mis presentaciones: dibuja y anima una presentación en un <canvas>.
+
+   El mismo motor sirve al editor (cada escena terminada), al modo presentación, al video MP4 y al PDF, así todo
+   sale igual. Tres estilos con el mismo contenido:
+     diapositivas: una escena tras otra con transiciones;
+     pizarra: una mano dibuja cada elemento y la cámara recorre el tablero;
+     lienzo: las escenas viven en un lienzo grande y la cámara vuela de una a otra con zoom.
+
+   Uso:  const m = new MotorPresentacion(canvas, contenido, {urlImagen: id => '...', duracionAudio: {id: seg}});
+         await m.cargar();  m.dibujar(t);  m.dibujarEscena(i, ctx, ancho, alto);
+*/
+(function () {
+    'use strict';
+    const ANCHO = 1600, ALTO = 900;
+    const FAMILIAS = {
+        'Nunito': '"Nunito", "Segoe UI", Arial, sans-serif', 'Caveat': '"Caveat", "Comic Sans MS", cursive',
+        'Patrick Hand': '"Patrick Hand", "Comic Sans MS", cursive', 'Fredoka': '"Fredoka", "Nunito", Arial, sans-serif',
+        'Bebas Neue': '"Bebas Neue", Impact, sans-serif', 'Merriweather': '"Merriweather", Georgia, serif',
+    };
+    const PAPEL = {
+        blanco: {fondo: '#ffffff', tinta: null}, cuadricula: {fondo: '#ffffff', tinta: null},
+        rayado: {fondo: '#fffdf5', tinta: null}, tablero: {fondo: '#1f3a2e', tinta: '#f1f5f9'},
+        oscuro: {fondo: '#111827', tinta: '#f8fafc'}, kraft: {fondo: '#e8d5b0', tinta: '#3b2f22'},
+        color: {fondo: null, tinta: null},
+    };
+
+    // --- Utilidades ------------------------------------------------------------------------------------------
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const lim = (x, a, b) => Math.max(a, Math.min(b, x));
+    const suave = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;      // ease in-out
+    const salir = t => 1 - Math.pow(1 - t, 3);                                         // ease out
+    const rebote = t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+
+    function familia(nombre, defecto) { return FAMILIAS[nombre] || FAMILIAS[defecto] || FAMILIAS.Nunito; }
+
+    // Mano que dibuja (dibujos propios). La punta del marcador está en (12, 12) de un cuadro de 300 × 300.
+    function svgMano(tipo) {
+        const piel = '#f3c9a8', bordePiel = '#b77b57';
+        const herramienta = tipo === 'tiza'
+            ? '<path d="M8 8 L30 16 L118 104 L104 118 L16 30 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>'
+            : '<path d="M6 6 L34 20 L20 34 Z" fill="#111827"/><path d="M30 16 L120 106 L106 120 L16 30 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="3"/>' +
+              '<path d="M96 82 L124 110" stroke="#1e3a8a" stroke-width="6"/>';
+        const mano = '<path d="M88 92 C96 74 120 70 134 84 L170 112 C190 100 222 104 240 124 L300 190 L300 300 L190 300 ' +
+            'C170 270 150 250 128 236 C108 222 100 206 108 190 C92 180 86 164 96 150 C84 140 82 124 94 114 C86 108 84 100 88 92 Z" ' +
+            `fill="${piel}" stroke="${bordePiel}" stroke-width="4" stroke-linejoin="round"/>` +
+            `<path d="M100 118 C116 122 130 134 140 148 M98 154 C114 158 128 168 136 180 M110 192 C122 196 132 204 138 214 M134 86 C150 98 160 112 156 128" fill="none" stroke="${bordePiel}" stroke-width="4" stroke-linecap="round"/>`;
+        const lapiz = '<path d="M6 6 L30 14 L14 30 Z" fill="#f5d0a9" stroke="#92400e" stroke-width="3"/><path d="M6 6 L14 9 L9 14 Z" fill="#111"/>' +
+            '<path d="M30 14 L210 194 L194 210 L14 30 Z" fill="#facc15" stroke="#a16207" stroke-width="3"/><path d="M210 194 L232 216 L216 232 L194 210 Z" fill="#f472b6" stroke="#9d174d" stroke-width="3"/>';
+        const cuerpo = tipo === 'lapiz' ? lapiz : herramienta + mano;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">${cuerpo}</svg>`);
+    }
+
+    // Puntos de un trazo SVG (para que la mano lo recorra). Se mide con un <path> escondido.
+    let svgMedidor = null;
+    const cacheTrazos = {};
+    function muestrear(d) {
+        if (cacheTrazos[d]) return cacheTrazos[d];
+        if (!svgMedidor) {
+            svgMedidor = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svgMedidor.setAttribute('width', '0'); svgMedidor.setAttribute('height', '0');
+            svgMedidor.style.position = 'absolute'; svgMedidor.style.left = '-9999px';
+            document.body.appendChild(svgMedidor);
+        }
+        const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p.setAttribute('d', d);
+        svgMedidor.appendChild(p);
+        const largo = p.getTotalLength();
+        const n = Math.max(8, Math.ceil(largo / 1.5));
+        const puntos = [];
+        for (let k = 0; k <= n; k++) { const q = p.getPointAtLength(largo * k / n); puntos.push([q.x, q.y]); }
+        svgMedidor.removeChild(p);
+        return (cacheTrazos[d] = puntos);
+    }
+    function largoDe(puntos) {
+        let L = 0;
+        for (let k = 1; k < puntos.length; k++) L += Math.hypot(puntos[k][0] - puntos[k - 1][0], puntos[k][1] - puntos[k - 1][1]);
+        return L;
+    }
+
+    // Trazos de las formas, en coordenadas del elemento (0..w, 0..h).
+    function trazosForma(el) {
+        const w = el.w, h = el.h, out = [];
+        const arco = (cx, cy, rx, ry, a0, a1, n) => Array.from({length: n + 1}, (_, k) => {
+            const a = a0 + (a1 - a0) * k / n; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)];
+        });
+        switch (el.forma) {
+            case 'elipse': out.push(arco(w / 2, h / 2, w / 2, h / 2, -Math.PI / 2, 1.5 * Math.PI, 96)); break;
+            case 'redondeado': case 'globo': {
+                const alto = el.forma === 'globo' ? h * 0.78 : h, r = Math.min(w, alto) * 0.2, p = [];
+                p.push(...arco(w - r, r, r, r, -Math.PI / 2, 0, 10));
+                p.push(...arco(w - r, alto - r, r, r, 0, Math.PI / 2, 10));
+                if (el.forma === 'globo') p.push([w * 0.42, alto], [w * 0.22, h], [w * 0.28, alto]);
+                p.push(...arco(r, alto - r, r, r, Math.PI / 2, Math.PI, 10));
+                p.push(...arco(r, r, r, r, Math.PI, 1.5 * Math.PI, 10));
+                p.push([w - r, 0]);
+                out.push(p); break;
+            }
+            case 'triangulo': out.push([[w / 2, 0], [w, h], [0, h], [w / 2, 0]]); break;
+            case 'estrella': {
+                const p = [];
+                for (let k = 0; k <= 10; k++) {
+                    const a = -Math.PI / 2 + Math.PI * k / 5, r = k % 2 ? 0.4 : 1;
+                    p.push([w / 2 + w / 2 * r * Math.cos(a), h / 2 + h / 2 * r * Math.sin(a)]);
+                }
+                out.push(p); break;
+            }
+            case 'linea': out.push([[0, h / 2], [w, h / 2]]); break;
+            case 'flecha': {
+                const cab = Math.min(h * 0.9, w * 0.35);
+                out.push([[0, h / 2], [w, h / 2]]);
+                out.push([[w - cab, h / 2 - cab * 0.6], [w, h / 2], [w - cab, h / 2 + cab * 0.6]]);
+                break;
+            }
+            default: out.push([[0, 0], [w, 0], [w, h], [0, h], [0, 0]]);
+        }
+        return out;
+    }
+
+    // Líneas de un texto que caben en el ancho del elemento.
+    function partirLineas(ctx, texto, ancho) {
+        const lineas = [];
+        String(texto || '').split('\n').forEach(parrafo => {
+            const palabras = parrafo.split(/(\s+)/);
+            let actual = '';
+            palabras.forEach(p => {
+                const prueba = actual + p;
+                if (actual && ctx.measureText(prueba.trimEnd()).width > ancho && p.trim()) {
+                    lineas.push(actual.trimEnd()); actual = p.trimStart();
+                } else actual = prueba;
+            });
+            lineas.push(actual.trimEnd());
+        });
+        return lineas;
+    }
+
+    // Boceto de una imagen (bordes en gris) para que la mano la «dibuje» antes de colorearla.
+    function bocetoDe(img) {
+        const lado = 360, k = Math.min(1, lado / Math.max(img.naturalWidth, img.naturalHeight));
+        const w = Math.max(2, Math.round(img.naturalWidth * k)), h = Math.max(2, Math.round(img.naturalHeight * k));
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const x = c.getContext('2d', {willReadFrequently: true});
+        x.drawImage(img, 0, 0, w, h);
+        let datos;
+        try { datos = x.getImageData(0, 0, w, h); } catch (e) { return null; }
+        const g = new Float32Array(w * h), a = datos.data;
+        for (let i = 0; i < w * h; i++) g[i] = a[4 * i + 3] < 20 ? 255 : (0.3 * a[4 * i] + 0.59 * a[4 * i + 1] + 0.11 * a[4 * i + 2]);
+        const salida = x.createImageData(w, h), s = salida.data;
+        for (let yy = 1; yy < h - 1; yy++) for (let xx = 1; xx < w - 1; xx++) {
+            const i = yy * w + xx;
+            const gx = -g[i - w - 1] - 2 * g[i - 1] - g[i + w - 1] + g[i - w + 1] + 2 * g[i + 1] + g[i + w + 1];
+            const gy = -g[i - w - 1] - 2 * g[i - w] - g[i - w + 1] + g[i + w - 1] + 2 * g[i + w] + g[i + w + 1];
+            const m = Math.min(255, Math.hypot(gx, gy) * 0.9);
+            if (m > 45) { s[4 * i] = s[4 * i + 1] = s[4 * i + 2] = 40; s[4 * i + 3] = m; }
+        }
+        x.putImageData(salida, 0, 0);
+        return c;
+    }
+
+    class MotorPresentacion {
+        constructor(canvas, contenido, opciones) {
+            this.canvas = canvas;
+            this.ctx = canvas ? canvas.getContext('2d') : null;
+            this.op = Object.assign({urlImagen: id => '', duracionAudio: {}, mostrarMano: true}, opciones || {});
+            this.imagenes = {}; this.bocetos = {}; this.manos = {};
+            this.poner(contenido);
+        }
+
+        poner(contenido) {
+            this.c = contenido || {escenas: []};
+            this.c.tema = this.c.tema || {};
+            this.c.escenas = this.c.escenas || [];
+            this.estilo = this.c.estilo || 'diapositivas';
+            this.armarLinea();
+        }
+
+        // Fuentes, imágenes y la mano, antes de dibujar.
+        async cargar() {
+            const fuentes = new Set([this.c.tema.fuente || 'Nunito', this.c.tema.fuente_titulo || 'Caveat']);
+            this.c.escenas.forEach(s => s.elementos.forEach(el => { if (el.fuente) fuentes.add(el.fuente); }));
+            if (document.fonts) {
+                await Promise.all([...fuentes].flatMap(f => [`400 40px "${f}"`, `700 40px "${f}"`].map(
+                    q => document.fonts.load(q).catch(() => null))));
+            }
+            const ids = new Set();
+            this.c.escenas.forEach(s => s.elementos.forEach(el => { if (el.tipo === 'imagen' && el.imagen) ids.add(el.imagen); }));
+            await Promise.all([...ids].map(id => this.imagen(id)));
+            await this.mano();
+            this.armarLinea();
+        }
+
+        imagen(id) {
+            if (this.imagenes[id]) return Promise.resolve(this.imagenes[id]);
+            return new Promise(res => {
+                const img = new Image();
+                img.onload = () => { this.imagenes[id] = img; res(img); };
+                img.onerror = () => res(null);
+                img.src = this.op.urlImagen(id);
+            });
+        }
+
+        mano() {
+            const tipo = this.c.mano || 'marcador';
+            if (tipo === 'ninguna' || this.manos[tipo]) return Promise.resolve();
+            return new Promise(res => {
+                const img = new Image();
+                img.onload = () => { this.manos[tipo] = img; res(); };
+                img.onerror = () => res();
+                img.src = svgMano(tipo);
+            });
+        }
+
+        // --- Línea de tiempo -----------------------------------------------------------------------------------
+        armarLinea() {
+            const pasos = [], esLienzo = this.estilo === 'lienzo', diap = this.estilo === 'diapositivas';
+            let t = 0;
+            if (esLienzo && this.c.escenas.length) { pasos.push({tipo: 'general', ini: 0, fin: 1.6}); t = 1.6; }
+            this.c.escenas.forEach((s, i) => {
+                const vuelo = diap ? (s.transicion === 'corte' || i === 0 ? 0 : 0.8) : (i === 0 && !esLienzo ? 0 : 1.6);
+                const ini = t, anim = t + vuelo;
+                let fin = anim, prevIni = anim;
+                const tiempos = s.elementos.map(el => {
+                    const en = el.entrada || {};
+                    const efecto = this.efecto(el);
+                    const dur = efecto === 'ninguno' ? 0 : (en.dur || 1.5);
+                    const comienzo = (en.junto ? prevIni : fin) + (en.retraso || 0);
+                    prevIni = comienzo;
+                    fin = Math.max(fin, comienzo + dur);
+                    return {ini: comienzo, fin: comienzo + dur};
+                });
+                const voz = s.voz ? (this.op.duracionAudio[s.voz] || 0) : 0;
+                const finEscena = Math.max(fin + (s.espera != null ? s.espera : 2), anim + voz + 0.3);
+                pasos.push({tipo: 'escena', i, ini, anim, finAnim: fin, fin: finEscena, tiempos});
+                t = finEscena;
+            });
+            if (esLienzo && this.c.escenas.length) { pasos.push({tipo: 'general', ini: t, fin: t + 2.4, final: true}); t += 2.4; }
+            this.pasos = pasos;
+            this.duracion = t;
+        }
+
+        efecto(el) {
+            const e = (el.entrada || {}).efecto || 'aparecer';
+            return e;
+        }
+
+        pasoEn(t) {
+            for (let k = 0; k < this.pasos.length; k++) if (t < this.pasos[k].fin) return k;
+            return this.pasos.length - 1;
+        }
+
+        // --- Cámara ---------------------------------------------------------------------------------------------
+        camaraEscena(s) {
+            const e = s.escala || 1, a = (s.giro || 0) * Math.PI / 180;
+            const cx = s.x + (ANCHO / 2 * Math.cos(a) - ALTO / 2 * Math.sin(a)) * e;
+            const cy = s.y + (ANCHO / 2 * Math.sin(a) + ALTO / 2 * Math.cos(a)) * e;
+            return {cx, cy, ancho: ANCHO * e, giro: s.giro || 0};
+        }
+
+        camaraGeneral() {
+            let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+            this.c.escenas.forEach(s => {
+                const e = s.escala || 1, a = (s.giro || 0) * Math.PI / 180;
+                [[0, 0], [ANCHO, 0], [0, ALTO], [ANCHO, ALTO]].forEach(([px, py]) => {
+                    const x = s.x + (px * Math.cos(a) - py * Math.sin(a)) * e, y = s.y + (px * Math.sin(a) + py * Math.cos(a)) * e;
+                    x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
+                });
+            });
+            if (!isFinite(x0)) return {cx: ANCHO / 2, cy: ALTO / 2, ancho: ANCHO, giro: 0};
+            const ancho = Math.max(x1 - x0, (y1 - y0) * ANCHO / ALTO) * 1.08;
+            return {cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, ancho, giro: 0};
+        }
+
+        volar(a, b, t) {
+            const q = suave(lim(t, 0, 1));
+            const dist = Math.hypot(b.cx - a.cx, b.cy - a.cy);
+            const base = Math.max(a.ancho, b.ancho);
+            const alejar = dist > base * 0.3 ? 1 + Math.min(1.6, dist / base) * 0.55 : 1;     // se aleja en el camino
+            const ancho = Math.exp(lerp(Math.log(a.ancho), Math.log(b.ancho), q)) * (1 + (alejar - 1) * Math.sin(Math.PI * q));
+            let dg = ((b.giro - a.giro + 540) % 360) - 180;
+            return {cx: lerp(a.cx, b.cx, q), cy: lerp(a.cy, b.cy, q), ancho, giro: a.giro + dg * q};
+        }
+
+        camaraEn(t) {
+            const k = this.pasoEn(t), p = this.pasos[k];
+            if (!p) return {cx: ANCHO / 2, cy: ALTO / 2, ancho: ANCHO, giro: 0};
+            const destino = p.tipo === 'general' ? this.camaraGeneral() : this.camaraEscena(this.c.escenas[p.i]);
+            const anterior = k === 0 ? null : (this.pasos[k - 1].tipo === 'general' ? this.camaraGeneral()
+                : this.camaraEscena(this.c.escenas[this.pasos[k - 1].i]));
+            const vuelo = p.tipo === 'general' ? (p.final ? 1.8 : 0) : (p.anim - p.ini);
+            if (!anterior || vuelo <= 0 || t >= p.ini + vuelo) return destino;
+            return this.volar(anterior, destino, (t - p.ini) / vuelo);
+        }
+
+        // --- Dibujo ---------------------------------------------------------------------------------------------
+        papel() {
+            const tema = this.c.tema, p = PAPEL[tema.papel] || PAPEL.blanco;
+            return {fondo: p.fondo || tema.fondo || '#ffffff', tinta: p.tinta, tipo: tema.papel || 'blanco'};
+        }
+
+        colorTexto(s) {
+            const pa = this.papel();
+            if (s && s.fondo) return this.c.tema.color || '#1f2937';
+            return pa.tinta || this.c.tema.color || '#1f2937';
+        }
+
+        // Fondo del papel: en pizarra y lienzo el patrón se mueve con la cámara.
+        dibujarPapel(ctx, w, h, transformar) {
+            const pa = this.papel();
+            ctx.save();
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.fillStyle = pa.fondo; ctx.fillRect(0, 0, w, h);
+            ctx.restore();
+            if (pa.tipo !== 'cuadricula' && pa.tipo !== 'rayado' && pa.tipo !== 'tablero') return;
+            ctx.save();
+            transformar(ctx);
+            const m = ctx.getTransform(), inv = m.inverse();
+            const esquinas = [[0, 0], [w, 0], [0, h], [w, h]].map(([x, y]) => [inv.a * x + inv.c * y + inv.e, inv.b * x + inv.d * y + inv.f]);
+            const xs = esquinas.map(p => p[0]), ys = esquinas.map(p => p[1]);
+            const paso = pa.tipo === 'tablero' ? 400 : 50, escala = Math.hypot(m.a, m.b);
+            if (paso * escala < 6) { ctx.restore(); return; }
+            ctx.lineWidth = 1 / escala;
+            ctx.strokeStyle = pa.tipo === 'tablero' ? 'rgba(255,255,255,0.05)' : (pa.tipo === 'rayado' ? 'rgba(59,130,246,0.25)' : 'rgba(100,116,139,0.18)');
+            ctx.beginPath();
+            const x0 = Math.floor(Math.min(...xs) / paso) * paso, x1 = Math.max(...xs), y0 = Math.floor(Math.min(...ys) / paso) * paso, y1 = Math.max(...ys);
+            if (pa.tipo !== 'rayado') for (let x = x0; x <= x1; x += paso) { ctx.moveTo(x, y0); ctx.lineTo(x, y1); }
+            for (let y = y0; y <= y1; y += paso) { ctx.moveTo(x0, y); ctx.lineTo(x1, y); }
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // El patrón del papel dentro de una escena (diapositivas, miniaturas y PDF).
+        patronLocal(ctx) {
+            const tipo = this.papel().tipo;
+            if (tipo !== 'cuadricula' && tipo !== 'rayado') return;
+            ctx.save();
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = tipo === 'rayado' ? 'rgba(59,130,246,0.25)' : 'rgba(100,116,139,0.18)';
+            ctx.beginPath();
+            if (tipo === 'cuadricula') for (let x = 50; x < ANCHO; x += 50) { ctx.moveTo(x, 0); ctx.lineTo(x, ALTO); }
+            for (let y = 50; y < ALTO; y += 50) { ctx.moveTo(0, y); ctx.lineTo(ANCHO, y); }
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // Transformación de la escena s dentro del mundo.
+        aplicarEscena(ctx, s) {
+            ctx.translate(s.x || 0, s.y || 0);
+            ctx.rotate((s.giro || 0) * Math.PI / 180);
+            ctx.scale(s.escala || 1, s.escala || 1);
+        }
+
+        aplicarCamara(ctx, cam, w, h) {
+            const k = w / cam.ancho;
+            ctx.translate(w / 2, h / 2);
+            ctx.scale(k, k);
+            ctx.rotate(-cam.giro * Math.PI / 180);
+            ctx.translate(-cam.cx, -cam.cy);
+        }
+
+        // Una escena terminada (miniaturas, editor, PDF).
+        dibujarEscena(i, ctx, w, h, opciones) {
+            ctx = ctx || this.ctx; w = w || this.canvas.width; h = h || this.canvas.height;
+            const s = this.c.escenas[i];
+            if (!s) return;
+            ctx.save();
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            const k = w / ANCHO;
+            ctx.scale(k, k);
+            ctx.fillStyle = s.fondo || this.papel().fondo; ctx.fillRect(0, 0, ANCHO, ALTO);
+            if (!s.fondo) this.patronLocal(ctx);
+            const ocultar = (opciones && opciones.ocultar) || null;
+            s.elementos.forEach(el => { if (!ocultar || !ocultar.has(el.id)) this.dibujarElemento(ctx, s, el, 1, null); });
+            ctx.restore();
+        }
+
+        // Un momento de la presentación (modo presentación y video).
+        dibujar(t, ctx, w, h) {
+            ctx = ctx || this.ctx; w = w || this.canvas.width; h = h || this.canvas.height;
+            t = lim(t, 0, this.duracion);
+            ctx.save();
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            this.manoEn = null;
+            if (this.estilo === 'diapositivas') this.dibujarDiapositivas(t, ctx, w, h);
+            else this.dibujarMundo(t, ctx, w, h);
+            ctx.restore();
+            if (this.manoEn && this.op.mostrarMano) this.dibujarMano(ctx, this.manoEn, w, h);
+        }
+
+        progresoElemento(paso, j, t) {
+            const tm = paso.tiempos[j];
+            if (t >= tm.fin) return 1;
+            if (t <= tm.ini) return 0;
+            return (t - tm.ini) / Math.max(0.001, tm.fin - tm.ini);
+        }
+
+        dibujarDiapositivas(t, ctx, w, h) {
+            const k = this.pasoEn(t), p = this.pasos[k];
+            const k0 = w / ANCHO;
+            const pintar = (paso, tt, extra) => {
+                const s = this.c.escenas[paso.i];
+                ctx.save();
+                extra(ctx);
+                ctx.scale(k0, k0);
+                ctx.fillStyle = s.fondo || this.papel().fondo;
+                ctx.fillRect(0, 0, ANCHO, ALTO);
+                if (!s.fondo) this.patronLocal(ctx);
+                s.elementos.forEach((el, j) => this.dibujarElemento(ctx, s, el, this.progresoElemento(paso, j, tt), {
+                    camara: null}));
+                ctx.restore();
+            };
+            const vuelo = p.anim - p.ini;
+            if (k > 0 && vuelo > 0 && t < p.anim) {
+                const q = suave((t - p.ini) / vuelo), previo = this.pasos[k - 1], tr = this.c.escenas[p.i].transicion;
+                const viejo = c => {
+                    if (tr === 'empujar') c.translate(-w * q, 0);
+                    if (tr === 'zoom') { c.globalAlpha = 1 - q; c.translate(w / 2, h / 2); c.scale(1 + q * 0.4, 1 + q * 0.4); c.translate(-w / 2, -h / 2); }
+                };
+                const nuevo = c => {
+                    if (tr === 'fundido') c.globalAlpha = q;
+                    if (tr === 'deslizar') { c.translate(w * (1 - salir(q)), 0); }
+                    if (tr === 'empujar') c.translate(w * (1 - q), 0);
+                    if (tr === 'zoom') { c.globalAlpha = q; c.translate(w / 2, h / 2); const z = 0.6 + 0.4 * q; c.scale(z, z); c.translate(-w / 2, -h / 2); }
+                };
+                pintar(previo, Infinity, viejo);
+                pintar(p, p.anim, nuevo);
+                return;
+            }
+            pintar(p, t, () => {});
+        }
+
+        dibujarMundo(t, ctx, w, h) {
+            const cam = this.camaraEn(t);
+            const transformar = c => this.aplicarCamara(c, cam, w, h);
+            this.dibujarPapel(ctx, w, h, transformar);
+            ctx.save();
+            transformar(ctx);
+            const k = this.pasoEn(t), actual = this.pasos[k];
+            const indiceActual = actual.tipo === 'escena' ? actual.i : (actual.final ? this.c.escenas.length : -1);
+            const lienzo = this.estilo === 'lienzo';
+            this.c.escenas.forEach((s, i) => {
+                const paso = this.pasos.find(p => p.tipo === 'escena' && p.i === i);
+                if (!lienzo && i > indiceActual) return;          // pizarra: lo que aún no se dibuja no está
+                ctx.save();
+                this.aplicarEscena(ctx, s);
+                if (lienzo && s.fondo) {
+                    ctx.fillStyle = s.fondo;
+                    const r = 36;
+                    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(0, 0, ANCHO, ALTO, r) : ctx.rect(0, 0, ANCHO, ALTO);
+                    ctx.shadowColor = 'rgba(15,23,42,0.18)'; ctx.shadowBlur = 30; ctx.fill();
+                    ctx.shadowBlur = 0;
+                }
+                s.elementos.forEach((el, j) => {
+                    let p;
+                    if (i < indiceActual) p = 1;
+                    else if (i > indiceActual) p = this.efecto(el) === 'ninguno' ? 1 : 0;     // lienzo: se ve lo fijo
+                    else p = this.progresoElemento(paso, j, t);
+                    if (p > 0) this.dibujarElemento(ctx, s, el, p, {mano: i === indiceActual});
+                });
+                ctx.restore();
+            });
+            ctx.restore();
+        }
+
+        // Dibuja un elemento con su avance p (0..1) según su efecto de entrada.
+        dibujarElemento(ctx, s, el, p, op) {
+            if (p <= 0) return;
+            const efecto = this.efecto(el);
+            ctx.save();
+            ctx.translate(el.x + el.w / 2, el.y + el.h / 2);
+            ctx.rotate((el.giro || 0) * Math.PI / 180);
+            ctx.translate(-el.w / 2, -el.h / 2);
+            ctx.globalAlpha *= (el.opacidad == null ? 1 : el.opacidad);
+            const conMano = op && op.mano !== false && p < 1 && this.c.mano !== 'ninguna';
+            if (p >= 1 || efecto === 'ninguno') this.pintar(ctx, s, el, 1);
+            else if (efecto === 'aparecer') { ctx.globalAlpha *= salir(p); this.pintar(ctx, s, el, 1); }
+            else if (efecto === 'deslizar') { ctx.translate(0, (1 - salir(p)) * 90); ctx.globalAlpha *= salir(p); this.pintar(ctx, s, el, 1); }
+            else if (efecto === 'crecer') {
+                const z = 0.2 + 0.8 * rebote(p);
+                ctx.translate(el.w / 2, el.h / 2); ctx.scale(z, z); ctx.translate(-el.w / 2, -el.h / 2);
+                ctx.globalAlpha *= lim(p * 2, 0, 1); this.pintar(ctx, s, el, 1);
+            } else if (efecto === 'mano') {
+                // La mano trae el elemento desde abajo y lo suelta en su sitio.
+                const q = suave(lim(p / 0.8, 0, 1));
+                ctx.translate((1 - q) * 500, (1 - q) * 900);
+                this.pintar(ctx, s, el, 1);
+                if (conMano && p < 0.92) this.marcarMano(ctx, el.w * 0.55, el.h * 0.85, 'arrastra');
+            } else {
+                const punta = this.pintar(ctx, s, el, p);
+                if (conMano && punta) this.marcarMano(ctx, punta[0], punta[1], 'dibuja');
+            }
+            ctx.restore();
+        }
+
+        marcarMano(ctx, x, y, modo) {
+            const m = ctx.getTransform();
+            this.manoEn = {x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, modo};
+        }
+
+        dibujarMano(ctx, pos, w, h) {
+            const img = this.manos[this.c.mano || 'marcador'];
+            if (!img) return;
+            const tam = h * 0.42;
+            ctx.save();
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            const off = (this.c.mano === 'lapiz' ? 6 : 12) / 300 * tam;
+            ctx.drawImage(img, pos.x - off, pos.y - off, tam, tam);
+            ctx.restore();
+        }
+
+        // Pinta el contenido del elemento (en su cuadro 0..w × 0..h). Con p < 1 lo dibuja a mano y devuelve dónde va
+        // la punta.
+        pintar(ctx, s, el, p) {
+            if (el.tipo === 'texto') return this.pintarTexto(ctx, s, el, p);
+            if (el.tipo === 'imagen') return this.pintarImagen(ctx, el, p);
+            if (el.tipo === 'icono') return this.pintarIcono(ctx, s, el, p);
+            return this.pintarForma(ctx, s, el, p);
+        }
+
+        fuenteDe(el, tam) {
+            const tema = this.c.tema;
+            return `${el.cursiva ? 'italic ' : ''}${el.negrita ? 700 : 400} ${tam}px ${familia(el.fuente, tema.fuente)}`;
+        }
+
+        pintarTexto(ctx, s, el, p, caja) {
+            caja = caja || {x: 0, y: 0, w: el.w, h: el.h, alinear: el.alinear || 'left'};
+            const tam = el.tam || 48;
+            ctx.font = this.fuenteDe(el, tam);
+            ctx.textBaseline = 'top';
+            const lineas = partirLineas(ctx, el.texto, caja.w);
+            const alto = tam * 1.22;
+            if (el.fondo && !caja.sinFondo) {
+                ctx.save(); ctx.fillStyle = el.fondo; ctx.globalAlpha *= p >= 1 ? 1 : lim(p * 3, 0, 1);
+                ctx.fillRect(-12, -8, el.w + 24, Math.max(el.h, lineas.length * alto) + 16); ctx.restore();
+            }
+            ctx.fillStyle = el.color || this.colorTexto(s);
+            let y0 = caja.y;
+            if (caja.centrarV) y0 = caja.y + (caja.h - lineas.length * alto) / 2;
+            const total = lineas.reduce((n, l) => n + l.length, 0) || 1;
+            let restante = p >= 1 ? Infinity : total * p, punta = null;
+            lineas.forEach((linea, k) => {
+                const ancho = ctx.measureText(linea).width;
+                const x = caja.alinear === 'center' ? caja.x + (caja.w - ancho) / 2 : caja.alinear === 'right' ? caja.x + caja.w - ancho : caja.x;
+                const y = y0 + k * alto;
+                if (restante <= 0) return;
+                if (restante >= linea.length) { ctx.fillText(linea, x, y); restante -= linea.length; if (restante <= 0) punta = [x + ancho, y + tam * 0.85]; return; }
+                const parte = ctx.measureText(linea.slice(0, Math.floor(restante))).width;
+                const frac = restante - Math.floor(restante);
+                const sig = ctx.measureText(linea.slice(0, Math.floor(restante) + 1)).width;
+                const corte = parte + (sig - parte) * frac;
+                ctx.save(); ctx.beginPath(); ctx.rect(x - 4, y - tam * 0.3, corte + 4, alto + tam * 0.3); ctx.clip();
+                ctx.fillText(linea, x, y); ctx.restore();
+                punta = [x + corte, y + tam * 0.85];
+                restante = 0;
+            });
+            return punta;
+        }
+
+        trazar(ctx, trazos, p) {
+            const largos = trazos.map(largoDe), total = largos.reduce((a, b) => a + b, 0) || 1;
+            let falta = total * p, punta = null;
+            ctx.beginPath();
+            for (let k = 0; k < trazos.length && falta > 0; k++) {
+                const t = trazos[k];
+                ctx.moveTo(t[0][0], t[0][1]); punta = t[0];
+                for (let j = 1; j < t.length; j++) {
+                    const d = Math.hypot(t[j][0] - t[j - 1][0], t[j][1] - t[j - 1][1]);
+                    if (d >= falta) {
+                        const q = falta / (d || 1);
+                        punta = [lerp(t[j - 1][0], t[j][0], q), lerp(t[j - 1][1], t[j][1], q)];
+                        ctx.lineTo(punta[0], punta[1]); falta = 0; break;
+                    }
+                    ctx.lineTo(t[j][0], t[j][1]); falta -= d; punta = t[j];
+                }
+            }
+            ctx.stroke();
+            return punta;
+        }
+
+        pintarIcono(ctx, s, el, p) {
+            const ic = (window.ICONOS_PRESENTACION || {})[el.icono];
+            if (!ic) return null;
+            const k = Math.min(el.w, el.h) / 100, dx = (el.w - 100 * k) / 2, dy = (el.h - 100 * k) / 2;
+            const trazos = ic.d.map(d => muestrear(d).map(([x, y]) => [dx + x * k, dy + y * k]));
+            ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            ctx.strokeStyle = el.color || this.colorTexto(s);
+            ctx.lineWidth = (el.grosor || 3) * k;
+            if (el.relleno && p > 0.75) {
+                ctx.save(); ctx.globalAlpha *= p >= 1 ? 1 : (p - 0.75) / 0.25; ctx.fillStyle = el.relleno;
+                ctx.beginPath(); trazos.forEach(t => { ctx.moveTo(t[0][0], t[0][1]); t.forEach(q => ctx.lineTo(q[0], q[1])); });
+                ctx.fill('evenodd'); ctx.restore();
+            }
+            const punta = this.trazar(ctx, trazos, p >= 1 ? 1 : lim(p / 0.85, 0, 1));
+            return p >= 1 ? null : punta;
+        }
+
+        pintarForma(ctx, s, el, p) {
+            const trazos = trazosForma(el), color = el.color || this.colorTexto(s);
+            const cerrada = !['linea', 'flecha'].includes(el.forma);
+            if (cerrada && el.relleno && p > 0.6) {
+                ctx.save(); ctx.globalAlpha *= p >= 1 ? 1 : (p - 0.6) / 0.4; ctx.fillStyle = el.relleno;
+                ctx.beginPath(); trazos.forEach(t => { ctx.moveTo(t[0][0], t[0][1]); t.forEach(q => ctx.lineTo(q[0], q[1])); });
+                ctx.closePath(); ctx.fill(); ctx.restore();
+            }
+            let punta = null;
+            if ((el.grosor || 0) > 0) {
+                ctx.strokeStyle = color; ctx.lineWidth = el.grosor; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+                punta = this.trazar(ctx, trazos, p >= 1 ? 1 : lim(p / 0.7, 0, 1));
+            }
+            if (el.texto) {
+                const q = p >= 1 ? 1 : lim((p - 0.6) / 0.4, 0, 1);
+                if (q > 0) {
+                    const alto = el.forma === 'globo' ? el.h * 0.78 : el.h, margen = Math.min(el.w, alto) * 0.12;
+                    const puntaT = this.pintarTexto(ctx, s, {...el, fondo: '', alinear: 'center'}, q,
+                        {x: margen, y: margen, w: el.w - 2 * margen, h: alto - 2 * margen, alinear: 'center', centrarV: true, sinFondo: true});
+                    if (q < 1 && puntaT) punta = puntaT;
+                }
+            }
+            return p >= 1 ? null : punta;
+        }
+
+        pintarImagen(ctx, el, p) {
+            const img = this.imagenes[el.imagen];
+            if (!img) {
+                ctx.fillStyle = 'rgba(148,163,184,0.25)'; ctx.fillRect(0, 0, el.w, el.h); return null;
+            }
+            // Cabe en su cuadro sin deformarse.
+            const k = Math.min(el.w / img.naturalWidth, el.h / img.naturalHeight);
+            const w = img.naturalWidth * k, h = img.naturalHeight * k, x = (el.w - w) / 2, y = (el.h - h) / 2;
+            if (p >= 1) { ctx.drawImage(img, x, y, w, h); return null; }
+            if (!(el.imagen in this.bocetos)) this.bocetos[el.imagen] = bocetoDe(img);
+            const boceto = this.bocetos[el.imagen];
+            const fase = lim(p / 0.7, 0, 1), filas = 7;
+            // La mano barre la imagen en zigzag dejando el boceto; al final aparece el color.
+            const avance = fase * filas, fila = Math.min(filas - 1, Math.floor(avance)), dentro = avance - fila;
+            const altoFila = h / filas;
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(x, y, w, altoFila * fila);
+            const ida = fila % 2 === 0;
+            ctx.rect(ida ? x : x + w * (1 - dentro), y + altoFila * fila, w * dentro, altoFila);
+            ctx.clip();
+            if (boceto) ctx.drawImage(boceto, x, y, w, h);
+            else { ctx.globalAlpha *= 0.35; ctx.drawImage(img, x, y, w, h); }
+            ctx.restore();
+            if (p > 0.7) { ctx.save(); ctx.globalAlpha *= (p - 0.7) / 0.3; ctx.drawImage(img, x, y, w, h); ctx.restore(); }
+            if (fase >= 1) return [x + w * 0.5, y + h * 0.5];
+            return [ida ? x + w * dentro : x + w * (1 - dentro), y + altoFila * (fila + 0.6)];
+        }
+
+        // Dónde empieza cada escena (para «anterior» y «siguiente»).
+        inicioEscena(i) {
+            const p = this.pasos.find(q => q.tipo === 'escena' && q.i === i);
+            return p ? p.ini : 0;
+        }
+        finAnimacion(i) {
+            const p = this.pasos.find(q => q.tipo === 'escena' && q.i === i);
+            return p ? p.finAnim : 0;
+        }
+        escenaEn(t) {
+            const p = this.pasos[this.pasoEn(t)];
+            return p && p.tipo === 'escena' ? p.i : (p && p.final ? this.c.escenas.length - 1 : 0);
+        }
+    }
+
+    MotorPresentacion.ANCHO = ANCHO;
+    MotorPresentacion.ALTO = ALTO;
+    MotorPresentacion.FAMILIAS = FAMILIAS;
+    MotorPresentacion.familia = familia;
+    MotorPresentacion.partirLineas = partirLineas;
+    window.MotorPresentacion = MotorPresentacion;
+})();
