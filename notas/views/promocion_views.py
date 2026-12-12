@@ -85,6 +85,20 @@ def _ano_por_defecto(colegio, anos):
     return anos[0] if anos else 0
 
 
+def promocion_corrida(colegio, ano):
+    """Si la promoción del año siguiente parece ser la de `ano` (no hay notas en ese año siguiente y sí en
+    `ano`, y `ano` no tiene promoción), devuelve ese año siguiente; si no, None."""
+    from ..models import Calificacion
+    siguiente = ano + 1
+    if (HistorialMatricula.objects.filter(colegio=colegio, ano_lectivo=siguiente).exists()
+            and not HistorialMatricula.objects.filter(colegio=colegio, ano_lectivo=ano).exists()
+            and not HistorialMatricula.objects.filter(colegio=colegio, ano_lectivo__gt=siguiente).exists()
+            and Calificacion.objects.filter(colegio=colegio, periodo__ano_lectivo=ano).exists()
+            and not Calificacion.objects.filter(colegio=colegio, periodo__ano_lectivo=siguiente).exists()):
+        return siguiente
+    return None
+
+
 def _cambiar_ano(request, colegio, ano, anos, url_ano):
     """Pasa una promoción ya hecha a otro año (la que quedó escrita, por ejemplo, como 2027 siendo 2026)."""
     try:
@@ -230,7 +244,7 @@ def promocion_anual(request):
         'cursos': cursos, 'GRADUAR': GRADUAR,
         'sin_grado': [f['curso'] for f in filas if f['curso'].grado is None],
         'total_estudiantes': sum(len(f['estudiantes']) for f in filas),
-        'modo': 'planear', 'atrasados': atrasados,
+        'modo': 'planear', 'atrasados': atrasados, 'corrida': promocion_corrida(colegio, ano),
     })
 
 
@@ -297,6 +311,7 @@ def _resumen(request, colegio, ano, anos, historial):
         'colegio': colegio, 'ano': ano, 'anos': anos,
         'resumen': list(filas.values()), 'modo': 'hecha',
         'puede_deshacer': not posterior,
+        'sin_notas': promocion_corrida(colegio, ano - 1) == ano,
         'anos_para_cambiar': [] if posterior else [
             a for a in anos if a != ano and not HistorialMatricula.objects.filter(colegio=colegio, ano_lectivo=a).exists()],
         'fecha': historial.order_by('registrado').first().registrado,

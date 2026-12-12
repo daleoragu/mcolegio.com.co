@@ -205,3 +205,23 @@ class PromocionConElAnoSiguienteCreado(MatriculaPorAno):
         self.assertEqual((m26.grado, m26.estado), (2, matriculas.CURSO))
         self.assertEqual(matriculas.matricula_en(self.nina, 2027).estado, matriculas.MATRICULADO)
         self.assertFalse(HistorialMatricula.objects.filter(colegio=self.a, ano_lectivo=2027).exists())
+
+    def test_aviso_visible_y_matriculado_si_el_ano_nuevo_no_empieza(self):
+        import datetime as dt
+        from notas.models import Calificacion, HistorialMatricula, PeriodoAcademico
+        Calificacion.objects.create(colegio=self.a, estudiante=self.nina, materia=self.materia, periodo=self.p1,
+                                    tipo_nota='PROM_PERIODO', valor_nota=4)
+        self.promover()
+        HistorialMatricula.objects.filter(colegio=self.a).update(ano_lectivo=2027)
+        Estudiante.objects.filter(pk=self.nina.pk).update(ano_curso=2028)
+        r = self.cliente(self.rectora).get(reverse('notas:promocion_anual') + '?ano=2026')
+        self.assertContains(r, 'parece ser la de 2026')
+        self.cliente(self.rectora).post(reverse('notas:promocion_anual'),
+                                        {'ano': '2027', 'accion': 'cambiar_ano', 'ano_nuevo': '2026'})
+        # El colegio abrió 2027, pero sus clases empiezan después de hoy: matriculada, no «cursa».
+        self.a.ano_vigente = 2027
+        self.a.save()
+        PeriodoAcademico.objects.filter(colegio=self.a, ano_lectivo=2027).update(
+            fecha_inicio=dt.date.today() + dt.timedelta(days=30))
+        self.nina.refresh_from_db()
+        self.assertEqual(matriculas.matricula_en(self.nina, 2027).estado, matriculas.MATRICULADO)

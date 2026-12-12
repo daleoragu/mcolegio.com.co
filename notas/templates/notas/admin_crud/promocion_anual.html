@@ -99,6 +99,8 @@
         {% else %}
         <p class="text-muted small mb-0">No se puede deshacer porque ya se hizo la promoción de un año posterior.</p>
         {% endif %}
+        {% if sin_notas %}<div class="alert alert-danger mt-3 mb-0">En {{ ano }} no hay ninguna nota: esta promoción
+            parece ser la de {{ ano|add:"-1" }}. Corríjala abajo.</div>{% endif %}
         {% if anos_para_cambiar %}
         <form method="post" class="mt-3 border-top pt-3 d-flex flex-wrap gap-2 align-items-end"
               onsubmit="return confirm('¿Pasar esta promoción al año escogido? El grado de cada estudiante en ese año queda como el de esta promoción y el curso de hoy queda para el año siguiente.');">
@@ -116,6 +118,19 @@
 
 {% else %}
 {# ===================== PLANEAR Y CONFIRMAR ===================== #}
+{% if corrida %}
+<div class="alert alert-danger">
+    <strong>La promoción de {{ corrida }} parece ser la de {{ ano }}.</strong>
+    En {{ corrida }} no hay ninguna nota y en {{ ano }} sí: los estudiantes que se promovieron
+    quedaron como si hubieran cursado {{ corrida }}.
+    <form method="post" class="mt-2" onsubmit="return confirm('¿Pasar la promoción {{ corrida }} a {{ ano }}?');">
+        {% csrf_token %}
+        <input type="hidden" name="ano" value="{{ corrida }}"><input type="hidden" name="ano_nuevo" value="{{ ano }}">
+        <button type="submit" name="accion" value="cambiar_ano" class="btn btn-danger btn-sm">
+            <i class="fas fa-calendar-check me-1"></i>Pasarla a {{ ano }}</button>
+    </form>
+</div>
+{% endif %}
 {% if atrasados %}
 <div class="alert alert-warning">Hay estudiantes que todavía están cursando
     {% for a in atrasados %}<a href="?ano={{ a }}">{{ a }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}:

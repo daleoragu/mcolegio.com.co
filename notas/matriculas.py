@@ -99,9 +99,18 @@ def matricula_en(estudiante, ano):
                              'RETIRADO', anticipada, 'retiro')
         vigente = ano_vigente(estudiante.colegio)
         estado = CURSA if ano == vigente else (MATRICULADO if ano > vigente else CURSO)
+        if estado == CURSA and not _ya_empezo(estudiante.colegio, ano):
+            estado = MATRICULADO        # se abrió el año nuevo, pero sus clases todavía no empiezan
         return Matricula(ano, estudiante.curso, estudiante.curso.nombre, estudiante.curso.grado, estado, '',
                          anticipada, 'actual')
     return None
+
+
+def _ya_empezo(colegio, ano):
+    from .models import PeriodoAcademico
+    inicio = (PeriodoAcademico.objects.filter(colegio=colegio, ano_lectivo=ano)
+              .order_by('fecha_inicio').values_list('fecha_inicio', flat=True).first())
+    return inicio is None or inicio <= date.today()
 
 
 def anos_de_estudio(estudiante):
