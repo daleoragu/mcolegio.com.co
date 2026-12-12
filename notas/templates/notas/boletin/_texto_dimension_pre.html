@@ -1,0 +1,4 @@
+{% for logro in d.logros %}
+<p>{% if dz.redactar %}{% if d.v_n == 'SUPERIOR' %}Demuestra con excelencia que {{ logro.descripcion|lower }}.{% elif d.v_n == 'ALTO' %}Logra satisfactoriamente que {{ logro.descripcion|lower }}.{% elif d.v_n == 'BASICO' %}Está en proceso de lograr que {{ logro.descripcion|lower }}.{% elif d.v_n == 'BAJO' %}Se le dificulta lograr que {{ logro.descripcion|lower }}.{% else %}{{ logro.descripcion|capfirst }}{% endif %}{% else %}{{ logro.descripcion }}{% endif %}</p>
+{% endfor %}
+{% if d.observacion %}<p class="obs">{{ d.observacion }}</p>{% endif %}

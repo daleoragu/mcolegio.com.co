@@ -1,0 +1,37 @@
+{% comment %}
+Un bloque del boletín de preescolar por dimensiones. Variables: d (la dimensión), dz (el diseño del colegio,
+notas/boletin/dimensiones.py: diseno()).
+{% endcomment %}
+<table class="dim">
+    {% if d.es_comportamiento %}
+    <tr><th></th>{% if dz.docente %}<th>DOCENTE</th>{% endif %}<th colspan="{{ dz.n_desempeno }}">DESEMPEÑO</th></tr>
+    <tr>
+        <td class="nom">{{ d.nombre }}</td>
+        {% if dz.docente %}<td>{{ d.docente_nombre }}</td>{% endif %}
+        {% if dz.texto %}<td>{% if dz.letra %}<strong>{{ d.letra|default:"—" }}</strong>{% if d.desempeno_txt %} · {% endif %}{% endif %}{{ d.desempeno_txt|default:"—" }}</td>{% endif %}
+        {% if dz.carita %}<td class="carita-celda">{% with v=d.v_n %}{% include "notas/fragmentos/carita_desempeno.html" %}{% endwith %}</td>{% endif %}
+    </tr>
+    {% if d.logros or d.observacion %}
+    <tr>
+        {% if dz.con_imagen %}<td class="col-img"><img src="{{ d.imagen }}" alt=""></td>{% endif %}
+        <td class="texto" colspan="{{ dz.colspan_texto_comp }}">{% include "notas/boletin/_texto_dimension_pre.html" %}</td>
+    </tr>
+    {% elif dz.con_imagen %}
+    <tr><td class="col-img"><img src="{{ d.imagen }}" alt=""></td><td class="texto" colspan="{{ dz.colspan_texto_comp }}"></td></tr>
+    {% endif %}
+    {% else %}
+    <tr><th>DIMENSIÓN</th>{% if dz.docente %}<th>DOCENTE</th>{% endif %}{% if dz.fallas %}<th class="angosta">FALLAS</th>{% endif %}{% if dz.horas %}<th class="angosta">HRS</th>{% endif %}<th colspan="{{ dz.n_desempeno }}">DESEMPEÑO</th></tr>
+    <tr>
+        <td class="nom">{{ d.nombre }}</td>
+        {% if dz.docente %}<td>{{ d.docente_nombre }}</td>{% endif %}
+        {% if dz.fallas %}<td>{{ d.inasistencias|default_if_none:"0" }}</td>{% endif %}
+        {% if dz.horas %}<td>{{ d.ih|default_if_none:"" }}</td>{% endif %}
+        {% if dz.texto %}<td>{% if dz.letra %}<strong>{{ d.letra|default:"—" }}</strong>{% if d.desempeno_txt %} · {% endif %}{% endif %}{{ d.desempeno_txt|default:"—" }}</td>{% endif %}
+        {% if dz.carita %}<td class="carita-celda">{% with v=d.v_n %}{% include "notas/fragmentos/carita_desempeno.html" %}{% endwith %}</td>{% endif %}
+    </tr>
+    <tr>
+        {% if dz.con_imagen %}<td class="col-img"><img src="{{ d.imagen }}" alt=""></td>{% endif %}
+        <td class="texto" colspan="{{ dz.colspan_texto }}">{% include "notas/boletin/_texto_dimension_pre.html" %}</td>
+    </tr>
+    {% endif %}
+</table>

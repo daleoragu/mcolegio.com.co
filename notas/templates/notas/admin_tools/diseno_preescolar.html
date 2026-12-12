@@ -1,0 +1,107 @@
+{% extends 'notas/base.html' %}
+{% block title %}Boletín de preescolar{% endblock %}
+{% block page_title %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div><h4 class="mb-0"><i class="fas fa-shapes me-2 text-primary"></i>Boletín de preescolar</h4>
+        <p class="text-muted small mb-0">Formato y diseño del boletín de preescolar. Pruébelo con «Ver muestra» antes de guardar.</p></div>
+    <a href="{% url 'notas:documentos_colegio' %}" class="btn btn-secondary btn-sm"><i class="fas fa-arrow-left me-1"></i>Documentos</a>
+</div>
+{% endblock %}
+{% block content %}
+<style>
+.dp-caja{background:#fff;border:1px solid #e3e6ec;border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.dp-caja h6{font-weight:700;margin-bottom:10px}
+.dp-pie{position:sticky;bottom:0;background:#fff;border-top:1px solid #e3e6ec;padding:10px 0;z-index:5}
+</style>
+<form method="post">{% csrf_token %}
+<div class="row g-3"><div class="col-lg-8">
+
+<div class="dp-caja">
+    <h6>Formato</h6>
+    {% for v, txt in colegio.FORMATO_PREESCOLAR %}
+    <div class="form-check"><input class="form-check-input" type="radio" name="formato" id="fm{{ v }}" value="{{ v }}"{% if colegio.formato_boletin_preescolar == v %} checked{% endif %}>
+        <label class="form-check-label" for="fm{{ v }}">{{ txt }}</label></div>
+    {% endfor %}
+    <p class="small text-muted mb-0 mt-1">Las opciones de abajo son del formato «por dimensiones». Las dimensiones son las materias de cada curso de preescolar: se agregan o renombran en Gestión académica.</p>
+</div>
+
+<div class="dp-caja">
+    <h6>Qué columnas salen</h6>
+    <div class="d-flex flex-wrap gap-4">
+        <div class="form-check"><input class="form-check-input" type="checkbox" name="docente" id="c-doc"{% if dz.docente %} checked{% endif %}><label class="form-check-label" for="c-doc">Docente</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" name="fallas" id="c-fal"{% if dz.fallas %} checked{% endif %}><label class="form-check-label" for="c-fal">Fallas</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" name="horas" id="c-hrs"{% if dz.horas %} checked{% endif %}><label class="form-check-label" for="c-hrs">Horas (intensidad)</label></div>
+    </div>
+    <p class="small text-muted mb-0 mt-1">El nombre de la dimensión y el desempeño salen siempre.</p>
+</div>
+
+<div class="dp-caja">
+    <h6>Cómo se muestra el desempeño</h6>
+    <select class="form-select" name="desempeno" aria-label="Cómo se muestra el desempeño">
+        {% for v, txt in OPC_DESEMPENO %}<option value="{{ v }}"{% if dz.desempeno == v %} selected{% endif %}>{{ txt }}</option>{% endfor %}
+    </select>
+    <div class="form-check mt-2"><input class="form-check-input" type="checkbox" name="leyenda" id="c-ley"{% if dz.leyenda %} checked{% endif %}><label class="form-check-label" for="c-ley">Mostrar la convención al final (qué significa cada carita o letra)</label></div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6"><div class="dp-caja h-100">
+        <h6>Imagen de cada dimensión</h6>
+        <select class="form-select" name="imagen" aria-label="Imagen de cada dimensión">
+            {% for v, txt in OPC_IMAGEN %}<option value="{{ v }}"{% if dz.imagen == v %} selected{% endif %}>{{ txt }}</option>{% endfor %}
+        </select>
+        <p class="small text-muted mb-0 mt-1">La imagen sale según el nombre de la dimensión; también puede subir una propia a cada materia.</p>
+    </div></div>
+    <div class="col-md-6"><div class="dp-caja h-100">
+        <h6>Distribución</h6>
+        <select class="form-select" name="por_fila" aria-label="Distribución">
+            {% for v, txt in OPC_POR_FILA %}<option value="{{ v }}"{% if dz.por_fila == v %} selected{% endif %}>{{ txt }}</option>{% endfor %}
+        </select>
+    </div></div>
+</div>
+
+<div class="dp-caja mt-3">
+    <h6>Indicadores de logro</h6>
+    <select class="form-select" name="indicadores" aria-label="Indicadores de logro">
+        {% for v, txt in OPC_INDICADORES %}<option value="{{ v }}"{% if dz.indicadores == v %} selected{% endif %}>{{ txt }}</option>{% endfor %}
+    </select>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6"><div class="dp-caja h-100">
+        <h6>Color de bordes y encabezados</h6>
+        <div class="d-flex align-items-center gap-3">
+            <input type="color" class="form-control form-control-color" name="color" id="dp-color" value="{{ dz.color|default:colegio.color_primario|default:'#1f3a68' }}" aria-label="Color">
+            <div class="form-check"><input class="form-check-input" type="checkbox" name="sin_color" id="dp-sin"{% if not dz.color %} checked{% endif %}><label class="form-check-label" for="dp-sin">Gris (sin color)</label></div>
+        </div>
+    </div></div>
+    <div class="col-md-6"><div class="dp-caja h-100">
+        <h6>Título <span class="text-muted fw-normal small">(opcional)</span></h6>
+        <input class="form-control" name="titulo" maxlength="120" value="{{ dz.titulo }}" placeholder="Ej.: Informe descriptivo de preescolar" aria-label="Título">
+    </div></div>
+</div>
+
+<div class="dp-pie d-flex flex-wrap gap-2 mt-3">
+    <button class="btn btn-primary" name="accion" value="guardar"><i class="fas fa-save me-1"></i>Guardar</button>
+    <button class="btn btn-outline-primary" name="accion" value="muestra" formtarget="_blank"><i class="fas fa-file-pdf me-1"></i>Ver muestra (sin guardar)</button>
+</div>
+</div>
+
+<div class="col-lg-4">
+    <div class="dp-caja">
+        <h6>Lo que se configura en otra parte</h6>
+        <ul class="small mb-0">
+            <li>Encabezado, foto del estudiante y firma de rectoría: <a href="{% url 'notas:encabezado_documentos' %}#boletines">Encabezado de documentos</a>.</li>
+            <li>Marca de agua y firma del director de grupo: <a href="{% url 'notas:documentos_colegio' %}">Documentos</a>.</li>
+            <li>Escala y nombres de los desempeños: <a href="{% url 'notas:configuracion_calificaciones' %}">Configuración de calificaciones</a>.</li>
+        </ul>
+    </div>
+    {% if propia %}
+    <div class="dp-caja border-primary">
+        <h6>Diseño propio del colegio</h6>
+        <p class="small mb-0">Este colegio tiene un diseño hecho a su medida. Algunas opciones pueden no aplicar en él.</p>
+    </div>
+    {% endif %}
+</div>
+</div>
+</form>
+{% endblock %}

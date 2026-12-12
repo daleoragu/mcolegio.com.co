@@ -25,7 +25,7 @@ def _documentos(colegio):
     pre = dict(colegio.FORMATO_PREESCOLAR).get(colegio.formato_boletin_preescolar, '')
     docs = [
         {'grupo': 'Boletines', 'nombre': 'Boletín de preescolar', 'marca': 'boletin_preescolar', 'firma': 'preescolar',
-         'detalle': f'Formato: {pre}.', 'enlaces': [('Cambiar formato', _url('notas:encabezado_documentos') + '#boletines'),
+         'detalle': f'Formato: {pre}.', 'enlaces': [('Formato y diseño', _url('notas:diseno_preescolar')),
                                                      ('Generar', _url('notas:selector_boletin'))]},
         {'grupo': 'Boletines', 'nombre': 'Boletín de básica primaria', 'marca': 'boletin_primaria', 'firma': 'boletin',
          'detalle': 'De periodo y final.', 'enlaces': [('Generar', _url('notas:selector_boletin'))]},
@@ -113,3 +113,97 @@ def documentos_colegio(request):
         'colegio': colegio, 'grupos': grupos, 'lineas_encabezado': [x for x in lineas if x],
         'nombre_marca': dict(colegio._meta.get_field('marca_agua').choices).get(colegio.marca_agua, ''),
         'page_title': 'Documentos'})
+
+
+# ---------------------------------------------------------------------------
+# Diseño del boletín de preescolar por dimensiones
+# ---------------------------------------------------------------------------
+def _diseno_desde_post(post):
+    from ..boletin import dimensiones
+    return dimensiones.limpiar_diseno({
+        'docente': post.get('docente') == 'on', 'fallas': post.get('fallas') == 'on',
+        'horas': post.get('horas') == 'on', 'leyenda': post.get('leyenda') == 'on',
+        'desempeno': post.get('desempeno'), 'imagen': post.get('imagen'),
+        'indicadores': post.get('indicadores'), 'por_fila': post.get('por_fila'),
+        'color': '' if post.get('sin_color') == 'on' else post.get('color'),
+        'titulo': post.get('titulo'),
+    })
+
+
+def _muestra(request, colegio, diseno_guardar):
+    """PDF con datos inventados y el diseño dado (guardado o no)."""
+    import datetime
+    from types import SimpleNamespace
+
+    from django.http import HttpResponse
+    from django.template.loader import render_to_string
+    from weasyprint import HTML
+
+    from ..anos import ano_vigente
+    from ..boletin import dimensiones
+    original = colegio.diseno_preescolar
+    colegio.diseno_preescolar = diseno_guardar
+    ejemplos = [
+        ('Dimensión Cognitiva', 'SUPERIOR', 0, 5, ['Clasifica objetos por color, forma y tamaño']),
+        ('Dimensión Comunicativa', 'ALTO', 1, 5, ['Expresa sus ideas con claridad ante sus compañeros']),
+        ('Dimensión Corporal', 'SUPERIOR', 0, 2, ['Coordina movimientos al saltar, correr y lanzar']),
+        ('Dimensión Socioafectiva', 'ALTO', 0, 2, ['Comparte y respeta los turnos de juego']),
+        ('Dimensión Estética', 'BASICO', 0, 2, ['Disfruta pintar y crear con diferentes materiales']),
+        ('Comportamiento', 'ALTO', 0, 0, []),
+    ]
+    dims = []
+    for nombre, v, fallas, ih, logros in ejemplos:
+        dims.append({
+            'nombre': nombre, 'docente_nombre': 'Docente de ejemplo', 'inasistencias': fallas, 'ih': ih, 'v_n': v,
+            'desempeno_txt': dimensiones.NOMBRES[v], 'letra': dimensiones.LETRAS[v],
+            'logros': [SimpleNamespace(descripcion=t) for t in logros],
+            'observacion': 'Participa con entusiasmo en las actividades.' if v == 'SUPERIOR' else '',
+            'imagen': dimensiones.dibujo(dimensiones.tipo_de_dimension(nombre)),
+            'es_comportamiento': dimensiones.es_comportamiento(nombre),
+        })
+    estudiante = SimpleNamespace(user=SimpleNamespace(first_name='Estudiante', last_name='De Ejemplo'))
+    boletin = {'estudiante': estudiante, 'dimensiones': dims, 'filas_dimensiones': dimensiones.en_filas(dims, 2),
+               'observacion_general': 'Texto de ejemplo para las observaciones generales.'}
+    curso = SimpleNamespace(nombre='Transición A', sede=None, nivel='PRE', director_grado=None)
+    periodo = SimpleNamespace(get_nombre_display='Primer periodo', ano_lectivo=ano_vigente(colegio))
+    hoy = datetime.date.today()
+    try:
+        html = render_to_string(dimensiones.plantilla(colegio), {
+            'boletines': [boletin], 'curso': curso, 'periodo': periodo, 'colegio': colegio,
+            'escala_caritas': dimensiones.ESCALA_CARITAS, 'dz': dimensiones.diseno(colegio),
+            'letras': dimensiones.LETRAS, 'fecha_informe': f'{hoy.day:02d}/{hoy.month:02d}/{hoy.year}'})
+    finally:
+        colegio.diseno_preescolar = original
+    pdf = HTML(string=html, base_url=request.build_absolute_uri()).write_pdf()
+    respuesta = HttpResponse(pdf, content_type='application/pdf')
+    respuesta['Content-Disposition'] = 'inline; filename="muestra_boletin_preescolar.pdf"'
+    return respuesta
+
+
+@admin_requerido
+def diseno_preescolar(request):
+    from ..boletin import dimensiones
+    colegio = getattr(request, 'colegio', None)
+    if colegio is None:
+        return HttpResponseNotFound('<h1>Colegio no configurado</h1>')
+    if request.method == 'POST':
+        nuevo = _diseno_desde_post(request.POST)
+        if request.POST.get('accion') == 'muestra':
+            return _muestra(request, colegio, nuevo)
+        formato = request.POST.get('formato')
+        colegio.diseno_preescolar = nuevo
+        campos = ['diseno_preescolar']
+        if formato in dict(colegio.FORMATO_PREESCOLAR):
+            colegio.formato_boletin_preescolar = formato
+            campos.append('formato_boletin_preescolar')
+        colegio.save(update_fields=campos)
+        messages.success(request, 'Diseño del boletín de preescolar guardado.')
+        return redirect('notas:diseno_preescolar')
+    if request.GET.get('muestra') == '1':
+        return _muestra(request, colegio, colegio.diseno_preescolar)
+    return render(request, 'notas/admin_tools/diseno_preescolar.html', {
+        'colegio': colegio, 'dz': dimensiones.diseno(colegio), 'page_title': 'Boletín de preescolar',
+        'OPC_DESEMPENO': dimensiones.OPCIONES_DESEMPENO, 'OPC_IMAGEN': dimensiones.OPCIONES_IMAGEN,
+        'OPC_INDICADORES': dimensiones.OPCIONES_INDICADORES, 'OPC_POR_FILA': dimensiones.OPCIONES_POR_FILA,
+        'propia': dimensiones.plantilla(colegio) != 'notas/boletin/boletin_prescolar_dimensiones_pdf.html',
+    })

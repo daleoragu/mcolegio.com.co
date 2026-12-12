@@ -251,6 +251,8 @@ class Colegio(models.Model):
     ]
     formato_boletin_preescolar = models.CharField(
         max_length=12, choices=FORMATO_PREESCOLAR, default='CLASICO', verbose_name='Formato del boletín de preescolar')
+    # Opciones del formato por dimensiones (columnas, carita, imagen, color…). Ver notas/boletin/dimensiones.py.
+    diseno_preescolar = models.JSONField(default=dict, blank=True, verbose_name='Diseño del boletín de preescolar')
 
     def __str__(self):
         return self.nombre
