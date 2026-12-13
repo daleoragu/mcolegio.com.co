@@ -5,7 +5,7 @@
 .aj-pestanas .nav-link{border-radius:999px;padding:.35rem .9rem;font-size:.9rem}
 .aj-cuerpo{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:900px){.aj-cuerpo{grid-template-columns:1fr}}
-.aj-tablero-caja{position:sticky;top:70px}
+.aj-tablero-caja{position:sticky;top:calc(var(--aj-cab,64px) + 6px)}
 .aj-barra-tablero{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-bottom:6px}
 .aj-barra-tablero .btn{border-radius:999px;background:#fff}
 @media (max-width:900px){.aj-barra-tablero{justify-content:center}}
@@ -85,6 +85,9 @@ button.aj-act:hover{border-color:var(--etapa,#1d4ed8);background:#fff}
 .aj-act > i{margin-top:3px;color:var(--etapa,#1d4ed8);width:16px;text-align:center}
 .aj-act.tarea{background:#fffbeb;border-color:#fde68a}
 .aj-act.tarea > i{color:#b45309}
+.aj-act.tarea.respondida{background:#f0fdf4;border-color:#bbf7d0}.aj-act.tarea.respondida > i{color:#15803d}
+.aj-resp{margin-top:6px}.aj-resp-hecha{margin-top:6px;background:#fff;border:1px solid #dcfce7;border-radius:8px;padding:6px 8px;font-size:.85rem;white-space:pre-wrap}
+.aj-resp-abrir{padding:.1rem .5rem;font-size:.78rem}.aj-pestana-estilo{color:#6d28d9}
 .aj-lecturas{display:grid;gap:4px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;font-size:.88rem}
 @media (prefers-reduced-motion:reduce){.aj-pieza{transition:none}.aj-tablero.error{animation:none}.aj-casilla.pista::before{animation:none}}
 
@@ -231,7 +234,7 @@ body.aj-sin-scroll{overflow:hidden}
 .aj-est-pz svg,.aj-est-pz img{width:30px;height:34px;object-fit:contain}
 /* En pantallas angostas (iPad vertical, teléfono) el tablero queda fijo arriba mientras se desplaza el panel. */
 @media (max-width:900px){
-  .aj-tablero-caja{position:sticky;top:56px;z-index:20;background:#f4f6fb;padding:6px 0 4px;box-shadow:0 8px 10px -10px rgba(15,23,42,.35)}
+  .aj-tablero-caja{position:sticky;top:var(--aj-cab,56px);z-index:20;background:#f4f6fb;padding:6px 0 4px;box-shadow:0 8px 10px -10px rgba(15,23,42,.35)}
   .aj-tablero{width:min(100%,46vh,46dvh);margin:0 auto}
   .aj-bajo{max-width:min(100%,92vw);margin:0 auto}
   .aj-estilo{max-height:38vh;overflow-y:auto}

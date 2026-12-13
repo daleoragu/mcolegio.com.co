@@ -142,7 +142,8 @@ def _entero(v, minimo, maximo):
 
 
 def limpiar(datos):
-    """Solo lo que el entrenador guarda: {lineas: {id: {caja, proxima, aciertos, intentos}}, ejercicios: {id: {...}}, plan: {sesión: fecha}}."""
+    """Solo lo que el entrenador guarda: {lineas: {id: {caja, proxima, aciertos, intentos}}, ejercicios: {id: {...}}, plan: {sesión: fecha},
+    respuestas: {tarea: {texto, fecha}}}."""
     datos = datos if isinstance(datos, dict) else {}
     lineas, ejercicios = {}, {}
     for clave, v in list((datos.get('lineas') or {}).items())[:400]:
@@ -157,13 +158,17 @@ def limpiar(datos):
     for clave, v in list((datos.get('plan') or {}).items())[:100]:
         if _ID.match(str(clave)) and _fecha(v):
             plan[clave] = _fecha(v)
+    respuestas = {}
+    for clave, v in list((datos.get('respuestas') or {}).items())[:300]:
+        if _ID.match(str(clave)) and isinstance(v, dict) and str(v.get('texto') or '').strip():
+            respuestas[clave] = {'texto': str(v.get('texto')).strip()[:2000], 'fecha': _fecha(v.get('fecha'))}
     propios, vistos = [], set()
     for v in (datos.get('propios') or [])[:MAX_PROPIOS]:
         p = _propio(v)
         if p and p['id'] not in vistos:
             vistos.add(p['id'])
             propios.append(p)
-    return {'lineas': lineas, 'ejercicios': ejercicios, 'plan': plan, 'propios': propios,
+    return {'lineas': lineas, 'ejercicios': ejercicios, 'plan': plan, 'respuestas': respuestas, 'propios': propios,
             'tactica': _tactica(datos.get('tactica')), 'juego': _juego(datos.get('juego')),
             'actividad': _actividad(datos.get('actividad'))}
 

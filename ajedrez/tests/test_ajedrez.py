@@ -28,6 +28,13 @@ class Limpiar(SimpleTestCase):
         self.assertEqual(vacio['juego']['cuenta'], {})
         self.assertEqual(limpiar({'plan': {'p1': '2026-12-13', 'p2': 'no', '<x>': '2026-12-13'}})['plan'], {'p1': '2026-12-13'})
 
+    def test_respuestas_de_las_tareas(self):
+        r = limpiar({'respuestas': {'p1_t1': {'texto': '  e4, d5 y Cf3 ', 'fecha': '2026-12-13'}, 'p1_t2': {'texto': '   '},
+                                    '<b>': {'texto': 'x'}, 'p2_t1': {'texto': 'a' * 5000, 'fecha': 'mal'}}})['respuestas']
+        self.assertEqual(r['p1_t1'], {'texto': 'e4, d5 y Cf3', 'fecha': '2026-12-13'})
+        self.assertNotIn('p1_t2', r); self.assertNotIn('<b>', r)
+        self.assertEqual(len(r['p2_t1']['texto']), 2000); self.assertIsNone(r['p2_t1']['fecha'])
+
     def test_propios(self):
         bien = [
             {'id': 'mp_a1', 'tipo': 'partida', 'titulo': 'Ana – Luis', 'lado': 'b', 'fen': '',
