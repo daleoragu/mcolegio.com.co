@@ -67,6 +67,9 @@ class Limpiar(SimpleTestCase):
         self.assertEqual((ic['pintado'], ic['entrada']['efecto']), ('acuarela', 'revelar'))
         self.assertEqual((t['fuente'], t['entrada']['efecto']), ('Dancing Script', 'maquina'))
         self.assertEqual(P.limpiar({'piel': 'verde'})['piel'], 'clara')
+        modos = P.limpiar({'movimiento': 'loco', 'pizarra_modo': 'paginas', 'escenas': [{'transicion': 'borrar'}]})
+        self.assertEqual((modos['movimiento'], modos['pizarra_modo']), ('natural', 'paginas'))
+        self.assertEqual(modos['escenas'][0]['transicion'], 'borrar')
         self.assertEqual(P.limpiar({'mano_img': 'gatico-naranja-marcador'})['mano_img'], 'gatico-naranja-marcador')
         self.assertEqual(P.limpiar({'mano_img': '../../etc/passwd'})['mano_img'], '')
         import os

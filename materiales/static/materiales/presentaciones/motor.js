@@ -266,6 +266,8 @@
             this.c.tema = this.c.tema || {};
             this.c.escenas = this.c.escenas || [];
             this.estilo = this.c.estilo || 'diapositivas';
+            // Pizarra «página por página»: cada escena en su hoja, como diapositivas, pero con la mano.
+            this.porPaginas = this.estilo === 'diapositivas' || (this.estilo === 'pizarra' && this.c.pizarra_modo === 'paginas');
             this.armarLinea();
         }
 
@@ -312,7 +314,7 @@
 
         // --- Línea de tiempo -----------------------------------------------------------------------------------
         armarLinea() {
-            const pasos = [], esLienzo = this.estilo === 'lienzo', diap = this.estilo === 'diapositivas';
+            const pasos = [], esLienzo = this.estilo === 'lienzo', diap = this.porPaginas;
             let t = 0;
             if (esLienzo && this.c.escenas.length) { pasos.push({tipo: 'general', ini: 0, fin: 1.6}); t = 1.6; }
             this.c.escenas.forEach((s, i) => {
@@ -468,17 +470,28 @@
             ctx.save();
             ctx.setTransform(1, 0, 0, 1, 0, 0);
             this.manoEn = null;
-            if (this.estilo === 'diapositivas') this.dibujarDiapositivas(t, ctx, w, h);
+            this.tActual = t;
+            if (this.porPaginas) this.dibujarDiapositivas(t, ctx, w, h);
             else this.dibujarMundo(t, ctx, w, h);
             ctx.restore();
-            if (this.manoEn && this.op.mostrarMano) this.dibujarMano(ctx, this.manoEn, w, h);
+            if (!this.op.mostrarMano) return;
+            if (this.manoEn) { this.dibujarMano(ctx, this.manoEn, w, h); this.ultimaMano = {x: this.manoEn.x, y: this.manoEn.y, t}; }
+            else if (this.natural() && this.ultimaMano && t > this.ultimaMano.t && t - this.ultimaMano.t < 0.45) {
+                // Movimiento natural: al terminar, la mano se retira hacia la esquina en vez de desaparecer de golpe.
+                const q = suave((t - this.ultimaMano.t) / 0.45);
+                this.dibujarMano(ctx, {x: lerp(this.ultimaMano.x, w * 1.05, q), y: lerp(this.ultimaMano.y, h * 1.15, q)}, w, h, 1 - q * 0.3);
+            }
         }
+
+        natural() { return (this.c.movimiento || 'natural') === 'natural'; }
 
         progresoElemento(paso, j, t) {
             const tm = paso.tiempos[j];
             if (t >= tm.fin) return 1;
             if (t <= tm.ini) return 0;
-            return (t - tm.ini) / Math.max(0.001, tm.fin - tm.ini);
+            const p = (t - tm.ini) / Math.max(0.001, tm.fin - tm.ini);
+            // Natural: arranca despacio, toma ritmo y frena al final (como una persona), sin perder el tiempo total.
+            return this.natural() ? 0.35 * p + 0.65 * suave(p) : p;
         }
 
         dibujarDiapositivas(t, ctx, w, h) {
@@ -509,6 +522,16 @@
                     if (tr === 'empujar') c.translate(w * (1 - q), 0);
                     if (tr === 'zoom') { c.globalAlpha = q; c.translate(w / 2, h / 2); const z = 0.6 + 0.4 * q; c.scale(z, z); c.translate(-w / 2, -h / 2); }
                 };
+                if (tr === 'borrar') {
+                    // La mano borra la hoja anterior de lado a lado y deja la nueva en blanco.
+                    pintar(previo, Infinity, () => {});
+                    ctx.save();
+                    const punta = recorteZigzag(ctx, -w * 0.02, -h * 0.02, w * 1.04, h * 1.04, q, 4);
+                    pintar(p, p.anim, () => {});
+                    ctx.restore();
+                    if (q < 0.98 && this.c.mano !== 'ninguna') this.manoEn = {x: punta[0], y: punta[1], modo: 'borra'};
+                    return;
+                }
                 pintar(previo, Infinity, viejo);
                 pintar(p, p.anim, nuevo);
                 return;
@@ -603,11 +626,17 @@
             this.manoEn = {x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, modo};
         }
 
-        dibujarMano(ctx, pos, w, h) {
+        dibujarMano(ctx, pos, w, h, alfa) {
             const clave = this.claveMano(), img = this.manos[clave];
             if (!img) return;
             ctx.save();
             ctx.setTransform(1, 0, 0, 1, 0, 0);
+            if (alfa != null) ctx.globalAlpha = alfa;
+            if (this.natural()) {
+                // La muñeca se mece un poco alrededor de la punta: la punta queda donde va el trazo.
+                const t = this.tActual || 0, giro = (Math.sin(t * 2.3) * 2.2 + Math.sin(t * 5.7) * 0.8) * Math.PI / 180;
+                ctx.translate(pos.x, pos.y); ctx.rotate(giro); ctx.translate(-pos.x, -pos.y);
+            }
             if (clave.startsWith('img/')) {
                 const tam = h * 0.5, [px, py] = MANOS_IMAGEN[this.c.mano_img];
                 ctx.drawImage(img, pos.x - px / 512 * tam, pos.y - py / 512 * tam, tam, tam);

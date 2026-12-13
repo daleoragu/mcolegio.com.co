@@ -66,7 +66,9 @@ FORMAS = ('rect', 'redondeado', 'elipse', 'flecha', 'linea', 'estrella', 'triang
 EFECTOS = ('dibujar', 'trazo', 'contorno', 'mano', 'revelar', 'maquina', 'aparecer', 'deslizar', 'crecer', 'girar', 'ninguno')
 DESDE = ('abajo', 'izquierda', 'derecha', 'arriba')
 PINTADOS = ('liso', 'rayado', 'crayon', 'acuarela')
-TRANSICIONES = ('fundido', 'deslizar', 'zoom', 'empujar', 'corte')
+TRANSICIONES = ('fundido', 'deslizar', 'zoom', 'empujar', 'borrar', 'corte')
+MOVIMIENTOS = ('natural', 'constante')          # cómo se mueve la mano al dibujar
+MODOS_PIZARRA = ('infinita', 'paginas')         # la pizarra: un tablero grande o página por página
 ALINEAR = ('left', 'center', 'right')
 
 _COLOR = re.compile(r'^#[0-9a-fA-F]{6}$')
@@ -204,6 +206,8 @@ def limpiar(datos, estilo=None):
         'mano': _opcion(datos.get('mano'), MANOS, 'marcador'),
         'piel': _opcion(datos.get('piel'), PIELES, 'clara'),
         'mano_img': _opcion(datos.get('mano_img'), MANOS_IMAGEN, ''),
+        'movimiento': _opcion(datos.get('movimiento'), MOVIMIENTOS, 'natural'),
+        'pizarra_modo': _opcion(datos.get('pizarra_modo'), MODOS_PIZARRA, 'infinita'),
         'musica': {'audio': _entero(musica.get('audio')), 'volumen': _num(musica.get('volumen'), 0, 1, 0.3)},
         'escenas': escenas,
     }
@@ -322,7 +326,8 @@ def plantilla(estilo, nombre, titulo):
     elif estilo == 'pizarra':
         for k, esc in enumerate(escenas):
             esc.update({'x': (k % 3) * 1900, 'y': (k // 3) * 1150, 'escala': 1, 'transicion': 'zoom'})
-    return limpiar({'estilo': estilo, 'tema': tema, 'mano': 'marcador', 'escenas': escenas}, estilo)
+    return limpiar({'estilo': estilo, 'tema': tema, 'mano': 'marcador', 'mano_img': 'realista-clara-marcador',
+                    'escenas': escenas}, estilo)
 
 
 # ---------------------------------------------------------------------------

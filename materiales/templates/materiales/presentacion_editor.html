@@ -22,6 +22,7 @@
     </div>
     <span class="pe-estado small text-muted" id="pe-estado">Guardado</span>
     <div class="ms-auto d-flex gap-1 flex-wrap">
+      <button class="btn btn-sm btn-outline-secondary" id="pe-completa" title="Pantalla completa (F11)"><i class="fas fa-expand"></i></button>
       <button class="btn btn-sm btn-outline-secondary" id="pe-deshacer" title="Deshacer (Ctrl+Z)"><i class="fas fa-rotate-left"></i></button>
       <button class="btn btn-sm btn-outline-secondary" id="pe-rehacer" title="Rehacer (Ctrl+Y)"><i class="fas fa-rotate-right"></i></button>
       <div class="dropdown">
@@ -74,6 +75,7 @@
           <div class="pe-capa" id="pe-capa"></div>
         </div>
       </div>
+      <div class="pe-linea" id="pe-linea"></div>
       <p class="small text-muted mt-2 mb-0 pe-ayuda"><i class="far fa-lightbulb me-1"></i>Doble clic en un texto para escribir. Arrastre para mover; la esquina cambia el tamaño y el punto de arriba lo gira. Supr borra; Ctrl+D duplica. Puede pegar imágenes con Ctrl+V. El orden de los elementos es el orden en que aparecen.</p>
     </section>
 
@@ -104,6 +106,19 @@
             <div class="col"><label class="form-label small mb-1">Color del texto</label><input type="color" class="form-control form-control-color w-100" data-tema="color"></div>
             <div class="col"><label class="form-label small mb-1">Color de acento</label><input type="color" class="form-control form-control-color w-100" data-tema="acento"></div>
           </div>
+          <div class="pe-solo-pizarra">
+            <label class="form-label small mb-1">La pizarra</label>
+            <select class="form-select form-select-sm mb-1" data-raiz="pizarra_modo">
+              <option value="infinita">Pizarra infinita (la cámara recorre un tablero grande)</option>
+              <option value="paginas">Página por página (cada escena en su hoja)</option>
+            </select>
+            <div class="form-text mt-0 mb-2">En «página por página» puede elegir en cada escena cómo cambia la hoja, por ejemplo «La mano borra la página».</div>
+          </div>
+          <label class="form-label small mb-1">Cómo se mueve la mano</label>
+          <select class="form-select form-select-sm mb-2" data-raiz="movimiento">
+            <option value="natural">Natural (arranca despacio, toma ritmo, frena y se retira)</option>
+            <option value="constante">Constante (siempre a la misma velocidad)</option>
+          </select>
           <label class="form-label small mb-1">La mano</label>
           <div class="d-flex align-items-center gap-2 mb-2">
             <select class="form-select form-select-sm" data-raiz="mano_img">
