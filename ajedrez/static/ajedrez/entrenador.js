@@ -2246,7 +2246,7 @@ function medirCabecera() {
 }
 medirCabecera(); addEventListener('resize', medirCabecera); setTimeout(medirCabecera, 800);
 // Acceso a «Tablero y piezas» también desde las pestañas (siempre visible arriba).
-document.querySelector('.aj-pestanas').insertAdjacentHTML('beforeend', '<li class="nav-item ms-lg-auto"><button class="nav-link aj-pestana-estilo" type="button" id="aj-estilo-pestana"><i class="fas fa-palette me-1"></i>Tablero y piezas</button></li>');
+document.querySelector('.aj-pestanas').insertAdjacentHTML('beforeend', '<li class="nav-item"><button class="nav-link aj-pestana-estilo" type="button" id="aj-estilo-pestana" title="Colores del tablero y estilo de las piezas"><i class="fas fa-palette me-1"></i>Estilo</button></li>');
 $('#aj-estilo-pestana').addEventListener('click', () => {
     if ($('#aj-estilo').classList.contains('d-none')) $('#aj-estilo-btn').click();
     $('#aj-estilo').scrollIntoView({behavior: 'smooth', block: 'center'});
