@@ -310,7 +310,7 @@
          pista: 'El rey y la dama negra están en la misma columna.'},
         {id: 'e10', tema: 'Clavada', titulo: 'La dama no se puede mover', fen: '4k3/3q4/8/8/P7/3B4/8/4K3 w - - 0 1', sol: ['Bb5', 'Qxb5', 'axb5'],
          pista: 'Ponga el alfil en la diagonal de la dama y el rey; el peón lo defiende.'},
-        {id: 'e11', tema: 'Ataque doble', titulo: 'Jaque y torre', fen: 'r5k1/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1', sol: ['Qd5+', 'Kh8', 'Qxa8+'],
+        {id: 'e11', tema: 'Ataque doble', titulo: 'Jaque y torre', fen: 'r5k1/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1', sol: ['Qd5+', 'Kh8', 'Qxa8#'],
          pista: 'Busque una casilla desde donde la dama dé jaque y ataque la torre al mismo tiempo.'},
         {id: 'e12', tema: 'Horquilla', titulo: 'Horquilla al rey y la dama', fen: '4k3/8/q7/1N6/8/8/8/4K3 w - - 0 1', sol: ['Nc7+', 'Kd7', 'Nxa6'],
          pista: 'Un salto del caballo da jaque y ataca la dama.'},

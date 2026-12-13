@@ -6,9 +6,9 @@
 {% endblock %}
 {% block content %}
 {% include 'materiales/_estilos.html' %}
-<style>.mj-tipo:has(input:checked){border-color:#10b981!important;background:#ecfdf5}</style>
+{% include "materiales/_juego_estilos.html" %}
 <div class="mm" style="max-width:860px">
-  <form method="post" class="mm-tarjeta" id="gm-form">{% csrf_token %}
+  <form method="post" class="gm-panel" id="gm-form">{% csrf_token %}
     {% include 'materiales/_juego_form.html' with boton='Guardar cambios' %}
   </form>
   <a class="btn btn-success" href="{% url 'materiales:juego_probar' juego.pk %}"><i class="fas fa-play me-1"></i>Probar como está guardado</a>

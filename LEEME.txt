@@ -1,37 +1,35 @@
-MEJORAS MCOLEGIO · PAQUETE 0168
+MEJORAS MCOLEGIO — PAQUETE 0171
 ================================
 
-Copie las carpetas sobre el proyecto (respetando las rutas) y luego ejecute:
-
-    python manage.py collectstatic --noinput
-
-No hay migraciones nuevas.
-
-QUÉ TRAE
+Qué trae
 --------
+Las manos en foto que usted generó (lotes 1 y 2), ya sin el fondo verde, alineadas y
+comprimidas (32 imágenes .webp de 512 x 512, unos 20 KB cada una).
 
-1) Ajedrez: estilo del tablero (botón de la paleta, junto a «Pantalla completa»)
-   - 7 colores de casillas (verde, madera, azul, gris, morado, coral, noche) y «Mis colores»,
-     donde se eligen la casilla clara y la oscura.
-   - 6 juegos de piezas: clásicas, plano, madera, mármol, caricatura y animales.
-   - Mostrar u ocultar las coordenadas y las jugadas posibles.
-   - Se guarda en la cuenta: al volver a entrar, el tablero queda como lo dejó.
-   Archivos: ajedrez/views.py, ajedrez/templates/ajedrez/inicio.html,
-             ajedrez/static/ajedrez/entrenador.js, entrenador.css y la carpeta piezas/ (60 imágenes).
+- Para colocar y arrastrar objetos en las presentaciones, la mano predeterminada ahora es
+  la foto de la mano abierta con la palma hacia abajo. Al terminar de arrastrar, la mano se
+  retira con la foto de "soltando".
+- Con doble clic en un objeto se escoge su mano, con miniaturas: Mano abierta, Agarra
+  (objetos grandes), Pinza (objetos pequeños), Señala, Toca, Con borrador, la mano que
+  escribe o Sin mano.
+- Todas salen en el tono de piel que tenga la presentación (clara, trigueña, morena u oscura).
+- El lápiz amarillo quedó también como mano para escribir: en "Mano que escribe" →
+  Realista → "piel ..., lápiz".
 
-2) Presentaciones: 40 dibujos a color más en el banco («versión 2»)
-   Archivos: materiales/static/materiales/presentaciones/iconos.js y banco/banco-c2-*.webp
+Archivos
+--------
+- materiales/presentaciones.py
+- materiales/static/materiales/presentaciones/motor.js, editor.js, editor.css
+- materiales/templates/materiales/presentacion_editor.html
+- materiales/static/materiales/presentaciones/manos/ (32 imágenes nuevas:
+  pose-*.webp y mano-realista-*-lapiz.webp)
 
-3) Presentaciones: personajes que hablan (botón «Personaje» en la barra del editor)
-   - 20 personajes: docentes, rectora, niñas y niños de preescolar y primaria, adolescentes,
-     abuelos, caficultor, médica, científica, entrenador, búho profesor, gata, perro,
-     guacamaya y robot.
-   - Se escribe lo que dice y la boca se mueve con cada letra (unas 13 letras por segundo).
-   - Si la escena tiene voz (grabada o subida), la boca sigue esa voz: se abre cuando suena
-     y se cierra en los silencios.
-   - Opciones: boca caricatura o ilustrada, sonríe o boca cerrada cuando calla, color de los
-     labios, globo con lo que dice y ubicación y tamaño de la boca.
-   - En PowerPoint sale con la boca quieta.
-   Archivos: materiales/presentaciones.py, materiales/static/materiales/presentaciones/
-             (motor.js, editor.js, editor.css, bocas/, personajes/),
-             materiales/templates/materiales/presentacion_editor.html y presentacion_ver.html.
+Cómo instalar
+-------------
+1. Copie el contenido de la carpeta mejoras-mcolegio sobre el proyecto, respetando las rutas.
+2. python manage.py collectstatic --noinput
+3. Reinicie la aplicación (Reload en PythonAnywhere).
+4. Si el navegador sigue mostrando las manos anteriores, recargue con Ctrl + F5.
+
+No necesita migraciones ni cambios en config/settings.py. Si todavía no instaló el
+paquete 0170, instálelo primero (trae el paso manual de settings.py para el error 403).

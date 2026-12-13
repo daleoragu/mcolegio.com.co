@@ -42,18 +42,22 @@ MANOS_IMAGEN = (
     'realista-clara-tiza',
     'realista-clara-pluma',
     'realista-clara-resaltador',
+    'realista-clara-lapiz',
     'realista-triguena-marcador',
     'realista-triguena-lapicero',
     'realista-triguena-pincel',
     'realista-triguena-tiza',
+    'realista-triguena-lapiz',
     'realista-morena-marcador',
     'realista-morena-lapicero',
     'realista-morena-pincel',
     'realista-morena-tiza',
+    'realista-morena-lapiz',
     'realista-oscura-marcador',
     'realista-oscura-lapicero',
     'realista-oscura-pincel',
     'realista-oscura-tiza',
+    'realista-oscura-lapiz',
     'animada-clara-marcador',
     'animada-clara-lapicero',
     'animada-triguena-marcador',
@@ -140,6 +144,7 @@ def _entero(v):
 
 
 CAMARAS = ('escena', 'elemento', 'parte')
+MANOS_EL = ('', 'abierta', 'agarra', 'pinza', 'senala', 'toca', 'borra', 'escribe', 'ninguna')     # la mano de cada objeto ('' = la predeterminada)
 
 
 def _limpiar_elemento(e, k):
@@ -162,6 +167,9 @@ def _limpiar_elemento(e, k):
             'desde': _opcion(entrada.get('desde'), DESDE, 'abajo'),
         },
     }
+    mano = _opcion(e.get('mano_el'), MANOS_EL, '')
+    if mano:
+        el['mano_el'] = mano
     cam = e.get('camara') if isinstance(e.get('camara'), dict) else {}
     modo = _opcion(cam.get('modo'), CAMARAS, 'escena')
     if modo != 'escena':        # la cámara se acerca a este elemento (o a una parte de la escena) mientras aparece

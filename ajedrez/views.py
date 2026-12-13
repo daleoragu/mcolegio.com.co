@@ -100,7 +100,11 @@ def _juego(v):
     v = v if isinstance(v, dict) else {}
     cuenta = v.get('cuenta') if isinstance(v.get('cuenta'), dict) else {}
     salida = {'nivel': _entero(v.get('nivel') or 1200, 400, 3200), 'color': v.get('color') if v.get('color') in ('w', 'b', 'azar') else 'azar',
-              'reloj': _texto(v.get('reloj'), 10), 'cuenta': {}, 'historial': [], 'estilo': _estilo(v.get('estilo'))}
+              'reloj': _texto(v.get('reloj'), 10), 'cuenta': {}, 'historial': [], 'estilo': _estilo(v.get('estilo')),
+              'adaptar': v.get('adaptar') is True}
+    if v.get('elo') not in (None, ''):             # ELO aproximado del estudiante contra la computadora
+        salida['elo'] = _entero(v.get('elo'), 100, 3200)
+        salida['partidas_elo'] = _entero(v.get('partidas_elo'), 0, 100000)
     if cuenta.get('sitio') in ('chesscom', 'lichess') and _USUARIO.match(str(cuenta.get('usuario') or '')):
         salida['cuenta'] = {'sitio': cuenta['sitio'], 'usuario': cuenta['usuario']}
     for x in (v.get('historial') or [])[-300:]:

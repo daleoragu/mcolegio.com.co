@@ -13,3 +13,53 @@ EditorPreguntas.montar({form: document.getElementById('gm-form'), texto: documen
   document.querySelectorAll('input[name="tipo"]').forEach(r => r.addEventListener('change', ver)); ver();
 })();
 </script>
+<script>
+(function () {   // Tipo de juego: tarjeta del elegido, «Cambiar», «Usar» del catálogo, «Para:» y buscador
+  const radios = [...document.querySelectorAll('input[name="tipo"]')], caja = document.getElementById('gm-tipos'),
+        boton = document.getElementById('gm-cambiar');
+  if (!radios.length) return;
+  function pintar() {
+    const r = radios.find(x => x.checked) || radios[0], img = document.getElementById('gm-elegido-img');
+    document.getElementById('gm-elegido-nombre').textContent = r.dataset.nombre;
+    document.getElementById('gm-elegido-desc').textContent = r.dataset.desc;
+    img.hidden = !r.dataset.mini; if (r.dataset.mini) img.src = r.dataset.mini;
+    document.getElementById('gm-elegido-ic').hidden = !!r.dataset.mini;
+    document.querySelectorAll('.mj-carta[data-k]').forEach(c => c.classList.toggle('mj-sel', c.dataset.k === r.value));
+  }
+  function abrir(si) { caja.hidden = !si; boton.setAttribute('aria-expanded', si ? 'true' : 'false'); }
+  boton.addEventListener('click', () => abrir(caja.hidden));
+  radios.forEach(r => r.addEventListener('change', () => { pintar(); abrir(false); }));
+  document.querySelectorAll('[data-usar]').forEach(b => b.addEventListener('click', () => {
+    const r = radios.find(x => x.value === b.dataset.usar); if (!r) return;
+    r.checked = true; r.dispatchEvent(new Event('change', {bubbles: true}));
+    const f = document.getElementById('gm-form'); f.scrollIntoView({behavior: 'smooth', block: 'start'});
+    const t = f.querySelector('[name="titulo"]'); if (t && !t.value) setTimeout(() => t.focus({preventScroll: true}), 400);
+  }));
+  pintar();
+  // Miniatura en «Mis juegos guardados»
+  const minis = Object.fromEntries(radios.filter(r => r.dataset.mini).map(r => [r.value, r.dataset.mini]));
+  document.querySelectorAll('[data-mini-de]').forEach(s => { const m = minis[s.dataset.miniDe];
+    if (m) { const i = new Image(); i.src = m; i.alt = ''; i.loading = 'lazy'; s.replaceChildren(i); } });
+  // «Para:» clases escogidas
+  const para = document.getElementById('gm-para');
+  if (para) { const marcas = [...document.querySelectorAll('#gm-form input[name="aulas"]')], guardar = document.getElementById('gm-guardar');
+    const ver = () => { const s = marcas.filter(m => m.checked).map(m => m.dataset.titulo);
+      para.textContent = s.length ? s.join(', ') : 'ninguna clase todavía';
+      guardar.innerHTML = s.length ? '<i class="fas fa-paper-plane me-1"></i>Guardar y publicar' : '<i class="fas fa-floppy-disk me-1"></i>Guardar en Mis juegos'; };
+    marcas.forEach(m => m.addEventListener('change', ver)); ver(); }
+  // Buscador del catálogo (sin tildes ni mayúsculas)
+  const q = document.getElementById('mj-buscar'); if (!q) return;
+  const norm = t => (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const secs = [...document.querySelectorAll('[data-sec]')], abiertas = secs.map(s => s.open);
+  q.addEventListener('input', () => {
+    const t = norm(q.value.trim());
+    secs.forEach((s, n) => {
+      const items = [...s.querySelectorAll('[data-buscar]')]; let vistos = 0;
+      items.forEach(it => { const si = !t || norm(it.dataset.buscar).includes(t); it.style.display = si ? '' : 'none'; if (si) vistos++; });
+      const v = s.querySelector('.mj-vacio'); if (v) v.style.display = t && items.length && !vistos ? 'block' : '';
+      const c = s.querySelector('[data-cuenta]'); if (c) c.textContent = t ? vistos : items.filter(i => !i.matches('p')).length;
+      s.open = t ? vistos > 0 : abiertas[n];
+    });
+  });
+})();
+</script>

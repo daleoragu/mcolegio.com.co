@@ -19,12 +19,14 @@
     <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-analizar" type="button" role="tab"><i class="fas fa-magnifying-glass-chart me-1"></i>Analizar jugadas</button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-subir" type="button" role="tab"><i class="fas fa-file-arrow-up me-1"></i>Subir partidas y ejercicios</button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-progreso" type="button" role="tab"><i class="fas fa-chart-line me-1"></i>Mi progreso</button></li>
-    <li class="nav-item ms-auto"><button class="btn btn-sm btn-outline-secondary rounded-pill" id="aj-estilo-btn" type="button" title="Colores del tablero y estilo de las piezas" aria-expanded="false" aria-controls="aj-estilo"><i class="fas fa-palette"></i><span class="visually-hidden">Estilo del tablero</span></button></li>
-    <li class="nav-item"><button class="btn btn-sm btn-outline-secondary rounded-pill" id="aj-completa" type="button" title="Pantalla completa (Esc para salir)"><i class="fas fa-expand me-1"></i><span>Pantalla completa</span></button></li>
   </ul>
 
   <div class="aj-cuerpo">
     <div class="aj-tablero-caja">
+      <div class="aj-barra-tablero">
+        <button class="btn btn-sm btn-outline-secondary" id="aj-estilo-btn" type="button" title="Colores del tablero y estilo de las piezas" aria-expanded="false" aria-controls="aj-estilo"><i class="fas fa-palette me-1"></i><span>Tablero y piezas</span></button>
+        <button class="btn btn-sm btn-outline-secondary" id="aj-completa" type="button" title="Pantalla completa (Esc para salir)"><i class="fas fa-expand me-1"></i><span>Pantalla completa</span></button>
+      </div>
       <div class="aj-tablero" id="aj-tablero" aria-label="Tablero de ajedrez"></div>
       <div class="aj-bajo">
         <div class="aj-mensaje" id="aj-mensaje" role="status" aria-live="polite"></div>
@@ -41,12 +43,14 @@
         <div id="aj-jg-config">
           <h2 class="h6 fw-bold mb-2"><i class="fas fa-robot me-1"></i>Jugar contra la computadora</h2>
           <label class="small fw-semibold" for="aj-jg-nivel">Nivel de la computadora</label>
-          <select class="form-select form-select-sm mb-2" id="aj-jg-nivel">
+          <select class="form-select form-select-sm mb-1" id="aj-jg-nivel">
+            <option value="auto">Se adapta a mi nivel</option>
             <option value="400">400 · Empezando</option><option value="600">600</option><option value="800">800</option><option value="1000">1000</option>
             <option value="1200">1200</option><option value="1350">1350</option><option value="1450">1450</option><option value="1550">1550</option>
             <option value="1650">1650</option><option value="1800">1800</option><option value="2000">2000</option><option value="2200">2200</option>
             <option value="2500">2500 · Maestro</option><option value="3200">Máximo</option>
           </select>
+          <div class="small text-muted mb-2" id="aj-jg-elo"></div>
           <div class="small fw-semibold">Color</div>
           <div class="btn-group btn-group-sm w-100 mb-2" role="group">
             <input type="radio" class="btn-check" name="aj-jg-color" id="aj-jg-w" value="w"><label class="btn btn-outline-secondary" for="aj-jg-w">Blancas</label>
@@ -193,6 +197,7 @@
 {{ tactica_urls|json_script:"aj-tactica-urls" }}
 {{ piezas_urls|json_script:"aj-piezas-urls" }}
 <script src="{% static 'ajedrez/repertorio.js' %}"></script>
+<script src="{% static 'ajedrez/variantes.js' %}"></script>
 <script src="{% static 'ajedrez/plan.js' %}"></script>
 <script src="{% static 'ajedrez/lector.js' %}"></script>
 <script type="module" src="{% static 'ajedrez/entrenador.js' %}"></script>
