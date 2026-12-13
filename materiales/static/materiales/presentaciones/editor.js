@@ -17,7 +17,7 @@
     let version = parseInt(raiz.dataset.version, 10) || 0;
     let actual = 0, sel = null, escribiendo = null, modoMapa = false, viendo = false;
     const canvas = $('#pe-canvas'), capa = $('#pe-capa'), escenario = $('#pe-escenario');
-    const motor = new MotorPresentacion(canvas, c, {urlImagen, duracionAudio: duraciones, alCargar: () => { dibujar(); miniaturasLuego(); }});
+    const motor = new MotorPresentacion(canvas, c, {urlImagen, urlAudio, duracionAudio: duraciones, alCargar: () => { dibujar(); miniaturasLuego(); }});
     const dibujoInfo = k => (window.ICONOS_PRESENTACION || {})[k] || (window.BANCO_PRESENTACION || {})[k];
 
     const escena = () => c.escenas[actual];
@@ -213,8 +213,9 @@
 
     // --- Elementos nuevos ----------------------------------------------------------------------------------------
     function efectoInicial(tipo) {
-        if (c.estilo === 'pizarra') return 'dibujar';
+        if (c.estilo === 'pizarra' && tipo !== 'personaje') return 'dibujar';
         if (c.estilo === 'lienzo') return 'ninguno';
+        if (tipo === 'personaje') return 'aparecer';
         return tipo === 'icono' || tipo === 'forma' ? 'crecer' : 'aparecer';
     }
     function duracionInicial(el) {
@@ -249,6 +250,12 @@
                 relleno: plana ? '' : '#dbeafe', grosor: 5, texto: '', tam: 40, fuente: ''});
         }
         if (tipo === 'icono') return agregar({tipo: 'icono', icono: extra, x: 650, y: 300, w: 300, h: 300, color: '', relleno: '', grosor: 3});
+        if (tipo === 'personaje') {
+            const el = agregar({tipo: 'personaje', personaje: extra, x: 1060, y: 380, w: 480, h: 480, boca: 'caricatura',
+                habla: '¡Hola! Hoy vamos a aprender algo nuevo.', gesto: 'sonrisa', labios: '', globo: !escena().voz, voz_escena: true});
+            recargar();
+            return el;
+        }
         if (tipo === 'imagen') {
             const r = (extra.ancho && extra.alto) ? extra.ancho / extra.alto : 4 / 3;
             let w = 700, h = w / r; if (h > 560) { h = 560; w = h * r; }
@@ -337,6 +344,23 @@
         else nuevoElemento('icono', b.dataset.icono);
         reemplazarIcono = false;
     });
+    // Personajes que hablan.
+    function recargar() { motor.cargar().then(() => { dibujar(); miniaturas(); }); }
+    let reemplazarPersonaje = false;
+    $('#pe-personajes').innerHTML = Object.entries(MotorPresentacion.PERSONAJES).map(([k, v]) =>
+        `<button type="button" data-personaje="${k}"><img src="${MotorPresentacion.urlPersonaje(k)}" alt="" loading="lazy">${esc(v.n)}</button>`).join('');
+    $('#pe-personajes').addEventListener('click', ev => {
+        const b = ev.target.closest('[data-personaje]');
+        if (!b) return;
+        bootstrap.Modal.getOrCreateInstance('#pe-modal-personaje').hide();
+        const el = elemento();
+        if (reemplazarPersonaje && el && el.tipo === 'personaje') {
+            el.personaje = b.dataset.personaje; delete el.bx; delete el.by; delete el.bw;
+            cambio('personaje'); recargar();
+        } else nuevoElemento('personaje', b.dataset.personaje);
+        reemplazarPersonaje = false;
+    });
+    $('#pe-modal-personaje').addEventListener('hidden.bs.modal', () => { reemplazarPersonaje = false; });
     $('#pe-modal-imagen').addEventListener('hidden.bs.modal', () => { reemplazarImagen = false; });
     $('#pe-modal-icono').addEventListener('hidden.bs.modal', () => { reemplazarIcono = false; });
 
@@ -569,6 +593,21 @@
                 `<div class="col"><label class="form-label small mb-1">Relleno</label>${colorCampo('relleno', el.relleno, 'Quitar')}</div></div>` +
                 `<label class="form-label small mb-1">Cómo se pinta el relleno</label><select class="form-select form-select-sm mb-2" data-prop="pintado">${opciones(PINTADOS, el.pintado || 'liso')}</select>` +
                 `<label class="form-label small mb-1">Grosor del trazo: ${el.grosor}</label><input type="range" class="form-range" min="1" max="12" step="0.5" data-prop="grosor" value="${el.grosor}">`;
+        } else if (el.tipo === 'personaje') {
+            const info = MotorPresentacion.PERSONAJES[el.personaje] || {}, def = info.b || [0.5, 0.4, 0.09];
+            const conVoz = !!escena().voz;
+            const deslizador = (prop, txt, min, max, paso) => `<div class="col-4"><label class="form-label small mb-0">${txt}</label>` +
+                `<input type="range" class="form-range" min="${min}" max="${max}" step="${paso}" data-prop="${prop}" value="${el[prop] == null ? def[{bx: 0, by: 1, bw: 2}[prop]] : el[prop]}"></div>`;
+            h += `<div class="mb-2"><b>${esc(info.n || el.personaje)}</b> <button type="button" class="btn btn-sm btn-link" id="pe-cambiar-personaje">Cambiar personaje</button></div>` +
+                `<label class="form-label small mb-1">Lo que dice</label><textarea class="form-control form-control-sm mb-1" rows="3" maxlength="600" data-prop="habla">${esc(el.habla)}</textarea>` +
+                `<div class="form-text mt-0 mb-2">${conVoz ? 'Esta escena tiene voz: la boca se mueve con la voz y este texto ayuda a formar cada sílaba.' : 'Habla a ritmo de lectura (unas 13 letras por segundo) después de aparecer.'}</div>` +
+                (conVoz ? `<div class="form-check mb-1"><label class="form-check-label small"><input class="form-check-input" type="checkbox" data-prop="voz_escena"${el.voz_escena !== false ? ' checked' : ''}> Mover la boca con la voz de la escena</label></div>` : '') +
+                `<div class="form-check mb-2"><label class="form-check-label small"><input class="form-check-input" type="checkbox" data-prop="globo"${el.globo ? ' checked' : ''}> Mostrar lo que dice en un globo</label></div>` +
+                `<div class="row g-2 mb-2"><div class="col-6"><label class="form-label small mb-1">Boca</label><select class="form-select form-select-sm" data-prop="boca">${opciones([['caricatura', 'Caricatura'], ['ilustrada', 'Ilustrada']], el.boca || 'caricatura')}</select></div>` +
+                `<div class="col-6"><label class="form-label small mb-1">Callado</label><select class="form-select form-select-sm" data-prop="gesto">${opciones([['sonrisa', 'Sonríe'], ['reposo', 'Boca cerrada']], el.gesto || 'reposo')}</select></div></div>` +
+                `<label class="form-label small mb-1">Color de los labios</label><select class="form-select form-select-sm mb-2" data-prop="labios">${opciones([['', 'El del personaje'], ['claro', 'Claro'], ['medio', 'Medio'], ['oscuro', 'Oscuro']], el.labios || '')}</select>` +
+                `<div class="small fw-semibold mb-0">Dónde va la boca</div><div class="row g-2 mb-1">${deslizador('bx', 'Lado', 0.2, 0.8, 0.005)}${deslizador('by', 'Altura', 0.1, 0.9, 0.005)}${deslizador('bw', 'Tamaño', 0.03, 0.3, 0.005)}</div>` +
+                `<button type="button" class="btn btn-sm btn-link px-0 mb-2" id="pe-boca-original">Volver a la ubicación original</button>`;
         } else {
             h += `<button type="button" class="btn btn-sm btn-outline-secondary mb-2" id="pe-cambiar-imagen"><i class="far fa-image me-1"></i>Cambiar imagen</button>`;
         }
@@ -579,7 +618,7 @@
             (en.efecto === 'mano' ? `<select class="form-select form-select-sm mb-2" data-entrada="desde">${opciones(DESDE, en.desde || 'abajo')}</select>` : '') +
             `<div class="row g-2 mb-2"><div class="col"><label class="form-label small mb-1">Dura (s)</label><input type="number" class="form-control form-control-sm" min="0.1" max="30" step="0.1" data-entrada="dur" value="${en.dur}"></div>` +
             `<div class="col"><label class="form-label small mb-1">Espera antes (s)</label><input type="number" class="form-control form-control-sm" min="0" max="30" step="0.1" data-entrada="retraso" value="${en.retraso || 0}"></div></div>` +
-            (el.tipo !== 'texto' && !(dibujoInfo(el.icono) || {}).c ? `<button type="button" class="btn btn-sm btn-outline-primary w-100 mb-2" id="pe-paso-pintar" title="Deja este elemento como contorno y agrega encima una copia que la mano pinta después"><i class="fas fa-paint-roller me-1"></i>Agregar el paso de pintarlo</button>` : '') +
+            (el.tipo !== 'texto' && el.tipo !== 'personaje' && !(dibujoInfo(el.icono) || {}).c ? `<button type="button" class="btn btn-sm btn-outline-primary w-100 mb-2" id="pe-paso-pintar" title="Deja este elemento como contorno y agrega encima una copia que la mano pinta después"><i class="fas fa-paint-roller me-1"></i>Agregar el paso de pintarlo</button>` : '') +
             `<div class="form-check mb-2"><label class="form-check-label small"><input class="form-check-input" type="checkbox" data-entrada="junto"${en.junto ? ' checked' : ''}> Al mismo tiempo que el anterior</label></div>` +
             htmlCamara(el) +
             `<div class="d-flex flex-wrap gap-1"><button type="button" class="btn btn-sm btn-outline-secondary" data-orden="-1" title="Aparece antes (y queda detrás)"><i class="fas fa-arrow-up"></i> Antes</button>` +
@@ -651,9 +690,9 @@
         // Orden de aparición de la escena.
         const els = escena() ? escena().elementos : [];
         if (els.length) {
-            const nombres = {texto: 'Texto', imagen: 'Imagen', icono: 'Dibujo', forma: 'Forma'};
+            const nombres = {texto: 'Texto', imagen: 'Imagen', icono: 'Dibujo', forma: 'Forma', personaje: 'Personaje'};
             h += '<hr class="my-2"><div class="small fw-semibold mb-1">Orden en que aparecen</div><ol class="small ps-3 mb-0">' +
-                els.map(e => `<li><a href="#" data-ir="${e.id}"${e.id === sel ? ' class="fw-bold"' : ''}>${esc(nombres[e.tipo])}${e.texto ? ': ' + esc(e.texto.slice(0, 28)) : (e.tipo === 'icono' ? ': ' + esc((dibujoInfo(e.icono) || {}).t || '') : '')}</a></li>`).join('') + '</ol>';
+                els.map(e => `<li><a href="#" data-ir="${e.id}"${e.id === sel ? ' class="fw-bold"' : ''}>${esc(nombres[e.tipo])}${e.habla ? ': ' + esc(e.habla.slice(0, 28)) : e.texto ? ': ' + esc(e.texto.slice(0, 28)) : (e.tipo === 'icono' ? ': ' + esc((dibujoInfo(e.icono) || {}).t || '') : '')}</a></li>`).join('') + '</ol>';
         }
         caja.innerHTML = h;
         pintarCamaras();
@@ -688,7 +727,8 @@
         if (t.dataset.rapidoEsc) { escena()[t.dataset.rapidoEsc] = t.value; cambio('esc-' + escena().id + 'tr', {sinPanel: true}); panelEscena(); return; }
         if (t.dataset.prop) {
             const p = t.dataset.prop;
-            el[p] = ['tam', 'grosor', 'opacidad'].includes(p) ? parseFloat(t.value) || 0 : t.value;
+            el[p] = t.type === 'checkbox' ? t.checked : ['tam', 'grosor', 'opacidad', 'bx', 'by', 'bw'].includes(p) ? parseFloat(t.value) || 0 : t.value;
+            if (p === 'boca' || p === 'voz_escena') recargar();
             cambio('prop-' + el.id + p, {sinPanel: true});
             if (p === 'grosor') t.previousElementSibling.textContent = t.previousElementSibling.textContent.replace(/[\d.]+$/, t.value);
         } else if (t.dataset.entrada) {
@@ -721,6 +761,8 @@
         else if (b.id === 'pe-paso-pintar') pasoDePintar();
         else if (b.id === 'pe-del-el') borrarElemento();
         else if (b.id === 'pe-cambiar-icono') { reemplazarIcono = true; bootstrap.Modal.getOrCreateInstance('#pe-modal-icono').show(); }
+        else if (b.id === 'pe-cambiar-personaje') { reemplazarPersonaje = true; bootstrap.Modal.getOrCreateInstance('#pe-modal-personaje').show(); }
+        else if (b.id === 'pe-boca-original') { delete el.bx; delete el.by; delete el.bw; cambio('boca-original'); }
         else if (b.id === 'pe-cambiar-imagen') { reemplazarImagen = true; bootstrap.Modal.getOrCreateInstance('#pe-modal-imagen').show(); }
     }
     [props, rapido].forEach(caja => {
@@ -1073,8 +1115,8 @@
         const s = JSON.parse(JSON.stringify(escena()));
         s.espera = 0.6;
         const prueba = Object.assign({}, c, {estilo: c.estilo === 'pizarra' ? 'pizarra' : 'diapositivas', escenas: [Object.assign(s, {x: 0, y: 0, escala: 1, giro: 0})]});
-        const m = new MotorPresentacion(canvas, prueba, {urlImagen, duracionAudio: duraciones});
-        m.imagenes = motor.imagenes; m.bocetos = motor.bocetos; m.bancoImg = motor.bancoImg; m.tintes = motor.tintes;
+        const m = new MotorPresentacion(canvas, prueba, {urlImagen, urlAudio, duracionAudio: duraciones});
+        m.imagenes = motor.imagenes; m.bocetos = motor.bocetos; m.bancoImg = motor.bancoImg; m.tintes = motor.tintes; m.extras = motor.extras; m.envolventes = motor.envolventes;
         m.mano().then(() => {
             viendo = true;
             $$('.pe-sel', capa).forEach(n => n.remove());
@@ -1189,7 +1231,7 @@
     const VERBOS = {dibujar: el => el.tipo === 'texto' ? 'escribe' : (el.tipo === 'imagen' ? 'dibuja y colorea' : 'dibuja'),
         trazo: () => 'contorno', contorno: () => 'contorno y color', revelar: () => 'pinta', mano: () => 'la trae', maquina: () => 'escribe',
         aparecer: () => 'aparece', deslizar: () => 'desliza', crecer: () => 'crece', girar: () => 'gira', ninguno: () => 'ya está'};
-    const ICONOS_TIPO = {texto: 'fa-font', imagen: 'fa-image', icono: 'fa-shapes', forma: 'fa-square'};
+    const ICONOS_TIPO = {texto: 'fa-font', imagen: 'fa-image', icono: 'fa-shapes', forma: 'fa-square', personaje: 'fa-face-smile'};
     let arrastreLinea = null, cabezal = null;
 
     function motorEscena() {
@@ -1197,8 +1239,8 @@
         s.espera = 0.6;
         const prueba = Object.assign({}, c, {estilo: c.estilo === 'pizarra' ? 'pizarra' : 'diapositivas', pizarra_modo: 'paginas',
             escenas: [Object.assign(s, {x: 0, y: 0, escala: 1, giro: 0})]});
-        const m = new MotorPresentacion(canvas, prueba, {urlImagen, duracionAudio: duraciones});
-        m.imagenes = motor.imagenes; m.bocetos = motor.bocetos; m.manos = motor.manos; m.bancoImg = motor.bancoImg; m.tintes = motor.tintes;
+        const m = new MotorPresentacion(canvas, prueba, {urlImagen, urlAudio, duracionAudio: duraciones});
+        m.imagenes = motor.imagenes; m.bocetos = motor.bocetos; m.manos = motor.manos; m.bancoImg = motor.bancoImg; m.tintes = motor.tintes; m.extras = motor.extras; m.envolventes = motor.envolventes;
         return m;
     }
     function tiemposEscena() {
@@ -1217,7 +1259,7 @@
         if (!els.length) { caja.innerHTML = '<div class="pe-linea-vacia">La línea de tiempo aparece cuando la escena tenga elementos.</div>'; return; }
         const {filas, fin, total} = tiemposEscena();
         const marcas = Array.from({length: total + 1}, (_, k) => `<span style="left:${k / total * 100}%">${k}s</span>`).join('');
-        const nombre = e => e.texto ? esc(e.texto.split('\n')[0].slice(0, 22)) : (e.tipo === 'icono' ? esc((dibujoInfo(e.icono) || {}).t || 'Dibujo') : (e.tipo === 'imagen' ? 'Imagen' : 'Forma'));
+        const nombre = e => e.tipo === 'personaje' ? esc((MotorPresentacion.PERSONAJES[e.personaje] || {}).n || 'Personaje') : e.texto ? esc(e.texto.split('\n')[0].slice(0, 22)) : (e.tipo === 'icono' ? esc((dibujoInfo(e.icono) || {}).t || 'Dibujo') : (e.tipo === 'imagen' ? 'Imagen' : 'Forma'));
         caja.innerHTML = `<div class="pe-linea-cab"><b><i class="fas fa-clock me-1"></i>Línea de tiempo</b><span class="text-muted">La escena se anima en <b>${seg(fin)}</b>. Arrastre una barra para moverla; su borde derecho cambia cuánto dura. <b>Doble clic</b> para editarla.</span></div>` +
             `<div class="pe-linea-cuerpo"><div class="pe-linea-fila pe-linea-regla"><div class="pe-linea-nom"></div><div class="pe-linea-pista" data-regla="1">${marcas}</div></div>` +
             els.map((e, j) => {

@@ -53,6 +53,7 @@
         <button class="btn btn-sm btn-light" id="pe-add-texto" title="Texto"><i class="fas fa-font"></i> <span>Texto</span></button>
         <button class="btn btn-sm btn-light" data-bs-toggle="modal" data-bs-target="#pe-modal-imagen" title="Imagen"><i class="far fa-image"></i> <span>Imagen</span></button>
         <button class="btn btn-sm btn-light" data-bs-toggle="modal" data-bs-target="#pe-modal-icono" title="Dibujo"><i class="fas fa-shapes"></i> <span>Dibujo</span></button>
+        <button class="btn btn-sm btn-light" data-bs-toggle="modal" data-bs-target="#pe-modal-personaje" title="Personaje que habla"><i class="far fa-face-smile"></i> <span>Personaje</span></button>
         <div class="dropdown d-inline-block">
           <button class="btn btn-sm btn-light dropdown-toggle" data-bs-toggle="dropdown" title="Forma"><i class="far fa-square"></i> <span>Forma</span></button>
           <ul class="dropdown-menu" id="pe-formas">
@@ -193,6 +194,15 @@
       <div class="alert alert-success small py-2 px-3 mb-2"><i class="fas fa-pen-nib me-1"></i>Todos están hechos para la pizarra. Los <b>ilustrados a color</b> los dibuja la mano en boceto y después los colorea. Los <b>ilustrados en tinta</b> toman el color que usted elija. Los <b>de líneas</b> (al final) se trazan línea por línea y les puede cambiar el color, el grosor y el relleno.</div>
       <input class="form-control form-control-sm mb-2" id="pe-buscar-icono" placeholder="Buscar: libro, regla, célula, mapa, caballo…">
       <div id="pe-iconos"></div>
+    </div>
+  </div></div></div>
+
+  <!-- Modal: personajes que hablan -->
+  <div class="modal fade" id="pe-modal-personaje" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+    <div class="modal-header"><h6 class="modal-title"><i class="far fa-face-smile me-1"></i>Personajes que hablan</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <div class="alert alert-info small py-2 px-3 mb-2"><i class="fas fa-comment-dots me-1"></i>Escriba lo que dice el personaje y la boca se mueve con cada letra. Si la escena tiene voz, la boca sigue la voz: se abre cuando suena y se cierra en los silencios.</div>
+      <div id="pe-personajes" class="pe-iconos-rejilla pe-ilustrados pe-personajes"></div>
     </div>
   </div></div></div>
 

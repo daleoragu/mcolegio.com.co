@@ -106,6 +106,41 @@
     const urlBanco = clave => BASE + 'banco/' + clave + '.webp';
     const esBanco = clave => typeof clave === 'string' && clave.startsWith('banco-');
 
+    // Personajes que hablan: n = nombre, b = dónde va la boca [x, y, ancho] (fracción del dibujo), l = tono de labios.
+    const PERSONAJES = {
+        'docente-mujer': {n: 'Docente', b: [0.5, 0.385, 0.108]}, 'docente-hombre': {n: 'Docente (hombre)', b: [0.5, 0.317, 0.095]},
+        'rectora': {n: 'Rectora', b: [0.5, 0.36, 0.108], l: 'oscuro'}, 'nina-preescolar': {n: 'Niña de preescolar', b: [0.5, 0.38, 0.121]},
+        'nino-preescolar': {n: 'Niño de preescolar', b: [0.5, 0.425, 0.121]}, 'nina-primaria': {n: 'Niña de primaria', b: [0.5, 0.43, 0.121], l: 'oscuro'},
+        'nino-primaria': {n: 'Niño de primaria', b: [0.5, 0.39, 0.108]}, 'adolescente-mujer': {n: 'Adolescente', b: [0.5, 0.37, 0.108]},
+        'adolescente-hombre': {n: 'Adolescente (hombre)', b: [0.5, 0.365, 0.108]}, 'abuela': {n: 'Abuela', b: [0.5, 0.335, 0.121]},
+        'abuelo': {n: 'Abuelo', b: [0.5, 0.385, 0.108], l: 'oscuro'}, 'campesino': {n: 'Caficultor', b: [0.5, 0.325, 0.108]},
+        'medica': {n: 'Médica', b: [0.5, 0.325, 0.095]}, 'cientifica': {n: 'Científica', b: [0.5, 0.45, 0.108]},
+        'deportista': {n: 'Entrenador', b: [0.5, 0.29, 0.108], l: 'oscuro'}, 'buho-profesor': {n: 'Búho profesor', b: [0.5, 0.4, 0.135]},
+        'gata': {n: 'Gata', b: [0.5, 0.515, 0.162]}, 'perro': {n: 'Perro', b: [0.5, 0.36, 0.162]},
+        'guacamaya': {n: 'Guacamaya', b: [0.5, 0.51, 0.135]}, 'robot': {n: 'Robot', b: [0.5, 0.43, 0.135]},
+    };
+    const VISEMAS = ['reposo', 'mbp', 'a', 'e', 'i', 'o', 'u', 'fv', 'l', 'sonrisa'];
+    const TONOS_LABIOS = {medio: '#e2c2ae', oscuro: '#b48a74'};
+    const urlPersonaje = clave => BASE + 'personajes/personaje-' + clave + '.webp';
+    const urlBoca = (estilo, v) => BASE + 'bocas/boca-' + estilo + '-' + v + '.webp';
+    const LETRAS_POR_SEG = 13;          // ritmo de habla cuando no hay voz grabada
+    const duracionHabla = el => {
+        const t = (el.habla || '').trim();
+        return t ? t.length / LETRAS_POR_SEG + 0.4 : 0;
+    };
+    // Qué forma toma la boca con cada letra (español).
+    function visemaDe(ch) {
+        const c = (ch || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        if (!c || /[\s.,;:!?¡¿()"'«»\-]/.test(c)) return 'reposo';
+        if ('aeiou'.includes(c)) return c;
+        if (c === 'y') return 'i';
+        if ('mbp'.includes(c)) return 'mbp';
+        if ('fv'.includes(c)) return 'fv';
+        if ('lntdr'.includes(c)) return 'l';
+        if ('szcx'.includes(c)) return 'i';
+        return 'e';
+    }
+
     // Mano que dibuja (dibujos propios). La punta de la herramienta está en (8, 8) de un cuadro de 300 × 300 y la
     // herramienta va en diagonal hacia la mano.
     const PIELES = {clara: ['#f3c9a8', '#b77b57'], triguena: ['#d9a066', '#8a5a2b'], morena: ['#a86b3c', '#5f3517'], oscura: ['#6b4226', '#2e1a0e']};
@@ -384,8 +419,56 @@
             const banco = new Set();
             this.c.escenas.forEach(s => s.elementos.forEach(el => { if (el.tipo === 'icono' && esBanco(el.icono)) banco.add(el.icono); }));
             await Promise.all([...banco].map(k => this.banco(k)));
+            const pers = new Set(), bocas = new Set(), voces = new Set();
+            this.c.escenas.forEach(s => s.elementos.forEach(el => {
+                if (el.tipo !== 'personaje' || !PERSONAJES[el.personaje]) return;
+                pers.add(el.personaje); bocas.add(el.boca === 'ilustrada' ? 'ilustrada' : 'caricatura');
+                if (s.voz && el.voz_escena !== false) voces.add(s.voz);
+            }));
+            await Promise.all([...pers].map(k => this.cargarImg('p:' + k, urlPersonaje(k))).concat(
+                [...bocas].flatMap(e => VISEMAS.map(v => this.cargarImg('b:' + e + ':' + v, urlBoca(e, v)))),
+                [...voces].map(id => this.envolvente(id))));
             await this.mano();
             this.armarLinea();
+        }
+
+        cargarImg(clave, url) {
+            this.extras = this.extras || {};
+            if (clave in this.extras) return Promise.resolve(this.extras[clave]);
+            return new Promise(res => {
+                const img = new Image();
+                img.onload = () => { this.extras[clave] = img; res(img); };
+                img.onerror = () => { this.extras[clave] = null; res(null); };
+                img.src = url;
+            });
+        }
+
+        // Volumen de la voz cada 25 ms (0..1): con él la boca se abre cuando suena y se cierra en los silencios.
+        async envolvente(id) {
+            this.envolventes = this.envolventes || {};
+            if (id in this.envolventes || !this.op.urlAudio) return;
+            this.envolventes[id] = null;
+            const Ctx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+            if (!Ctx || !window.fetch) return;
+            try {
+                const r = await fetch(this.op.urlAudio(id), {credentials: 'same-origin'});
+                if (!r.ok) return;
+                const buf = await r.arrayBuffer();
+                const audio = await new Promise((ok, mal) => {
+                    const p = new Ctx(1, 44100, 44100).decodeAudioData(buf, ok, mal);
+                    if (p && p.then) p.then(ok, mal);
+                });
+                const d = audio.getChannelData(0), paso = Math.max(1, Math.round(audio.sampleRate * 0.025));
+                const env = new Float32Array(Math.ceil(d.length / paso));
+                for (let k = 0; k < env.length; k++) {
+                    let suma = 0, n = 0;
+                    for (let j = k * paso; j < Math.min(d.length, (k + 1) * paso); j++) { suma += d[j] * d[j]; n++; }
+                    env[k] = Math.sqrt(suma / Math.max(1, n));
+                }
+                const orden = Array.from(env).sort((a, b) => a - b), tope = orden[Math.floor(orden.length * 0.95)] || 1;
+                for (let k = 0; k < env.length; k++) env[k] = Math.min(1, env[k] / (tope || 1));
+                this.envolventes[id] = {env, dur: audio.duration};
+            } catch (e) { /* sin voz analizada: la boca sigue el texto */ }
         }
 
         imagen(id) {
@@ -523,8 +606,10 @@
                     const dur = efecto === 'ninguno' ? 0 : (en.dur || 1.5);
                     const comienzo = (en.junto ? prevIni : fin) + (en.retraso || 0);
                     prevIni = comienzo;
-                    fin = Math.max(fin, comienzo + dur);
-                    return {ini: comienzo, fin: comienzo + dur};
+                    const habla = el.tipo === 'personaje' && !(s.voz && el.voz_escena !== false) ? duracionHabla(el) : 0;
+                    fin = Math.max(fin, comienzo + dur + habla);
+                    return habla ? {ini: comienzo, fin: comienzo + dur, h0: comienzo + dur, h1: comienzo + dur + habla}
+                        : {ini: comienzo, fin: comienzo + dur};
                 });
                 const voz = s.voz ? (this.op.duracionAudio[s.voz] || 0) : 0;
                 const finEscena = Math.max(fin + (s.espera != null ? s.espera : 2), anim + voz + 0.3);
@@ -708,6 +793,7 @@
             ctx = ctx || this.ctx; w = w || this.canvas.width; h = h || this.canvas.height;
             const s = this.c.escenas[i];
             if (!s) return;
+            this.tActual = null;            // quieto: los personajes no hablan
             ctx.save();
             ctx.setTransform(1, 0, 0, 1, 0, 0);
             const k = w / ANCHO;
@@ -869,7 +955,8 @@
         // Dibuja un elemento con su avance p (0..1) según su efecto de entrada.
         dibujarElemento(ctx, s, el, p, op) {
             if (p <= 0) return;
-            const efecto = this.efecto(el);
+            let efecto = this.efecto(el);
+            if (el.tipo === 'personaje' && ['dibujar', 'trazo', 'contorno', 'maquina'].includes(efecto)) efecto = 'revelar';
             ctx.save();
             ctx.translate(el.x + el.w / 2, el.y + el.h / 2);
             ctx.rotate((el.giro || 0) * Math.PI / 180);
@@ -950,6 +1037,7 @@
             if (el.tipo === 'texto') return this.pintarTexto(ctx, s, el, p);
             if (el.tipo === 'imagen') return this.pintarImagen(ctx, el, p);
             if (el.tipo === 'icono') return this.pintarIcono(ctx, s, el, p);
+            if (el.tipo === 'personaje') return this.pintarPersonaje(ctx, s, el);
             return this.pintarForma(ctx, s, el, p);
         }
 
@@ -1211,6 +1299,98 @@
             return q >= 1 ? null : punta;
         }
 
+        // Qué dice el personaje en el momento t: la boca (visema) y cuánto del texto ya dijo (para el globo).
+        hablaEn(s, el, t) {
+            const quieto = {v: el.gesto === 'sonrisa' ? 'sonrisa' : 'reposo', dicho: null};
+            if (t == null) return quieto;
+            const paso = this.pasos.find(q => q.tipo === 'escena' && this.c.escenas[q.i] === s);
+            const j = s.elementos.indexOf(el), tm = paso && paso.tiempos[j];
+            if (!tm || t < tm.fin) return quieto;
+            const texto = (el.habla || '').trim();
+            if (tm.h0 != null) {                       // sin voz grabada: sigue el texto, letra por letra
+                if (t >= tm.h1) return Object.assign(quieto, {dicho: texto.length ? 1 : null});
+                const k = Math.floor((t - tm.h0) * LETRAS_POR_SEG);
+                if (k >= texto.length) return Object.assign(quieto, {dicho: 1});
+                return {v: visemaDe(texto[k]), dicho: k / Math.max(1, texto.length)};
+            }
+            const e = s.voz && (this.envolventes || {})[s.voz];
+            const voz = s.voz ? (this.op.duracionAudio[s.voz] || (e && e.dur) || 0) : 0;
+            const u = t - paso.anim;
+            if (!voz || u < 0 || u > voz) return Object.assign(quieto, {dicho: voz && u > voz && texto ? 1 : null});
+            const q = u / voz, dicho = texto ? q : null;
+            let nivel = 0.6;
+            if (e) { const i = Math.min(e.env.length - 1, Math.floor(u / 0.025)); nivel = (e.env[i] + e.env[Math.max(0, i - 1)]) / 2; }
+            if (nivel < 0.12) return {v: 'reposo', dicho};
+            if (texto) {
+                const v = visemaDe(texto[Math.min(texto.length - 1, Math.floor(q * texto.length))]);
+                if (v !== 'reposo') return {v, dicho};
+            }
+            // Solo con el volumen: más fuerte, más abierta (cambia cada ~90 ms para que no se vea fija).
+            const turno = Math.floor(u / 0.09) % 3;
+            return {v: nivel > 0.7 ? ['a', 'o', 'a'][turno] : nivel > 0.4 ? ['e', 'o', 'a'][turno] : ['e', 'l', 'mbp'][turno], dicho};
+        }
+
+        bocaImg(el, v) {
+            const estilo = el.boca === 'ilustrada' ? 'ilustrada' : 'caricatura', img = (this.extras || {})['b:' + estilo + ':' + v];
+            const tono = el.labios || (PERSONAJES[el.personaje] || {}).l || 'claro';
+            if (!img || !TONOS_LABIOS[tono]) return img;
+            const clave = estilo + v + tono;
+            this.tintes = this.tintes || {};
+            if (!this.tintes[clave]) {             // labios más oscuros: se multiplica por el tono (funciona en todo navegador)
+                const cv = document.createElement('canvas'); cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+                const x = cv.getContext('2d');
+                x.drawImage(img, 0, 0); x.globalCompositeOperation = 'multiply'; x.fillStyle = TONOS_LABIOS[tono];
+                x.fillRect(0, 0, cv.width, cv.height); x.globalCompositeOperation = 'destination-in'; x.drawImage(img, 0, 0);
+                this.tintes[clave] = cv;
+            }
+            return this.tintes[clave];
+        }
+
+        pintarPersonaje(ctx, s, el) {
+            const img = (this.extras || {})['p:' + el.personaje], lado = Math.min(el.w, el.h);
+            const ox = (el.w - lado) / 2, oy = el.h - lado;           // abajo y centrado en su cuadro
+            if (!img) { ctx.fillStyle = 'rgba(148,163,184,0.25)'; ctx.fillRect(0, 0, el.w, el.h); return null; }
+            ctx.drawImage(img, ox, oy, lado, lado);
+            const def = (PERSONAJES[el.personaje] || {}).b || [0.5, 0.4, 0.09];
+            const bx = el.bx == null ? def[0] : el.bx, by = el.by == null ? def[1] : el.by, bw = el.bw == null ? def[2] : el.bw;
+            const dice = this.hablaEn(s, el, this.tActual);
+            const boca = this.bocaImg(el, dice.v) || this.bocaImg(el, 'reposo');
+            if (boca) {
+                const w = bw * lado, h = w * (boca.height || boca.naturalHeight) / (boca.width || boca.naturalWidth);
+                ctx.drawImage(boca, ox + bx * lado - w / 2, oy + by * lado - h / 2, w, h);
+            }
+            if (el.globo && dice.dicho != null && (el.habla || '').trim()) this.pintarGlobo(ctx, s, el, dice.dicho, ox, oy, lado);
+            return null;
+        }
+
+        // Globo de diálogo junto a la cabeza; el texto aparece a medida que lo dice.
+        pintarGlobo(ctx, s, el, dicho, ox, oy, lado) {
+            const texto = el.habla.trim(), tam = Math.max(22, Math.min(40, lado * 0.075));
+            ctx.save();
+            ctx.font = `600 ${tam}px ${familia(el.fuente, this.c.tema.fuente)}`;
+            const ancho = Math.max(260, Math.min(620, lado * 1.25)), lineas = partirLineas(ctx, texto, ancho - tam * 1.4);
+            const alto = lineas.length * tam * 1.25 + tam * 1.1;
+            const izquierda = el.x + el.w * 0.6 + ancho > ANCHO && el.x - ancho * 0.4 > 0;
+            const gx = izquierda ? ox + lado * 0.4 - ancho : ox + lado * 0.6, gy = oy + lado * 0.1 - alto;
+            const tx = ox + lado * 0.5 + (izquierda ? -lado * 0.06 : lado * 0.06), ty = oy + lado * 0.18;
+            ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#1f2937'; ctx.lineWidth = Math.max(2, tam * 0.1); ctx.lineJoin = 'round';
+            ctx.beginPath();
+            const r = tam * 0.6;
+            ctx.moveTo(gx + r, gy); ctx.arcTo(gx + ancho, gy, gx + ancho, gy + alto, r); ctx.arcTo(gx + ancho, gy + alto, gx, gy + alto, r);
+            const cola = izquierda ? gx + ancho - r * 2.2 : gx + r * 2.2;
+            ctx.lineTo(cola + (izquierda ? 0 : tam * 0.9), gy + alto); ctx.lineTo(tx, ty); ctx.lineTo(cola - (izquierda ? tam * 0.9 : 0), gy + alto);
+            ctx.arcTo(gx, gy + alto, gx, gy, r); ctx.arcTo(gx, gy, gx + ancho, gy, r); ctx.closePath();
+            ctx.fill(); ctx.stroke();
+            let quedan = Math.ceil(dicho * texto.length);
+            ctx.fillStyle = '#1f2937'; ctx.textBaseline = 'top';
+            lineas.forEach((ln, n) => {
+                if (quedan <= 0) return;
+                ctx.fillText(ln.slice(0, quedan), gx + tam * 0.7, gy + tam * 0.55 + n * tam * 1.25);
+                quedan -= ln.length + 1;
+            });
+            ctx.restore();
+        }
+
         pintarImagen(ctx, el, p, contorno) {
             const img = this.imagenes[el.imagen];
             if (!img) {
@@ -1285,5 +1465,8 @@
     MotorPresentacion.MANOS_IMAGEN = MANOS_IMAGEN;
     MotorPresentacion.urlMano = urlMano;
     MotorPresentacion.urlBanco = urlBanco;
+    MotorPresentacion.PERSONAJES = PERSONAJES;
+    MotorPresentacion.urlPersonaje = urlPersonaje;
+    MotorPresentacion.duracionHabla = duracionHabla;
     window.MotorPresentacion = MotorPresentacion;
 })();

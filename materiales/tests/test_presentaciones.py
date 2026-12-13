@@ -123,6 +123,41 @@ class Limpiar(SimpleTestCase):
             self.assertTrue(P._ICONO.match(c), c)
             self.assertTrue((base / 'banco' / f'{c}.webp').exists(), c)
 
+    def test_personaje_que_habla(self):
+        base = {'tipo': 'personaje', 'x': 10, 'y': 10, 'w': 400, 'h': 400}
+        c = P.limpiar({'escenas': [{'elementos': [
+            dict(base, personaje='docente-mujer', habla='Hola <b>' + 'a' * 900, boca='ilustrada', gesto='sonrisa',
+                 labios='oscuro', globo=1, voz_escena=False, bx=2, by=0.4, bw='nada'),
+            dict(base, personaje='docente-mujer', boca='rara', gesto='enojo', labios='verde'),
+            dict(base, personaje='../../etc/passwd'),
+            dict(base)]}]})
+        els = c['escenas'][0]['elementos']
+        self.assertEqual(len(els), 2)                      # personaje desconocido o sin personaje: fuera
+        a, b = els
+        self.assertEqual((a['boca'], a['gesto'], a['labios'], a['globo'], a['voz_escena']), ('ilustrada', 'sonrisa', 'oscuro', True, False))
+        self.assertEqual(len(a['habla']), P.MAX_HABLA)
+        self.assertEqual((a['bx'], a['by']), (1, 0.4))
+        self.assertNotIn('bw', a)                          # inválido: se usa el del personaje
+        self.assertEqual((b['boca'], b['gesto'], b['labios'], b['globo'], b['voz_escena']), ('caricatura', 'reposo', '', False, True))
+        self.assertNotIn('bx', b)
+        # Cada personaje y cada boca tienen su imagen; la tabla de bocas del motor coincide con la del servidor.
+        import re
+        from pathlib import Path
+        raiz = Path(P.__file__).resolve().parent / 'static' / 'materiales' / 'presentaciones'
+        for k in P.PERSONAJES:
+            self.assertTrue((raiz / 'personajes' / f'personaje-{k}.webp').exists(), k)
+            self.assertIn(k, P.BOCA_PERSONAJE)
+        for estilo in P.BOCAS:
+            for v in P.VISEMAS:
+                self.assertTrue((raiz / 'bocas' / f'boca-{estilo}-{v}.webp').exists(), (estilo, v))
+        motor = (raiz / 'motor.js').read_text()
+        for k, (bx, by, bw) in P.BOCA_PERSONAJE.items():
+            self.assertRegex(motor, re.escape(f"'{k}': {{n: ") + r"[^}]*" + re.escape(f"b: [{bx}, {by}, {bw}]"))
+        # Para PowerPoint: el personaje con la boca quieta
+        from PIL import Image
+        datos = P.imagen_personaje(a)
+        self.assertEqual(Image.open(io.BytesIO(datos)).mode, 'RGBA')
+
     def test_plantillas_de_los_tres_estilos(self):
         for estilo in P.ESTILOS:
             for nombre in P.PLANTILLAS:
@@ -297,6 +332,7 @@ class MisPresentaciones(TestCase):
         c = dict(p.contenido)
         c['escenas'][0]['elementos'].append({'tipo': 'imagen', 'imagen': img.pk, 'x': 100, 'y': 100, 'w': 400, 'h': 300})
         c['escenas'][0]['notas'] = 'Saludar al curso'
+        c['escenas'][0]['elementos'].append({'tipo': 'personaje', 'personaje': 'robot', 'habla': 'Hola', 'x': 900, 'y': 100, 'w': 300, 'h': 400})
         self.guardar(p, c)
         p.refresh_from_db()
         s1 = p.contenido['escenas'][1]
@@ -311,7 +347,7 @@ class MisPresentaciones(TestCase):
         self.assertIn('Las plantas', textos)
         self.assertEqual(prs.slides[0].notes_slide.notes_text_frame.text, 'Saludar al curso')
         fotos = [sh for sl in prs.slides for sh in sl.shapes if sh.shape_type == 13]
-        self.assertEqual(len(fotos), 2)                              # la imagen y el ícono dibujado
+        self.assertEqual(len(fotos), 3)                              # la imagen, el personaje y el ícono dibujado
         # PDF: una página por escena dibujada en el navegador
         paginas = {f'pagina_{k}': SimpleUploadedFile(f'p{k}.png', png(160, 90), 'image/png') for k in range(3)}
         r = self.c.post(f'/materiales/presentaciones/{p.pk}/pdf/', paginas)

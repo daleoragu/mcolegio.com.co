@@ -79,7 +79,16 @@ MANOS_IMAGEN = (
 )
 FUENTES = ('Nunito', 'Caveat', 'Patrick Hand', 'Fredoka', 'Bebas Neue', 'Merriweather', 'Kalam', 'Indie Flower',
            'Gloria Hallelujah', 'Shadows Into Light', 'Amatic SC', 'Permanent Marker', 'Dancing Script', 'Schoolbell')
-TIPOS = ('texto', 'imagen', 'icono', 'forma')
+TIPOS = ('texto', 'imagen', 'icono', 'forma', 'personaje')
+# Personajes que hablan (dibujos en static/materiales/presentaciones/personajes/) y sus bocas.
+PERSONAJES = ('docente-mujer', 'docente-hombre', 'rectora', 'nina-preescolar', 'nino-preescolar', 'nina-primaria',
+              'nino-primaria', 'adolescente-mujer', 'adolescente-hombre', 'abuela', 'abuelo', 'campesino', 'medica',
+              'cientifica', 'deportista', 'buho-profesor', 'gata', 'perro', 'guacamaya', 'robot')
+BOCAS = ('caricatura', 'ilustrada')
+VISEMAS = ('reposo', 'mbp', 'a', 'e', 'i', 'o', 'u', 'fv', 'l', 'sonrisa')
+GESTOS = ('reposo', 'sonrisa')
+LABIOS = ('', 'claro', 'medio', 'oscuro')
+MAX_HABLA = 600
 FORMAS = ('rect', 'redondeado', 'elipse', 'flecha', 'linea', 'estrella', 'triangulo', 'globo')
 EFECTOS = ('dibujar', 'trazo', 'contorno', 'mano', 'revelar', 'maquina', 'aparecer', 'deslizar', 'crecer', 'girar', 'ninguno')
 DESDE = ('abajo', 'izquierda', 'derecha', 'arriba')
@@ -177,6 +186,18 @@ def _limpiar_elemento(e, k):
             return None
         el.update({'icono': icono, 'color': _color(e.get('color')), 'grosor': _num(e.get('grosor'), 0.5, 20, 3),
                    'relleno': _color(e.get('relleno')), 'pintado': _opcion(e.get('pintado'), PINTADOS, 'liso')})
+    elif tipo == 'personaje':
+        if e.get('personaje') not in PERSONAJES:
+            return None
+        el.update({'personaje': e['personaje'], 'boca': _opcion(e.get('boca'), BOCAS, 'caricatura'),
+                   'habla': _texto(e.get('habla'), MAX_HABLA), 'gesto': _opcion(e.get('gesto'), GESTOS, 'reposo'),
+                   'labios': _opcion(e.get('labios'), LABIOS, ''), 'globo': bool(e.get('globo')),
+                   'voz_escena': e.get('voz_escena') is not False})
+        for k, minimo, maximo in (('bx', 0, 1), ('by', 0, 1), ('bw', 0.02, 0.6)):
+            if e.get(k) is not None:                  # sin valor: la ubicación de la boca que trae el personaje
+                n = _num(e.get(k), minimo, maximo, None)
+                if n is not None:
+                    el[k] = n
     else:
         el.update({'forma': _opcion(e.get('forma'), FORMAS, 'rect'), 'color': _color(e.get('color')),
                    'relleno': _color(e.get('relleno')), 'grosor': _num(e.get('grosor'), 0, 40, 4),
@@ -369,6 +390,41 @@ def _rgb(color, defecto='#1f2937'):
     return RGBColor(int(c[1:3], 16), int(c[3:5], 16), int(c[5:7], 16))
 
 
+# Dónde va la boca de cada personaje [x, y, ancho] (igual que en motor.js).
+BOCA_PERSONAJE = {
+    'docente-mujer': (0.5, 0.385, 0.108), 'docente-hombre': (0.5, 0.317, 0.095), 'rectora': (0.5, 0.36, 0.108),
+    'nina-preescolar': (0.5, 0.38, 0.121), 'nino-preescolar': (0.5, 0.425, 0.121), 'nina-primaria': (0.5, 0.43, 0.121),
+    'nino-primaria': (0.5, 0.39, 0.108), 'adolescente-mujer': (0.5, 0.37, 0.108), 'adolescente-hombre': (0.5, 0.365, 0.108),
+    'abuela': (0.5, 0.335, 0.121), 'abuelo': (0.5, 0.385, 0.108), 'campesino': (0.5, 0.325, 0.108),
+    'medica': (0.5, 0.325, 0.095), 'cientifica': (0.5, 0.45, 0.108), 'deportista': (0.5, 0.29, 0.108),
+    'buho-profesor': (0.5, 0.4, 0.135), 'gata': (0.5, 0.515, 0.162), 'perro': (0.5, 0.36, 0.162),
+    'guacamaya': (0.5, 0.51, 0.135), 'robot': (0.5, 0.43, 0.135),
+}
+
+
+def imagen_personaje(el):
+    """PNG del personaje con la boca quieta (para PowerPoint, donde no se anima)."""
+    from django.contrib.staticfiles import finders
+    from PIL import Image
+    ruta = finders.find(f"materiales/presentaciones/personajes/personaje-{el['personaje']}.webp")
+    boca = finders.find(f"materiales/presentaciones/bocas/boca-{el.get('boca') or 'caricatura'}-{el.get('gesto') or 'reposo'}.webp")
+    if not ruta:
+        return None
+    with Image.open(ruta) as im:
+        lienzo = im.convert('RGBA')
+    if boca:
+        bx, by, bw = BOCA_PERSONAJE.get(el['personaje'], (0.5, 0.4, 0.09))
+        bx, by, bw = el.get('bx', bx), el.get('by', by), el.get('bw', bw)
+        with Image.open(boca) as b:
+            b = b.convert('RGBA')
+            ancho = max(2, round(bw * lienzo.width))
+            b = b.resize((ancho, max(2, round(ancho * b.height / b.width))))
+            lienzo.alpha_composite(b, (max(0, round(bx * lienzo.width - b.width / 2)), max(0, round(by * lienzo.height - b.height / 2))))
+    salida = io.BytesIO()
+    lienzo.save(salida, 'PNG')
+    return salida.getvalue()
+
+
 def a_pptx(presentacion, leer_imagen, pngs=None):
     """El PowerPoint: una diapositiva por escena, con los textos y formas editables, las imágenes y los íconos
     (que llegan ya dibujados en PNG desde el navegador) y las notas del presentador.
@@ -439,6 +495,13 @@ def a_pptx(presentacion, leer_imagen, pngs=None):
                 datos = pngs.get(f"{esc['id']}/{el['id']}")
                 if datos:
                     forma = slide.shapes.add_picture(io.BytesIO(datos), x, y, w, h)
+            elif el['tipo'] == 'personaje':
+                datos = imagen_personaje(el)
+                if datos:
+                    lado = min(el['w'], el['h'])
+                    forma = slide.shapes.add_picture(io.BytesIO(datos), Emu(int((el['x'] + (el['w'] - lado) / 2) * px)),
+                                                     Emu(int((el['y'] + el['h'] - lado) * px)),
+                                                     Emu(int(lado * px)), Emu(int(lado * px)))
             elif el['forma'] == 'linea':
                 forma = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, x, Emu(int((el['y'] + el['h'] / 2) * px)),
                                                    Emu(int((el['x'] + el['w']) * px)),

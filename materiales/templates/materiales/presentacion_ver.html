@@ -104,7 +104,7 @@
   const datos = JSON.parse(document.getElementById('datos').textContent);
   const base = datos.base, c = datos.contenido;
   const canvas = document.getElementById('lienzo');
-  const motor = new MotorPresentacion(canvas, c, {urlImagen: id => base + 'img/' + id + '/', duracionAudio: datos.audios || {}});
+  const motor = new MotorPresentacion(canvas, c, {urlImagen: id => base + 'img/' + id + '/', urlAudio: id => base + 'audio/' + id + '/', duracionAudio: datos.audios || {}});
   const $ = id => document.getElementById(id);
   const parametros = new URLSearchParams(location.search);
 
