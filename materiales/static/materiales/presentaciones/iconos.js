@@ -147,4 +147,14 @@
         pensando: {t: 'Pensando', g: 'Emociones', d: [c(50, 50, 40), 'M30 40 L42 40', 'M58 38 L70 40', 'M38 66 L62 62', c(82, 14, 3), c(90, 6, 2)]},
         pulgar: {t: 'Bien hecho', g: 'Emociones', d: ['M14 46 L30 46 L30 88 L14 88 Z', 'M30 50 L46 46 L56 12 C64 12 68 20 66 30 L62 44 L82 44 C90 44 90 56 84 57 C90 59 90 69 82 69 C88 71 86 81 80 81 C84 85 80 91 74 91 L30 86']},
     };
+
+    // Banco de dibujos ilustrados (imágenes de tinta, static/materiales/presentaciones/banco/<clave>.webp). Se pintan
+    // del color que se elija y la mano los repasa fila por fila, solo por donde hay tinta.
+    window.BANCO_PRESENTACION = {
+        'banco-mat-regla': {t: 'Regla', g: 'Matemáticas'}, 'banco-mat-escuadra': {t: 'Escuadra', g: 'Matemáticas'},
+        'banco-mat-compas': {t: 'Compás', g: 'Matemáticas'}, 'banco-mat-transportador': {t: 'Transportador', g: 'Matemáticas'},
+        'banco-mat-calculadora': {t: 'Calculadora', g: 'Matemáticas'}, 'banco-mat-abaco': {t: 'Ábaco', g: 'Matemáticas'},
+        'banco-mat-fracciones': {t: 'Fracciones (pizza)', g: 'Matemáticas'}, 'banco-mat-cubo': {t: 'Cubo', g: 'Matemáticas'},
+        'banco-mat-piramide': {t: 'Pirámide', g: 'Matemáticas'}, 'banco-mat-grafica': {t: 'Gráfica que sube', g: 'Matemáticas'},
+    };
 })();

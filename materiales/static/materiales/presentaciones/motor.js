@@ -103,6 +103,8 @@
     const MANOS_IMAGEN = {'animada-clara-marcador': [61, 79], 'animada-morena-marcador': [66, 90], 'animada-oscura-marcador': [68, 95], 'animada-triguena-marcador': [57, 77], 'color-amarillo-marcador': [47, 93], 'color-arcoiris-marcador': [66, 115], 'color-azul-marcador': [62, 88], 'color-morado-marcador': [68, 121], 'color-rosado-marcador': [65, 85], 'color-verde-marcador': [55, 106], 'gatico-gris-marcador': [81, 86], 'gatico-naranja-marcador': [68, 73], 'perrito-cafe-marcador': [53, 51], 'perrito-manchas-marcador': [63, 52], 'realista-clara-lapicero': [76, 97], 'realista-clara-marcador': [76, 82], 'realista-morena-lapicero': [54, 85], 'realista-morena-marcador': [72, 91], 'realista-oscura-lapicero': [79, 123], 'realista-oscura-marcador': [52, 69], 'realista-triguena-lapicero': [87, 123], 'realista-triguena-marcador': [81, 90]};
     const BASE = ((document.currentScript && document.currentScript.src) || '').replace(/[^/]*$/, '');
     const urlMano = clave => BASE + 'manos/mano-' + clave + '.webp';
+    const urlBanco = clave => BASE + 'banco/' + clave + '.webp';
+    const esBanco = clave => typeof clave === 'string' && clave.startsWith('banco-');
 
     // Mano que dibuja (dibujos propios). La punta de la herramienta está en (8, 8) de un cuadro de 300 × 300 y la
     // herramienta va en diagonal hacia la mano.
@@ -257,7 +259,7 @@
             this.canvas = canvas;
             this.ctx = canvas ? canvas.getContext('2d') : null;
             this.op = Object.assign({urlImagen: id => '', duracionAudio: {}, mostrarMano: true}, opciones || {});
-            this.imagenes = {}; this.bocetos = {}; this.manos = {};
+            this.imagenes = {}; this.bocetos = {}; this.manos = {}; this.bancoImg = {}; this.tintes = {};
             this.poner(contenido);
         }
 
@@ -282,6 +284,9 @@
             const ids = new Set();
             this.c.escenas.forEach(s => s.elementos.forEach(el => { if (el.tipo === 'imagen' && el.imagen) ids.add(el.imagen); }));
             await Promise.all([...ids].map(id => this.imagen(id)));
+            const banco = new Set();
+            this.c.escenas.forEach(s => s.elementos.forEach(el => { if (el.tipo === 'icono' && esBanco(el.icono)) banco.add(el.icono); }));
+            await Promise.all([...banco].map(k => this.banco(k)));
             await this.mano();
             this.armarLinea();
         }
@@ -294,6 +299,69 @@
                 img.onerror = () => res(null);
                 img.src = this.op.urlImagen(id);
             });
+        }
+
+        // Un dibujo del banco: la imagen y, por cada fila, desde dónde hasta dónde hay tinta (para que la mano no
+        // pase por el vacío).
+        banco(clave) {
+            if (this.bancoImg[clave]) return Promise.resolve(this.bancoImg[clave]);
+            return new Promise(res => {
+                const img = new Image();
+                img.onload = () => {
+                    const n = 128, cv = document.createElement('canvas'); cv.width = cv.height = n;
+                    const x = cv.getContext('2d', {willReadFrequently: true}); x.drawImage(img, 0, 0, n, n);
+                    let a = null; try { a = x.getImageData(0, 0, n, n).data; } catch (e) { /* sin datos: barrido completo */ }
+                    const filas = [], FILAS = 12, alto = n / FILAS;
+                    for (let f = 0; f < FILAS; f++) {
+                        let x0 = n, x1 = -1;
+                        if (a) for (let yy = Math.floor(f * alto); yy < Math.floor((f + 1) * alto); yy++)
+                            for (let xx = 0; xx < n; xx++) if (a[4 * (yy * n + xx) + 3] > 40) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; }
+                        if (!a) { x0 = 0; x1 = n - 1; }
+                        if (x1 >= x0) filas.push({y0: f / FILAS, y1: (f + 1) / FILAS, x0: Math.max(0, x0 - 2) / n, x1: Math.min(n, x1 + 3) / n});
+                    }
+                    this.bancoImg[clave] = {img, filas};
+                    res(this.bancoImg[clave]);
+                    if (this.op.alCargar) this.op.alCargar();
+                };
+                img.onerror = () => res(null);
+                img.src = urlBanco(clave);
+            });
+        }
+
+        tinte(clave, color) {
+            const k = clave + color;
+            if (this.tintes[k]) return this.tintes[k];
+            const b = this.bancoImg[clave], cv = document.createElement('canvas');
+            cv.width = b.img.naturalWidth; cv.height = b.img.naturalHeight;
+            const x = cv.getContext('2d');
+            x.fillStyle = color; x.fillRect(0, 0, cv.width, cv.height);
+            x.globalCompositeOperation = 'destination-in'; x.drawImage(b.img, 0, 0);
+            return (this.tintes[k] = cv);
+        }
+
+        pintarBanco(ctx, s, el, p) {
+            const b = this.bancoImg[el.icono];
+            if (!b) { this.banco(el.icono); return null; }
+            const k = Math.min(el.w, el.h), dx = (el.w - k) / 2, dy = (el.h - k) / 2;
+            const cv = this.tinte(el.icono, el.color || this.colorTexto(s));
+            if (p >= 1) { ctx.drawImage(cv, dx, dy, k, k); return null; }
+            // La mano repasa la tinta fila por fila, de ida y vuelta.
+            const largos = b.filas.map(f => f.x1 - f.x0), total = largos.reduce((m, v) => m + v, 0) || 1;
+            let falta = lim(p / 0.95, 0, 1) * total, punta = null;
+            ctx.save();
+            ctx.beginPath();
+            b.filas.forEach((f, i) => {
+                if (falta <= 0) return;
+                const parte = Math.min(1, falta / largos[i]), ida = i % 2 === 0;
+                const xa = ida ? f.x0 : f.x1 - (f.x1 - f.x0) * parte, ancho = (f.x1 - f.x0) * parte;
+                ctx.rect(dx + xa * k, dy + f.y0 * k - 1, ancho * k, (f.y1 - f.y0) * k + 2);
+                punta = [dx + (ida ? f.x0 + ancho : f.x1 - ancho) * k, dy + (f.y0 + f.y1) / 2 * k];
+                falta -= largos[i];
+            });
+            ctx.clip();
+            ctx.drawImage(cv, dx, dy, k, k);
+            ctx.restore();
+            return punta;
         }
 
         claveMano() {
@@ -717,6 +785,7 @@
         }
 
         pintarIcono(ctx, s, el, p) {
+            if (esBanco(el.icono)) return this.pintarBanco(ctx, s, el, p);
             const ic = (window.ICONOS_PRESENTACION || {})[el.icono];
             if (!ic) return null;
             const k = Math.min(el.w, el.h) / 100, dx = (el.w - 100 * k) / 2, dy = (el.h - 100 * k) / 2;
@@ -871,5 +940,6 @@
     MotorPresentacion.svgMano = svgMano;
     MotorPresentacion.MANOS_IMAGEN = MANOS_IMAGEN;
     MotorPresentacion.urlMano = urlMano;
+    MotorPresentacion.urlBanco = urlBanco;
     window.MotorPresentacion = MotorPresentacion;
 })();

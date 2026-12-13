@@ -75,6 +75,13 @@ class Limpiar(SimpleTestCase):
         import os
         from django.conf import settings
         carpeta = os.path.join(settings.BASE_DIR, 'materiales', 'static', 'materiales', 'presentaciones', 'manos')
+        import re
+        banco = os.path.join(carpeta, '..', 'banco')
+        claves = re.findall(r"'(banco-[a-z]+-[a-z0-9-]+)'", open(os.path.join(carpeta, '..', 'iconos.js'), encoding='utf-8').read())
+        self.assertGreaterEqual(len(claves), 10)
+        for clave in claves:                   # cada dibujo ilustrado tiene su imagen
+            self.assertTrue(os.path.exists(os.path.join(banco, clave + '.webp')), clave)
+            self.assertEqual(P.limpiar({'escenas': [{'elementos': [{'tipo': 'icono', 'icono': clave}]}]})['escenas'][0]['elementos'][0]['icono'], clave)
         for clave in P.MANOS_IMAGEN:           # cada mano del menú tiene su imagen
             self.assertTrue(os.path.exists(os.path.join(carpeta, f'mano-{clave}.webp')), clave)
         solo = P.limpiar({'escenas': [{'elementos': [dict(base, entrada={'efecto': 'trazo'})]}]})

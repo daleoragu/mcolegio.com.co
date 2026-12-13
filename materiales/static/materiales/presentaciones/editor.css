@@ -83,3 +83,4 @@ body.pe-pantalla-completa .pe-marco{padding:6px}
 body.pe-pantalla-completa .pe-escenario{width:min(100%,calc((100vh - 340px) * 16 / 9));margin:0 auto}
 @media (max-width:1100px){.pe-cuerpo{grid-template-columns:120px minmax(0,1fr)}.pe-panel{grid-column:1/-1;position:static;max-height:none}}
 @media (max-width:700px){.pe-cuerpo{grid-template-columns:1fr}.pe-escenas{position:static;max-height:none}.pe-lista{flex-direction:row;overflow-x:auto}.pe-lista li{min-width:120px}.pe-oculto-movil,.pe-herramientas .btn span,.pe-ayuda{display:none}}
+.pe-ilustrados img{width:46px;height:46px;object-fit:contain;display:block;margin:0 auto 2px}

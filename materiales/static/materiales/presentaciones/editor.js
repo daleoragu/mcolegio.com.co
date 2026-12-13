@@ -17,7 +17,8 @@
     let version = parseInt(raiz.dataset.version, 10) || 0;
     let actual = 0, sel = null, escribiendo = null, modoMapa = false, viendo = false;
     const canvas = $('#pe-canvas'), capa = $('#pe-capa'), escenario = $('#pe-escenario');
-    const motor = new MotorPresentacion(canvas, c, {urlImagen, duracionAudio: duraciones});
+    const motor = new MotorPresentacion(canvas, c, {urlImagen, duracionAudio: duraciones, alCargar: () => { dibujar(); miniaturasLuego(); }});
+    const dibujoInfo = k => (window.ICONOS_PRESENTACION || {})[k] || (window.BANCO_PRESENTACION || {})[k];
 
     const escena = () => c.escenas[actual];
     const elemento = () => (escena() && sel) ? escena().elementos.find(e => e.id === sel) : null;
@@ -294,10 +295,19 @@
             if (f && !nombre.includes(f) && !k.includes(f)) return;
             (grupos[v.g] = grupos[v.g] || []).push([k, v]);
         });
-        $('#pe-iconos').innerHTML = Object.entries(grupos).map(([g, items]) =>
+        const ilustrados = {};
+        Object.entries(window.BANCO_PRESENTACION || {}).forEach(([k, v]) => {
+            const nombre = v.t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+            if (f && !nombre.includes(f) && !k.includes(f)) return;
+            (ilustrados[v.g] = ilustrados[v.g] || []).push([k, v]);
+        });
+        $('#pe-iconos').innerHTML = Object.entries(ilustrados).map(([g, items]) =>
+            `<div class="pe-iconos-grupo"><i class="fas fa-star text-warning me-1"></i>Ilustrados · ${esc(g)}</div><div class="pe-iconos-rejilla pe-ilustrados">` + items.map(([k, v]) =>
+                `<button type="button" data-icono="${k}"><img src="${MotorPresentacion.urlBanco(k)}" alt="" loading="lazy">${esc(v.t)}</button>`).join('') + '</div>').join('') +
+            Object.entries(grupos).map(([g, items]) =>
             `<div class="pe-iconos-grupo">${esc(g)}</div><div class="pe-iconos-rejilla">` + items.map(([k, v]) =>
                 `<button type="button" data-icono="${k}"><svg viewBox="0 0 100 100" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${v.d.map(d => `<path d="${d}"/>`).join('')}</svg>${esc(v.t)}</button>`).join('') +
-            '</div>').join('') || '<div class="pe-vacio">No hay dibujos con ese nombre.</div>';
+            '</div>').join('') || (Object.keys(ilustrados).length ? '' : '<div class="pe-vacio">No hay dibujos con ese nombre.</div>');
     }
     rejillaIconos('');
     $('#pe-buscar-icono').addEventListener('input', ev => rejillaIconos(ev.target.value));
@@ -507,8 +517,10 @@
                     `<div class="row g-2 mb-2"><div class="col-5"><input type="number" class="form-control form-control-sm" min="8" max="300" data-prop="tam" value="${el.tam}" title="Tamaño del texto"></div>` +
                     `<div class="col-7"><select class="form-select form-select-sm" data-prop="fuente"><option value="">La del estilo</option>${opciones(FUENTES.map(f => [f, f]), el.fuente)}</select></div></div>`;
             } else if (el.tipo === 'icono') {
-                const ic = (window.ICONOS_PRESENTACION || {})[el.icono];
-                h += `<div class="mb-2"><b>${esc(ic ? ic.t : el.icono)}</b> <button type="button" class="btn btn-sm btn-link" id="pe-cambiar-icono">Cambiar dibujo</button></div>` +
+                const ic = dibujoInfo(el.icono);
+                if (el.icono.startsWith('banco-')) h += `<div class="mb-2"><b>${esc(ic ? ic.t : el.icono)}</b> <button type="button" class="btn btn-sm btn-link" id="pe-cambiar-icono">Cambiar dibujo</button></div>` +
+                    `<label class="form-label small mb-1">Color de la tinta</label>${colorCampo('color', el.color, 'Del estilo')}`;
+                else h += `<div class="mb-2"><b>${esc(ic ? ic.t : el.icono)}</b> <button type="button" class="btn btn-sm btn-link" id="pe-cambiar-icono">Cambiar dibujo</button></div>` +
                     `<div class="row g-2 mb-2"><div class="col"><label class="form-label small mb-1">Color</label>${colorCampo('color', el.color, 'Del estilo')}</div>` +
                     `<div class="col"><label class="form-label small mb-1">Relleno</label>${colorCampo('relleno', el.relleno, 'Quitar')}</div></div>` +
                     `<label class="form-label small mb-1">Cómo se pinta el relleno</label><select class="form-select form-select-sm mb-2" data-prop="pintado">${opciones(PINTADOS, el.pintado || 'liso')}</select>` +
@@ -535,7 +547,7 @@
         if (els.length) {
             const nombres = {texto: 'Texto', imagen: 'Imagen', icono: 'Dibujo', forma: 'Forma'};
             h += '<hr class="my-2"><div class="small fw-semibold mb-1">Orden en que aparecen</div><ol class="small ps-3 mb-0">' +
-                els.map(e => `<li><a href="#" data-ir="${e.id}"${e.id === sel ? ' class="fw-bold"' : ''}>${esc(nombres[e.tipo])}${e.texto ? ': ' + esc(e.texto.slice(0, 28)) : (e.tipo === 'icono' ? ': ' + esc(((window.ICONOS_PRESENTACION || {})[e.icono] || {}).t || '') : '')}</a></li>`).join('') + '</ol>';
+                els.map(e => `<li><a href="#" data-ir="${e.id}"${e.id === sel ? ' class="fw-bold"' : ''}>${esc(nombres[e.tipo])}${e.texto ? ': ' + esc(e.texto.slice(0, 28)) : (e.tipo === 'icono' ? ': ' + esc((dibujoInfo(e.icono) || {}).t || '') : '')}</a></li>`).join('') + '</ol>';
         }
         caja.innerHTML = h;
     }
@@ -789,7 +801,7 @@
         s.espera = 0.6;
         const prueba = Object.assign({}, c, {estilo: c.estilo === 'pizarra' ? 'pizarra' : 'diapositivas', escenas: [Object.assign(s, {x: 0, y: 0, escala: 1, giro: 0})]});
         const m = new MotorPresentacion(canvas, prueba, {urlImagen, duracionAudio: duraciones});
-        m.imagenes = motor.imagenes; m.bocetos = motor.bocetos;
+        m.imagenes = motor.imagenes; m.bocetos = motor.bocetos; m.bancoImg = motor.bancoImg; m.tintes = motor.tintes;
         m.mano().then(() => {
             viendo = true;
             $$('.pe-sel', capa).forEach(n => n.remove());
@@ -895,7 +907,7 @@
         const prueba = Object.assign({}, c, {estilo: c.estilo === 'pizarra' ? 'pizarra' : 'diapositivas', pizarra_modo: 'paginas',
             escenas: [Object.assign(s, {x: 0, y: 0, escala: 1, giro: 0})]});
         const m = new MotorPresentacion(canvas, prueba, {urlImagen, duracionAudio: duraciones});
-        m.imagenes = motor.imagenes; m.bocetos = motor.bocetos; m.manos = motor.manos;
+        m.imagenes = motor.imagenes; m.bocetos = motor.bocetos; m.manos = motor.manos; m.bancoImg = motor.bancoImg; m.tintes = motor.tintes;
         return m;
     }
     function tiemposEscena() {
@@ -914,7 +926,7 @@
         if (!els.length) { caja.innerHTML = '<div class="pe-linea-vacia">La línea de tiempo aparece cuando la escena tenga elementos.</div>'; return; }
         const {filas, fin, total} = tiemposEscena();
         const marcas = Array.from({length: total + 1}, (_, k) => `<span style="left:${k / total * 100}%">${k}s</span>`).join('');
-        const nombre = e => e.texto ? esc(e.texto.split('\n')[0].slice(0, 22)) : (e.tipo === 'icono' ? esc(((window.ICONOS_PRESENTACION || {})[e.icono] || {}).t || 'Dibujo') : (e.tipo === 'imagen' ? 'Imagen' : 'Forma'));
+        const nombre = e => e.texto ? esc(e.texto.split('\n')[0].slice(0, 22)) : (e.tipo === 'icono' ? esc((dibujoInfo(e.icono) || {}).t || 'Dibujo') : (e.tipo === 'imagen' ? 'Imagen' : 'Forma'));
         caja.innerHTML = `<div class="pe-linea-cab"><b><i class="fas fa-clock me-1"></i>Línea de tiempo</b><span class="text-muted">La escena se anima en <b>${seg(fin)}</b>. Arrastre una barra para moverla; su borde derecho cambia cuánto dura.</span></div>` +
             `<div class="pe-linea-cuerpo"><div class="pe-linea-fila pe-linea-regla"><div class="pe-linea-nom"></div><div class="pe-linea-pista" data-regla="1">${marcas}</div></div>` +
             els.map((e, j) => {
