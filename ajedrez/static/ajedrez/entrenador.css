@@ -96,3 +96,29 @@ button.aj-act:hover{border-color:var(--etapa,#1d4ed8);background:#fff}
 .aj-paleta button { aspect-ratio: 1; border: 1px solid #ced4da; border-radius: .4rem; background: #fff; padding: 2px; display: flex; align-items: center; justify-content: center; }
 .aj-paleta button svg { width: 100%; height: 100%; }
 .aj-paleta button.activa { border-color: #6c5ce7; box-shadow: 0 0 0 2px #6c5ce7; background: #efecff; }
+
+/* Analizar jugadas */
+.aj-an-barra{position:relative;height:18px;border-radius:9px;background:#f8fafc;border:1px solid #cbd5e1;overflow:hidden;margin-bottom:8px}
+.aj-an-barra .neg{position:absolute;left:0;top:0;bottom:0;width:50%;background:#1f2937;transition:width .4s}
+.aj-an-barra span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:#fff;mix-blend-mode:difference}
+.aj-an-clase{display:inline-block;color:#fff;border-radius:999px;padding:0 .55rem;font-size:.78rem;font-weight:700;margin-left:.3rem}
+.aj-an-jugadas{max-height:220px;overflow-y:auto}
+.aj-an-jugadas button i{font-style:normal;font-weight:800;margin-left:2px;font-size:.8em}
+.aj-an-jugadas button.c-imprecision{background:#fef9c3}
+.aj-an-jugadas button.c-error{background:#ffedd5}
+.aj-an-jugadas button.c-grave{background:#fee2e2}
+.aj-an-tabla{font-size:.82rem;text-align:center}
+.aj-an-tabla th:first-child{text-align:left}
+
+/* Pantalla completa */
+.aj.completa{position:fixed;inset:0;z-index:1085;background:#f4f6fb;overflow:auto;padding:10px 18px 18px;margin:0;max-width:none}
+.aj.completa .aj-cabeza{display:none}
+.aj:not(.completa) #aj-completa span{display:none}
+.aj:not(.completa) #aj-completa i{margin:0!important}
+.aj.completa .aj-pestanas{margin-bottom:8px}
+.aj.completa .aj-cuerpo{grid-template-columns:minmax(0,min(calc(100vh - 140px),62vw)) minmax(300px,1fr)}
+.aj.completa .aj-tablero-caja{top:0}
+.aj.completa .aj-lado{max-height:calc(100vh - 80px);overflow-y:auto;padding-right:4px}
+@media (max-width:900px){.aj.completa .aj-cuerpo{grid-template-columns:1fr}.aj.completa .aj-lado{max-height:none}}
+body.aj-sin-scroll{overflow:hidden}
+.aj-an-jugadas button.actual{background:#1d4ed8;color:#fff}

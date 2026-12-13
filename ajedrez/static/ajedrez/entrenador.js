@@ -1,5 +1,6 @@
 /* Entrenador de ajedrez de mcolegio. Las reglas las pone chess.js; el tablero y las piezas son propios. */
 import { Chess } from './chess.js';
+import { Motor, CLASES, clasificar, precision, textoEval, cpBlancas, ganar } from './analisis.js';
 
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -467,6 +468,8 @@ document.addEventListener('keydown', e => {
 $$('.aj-pestanas [data-bs-toggle]').forEach(b => b.addEventListener('shown.bs.tab', () => {
     const destino = b.dataset.bsTarget;
     if (destino !== '#aj-p-subir') editorFuera();
+    enAnalisis = destino === '#aj-p-analizar';
+    if (enAnalisis) { entrarAnalisis(); if (anPedido) { const id = anPedido; anPedido = null; cargarPartidaAn(id); } }
     if (destino === '#aj-p-subir') listaMios();
     if (destino === '#aj-p-progreso') panelProgreso();
     if (destino === '#aj-p-ejercicios' && !ej) { listaEjercicios(); posicionLibre(); }
@@ -777,3 +780,242 @@ $('#aj-editor-pos').addEventListener('click', e => {
         }, 30);
     }
 });
+
+// --- Analizar jugadas (motor en el navegador) ----------------------------------------------------------------------
+var motor = null;
+var an = null;              // la línea que se analiza: {fen0, fens: [], sans: [], ucis: [], evals: [], clases: [], idx, titulo}
+var gen = 0;                // cambia al cargar otra partida: lo que llegue tarde de la anterior se descarta
+var enAnalisis = false, anPedido = null, analizandoTodo = false;
+const OPC_TODO = {profundidad: 12, ms: 700}, OPC_VIVO = {profundidad: 14, ms: 1100};
+
+function anNueva(fen, sans, titulo) {
+    gen++; if (motor) motor.parar();
+    const ch = new Chess(fen || undefined);
+    an = {fen0: ch.fen(), fens: [ch.fen()], sans: [], ucis: [], evals: [], clases: [], idx: 0, titulo: titulo || ''};
+    for (const s of sans || []) {
+        let r; try { r = ch.move(s); } catch (e) { break; }
+        an.sans.push(r.san); an.ucis.push(r.from + r.to + (r.promotion || '')); an.fens.push(ch.fen());
+    }
+    an.idx = 0;
+}
+const turnoB = fen => fen.split(' ')[1] === 'w';
+const numAn = j => { const f = an.fens[j].split(' '); return `${f[5]}.${f[1] === 'b' ? '..' : ''}`; };
+function movDe(fen, uci) {
+    if (!uci) return null;
+    try { return new Chess(fen).move({from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4]}); } catch (e) { return null; }
+}
+function describir(m) {
+    if (!m) return '';
+    if (m.san.startsWith('O-O-O')) return 'enroque largo';
+    if (m.san.startsWith('O-O')) return 'enroque corto';
+    return `${NOMBRE_PIEZA[m.piece]} ${m.captured ? 'captura ' + NOMBRE_PIEZA[m.captured] + ' en' : 'a'} ${m.to}${m.promotion ? ', corona ' + NOMBRE_PIEZA[m.promotion] : ''}`;
+}
+function lineaSan(fen, pv, n) {
+    const ch = new Chess(fen), out = [];
+    for (const u of pv.slice(0, n)) {
+        let r; try { r = ch.move({from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4]}); } catch (e) { break; }
+        const f = ch.fen().split(' ');
+        out.push((r.color === 'w' ? `${+f[5]}.` : out.length ? '' : `${+f[5] - 1}...`) + r.san);
+    }
+    return out.join(' ');
+}
+
+function clasificarJugada(j) {
+    const e0 = an.evals[j], e1 = an.evals[j + 1];
+    if (!e0 || !e1) return;
+    const legales = new Chess(an.fens[j]).moves().length;
+    an.clases[j] = clasificar(e0.cp, -e1.cp, an.ucis[j] === e0.mejor, legales);
+}
+async function evaluar(k, opc) {
+    if (!an || an.evals[k] || k >= an.fens.length) return;
+    const g = gen, fen = an.fens[k];
+    if (!motor) motor = new Motor(raiz.dataset.motor, raiz.dataset.motorWasm);
+    const r = await motor.analizar(fen, opc || OPC_VIVO);
+    if (g !== gen || an.fens[k] !== fen) return;
+    an.evals[k] = r;
+    if (k > 0) clasificarJugada(k - 1);
+    if (k < an.sans.length) clasificarJugada(k);
+}
+const estadoAn = (t, tipo) => { const e = $('#aj-an-estado'); e.innerHTML = t || ''; e.className = 'small mb-2' + (tipo ? ' text-' + tipo : ''); };
+
+async function analizarTodo() {
+    if (!an.sans.length) { estadoAn('Primero haga algunas jugadas en el tablero o escoja una partida.', 'danger'); return; }
+    const g = gen; analizandoTodo = true;
+    try {
+        for (let k = 0; k < an.fens.length; k++) {
+            if (g !== gen) return;
+            if (!an.evals[k]) estadoAn(`<i class="fas fa-spinner fa-spin me-1"></i>${motor && motor.listo ? 'Analizando' : 'Cargando la computadora (solo la primera vez) y analizando'}… jugada ${Math.min(k + 1, an.sans.length)} de ${an.sans.length}`);
+            await evaluar(k, OPC_TODO);
+            if (g === gen && enAnalisis) pintarAn(false);
+        }
+        if (g === gen) { estadoAn('<i class="fas fa-check text-success me-1"></i>Análisis listo. Toque una jugada para ver la explicación.'); pintarAn(false); }
+    } catch (e) { estadoAn(esc(e.message), 'danger'); }
+    finally { if (g === gen) analizandoTodo = false; }
+}
+
+function explicar(j) {
+    const c = an.clases[j], e0 = an.evals[j], e1 = an.evals[j + 1];
+    const cab = `<span class="jug">${numAn(j)} ${esc(an.sans[j])}</span>`;
+    if (!c) return `${cab} <span class="text-muted small"><i class="fas fa-spinner fa-spin me-1"></i>la computadora la está revisando…</span>`;
+    const k = CLASES[c.clase];
+    let t = `${cab} <span class="aj-an-clase" style="background:${k.color}">${k.simbolo} ${k.nombre}</span>`;
+    const fin = new Chess(an.fens[j + 1]);
+    const mejor = movDe(an.fens[j], e0.mejor), resp = movDe(an.fens[j + 1], e1.mejor);
+    const antes = textoEval(e0, turnoB(an.fens[j])), despues = textoEval(e1, turnoB(an.fens[j + 1]));
+    const p = [];
+    if (fin.isCheckmate()) p.push('¡Jaque mate!');
+    else if (c.clase === 'mejor') p.push('Es la misma jugada que escoge la computadora.' + (e0.mate > 0 ? ` Va hacia el mate en ${e0.mate}.` : ''));
+    else if (c.clase === 'unica') p.push('Era la única jugada posible.');
+    else if (c.clase === 'excelente' || c.clase === 'buena') p.push(`Muy cerca de lo mejor. La computadora prefería <b>${esc(mejor.san)}</b> (${describir(mejor)}).`);
+    else {
+        if (e0.mate > 0) p.push(`Había <b>mate en ${e0.mate}</b> empezando con <b>${esc(mejor.san)}</b> (${describir(mejor)}).`);
+        else p.push(`Era mejor <b>${esc(mejor.san)}</b> (${describir(mejor)}).`);
+        if (resp) {
+            if (e1.mate > 0) p.push(`Después de su jugada el rival tiene <b>mate en ${e1.mate}</b>: empieza con <b>${esc(resp.san)}</b>.`);
+            else if (resp.captured && resp.captured !== 'p') p.push(`Ahora el rival puede jugar <b>${esc(resp.san)}</b> y ganar su ${NOMBRE_PIEZA[resp.captured]}.`);
+            else if (resp.captured) p.push(`Ahora el rival puede jugar <b>${esc(resp.san)}</b> y ganar un peón.`);
+            else p.push(`La respuesta fuerte del rival es <b>${esc(resp.san)}</b>.`);
+        }
+    }
+    if (!fin.isGameOver() && c.clase !== 'mejor' && c.clase !== 'unica') p.push(`<span class="text-muted">Evaluación: de ${antes} a ${despues}.</span>`);
+    if (!fin.isGameOver() && mejor && c.clase !== 'mejor' && c.clase !== 'unica' && e0.pv.length) p.push(`<span class="small text-muted">Mejor continuación: ${esc(lineaSan(an.fens[j], e0.pv, 5))}</span>`);
+    return t + `<div>${p.join(' ')}</div>`;
+}
+
+function resumenAn() {
+    const n = an.sans.length;
+    if (!n || an.clases.filter(Boolean).length < n) return '';
+    const lados = {w: [], b: []};
+    an.clases.forEach((c, j) => lados[turnoB(an.fens[j]) ? 'w' : 'b'].push(c));
+    const fila = (l, nombre) => {
+        const cs = lados[l];
+        if (!cs.length) return '';
+        const prec = Math.round(cs.reduce((s, c) => s + precision(c.perdida), 0) / cs.length);
+        const cuenta = k => cs.filter(c => c.clase === k).length;
+        return `<tr><th>${nombre}</th><td><b>${prec}%</b></td><td style="color:${CLASES.imprecision.color}">${cuenta('imprecision')}</td><td style="color:${CLASES.error.color}">${cuenta('error')}</td><td style="color:${CLASES.grave.color}">${cuenta('grave')}</td></tr>`;
+    };
+    return `<table class="table table-sm aj-an-tabla mb-2"><thead><tr><th></th><th>Precisión</th><th title="Imprecisiones">?!</th><th title="Errores">?</th><th title="Errores graves">??</th></tr></thead><tbody>${fila('w', 'Blancas')}${fila('b', 'Negras')}</tbody></table>`;
+}
+
+function pintarAn(moverTablero = true) {
+    const j = an.idx - 1;
+    if (moverTablero) {
+        tablero.ch = new Chess(an.fens[an.idx]); tablero.sel = null; tablero.marcas = [];
+        tablero.ultima = j >= 0 ? {from: an.ucis[j].slice(0, 2), to: an.ucis[j].slice(2, 4)} : null;
+    }
+    const c = j >= 0 ? an.clases[j] : null;
+    const mejor = j >= 0 && an.evals[j] && c && c.clase !== 'mejor' && c.clase !== 'unica' ? an.evals[j].mejor : null;
+    tablero.flechas = mejor ? [[mejor.slice(0, 2), mejor.slice(2, 4)]] : [];
+    tablero.pintar();
+    // Barra de evaluación (la de la posición que se ve)
+    const e = an.evals[an.idx], b = $('#aj-an-barra');
+    const fin = new Chess(an.fens[an.idx]);
+    const w = e ? ganar(cpBlancas(e, turnoB(an.fens[an.idx]))) : 50;
+    b.querySelector('.neg').style.width = (100 - w) + '%';
+    b.querySelector('span').textContent = fin.isCheckmate() ? 'Jaque mate' : fin.isDraw() || fin.isStalemate() ? 'Tablas' : e ? textoEval(e, turnoB(an.fens[an.idx])) : (an.sans.length || $('#aj-an-vivo').checked ? '…' : '');
+    $('#aj-an-resumen').innerHTML = resumenAn();
+    $('#aj-an-explica').innerHTML = j >= 0 ? explicar(j) : `<div class="text-muted">${an.sans.length ? 'Posición inicial. Avance con → o toque una jugada.' : 'Mueva las piezas de los dos bandos en el tablero; cada jugada queda revisada aquí.'}</div>`;
+    $('#aj-an-jugadas').innerHTML = an.sans.map((s, k) => {
+        const f = an.fens[k].split(' '), cl = an.clases[k];
+        const num = f[1] === 'w' ? `<span class="num">${f[5]}.</span>` : k === 0 ? `<span class="num">${f[5]}…</span>` : '';
+        const marca = cl ? `<i style="color:${CLASES[cl.clase].color}">${CLASES[cl.clase].simbolo}</i>` : '';
+        return `${num}<button data-an="${k + 1}" class="${k + 1 === an.idx ? 'actual' : ''} ${cl ? 'c-' + cl.clase : ''}" title="${cl ? CLASES[cl.clase].nombre : ''}">${esc(s)}${marca}</button>`;
+    }).join(' ');
+    const act = $('#aj-an-jugadas .actual');
+    if (act) act.scrollIntoView({block: 'nearest'});
+    mensaje('');
+}
+
+function irAn(k) { an.idx = Math.max(0, Math.min(an.sans.length, k)); pintarAn(); }
+function entrarAnalisis() {
+    limpiarTiempos(); editorFuera();
+    if (!an) anNueva();
+    tablero.soloColor = null; tablero.alEditar = null;
+    tablero.alMover = mov => {
+        const ch = new Chess(an.fens[an.idx]), r = ch.move(mov);
+        if (an.idx < an.sans.length) {                         // jugar otra cosa en medio: la partida sigue desde aquí
+            an.sans.length = an.idx; an.ucis.length = an.idx; an.fens.length = an.idx + 1; an.evals.length = an.idx + 1; an.clases.length = an.idx;
+            $('#aj-an-partida').value = '';
+        }
+        an.sans.push(r.san); an.ucis.push(r.from + r.to + (r.promotion || '')); an.fens.push(ch.fen()); an.idx++;
+        pintarAn();
+        if ($('#aj-an-vivo').checked) {
+            const g = gen, k = an.idx;
+            if (!(motor && motor.listo)) estadoAn('<i class="fas fa-spinner fa-spin me-1"></i>Cargando la computadora (solo la primera vez)…');
+            evaluar(k - 1).then(() => evaluar(k)).then(() => { if (g === gen && enAnalisis) { if (!analizandoTodo) estadoAn(''); pintarAn(an.idx === k); } })
+                .catch(e => estadoAn(esc(e.message), 'danger'));
+        }
+    };
+    controles(`<button class="btn btn-sm btn-outline-secondary" data-c="an-ini" title="Al principio"><i class="fas fa-backward-fast"></i></button>
+      <button class="btn btn-sm btn-outline-secondary" data-c="an-ant" title="Anterior (←)"><i class="fas fa-chevron-left"></i></button>
+      <button class="btn btn-sm btn-primary" data-c="an-sig" title="Siguiente (→)"><i class="fas fa-chevron-right"></i></button>
+      <button class="btn btn-sm btn-outline-secondary" data-c="an-fin" title="Al final"><i class="fas fa-forward-fast"></i></button>
+      <button class="btn btn-sm btn-outline-success" data-c="an-mejor" title="Jugar en el tablero la jugada que escoge la computadora"><i class="fas fa-robot me-1"></i>Jugada de la computadora</button>
+      <button class="btn btn-sm btn-outline-secondary" data-c="an-nueva" title="Empezar con el tablero nuevo"><i class="fas fa-chess-board"></i></button>
+      <button class="btn btn-sm btn-outline-secondary ms-auto" data-c="girar" title="Girar el tablero"><i class="fas fa-retweet"></i></button>`);
+    listaPartidasAn();
+    pintarAn();
+}
+function listaPartidasAn() {
+    const sel = $('#aj-an-partida'), actual = sel.value;
+    const mias = R.aperturas.filter(a => a.propio), otras = R.aperturas.filter(a => !a.propio);
+    sel.innerHTML = '<option value="">Mis jugadas en el tablero</option>' +
+        (mias.length ? `<optgroup label="Mis partidas">${mias.map(a => `<option value="${a.id}">${esc(a.nombre)}</option>`).join('')}</optgroup>` : '') +
+        `<optgroup label="Aperturas y defensas">${otras.map(a => `<option value="${a.id}">${esc(a.nombre)}</option>`).join('')}</optgroup>`;
+    sel.value = R.aperturas.some(a => a.id === actual) ? actual : '';
+}
+function cargarPartidaAn(id) {
+    const a = R.aperturas.find(x => x.id === id);
+    if (!a) { anNueva(); estadoAn(''); pintarAn(); return; }
+    anNueva(a.fen || undefined, a.jugadas.map(x => x[0]), a.nombre);
+    tablero.orient = a.lado;
+    $('#aj-an-partida').value = id;
+    pintarAn();
+    analizarTodo();
+}
+$('#aj-an-partida').addEventListener('change', e => cargarPartidaAn(e.target.value));
+$('#aj-an-todo').addEventListener('click', () => analizarTodo());
+$('#aj-an-jugadas').addEventListener('click', e => { const b = e.target.closest('[data-an]'); if (b) irAn(+b.dataset.an); });
+$('#aj-ap-analizar').addEventListener('click', () => { if (!ap) return; anPedido = ap.id; irA('#aj-p-analizar'); });
+$('#aj-controles').addEventListener('click', async e => {
+    const b = e.target.closest('[data-c^="an-"]');
+    if (!b || !an) return;
+    const c = b.dataset.c;
+    if (c === 'an-ini') irAn(0); else if (c === 'an-ant') irAn(an.idx - 1); else if (c === 'an-sig') irAn(an.idx + 1); else if (c === 'an-fin') irAn(an.sans.length);
+    else if (c === 'an-nueva') { anNueva(); $('#aj-an-partida').value = ''; tablero.orient = 'w'; estadoAn(''); pintarAn(); }
+    else if (c === 'an-mejor') {
+        const fen = an.fens[an.idx];
+        if (new Chess(fen).isGameOver()) return;
+        estadoAn('<i class="fas fa-spinner fa-spin me-1"></i>La computadora está pensando…');
+        try {
+            await evaluar(an.idx);
+            const r = an.evals[an.idx];
+            if (an.fens[an.idx] !== fen || !r || !r.mejor) return;
+            estadoAn('');
+            tablero.alMover({from: r.mejor.slice(0, 2), to: r.mejor.slice(2, 4), promotion: r.mejor[4]});
+        } catch (err) { estadoAn(esc(err.message), 'danger'); }
+    }
+});
+document.addEventListener('keydown', e => {
+    if (!enAnalisis || !an || e.target.closest('input,textarea,select')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); irAn(an.idx + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); irAn(an.idx - 1); }
+});
+
+// --- Pantalla completa ------------------------------------------------------------------------------------------------
+function ponerCompleta(si) {
+    raiz.classList.toggle('completa', si);
+    document.body.classList.toggle('aj-sin-scroll', si);
+    const b = $('#aj-completa');
+    b.querySelector('i').className = si ? 'fas fa-compress me-1' : 'fas fa-expand me-1';
+    b.querySelector('span').textContent = si ? 'Salir' : 'Pantalla completa';
+    tablero.pintar();
+}
+$('#aj-completa').addEventListener('click', () => {
+    if (raiz.classList.contains('completa')) { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); ponerCompleta(false); return; }
+    ponerCompleta(true);
+    // Si el navegador no deja (iPhone), igual queda ocupando toda la ventana.
+    if (raiz.requestFullscreen) raiz.requestFullscreen().catch(() => {});
+});
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && raiz.classList.contains('completa')) ponerCompleta(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && raiz.classList.contains('completa') && !document.fullscreenElement) ponerCompleta(false); });

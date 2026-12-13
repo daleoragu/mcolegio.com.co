@@ -3,7 +3,7 @@
 {% block page_title %}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'ajedrez/entrenador.css' %}">
-<div class="aj" id="aj" data-guardar="{% url 'ajedrez:guardar' %}" data-hoy="{{ hoy }}"{% if url_ia %} data-ia="{{ url_ia }}"{% endif %}>
+<div class="aj" id="aj" data-guardar="{% url 'ajedrez:guardar' %}" data-hoy="{{ hoy }}" data-motor="{% static 'ajedrez/motor/stockfish.js' %}" data-motor-wasm="{% static 'ajedrez/motor/stockfish.wasm' %}"{% if url_ia %} data-ia="{{ url_ia }}"{% endif %}>
   {% csrf_token %}
   <div class="aj-cabeza">
     <h1 class="h3 fw-bold mb-0"><span class="aj-logo" aria-hidden="true"></span>Entrenador de ajedrez</h1>
@@ -14,8 +14,10 @@
     <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-aperturas" type="button" role="tab"><i class="fas fa-chess-knight me-1"></i>Aperturas y defensas</button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-ejercicios" type="button" role="tab" id="aj-tab-ejercicios"><i class="fas fa-puzzle-piece me-1"></i>Ejercicios</button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-principios" type="button" role="tab"><i class="fas fa-lightbulb me-1"></i>Principios</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-analizar" type="button" role="tab"><i class="fas fa-magnifying-glass-chart me-1"></i>Analizar jugadas</button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-subir" type="button" role="tab"><i class="fas fa-file-arrow-up me-1"></i>Subir partidas y ejercicios</button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-progreso" type="button" role="tab"><i class="fas fa-chart-line me-1"></i>Mi progreso</button></li>
+    <li class="nav-item ms-auto"><button class="btn btn-sm btn-outline-secondary rounded-pill" id="aj-completa" type="button" title="Pantalla completa (Esc para salir)"><i class="fas fa-expand me-1"></i><span>Pantalla completa</span></button></li>
   </ul>
 
   <div class="aj-cuerpo">
@@ -45,6 +47,7 @@
           </div>
           <div class="aj-explicacion" id="aj-explicacion"></div>
           <div class="aj-jugadas" id="aj-jugadas"></div>
+          <button class="btn btn-sm btn-outline-primary mt-2" id="aj-ap-analizar" type="button"><i class="fas fa-magnifying-glass-chart me-1"></i>Analizar esta partida con la computadora</button>
           <details class="mt-2"><summary class="fw-semibold small">El plan después de la apertura</summary><p class="small mt-1 mb-0" id="aj-ap-plan"></p></details>
         </div>
       </div>
@@ -67,6 +70,20 @@
       <div class="tab-pane fade" id="aj-p-principios" role="tabpanel">
         <p class="small text-muted">Ideas que sirven en cualquier apertura. Toque una para verla en el tablero.</p>
         <div id="aj-principios" class="aj-principios"></div>
+      </div>
+      <div class="tab-pane fade" id="aj-p-analizar" role="tabpanel">
+        <p class="small text-muted mb-2">Juegue en el tablero (los dos bandos) o escoja una partida: la computadora le dice si cada jugada fue <b>la mejor</b>, <b>buena</b>, una <b>imprecisión</b>, un <b>error</b> o un <b>error grave</b>, por qué, y cuál era la mejor.</p>
+        <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+          <select class="form-select form-select-sm w-auto flex-grow-1" id="aj-an-partida" aria-label="Partida para analizar"></select>
+          <button class="btn btn-sm btn-primary" id="aj-an-todo" type="button"><i class="fas fa-play me-1"></i>Analizar toda la partida</button>
+        </div>
+        <div class="form-check form-switch small mb-2"><input class="form-check-input" type="checkbox" id="aj-an-vivo" checked><label class="form-check-label" for="aj-an-vivo">Revisar cada jugada apenas la hago</label></div>
+        <div id="aj-an-estado" class="small mb-2" role="status" aria-live="polite"></div>
+        <div class="aj-an-barra" id="aj-an-barra" title="Evaluación: a la derecha, ventaja de las blancas"><div class="neg"></div><span></span></div>
+        <div id="aj-an-resumen"></div>
+        <div class="aj-explicacion" id="aj-an-explica"></div>
+        <div class="aj-jugadas aj-an-jugadas" id="aj-an-jugadas"></div>
+        <p class="small text-muted mt-2 mb-0">La evaluación se mide en peones: +1.0 es como tener un peón de más con blancas; −1.0, con negras; M3 es mate en 3. Motor: Stockfish (licencia GPL v3).</p>
       </div>
       <div class="tab-pane fade" id="aj-p-subir" role="tabpanel">
         <p class="small text-muted mb-2">Pegue o suba sus partidas y ejercicios: el entrenador los ordena para practicar. Sirve con archivos <b>PGN</b>, posiciones <b>FEN</b> (con la solución al lado, si la tiene), listas de jugadas como <code>1.e4 e5 2.Cf3 Cc6</code> (también en español) e <b>imágenes</b> de diagramas.</p>

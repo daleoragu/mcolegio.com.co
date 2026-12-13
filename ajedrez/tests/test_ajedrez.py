@@ -59,6 +59,14 @@ class Limpiar(SimpleTestCase):
         lector = (ESTATICOS / 'lector.js').read_text()
         self.assertIn('LECTOR_AJEDREZ', lector)
         self.assertIn('buscarMate', lector)
+        # Motor de análisis (Stockfish, GPL v3) con su licencia y el código que lo usa
+        motor = ESTATICOS / 'motor'
+        self.assertGreater((motor / 'stockfish.wasm').stat().st_size, 1_000_000)
+        self.assertIn('Stockfish', (motor / 'stockfish.js').read_text()[:600])
+        self.assertIn('GNU GENERAL PUBLIC LICENSE', (motor / 'LICENCIA-stockfish.txt').read_text())
+        analisis = (ESTATICOS / 'analisis.js').read_text()
+        for x in ('class Motor', 'export function clasificar', "grave: {nombre: 'Error grave'", 'imprecision'):
+            self.assertIn(x, analisis)
 
 
 class Entrenador(TestCase):
@@ -79,6 +87,9 @@ class Entrenador(TestCase):
         self.assertContains(r, 'Plan de entrenamiento')
         self.assertContains(r, 'id="aj-p-subir"')
         self.assertContains(r, 'ajedrez/lector.js')
+        self.assertContains(r, 'id="aj-p-analizar"')
+        self.assertContains(r, 'ajedrez/motor/stockfish.wasm')
+        self.assertContains(r, 'id="aj-completa"')
         self.assertContains(r, 'data-ia="/materiales/ia/ajedrez/"')
         datos = {'lineas': {'escandinava': {'caja': 1, 'proxima': '2026-12-13', 'aciertos': 1, 'intentos': 1}},
                  'ejercicios': {'e8': {'resuelto': True, 'intentos': 1, 'fecha': '2026-12-12'}}, 'plan': {'p1': '2026-12-13'}, 'propios': []}
