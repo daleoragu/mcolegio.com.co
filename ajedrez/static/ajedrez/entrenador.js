@@ -554,8 +554,19 @@ function actividadHtml(a) {
         const k = R.principios.findIndex(y => y.titulo === a.pr);
         return k < 0 ? '' : `<button class="aj-act" data-plan-pr="${k}"><i class="fas fa-lightbulb"></i><span><b>${esc(a.pr)}</b></span></button>`;
     }
-    return `<div class="aj-act tarea"><i class="fas fa-pencil"></i><span>${esc(a.t)}</span></div>`;
+    const r = a.id && progreso.respuestas[a.id];
+    return `<div class="aj-act tarea ${r ? 'respondida' : ''}" data-tarea="${a.id || ''}"><i class="fas ${r ? 'fa-circle-check' : 'fa-pencil'}"></i><div class="flex-grow-1">
+        <span>${esc(a.t)}</span>
+        ${r ? `<div class="aj-resp-hecha"><b>Mi respuesta</b> <small class="text-muted">(${esc(r.fecha)})</small><div>${esc(r.texto)}</div></div>` : ''}
+        ${a.id ? `<div class="aj-resp d-none"><textarea class="form-control form-control-sm" rows="3" maxlength="2000" placeholder="Escriba aquí lo que hizo o su respuesta (por ejemplo: las casillas, las jugadas o lo que descubrió)">${r ? esc(r.texto) : ''}</textarea>
+            <div class="d-flex gap-2 mt-1"><button type="button" class="btn btn-sm btn-success" data-resp-enviar><i class="fas fa-paper-plane me-1"></i>Enviar respuesta</button>
+            <button type="button" class="btn btn-sm btn-link" data-resp-cancelar>Cancelar</button></div></div>
+        <button type="button" class="btn btn-sm btn-outline-success mt-1 aj-resp-abrir" data-resp-abrir><i class="fas fa-pen-to-square me-1"></i>${r ? 'Cambiar mi respuesta' : 'Responder'}</button>` : ''}
+    </div></div>`;
 }
+// Cada tarea del plan tiene su id (sesión + número) para guardar la respuesta.
+P.etapas.forEach(et => et.sesiones.forEach(s => s.actividades.forEach((a, k) => { if (a.t) a.id = s.id + '_t' + (k + 1); })));
+progreso.respuestas = progreso.respuestas && typeof progreso.respuestas === 'object' ? progreso.respuestas : {};
 function listaPlan() {
     const todas = P.etapas.flatMap(e => e.sesiones);
     const hechas = todas.filter(s => progreso.plan[s.id]).length;
@@ -583,6 +594,21 @@ $('#aj-plan').addEventListener('change', e => {
     guardar(); listaPlan();
 });
 $('#aj-plan').addEventListener('click', e => {
+    const t = e.target.closest('[data-tarea]');
+    if (t && e.target.closest('[data-resp-abrir]')) { t.querySelector('.aj-resp').classList.remove('d-none'); e.target.closest('[data-resp-abrir]').classList.add('d-none'); t.querySelector('textarea').focus(); return; }
+    if (t && e.target.closest('[data-resp-cancelar]')) { listaPlan(); return; }
+    if (t && e.target.closest('[data-resp-enviar]')) {
+        const texto = t.querySelector('textarea').value.trim().slice(0, 2000);
+        if (!texto) { t.querySelector('textarea').focus(); return; }
+        progreso.respuestas[t.dataset.tarea] = {texto, fecha: HOY};
+        // Si ya respondió todas las tareas de la sesión, la sesión queda hecha.
+        const ses = P.etapas.flatMap(x => x.sesiones).find(x => x.actividades.some(a => a.id === t.dataset.tarea));
+        if (ses && ses.actividades.filter(a => a.id).every(a => progreso.respuestas[a.id]) && !progreso.plan[ses.id]) progreso.plan[ses.id] = HOY;
+        guardar(); listaPlan();
+        const nuevo = document.querySelector(`[data-tarea="${t.dataset.tarea}"]`);
+        if (nuevo) { nuevo.insertAdjacentHTML('beforeend', '<div class="aj-resp-ok small text-success fw-semibold"><i class="fas fa-check me-1"></i>Respuesta enviada y guardada</div>'); }
+        return;
+    }
     const b = e.target.closest('[data-plan-ap],[data-plan-ej],[data-plan-pr]');
     if (!b) return;
     if (b.dataset.planAp) { abrirApertura(b.dataset.planAp, 'ver'); irA('#aj-p-aperturas'); }
@@ -2208,6 +2234,23 @@ function guardarEstilo() {
     progreso.juego.estilo = Object.assign({}, estilo);
     aplicarColores(); tablero.pintar(); pintarEstilo(); guardar();
 }
+// El tablero queda fijo debajo de la barra superior del sitio: se mide su altura real (cambia según la cuenta y la pantalla).
+function medirCabecera() {
+    let fondo = 0;
+    document.querySelectorAll('body > *, body > * > *').forEach(n => {
+        if (raiz.contains(n) || n.contains(raiz)) return;
+        const st = getComputedStyle(n), r = n.getBoundingClientRect();
+        if ((st.position === 'fixed' || st.position === 'sticky') && r.top <= 2 && r.height > 20 && r.height < 200 && r.width > innerWidth / 2) fondo = Math.max(fondo, r.bottom);
+    });
+    raiz.style.setProperty('--aj-cab', Math.round(fondo) + 'px');
+}
+medirCabecera(); addEventListener('resize', medirCabecera); setTimeout(medirCabecera, 800);
+// Acceso a «Tablero y piezas» también desde las pestañas (siempre visible arriba).
+document.querySelector('.aj-pestanas').insertAdjacentHTML('beforeend', '<li class="nav-item ms-lg-auto"><button class="nav-link aj-pestana-estilo" type="button" id="aj-estilo-pestana"><i class="fas fa-palette me-1"></i>Tablero y piezas</button></li>');
+$('#aj-estilo-pestana').addEventListener('click', () => {
+    if ($('#aj-estilo').classList.contains('d-none')) $('#aj-estilo-btn').click();
+    $('#aj-estilo').scrollIntoView({behavior: 'smooth', block: 'center'});
+});
 $('#aj-estilo-btn').addEventListener('click', () => {
     const p = $('#aj-estilo'), abrir = p.classList.contains('d-none');
     if (abrir) pintarEstilo();

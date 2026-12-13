@@ -1,35 +1,38 @@
-MEJORAS MCOLEGIO — PAQUETE 0171
-================================
+MEJORAS MCOLEGIO — PAQUETE 0172 (Entrenador de ajedrez)
+=======================================================
 
 Qué trae
 --------
-Las manos en foto que usted generó (lotes 1 y 2), ya sin el fondo verde, alineadas y
-comprimidas (32 imágenes .webp de 512 x 512, unos 20 KB cada una).
+1. Botón "Tablero y piezas" siempre a la vista.
+   - El tablero (con sus botones de arriba) ahora mide la altura real de la barra superior
+     del sitio, que es distinta en la cuenta del colegio y en Mi Salón Virtual, y en
+     computador, tableta o celular. Así la barra ya no tapa los botones.
+   - Hay un segundo acceso a "Tablero y piezas" en la fila de pestañas (a la derecha,
+     en morado). Abre el menú de colores del tablero y estilo de las piezas.
 
-- Para colocar y arrastrar objetos en las presentaciones, la mano predeterminada ahora es
-  la foto de la mano abierta con la palma hacia abajo. Al terminar de arrastrar, la mano se
-  retira con la foto de "soltando".
-- Con doble clic en un objeto se escoge su mano, con miniaturas: Mano abierta, Agarra
-  (objetos grandes), Pinza (objetos pequeños), Señala, Toca, Con borrador, la mano que
-  escribe o Sin mano.
-- Todas salen en el tono de piel que tenga la presentación (clara, trigueña, morena u oscura).
-- El lápiz amarillo quedó también como mano para escribir: en "Mano que escribe" →
-  Realista → "piel ..., lápiz".
+2. Espacio para responder y enviar las tareas del plan.
+   - Cada tarea con lápiz del Plan de entrenamiento tiene ahora el botón "Responder".
+     Se escribe lo que hizo o la respuesta y se pulsa "Enviar respuesta".
+   - La respuesta queda guardada en su progreso, con la fecha, y la tarea se pone en verde.
+     Con "Cambiar mi respuesta" se puede corregir.
+   - Cuando responde todas las tareas de una sesión, la sesión se marca como hecha sola.
+   - Los ejercicios de tablero (por ejemplo "Ejercicios: Mate en 1 0/10") no se envían:
+     se resuelven moviendo las piezas en el tablero y el contador sube solo.
 
 Archivos
 --------
-- materiales/presentaciones.py
-- materiales/static/materiales/presentaciones/motor.js, editor.js, editor.css
-- materiales/templates/materiales/presentacion_editor.html
-- materiales/static/materiales/presentaciones/manos/ (32 imágenes nuevas:
-  pose-*.webp y mano-realista-*-lapiz.webp)
+- ajedrez/static/ajedrez/entrenador.js
+- ajedrez/static/ajedrez/entrenador.css
+- ajedrez/views.py
 
 Cómo instalar
 -------------
 1. Copie el contenido de la carpeta mejoras-mcolegio sobre el proyecto, respetando las rutas.
 2. python manage.py collectstatic --noinput
 3. Reinicie la aplicación (Reload en PythonAnywhere).
-4. Si el navegador sigue mostrando las manos anteriores, recargue con Ctrl + F5.
+4. Recargue el entrenador con Ctrl + F5 (o borre la caché en el iPad) para que tome
+   el entrenador.js nuevo.
 
-No necesita migraciones ni cambios en config/settings.py. Si todavía no instaló el
-paquete 0170, instálelo primero (trae el paso manual de settings.py para el error 403).
+No necesita migraciones. Este paquete supone instalado el 0169 (ajedrez). Si el botón
+"Tablero y piezas" no aparece ni siquiera arriba de la página, es porque el 0169 no está
+instalado o falta el collectstatic.
