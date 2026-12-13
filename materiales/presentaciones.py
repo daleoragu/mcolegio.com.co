@@ -140,6 +140,7 @@ def _entero(v):
 
 
 CAMARAS = ('escena', 'elemento', 'parte')
+MANOS_EL = ('', 'abierta', 'pinza', 'senala', 'escribe', 'ninguna')     # la mano de cada objeto ('' = la predeterminada)
 
 
 def _limpiar_elemento(e, k):
@@ -162,6 +163,9 @@ def _limpiar_elemento(e, k):
             'desde': _opcion(entrada.get('desde'), DESDE, 'abajo'),
         },
     }
+    mano = _opcion(e.get('mano_el'), MANOS_EL, '')
+    if mano:
+        el['mano_el'] = mano
     cam = e.get('camara') if isinstance(e.get('camara'), dict) else {}
     modo = _opcion(cam.get('modo'), CAMARAS, 'escena')
     if modo != 'escena':        # la cámara se acerca a este elemento (o a una parte de la escena) mientras aparece

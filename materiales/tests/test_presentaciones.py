@@ -123,6 +123,12 @@ class Limpiar(SimpleTestCase):
             self.assertTrue(P._ICONO.match(c), c)
             self.assertTrue((base / 'banco' / f'{c}.webp').exists(), c)
 
+    def test_mano_de_cada_objeto(self):
+        el = lambda m: {'tipo': 'forma', 'forma': 'rect', 'x': 0, 'y': 0, 'w': 100, 'h': 100, 'mano_el': m}
+        c = P.limpiar({'escenas': [{'elementos': [el('abierta'), el('pinza'), el('<x>'), el('')]}]})
+        manos = [e.get('mano_el') for e in c['escenas'][0]['elementos']]
+        self.assertEqual(manos, ['abierta', 'pinza', None, None])
+
     def test_personaje_que_habla(self):
         base = {'tipo': 'personaje', 'x': 10, 'y': 10, 'w': 400, 'h': 400}
         c = P.limpiar({'escenas': [{'elementos': [

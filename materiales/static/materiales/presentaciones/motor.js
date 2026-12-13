@@ -183,6 +183,43 @@
             `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">${cuerpo}</svg>`);
     }
 
+    // Manos para colocar y arrastrar objetos (sin lápiz), vistas desde arriba. La punta de los dedos queda en (40, 40)
+    // y el brazo sale hacia abajo a la derecha. Se dibujan con los dedos hacia arriba y se giran 45°.
+    const POSES_MANO = {abierta: 'Mano abierta (arrastra)', pinza: 'Agarra con dos dedos', senala: 'Empuja con un dedo'};
+    function svgPose(pose, tono) {
+        const [piel, borde] = PIELES[tono] || PIELES.clara, una = 'rgba(255,255,255,.55)';
+        const dedo = (x, y, w, l, giro) => `<g transform="translate(${x} ${y}) rotate(${giro || 0})"><rect x="${-w / 2}" y="0" width="${w}" height="${l}" rx="${w / 2}" fill="${piel}" stroke="${borde}" stroke-width="3.5"/>` +
+            `<rect x="${-w / 2 + 4}" y="4" width="${w - 8}" height="${Math.min(14, w * 0.7)}" rx="${(w - 8) / 2}" fill="${una}" stroke="${borde}" stroke-width="1.5" stroke-opacity=".5"/>` +
+            `<path d="M${-w / 2 + 4} ${l * 0.42} q${w / 2 - 4} 4 ${w - 8} 0 M${-w / 2 + 4} ${l * 0.7} q${w / 2 - 4} 4 ${w - 8} 0" fill="none" stroke="${borde}" stroke-width="2" stroke-opacity=".55" stroke-linecap="round"/></g>`;
+        const manga = `<path d="M-46 168 L54 168 L60 330 L-52 330 Z" fill="#3b5bdb" stroke="#1e3a8a" stroke-width="4" stroke-linejoin="round"/><path d="M-48 168 L56 168 L57 186 L-49 186 Z" fill="#4c6ef5" stroke="#1e3a8a" stroke-width="3"/>`;
+        const muneca = `<path d="M-38 120 L46 120 L50 172 L-42 172 Z" fill="${piel}" stroke="${borde}" stroke-width="3.5" stroke-linejoin="round"/>`;
+        let cuerpo = '';
+        const palma = (y0) => `<path d="M-50 ${y0 + 8} C-50 ${y0 - 6} 54 ${y0 - 8} 58 ${y0 + 10} L60 132 C58 152 -44 152 -48 132 Z" fill="${piel}" stroke="${borde}" stroke-width="3.5" stroke-linejoin="round"/>`;
+        const pulgar = (x, y, giro, l) => `<g transform="translate(${x} ${y}) rotate(${giro})"><rect x="-12.5" y="${-l}" width="25" height="${l + 6}" rx="12.5" fill="${piel}" stroke="${borde}" stroke-width="3.5"/><rect x="-7" y="${-l + 4}" width="14" height="15" rx="7" fill="${una}"/></g>`;
+        if (pose === 'abierta') {
+            // Palma hacia abajo: se ven el dorso, los nudillos y las uñas; los dedos estirados, apoyados sobre el objeto.
+            cuerpo = manga + muneca + pulgar(-46, 104, -38, 70) +
+                dedo(-33, 14, 21, 86, 7) + dedo(-9, 0, 23, 96) + dedo(15, 6, 22, 90, -4) + dedo(37, 26, 19, 72, -11) +
+                palma(70) +
+                `<path d="M-38 80 q6 -6 13 0 M-15 76 q6 -6 13 0 M9 77 q6 -6 13 0 M31 84 q5 -5 11 0" fill="none" stroke="${borde}" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".55"/>` +
+                `<path d="M-20 112 q14 8 34 2" fill="none" stroke="${borde}" stroke-width="2" stroke-opacity=".35" stroke-linecap="round"/>`;
+        } else if (pose === 'pinza') {
+            // Pulgar e índice se juntan en la punta y sostienen el objeto; los otros dedos van doblados.
+            cuerpo = manga + muneca + palma(66) +
+                dedo(-4, 2, 21, 66, -13) + pulgar(-40, 100, 20, 96) +
+                `<path d="M14 62 q11 -13 21 -1 q9 -11 19 1 q6 -6 10 6 L62 96 L12 96 Z" fill="${piel}" stroke="${borde}" stroke-width="3.5" stroke-linejoin="round"/>` +
+                `<path d="M35 62 v22 M54 63 v20" stroke="${borde}" stroke-width="2" stroke-opacity=".5" stroke-linecap="round"/>`;
+        } else {
+            // Puño con el índice estirado que empuja el objeto; el pulgar va recogido sobre los dedos.
+            cuerpo = manga + muneca + palma(66) + dedo(0, 0, 22, 84) +
+                `<path d="M12 64 q11 -13 21 -1 q9 -11 19 1 q6 -6 10 6 L62 100 L10 100 Z" fill="${piel}" stroke="${borde}" stroke-width="3.5" stroke-linejoin="round"/>` +
+                `<path d="M33 64 v24 M52 65 v22" stroke="${borde}" stroke-width="2" stroke-opacity=".5" stroke-linecap="round"/>` +
+                `<path d="M-44 118 C-30 96 2 92 30 100" fill="none" stroke="${borde}" stroke-width="3.5" stroke-linecap="round"/>`;
+        }
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300"><g transform="translate(40 40) rotate(-45)">${cuerpo}</g></svg>`);
+    }
+
     // Puntos de un trazo SVG (para que la mano lo recorra). Se mide con un <path> escondido.
     let svgMedidor = null;
     const cacheTrazos = {};
@@ -292,7 +329,7 @@
 
     // Recorre el esqueleto como lo haría una mano: letra por letra (renglón por renglón, de izquierda a derecha),
     // empezando por una punta y siguiendo la línea sin quiebres bruscos. Devuelve trazos en píxeles.
-    function recorrerEsqueleto(sk, W, H, altoRenglon) {
+    function recorrerEsqueleto(sk, W, H, altoRenglon, topes) {
         const V = [-W - 1, -W, -W + 1, -1, 1, W - 1, W, W + 1];
         const etiqueta = new Int32Array(W * H).fill(-1), comps = [];
         for (let i = 0; i < W * H; i++) {
@@ -304,11 +341,24 @@
                 c.px.push(j); if (x < c.x0) c.x0 = x; if (y < c.y0) c.y0 = y; if (y > c.y1) c.y1 = y;
                 for (const d of V) { const v = j + d; if (sk[v] && etiqueta[v] < 0) { etiqueta[v] = comps.length; pila.push(v); } }
             }
-            c.renglon = Math.floor(((c.y0 + c.y1) / 2) / altoRenglon);
+            c.x1 = 0; for (const j of c.px) { const xx = j % W; if (xx > c.x1) c.x1 = xx; }
+            // El renglón es el más cercano al centro de la letra (las letras con colita, como g, p o y, siguen en su renglón).
+            const cy = (c.y0 + c.y1) / 2;
+            c.renglon = topes && topes.length ? topes.reduce((m, t, k) => Math.abs(cy - (t + altoRenglon / 2)) < Math.abs(cy - (topes[m] + altoRenglon / 2)) ? k : m, 0)
+                : Math.floor(cy / altoRenglon);
+            c.marca = (c.y1 - c.y0) < altoRenglon * 0.22 && (c.x1 - c.x0) < altoRenglon * 0.4;
             comps.push(c);
         }
-        // Los puntos de la i y las tildes van después de su letra.
-        comps.sort((a, b) => a.renglon - b.renglon || a.x0 - b.x0);
+        // Las letras van de izquierda a derecha en cada renglón; los puntos de la i y las tildes, justo después de su letra.
+        const letras = comps.filter(c => !c.marca).sort((a, b) => a.renglon - b.renglon || a.x0 - b.x0);
+        comps.filter(c => c.marca).sort((a, b) => a.renglon - b.renglon || a.x0 - b.x0).forEach(m => {
+            const cx = (m.x0 + m.x1) / 2;
+            let k = -1;
+            letras.forEach((l, i) => { if (l.renglon === m.renglon && !l.marca && l.x0 <= cx) k = i; });
+            if (k < 0) { const sig = letras.findIndex(l => l.renglon > m.renglon); k = (sig < 0 ? letras.length : sig) - 1; }
+            letras.splice(k + 1, 0, m);
+        });
+        comps.length = 0; letras.forEach(c => comps.push(c));
         const usado = new Uint8Array(W * H), trazos = [];
         let pluma = null;
         const libres = j => { let n = 0; for (const d of V) if (sk[j + d] && !usado[j + d]) n++; return n; };
@@ -849,11 +899,11 @@
             else this.dibujarMundo(t, ctx, w, h);
             ctx.restore();
             if (!this.op.mostrarMano) return;
-            if (this.manoEn) { this.dibujarMano(ctx, this.manoEn, w, h); this.ultimaMano = {x: this.manoEn.x, y: this.manoEn.y, t}; }
+            if (this.manoEn) { this.dibujarMano(ctx, this.manoEn, w, h); this.ultimaMano = {x: this.manoEn.x, y: this.manoEn.y, t, modo: this.manoEn.modo, mano: this.manoEn.mano}; }
             else if (this.natural() && this.ultimaMano && t > this.ultimaMano.t && t - this.ultimaMano.t < 0.45) {
                 // Movimiento natural: al terminar, la mano se retira hacia la esquina en vez de desaparecer de golpe.
                 const q = suave((t - this.ultimaMano.t) / 0.45);
-                this.dibujarMano(ctx, {x: lerp(this.ultimaMano.x, w * 1.05, q), y: lerp(this.ultimaMano.y, h * 1.15, q)}, w, h, 1 - q * 0.3);
+                this.dibujarMano(ctx, {x: lerp(this.ultimaMano.x, w * 1.05, q), y: lerp(this.ultimaMano.y, h * 1.15, q), modo: this.ultimaMano.modo === 'arrastra' ? 'arrastra' : '', mano: this.ultimaMano.mano}, w, h, 1 - q * 0.3);
             }
         }
 
@@ -957,13 +1007,14 @@
             if (p <= 0) return;
             let efecto = this.efecto(el);
             if (el.tipo === 'personaje' && ['dibujar', 'trazo', 'contorno', 'maquina'].includes(efecto)) efecto = 'revelar';
+            this.manoElemento = el.mano_el || '';
             ctx.save();
             ctx.translate(el.x + el.w / 2, el.y + el.h / 2);
             ctx.rotate((el.giro || 0) * Math.PI / 180);
             if (el.espejo_h || el.espejo_v) ctx.scale(el.espejo_h ? -1 : 1, el.espejo_v ? -1 : 1);
             ctx.translate(-el.w / 2, -el.h / 2);
             ctx.globalAlpha *= (el.opacidad == null ? 1 : el.opacidad);
-            const conMano = op && op.mano !== false && p < 1 && (this.c.mano !== 'ninguna' || !!this.c.mano_img);
+            const conMano = op && op.mano !== false && p < 1 && el.mano_el !== 'ninguna' && (this.c.mano !== 'ninguna' || !!this.c.mano_img || !!POSES_MANO[el.mano_el] || (efecto === 'mano' && !el.mano_el));
             if (p >= 1 || efecto === 'ninguno') this.pintar(ctx, s, el, 1);
             else if (efecto === 'aparecer') { ctx.globalAlpha *= salir(p); this.pintar(ctx, s, el, 1); }
             else if (efecto === 'deslizar') { ctx.translate(0, (1 - salir(p)) * 90); ctx.globalAlpha *= salir(p); this.pintar(ctx, s, el, 1); }
@@ -1005,10 +1056,41 @@
 
         marcarMano(ctx, x, y, modo) {
             const m = ctx.getTransform();
-            this.manoEn = {x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, modo};
+            this.manoEn = {x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, modo, mano: this.manoElemento || ''};
+        }
+
+        // Tono de piel de la mano de la presentación (para que la mano que arrastra combine con la que escribe).
+        tonoMano() {
+            const m = /-(clara|triguena|morena|oscura)-/.exec(this.c.mano_img || '');
+            return m ? m[1] : (this.c.piel || 'clara');
+        }
+        imagenPose(pose) {
+            const clave = 'pose/' + pose + '/' + this.tonoMano();
+            if (this.manos[clave]) return this.manos[clave].complete ? this.manos[clave] : null;
+            if (typeof Image === 'undefined') return null;
+            const img = new Image();
+            img.onload = () => { if (this.op.alCargar) this.op.alCargar(); };
+            img.src = svgPose(pose, this.tonoMano());
+            this.manos[clave] = img;
+            return img.complete && img.naturalWidth ? img : null;
         }
 
         dibujarMano(ctx, pos, w, h, alfa) {
+            if (pos.mano === 'ninguna') return;
+            // Para colocar o arrastrar un objeto, la mano va abierta con la palma hacia abajo (o la que escogió en el objeto).
+            const pose = pos.mano === 'escribe' ? '' : POSES_MANO[pos.mano] ? pos.mano : pos.modo === 'arrastra' ? 'abierta' : '';
+            if (pose) {
+                const im = this.imagenPose(pose);
+                if (!im) return;
+                ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+                if (alfa != null) ctx.globalAlpha = alfa;
+                const tam = h * 0.5, off = 40 / 300 * tam;
+                if (this.natural()) { const t = this.tActual || 0, giro = Math.sin(t * 1.7) * 1.5 * Math.PI / 180; ctx.translate(pos.x, pos.y); ctx.rotate(giro); ctx.translate(-pos.x, -pos.y); }
+                ctx.drawImage(im, pos.x - off, pos.y - off, tam, tam);
+                ctx.restore();
+                return;
+            }
+            if (this.c.mano === 'ninguna' && !this.c.mano_img) return;
             const clave = this.claveMano(), img = this.manos[clave];
             if (!img) return;
             ctx.save();
@@ -1124,7 +1206,7 @@
             adelgazar(b, W, H);
             let largoEsq = 0;
             for (let i = 0; i < W * H; i++) largoEsq += b[i];
-            const trazos = recorrerEsqueleto(b, W, H, alto * r).map(t => suavizarTrazo(t).map(([px, py]) => [(px - 2) / r + x0, (py - 2) / r + y0]));
+            const trazos = recorrerEsqueleto(b, W, H, alto * r, pos.map(q => (q[1] - y0) * r + 2)).map(t => suavizarTrazo(t).map(([px, py]) => [(px - 2) / r + x0, (py - 2) / r + y0]));
             if (!trazos.length) return (this.guiones[clave] = null);
             const grueso = largoEsq ? tinta / largoEsq / r : tam * 0.1;
             // Pasos: trazos con la punta en el papel y saltos por el aire (más rápidos) entre ellos.
@@ -1466,6 +1548,8 @@
     MotorPresentacion.urlMano = urlMano;
     MotorPresentacion.urlBanco = urlBanco;
     MotorPresentacion.PERSONAJES = PERSONAJES;
+    MotorPresentacion.POSES_MANO = POSES_MANO;
+    MotorPresentacion.svgPose = svgPose;
     MotorPresentacion.urlPersonaje = urlPersonaje;
     MotorPresentacion.duracionHabla = duracionHabla;
     window.MotorPresentacion = MotorPresentacion;

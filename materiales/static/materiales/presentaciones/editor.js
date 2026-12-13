@@ -560,6 +560,15 @@
         (quitar ? `<button type="button" class="btn btn-sm btn-link px-1" data-quitar="${prop}">${valor ? quitar : '<span class="text-muted">(ninguno)</span>'}</button>` : '') + '</div>';
 
     // Los campos de un elemento (se usan en el panel de la derecha y en la edición rápida del doble clic).
+    // La mano de este objeto: la predeterminada (escribe con la herramienta de la presentación y arrastra con la mano abierta)
+    // u otra escogida solo para él.
+    const MANOS_EL = [['', 'Predeterminada'], ['abierta', 'Mano abierta, palma abajo (arrastra)'], ['pinza', 'Agarra con dos dedos'],
+        ['senala', 'Empuja con un dedo'], ['escribe', 'La mano que escribe (con su herramienta)'], ['ninguna', 'Sin mano']];
+    function htmlManoElemento(el) {
+        return `<label class="form-label small mb-1"><i class="far fa-hand me-1"></i>Mano de este objeto</label>` +
+            `<select class="form-select form-select-sm mb-1" data-prop="mano_el">${opciones(MANOS_EL, el.mano_el || '')}</select>` +
+            `<div class="pe-manos-muestra mb-2">${['abierta', 'pinza', 'senala'].map(p => `<button type="button" class="${el.mano_el === p ? 'activa' : ''}" data-mano-el="${p}" title="${MANOS_EL.find(m => m[0] === p)[1]}"><img src="${MotorPresentacion.svgPose(p, c.piel || 'clara')}" alt=""></button>`).join('')}</div>`;
+    }
     function htmlElemento(el) {
         let h = '';
         const en = el.entrada || {};
@@ -616,6 +625,7 @@
             `<select class="form-select form-select-sm mb-1" data-entrada="efecto">${opciones(EFECTOS, en.efecto)}</select>` +
             (AYUDA_EFECTO[en.efecto] ? `<div class="form-text mt-0 mb-2">${AYUDA_EFECTO[en.efecto]}</div>` : '<div class="mb-2"></div>') +
             (en.efecto === 'mano' ? `<select class="form-select form-select-sm mb-2" data-entrada="desde">${opciones(DESDE, en.desde || 'abajo')}</select>` : '') +
+            (en.efecto !== 'ninguno' && en.efecto !== 'aparecer' ? htmlManoElemento(el) : '') +
             `<div class="row g-2 mb-2"><div class="col"><label class="form-label small mb-1">Dura (s)</label><input type="number" class="form-control form-control-sm" min="0.1" max="30" step="0.1" data-entrada="dur" value="${en.dur}"></div>` +
             `<div class="col"><label class="form-label small mb-1">Espera antes (s)</label><input type="number" class="form-control form-control-sm" min="0" max="30" step="0.1" data-entrada="retraso" value="${en.retraso || 0}"></div></div>` +
             (el.tipo !== 'texto' && el.tipo !== 'personaje' && !(dibujoInfo(el.icono) || {}).c ? `<button type="button" class="btn btn-sm btn-outline-primary w-100 mb-2" id="pe-paso-pintar" title="Deja este elemento como contorno y agrega encima una copia que la mano pinta después"><i class="fas fa-paint-roller me-1"></i>Agregar el paso de pintarlo</button>` : '') +
@@ -751,6 +761,7 @@
         if (!el) return;
         if (b.dataset.estilo) { el.entrada = el.entrada || {}; el.entrada.efecto = b.dataset.estilo; if (!el.entrada.dur) el.entrada.dur = duracionInicial(el); cambio('estilo-rapido'); return; }
         if (b.dataset.girar) { el.giro = Math.round(((el.giro || 0) + +b.dataset.girar + 540) % 360 - 180); cambio('girar-' + el.id); return; }
+        if (b.dataset.manoEl) { el.mano_el = el.mano_el === b.dataset.manoEl ? '' : b.dataset.manoEl; cambio('mano-el-' + el.id); return; }
         if (b.dataset.voltear) { const k = b.dataset.voltear === 'h' ? 'espejo_h' : 'espejo_v'; el[k] = !el[k]; cambio('voltear'); return; }
         if (b.hasAttribute('data-centrar')) { el.x = Math.round((ANCHO - el.w) / 2); el.y = Math.round((ALTO - el.h) / 2); cambio('centrar'); return; }
         if (b.dataset.alternar) { el[b.dataset.alternar] = !el[b.dataset.alternar]; cambio('alt'); }
