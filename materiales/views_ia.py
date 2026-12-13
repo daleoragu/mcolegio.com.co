@@ -69,7 +69,7 @@ def _ejecutar(request, a, accion, datos, contexto, detalle=''):
     return resultado, None
 
 
-def _foto_limpia(crudo):
+def _foto_limpia(crudo, lado=768):
     """La foto para «Mi personaje»: se vuelve a guardar como JPEG pequeño (sin datos de ubicación ni del celular)
     y solo se manda a la IA; no se guarda en la plataforma. Devuelve (tipo, base64) o None."""
     import base64
@@ -88,7 +88,7 @@ def _foto_limpia(crudo):
         if im.format not in (None, 'JPEG', 'PNG') or min(im.size) < 64:
             return None
         im = im.convert('RGB')
-        im.thumbnail((768, 768))
+        im.thumbnail((lado, lado))
         salida = io.BytesIO()
         im.save(salida, 'JPEG', quality=85)
     except Exception:
@@ -122,6 +122,11 @@ def accion(request, a, accion):
         foto = _foto_limpia(datos.pop('foto', None))
         if foto is None:
             return JsonResponse({'ok': False, 'error': 'Escoja una foto (JPG o PNG) en la que se le vea la cara.'}, status=400)
+        contexto['foto'] = foto
+    if accion == 'ajedrez':                 # página o foto con diagramas: más resolución para ver las piezas
+        foto = _foto_limpia(datos.pop('foto', None), 1400)
+        if foto is None:
+            return JsonResponse({'ok': False, 'error': 'Escoja una imagen JPG o PNG con uno o varios tableros.'}, status=400)
         contexto['foto'] = foto
     if accion == 'rubrica':
         from aula import logica

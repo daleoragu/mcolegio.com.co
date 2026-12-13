@@ -104,6 +104,7 @@ ACCIONES = {
     'revisar': {'nombre': 'Revisar el texto', 'creditos': 8, 'tokens': 5000},
     'llenar': {'nombre': 'Llenar el formato', 'creditos': 6, 'tokens': 9000},
     'personaje': {'nombre': 'Mi personaje desde una foto', 'creditos': 1, 'tokens': 600},
+    'ajedrez': {'nombre': 'Leer diagramas de ajedrez', 'creditos': 2, 'tokens': 1500},
 }
 AJUSTES_PIAR = {
     'lectura': 'lectura más sencilla: frases cortas, vocabulario cotidiano, una idea por oración',
@@ -393,6 +394,55 @@ def _p_personaje(d, ctx):
     return [{'type': 'image', 'source': {'type': 'base64', 'media_type': tipo, 'data': datos}}, {'type': 'text', 'text': texto}]
 
 
+def _p_ajedrez(d, ctx):
+    """Una imagen (página de libro, captura, foto de un tablero): la IA solo copia las posiciones que ve."""
+    texto = (
+        'La imagen trae uno o varios diagramas de ajedrez (una página de un libro, una captura o una foto de un '
+        'tablero). Copia cada posición en notación FEN, solo la parte de las piezas (8 filas separadas por /, de la '
+        'fila 8 a la 1, mayúsculas = blancas, minúsculas = negras, números = casillas vacías). Mira con cuidado la '
+        'orientación: si las coordenadas muestran que el tablero está al revés, corrígelo.\n'
+        'Para cada diagrama devuelve también: "turno" ("w" si juegan blancas, "b" si juegan negras, según lo que diga '
+        'el texto cercano; "w" si no se sabe), "titulo" (el texto corto que acompaña al diagrama, si hay) y '
+        '"solucion" (las jugadas de la solución si están impresas, en notación algebraica; vacío si no).\n'
+        'Devuelve solo este JSON: {"posiciones": [{"fen": "...", "turno": "w", "titulo": "...", "solucion": "..."}]} '
+        'con máximo 12 posiciones. Si la imagen no tiene ningún tablero de ajedrez, devuelve {"rechazo": "fuera_de_alcance"}.')
+    tipo, datos = ctx['foto']
+    return [{'type': 'image', 'source': {'type': 'base64', 'media_type': tipo, 'data': datos}}, {'type': 'text', 'text': texto}]
+
+
+_FILA = re.compile(r'^[pnbrqkPNBRQK1-8]{1,8}$')
+
+
+def fen_valido(fen):
+    """¿Es la parte de las piezas de un FEN con 8 filas de 8 casillas y un rey de cada color?"""
+    filas = str(fen or '').split('/')
+    if len(filas) != 8 or not all(_FILA.match(f) for f in filas):
+        return False
+    if any(sum(int(c) if c.isdigit() else 1 for c in f) != 8 for f in filas):
+        return False
+    todo = ''.join(filas)
+    return todo.count('K') == 1 and todo.count('k') == 1
+
+
+def _v_ajedrez(obj, d, ctx):
+    from django.utils.html import strip_tags
+    if not isinstance(obj, dict) or not isinstance(obj.get('posiciones'), list):
+        raise ValueError('Debe traer la lista "posiciones".')
+    salida = []
+    for p in obj['posiciones'][:12]:
+        if not isinstance(p, dict):
+            continue
+        fen = str(p.get('fen') or '').strip().split(' ')[0]
+        if not fen_valido(fen):
+            continue
+        salida.append({'fen': fen, 'turno': 'b' if p.get('turno') == 'b' else 'w',
+                       'titulo': B.texto_plano(strip_tags(str(p.get('titulo') or '')), 80),
+                       'solucion': B.texto_plano(strip_tags(str(p.get('solucion') or '')), 200)})
+    if not salida:
+        raise ValueError('Ninguna posición tiene 8 filas de 8 casillas con un rey de cada color.')
+    return {'posiciones': salida}
+
+
 def _v_personaje(obj, d, ctx):
     from . import personaje as P
     if not isinstance(obj, dict):
@@ -406,7 +456,7 @@ def _v_personaje(obj, d, ctx):
 
 PROMPTS = {'guia': _p_guia, 'actividad': _p_actividad, 'cuadernillo': _p_cuadernillo, 'piar': _p_piar,
            'rubrica': _p_rubrica, 'retro': _p_retro, 'revisar': _p_revisar, 'llenar': _p_llenar,
-           'personaje': _p_personaje}
+           'personaje': _p_personaje, 'ajedrez': _p_ajedrez}
 
 
 # ---------------------------------------------------------------------------
@@ -526,4 +576,4 @@ def _v_revisar(obj, d, ctx):
 
 VALIDAR = {'guia': _v_bloques, 'actividad': _v_actividad, 'cuadernillo': _v_cuadernillo, 'piar': _v_piar,
            'rubrica': _v_rubrica, 'retro': _v_retro, 'revisar': _v_revisar, 'llenar': _v_llenar,
-           'personaje': _v_personaje}
+           'personaje': _v_personaje, 'ajedrez': _v_ajedrez}

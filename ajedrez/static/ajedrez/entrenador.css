@@ -82,3 +82,146 @@ button.aj-act:hover{border-color:var(--etapa,#1d4ed8);background:#fff}
 .aj-act.tarea > i{color:#b45309}
 .aj-lecturas{display:grid;gap:4px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;font-size:.88rem}
 @media (prefers-reduced-motion:reduce){.aj-pieza{transition:none}.aj-tablero.error{animation:none}.aj-casilla.pista::before{animation:none}}
+
+/* Subir partidas y ejercicios */
+.aj-imp-lista { display: flex; flex-direction: column; gap: .4rem; max-height: 46vh; overflow-y: auto; padding-right: .2rem; }
+.aj-imp-item { display: flex; gap: .5rem; align-items: flex-start; border: 1px solid #dee2e6; border-radius: .5rem; padding: .45rem .55rem; background: #fff; font-size: .82rem; }
+.aj-imp-item.fuera { opacity: .55; }
+.aj-imp-icono { color: #6c5ce7; width: 1.1rem; text-align: center; margin-top: .3rem; }
+.min-w-0 { min-width: 0; }
+.aj-mio { display: flex; align-items: center; gap: .4rem; padding: .3rem 0; border-bottom: 1px solid #eef0f3; }
+.aj-mio .aj-imp-icono { margin-top: 0; }
+.aj-editor-pos { border: 2px dashed #6c5ce7; border-radius: .6rem; padding: .6rem; margin-top: .6rem; background: #f8f7ff; font-size: .85rem; }
+.aj-paleta { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .25rem; }
+.aj-paleta button { aspect-ratio: 1; border: 1px solid #ced4da; border-radius: .4rem; background: #fff; padding: 2px; display: flex; align-items: center; justify-content: center; }
+.aj-paleta button svg { width: 100%; height: 100%; }
+.aj-paleta button.activa { border-color: #6c5ce7; box-shadow: 0 0 0 2px #6c5ce7; background: #efecff; }
+
+/* Analizar jugadas */
+.aj-an-barra{position:relative;height:18px;border-radius:9px;background:#f8fafc;border:1px solid #cbd5e1;overflow:hidden;margin-bottom:8px}
+.aj-an-barra .neg{position:absolute;left:0;top:0;bottom:0;width:50%;background:#1f2937;transition:width .4s}
+.aj-an-barra span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:#fff;mix-blend-mode:difference}
+.aj-an-clase{display:inline-block;color:#fff;border-radius:999px;padding:0 .55rem;font-size:.78rem;font-weight:700;margin-left:.3rem}
+.aj-an-jugadas{max-height:220px;overflow-y:auto}
+.aj-an-jugadas button i{font-style:normal;font-weight:800;margin-left:2px;font-size:.8em}
+.aj-an-jugadas button.c-imprecision{background:#fef9c3}
+.aj-an-jugadas button.c-error{background:#ffedd5}
+.aj-an-jugadas button.c-grave{background:#fee2e2}
+.aj-an-tabla{font-size:.82rem;text-align:center}
+.aj-an-tabla th:first-child{text-align:left}
+
+/* Pantalla completa */
+.aj.completa{position:fixed;inset:0;z-index:1085;background:#f4f6fb;overflow:auto;padding:10px 18px 18px;margin:0;max-width:none}
+.aj.completa .aj-cabeza{display:none}
+.aj:not(.completa) #aj-completa span{display:none}
+.aj:not(.completa) #aj-completa i{margin:0!important}
+.aj.completa .aj-pestanas{margin-bottom:8px}
+.aj.completa .aj-cuerpo{grid-template-columns:minmax(0,min(calc(100vh - 140px),62vw)) minmax(300px,1fr)}
+.aj.completa .aj-tablero-caja{top:0}
+.aj.completa .aj-lado{max-height:calc(100vh - 80px);overflow-y:auto;padding-right:4px}
+@media (max-width:900px){.aj.completa .aj-cuerpo{grid-template-columns:1fr}.aj.completa .aj-lado{max-height:none}}
+body.aj-sin-scroll{overflow:hidden}
+.aj-an-jugadas button.actual{background:#1d4ed8;color:#fff}
+
+/* Jugar contra la computadora */
+.aj-reloj{display:flex;align-items:center;justify-content:space-between;border:1px solid #e2e8f0;border-radius:10px;padding:6px 10px;background:#fff;margin:6px 0}
+.aj-reloj .quien{display:flex;align-items:center;gap:6px;font-weight:600;font-size:.9rem}
+.aj-reloj .quien svg{width:22px;height:22px}
+.aj-reloj .t{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.35rem;color:#334155}
+.aj-reloj.activo{border-color:#1d4ed8;box-shadow:0 0 0 2px rgba(29,78,216,.18)}
+.aj-reloj.activo .t{color:#1d4ed8}
+.aj-reloj.poco .t{color:#dc2626}
+.aj-jg-estado{min-height:1.4em;font-size:.9rem}
+.aj-jg-alerta{border:2px solid;border-radius:10px;padding:8px 10px;background:#fff7ed;margin:6px 0}
+.aj-jg-resultado{font-size:1.4rem;font-weight:800}
+.aj-jg-resultado.gane{color:#15803d}.aj-jg-resultado.perdi{color:#b91c1c}.aj-jg-resultado.tablas{color:#475569}
+.aj-res{font-size:.72rem;font-weight:700;border-radius:999px;padding:0 .45rem;background:#e2e8f0}
+.aj-res.gane{background:#dcfce7;color:#166534}.aj-res.perdi{background:#fee2e2;color:#991b1b}
+.aj-cuenta-caja{border:1px solid #c7d2fe;background:#eef2ff;border-radius:12px;padding:10px 12px;font-size:.88rem}
+#aj-jg-jugadas{max-height:140px;overflow-y:auto}
+
+/* Táctica */
+.aj-tac-cabeza{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin-bottom:8px}
+.aj-tac-puntaje{flex:1 1 150px;background:linear-gradient(135deg,#1e3a8a,#4f46e5);color:#fff;border-radius:12px;padding:8px 12px}
+.aj-tac-puntaje .n{font-size:2rem;font-weight:800;line-height:1}
+.aj-tac-puntaje .prov{font-size:1rem;opacity:.7;margin-left:2px}
+.aj-tac-puntaje .t{font-size:.78rem;opacity:.9}
+.aj-tac-puntaje .t b{color:#fff!important;background:rgba(255,255,255,.18);border-radius:6px;padding:0 4px}
+.aj-tac-dato{flex:0 1 auto;min-width:72px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:6px 8px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.aj-tac-dato b{font-size:1.1rem}.aj-tac-dato span{font-size:.68rem;color:#64748b;line-height:1.1}
+.aj-tac-modos{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.aj-tac-modos button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:.25rem .7rem;font-size:.82rem;display:flex;align-items:center;gap:5px}
+.aj-tac-modos button.activo{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.aj-tac-modos button.hecho::after{content:'✓';color:#16a34a;font-weight:800}
+.aj-tac-modos button.activo.hecho::after{color:#bbf7d0}
+.aj-tema-fila{display:grid;grid-template-columns:minmax(0,1fr) 110px 64px;gap:6px;align-items:center;font-size:.8rem;cursor:pointer;padding:2px 4px;border-radius:6px}
+.aj-tema-fila:hover{background:#f1f5f9}
+.aj-tema-barra{height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden}.aj-tema-barra i{display:block;height:100%}
+.aj-tema-fila small{color:#64748b;text-align:right}
+.aj-rush{display:flex;align-items:center;gap:14px;background:#0f172a;color:#fff;border-radius:12px;padding:8px 14px;margin-bottom:8px}
+.aj-rush .t{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums}.aj-rush .t.poco{color:#f87171}
+.aj-rush .pts{font-size:1.2rem;font-weight:700}.aj-rush .fallos{margin-left:auto;color:#f87171;display:flex;gap:4px}
+.aj-rush-inicio,.aj-rush-fin{border:1px dashed #94a3b8;border-radius:12px;padding:10px 12px;margin-bottom:8px;text-align:center}
+
+/* Repertorios con variantes */
+.aj .aj-rep { margin-bottom: .25rem; }
+.aj .aj-rep > summary { cursor: pointer; list-style: revert; padding: .25rem 0; }
+.aj .aj-rep > summary .aj-grupo-tit { margin: 0; }
+.aj .aj-imp-ramas { font-size: .8em; color: var(--bs-secondary-color); white-space: normal; }
+.aj .aj-ap-ramas button b { font-weight: 600; }
+
+/* Mi progreso (panel premium) */
+.aj { --aj-serie: #257de0; --aj-tinta2: #666; --aj-rejilla: #e7e7e7; --aj-sup: #fff; --aj-bien: #0aac23; --aj-mal: #dc3c3d; --aj-medio: #9c9c9c; }
+[data-bs-theme="dark"] .aj { --aj-serie: #338ced; --aj-tinta2: #9c9c9c; --aj-rejilla: #303030; --aj-sup: #191919; }
+.aj .aj-caja-prog { background: var(--bs-body-bg); border: 1px solid var(--bs-border-color); border-radius: .75rem; padding: .85rem 1rem; height: 100%; }
+.aj details.aj-caja-prog > summary { cursor: pointer; }
+.aj .aj-hoy { display: flex; align-items: center; gap: .6rem; padding: .45rem 0; border-bottom: 1px dashed var(--bs-border-color); font-size: .9rem; }
+.aj .aj-hoy:last-child { border-bottom: 0; }
+.aj .aj-hoy > i { width: 1.2rem; text-align: center; color: var(--aj-serie); }
+.aj .aj-hoy.hecho > span { color: var(--aj-tinta2); text-decoration: line-through; }
+.aj .aj-semana { display: grid; grid-template-columns: repeat(7, 1fr); gap: .3rem; margin-bottom: .6rem; }
+.aj .aj-dia { text-align: center; border-radius: .5rem; padding: .25rem 0; background: var(--bs-tertiary-bg); font-size: .75rem; color: var(--aj-tinta2); }
+.aj .aj-dia span { display: block; font-weight: 600; }
+.aj .aj-dia.activo { background: rgba(10, 172, 35, .15); color: var(--bs-body-color); }
+.aj .aj-dia.activo i { color: var(--aj-bien); }
+.aj .aj-dia.hoy { outline: 2px solid var(--aj-serie); }
+.aj .aj-meta { font-size: .85rem; margin-bottom: .45rem; }
+.aj .aj-metas-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .4rem; margin-top: .4rem; }
+.aj .aj-plan-semana { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .4rem; font-size: .82rem; }
+.aj .aj-plan-semana > div { border: 1px solid var(--bs-border-color); border-radius: .5rem; padding: .4rem .55rem; }
+.aj .aj-plan-semana > div.hoy { border-color: var(--aj-serie); box-shadow: inset 0 0 0 1px var(--aj-serie); }
+.aj .aj-plan-semana b { display: block; }
+.aj .aj-graf { width: 100%; height: auto; display: block; }
+.aj .aj-graf .rejilla { stroke: var(--aj-rejilla); stroke-width: 1; }
+.aj .aj-graf .eje { fill: var(--aj-tinta2); font-size: 11px; }
+.aj .aj-graf .serie { fill: none; stroke: var(--aj-serie); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.aj .aj-graf .ultimo { fill: var(--aj-serie); stroke: var(--aj-sup); stroke-width: 2; }
+.aj .aj-graf .punto rect { fill: transparent; }
+.aj .aj-graf .punto line, .aj .aj-graf .punto circle { opacity: 0; }
+.aj .aj-graf .punto line { stroke: var(--aj-tinta2); stroke-width: 1; stroke-dasharray: 3 3; }
+.aj .aj-graf .punto circle { fill: var(--aj-serie); stroke: var(--aj-sup); stroke-width: 2; }
+.aj .aj-graf .punto:hover line, .aj .aj-graf .punto:hover circle { opacity: 1; }
+.aj .aj-graf-vacia { color: var(--aj-tinta2); font-size: .85rem; padding: 1.2rem .5rem; text-align: center; background: var(--bs-tertiary-bg); border-radius: .5rem; }
+.aj .aj-barra-fila { display: grid; grid-template-columns: minmax(90px, 34%) 1fr auto; align-items: center; gap: .5rem; font-size: .85rem; margin: .25rem 0; }
+.aj .aj-barra-fila .pista { height: 10px; background: var(--bs-tertiary-bg); border-radius: 5px; overflow: hidden; }
+.aj .aj-barra-fila .valor { display: block; height: 100%; background: var(--aj-serie); border-radius: 0 4px 4px 0; }
+.aj .aj-barra-fila .cifra { min-width: 5.5rem; text-align: right; }
+.aj .aj-res-barra { display: flex; gap: 2px; min-width: 120px; height: 18px; font-size: .7rem; line-height: 18px; color: #fff; text-align: center; }
+.aj .aj-res-barra span { border-radius: 3px; min-width: 16px; }
+.aj .aj-res-barra .g { background: var(--aj-bien); }
+.aj .aj-res-barra .t { background: var(--aj-medio); }
+.aj .aj-res-barra .p { background: var(--aj-mal); }
+.aj .aj-barra-fila.tocable { cursor: pointer; border-radius: .35rem; } .aj .aj-barra-fila.tocable:hover { background: var(--bs-tertiary-bg); }
+.aj.sin-tablero .aj-cuerpo{grid-template-columns:1fr}.aj.sin-tablero .aj-tablero-caja{display:none}
+
+/* Estilo del tablero */
+.aj-pieza img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+.aj.pz-imagen .aj-pieza{inset:1%}
+.aj-estilo{margin-top:10px;border:1px solid var(--bs-border-color);border-radius:12px;padding:10px 12px;background:var(--bs-body-bg)}
+.aj-est-opciones{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.aj-est-op{display:flex;flex-direction:column;align-items:center;gap:3px;border:2px solid var(--bs-border-color);border-radius:10px;background:var(--bs-body-bg);padding:5px 7px;font-size:.75rem;cursor:pointer;min-width:62px}
+.aj-est-op.activo{border-color:#2563eb;box-shadow:0 0 0 2px rgba(37,99,235,.2)}
+.aj-est-op input[type=color]{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer}
+.aj-muestra{width:34px;height:34px;border-radius:6px;background:conic-gradient(var(--o) 0 25%,var(--c) 0 50%,var(--o) 0 75%,var(--c) 0) 0 0/50% 50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.aj-est-pz{display:flex;height:34px}
+.aj-est-pz svg,.aj-est-pz img{width:30px;height:34px;object-fit:contain}

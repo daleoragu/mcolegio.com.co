@@ -3,7 +3,7 @@
 {% block page_title %}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'ajedrez/entrenador.css' %}">
-<div class="aj" id="aj" data-guardar="{% url 'ajedrez:guardar' %}" data-hoy="{{ hoy }}">
+<div class="aj" id="aj" data-guardar="{% url 'ajedrez:guardar' %}" data-hoy="{{ hoy }}" data-motor="{% static 'ajedrez/motor/stockfish.js' %}" data-motor-wasm="{% static 'ajedrez/motor/stockfish.wasm' %}"{% if url_ia %} data-ia="{{ url_ia }}"{% endif %}>
   {% csrf_token %}
   <div class="aj-cabeza">
     <h1 class="h3 fw-bold mb-0"><span class="aj-logo" aria-hidden="true"></span>Entrenador de ajedrez</h1>
@@ -11,10 +11,16 @@
   </div>
   <ul class="nav nav-pills aj-pestanas" role="tablist">
     <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#aj-p-plan" type="button" role="tab"><i class="fas fa-route me-1"></i>Plan de entrenamiento</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-jugar" type="button" role="tab"><i class="fas fa-chess me-1"></i>Jugar</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-tactica" type="button" role="tab"><i class="fas fa-bolt me-1"></i>Táctica</button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-aperturas" type="button" role="tab"><i class="fas fa-chess-knight me-1"></i>Aperturas y defensas</button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-ejercicios" type="button" role="tab" id="aj-tab-ejercicios"><i class="fas fa-puzzle-piece me-1"></i>Ejercicios</button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-principios" type="button" role="tab"><i class="fas fa-lightbulb me-1"></i>Principios</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-analizar" type="button" role="tab"><i class="fas fa-magnifying-glass-chart me-1"></i>Analizar jugadas</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-subir" type="button" role="tab"><i class="fas fa-file-arrow-up me-1"></i>Subir partidas y ejercicios</button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-progreso" type="button" role="tab"><i class="fas fa-chart-line me-1"></i>Mi progreso</button></li>
+    <li class="nav-item ms-auto"><button class="btn btn-sm btn-outline-secondary rounded-pill" id="aj-estilo-btn" type="button" title="Colores del tablero y estilo de las piezas" aria-expanded="false" aria-controls="aj-estilo"><i class="fas fa-palette"></i><span class="visually-hidden">Estilo del tablero</span></button></li>
+    <li class="nav-item"><button class="btn btn-sm btn-outline-secondary rounded-pill" id="aj-completa" type="button" title="Pantalla completa (Esc para salir)"><i class="fas fa-expand me-1"></i><span>Pantalla completa</span></button></li>
   </ul>
 
   <div class="aj-cuerpo">
@@ -24,11 +30,75 @@
         <div class="aj-mensaje" id="aj-mensaje" role="status" aria-live="polite"></div>
         <div class="aj-controles" id="aj-controles"></div>
       </div>
+      <div class="aj-estilo d-none" id="aj-estilo"></div>
     </div>
 
     <div class="tab-content aj-lado">
       <div class="tab-pane fade show active" id="aj-p-plan" role="tabpanel">
         <div id="aj-plan"></div>
+      </div>
+      <div class="tab-pane fade" id="aj-p-jugar" role="tabpanel">
+        <div id="aj-jg-config">
+          <h2 class="h6 fw-bold mb-2"><i class="fas fa-robot me-1"></i>Jugar contra la computadora</h2>
+          <label class="small fw-semibold" for="aj-jg-nivel">Nivel de la computadora</label>
+          <select class="form-select form-select-sm mb-2" id="aj-jg-nivel">
+            <option value="400">400 · Empezando</option><option value="600">600</option><option value="800">800</option><option value="1000">1000</option>
+            <option value="1200">1200</option><option value="1350">1350</option><option value="1450">1450</option><option value="1550">1550</option>
+            <option value="1650">1650</option><option value="1800">1800</option><option value="2000">2000</option><option value="2200">2200</option>
+            <option value="2500">2500 · Maestro</option><option value="3200">Máximo</option>
+          </select>
+          <div class="small fw-semibold">Color</div>
+          <div class="btn-group btn-group-sm w-100 mb-2" role="group">
+            <input type="radio" class="btn-check" name="aj-jg-color" id="aj-jg-w" value="w"><label class="btn btn-outline-secondary" for="aj-jg-w">Blancas</label>
+            <input type="radio" class="btn-check" name="aj-jg-color" id="aj-jg-azar" value="azar" checked><label class="btn btn-outline-secondary" for="aj-jg-azar">Al azar</label>
+            <input type="radio" class="btn-check" name="aj-jg-color" id="aj-jg-b" value="b"><label class="btn btn-outline-secondary" for="aj-jg-b">Negras</label>
+          </div>
+          <label class="small fw-semibold" for="aj-jg-reloj">Reloj</label>
+          <select class="form-select form-select-sm mb-2" id="aj-jg-reloj">
+            <option value="">Sin reloj (para pensar con calma)</option><option value="5+3">5 min + 3 s</option><option value="10+0">10 min</option>
+            <option value="15+10">15 min + 10 s</option><option value="30+0">30 min</option>
+          </select>
+          <div class="form-check form-switch small"><input class="form-check-input" type="checkbox" id="aj-jg-avisos" checked><label class="form-check-label" for="aj-jg-avisos">Avisarme si cometo un error grave (puedo pensar otra jugada)</label></div>
+          <div class="form-check form-switch small mb-2"><input class="form-check-input" type="checkbox" id="aj-jg-posicion"><label class="form-check-label" for="aj-jg-posicion">Empezar desde la posición que hay en el tablero</label></div>
+          <button class="btn btn-primary w-100" id="aj-jg-empezar" type="button"><i class="fas fa-play me-1"></i>Jugar</button>
+          <div id="aj-jg-historial" class="small mt-3"></div>
+        </div>
+        <div id="aj-jg-partida" class="d-none">
+          <div class="aj-reloj rival" id="aj-jg-reloj-rival"><span class="quien"></span><span class="t"></span></div>
+          <div class="aj-jg-estado" id="aj-jg-estado" role="status" aria-live="polite"></div>
+          <div id="aj-jg-aviso"></div>
+          <div class="aj-jugadas" id="aj-jg-jugadas"></div>
+          <div class="aj-reloj mio" id="aj-jg-reloj-mio"><span class="quien"></span><span class="t"></span></div>
+          <div class="d-flex flex-wrap gap-2 mt-2" id="aj-jg-botones">
+            <button class="btn btn-sm btn-outline-warning" data-jg="pista" type="button"><i class="far fa-lightbulb me-1"></i>Pista</button>
+            <button class="btn btn-sm btn-outline-secondary" data-jg="deshacer" type="button"><i class="fas fa-rotate-left me-1"></i>Deshacer</button>
+            <button class="btn btn-sm btn-outline-secondary" data-jg="tablas" type="button"><i class="far fa-handshake me-1"></i>Ofrecer tablas</button>
+            <button class="btn btn-sm btn-outline-danger" data-jg="rendirse" type="button"><i class="far fa-flag me-1"></i>Rendirse</button>
+          </div>
+          <div id="aj-jg-fin" class="d-none mt-3"></div>
+        </div>
+      </div>
+      <div class="tab-pane fade" id="aj-p-tactica" role="tabpanel">
+        <div class="aj-tac-cabeza" id="aj-tac-cabeza"></div>
+        <div class="aj-tac-modos" role="group" aria-label="Modo">
+          <button type="button" class="activo" data-modo="entrenar"><i class="fas fa-dumbbell"></i>Entrenar</button>
+          <button type="button" data-modo="tema"><i class="fas fa-tags"></i>Por tema</button>
+          <button type="button" data-modo="rush"><i class="fas fa-stopwatch"></i>Contrarreloj</button>
+          <button type="button" data-modo="dia"><i class="far fa-calendar-check"></i>Del día</button>
+          <button type="button" data-modo="fallados"><i class="fas fa-rotate"></i>Repasar fallados</button>
+        </div>
+        <select class="form-select form-select-sm mb-2 d-none" id="aj-tac-tema" aria-label="Tema"></select>
+        <div id="aj-tac-rush" class="d-none"></div>
+        <div class="aj-explicacion" id="aj-tac-info"></div>
+        <div class="d-flex flex-wrap gap-2 mt-2" id="aj-tac-botones">
+          <button class="btn btn-sm btn-outline-warning" data-tac="pista" type="button"><i class="far fa-lightbulb me-1"></i>Pista</button>
+          <button class="btn btn-sm btn-outline-secondary" data-tac="solucion" type="button"><i class="far fa-eye me-1"></i>Ver solución</button>
+          <button class="btn btn-sm btn-primary" data-tac="siguiente" type="button"><i class="fas fa-forward me-1"></i>Siguiente</button>
+          <button class="btn btn-sm btn-outline-primary" data-tac="analizar" type="button" title="Abrir esta posición en «Analizar jugadas»"><i class="fas fa-magnifying-glass-chart"></i></button>
+          <div class="form-check form-switch small ms-auto align-self-center mb-0"><input class="form-check-input" type="checkbox" id="aj-tac-auto" checked><label class="form-check-label" for="aj-tac-auto">Seguir solo al acertar</label></div>
+        </div>
+        <div id="aj-tac-temas" class="mt-3"></div>
+        <p class="small text-muted mt-2 mb-0">Problemas de la base pública de Lichess (dominio público, CC0). Su puntaje sube cuando resuelve problemas de su nivel o más difíciles.</p>
       </div>
       <div class="tab-pane fade" id="aj-p-aperturas" role="tabpanel">
         <div id="aj-repasar" class="aj-repasar"></div>
@@ -44,6 +114,9 @@
           </div>
           <div class="aj-explicacion" id="aj-explicacion"></div>
           <div class="aj-jugadas" id="aj-jugadas"></div>
+          <div id="aj-ap-editar" class="aj-ap-editar small"></div>
+          <div id="aj-ap-ramas" class="aj-ap-ramas small"></div>
+          <button class="btn btn-sm btn-outline-primary mt-2" id="aj-ap-analizar" type="button"><i class="fas fa-magnifying-glass-chart me-1"></i>Analizar esta partida con la computadora</button>
           <details class="mt-2"><summary class="fw-semibold small">El plan después de la apertura</summary><p class="small mt-1 mb-0" id="aj-ap-plan"></p></details>
         </div>
       </div>
@@ -67,15 +140,60 @@
         <p class="small text-muted">Ideas que sirven en cualquier apertura. Toque una para verla en el tablero.</p>
         <div id="aj-principios" class="aj-principios"></div>
       </div>
+      <div class="tab-pane fade" id="aj-p-analizar" role="tabpanel">
+        <p class="small text-muted mb-2">Juegue en el tablero (los dos bandos) o escoja una partida: la computadora le dice si cada jugada fue <b>la mejor</b>, <b>buena</b>, una <b>imprecisión</b>, un <b>error</b> o un <b>error grave</b>, por qué, y cuál era la mejor.</p>
+        <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+          <select class="form-select form-select-sm w-auto flex-grow-1" id="aj-an-partida" aria-label="Partida para analizar"></select>
+          <button class="btn btn-sm btn-primary" id="aj-an-todo" type="button"><i class="fas fa-play me-1"></i>Analizar toda la partida</button>
+        </div>
+        <div class="form-check form-switch small mb-2"><input class="form-check-input" type="checkbox" id="aj-an-vivo" checked><label class="form-check-label" for="aj-an-vivo">Revisar cada jugada apenas la hago</label></div>
+        <div id="aj-an-estado" class="small mb-2" role="status" aria-live="polite"></div>
+        <div class="aj-an-barra" id="aj-an-barra" title="Evaluación: a la derecha, ventaja de las blancas"><div class="neg"></div><span></span></div>
+        <div id="aj-an-resumen"></div>
+        <div class="aj-explicacion" id="aj-an-explica"></div>
+        <div class="aj-jugadas aj-an-jugadas" id="aj-an-jugadas"></div>
+        <p class="small text-muted mt-2 mb-0">La evaluación se mide en peones: +1.0 es como tener un peón de más con blancas; −1.0, con negras; M3 es mate en 3. Motor: Stockfish (licencia GPL v3).</p>
+      </div>
+      <div class="tab-pane fade" id="aj-p-subir" role="tabpanel">
+        <div class="aj-cuenta-caja mb-3">
+          <div class="fw-bold mb-1"><i class="fas fa-cloud-arrow-down me-1"></i>Traer mis partidas de Chess.com o Lichess</div>
+          <div class="d-flex flex-wrap gap-2">
+            <select class="form-select form-select-sm w-auto" id="aj-cu-sitio" aria-label="Sitio"><option value="chesscom">Chess.com</option><option value="lichess">Lichess</option></select>
+            <input class="form-control form-control-sm w-auto flex-grow-1" id="aj-cu-usuario" placeholder="Su usuario" maxlength="30" autocomplete="off" spellcheck="false">
+            <select class="form-select form-select-sm w-auto" id="aj-cu-cuantas" aria-label="Cuántas"><option value="10">Últimas 10</option><option value="20" selected>Últimas 20</option><option value="50">Últimas 50</option></select>
+            <button class="btn btn-sm btn-primary" id="aj-cu-traer" type="button"><i class="fas fa-download me-1"></i>Traer</button>
+          </div>
+          <div class="small text-muted mt-1">Solo se leen sus partidas públicas; no se pide contraseña. Después toque «Analizar mis partidas» y sus errores quedan como ejercicios para repasar.</div>
+        </div>
+        <p class="small text-muted mb-2">Pegue o suba sus partidas y ejercicios: el entrenador los ordena para practicar. Sirve con archivos <b>PGN</b>, posiciones <b>FEN</b> (con la solución al lado, si la tiene), listas de jugadas como <code>1.e4 e5 2.Cf3 Cc6</code> (también en español) e <b>imágenes</b> de diagramas.
+          <b>Repertorios con variantes</b>: un PGN con ramas entre paréntesis, o un <b>.zip</b> con un archivo por capítulo, queda como un repertorio con cada variante para practicar, con sus consejos y trampas.</p>
+        <textarea id="aj-imp-texto" class="form-control form-control-sm mb-2" rows="6" spellcheck="false" style="font-family:ui-monospace,Consolas,monospace"
+                  placeholder="[Event &quot;Partida de clase&quot;]&#10;1. e4 e5 2. Nf3 {Ataca el peón} Nc6 3. Bc4 Bc5&#10;&#10;6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1  Td8#&#10;&#10;r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4"></textarea>
+        <div class="d-flex flex-wrap gap-2 mb-2">
+          <button class="btn btn-sm btn-primary" id="aj-imp-leer" type="button"><i class="fas fa-wand-magic-sparkles me-1"></i>Ordenar</button>
+          <label class="btn btn-sm btn-outline-secondary mb-0"><i class="fas fa-file-lines me-1"></i>Subir archivo (.pgn, .txt, .zip)<input type="file" id="aj-imp-archivo" accept=".pgn,.txt,.fen,.zip,text/plain,application/zip" hidden multiple></label>
+          <label class="btn btn-sm btn-outline-secondary mb-0" title="Docentes: la IA lee los diagramas (2 créditos)"><i class="far fa-image me-1"></i>Subir imagen (PNG o JPG)<input type="file" id="aj-imp-imagen" accept="image/png,image/jpeg" hidden></label>
+        </div>
+        <div id="aj-imp-estado" class="small mb-2" role="status" aria-live="polite"></div>
+        <div id="aj-imp-vista"></div>
+        <div id="aj-editor-pos" class="aj-editor-pos d-none"></div>
+        <div class="d-flex flex-wrap align-items-center gap-2 mt-3 mb-1"><h3 class="h6 fw-bold mb-0 me-auto">Mis partidas y ejercicios</h3>
+          <button class="btn btn-sm btn-outline-primary" id="aj-lote" type="button"><i class="fas fa-magnifying-glass-chart me-1"></i>Analizar mis partidas y sacar mis errores</button></div>
+        <div id="aj-lote-estado" class="small mb-1" role="status" aria-live="polite"></div>
+        <div id="aj-mios" class="small"></div>
+      </div>
       <div class="tab-pane fade" id="aj-p-progreso" role="tabpanel">
         <div id="aj-progreso"></div>
-        <p class="small text-muted mt-3 mb-0">Cada línea que practica sin errores sube de nivel y vuelve a aparecer más tarde (1, 3, 7, 14 y 30 días). Si se equivoca, vuelve a empezar. Así se aprende de memoria sin cansarse.</p>
+        <p class="small text-muted mt-3 mb-0">Las líneas de aperturas: cada línea que practica sin errores sube de nivel y vuelve a aparecer más tarde (1, 3, 7, 14 y 30 días). Si se equivoca, vuelve a empezar. Así se aprende de memoria sin cansarse.</p>
       </div>
     </div>
   </div>
 </div>
 {{ progreso|json_script:"aj-progreso-datos" }}
+{{ tactica_urls|json_script:"aj-tactica-urls" }}
+{{ piezas_urls|json_script:"aj-piezas-urls" }}
 <script src="{% static 'ajedrez/repertorio.js' %}"></script>
 <script src="{% static 'ajedrez/plan.js' %}"></script>
+<script src="{% static 'ajedrez/lector.js' %}"></script>
 <script type="module" src="{% static 'ajedrez/entrenador.js' %}"></script>
 {% endblock %}

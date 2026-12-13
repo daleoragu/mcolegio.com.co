@@ -11,7 +11,116 @@ from django.views.decorators.http import require_POST
 from .models import ProgresoAjedrez
 
 _ID = re.compile(r'^[a-z0-9_]{1,40}$')
+_SAN = re.compile(r'^[a-hKQRBNO1-8x=+#O-]{2,10}$')
+_FEN = re.compile(r'^[pnbrqkPNBRQK1-8/]{15,90} [wb] (-|[KQkq]{1,4}) (-|[a-h][36]) \d{1,3} \d{1,4}$')
 MAX_CAJA = 5
+MAX_PROPIOS = 1500
+MAX_CUERPO = 6_000_000
+ORIGENES = ('', 'archivo', 'mcolegio', 'chesscom', 'lichess', 'imagen')
+_URL_PARTIDA = re.compile(r'^https://(www\.chess\.com|lichess\.org)/[A-Za-z0-9/_\-?=.#]{1,120}$')
+_USUARIO = re.compile(r'^[A-Za-z0-9_\-]{2,30}$')
+_PUZ = re.compile(r'^[A-Za-z0-9]{3,8}$')
+_TEMA = re.compile(r'^[A-Za-z0-9]{2,30}$')
+
+
+def _texto(v, n):
+    return ' '.join(str(v or '').replace('<', '').replace('>', '').split())[:n]
+
+
+def _propio(v):
+    """Una partida, ejercicio o posición que subió la persona (se revisa con chess.js en el navegador; aquí solo la forma)."""
+    if not isinstance(v, dict) or not _ID.match(str(v.get('id') or '')):
+        return None
+    tipo = v.get('tipo') if v.get('tipo') in ('partida', 'ejercicio', 'posicion') else None
+    fen = str(v.get('fen') or '').strip()
+    if tipo is None or (fen and not _FEN.match(fen)):
+        return None
+    jugadas = []
+    for j in (v.get('jugadas') or [])[:400]:
+        if isinstance(j, (list, tuple)) and j and _SAN.match(str(j[0])):
+            jugadas.append([str(j[0]), _texto(j[1] if len(j) > 1 else '', 300)])
+    sol = [str(s) for s in (v.get('sol') or [])[:20] if _SAN.match(str(s))]
+    if tipo == 'partida' and not jugadas or tipo == 'ejercicio' and not (fen and sol) or tipo == 'posicion' and not fen:
+        return None
+    p = {'id': v['id'], 'tipo': tipo, 'titulo': _texto(v.get('titulo'), 80) or 'Sin título', 'fen': fen,
+         'lado': 'b' if v.get('lado') == 'b' else 'w', 'jugadas': jugadas, 'sol': sol, 'mate': bool(v.get('mate')),
+         'nota': _texto(v.get('nota'), 300)}
+    # Datos de las partidas jugadas (en mcolegio o traídas de Chess.com / Lichess) y de los errores para repasar
+    if v.get('origen') in ORIGENES and v.get('origen'):
+        p['origen'] = v['origen']
+    if _fecha(v.get('fecha')):
+        p['fecha'] = _fecha(v.get('fecha'))
+    if v.get('rival'):
+        p['rival'] = _texto(v.get('rival'), 40)
+    for k in ('elo_rival', 'mi_elo', 'nivel'):
+        if v.get(k) not in (None, ''):
+            p[k] = _entero(v.get(k), 0, 4000)
+    if v.get('resultado') in ('gane', 'perdi', 'tablas'):
+        p['resultado'] = v['resultado']
+    if v.get('ritmo'):
+        p['ritmo'] = _texto(v.get('ritmo'), 20)
+    if isinstance(v.get('url'), str) and _URL_PARTIDA.match(v['url']):
+        p['url'] = v['url']
+    if isinstance(v.get('precision'), (int, float)):
+        p['precision'] = max(0, min(100, round(float(v['precision']), 1)))
+    if isinstance(v.get('errores'), list) and len(v['errores']) == 3:
+        p['errores'] = [_entero(x, 0, 500) for x in v['errores']]
+    if tipo == 'partida' and v.get('grupo'):          # rama de un repertorio con variantes
+        p['grupo'] = _texto(v.get('grupo'), 60)
+        p['rama'] = _texto(v.get('rama'), 80)
+    if v.get('tema') == 'errores' and tipo == 'ejercicio':
+        p['tema'] = 'errores'
+        if _ID.match(str(v.get('de') or '')):
+            p['de'] = v['de']                         # la partida de donde salió el error
+    return p
+
+
+def _tactica(v):
+    """Puntaje de táctica (como en las páginas de ajedrez), racha, historia y temas."""
+    v = v if isinstance(v, dict) else {}
+    historia = []
+    for x in (v.get('historia') or [])[-400:]:
+        if isinstance(x, (list, tuple)) and len(x) == 2 and _fecha(x[0]):
+            historia.append([_fecha(x[0]), _entero(x[1], 100, 3500)])
+    temas = {}
+    for k, x in list((v.get('temas') or {}).items())[:120]:
+        if _TEMA.match(str(k)) and isinstance(x, (list, tuple)) and len(x) == 2:
+            temas[k] = [_entero(x[0], 0, 100000), _entero(x[1], 0, 100000)]
+    ids = lambda lista, n: [str(i) for i in (lista or [])[-n:] if _PUZ.match(str(i))]
+    return {'rating': _entero(v.get('rating') or 1200, 100, 3500), 'rd': _entero(v.get('rd') or 300, 40, 350),
+            'hechos': _entero(v.get('hechos'), 0, 10 ** 7), 'aciertos': _entero(v.get('aciertos'), 0, 10 ** 7),
+            'racha': _entero(v.get('racha'), 0, 100000), 'mejor_racha': _entero(v.get('mejor_racha'), 0, 100000),
+            'dias': _entero(v.get('dias'), 0, 100000), 'ultima': _fecha(v.get('ultima')),
+            'rush': _entero(v.get('rush'), 0, 1000), 'dia': _fecha(v.get('dia')), 'historia': historia, 'temas': temas,
+            'recientes': ids(v.get('recientes'), 400), 'fallados': ids(v.get('fallados'), 200)}
+
+
+def _juego(v):
+    """Preferencias para jugar contra la computadora, la cuenta en línea y el historial de partidas."""
+    v = v if isinstance(v, dict) else {}
+    cuenta = v.get('cuenta') if isinstance(v.get('cuenta'), dict) else {}
+    salida = {'nivel': _entero(v.get('nivel') or 1200, 400, 3200), 'color': v.get('color') if v.get('color') in ('w', 'b', 'azar') else 'azar',
+              'reloj': _texto(v.get('reloj'), 10), 'cuenta': {}, 'historial': [], 'estilo': _estilo(v.get('estilo'))}
+    if cuenta.get('sitio') in ('chesscom', 'lichess') and _USUARIO.match(str(cuenta.get('usuario') or '')):
+        salida['cuenta'] = {'sitio': cuenta['sitio'], 'usuario': cuenta['usuario']}
+    for x in (v.get('historial') or [])[-300:]:
+        if isinstance(x, (list, tuple)) and len(x) == 3 and _fecha(x[0]) and x[2] in ('gane', 'perdi', 'tablas'):
+            salida['historial'].append([_fecha(x[0]), _entero(x[1], 400, 3200), x[2]])
+    return salida
+
+
+ACTIVIDADES = ('t', 'l', 'a', 'e', 'j')       # táctica, líneas de repertorio, análisis, ejercicios, partidas contra la computadora
+
+
+def _actividad(v):
+    """Lo que hizo cada día (para el plan semanal) y sus metas por semana."""
+    v = v if isinstance(v, dict) else {}
+    dias = {}
+    for k, x in sorted(((k, x) for k, x in (v.get('dias') or {}).items() if _fecha(k) and isinstance(x, dict)), reverse=True)[:120]:
+        dias[_fecha(k)] = {a: n for a in ACTIVIDADES if (n := _entero(x.get(a), 0, 10000))}
+    metas_in = v.get('metas') if isinstance(v.get('metas'), dict) else {}
+    metas = {a: _entero(metas_in.get(a), 0, 2000) for a in ACTIVIDADES if metas_in.get(a) not in (None, '')}
+    return {'dias': dias, 'metas': metas}
 
 
 def _fecha(v):
@@ -32,11 +141,11 @@ def limpiar(datos):
     """Solo lo que el entrenador guarda: {lineas: {id: {caja, proxima, aciertos, intentos}}, ejercicios: {id: {...}}, plan: {sesión: fecha}}."""
     datos = datos if isinstance(datos, dict) else {}
     lineas, ejercicios = {}, {}
-    for clave, v in list((datos.get('lineas') or {}).items())[:100]:
+    for clave, v in list((datos.get('lineas') or {}).items())[:400]:
         if _ID.match(str(clave)) and isinstance(v, dict):
             lineas[clave] = {'caja': _entero(v.get('caja'), 0, MAX_CAJA), 'proxima': _fecha(v.get('proxima')),
                              'aciertos': _entero(v.get('aciertos'), 0, 100000), 'intentos': _entero(v.get('intentos'), 0, 100000)}
-    for clave, v in list((datos.get('ejercicios') or {}).items())[:300]:
+    for clave, v in list((datos.get('ejercicios') or {}).items())[:600]:
         if _ID.match(str(clave)) and isinstance(v, dict):
             ejercicios[clave] = {'resuelto': bool(v.get('resuelto')), 'intentos': _entero(v.get('intentos'), 0, 100000),
                                  'fecha': _fecha(v.get('fecha'))}
@@ -44,7 +153,15 @@ def limpiar(datos):
     for clave, v in list((datos.get('plan') or {}).items())[:100]:
         if _ID.match(str(clave)) and _fecha(v):
             plan[clave] = _fecha(v)
-    return {'lineas': lineas, 'ejercicios': ejercicios, 'plan': plan}
+    propios, vistos = [], set()
+    for v in (datos.get('propios') or [])[:MAX_PROPIOS]:
+        p = _propio(v)
+        if p and p['id'] not in vistos:
+            vistos.add(p['id'])
+            propios.append(p)
+    return {'lineas': lineas, 'ejercicios': ejercicios, 'plan': plan, 'propios': propios,
+            'tactica': _tactica(datos.get('tactica')), 'juego': _juego(datos.get('juego')),
+            'actividad': _actividad(datos.get('actividad'))}
 
 
 def _base(request):
@@ -58,13 +175,56 @@ def inicio(request):
         'base': _base(request),
         'progreso': limpiar(progreso.datos if progreso else {}),
         'hoy': datetime.date.today().isoformat(),
+        'url_ia': _url_ia(),
+        'tactica_urls': _tactica_urls(),
+        'piezas_urls': _piezas_urls(),
     })
+
+
+def _tactica_urls():
+    """Un archivo de problemas por cada franja de 100 puntos (se cargan solo cuando hacen falta)."""
+    from django.templatetags.static import static
+    return {str(b): static(f'ajedrez/tactica/r{b:02d}.json') for b in range(4, 28)}
+
+
+ESTILOS_PIEZAS = ('madera', 'caricatura', 'plano', 'marmol', 'animales')
+COLORES_TABLERO = ('verde', 'madera', 'azul', 'gris', 'morado', 'coral', 'noche', 'propio')
+_HEX = re.compile(r'^#[0-9a-fA-F]{6}$')
+
+
+def _piezas_urls():
+    """Imágenes de cada juego de piezas (las clásicas se dibujan en el navegador)."""
+    from django.templatetags.static import static
+    return {e: {c + t: static(f'ajedrez/piezas/{e}/{c}{t}.webp') for c in 'wb' for t in 'kqrbnp'} for e in ESTILOS_PIEZAS}
+
+
+def _estilo(v):
+    """Cómo quiere ver el tablero: colores de las casillas, juego de piezas y coordenadas."""
+    v = v if isinstance(v, dict) else {}
+    e = {'casillas': v.get('casillas') if v.get('casillas') in COLORES_TABLERO else 'verde',
+         'piezas': v.get('piezas') if v.get('piezas') in ESTILOS_PIEZAS + ('clasicas',) else 'clasicas',
+         'coords': v.get('coords') is not False, 'destinos': v.get('destinos') is not False}
+    if e['casillas'] == 'propio':
+        if _HEX.match(str(v.get('claro') or '')) and _HEX.match(str(v.get('oscuro') or '')):
+            e['claro'], e['oscuro'] = v['claro'], v['oscuro']
+        else:
+            e['casillas'] = 'verde'
+    return e
+
+
+def _url_ia():
+    """Leer diagramas desde una imagen usa la IA de Mis materiales (si esa parte está instalada)."""
+    from django.urls import NoReverseMatch, reverse
+    try:
+        return reverse('materiales:ia', args=['ajedrez'])
+    except NoReverseMatch:
+        return ''
 
 
 @require_POST
 @login_required
 def guardar(request):
-    if len(request.body or b'') > 200_000:
+    if len(request.body or b'') > MAX_CUERPO:
         return JsonResponse({'ok': False, 'error': 'Demasiados datos.'}, status=400)
     try:
         datos = json.loads(request.body or b'{}')
