@@ -712,7 +712,7 @@
         // Relleno de una forma o un dibujo con su estilo de pintado; q es el avance (0..1). Devuelve la punta de la
         // mano mientras pinta (o null).
         rellenar(ctx, trazos, el, q) {
-            if (q <= 0) return null;
+            if (q <= 0 || this.efecto(el) === 'trazo') return null;      // «solo el contorno»: sin relleno
             const estilo = el.pintado || 'liso', aMano = this.efecto(el) === 'contorno';
             const camino = () => { ctx.beginPath(); trazos.forEach(t => { ctx.moveTo(t[0][0], t[0][1]); t.forEach(z => ctx.lineTo(z[0], z[1])); ctx.closePath(); }); };
             const xs = trazos.flat().map(z => z[0]), ys = trazos.flat().map(z => z[1]);
@@ -763,9 +763,18 @@
             // Cabe en su cuadro sin deformarse.
             const k = Math.min(el.w / img.naturalWidth, el.h / img.naturalHeight);
             const w = img.naturalWidth * k, h = img.naturalHeight * k, x = (el.w - w) / 2, y = (el.h - h) / 2;
-            if (p >= 1) { ctx.drawImage(img, x, y, w, h); return null; }
+            const soloTrazo = this.efecto(el) === 'trazo';
+            if (p >= 1 && !soloTrazo) { ctx.drawImage(img, x, y, w, h); return null; }
             if (!(el.imagen in this.bocetos)) this.bocetos[el.imagen] = bocetoDe(img);
             const boceto = this.bocetos[el.imagen];
+            if (soloTrazo) {
+                // Solo el contorno: queda el boceto (el color lo pone después otro paso, «la mano lo pinta»).
+                ctx.save();
+                const punta = p >= 1 ? null : recorteZigzag(ctx, x, y, w, h, p / 0.95, 6);
+                if (boceto) ctx.drawImage(boceto, x, y, w, h); else { ctx.globalAlpha *= 0.35; ctx.drawImage(img, x, y, w, h); }
+                ctx.restore();
+                return p < 0.95 ? punta : null;
+            }
             if (contorno) {
                 // Primero el contorno (boceto) y después la mano la colorea por encima.
                 const filas = 6;

@@ -38,7 +38,7 @@ FUENTES = ('Nunito', 'Caveat', 'Patrick Hand', 'Fredoka', 'Bebas Neue', 'Merriwe
            'Gloria Hallelujah', 'Shadows Into Light', 'Amatic SC', 'Permanent Marker', 'Dancing Script', 'Schoolbell')
 TIPOS = ('texto', 'imagen', 'icono', 'forma')
 FORMAS = ('rect', 'redondeado', 'elipse', 'flecha', 'linea', 'estrella', 'triangulo', 'globo')
-EFECTOS = ('dibujar', 'contorno', 'mano', 'revelar', 'maquina', 'aparecer', 'deslizar', 'crecer', 'girar', 'ninguno')
+EFECTOS = ('dibujar', 'trazo', 'contorno', 'mano', 'revelar', 'maquina', 'aparecer', 'deslizar', 'crecer', 'girar', 'ninguno')
 DESDE = ('abajo', 'izquierda', 'derecha', 'arriba')
 PINTADOS = ('liso', 'rayado', 'crayon', 'acuarela')
 TRANSICIONES = ('fundido', 'deslizar', 'zoom', 'empujar', 'corte')

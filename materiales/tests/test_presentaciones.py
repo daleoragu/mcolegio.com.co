@@ -67,6 +67,8 @@ class Limpiar(SimpleTestCase):
         self.assertEqual((ic['pintado'], ic['entrada']['efecto']), ('acuarela', 'revelar'))
         self.assertEqual((t['fuente'], t['entrada']['efecto']), ('Dancing Script', 'maquina'))
         self.assertEqual(P.limpiar({'piel': 'verde'})['piel'], 'clara')
+        solo = P.limpiar({'escenas': [{'elementos': [dict(base, entrada={'efecto': 'trazo'})]}]})
+        self.assertEqual(solo['escenas'][0]['elementos'][0]['entrada']['efecto'], 'trazo')
         # Cada papel oscuro tiene su fondo para PowerPoint
         for papel in P.PAPELES_OSCUROS:
             self.assertIn(papel, P.FONDOS_PAPEL)

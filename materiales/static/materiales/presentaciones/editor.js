@@ -95,7 +95,7 @@
         Object.assign(d.style, {left: el.x * k + 'px', top: el.y * k + 'px', width: el.w * k + 'px', height: el.h * k + 'px',
             transform: `rotate(${el.giro || 0}deg)`});
         const n = escena().elementos.indexOf(el) + 1;
-        const efectos = {dibujar: 'dibujar', contorno: 'contorno y color', mano: 'la mano lo trae', revelar: 'la mano lo pinta', maquina: 'máquina', aparecer: 'aparece', deslizar: 'desliza', crecer: 'crece', girar: 'gira', ninguno: 'ya está'};
+        const efectos = {dibujar: 'dibujar', trazo: 'solo contorno', contorno: 'contorno y color', mano: 'la mano lo trae', revelar: 'la mano lo pinta', maquina: 'máquina', aparecer: 'aparece', deslizar: 'desliza', crecer: 'crece', girar: 'gira', ninguno: 'ya está'};
         d.innerHTML = `<span class="t-orden">${n} · ${efectos[(el.entrada || {}).efecto] || ''}</span><span class="tirador t-tam" data-accion="tam"></span>` +
             (el.tipo === 'texto' ? '<span class="tirador t-ancho" data-accion="ancho"></span>' : '') + '<span class="tirador t-giro" data-accion="giro"></span>';
         capa.appendChild(d);
@@ -435,6 +435,20 @@
         copia.x += 30; copia.y += 30;
         agregar(copia);
     }
+    // Dos pasos: este elemento queda «solo el contorno» y justo después una copia en el mismo sitio que la mano pinta.
+    function pasoDePintar() {
+        const el = elemento();
+        if (!el) return;
+        const els = escena().elementos, k = els.indexOf(el);
+        el.entrada = el.entrada || {};
+        el.entrada.efecto = 'trazo';
+        const copia = JSON.parse(JSON.stringify(el));
+        copia.id = uid('e');
+        copia.entrada = {efecto: 'revelar', dur: Math.max(1.2, el.entrada.dur || 1.5), retraso: 0, junto: false};
+        els.splice(k + 1, 0, copia);
+        sel = copia.id;
+        cambio('paso-pintar');
+    }
     function moverOrden(d) {
         const els = escena().elementos, k = els.findIndex(e => e.id === sel), j = k + d;
         if (k < 0 || j < 0 || j >= els.length) return;
@@ -443,15 +457,16 @@
     }
 
     // --- Panel del elemento -------------------------------------------------------------------------------------
-    const EFECTOS = [['dibujar', 'La mano lo dibuja'], ['contorno', 'La mano dibuja el contorno y luego lo colorea'], ['revelar', 'La mano lo pinta de lado a lado'],
+    const EFECTOS = [['dibujar', 'La mano lo dibuja'], ['trazo', 'La mano dibuja solo el contorno (sin color)'], ['contorno', 'La mano dibuja el contorno y luego lo colorea'], ['revelar', 'La mano lo pinta de lado a lado'],
         ['mano', 'La mano lo trae (lo mueve a su sitio)'], ['maquina', 'Máquina de escribir (letra por letra)'], ['aparecer', 'Aparecer'], ['deslizar', 'Deslizar'],
         ['crecer', 'Crecer'], ['girar', 'Girar'], ['ninguno', 'Sin animación (ya está)']];
     const DESDE = [['abajo', 'Desde abajo'], ['izquierda', 'Desde la izquierda'], ['derecha', 'Desde la derecha'], ['arriba', 'Desde arriba']];
     const PINTADOS = [['liso', 'Liso'], ['rayado', 'Rayado (líneas)'], ['crayon', 'Crayón (garabato)'], ['acuarela', 'Acuarela']];
     const AYUDA_EFECTO = {
         dibujar: 'Textos: se escriben con la letra elegida. Dibujos y formas: la mano traza cada línea. Imágenes: boceto y luego color.',
+        trazo: 'Queda solo la línea, sin color. Para que después la mano lo pinte, use «Agregar el paso de pintarlo».',
+        revelar: 'La mano pasa pintándolo de lado a lado. Si va después de un «solo el contorno», lo colorea encima.',
         contorno: 'Primero el contorno y después la mano colorea el relleno (o la imagen) por encima.',
-        revelar: 'El elemento ya terminado aparece mientras la mano pasa pintándolo de lado a lado.',
         mano: 'La mano agarra el elemento y lo trae hasta su sitio. Ideal para fotos e imágenes.',
         maquina: 'Las letras salen una por una, sin mano.',
     };
@@ -504,6 +519,7 @@
                 (en.efecto === 'mano' ? `<select class="form-select form-select-sm mb-2" data-entrada="desde">${opciones(DESDE, en.desde || 'abajo')}</select>` : '') +
                 `<div class="row g-2 mb-2"><div class="col"><label class="form-label small mb-1">Dura (s)</label><input type="number" class="form-control form-control-sm" min="0.1" max="30" step="0.1" data-entrada="dur" value="${en.dur}"></div>` +
                 `<div class="col"><label class="form-label small mb-1">Espera antes (s)</label><input type="number" class="form-control form-control-sm" min="0" max="30" step="0.1" data-entrada="retraso" value="${en.retraso || 0}"></div></div>` +
+                (el.tipo !== 'texto' ? `<button type="button" class="btn btn-sm btn-outline-primary w-100 mb-2" id="pe-paso-pintar" title="Deja este elemento como contorno y agrega encima una copia que la mano pinta después"><i class="fas fa-paint-roller me-1"></i>Agregar el paso de pintarlo</button>` : '') +
                 `<div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="pe-junto" data-entrada="junto"${en.junto ? ' checked' : ''}><label class="form-check-label small" for="pe-junto">Al mismo tiempo que el anterior</label></div>` +
                 `<div class="d-flex flex-wrap gap-1"><button type="button" class="btn btn-sm btn-outline-secondary" data-orden="-1" title="Aparece antes (y queda detrás)"><i class="fas fa-arrow-up"></i> Antes</button>` +
                 `<button type="button" class="btn btn-sm btn-outline-secondary" data-orden="1" title="Aparece después (y queda delante)"><i class="fas fa-arrow-down"></i> Después</button>` +
@@ -547,6 +563,7 @@
         else if (b.dataset.quitar) { el[b.dataset.quitar] = ''; cambio('quitar'); }
         else if (b.dataset.orden) moverOrden(parseInt(b.dataset.orden, 10));
         else if (b.id === 'pe-dup-el') duplicarElemento();
+        else if (b.id === 'pe-paso-pintar') pasoDePintar();
         else if (b.id === 'pe-del-el') borrarElemento();
         else if (b.id === 'pe-cambiar-icono') { reemplazarIcono = true; bootstrap.Modal.getOrCreateInstance('#pe-modal-icono').show(); }
         else if (b.id === 'pe-cambiar-imagen') { reemplazarImagen = true; bootstrap.Modal.getOrCreateInstance('#pe-modal-imagen').show(); }
