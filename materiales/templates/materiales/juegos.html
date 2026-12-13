@@ -17,7 +17,14 @@
 .mj-sec>summary::after{content:"\f078";font-family:"Font Awesome 6 Free","Font Awesome 5 Free";font-weight:900;margin-left:auto;color:#94a3b8;transition:transform .2s}
 .mj-sec[open]>summary::after{transform:rotate(180deg)}
 .mj-sec>summary .badge{font-weight:600}
-.mj-sec-cuerpo{padding:0 14px 14px}
+.mj-sec-cuerpo{padding:0 14px 14px;max-height:min(560px,64vh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.mj-filtros{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
+.mj-filtros button{border:1px solid #e2e8f0;background:#fff;border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;color:#334155}
+.mj-filtros button.activo{background:#0f172a;border-color:#0f172a;color:#fff}
+.mj-filtros button .n{opacity:.65;font-weight:500;margin-left:3px}
+.mj-html-ic{background:linear-gradient(135deg,#f59e0b,#ef4444)!important}
+.mj-agregar{border:2px dashed #10b981;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:180px;color:#047857;text-decoration:none;font-weight:700;background:#f0fdf4;text-align:center;padding:10px}
+.mj-agregar i{font-size:1.8rem}.mj-agregar small{font-weight:500;color:#475569}
 .mj-cartas{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:10px}
 .mj-carta{border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .15s,border-color .15s}
 .mj-carta:hover{border-color:#10b981;box-shadow:0 6px 14px rgba(15,23,42,.08)}
@@ -40,8 +47,16 @@
     <h5 class="mj-col-tit"><i class="fas fa-layer-group text-success"></i>Catálogo y búsqueda de juegos</h5>
     <div class="mj-buscar"><i class="fas fa-magnifying-glass"></i>
       <input type="search" id="mj-buscar" class="form-control" placeholder="Buscar juego por nombre o tema (ej.: carrera, fracciones, sudoku)…" aria-label="Buscar juegos"></div>
+    <div class="mj-filtros" role="group" aria-label="Filtrar el catálogo">
+      <button type="button" class="activo" data-filtro="">Todos</button>
+      <button type="button" data-filtro="preguntas">Con preguntas<span class="n">{{ catalogo|length }}</span></button>
+      <button type="button" data-filtro="logica">Lógica<span class="n">{{ logica|length }}</span></button>
+      {% if html_cuenta %}<button type="button" data-filtro="html">HTML<span class="n">{{ paginas_html|length }}</span></button>{% endif %}
+      <button type="button" data-filtro="mascota">Mascota</button>
+      <button type="button" data-filtro="mios">Mis guardados<span class="n">{{ mios|length }}</span></button>
+    </div>
 
-    <details class="mj-sec" open data-sec>
+    <details class="mj-sec" open data-sec="preguntas">
       <summary><i class="fas fa-bolt text-warning"></i>Juegos de preguntas (arcade) <span class="badge rounded-pill text-bg-light border" data-cuenta>{{ catalogo|length }}</span></summary>
       <div class="mj-sec-cuerpo"><p class="small text-muted mb-2">Pruebe cada uno con preguntas de ejemplo, o pulse <b>Usar</b> para crearlo con las suyas.</p>
       <div class="mj-cartas">
@@ -54,7 +69,7 @@
       </div><div class="mj-vacio">Ningún juego de preguntas coincide.</div></div>
     </details>
 
-    <details class="mj-sec" id="logica" data-sec>
+    <details class="mj-sec" id="logica" data-sec="logica">
       <summary><i class="fas fa-puzzle-piece text-primary"></i>Juegos de lógica <span class="badge rounded-pill text-bg-light border" data-cuenta>{{ logica|length }}</span></summary>
       <div class="mj-sec-cuerpo"><p class="small text-muted mb-2">Rompecabezas con niveles. Pruébelos aquí; en cada clase están en Gamificación → Juegos de lógica.</p>
       <div class="mj-cartas">
@@ -66,7 +81,26 @@
       </div><div class="mj-vacio">Ningún juego de lógica coincide.</div></div>
     </details>
 
-    <details class="mj-sec" data-sec>
+    {% if html_cuenta %}
+    <details class="mj-sec" id="html" data-sec="html" {% if paginas_html %}open{% endif %}>
+      <summary><i class="fas fa-code" style="color:#ef4444"></i>Juegos HTML <span class="badge rounded-pill text-bg-light border" data-cuenta>{{ paginas_html|length }}</span></summary>
+      <div class="mj-sec-cuerpo"><p class="small text-muted mb-2">Sus juegos y actividades hechos en HTML (por ejemplo, creados con IA). Se abren con un enlace o un código QR.</p>
+      <div class="mj-cartas">
+        {% if not html_verificado %}<a class="mj-agregar" href="{% url 'salon_digital:mi_cuenta' %}"><i class="fas fa-user-check"></i>Agregar juego HTML<small>Primero verifique su cuenta de docente</small></a>
+        {% elif puede_subir_html %}<a class="mj-agregar" href="{% url 'salon_digital:nueva_pagina' %}"><i class="fas fa-plus"></i>Agregar juego HTML<small>Suba el archivo .html o un .zip</small></a>
+        {% else %}<a class="mj-agregar" href="{% url 'salon_digital:planes' %}?para=paginas"><i class="fas fa-plus"></i>Agregar juego HTML<small>Ya usa todas las actividades de su plan</small></a>{% endif %}
+        {% for p in paginas_html %}<div class="mj-carta" data-buscar="{{ p.titulo }} html">
+          <span class="mj-sinmini mj-html-ic"><i class="fas {% if p.tipo == 'sitio' %}fa-folder-tree{% else %}fa-laptop-code{% endif %}"></i></span>
+          <div class="mj-carta-txt"><b>{{ p.titulo }}</b><small>{% if p.tipo == 'sitio' %}Sitio HTML{% else %}Juego HTML{% endif %} · {{ p.visitas }} visita{{ p.visitas|pluralize }}</small></div>
+          <div class="mj-carta-btn"><a class="btn btn-outline-secondary" href="{{ p.ruta }}" target="_blank" rel="noopener"><i class="fas fa-play me-1"></i>Abrir</a>
+            <a class="btn btn-outline-secondary" href="{% url 'salon_digital:qr_hoja' p.slug %}" target="_blank" title="Código QR"><i class="fas fa-qrcode"></i></a>
+            <a class="btn btn-outline-secondary" href="{% url 'salon_digital:editar_pagina' p.slug %}" title="Editar"><i class="fas fa-pen"></i></a></div>
+        </div>{% endfor %}
+      </div><div class="mj-vacio">Ningún juego HTML coincide.</div></div>
+    </details>
+    {% endif %}
+
+    <details class="mj-sec" data-sec="mascota">
       <summary><i class="fas fa-paw" style="color:#f97316"></i>Mascota académica <span class="badge rounded-pill text-bg-light border" data-cuenta>{{ aulas|length }}</span></summary>
       <div class="mj-sec-cuerpo"><p class="small text-muted mb-2" data-buscar="mascota académica cuidar alimentar preguntas">Cada clase tiene su mascota: los estudiantes la cuidan respondiendo preguntas. Ábrala desde la clase.</p>
         {% for x in aulas %}<a class="btn btn-sm btn-outline-warning me-1 mb-1" data-buscar="mascota {{ x.titulo }} {{ x.subtitulo }}" href="{% url 'aula:mascota' x.pk %}"><i class="fas fa-paw me-1"></i>{{ x.titulo }}{% if x.subtitulo %} · {{ x.subtitulo }}{% endif %}</a>
@@ -74,7 +108,7 @@
       <div class="mj-vacio">Nada coincide.</div></div>
     </details>
 
-    <details class="mj-sec" id="mios" data-sec {% if mios %}open{% endif %}>
+    <details class="mj-sec" id="mios" data-sec="mios" {% if mios %}open{% endif %}>
       <summary><i class="fas fa-floppy-disk text-success"></i>Mis juegos guardados <span class="badge rounded-pill text-bg-success" data-cuenta>{{ mios|length }}</span></summary>
       <div class="mj-sec-cuerpo">
     {% for j in mios %}

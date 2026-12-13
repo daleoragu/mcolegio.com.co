@@ -19,7 +19,9 @@ EditorPreguntas.montar({form: document.getElementById('gm-form'), texto: documen
         boton = document.getElementById('gm-cambiar');
   if (!radios.length) return;
   function pintar() {
-    const r = radios.find(x => x.checked) || radios[0], img = document.getElementById('gm-elegido-img');
+    const r = radios.find(x => x.checked), img = document.getElementById('gm-elegido-img');
+    if (!r) return;
+    document.getElementById('gm-elegido-demo').href = r.dataset.demo;
     document.getElementById('gm-elegido-nombre').textContent = r.dataset.nombre;
     document.getElementById('gm-elegido-desc').textContent = r.dataset.desc;
     img.hidden = !r.dataset.mini; if (r.dataset.mini) img.src = r.dataset.mini;
@@ -32,6 +34,8 @@ EditorPreguntas.montar({form: document.getElementById('gm-form'), texto: documen
   document.querySelectorAll('[data-usar]').forEach(b => b.addEventListener('click', () => {
     const r = radios.find(x => x.value === b.dataset.usar); if (!r) return;
     r.checked = true; r.dispatchEvent(new Event('change', {bubbles: true}));
+    const todo = document.getElementById('gm-todo'), vacio = document.getElementById('gm-vacio');
+    if (todo) todo.hidden = false; if (vacio) vacio.hidden = true;
     const f = document.getElementById('gm-form'); f.scrollIntoView({behavior: 'smooth', block: 'start'});
     const t = f.querySelector('[name="titulo"]'); if (t && !t.value) setTimeout(() => t.focus({preventScroll: true}), 400);
   }));
@@ -51,14 +55,23 @@ EditorPreguntas.montar({form: document.getElementById('gm-form'), texto: documen
   const q = document.getElementById('mj-buscar'); if (!q) return;
   const norm = t => (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const secs = [...document.querySelectorAll('[data-sec]')], abiertas = secs.map(s => s.open);
+  let filtro = '';
+  document.querySelectorAll('[data-filtro]').forEach(b => b.addEventListener('click', () => {
+    filtro = b.dataset.filtro;
+    document.querySelectorAll('[data-filtro]').forEach(x => x.classList.toggle('activo', x === b));
+    q.dispatchEvent(new Event('input'));
+  }));
   q.addEventListener('input', () => {
     const t = norm(q.value.trim());
     secs.forEach((s, n) => {
+      s.hidden = !!filtro && s.dataset.sec !== filtro;
+      if (s.hidden) return;
+      if (filtro && !t) { s.open = true; }
       const items = [...s.querySelectorAll('[data-buscar]')]; let vistos = 0;
       items.forEach(it => { const si = !t || norm(it.dataset.buscar).includes(t); it.style.display = si ? '' : 'none'; if (si) vistos++; });
       const v = s.querySelector('.mj-vacio'); if (v) v.style.display = t && items.length && !vistos ? 'block' : '';
       const c = s.querySelector('[data-cuenta]'); if (c) c.textContent = t ? vistos : items.filter(i => !i.matches('p')).length;
-      s.open = t ? vistos > 0 : abiertas[n];
+      s.open = t ? vistos > 0 : (filtro ? true : abiertas[n]);
     });
   });
 })();

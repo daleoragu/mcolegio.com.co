@@ -119,7 +119,7 @@ def juegos(request, a):
             messages.warning(request, error)
             ctx = _contexto_formulario(a, borrador={k: request.POST.get(k, '') for k in
                                                    ('titulo', 'preguntas', 'tipo', 'segundos', 'minutos', 'velocidad', 'figura', 'operaciones')})
-            return render(request, 'materiales/juegos.html', dict(ctx, mios=_lista(request, a), aulas=a.aulas(), logica=_logica(), acciones=True))
+            return render(request, 'materiales/juegos.html', dict(ctx, mios=_lista(request, a), aulas=a.aulas(), logica=_logica(), acciones=True, **_html(a)))
         j.save()
         despues = request.POST.get('despues')
         if request.POST.getlist('aulas'):           # «Para:» las clases escogidas en el formulario
@@ -131,7 +131,15 @@ def juegos(request, a):
         return redirect(reverse('materiales:juegos') + f'#j{j.pk}')
     tipo = request.GET.get('tipo')                  # «Usar» desde Gamificación: llega con el juego escogido
     ctx = _contexto_formulario(a, borrador={'tipo': tipo} if tipo in dict(_tipos_validos()) else None)
-    return render(request, 'materiales/juegos.html', dict(ctx, mios=_lista(request, a), aulas=a.aulas(), logica=_logica(), acciones=True))
+    return render(request, 'materiales/juegos.html', dict(ctx, mios=_lista(request, a), aulas=a.aulas(), logica=_logica(), acciones=True, **_html(a)))
+
+
+def _html(a):
+    """Los juegos HTML del docente (sus actividades HTML del plan individual) y si puede agregar otro."""
+    if a.cuenta is None:
+        return {'html_cuenta': False}
+    return {'html_cuenta': True, 'paginas_html': list(a.cuenta.paginas.all()), 'html_verificado': a.cuenta.activa,
+            'puede_subir_html': a.cuenta.puede_publicar_otra()}
 
 
 def _tipos_validos():

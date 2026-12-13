@@ -1,17 +1,25 @@
 {% comment %}Formulario de un juego de Mis juegos (crear o editar), por pasos: 1 tipo de juego, 2 título, 3 preguntas, 4 configuración.
 Espera: catalogo (k, nombre, desc, mini), borrador, figuras, operaciones, boton. Opcional: aulas y acciones (botones Probar y Enviar).{% endcomment %}
+{% if acciones %}<div class="gm-vacio" id="gm-vacio" {% if borrador.tipo %}hidden{% endif %}>
+  <i class="fas fa-hand-pointer"></i>
+  <b>Escoja un juego del catálogo</b>
+  <span>Pulse <b>Usar</b> en el juego que quiera: aquí aparecen su imagen, el menú y el espacio para sus preguntas.</span>
+</div>{% endif %}
+<div id="gm-todo" {% if acciones and not borrador.tipo %}hidden{% endif %}>
 <div class="gm-paso">
-  <div class="gm-paso-tit"><span>1</span>Tipo de juego</div>
+  <div class="gm-paso-tit"><span>1</span>Juego escogido</div>
   <div class="gm-elegido" id="gm-elegido">
-    <img alt="" id="gm-elegido-img" hidden>
-    <span class="gm-elegido-ic" id="gm-elegido-ic"><i class="fas fa-gamepad"></i></span>
-    <span class="flex-grow-1" style="min-width:0"><b id="gm-elegido-nombre"></b><small id="gm-elegido-desc"></small></span>
-    <button type="button" class="btn btn-sm btn-outline-secondary text-nowrap" id="gm-cambiar" aria-expanded="false" aria-controls="gm-tipos"><i class="fas fa-shuffle me-1"></i>Cambiar</button>
+    <div class="gm-prev"><img alt="" id="gm-elegido-img" hidden><span class="gm-elegido-ic" id="gm-elegido-ic"><i class="fas fa-gamepad"></i></span></div>
+    <div class="gm-elegido-txt"><b id="gm-elegido-nombre"></b><small id="gm-elegido-desc"></small>
+      <div class="d-flex flex-wrap gap-2 mt-2">
+        <a class="btn btn-sm btn-outline-secondary" id="gm-elegido-demo" href="#" target="_blank" rel="noopener"><i class="fas fa-play me-1"></i>Ver cómo es</a>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="gm-cambiar" aria-expanded="false" aria-controls="gm-tipos"><i class="fas fa-shuffle me-1"></i>Cambiar de juego</button>
+      </div></div>
   </div>
   <div class="gm-tipos mt-2" id="gm-tipos" hidden>
     {% for t in catalogo %}
     <label class="gm-tipo" title="{{ t.desc }}">
-      <input type="radio" name="tipo" value="{{ t.k }}" data-nombre="{{ t.nombre }}" data-desc="{{ t.desc }}" data-mini="{{ t.mini }}" {% if borrador.tipo == t.k or not borrador.tipo and forloop.first %}checked{% endif %}>
+      <input type="radio" name="tipo" value="{{ t.k }}" required data-nombre="{{ t.nombre }}" data-desc="{{ t.desc }}" data-mini="{{ t.mini }}" data-demo="{% url 'materiales:juego_ejemplo' t.k %}" {% if borrador.tipo == t.k %}checked{% endif %}>
       {% if t.mini %}<img src="{{ t.mini }}" alt="" loading="lazy">{% else %}<span class="gm-tipo-ic"><i class="fas fa-gamepad"></i></span>{% endif %}
       <b>{{ t.nombre }}</b>
     </label>
@@ -70,3 +78,4 @@ Espera: catalogo (k, nombre, desc, mini), borrador, figuras, operaciones, boton.
 {% else %}
 <button class="btn btn-primary w-100"><i class="fas fa-floppy-disk me-1"></i>{{ boton }}</button>
 {% endif %}
+</div>
