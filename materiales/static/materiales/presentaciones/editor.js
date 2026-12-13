@@ -95,7 +95,7 @@
         Object.assign(d.style, {left: el.x * k + 'px', top: el.y * k + 'px', width: el.w * k + 'px', height: el.h * k + 'px',
             transform: `rotate(${el.giro || 0}deg)`});
         const n = escena().elementos.indexOf(el) + 1;
-        const efectos = {dibujar: 'dibujar', mano: 'la mano lo trae', aparecer: 'aparece', deslizar: 'desliza', crecer: 'crece', ninguno: 'ya está'};
+        const efectos = {dibujar: 'dibujar', contorno: 'contorno y color', mano: 'la mano lo trae', revelar: 'la mano lo pinta', maquina: 'máquina', aparecer: 'aparece', deslizar: 'desliza', crecer: 'crece', girar: 'gira', ninguno: 'ya está'};
         d.innerHTML = `<span class="t-orden">${n} · ${efectos[(el.entrada || {}).efecto] || ''}</span><span class="tirador t-tam" data-accion="tam"></span>` +
             (el.tipo === 'texto' ? '<span class="tirador t-ancho" data-accion="ancho"></span>' : '') + '<span class="tirador t-giro" data-accion="giro"></span>';
         capa.appendChild(d);
@@ -386,7 +386,7 @@
         const tema = c.tema;
         Object.assign(t.style, {left: el.x * k + 'px', top: el.y * k + 'px', width: el.w * k + 'px', height: Math.max(el.h, (el.tam || 48) * 1.3) * k + 'px',
             transform: `rotate(${el.giro || 0}deg)`, font: `${el.cursiva ? 'italic ' : ''}${el.negrita ? 700 : 400} ${(el.tam || 48) * k}px ${MotorPresentacion.familia(el.fuente, tema.fuente)}`,
-            color: el.color || (['tablero', 'oscuro'].includes(tema.papel) ? '#0f172a' : tema.color), textAlign: el.tipo === 'forma' ? 'center' : (el.alinear || 'left')});
+            color: el.color || (['tablero', 'pizarra_negra', 'oscuro', 'plano'].includes(tema.papel) ? '#0f172a' : tema.color), textAlign: el.tipo === 'forma' ? 'center' : (el.alinear || 'left')});
         t.addEventListener('input', () => { el.texto = t.value; cambio('texto-' + el.id, {sinDibujar: true, sinPanel: true}); });
         t.addEventListener('keydown', ev => { if (ev.key === 'Escape') { ev.preventDefault(); terminarEscritura(); } ev.stopPropagation(); });
         capa.appendChild(t);
@@ -443,7 +443,18 @@
     }
 
     // --- Panel del elemento -------------------------------------------------------------------------------------
-    const EFECTOS = [['dibujar', 'Dibujar a mano'], ['mano', 'La mano lo trae'], ['aparecer', 'Aparecer'], ['deslizar', 'Deslizar'], ['crecer', 'Crecer'], ['ninguno', 'Sin animación (ya está)']];
+    const EFECTOS = [['dibujar', 'La mano lo dibuja'], ['contorno', 'La mano dibuja el contorno y luego lo colorea'], ['revelar', 'La mano lo pinta de lado a lado'],
+        ['mano', 'La mano lo trae (lo mueve a su sitio)'], ['maquina', 'Máquina de escribir (letra por letra)'], ['aparecer', 'Aparecer'], ['deslizar', 'Deslizar'],
+        ['crecer', 'Crecer'], ['girar', 'Girar'], ['ninguno', 'Sin animación (ya está)']];
+    const DESDE = [['abajo', 'Desde abajo'], ['izquierda', 'Desde la izquierda'], ['derecha', 'Desde la derecha'], ['arriba', 'Desde arriba']];
+    const PINTADOS = [['liso', 'Liso'], ['rayado', 'Rayado (líneas)'], ['crayon', 'Crayón (garabato)'], ['acuarela', 'Acuarela']];
+    const AYUDA_EFECTO = {
+        dibujar: 'Textos: se escriben con la letra elegida. Dibujos y formas: la mano traza cada línea. Imágenes: boceto y luego color.',
+        contorno: 'Primero el contorno y después la mano colorea el relleno (o la imagen) por encima.',
+        revelar: 'El elemento ya terminado aparece mientras la mano pasa pintándolo de lado a lado.',
+        mano: 'La mano agarra el elemento y lo trae hasta su sitio. Ideal para fotos e imágenes.',
+        maquina: 'Las letras salen una por una, sin mano.',
+    };
     const FUENTES = Object.keys(MotorPresentacion.FAMILIAS);
     const opciones = (lista, valor) => lista.map(([v, t]) => `<option value="${v}"${v === valor ? ' selected' : ''}>${esc(t)}</option>`).join('');
     // Sin color propio, el selector muestra el que se ve (el del estilo) un poco apagado.
@@ -471,6 +482,7 @@
                 h += `<label class="form-label small mb-1">Forma</label><select class="form-select form-select-sm mb-2" data-prop="forma">${opciones([['rect', 'Rectángulo'], ['redondeado', 'Redondeado'], ['elipse', 'Elipse'], ['globo', 'Globo de diálogo'], ['triangulo', 'Triángulo'], ['estrella', 'Estrella'], ['flecha', 'Flecha'], ['linea', 'Línea']], el.forma)}</select>` +
                     `<div class="row g-2 mb-2"><div class="col"><label class="form-label small mb-1">Borde</label>${colorCampo('color', el.color, 'Del estilo')}</div>` +
                     `<div class="col"><label class="form-label small mb-1">Relleno</label>${colorCampo('relleno', el.relleno, 'Quitar')}</div></div>` +
+                    `<label class="form-label small mb-1">Cómo se pinta el relleno</label><select class="form-select form-select-sm mb-2" data-prop="pintado">${opciones(PINTADOS, el.pintado || 'liso')}</select>` +
                     `<label class="form-label small mb-1">Grosor del borde: ${el.grosor}</label><input type="range" class="form-range" min="0" max="30" data-prop="grosor" value="${el.grosor}">` +
                     `<label class="form-label small mb-1">Texto dentro</label><textarea class="form-control form-control-sm mb-2" rows="2" data-prop="texto">${esc(el.texto)}</textarea>` +
                     `<div class="row g-2 mb-2"><div class="col-5"><input type="number" class="form-control form-control-sm" min="8" max="300" data-prop="tam" value="${el.tam}" title="Tamaño del texto"></div>` +
@@ -480,13 +492,16 @@
                 h += `<div class="mb-2"><b>${esc(ic ? ic.t : el.icono)}</b> <button type="button" class="btn btn-sm btn-link" id="pe-cambiar-icono">Cambiar dibujo</button></div>` +
                     `<div class="row g-2 mb-2"><div class="col"><label class="form-label small mb-1">Color</label>${colorCampo('color', el.color, 'Del estilo')}</div>` +
                     `<div class="col"><label class="form-label small mb-1">Relleno</label>${colorCampo('relleno', el.relleno, 'Quitar')}</div></div>` +
+                    `<label class="form-label small mb-1">Cómo se pinta el relleno</label><select class="form-select form-select-sm mb-2" data-prop="pintado">${opciones(PINTADOS, el.pintado || 'liso')}</select>` +
                     `<label class="form-label small mb-1">Grosor del trazo: ${el.grosor}</label><input type="range" class="form-range" min="1" max="12" step="0.5" data-prop="grosor" value="${el.grosor}">`;
             } else {
                 h += `<button type="button" class="btn btn-sm btn-outline-secondary mb-2" id="pe-cambiar-imagen"><i class="far fa-image me-1"></i>Cambiar imagen</button>`;
             }
             h += `<label class="form-label small mb-1">Transparencia</label><input type="range" class="form-range" min="0.1" max="1" step="0.05" data-prop="opacidad" value="${el.opacidad == null ? 1 : el.opacidad}">` +
                 `<hr class="my-2"><div class="small fw-semibold mb-1"><i class="fas fa-wand-magic-sparkles me-1"></i>Cómo entra</div>` +
-                `<select class="form-select form-select-sm mb-2" data-entrada="efecto">${opciones(EFECTOS, en.efecto)}</select>` +
+                `<select class="form-select form-select-sm mb-1" data-entrada="efecto">${opciones(EFECTOS, en.efecto)}</select>` +
+                (AYUDA_EFECTO[en.efecto] ? `<div class="form-text mt-0 mb-2">${AYUDA_EFECTO[en.efecto]}</div>` : '<div class="mb-2"></div>') +
+                (en.efecto === 'mano' ? `<select class="form-select form-select-sm mb-2" data-entrada="desde">${opciones(DESDE, en.desde || 'abajo')}</select>` : '') +
                 `<div class="row g-2 mb-2"><div class="col"><label class="form-label small mb-1">Dura (s)</label><input type="number" class="form-control form-control-sm" min="0.1" max="30" step="0.1" data-entrada="dur" value="${en.dur}"></div>` +
                 `<div class="col"><label class="form-label small mb-1">Espera antes (s)</label><input type="number" class="form-control form-control-sm" min="0" max="30" step="0.1" data-entrada="retraso" value="${en.retraso || 0}"></div></div>` +
                 `<div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="pe-junto" data-entrada="junto"${en.junto ? ' checked' : ''}><label class="form-check-label small" for="pe-junto">Al mismo tiempo que el anterior</label></div>` +
@@ -517,7 +532,7 @@
         } else if (t.dataset.entrada) {
             const p = t.dataset.entrada;
             el.entrada = el.entrada || {};
-            el.entrada[p] = p === 'junto' ? t.checked : p === 'efecto' ? t.value : parseFloat(t.value) || 0;
+            el.entrada[p] = p === 'junto' ? t.checked : (p === 'efecto' || p === 'desde') ? t.value : parseFloat(t.value) || 0;
             cambio('entrada-' + el.id + p, {sinPanel: true});
         }
     });

@@ -90,8 +90,10 @@
         <div class="tab-pane fade" id="pe-tab-tema">
           <label class="form-label small mb-1">Papel</label>
           <select class="form-select form-select-sm mb-2" data-tema="papel">
-            <option value="blanco">Blanco</option><option value="cuadricula">Cuadriculado</option><option value="rayado">Rayado</option>
-            <option value="tablero">Tablero verde (tiza)</option><option value="oscuro">Oscuro</option><option value="kraft">Papel kraft</option><option value="color">De un color</option>
+            <optgroup label="Claros"><option value="blanco">Blanco</option><option value="cuadricula">Cuadriculado</option><option value="rayado">Rayado</option>
+            <option value="cuaderno">Cuaderno (con margen)</option><option value="puntos">Puntos</option><option value="milimetrado">Milimetrado</option></optgroup>
+            <optgroup label="Tableros"><option value="tablero">Tablero verde (tiza)</option><option value="pizarra_negra">Pizarra negra</option><option value="plano">Plano azul</option><option value="oscuro">Oscuro</option></optgroup>
+            <optgroup label="Texturas"><option value="kraft">Papel kraft</option><option value="corcho">Corcho</option><option value="color">De un color</option></optgroup>
           </select>
           <div class="mb-2 pe-si-color"><label class="form-label small mb-1">Color del fondo</label><input type="color" class="form-control form-control-color w-100" data-tema="fondo"></div>
           <label class="form-label small mb-1">Letra de los textos</label>

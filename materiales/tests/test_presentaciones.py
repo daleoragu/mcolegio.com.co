@@ -49,6 +49,28 @@ class Limpiar(SimpleTestCase):
         forma = next(e for e in s['elementos'] if e['tipo'] == 'forma')
         self.assertIn(forma['forma'], P.FORMAS)
 
+    def test_estilos_de_mano_letra_papel_y_pintado(self):
+        base = {'tipo': 'forma', 'forma': 'rect', 'x': 0, 'y': 0, 'w': 100, 'h': 100}
+        c = P.limpiar({'tema': {'papel': 'corcho', 'fuente': 'Kalam', 'fuente_titulo': 'Permanent Marker'},
+                       'mano': 'pincel', 'piel': 'morena', 'escenas': [{'elementos': [
+                           dict(base, pintado='crayon', entrada={'efecto': 'mano', 'desde': 'izquierda'}),
+                           dict(base, pintado='fuego', entrada={'efecto': 'contorno', 'desde': 'atras'}),
+                           {'tipo': 'icono', 'icono': 'libro', 'x': 0, 'y': 0, 'w': 50, 'h': 50, 'pintado': 'acuarela',
+                            'entrada': {'efecto': 'revelar'}},
+                           {'tipo': 'texto', 'texto': 'Hola', 'fuente': 'Dancing Script', 'entrada': {'efecto': 'maquina'}}]}]},
+                      'pizarra')
+        self.assertEqual((c['tema']['papel'], c['tema']['fuente'], c['tema']['fuente_titulo']), ('corcho', 'Kalam', 'Permanent Marker'))
+        self.assertEqual((c['mano'], c['piel']), ('pincel', 'morena'))
+        a, b, ic, t = c['escenas'][0]['elementos']
+        self.assertEqual((a['pintado'], a['entrada']['efecto'], a['entrada']['desde']), ('crayon', 'mano', 'izquierda'))
+        self.assertEqual((b['pintado'], b['entrada']['efecto'], b['entrada']['desde']), ('liso', 'contorno', 'abajo'))
+        self.assertEqual((ic['pintado'], ic['entrada']['efecto']), ('acuarela', 'revelar'))
+        self.assertEqual((t['fuente'], t['entrada']['efecto']), ('Dancing Script', 'maquina'))
+        self.assertEqual(P.limpiar({'piel': 'verde'})['piel'], 'clara')
+        # Cada papel oscuro tiene su fondo para PowerPoint
+        for papel in P.PAPELES_OSCUROS:
+            self.assertIn(papel, P.FONDOS_PAPEL)
+
     def test_plantillas_de_los_tres_estilos(self):
         for estilo in P.ESTILOS:
             for nombre in P.PLANTILLAS:

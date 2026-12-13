@@ -16,13 +16,79 @@
         'Nunito': '"Nunito", "Segoe UI", Arial, sans-serif', 'Caveat': '"Caveat", "Comic Sans MS", cursive',
         'Patrick Hand': '"Patrick Hand", "Comic Sans MS", cursive', 'Fredoka': '"Fredoka", "Nunito", Arial, sans-serif',
         'Bebas Neue': '"Bebas Neue", Impact, sans-serif', 'Merriweather': '"Merriweather", Georgia, serif',
+        'Kalam': '"Kalam", "Comic Sans MS", cursive', 'Indie Flower': '"Indie Flower", "Comic Sans MS", cursive',
+        'Gloria Hallelujah': '"Gloria Hallelujah", "Comic Sans MS", cursive', 'Shadows Into Light': '"Shadows Into Light", "Comic Sans MS", cursive',
+        'Amatic SC': '"Amatic SC", "Comic Sans MS", cursive', 'Permanent Marker': '"Permanent Marker", Impact, cursive',
+        'Dancing Script': '"Dancing Script", "Brush Script MT", cursive', 'Schoolbell': '"Schoolbell", "Comic Sans MS", cursive',
     };
     const PAPEL = {
         blanco: {fondo: '#ffffff', tinta: null}, cuadricula: {fondo: '#ffffff', tinta: null},
         rayado: {fondo: '#fffdf5', tinta: null}, tablero: {fondo: '#1f3a2e', tinta: '#f1f5f9'},
         oscuro: {fondo: '#111827', tinta: '#f8fafc'}, kraft: {fondo: '#e8d5b0', tinta: '#3b2f22'},
+        cuaderno: {fondo: '#fffdf5', tinta: null}, puntos: {fondo: '#ffffff', tinta: null}, milimetrado: {fondo: '#ffffff', tinta: null},
+        pizarra_negra: {fondo: '#222629', tinta: '#f5f5f4'}, plano: {fondo: '#1e3a8a', tinta: '#eff6ff'},
+        corcho: {fondo: '#c8a165', tinta: '#2b1d0e'},
         color: {fondo: null, tinta: null},
     };
+
+    // Dibuja el patrón del papel entre (x0, y0) y (x1, y1), en coordenadas del mundo; e = escala en pantalla.
+    function patronPapel(ctx, tipo, x0, y0, x1, y1, e) {
+        const rejilla = (paso, color, grosor, soloH) => {
+            if (paso * e < 5) return;
+            ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = grosor / e;
+            if (!soloH) for (let x = Math.floor(x0 / paso) * paso; x <= x1; x += paso) { ctx.moveTo(x, y0); ctx.lineTo(x, y1); }
+            for (let y = Math.floor(y0 / paso) * paso; y <= y1; y += paso) { ctx.moveTo(x0, y); ctx.lineTo(x1, y); }
+            ctx.stroke();
+        };
+        switch (tipo) {
+            case 'cuadricula': rejilla(50, 'rgba(100,116,139,0.18)', 1); break;
+            case 'rayado': rejilla(50, 'rgba(59,130,246,0.25)', 1, true); break;
+            case 'cuaderno': {
+                rejilla(50, 'rgba(59,130,246,0.25)', 1, true);
+                ctx.beginPath(); ctx.strokeStyle = 'rgba(239,68,68,0.45)'; ctx.lineWidth = 2 / e;
+                for (let x = Math.floor(x0 / ANCHO) * ANCHO + 130; x <= x1; x += ANCHO) { ctx.moveTo(x, y0); ctx.lineTo(x, y1); }
+                ctx.stroke(); break;
+            }
+            case 'milimetrado': rejilla(10, 'rgba(234,88,12,0.10)', 1); rejilla(50, 'rgba(234,88,12,0.28)', 1.2); break;
+            case 'puntos': {
+                const paso = 40; if (paso * e < 7) break;
+                ctx.fillStyle = 'rgba(100,116,139,0.45)'; const r = 1.6 / Math.min(1, e);
+                for (let x = Math.floor(x0 / paso) * paso; x <= x1; x += paso)
+                    for (let y = Math.floor(y0 / paso) * paso; y <= y1; y += paso) ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+                break;
+            }
+            case 'plano': rejilla(50, 'rgba(255,255,255,0.10)', 1); rejilla(250, 'rgba(255,255,255,0.22)', 1.4); break;
+            case 'tablero': case 'pizarra_negra': rejilla(400, 'rgba(255,255,255,0.05)', 1); break;
+            case 'corcho': {
+                const paso = 24; if (paso * e < 4) break;
+                for (let x = Math.floor(x0 / paso) * paso; x <= x1; x += paso)
+                    for (let y = Math.floor(y0 / paso) * paso; y <= y1; y += paso) {
+                        const h = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1;
+                        ctx.fillStyle = h > 0.5 ? 'rgba(90,55,20,0.28)' : 'rgba(255,240,210,0.25)';
+                        ctx.fillRect(x + h * paso, y + ((h * 7) % 1) * paso, 3 + h * 4, 2 + h * 3);
+                    }
+                break;
+            }
+        }
+    }
+
+    // Números pseudoaleatorios repetibles (el mismo elemento se pinta igual siempre).
+    function azar(texto) {
+        let x = 7; for (const ch of String(texto)) x = (x * 31 + ch.charCodeAt(0)) % 2147483647;
+        x = x || 1;
+        return () => (x = (x * 16807) % 2147483647) / 2147483647;
+    }
+
+    // Recorte en zigzag: la mano «pinta» el cuadro fila por fila. Devuelve dónde va la punta.
+    function recorteZigzag(ctx, x, y, w, h, q, filas) {
+        const avance = lim(q, 0, 1) * filas, fila = Math.min(filas - 1, Math.floor(avance)), dentro = avance - fila;
+        const alto = h / filas, ida = fila % 2 === 0;
+        ctx.beginPath();
+        ctx.rect(x, y, w, alto * fila);
+        ctx.rect(ida ? x : x + w * (1 - dentro), y + alto * fila, w * dentro, alto);
+        ctx.clip();
+        return [ida ? x + w * dentro : x + w * (1 - dentro), y + alto * (fila + 0.6)];
+    }
 
     // --- Utilidades ------------------------------------------------------------------------------------------
     const lerp = (a, b, t) => a + (b - a) * t;
@@ -334,35 +400,23 @@
             ctx.setTransform(1, 0, 0, 1, 0, 0);
             ctx.fillStyle = pa.fondo; ctx.fillRect(0, 0, w, h);
             ctx.restore();
-            if (pa.tipo !== 'cuadricula' && pa.tipo !== 'rayado' && pa.tipo !== 'tablero') return;
+            if (pa.tipo === 'blanco' || pa.tipo === 'color' || pa.tipo === 'oscuro' || pa.tipo === 'kraft') return;
             ctx.save();
             transformar(ctx);
             const m = ctx.getTransform(), inv = m.inverse();
             const esquinas = [[0, 0], [w, 0], [0, h], [w, h]].map(([x, y]) => [inv.a * x + inv.c * y + inv.e, inv.b * x + inv.d * y + inv.f]);
             const xs = esquinas.map(p => p[0]), ys = esquinas.map(p => p[1]);
-            const paso = pa.tipo === 'tablero' ? 400 : 50, escala = Math.hypot(m.a, m.b);
-            if (paso * escala < 6) { ctx.restore(); return; }
-            ctx.lineWidth = 1 / escala;
-            ctx.strokeStyle = pa.tipo === 'tablero' ? 'rgba(255,255,255,0.05)' : (pa.tipo === 'rayado' ? 'rgba(59,130,246,0.25)' : 'rgba(100,116,139,0.18)');
-            ctx.beginPath();
-            const x0 = Math.floor(Math.min(...xs) / paso) * paso, x1 = Math.max(...xs), y0 = Math.floor(Math.min(...ys) / paso) * paso, y1 = Math.max(...ys);
-            if (pa.tipo !== 'rayado') for (let x = x0; x <= x1; x += paso) { ctx.moveTo(x, y0); ctx.lineTo(x, y1); }
-            for (let y = y0; y <= y1; y += paso) { ctx.moveTo(x0, y); ctx.lineTo(x1, y); }
-            ctx.stroke();
+            patronPapel(ctx, pa.tipo, Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), Math.hypot(m.a, m.b));
             ctx.restore();
         }
 
         // El patrón del papel dentro de una escena (diapositivas, miniaturas y PDF).
         patronLocal(ctx) {
             const tipo = this.papel().tipo;
-            if (tipo !== 'cuadricula' && tipo !== 'rayado') return;
+            if (tipo === 'tablero' || tipo === 'pizarra_negra') return;
             ctx.save();
-            ctx.lineWidth = 1.5;
-            ctx.strokeStyle = tipo === 'rayado' ? 'rgba(59,130,246,0.25)' : 'rgba(100,116,139,0.18)';
-            ctx.beginPath();
-            if (tipo === 'cuadricula') for (let x = 50; x < ANCHO; x += 50) { ctx.moveTo(x, 0); ctx.lineTo(x, ALTO); }
-            for (let y = 50; y < ALTO; y += 50) { ctx.moveTo(0, y); ctx.lineTo(ANCHO, y); }
-            ctx.stroke();
+            ctx.beginPath(); ctx.rect(0, 0, ANCHO, ALTO); ctx.clip();
+            patronPapel(ctx, tipo, 0, 0, ANCHO, ALTO, 0.67);
             ctx.restore();
         }
 
@@ -502,12 +556,31 @@
                 const z = 0.2 + 0.8 * rebote(p);
                 ctx.translate(el.w / 2, el.h / 2); ctx.scale(z, z); ctx.translate(-el.w / 2, -el.h / 2);
                 ctx.globalAlpha *= lim(p * 2, 0, 1); this.pintar(ctx, s, el, 1);
+            } else if (efecto === 'girar') {
+                const q = salir(p), z = 0.3 + 0.7 * q;
+                ctx.translate(el.w / 2, el.h / 2); ctx.rotate((1 - q) * -Math.PI); ctx.scale(z, z); ctx.translate(-el.w / 2, -el.h / 2);
+                ctx.globalAlpha *= lim(p * 2, 0, 1); this.pintar(ctx, s, el, 1);
             } else if (efecto === 'mano') {
-                // La mano trae el elemento desde abajo y lo suelta en su sitio.
-                const q = suave(lim(p / 0.8, 0, 1));
-                ctx.translate((1 - q) * 500, (1 - q) * 900);
+                // La mano trae el elemento desde un borde y lo suelta en su sitio.
+                const q = suave(lim(p / 0.8, 0, 1)), d = (el.entrada || {}).desde || 'abajo';
+                const [vx, vy] = {abajo: [500, 900], izquierda: [-1700, 150], derecha: [1700, 150], arriba: [300, -1000]}[d] || [500, 900];
+                ctx.translate((1 - q) * vx, (1 - q) * vy);
                 this.pintar(ctx, s, el, 1);
                 if (conMano && p < 0.92) this.marcarMano(ctx, el.w * 0.55, el.h * 0.85, 'arrastra');
+            } else if (efecto === 'revelar') {
+                // La mano pinta el elemento ya terminado, de lado a lado, como si lo coloreara.
+                ctx.save();
+                const punta = recorteZigzag(ctx, -10, -10, el.w + 20, el.h + 20, p / 0.95, Math.max(3, Math.min(8, Math.round(el.h / 90))));
+                this.pintar(ctx, s, el, 1);
+                ctx.restore();
+                if (conMano && p < 0.95) this.marcarMano(ctx, punta[0], punta[1], 'dibuja');
+            } else if (efecto === 'maquina' && el.tipo === 'texto') {
+                this.pintarTexto(ctx, s, el, p, null, true);
+            } else if (efecto === 'maquina') {
+                ctx.globalAlpha *= salir(p); this.pintar(ctx, s, el, 1);
+            } else if (efecto === 'contorno' && el.tipo === 'imagen') {
+                const punta = this.pintarImagen(ctx, el, p, true);
+                if (conMano && punta) this.marcarMano(ctx, punta[0], punta[1], 'dibuja');
             } else {
                 const punta = this.pintar(ctx, s, el, p);
                 if (conMano && punta) this.marcarMano(ctx, punta[0], punta[1], 'dibuja');
@@ -545,7 +618,7 @@
             return `${el.cursiva ? 'italic ' : ''}${el.negrita ? 700 : 400} ${tam}px ${familia(el.fuente, tema.fuente)}`;
         }
 
-        pintarTexto(ctx, s, el, p, caja) {
+        pintarTexto(ctx, s, el, p, caja, maquina) {
             caja = caja || {x: 0, y: 0, w: el.w, h: el.h, alinear: el.alinear || 'left'};
             const tam = el.tam || 48;
             ctx.font = this.fuenteDe(el, tam);
@@ -560,7 +633,7 @@
             let y0 = caja.y;
             if (caja.centrarV) y0 = caja.y + (caja.h - lineas.length * alto) / 2;
             const total = lineas.reduce((n, l) => n + l.length, 0) || 1;
-            let restante = p >= 1 ? Infinity : total * p, punta = null;
+            let restante = p >= 1 ? Infinity : (maquina ? Math.floor(total * p) : total * p), punta = null;
             lineas.forEach((linea, k) => {
                 const ancho = ctx.measureText(linea).width;
                 const x = caja.alinear === 'center' ? caja.x + (caja.w - ancho) / 2 : caja.alinear === 'right' ? caja.x + caja.w - ancho : caja.x;
@@ -608,28 +681,22 @@
             ctx.lineCap = 'round'; ctx.lineJoin = 'round';
             ctx.strokeStyle = el.color || this.colorTexto(s);
             ctx.lineWidth = (el.grosor || 3) * k;
-            if (el.relleno && p > 0.75) {
-                ctx.save(); ctx.globalAlpha *= p >= 1 ? 1 : (p - 0.75) / 0.25; ctx.fillStyle = el.relleno;
-                ctx.beginPath(); trazos.forEach(t => { ctx.moveTo(t[0][0], t[0][1]); t.forEach(q => ctx.lineTo(q[0], q[1])); });
-                ctx.fill('evenodd'); ctx.restore();
-            }
-            const punta = this.trazar(ctx, trazos, p >= 1 ? 1 : lim(p / 0.85, 0, 1));
+            const puntaR = el.relleno && p > 0.75 ? this.rellenar(ctx, trazos, el, p >= 1 ? 1 : (p - 0.75) / 0.25) : null;
+            let punta = this.trazar(ctx, trazos, p >= 1 ? 1 : lim(p / 0.85, 0, 1));
+            if (puntaR && p >= 0.85) punta = puntaR;
             return p >= 1 ? null : punta;
         }
 
         pintarForma(ctx, s, el, p) {
             const trazos = trazosForma(el), color = el.color || this.colorTexto(s);
             const cerrada = !['linea', 'flecha'].includes(el.forma);
-            if (cerrada && el.relleno && p > 0.6) {
-                ctx.save(); ctx.globalAlpha *= p >= 1 ? 1 : (p - 0.6) / 0.4; ctx.fillStyle = el.relleno;
-                ctx.beginPath(); trazos.forEach(t => { ctx.moveTo(t[0][0], t[0][1]); t.forEach(q => ctx.lineTo(q[0], q[1])); });
-                ctx.closePath(); ctx.fill(); ctx.restore();
-            }
+            const puntaR = cerrada && el.relleno && p > 0.6 ? this.rellenar(ctx, trazos, el, p >= 1 ? 1 : (p - 0.6) / 0.4) : null;
             let punta = null;
             if ((el.grosor || 0) > 0) {
                 ctx.strokeStyle = color; ctx.lineWidth = el.grosor; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
                 punta = this.trazar(ctx, trazos, p >= 1 ? 1 : lim(p / 0.7, 0, 1));
             }
+            if (puntaR && p >= 0.7) punta = puntaR;
             if (el.texto) {
                 const q = p >= 1 ? 1 : lim((p - 0.6) / 0.4, 0, 1);
                 if (q > 0) {
@@ -642,7 +709,53 @@
             return p >= 1 ? null : punta;
         }
 
-        pintarImagen(ctx, el, p) {
+        // Relleno de una forma o un dibujo con su estilo de pintado; q es el avance (0..1). Devuelve la punta de la
+        // mano mientras pinta (o null).
+        rellenar(ctx, trazos, el, q) {
+            if (q <= 0) return null;
+            const estilo = el.pintado || 'liso', aMano = this.efecto(el) === 'contorno';
+            const camino = () => { ctx.beginPath(); trazos.forEach(t => { ctx.moveTo(t[0][0], t[0][1]); t.forEach(z => ctx.lineTo(z[0], z[1])); ctx.closePath(); }); };
+            const xs = trazos.flat().map(z => z[0]), ys = trazos.flat().map(z => z[1]);
+            const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), bw = x1 - x0, bh = y1 - y0;
+            let punta = null;
+            ctx.save();
+            ctx.fillStyle = el.relleno; ctx.strokeStyle = el.relleno; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            if (estilo === 'liso') {
+                if (q < 1 && aMano) { punta = recorteZigzag(ctx, x0 - 4, y0 - 4, bw + 8, bh + 8, q, Math.max(2, Math.min(6, Math.round(bh / 80)))); }
+                else ctx.globalAlpha *= q >= 1 ? 1 : q;
+                camino(); ctx.fill('evenodd');
+            } else if (estilo === 'acuarela') {
+                camino(); ctx.clip('evenodd');
+                if (q < 1) { ctx.beginPath(); ctx.arc(x0 + bw / 2, y0 + bh / 2, Math.hypot(bw, bh) * 0.55 * salir(q), 0, 2 * Math.PI); ctx.clip(); }
+                const al = Math.max(3, Math.min(bw, bh) * 0.03);
+                [[0, 0, 0.45], [al, -al, 0.25], [-al, al * 0.6, 0.25], [al * 0.4, al, 0.2]].forEach(([dx, dy, a]) => {
+                    ctx.save(); ctx.globalAlpha *= a; ctx.translate(dx, dy); camino(); ctx.fill('evenodd'); ctx.restore();
+                });
+                ctx.globalAlpha *= 0.35; ctx.lineWidth = al * 1.4; camino(); ctx.stroke();
+            } else {
+                camino(); ctx.clip('evenodd');
+                if (estilo === 'rayado') {
+                    const paso = Math.max(9, Math.min(bw, bh) / 14), lineas = [];
+                    for (let c = x0 + y0; c <= x1 + y1 + paso; c += paso) lineas.push([[c - y0, y0 - 2], [c - y1, y1 + 2]]);
+                    ctx.lineWidth = Math.max(2.5, paso * 0.32);
+                    punta = this.trazar(ctx, lineas, q);
+                } else {        // crayón: garabatos de lado a lado
+                    const g = lim(Math.min(bw, bh) / 7, 8, 28), rnd = azar(el.id || 'x'), puntos = [];
+                    let fila = 0;
+                    for (let y = y0 + g * 0.4; y <= y1 + g * 0.3; y += g * 0.7, fila++) {
+                        const xsF = []; for (let x = x0 - g * 0.3; x <= x1 + g * 0.3; x += g * 0.9) xsF.push(x);
+                        if (fila % 2) xsF.reverse();
+                        xsF.forEach((x, k) => puntos.push([x + (rnd() - 0.5) * g * 0.5, y + (k % 2 ? -1 : 1) * g * 0.45 + (rnd() - 0.5) * g * 0.3]));
+                    }
+                    ctx.globalAlpha *= 0.9; ctx.lineWidth = g * 1.15;
+                    punta = this.trazar(ctx, [puntos], q);
+                }
+            }
+            ctx.restore();
+            return q >= 1 ? null : punta;
+        }
+
+        pintarImagen(ctx, el, p, contorno) {
             const img = this.imagenes[el.imagen];
             if (!img) {
                 ctx.fillStyle = 'rgba(148,163,184,0.25)'; ctx.fillRect(0, 0, el.w, el.h); return null;
@@ -653,6 +766,18 @@
             if (p >= 1) { ctx.drawImage(img, x, y, w, h); return null; }
             if (!(el.imagen in this.bocetos)) this.bocetos[el.imagen] = bocetoDe(img);
             const boceto = this.bocetos[el.imagen];
+            if (contorno) {
+                // Primero el contorno (boceto) y después la mano la colorea por encima.
+                const filas = 6;
+                ctx.save();
+                let punta = recorteZigzag(ctx, x, y, w, h, p / 0.45, filas);
+                if (boceto) ctx.drawImage(boceto, x, y, w, h); else { ctx.globalAlpha *= 0.35; ctx.drawImage(img, x, y, w, h); }
+                ctx.restore();
+                if (p > 0.45) {
+                    ctx.save(); punta = recorteZigzag(ctx, x, y, w, h, (p - 0.45) / 0.5, filas); ctx.drawImage(img, x, y, w, h); ctx.restore();
+                }
+                return p < 0.95 ? punta : null;
+            }
             const fase = lim(p / 0.7, 0, 1), filas = 7;
             // La mano barre la imagen en zigzag dejando el boceto; al final aparece el color.
             const avance = fase * filas, fila = Math.min(filas - 1, Math.floor(avance)), dentro = avance - fila;

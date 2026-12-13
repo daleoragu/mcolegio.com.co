@@ -26,13 +26,21 @@ MAX_ELEMENTOS = 60
 MAX_TEXTO = 1500
 
 ESTILOS = ('diapositivas', 'pizarra', 'lienzo')
-PAPELES = ('blanco', 'cuadricula', 'rayado', 'tablero', 'oscuro', 'kraft', 'color')
+PAPELES = ('blanco', 'cuadricula', 'rayado', 'cuaderno', 'puntos', 'milimetrado', 'tablero', 'pizarra_negra',
+           'oscuro', 'plano', 'kraft', 'corcho', 'color')
+# Fondo y si la tinta es clara (papeles oscuros), para PowerPoint.
+FONDOS_PAPEL = {'rayado': '#fffdf5', 'cuaderno': '#fffdf5', 'tablero': '#1f3a2e', 'pizarra_negra': '#222629',
+                'oscuro': '#111827', 'plano': '#1e3a8a', 'kraft': '#e8d5b0', 'corcho': '#c8a165'}
+PAPELES_OSCUROS = ('tablero', 'pizarra_negra', 'oscuro', 'plano')
 MANOS = ('marcador', 'lapicero', 'boligrafo', 'pluma', 'resaltador', 'tiza', 'pincel', 'crayon', 'lapiz', 'ninguna')
 PIELES = ('clara', 'triguena', 'morena', 'oscura')
-FUENTES = ('Nunito', 'Caveat', 'Patrick Hand', 'Fredoka', 'Bebas Neue', 'Merriweather')
+FUENTES = ('Nunito', 'Caveat', 'Patrick Hand', 'Fredoka', 'Bebas Neue', 'Merriweather', 'Kalam', 'Indie Flower',
+           'Gloria Hallelujah', 'Shadows Into Light', 'Amatic SC', 'Permanent Marker', 'Dancing Script', 'Schoolbell')
 TIPOS = ('texto', 'imagen', 'icono', 'forma')
 FORMAS = ('rect', 'redondeado', 'elipse', 'flecha', 'linea', 'estrella', 'triangulo', 'globo')
-EFECTOS = ('dibujar', 'mano', 'aparecer', 'deslizar', 'crecer', 'ninguno')
+EFECTOS = ('dibujar', 'contorno', 'mano', 'revelar', 'maquina', 'aparecer', 'deslizar', 'crecer', 'girar', 'ninguno')
+DESDE = ('abajo', 'izquierda', 'derecha', 'arriba')
+PINTADOS = ('liso', 'rayado', 'crayon', 'acuarela')
 TRANSICIONES = ('fundido', 'deslizar', 'zoom', 'empujar', 'corte')
 ALINEAR = ('left', 'center', 'right')
 
@@ -92,6 +100,7 @@ def _limpiar_elemento(e, k):
             'dur': _num(entrada.get('dur'), 0.1, 30, 1.5),
             'retraso': _num(entrada.get('retraso'), 0, 30, 0),
             'junto': bool(entrada.get('junto')),
+            'desde': _opcion(entrada.get('desde'), DESDE, 'abajo'),
         },
     }
     if tipo == 'texto':
@@ -110,12 +119,13 @@ def _limpiar_elemento(e, k):
         if not isinstance(icono, str) or not _ICONO.match(icono):
             return None
         el.update({'icono': icono, 'color': _color(e.get('color')), 'grosor': _num(e.get('grosor'), 0.5, 20, 3),
-                   'relleno': _color(e.get('relleno'))})
+                   'relleno': _color(e.get('relleno')), 'pintado': _opcion(e.get('pintado'), PINTADOS, 'liso')})
     else:
         el.update({'forma': _opcion(e.get('forma'), FORMAS, 'rect'), 'color': _color(e.get('color')),
                    'relleno': _color(e.get('relleno')), 'grosor': _num(e.get('grosor'), 0, 40, 4),
                    'texto': _texto(e.get('texto'), 300), 'tam': _num(e.get('tam'), 8, 300, 36),
-                   'fuente': _opcion(e.get('fuente'), FUENTES, '')})
+                   'fuente': _opcion(e.get('fuente'), FUENTES, ''),
+                   'pintado': _opcion(e.get('pintado'), PINTADOS, 'liso')})
     return el
 
 
@@ -341,15 +351,13 @@ def a_pptx(presentacion, leer_imagen, pngs=None):
     for esc in c['escenas']:
         slide = ppt.slides.add_slide(vacia)
         fondo = esc['fondo'] or tema['fondo']
-        if tema['papel'] == 'tablero' and not esc['fondo']:
-            fondo = '#1f3a2e'
-        elif tema['papel'] == 'oscuro' and not esc['fondo']:
-            fondo = '#111827'
-        elif tema['papel'] == 'kraft' and not esc['fondo']:
-            fondo = '#e8d5b0'
+        if not esc['fondo'] and tema['papel'] in FONDOS_PAPEL:
+            fondo = FONDOS_PAPEL[tema['papel']]
+        elif not esc['fondo'] and tema['papel'] != 'color':
+            fondo = '#ffffff'
         slide.background.fill.solid()
         slide.background.fill.fore_color.rgb = _rgb(fondo, '#ffffff')
-        oscuro = tema['papel'] in ('tablero', 'oscuro') and not esc['fondo']
+        oscuro = tema['papel'] in PAPELES_OSCUROS and not esc['fondo']
         color_texto = '#f8fafc' if oscuro else tema['color']
         for el in esc['elementos']:
             x, y, w, h = caja(el)
