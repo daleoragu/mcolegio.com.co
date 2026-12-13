@@ -140,6 +140,7 @@ def _limpiar_elemento(e, k):
         'x': _num(e.get('x'), -4000, 8000, 100), 'y': _num(e.get('y'), -4000, 8000, 100),
         'w': _num(e.get('w'), 4, 8000, 400), 'h': _num(e.get('h'), 4, 8000, 200),
         'giro': _num(e.get('giro'), -360, 360, 0), 'opacidad': _num(e.get('opacidad'), 0.05, 1, 1),
+        'espejo_h': bool(e.get('espejo_h')), 'espejo_v': bool(e.get('espejo_v')),
         'entrada': {
             'efecto': _opcion(entrada.get('efecto'), EFECTOS, efecto_defecto),
             'dur': _num(entrada.get('dur'), 0.1, 30, 1.5),
@@ -366,6 +367,7 @@ def a_pptx(presentacion, leer_imagen, pngs=None):
     from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
     from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
     from pptx.util import Emu, Pt
+    from pptx.oxml.ns import qn
 
     pngs = pngs or {}
     c = limpiar(presentacion.contenido, presentacion.estilo)
@@ -450,6 +452,13 @@ def a_pptx(presentacion, leer_imagen, pngs=None):
             es_linea = el['tipo'] == 'forma' and el['forma'] == 'linea'
             if forma is not None and el.get('giro') and not es_linea:
                 forma.rotation = el['giro'] % 360
+            if forma is not None and (el.get('espejo_h') or el.get('espejo_v')) and el['tipo'] in ('imagen', 'icono'):
+                xfrm = forma._element.spPr.find(qn('a:xfrm'))
+                if xfrm is not None:
+                    if el.get('espejo_h'):
+                        xfrm.set('flipH', '1')
+                    if el.get('espejo_v'):
+                        xfrm.set('flipV', '1')
         if esc['notas']:
             slide.notes_slide.notes_text_frame.text = esc['notas']
     salida = io.BytesIO()

@@ -251,6 +251,16 @@
     else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
   }
   $('completa').addEventListener('click', completa);
+  // Al empezar a ver la presentación se pone en pantalla completa (el navegador pide antes un toque o una tecla).
+  let pidioCompleta = false;
+  function alPrimerToque(ev) {
+    if (pidioCompleta || grabando) return;
+    if (ev.target && ev.target.closest && ev.target.closest('#completa, #grabar, #abrir-grabar, a[href]')) return;
+    pidioCompleta = true;
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+  }
+  document.addEventListener('click', alPrimerToque, true);
+  document.addEventListener('keydown', alPrimerToque, true);
   document.addEventListener('keydown', ev => {
     if (grabando || ev.target.closest('select,input')) return;
     if (['ArrowRight', 'PageDown', 'Enter'].includes(ev.key) || ev.key === ' ' && conToque) { ev.preventDefault(); siguiente(); }

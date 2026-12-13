@@ -1,33 +1,30 @@
-MEJORAS MCOLEGIO 0159 — Presentaciones (pizarra animada)
-=======================================================
+MEJORAS MCOLEGIO 0160 — Editor de presentaciones
+================================================
 
-Copie el contenido de la carpeta «mejoras-mcolegio» sobre la raíz del proyecto
-(reemplazando archivos). No hay migraciones nuevas. No cambia config/settings.py
-ni config/urls.py.
-
-Después ejecute:
-    python manage.py collectstatic --noinput
-y reinicie el servidor.
+Copie el contenido de «mejoras-mcolegio» sobre la raíz del proyecto. No hay
+migraciones nuevas ni cambios en config/settings.py o config/urls.py.
+Después:  python manage.py collectstatic --noinput   y reinicie el servidor.
+(Si el navegador muestra lo anterior, recargue con Ctrl+F5.)
 
 Qué trae
 --------
-1. «La mano dibuja solo el contorno» y el botón «Agregar el paso de pintarlo».
-2. 40 manos en imagen (realistas en cuatro tonos de piel, animadas, patitas de
-   gatico y perrito, de colores) con marcador, lápiz, pincel, tiza, pluma,
-   lapicero y resaltador. La «Dibujada» sigue disponible.
-3. Editor: pantalla completa, línea de tiempo por elemento (arrastrar para mover,
-   borde derecho para cambiar cuánto dura, clic en la regla para ver un momento),
-   pizarra infinita o página por página (la mano borra la página) y movimiento
-   natural de la mano.
-4. Banco de dibujos:
-   - 10 ilustrados en tinta (Matemáticas) que toman el color elegido;
-   - 80 ilustrados a color en 10 áreas (Matemáticas, Ciencias, Sociales,
-     Lenguaje, Artes, Deportes, Tecnología, Escuela, Emociones, Ajedrez):
-     la mano hace el boceto y luego los colorea.
+1. Pantalla completa al abrir: el editor ocupa toda la ventana y con el primer
+   clic pasa a pantalla completa. Al ver la presentación, igual con el primer
+   toque o tecla. (Los navegadores no permiten hacerlo sin un toque.)
+2. La mano escribe siguiendo el trazo de cada letra: empieza arriba a la
+   izquierda, baja por los palos, recorre las curvas y viaja levantada entre
+   letra y letra, con un ritmo más natural.
+3. Barras de desplazamiento en el escenario (pantalla infinita y con lupa);
+   también se recorre con la rueda o arrastrando el fondo (o con la barra
+   espaciadora presionada).
+4. Lupa: botones − / % / +, Ctrl + rueda, Ctrl + / Ctrl − / Ctrl 0, y «ver todo»
+   en la pantalla infinita (se ven las escenas vecinas y el marco de la escena).
+5. Doble clic en un elemento del escenario, en su barra o nombre de la línea de
+   tiempo, o en la lista «Orden en que aparecen»: ventana de edición rápida con
+   cómo aparece (escribir, pintar, colocar con la mano, aparecer...), letra,
+   tamaño, color, duración, espera, tamaño exacto, giro, voltear y transición.
+   Tiradores en las 4 esquinas (estiran parejo) y en los 4 lados (estiran hacia
+   ese lado); con Alt se estira desde el centro. Voltear horizontal y vertical
+   (también sale volteado en el PowerPoint).
 
-Archivos nuevos de imágenes:
-    materiales/static/materiales/presentaciones/manos/*.webp
-    materiales/static/materiales/presentaciones/banco/*.webp
-
-Pruebas:
-    python manage.py test materiales.tests.test_presentaciones
+Pruebas:  python manage.py test materiales.tests.test_presentaciones

@@ -49,6 +49,16 @@ class Limpiar(SimpleTestCase):
         forma = next(e for e in s['elementos'] if e['tipo'] == 'forma')
         self.assertIn(forma['forma'], P.FORMAS)
 
+    def test_voltear_imagenes_y_textos(self):
+        c = P.limpiar({'escenas': [{'elementos': [
+            {'tipo': 'imagen', 'imagen': 1, 'x': 0, 'y': 0, 'w': 100, 'h': 80, 'espejo_h': True, 'giro': 30},
+            {'tipo': 'texto', 'texto': 'Hola', 'espejo_v': 1},
+            {'tipo': 'forma', 'forma': 'rect', 'espejo_h': 'no-es-bool-pero-cuenta'}]}]}, 'pizarra')
+        a, b, f = c['escenas'][0]['elementos']
+        self.assertEqual((a['espejo_h'], a['espejo_v'], a['giro']), (True, False, 30))
+        self.assertEqual((b['espejo_h'], b['espejo_v']), (False, True))
+        self.assertIs(f['espejo_h'], True)
+
     def test_estilos_de_mano_letra_papel_y_pintado(self):
         base = {'tipo': 'forma', 'forma': 'rect', 'x': 0, 'y': 0, 'w': 100, 'h': 100}
         c = P.limpiar({'tema': {'papel': 'corcho', 'fuente': 'Kalam', 'fuente_titulo': 'Permanent Marker'},
