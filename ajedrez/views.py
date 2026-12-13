@@ -100,7 +100,7 @@ def _juego(v):
     v = v if isinstance(v, dict) else {}
     cuenta = v.get('cuenta') if isinstance(v.get('cuenta'), dict) else {}
     salida = {'nivel': _entero(v.get('nivel') or 1200, 400, 3200), 'color': v.get('color') if v.get('color') in ('w', 'b', 'azar') else 'azar',
-              'reloj': _texto(v.get('reloj'), 10), 'cuenta': {}, 'historial': []}
+              'reloj': _texto(v.get('reloj'), 10), 'cuenta': {}, 'historial': [], 'estilo': _estilo(v.get('estilo'))}
     if cuenta.get('sitio') in ('chesscom', 'lichess') and _USUARIO.match(str(cuenta.get('usuario') or '')):
         salida['cuenta'] = {'sitio': cuenta['sitio'], 'usuario': cuenta['usuario']}
     for x in (v.get('historial') or [])[-300:]:
@@ -177,6 +177,7 @@ def inicio(request):
         'hoy': datetime.date.today().isoformat(),
         'url_ia': _url_ia(),
         'tactica_urls': _tactica_urls(),
+        'piezas_urls': _piezas_urls(),
     })
 
 
@@ -184,6 +185,31 @@ def _tactica_urls():
     """Un archivo de problemas por cada franja de 100 puntos (se cargan solo cuando hacen falta)."""
     from django.templatetags.static import static
     return {str(b): static(f'ajedrez/tactica/r{b:02d}.json') for b in range(4, 28)}
+
+
+ESTILOS_PIEZAS = ('madera', 'caricatura', 'plano', 'marmol', 'animales')
+COLORES_TABLERO = ('verde', 'madera', 'azul', 'gris', 'morado', 'coral', 'noche', 'propio')
+_HEX = re.compile(r'^#[0-9a-fA-F]{6}$')
+
+
+def _piezas_urls():
+    """Imágenes de cada juego de piezas (las clásicas se dibujan en el navegador)."""
+    from django.templatetags.static import static
+    return {e: {c + t: static(f'ajedrez/piezas/{e}/{c}{t}.webp') for c in 'wb' for t in 'kqrbnp'} for e in ESTILOS_PIEZAS}
+
+
+def _estilo(v):
+    """Cómo quiere ver el tablero: colores de las casillas, juego de piezas y coordenadas."""
+    v = v if isinstance(v, dict) else {}
+    e = {'casillas': v.get('casillas') if v.get('casillas') in COLORES_TABLERO else 'verde',
+         'piezas': v.get('piezas') if v.get('piezas') in ESTILOS_PIEZAS + ('clasicas',) else 'clasicas',
+         'coords': v.get('coords') is not False, 'destinos': v.get('destinos') is not False}
+    if e['casillas'] == 'propio':
+        if _HEX.match(str(v.get('claro') or '')) and _HEX.match(str(v.get('oscuro') or '')):
+            e['claro'], e['oscuro'] = v['claro'], v['oscuro']
+        else:
+            e['casillas'] = 'verde'
+    return e
 
 
 def _url_ia():

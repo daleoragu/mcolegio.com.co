@@ -30,6 +30,28 @@ function svgPieza(tipo, color) {
 }
 const NOMBRE_PIEZA = {p: 'peón', n: 'caballo', b: 'alfil', r: 'torre', q: 'dama', k: 'rey'};
 
+// --- Estilo del tablero: colores de las casillas y juego de piezas (se guarda en progreso.juego.estilo) ------------
+const PIEZAS_URLS = JSON.parse(($('#aj-piezas-urls') || {}).textContent || '{}');
+const JUEGOS_PIEZAS = [['clasicas', 'Clásicas'], ['plano', 'Planas'], ['madera', 'Madera'], ['marmol', 'Mármol'], ['caricatura', 'Caricatura'], ['animales', 'Animales']];
+const COLORES = {verde: ['Verde', '#eef2e3', '#7a9a6b'], madera: ['Madera', '#f0d9b5', '#b58863'], azul: ['Azul', '#dee3e6', '#8ca2ad'], gris: ['Gris', '#e8e8e8', '#a0a0a0'],
+    morado: ['Morado', '#efe6f7', '#9a7bb8'], coral: ['Coral', '#fbe7dc', '#d98a6c'], noche: ['Noche', '#9aa5b1', '#3f4b5a']};
+function estiloTablero() {
+    const p = JSON.parse($('#aj-progreso-datos').textContent || '{}');
+    return Object.assign({casillas: 'verde', piezas: 'clasicas', coords: true, destinos: true}, (p.juego || {}).estilo || {});
+}
+let estilo = estiloTablero();
+function htmlPieza(tipo, color) {
+    const u = estilo.piezas !== 'clasicas' && (PIEZAS_URLS[estilo.piezas] || {})[color + tipo];
+    return u ? `<img src="${u}" alt="" draggable="false">` : svgPieza(tipo, color);
+}
+function aplicarColores() {
+    const [, claro, oscuro] = estilo.casillas === 'propio' ? [0, estilo.claro, estilo.oscuro] : COLORES[estilo.casillas] || COLORES.verde;
+    const r = $('#aj');
+    r.style.setProperty('--claro', claro); r.style.setProperty('--oscuro', oscuro);
+    r.classList.toggle('pz-imagen', estilo.piezas !== 'clasicas');
+}
+aplicarColores();
+
 // --- Tablero ------------------------------------------------------------------------------------------------------
 class Tablero {
     constructor(nodo) {
@@ -56,10 +78,10 @@ class Tablero {
             if (this.ultima && (this.ultima.from === sq || this.ultima.to === sq)) cl.push('ultima');
             if (this.sel === sq) cl.push('sel');
             if (this.marcas.includes(sq)) cl.push('pista');
-            if (destinos.has(sq)) cl.push('destino', p ? 'ocupada' : '');
+            if (estilo.destinos && destinos.has(sq)) cl.push('destino', p ? 'ocupada' : '');
             if (p && p.type === 'k' && p.color === enJaque) cl.push('jaque');
-            const coord = (j === 0 ? `<span class="coord f">${sq[1]}</span>` : '') + (i === 7 ? `<span class="coord c">${sq[0]}</span>` : '');
-            const pieza = p ? `<div class="aj-pieza" data-sq="${sq}" title="${NOMBRE_PIEZA[p.type]}">${svgPieza(p.type, p.color)}</div>` : '';
+            const coord = !estilo.coords ? '' : (j === 0 ? `<span class="coord f">${sq[1]}</span>` : '') + (i === 7 ? `<span class="coord c">${sq[0]}</span>` : '');
+            const pieza = p ? `<div class="aj-pieza" data-sq="${sq}" title="${NOMBRE_PIEZA[p.type]}">${htmlPieza(p.type, p.color)}</div>` : '';
             return `<div class="${cl.filter(Boolean).join(' ')}" data-sq="${sq}">${coord}${pieza}</div>`;
         }).join('') + this.svgFlechas();
     }
@@ -2077,3 +2099,52 @@ function entrarTactica() {
 function salirTactica() { enTactica = false; if (rush && !rush.fin) finRush(); }
 
 var anPedidoFen = null;
+
+// --- Panel «Estilo del tablero» -------------------------------------------------------------------------------------
+function pintarEstilo() {
+    const muestra = (c, o) => `<span class="aj-muestra" style="--c:${c};--o:${o}"></span>`;
+    const pz = (j, t, c) => j === 'clasicas' ? svgPieza(t, c) : `<img src="${(PIEZAS_URLS[j] || {})[c + t] || ''}" alt="">`;
+    $('#aj-estilo').innerHTML = `<div class="d-flex align-items-center mb-1"><b class="me-auto"><i class="fas fa-palette me-1"></i>Estilo del tablero</b>
+        <button class="btn-close" type="button" data-est="cerrar" aria-label="Cerrar"></button></div>
+      <div class="small fw-semibold mt-1">Casillas</div>
+      <div class="aj-est-opciones">${Object.entries(COLORES).map(([k, [n, c, o]]) => `<button type="button" class="aj-est-op ${estilo.casillas === k ? 'activo' : ''}" data-casillas="${k}">${muestra(c, o)}<span>${n}</span></button>`).join('')}
+        <label class="aj-est-op ${estilo.casillas === 'propio' ? 'activo' : ''}" title="Escoja sus colores"><span class="d-flex gap-1"><input type="color" data-propio="claro" value="${estilo.claro || '#f5f0e1'}"><input type="color" data-propio="oscuro" value="${estilo.oscuro || '#6b8e5a'}"></span><span>Mis colores</span></label></div>
+      <div class="small fw-semibold mt-2">Piezas</div>
+      <div class="aj-est-opciones">${JUEGOS_PIEZAS.map(([k, n]) => `<button type="button" class="aj-est-op pz ${estilo.piezas === k ? 'activo' : ''}" data-piezas="${k}"><span class="aj-est-pz">${pz(k, 'k', 'w')}${pz(k, 'n', 'b')}</span><span>${n}</span></button>`).join('')}</div>
+      <div class="d-flex flex-wrap gap-3 mt-2 small">
+        <label><input type="checkbox" class="form-check-input me-1" data-est="coords" ${estilo.coords ? 'checked' : ''}>Mostrar letras y números</label>
+        <label><input type="checkbox" class="form-check-input me-1" data-est="destinos" ${estilo.destinos ? 'checked' : ''}>Marcar a dónde puede ir la pieza</label>
+      </div>`;
+}
+function guardarEstilo() {
+    progreso.juego = progreso.juego || {};
+    progreso.juego.estilo = Object.assign({}, estilo);
+    aplicarColores(); tablero.pintar(); pintarEstilo(); guardar();
+}
+$('#aj-estilo-btn').addEventListener('click', () => {
+    const p = $('#aj-estilo'), abrir = p.classList.contains('d-none');
+    if (abrir) pintarEstilo();
+    p.classList.toggle('d-none', !abrir);
+    $('#aj-estilo-btn').setAttribute('aria-expanded', String(abrir));
+    if (abrir) p.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+});
+$('#aj-estilo').addEventListener('click', e => {
+    const b = e.target.closest('[data-casillas],[data-piezas],[data-est="cerrar"]');
+    if (!b) return;
+    if (b.dataset.est === 'cerrar') { $('#aj-estilo').classList.add('d-none'); $('#aj-estilo-btn').setAttribute('aria-expanded', 'false'); return; }
+    if (b.dataset.casillas) estilo.casillas = b.dataset.casillas;
+    if (b.dataset.piezas) estilo.piezas = b.dataset.piezas;
+    guardarEstilo();
+});
+$('#aj-estilo').addEventListener('input', e => {
+    const c = e.target.closest('[data-propio]');
+    if (!c) return;
+    estilo.casillas = 'propio'; estilo[c.dataset.propio] = c.value;
+    estilo.claro = estilo.claro || '#f5f0e1'; estilo.oscuro = estilo.oscuro || '#6b8e5a';
+    aplicarColores();
+});
+$('#aj-estilo').addEventListener('change', e => {
+    if (e.target.closest('[data-propio]')) return guardarEstilo();
+    const c = e.target.closest('[data-est]');
+    if (c) { estilo[c.dataset.est] = c.checked; guardarEstilo(); }
+});

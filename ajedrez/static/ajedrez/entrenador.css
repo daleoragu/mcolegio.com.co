@@ -213,3 +213,15 @@ body.aj-sin-scroll{overflow:hidden}
 .aj .aj-res-barra .p { background: var(--aj-mal); }
 .aj .aj-barra-fila.tocable { cursor: pointer; border-radius: .35rem; } .aj .aj-barra-fila.tocable:hover { background: var(--bs-tertiary-bg); }
 .aj.sin-tablero .aj-cuerpo{grid-template-columns:1fr}.aj.sin-tablero .aj-tablero-caja{display:none}
+
+/* Estilo del tablero */
+.aj-pieza img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+.aj.pz-imagen .aj-pieza{inset:1%}
+.aj-estilo{margin-top:10px;border:1px solid var(--bs-border-color);border-radius:12px;padding:10px 12px;background:var(--bs-body-bg)}
+.aj-est-opciones{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.aj-est-op{display:flex;flex-direction:column;align-items:center;gap:3px;border:2px solid var(--bs-border-color);border-radius:10px;background:var(--bs-body-bg);padding:5px 7px;font-size:.75rem;cursor:pointer;min-width:62px}
+.aj-est-op.activo{border-color:#2563eb;box-shadow:0 0 0 2px rgba(37,99,235,.2)}
+.aj-est-op input[type=color]{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer}
+.aj-muestra{width:34px;height:34px;border-radius:6px;background:conic-gradient(var(--o) 0 25%,var(--c) 0 50%,var(--o) 0 75%,var(--c) 0) 0 0/50% 50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.aj-est-pz{display:flex;height:34px}
+.aj-est-pz svg,.aj-est-pz img{width:30px;height:34px;object-fit:contain}

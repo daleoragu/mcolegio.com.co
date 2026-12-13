@@ -77,12 +77,20 @@ class Limpiar(SimpleTestCase):
         j = d['juego']
         self.assertEqual((j['nivel'], j['color'], j['cuenta'], j['historial']), (1550, 'b', {'sitio': 'chesscom', 'usuario': 'Mi_Usuario'}, [['2026-12-13', 1550, 'gane']]))
         self.assertEqual(limpiar({'juego': {'cuenta': {'sitio': 'chesscom', 'usuario': 'a b/../x'}}})['juego']['cuenta'], {})
+        est = limpiar({'juego': {'estilo': {'casillas': 'propio', 'claro': '#ffeecc', 'oscuro': 'red', 'piezas': 'animales', 'coords': False}}})['juego']['estilo']
+        self.assertEqual(est, {'casillas': 'verde', 'piezas': 'animales', 'coords': False, 'destinos': True})
+        est = limpiar({'juego': {'estilo': {'casillas': 'propio', 'claro': '#ffeecc', 'oscuro': '#336699', 'piezas': '../x'}}})['juego']['estilo']
+        self.assertEqual((est['casillas'], est['oscuro'], est['piezas']), ('propio', '#336699', 'clasicas'))
         act = limpiar({'actividad': {'dias': {'2026-12-13': {'t': '15', 'l': 2, 'x': 9, 'a': -1}, 'malo': {'t': 1}, '2026-12-12': 'x'},
                                      'metas': {'t': 100, 'j': '3', 'z': 1, 'l': 99999}}})['actividad']
         self.assertEqual(act, {'dias': {'2026-12-13': {'t': 15, 'l': 2}}, 'metas': {'t': 100, 'j': 3, 'l': 2000}})
         self.assertEqual(len(limpiar({'actividad': {'dias': {f'2026-{m:02d}-{d:02d}': {'t': 1} for m in range(1, 13) for d in range(1, 28)}}})['actividad']['dias']), 120)
 
     def test_archivos_y_licencia(self):
+        for e in ('madera', 'caricatura', 'plano', 'marmol', 'animales'):
+            for c in 'wb':
+                for t in 'kqrbnp':
+                    self.assertTrue((ESTATICOS / 'piezas' / e / f'{c}{t}.webp').exists(), (e, c, t))
         rep = (ESTATICOS / 'repertorio.js').read_text()
         for id_ in ('italiana', 'siciliana', 'india_rey', 'contra_pastor'):
             self.assertIn(f"id: '{id_}'", rep)
