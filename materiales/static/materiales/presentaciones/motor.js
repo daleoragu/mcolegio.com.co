@@ -99,6 +99,13 @@
 
     function familia(nombre, defecto) { return FAMILIAS[nombre] || FAMILIAS[defecto] || FAMILIAS.Nunito; }
 
+    // Manos en imagen (512 × 512): dónde queda la punta de la herramienta en cada una.
+    const MANOS_IMAGEN = {'realista-clara-marcador': [76, 82], 'realista-clara-lapicero': [76, 97], 'realista-clara-pincel': [84, 94], 'realista-clara-tiza': [57, 60], 'realista-clara-pluma': [38, 44], 'realista-clara-resaltador': [64, 76], 'realista-triguena-marcador': [81, 90], 'realista-triguena-lapicero': [87, 123], 'realista-triguena-pincel': [47, 61], 'realista-triguena-tiza': [62, 78], 'realista-morena-marcador': [72, 91], 'realista-morena-lapicero': [54, 85], 'realista-morena-pincel': [60, 71], 'realista-morena-tiza': [83, 96], 'realista-oscura-marcador': [52, 69], 'realista-oscura-lapicero': [79, 123], 'realista-oscura-pincel': [59, 68], 'realista-oscura-tiza': [65, 57], 'animada-clara-marcador': [61, 79], 'animada-clara-lapicero': [71, 125], 'animada-triguena-marcador': [57, 77], 'animada-triguena-lapicero': [57, 101], 'animada-morena-marcador': [66, 90], 'animada-morena-lapicero': [71, 135], 'animada-oscura-marcador': [68, 95], 'animada-oscura-lapicero': [56, 126], 'gatico-naranja-marcador': [68, 73], 'gatico-gris-marcador': [81, 86], 'gatico-blanco-marcador': [68, 64], 'gatico-negro-marcador': [58, 59], 'perrito-negro-marcador': [58, 73], 'perrito-cafe-marcador': [53, 51], 'perrito-crema-marcador': [66, 72], 'perrito-manchas-marcador': [63, 52], 'color-azul-marcador': [62, 88], 'color-verde-marcador': [55, 106], 'color-rosado-marcador': [65, 85], 'color-amarillo-marcador': [47, 93], 'color-morado-marcador': [68, 121], 'color-arcoiris-marcador': [66, 115]};
+    const BASE = ((document.currentScript && document.currentScript.src) || '').replace(/[^/]*$/, '');
+    const urlMano = clave => BASE + 'manos/mano-' + clave + '.webp';
+    const urlBanco = clave => BASE + 'banco/' + clave + '.webp';
+    const esBanco = clave => typeof clave === 'string' && clave.startsWith('banco-');
+
     // Mano que dibuja (dibujos propios). La punta de la herramienta está en (8, 8) de un cuadro de 300 × 300 y la
     // herramienta va en diagonal hacia la mano.
     const PIELES = {clara: ['#f3c9a8', '#b77b57'], triguena: ['#d9a066', '#8a5a2b'], morena: ['#a86b3c', '#5f3517'], oscura: ['#6b4226', '#2e1a0e']};
@@ -252,7 +259,7 @@
             this.canvas = canvas;
             this.ctx = canvas ? canvas.getContext('2d') : null;
             this.op = Object.assign({urlImagen: id => '', duracionAudio: {}, mostrarMano: true}, opciones || {});
-            this.imagenes = {}; this.bocetos = {}; this.manos = {};
+            this.imagenes = {}; this.bocetos = {}; this.manos = {}; this.bancoImg = {}; this.tintes = {};
             this.poner(contenido);
         }
 
@@ -261,6 +268,8 @@
             this.c.tema = this.c.tema || {};
             this.c.escenas = this.c.escenas || [];
             this.estilo = this.c.estilo || 'diapositivas';
+            // Pizarra «página por página»: cada escena en su hoja, como diapositivas, pero con la mano.
+            this.porPaginas = this.estilo === 'diapositivas' || (this.estilo === 'pizarra' && this.c.pizarra_modo === 'paginas');
             this.armarLinea();
         }
 
@@ -275,6 +284,9 @@
             const ids = new Set();
             this.c.escenas.forEach(s => s.elementos.forEach(el => { if (el.tipo === 'imagen' && el.imagen) ids.add(el.imagen); }));
             await Promise.all([...ids].map(id => this.imagen(id)));
+            const banco = new Set();
+            this.c.escenas.forEach(s => s.elementos.forEach(el => { if (el.tipo === 'icono' && esBanco(el.icono)) banco.add(el.icono); }));
+            await Promise.all([...banco].map(k => this.banco(k)));
             await this.mano();
             this.armarLinea();
         }
@@ -289,20 +301,119 @@
             });
         }
 
+        // Un dibujo del banco: la imagen y, por cada fila, desde dónde hasta dónde hay tinta (para que la mano no
+        // pase por el vacío).
+        banco(clave) {
+            if (this.bancoImg[clave]) return Promise.resolve(this.bancoImg[clave]);
+            return new Promise(res => {
+                const img = new Image();
+                img.onload = () => {
+                    const n = 128, cv = document.createElement('canvas'); cv.width = cv.height = n;
+                    const x = cv.getContext('2d', {willReadFrequently: true}); x.drawImage(img, 0, 0, n, n);
+                    let a = null; try { a = x.getImageData(0, 0, n, n).data; } catch (e) { /* sin datos: barrido completo */ }
+                    const filas = [], FILAS = 12, alto = n / FILAS;
+                    for (let f = 0; f < FILAS; f++) {
+                        let x0 = n, x1 = -1;
+                        if (a) for (let yy = Math.floor(f * alto); yy < Math.floor((f + 1) * alto); yy++)
+                            for (let xx = 0; xx < n; xx++) if (a[4 * (yy * n + xx) + 3] > 40) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; }
+                        if (!a) { x0 = 0; x1 = n - 1; }
+                        if (x1 >= x0) filas.push({y0: f / FILAS, y1: (f + 1) / FILAS, x0: Math.max(0, x0 - 2) / n, x1: Math.min(n, x1 + 3) / n});
+                    }
+                    this.bancoImg[clave] = {img, filas};
+                    res(this.bancoImg[clave]);
+                    if (this.op.alCargar) this.op.alCargar();
+                };
+                img.onerror = () => res(null);
+                img.src = urlBanco(clave);
+            });
+        }
+
+        tinte(clave, color) {
+            const k = clave + color;
+            if (this.tintes[k]) return this.tintes[k];
+            const b = this.bancoImg[clave], cv = document.createElement('canvas');
+            cv.width = b.img.naturalWidth; cv.height = b.img.naturalHeight;
+            const x = cv.getContext('2d');
+            x.fillStyle = color; x.fillRect(0, 0, cv.width, cv.height);
+            x.globalCompositeOperation = 'destination-in'; x.drawImage(b.img, 0, 0);
+            return (this.tintes[k] = cv);
+        }
+
+        pintarBanco(ctx, s, el, p) {
+            const b = this.bancoImg[el.icono];
+            if (!b) { this.banco(el.icono); return null; }
+            const k = Math.min(el.w, el.h), dx = (el.w - k) / 2, dy = (el.h - k) / 2;
+            const info = (window.BANCO_PRESENTACION || {})[el.icono] || {};
+            if (info.c) return this.pintarBancoColor(ctx, s, el, p, b, k, dx, dy);
+            const cv = this.tinte(el.icono, el.color || this.colorTexto(s));
+            if (p >= 1) { ctx.drawImage(cv, dx, dy, k, k); return null; }
+            // La mano repasa la tinta fila por fila, de ida y vuelta.
+            return this.barridoFilas(ctx, b, k, dx, dy, p / 0.95, () => ctx.drawImage(cv, dx, dy, k, k));
+        }
+
+        // Revela por filas (solo por donde hay dibujo) lo que pinte «dibujar»; q es el avance (0..1).
+        barridoFilas(ctx, b, k, dx, dy, q, dibujar) {
+            const largos = b.filas.map(f => f.x1 - f.x0), total = largos.reduce((m, v) => m + v, 0) || 1;
+            let falta = lim(q, 0, 1) * total, punta = null;
+            ctx.save();
+            ctx.beginPath();
+            b.filas.forEach((f, i) => {
+                if (falta <= 0) return;
+                const parte = Math.min(1, falta / largos[i]), ida = i % 2 === 0;
+                const xa = ida ? f.x0 : f.x1 - (f.x1 - f.x0) * parte, ancho = (f.x1 - f.x0) * parte;
+                ctx.rect(dx + xa * k, dy + f.y0 * k - 1, ancho * k, (f.y1 - f.y0) * k + 2);
+                punta = [dx + (ida ? f.x0 + ancho : f.x1 - ancho) * k, dy + (f.y0 + f.y1) / 2 * k];
+                falta -= largos[i];
+            });
+            ctx.clip();
+            dibujar();
+            ctx.restore();
+            return punta;
+        }
+
+        // Dibujo ilustrado a color: la mano hace el boceto y después lo colorea.
+        pintarBancoColor(ctx, s, el, p, b, k, dx, dy) {
+            const soloTrazo = this.efecto(el) === 'trazo';
+            if (!soloTrazo && (p >= 1 || this.efecto(el) === 'ninguno')) { ctx.drawImage(b.img, dx, dy, k, k); return null; }
+            if (!(el.icono in this.bocetos)) this.bocetos[el.icono] = bocetoDe(b.img);
+            let boceto = this.bocetos[el.icono];
+            // El boceto toma el color de la letra del papel (claro sobre tablero o pizarra oscura).
+            const tinta = this.colorTexto(s), kb = el.icono + '|boceto|' + tinta;
+            if (boceto && !this.tintes[kb]) {
+                const cv = document.createElement('canvas'); cv.width = boceto.width; cv.height = boceto.height;
+                const x = cv.getContext('2d'); x.drawImage(boceto, 0, 0);
+                x.globalCompositeOperation = 'source-in'; x.fillStyle = tinta; x.fillRect(0, 0, cv.width, cv.height);
+                this.tintes[kb] = cv;
+            }
+            if (boceto) boceto = this.tintes[kb];
+            if (soloTrazo && p >= 1) { if (boceto) ctx.drawImage(boceto, dx, dy, k, k); return null; }
+            const corte = soloTrazo ? 0.95 : 0.5;
+            let punta = this.barridoFilas(ctx, b, k, dx, dy, p / corte, () => {
+                if (boceto) ctx.drawImage(boceto, dx, dy, k, k); else { ctx.globalAlpha *= 0.35; ctx.drawImage(b.img, dx, dy, k, k); }
+            });
+            if (!soloTrazo && p > corte) punta = this.barridoFilas(ctx, b, k, dx, dy, (p - corte) / 0.45, () => ctx.drawImage(b.img, dx, dy, k, k));
+            return p < 0.95 ? punta : null;
+        }
+
+        claveMano() {
+            if (this.c.mano_img && MANOS_IMAGEN[this.c.mano_img]) return 'img/' + this.c.mano_img;
+            return (this.c.mano || 'marcador') + '/' + (this.c.piel || 'clara');
+        }
+
         mano() {
-            const tipo = this.c.mano || 'marcador', clave = tipo + '/' + (this.c.piel || 'clara');
-            if (tipo === 'ninguna' || this.manos[clave]) return Promise.resolve();
+            const tipo = this.c.mano || 'marcador', clave = this.claveMano();
+            if ((tipo === 'ninguna' && !this.c.mano_img) || this.manos[clave]) return Promise.resolve();
             return new Promise(res => {
                 const img = new Image();
                 img.onload = () => { this.manos[clave] = img; res(); };
                 img.onerror = () => res();
-                img.src = svgMano(tipo, this.c.piel);
+                img.src = clave.startsWith('img/') ? urlMano(this.c.mano_img) : svgMano(tipo, this.c.piel);
             });
         }
 
         // --- Línea de tiempo -----------------------------------------------------------------------------------
         armarLinea() {
-            const pasos = [], esLienzo = this.estilo === 'lienzo', diap = this.estilo === 'diapositivas';
+            const pasos = [], esLienzo = this.estilo === 'lienzo', diap = this.porPaginas;
             let t = 0;
             if (esLienzo && this.c.escenas.length) { pasos.push({tipo: 'general', ini: 0, fin: 1.6}); t = 1.6; }
             this.c.escenas.forEach((s, i) => {
@@ -458,17 +569,28 @@
             ctx.save();
             ctx.setTransform(1, 0, 0, 1, 0, 0);
             this.manoEn = null;
-            if (this.estilo === 'diapositivas') this.dibujarDiapositivas(t, ctx, w, h);
+            this.tActual = t;
+            if (this.porPaginas) this.dibujarDiapositivas(t, ctx, w, h);
             else this.dibujarMundo(t, ctx, w, h);
             ctx.restore();
-            if (this.manoEn && this.op.mostrarMano) this.dibujarMano(ctx, this.manoEn, w, h);
+            if (!this.op.mostrarMano) return;
+            if (this.manoEn) { this.dibujarMano(ctx, this.manoEn, w, h); this.ultimaMano = {x: this.manoEn.x, y: this.manoEn.y, t}; }
+            else if (this.natural() && this.ultimaMano && t > this.ultimaMano.t && t - this.ultimaMano.t < 0.45) {
+                // Movimiento natural: al terminar, la mano se retira hacia la esquina en vez de desaparecer de golpe.
+                const q = suave((t - this.ultimaMano.t) / 0.45);
+                this.dibujarMano(ctx, {x: lerp(this.ultimaMano.x, w * 1.05, q), y: lerp(this.ultimaMano.y, h * 1.15, q)}, w, h, 1 - q * 0.3);
+            }
         }
+
+        natural() { return (this.c.movimiento || 'natural') === 'natural'; }
 
         progresoElemento(paso, j, t) {
             const tm = paso.tiempos[j];
             if (t >= tm.fin) return 1;
             if (t <= tm.ini) return 0;
-            return (t - tm.ini) / Math.max(0.001, tm.fin - tm.ini);
+            const p = (t - tm.ini) / Math.max(0.001, tm.fin - tm.ini);
+            // Natural: arranca despacio, toma ritmo y frena al final (como una persona), sin perder el tiempo total.
+            return this.natural() ? 0.35 * p + 0.65 * suave(p) : p;
         }
 
         dibujarDiapositivas(t, ctx, w, h) {
@@ -499,6 +621,16 @@
                     if (tr === 'empujar') c.translate(w * (1 - q), 0);
                     if (tr === 'zoom') { c.globalAlpha = q; c.translate(w / 2, h / 2); const z = 0.6 + 0.4 * q; c.scale(z, z); c.translate(-w / 2, -h / 2); }
                 };
+                if (tr === 'borrar') {
+                    // La mano borra la hoja anterior de lado a lado y deja la nueva en blanco.
+                    pintar(previo, Infinity, () => {});
+                    ctx.save();
+                    const punta = recorteZigzag(ctx, -w * 0.02, -h * 0.02, w * 1.04, h * 1.04, q, 4);
+                    pintar(p, p.anim, () => {});
+                    ctx.restore();
+                    if (q < 0.98 && this.c.mano !== 'ninguna') this.manoEn = {x: punta[0], y: punta[1], modo: 'borra'};
+                    return;
+                }
                 pintar(previo, Infinity, viejo);
                 pintar(p, p.anim, nuevo);
                 return;
@@ -548,7 +680,7 @@
             ctx.rotate((el.giro || 0) * Math.PI / 180);
             ctx.translate(-el.w / 2, -el.h / 2);
             ctx.globalAlpha *= (el.opacidad == null ? 1 : el.opacidad);
-            const conMano = op && op.mano !== false && p < 1 && this.c.mano !== 'ninguna';
+            const conMano = op && op.mano !== false && p < 1 && (this.c.mano !== 'ninguna' || !!this.c.mano_img);
             if (p >= 1 || efecto === 'ninguno') this.pintar(ctx, s, el, 1);
             else if (efecto === 'aparecer') { ctx.globalAlpha *= salir(p); this.pintar(ctx, s, el, 1); }
             else if (efecto === 'deslizar') { ctx.translate(0, (1 - salir(p)) * 90); ctx.globalAlpha *= salir(p); this.pintar(ctx, s, el, 1); }
@@ -593,14 +725,24 @@
             this.manoEn = {x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, modo};
         }
 
-        dibujarMano(ctx, pos, w, h) {
-            const img = this.manos[(this.c.mano || 'marcador') + '/' + (this.c.piel || 'clara')];
+        dibujarMano(ctx, pos, w, h, alfa) {
+            const clave = this.claveMano(), img = this.manos[clave];
             if (!img) return;
-            const tam = h * 0.42;
             ctx.save();
             ctx.setTransform(1, 0, 0, 1, 0, 0);
-            const off = 8 / 300 * tam;
-            ctx.drawImage(img, pos.x - off, pos.y - off, tam, tam);
+            if (alfa != null) ctx.globalAlpha = alfa;
+            if (this.natural()) {
+                // La muñeca se mece un poco alrededor de la punta: la punta queda donde va el trazo.
+                const t = this.tActual || 0, giro = (Math.sin(t * 2.3) * 2.2 + Math.sin(t * 5.7) * 0.8) * Math.PI / 180;
+                ctx.translate(pos.x, pos.y); ctx.rotate(giro); ctx.translate(-pos.x, -pos.y);
+            }
+            if (clave.startsWith('img/')) {
+                const tam = h * 0.5, [px, py] = MANOS_IMAGEN[this.c.mano_img];
+                ctx.drawImage(img, pos.x - px / 512 * tam, pos.y - py / 512 * tam, tam, tam);
+            } else {
+                const tam = h * 0.42, off = 8 / 300 * tam;
+                ctx.drawImage(img, pos.x - off, pos.y - off, tam, tam);
+            }
             ctx.restore();
         }
 
@@ -674,6 +816,7 @@
         }
 
         pintarIcono(ctx, s, el, p) {
+            if (esBanco(el.icono)) return this.pintarBanco(ctx, s, el, p);
             const ic = (window.ICONOS_PRESENTACION || {})[el.icono];
             if (!ic) return null;
             const k = Math.min(el.w, el.h) / 100, dx = (el.w - 100 * k) / 2, dy = (el.h - 100 * k) / 2;
@@ -712,7 +855,7 @@
         // Relleno de una forma o un dibujo con su estilo de pintado; q es el avance (0..1). Devuelve la punta de la
         // mano mientras pinta (o null).
         rellenar(ctx, trazos, el, q) {
-            if (q <= 0) return null;
+            if (q <= 0 || this.efecto(el) === 'trazo') return null;      // «solo el contorno»: sin relleno
             const estilo = el.pintado || 'liso', aMano = this.efecto(el) === 'contorno';
             const camino = () => { ctx.beginPath(); trazos.forEach(t => { ctx.moveTo(t[0][0], t[0][1]); t.forEach(z => ctx.lineTo(z[0], z[1])); ctx.closePath(); }); };
             const xs = trazos.flat().map(z => z[0]), ys = trazos.flat().map(z => z[1]);
@@ -763,9 +906,18 @@
             // Cabe en su cuadro sin deformarse.
             const k = Math.min(el.w / img.naturalWidth, el.h / img.naturalHeight);
             const w = img.naturalWidth * k, h = img.naturalHeight * k, x = (el.w - w) / 2, y = (el.h - h) / 2;
-            if (p >= 1) { ctx.drawImage(img, x, y, w, h); return null; }
+            const soloTrazo = this.efecto(el) === 'trazo';
+            if (p >= 1 && !soloTrazo) { ctx.drawImage(img, x, y, w, h); return null; }
             if (!(el.imagen in this.bocetos)) this.bocetos[el.imagen] = bocetoDe(img);
             const boceto = this.bocetos[el.imagen];
+            if (soloTrazo) {
+                // Solo el contorno: queda el boceto (el color lo pone después otro paso, «la mano lo pinta»).
+                ctx.save();
+                const punta = p >= 1 ? null : recorteZigzag(ctx, x, y, w, h, p / 0.95, 6);
+                if (boceto) ctx.drawImage(boceto, x, y, w, h); else { ctx.globalAlpha *= 0.35; ctx.drawImage(img, x, y, w, h); }
+                ctx.restore();
+                return p < 0.95 ? punta : null;
+            }
             if (contorno) {
                 // Primero el contorno (boceto) y después la mano la colorea por encima.
                 const filas = 6;
@@ -817,5 +969,8 @@
     MotorPresentacion.familia = familia;
     MotorPresentacion.partirLineas = partirLineas;
     MotorPresentacion.svgMano = svgMano;
+    MotorPresentacion.MANOS_IMAGEN = MANOS_IMAGEN;
+    MotorPresentacion.urlMano = urlMano;
+    MotorPresentacion.urlBanco = urlBanco;
     window.MotorPresentacion = MotorPresentacion;
 })();

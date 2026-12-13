@@ -67,6 +67,25 @@ class Limpiar(SimpleTestCase):
         self.assertEqual((ic['pintado'], ic['entrada']['efecto']), ('acuarela', 'revelar'))
         self.assertEqual((t['fuente'], t['entrada']['efecto']), ('Dancing Script', 'maquina'))
         self.assertEqual(P.limpiar({'piel': 'verde'})['piel'], 'clara')
+        modos = P.limpiar({'movimiento': 'loco', 'pizarra_modo': 'paginas', 'escenas': [{'transicion': 'borrar'}]})
+        self.assertEqual((modos['movimiento'], modos['pizarra_modo']), ('natural', 'paginas'))
+        self.assertEqual(modos['escenas'][0]['transicion'], 'borrar')
+        self.assertEqual(P.limpiar({'mano_img': 'gatico-naranja-marcador'})['mano_img'], 'gatico-naranja-marcador')
+        self.assertEqual(P.limpiar({'mano_img': '../../etc/passwd'})['mano_img'], '')
+        import os
+        from django.conf import settings
+        carpeta = os.path.join(settings.BASE_DIR, 'materiales', 'static', 'materiales', 'presentaciones', 'manos')
+        import re
+        banco = os.path.join(carpeta, '..', 'banco')
+        claves = re.findall(r"'(banco-[a-z]+-[a-z0-9-]+)'", open(os.path.join(carpeta, '..', 'iconos.js'), encoding='utf-8').read())
+        self.assertGreaterEqual(len(claves), 10)
+        for clave in claves:                   # cada dibujo ilustrado tiene su imagen
+            self.assertTrue(os.path.exists(os.path.join(banco, clave + '.webp')), clave)
+            self.assertEqual(P.limpiar({'escenas': [{'elementos': [{'tipo': 'icono', 'icono': clave}]}]})['escenas'][0]['elementos'][0]['icono'], clave)
+        for clave in P.MANOS_IMAGEN:           # cada mano del menú tiene su imagen
+            self.assertTrue(os.path.exists(os.path.join(carpeta, f'mano-{clave}.webp')), clave)
+        solo = P.limpiar({'escenas': [{'elementos': [dict(base, entrada={'efecto': 'trazo'})]}]})
+        self.assertEqual(solo['escenas'][0]['elementos'][0]['entrada']['efecto'], 'trazo')
         # Cada papel oscuro tiene su fondo para PowerPoint
         for papel in P.PAPELES_OSCUROS:
             self.assertIn(papel, P.FONDOS_PAPEL)

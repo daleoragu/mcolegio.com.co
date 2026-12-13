@@ -17,14 +17,17 @@
     let version = parseInt(raiz.dataset.version, 10) || 0;
     let actual = 0, sel = null, escribiendo = null, modoMapa = false, viendo = false;
     const canvas = $('#pe-canvas'), capa = $('#pe-capa'), escenario = $('#pe-escenario');
-    const motor = new MotorPresentacion(canvas, c, {urlImagen, duracionAudio: duraciones});
+    const motor = new MotorPresentacion(canvas, c, {urlImagen, duracionAudio: duraciones, alCargar: () => { dibujar(); miniaturasLuego(); }});
+    const dibujoInfo = k => (window.ICONOS_PRESENTACION || {})[k] || (window.BANCO_PRESENTACION || {})[k];
 
     const escena = () => c.escenas[actual];
     const elemento = () => (escena() && sel) ? escena().elementos.find(e => e.id === sel) : null;
     const uid = p => p + Math.random().toString(36).slice(2, 8);
     const escala = () => escenario.clientWidth / ANCHO;
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
-    const mundo = () => c.estilo === 'lienzo' || c.estilo === 'pizarra';
+    const mundo = () => c.estilo === 'lienzo' || (c.estilo === 'pizarra' && c.pizarra_modo !== 'paginas');
+    // Las ventanas (modales) van al final de la página para que se vean también en pantalla completa.
+    $$('.modal', raiz).forEach(m => document.body.appendChild(m));
 
     // --- Deshacer / rehacer y guardado -----------------------------------------------------------------------
     let historial = [JSON.stringify(c)], pos = 0, ultimaClave = '', ultimaVez = 0;
@@ -84,6 +87,8 @@
         const ocultar = escribiendo ? new Set([escribiendo]) : null;
         motor.dibujarEscena(actual, canvas.getContext('2d'), canvas.width, canvas.height, {ocultar});
         seleccion();
+        cabezal = null;
+        if (!arrastreLinea) lineaTiempo();
     }
 
     function seleccion() {
@@ -95,7 +100,7 @@
         Object.assign(d.style, {left: el.x * k + 'px', top: el.y * k + 'px', width: el.w * k + 'px', height: el.h * k + 'px',
             transform: `rotate(${el.giro || 0}deg)`});
         const n = escena().elementos.indexOf(el) + 1;
-        const efectos = {dibujar: 'dibujar', contorno: 'contorno y color', mano: 'la mano lo trae', revelar: 'la mano lo pinta', maquina: 'máquina', aparecer: 'aparece', deslizar: 'desliza', crecer: 'crece', girar: 'gira', ninguno: 'ya está'};
+        const efectos = {dibujar: 'dibujar', trazo: 'solo contorno', contorno: 'contorno y color', mano: 'la mano lo trae', revelar: 'la mano lo pinta', maquina: 'máquina', aparecer: 'aparece', deslizar: 'desliza', crecer: 'crece', girar: 'gira', ninguno: 'ya está'};
         d.innerHTML = `<span class="t-orden">${n} · ${efectos[(el.entrada || {}).efecto] || ''}</span><span class="tirador t-tam" data-accion="tam"></span>` +
             (el.tipo === 'texto' ? '<span class="tirador t-ancho" data-accion="ancho"></span>' : '') + '<span class="tirador t-giro" data-accion="giro"></span>';
         capa.appendChild(d);
@@ -290,10 +295,21 @@
             if (f && !nombre.includes(f) && !k.includes(f)) return;
             (grupos[v.g] = grupos[v.g] || []).push([k, v]);
         });
-        $('#pe-iconos').innerHTML = Object.entries(grupos).map(([g, items]) =>
+        const ilustrados = {};
+        Object.entries(window.BANCO_PRESENTACION || {}).forEach(([k, v]) => {
+            const nombre = v.t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+            if (f && !nombre.includes(f) && !k.includes(f)) return;
+            const g = (v.c ? 'Ilustrados a color · ' : 'Ilustrados en tinta · ') + v.g;
+            (ilustrados[g] = ilustrados[g] || []).push([k, v]);
+        });
+        const ordenIlustrados = Object.entries(ilustrados).sort((x, y) => (y[1][0][1].c || 0) - (x[1][0][1].c || 0));
+        $('#pe-iconos').innerHTML = ordenIlustrados.map(([g, items]) =>
+            `<div class="pe-iconos-grupo"><i class="fas fa-star text-warning me-1"></i>${esc(g)}</div><div class="pe-iconos-rejilla pe-ilustrados">` + items.map(([k, v]) =>
+                `<button type="button" data-icono="${k}"><img src="${MotorPresentacion.urlBanco(k)}" alt="" loading="lazy">${esc(v.t)}</button>`).join('') + '</div>').join('') +
+            Object.entries(grupos).map(([g, items]) =>
             `<div class="pe-iconos-grupo">${esc(g)}</div><div class="pe-iconos-rejilla">` + items.map(([k, v]) =>
                 `<button type="button" data-icono="${k}"><svg viewBox="0 0 100 100" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${v.d.map(d => `<path d="${d}"/>`).join('')}</svg>${esc(v.t)}</button>`).join('') +
-            '</div>').join('') || '<div class="pe-vacio">No hay dibujos con ese nombre.</div>';
+            '</div>').join('') || (Object.keys(ilustrados).length ? '' : '<div class="pe-vacio">No hay dibujos con ese nombre.</div>');
     }
     rejillaIconos('');
     $('#pe-buscar-icono').addEventListener('input', ev => rejillaIconos(ev.target.value));
@@ -435,6 +451,20 @@
         copia.x += 30; copia.y += 30;
         agregar(copia);
     }
+    // Dos pasos: este elemento queda «solo el contorno» y justo después una copia en el mismo sitio que la mano pinta.
+    function pasoDePintar() {
+        const el = elemento();
+        if (!el) return;
+        const els = escena().elementos, k = els.indexOf(el);
+        el.entrada = el.entrada || {};
+        el.entrada.efecto = 'trazo';
+        const copia = JSON.parse(JSON.stringify(el));
+        copia.id = uid('e');
+        copia.entrada = {efecto: 'revelar', dur: Math.max(1.2, el.entrada.dur || 1.5), retraso: 0, junto: false};
+        els.splice(k + 1, 0, copia);
+        sel = copia.id;
+        cambio('paso-pintar');
+    }
     function moverOrden(d) {
         const els = escena().elementos, k = els.findIndex(e => e.id === sel), j = k + d;
         if (k < 0 || j < 0 || j >= els.length) return;
@@ -443,15 +473,16 @@
     }
 
     // --- Panel del elemento -------------------------------------------------------------------------------------
-    const EFECTOS = [['dibujar', 'La mano lo dibuja'], ['contorno', 'La mano dibuja el contorno y luego lo colorea'], ['revelar', 'La mano lo pinta de lado a lado'],
+    const EFECTOS = [['dibujar', 'La mano lo dibuja'], ['trazo', 'La mano dibuja solo el contorno (sin color)'], ['contorno', 'La mano dibuja el contorno y luego lo colorea'], ['revelar', 'La mano lo pinta de lado a lado'],
         ['mano', 'La mano lo trae (lo mueve a su sitio)'], ['maquina', 'Máquina de escribir (letra por letra)'], ['aparecer', 'Aparecer'], ['deslizar', 'Deslizar'],
         ['crecer', 'Crecer'], ['girar', 'Girar'], ['ninguno', 'Sin animación (ya está)']];
     const DESDE = [['abajo', 'Desde abajo'], ['izquierda', 'Desde la izquierda'], ['derecha', 'Desde la derecha'], ['arriba', 'Desde arriba']];
     const PINTADOS = [['liso', 'Liso'], ['rayado', 'Rayado (líneas)'], ['crayon', 'Crayón (garabato)'], ['acuarela', 'Acuarela']];
     const AYUDA_EFECTO = {
         dibujar: 'Textos: se escriben con la letra elegida. Dibujos y formas: la mano traza cada línea. Imágenes: boceto y luego color.',
+        trazo: 'Queda solo la línea, sin color. Para que después la mano lo pinte, use «Agregar el paso de pintarlo».',
+        revelar: 'La mano pasa pintándolo de lado a lado. Si va después de un «solo el contorno», lo colorea encima.',
         contorno: 'Primero el contorno y después la mano colorea el relleno (o la imagen) por encima.',
-        revelar: 'El elemento ya terminado aparece mientras la mano pasa pintándolo de lado a lado.',
         mano: 'La mano agarra el elemento y lo trae hasta su sitio. Ideal para fotos e imágenes.',
         maquina: 'Las letras salen una por una, sin mano.',
     };
@@ -488,8 +519,12 @@
                     `<div class="row g-2 mb-2"><div class="col-5"><input type="number" class="form-control form-control-sm" min="8" max="300" data-prop="tam" value="${el.tam}" title="Tamaño del texto"></div>` +
                     `<div class="col-7"><select class="form-select form-select-sm" data-prop="fuente"><option value="">La del estilo</option>${opciones(FUENTES.map(f => [f, f]), el.fuente)}</select></div></div>`;
             } else if (el.tipo === 'icono') {
-                const ic = (window.ICONOS_PRESENTACION || {})[el.icono];
-                h += `<div class="mb-2"><b>${esc(ic ? ic.t : el.icono)}</b> <button type="button" class="btn btn-sm btn-link" id="pe-cambiar-icono">Cambiar dibujo</button></div>` +
+                const ic = dibujoInfo(el.icono);
+                if (ic && ic.c) h += `<div class="mb-2"><b>${esc(ic.t)}</b> <button type="button" class="btn btn-sm btn-link" id="pe-cambiar-icono">Cambiar dibujo</button></div>` +
+                    '<div class="small text-muted mb-2">Este dibujo ya trae sus colores: la mano primero hace el boceto y después lo colorea. Con «La mano dibuja solo el contorno» se queda en boceto.</div>';
+                else if (el.icono.startsWith('banco-')) h += `<div class="mb-2"><b>${esc(ic ? ic.t : el.icono)}</b> <button type="button" class="btn btn-sm btn-link" id="pe-cambiar-icono">Cambiar dibujo</button></div>` +
+                    `<label class="form-label small mb-1">Color de la tinta</label>${colorCampo('color', el.color, 'Del estilo')}`;
+                else h += `<div class="mb-2"><b>${esc(ic ? ic.t : el.icono)}</b> <button type="button" class="btn btn-sm btn-link" id="pe-cambiar-icono">Cambiar dibujo</button></div>` +
                     `<div class="row g-2 mb-2"><div class="col"><label class="form-label small mb-1">Color</label>${colorCampo('color', el.color, 'Del estilo')}</div>` +
                     `<div class="col"><label class="form-label small mb-1">Relleno</label>${colorCampo('relleno', el.relleno, 'Quitar')}</div></div>` +
                     `<label class="form-label small mb-1">Cómo se pinta el relleno</label><select class="form-select form-select-sm mb-2" data-prop="pintado">${opciones(PINTADOS, el.pintado || 'liso')}</select>` +
@@ -504,6 +539,7 @@
                 (en.efecto === 'mano' ? `<select class="form-select form-select-sm mb-2" data-entrada="desde">${opciones(DESDE, en.desde || 'abajo')}</select>` : '') +
                 `<div class="row g-2 mb-2"><div class="col"><label class="form-label small mb-1">Dura (s)</label><input type="number" class="form-control form-control-sm" min="0.1" max="30" step="0.1" data-entrada="dur" value="${en.dur}"></div>` +
                 `<div class="col"><label class="form-label small mb-1">Espera antes (s)</label><input type="number" class="form-control form-control-sm" min="0" max="30" step="0.1" data-entrada="retraso" value="${en.retraso || 0}"></div></div>` +
+                (el.tipo !== 'texto' && !(dibujoInfo(el.icono) || {}).c ? `<button type="button" class="btn btn-sm btn-outline-primary w-100 mb-2" id="pe-paso-pintar" title="Deja este elemento como contorno y agrega encima una copia que la mano pinta después"><i class="fas fa-paint-roller me-1"></i>Agregar el paso de pintarlo</button>` : '') +
                 `<div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="pe-junto" data-entrada="junto"${en.junto ? ' checked' : ''}><label class="form-check-label small" for="pe-junto">Al mismo tiempo que el anterior</label></div>` +
                 `<div class="d-flex flex-wrap gap-1"><button type="button" class="btn btn-sm btn-outline-secondary" data-orden="-1" title="Aparece antes (y queda detrás)"><i class="fas fa-arrow-up"></i> Antes</button>` +
                 `<button type="button" class="btn btn-sm btn-outline-secondary" data-orden="1" title="Aparece después (y queda delante)"><i class="fas fa-arrow-down"></i> Después</button>` +
@@ -515,7 +551,7 @@
         if (els.length) {
             const nombres = {texto: 'Texto', imagen: 'Imagen', icono: 'Dibujo', forma: 'Forma'};
             h += '<hr class="my-2"><div class="small fw-semibold mb-1">Orden en que aparecen</div><ol class="small ps-3 mb-0">' +
-                els.map(e => `<li><a href="#" data-ir="${e.id}"${e.id === sel ? ' class="fw-bold"' : ''}>${esc(nombres[e.tipo])}${e.texto ? ': ' + esc(e.texto.slice(0, 28)) : (e.tipo === 'icono' ? ': ' + esc(((window.ICONOS_PRESENTACION || {})[e.icono] || {}).t || '') : '')}</a></li>`).join('') + '</ol>';
+                els.map(e => `<li><a href="#" data-ir="${e.id}"${e.id === sel ? ' class="fw-bold"' : ''}>${esc(nombres[e.tipo])}${e.texto ? ': ' + esc(e.texto.slice(0, 28)) : (e.tipo === 'icono' ? ': ' + esc((dibujoInfo(e.icono) || {}).t || '') : '')}</a></li>`).join('') + '</ol>';
         }
         caja.innerHTML = h;
     }
@@ -547,6 +583,7 @@
         else if (b.dataset.quitar) { el[b.dataset.quitar] = ''; cambio('quitar'); }
         else if (b.dataset.orden) moverOrden(parseInt(b.dataset.orden, 10));
         else if (b.id === 'pe-dup-el') duplicarElemento();
+        else if (b.id === 'pe-paso-pintar') pasoDePintar();
         else if (b.id === 'pe-del-el') borrarElemento();
         else if (b.id === 'pe-cambiar-icono') { reemplazarIcono = true; bootstrap.Modal.getOrCreateInstance('#pe-modal-icono').show(); }
         else if (b.id === 'pe-cambiar-imagen') { reemplazarImagen = true; bootstrap.Modal.getOrCreateInstance('#pe-modal-imagen').show(); }
@@ -558,7 +595,7 @@
         if (!s) { caja.innerHTML = ''; return; }
         const durVoz = s.voz ? (duraciones[s.voz] || 0) : 0;
         let h = `<label class="form-label small mb-1">Nombre (solo para usted)</label><input class="form-control form-control-sm mb-2" data-esc="titulo" maxlength="120" value="${esc(s.titulo)}" placeholder="${esc(nombreEscena(s))}">`;
-        if (c.estilo === 'diapositivas') h += `<label class="form-label small mb-1">Transición al llegar</label><select class="form-select form-select-sm mb-2" data-esc="transicion">${opciones([['fundido', 'Fundido'], ['deslizar', 'Deslizar'], ['empujar', 'Empujar'], ['zoom', 'Zoom'], ['corte', 'Sin transición']], s.transicion)}</select>`;
+        if (!mundo()) h += `<label class="form-label small mb-1">${c.estilo === 'pizarra' ? 'Cómo cambia la hoja' : 'Transición al llegar'}</label><select class="form-select form-select-sm mb-2" data-esc="transicion">${opciones([['borrar', 'La mano borra la página'], ['fundido', 'Fundido'], ['deslizar', 'Deslizar (hoja nueva)'], ['empujar', 'Empujar'], ['zoom', 'Zoom'], ['corte', 'Sin transición']], s.transicion)}</select>`;
         else h += '<p class="small text-muted mb-2">La cámara vuela hasta esta escena. Ubíquela con el botón «Mapa».</p>';
         h += `<label class="form-label small mb-1">Se queda (s) después de animar</label><input type="number" class="form-control form-control-sm mb-2" min="0" max="120" step="0.5" data-esc="espera" value="${s.espera}">` +
             `<label class="form-label small mb-1">Fondo de esta escena</label>${colorCampo('fondo', s.fondo, 'Quitar').replace('data-prop', 'data-esc').replace('data-quitar', 'data-esc-quitar')}` +
@@ -634,13 +671,17 @@
 
     // --- Estilo (tema) ------------------------------------------------------------------------------------------
     function muestraMano() {
-        const img = $('#pe-mano-muestra'), sin = c.mano === 'ninguna';
-        if (img) { img.style.visibility = sin ? 'hidden' : 'visible'; if (!sin) img.src = MotorPresentacion.svgMano(c.mano || 'marcador', c.piel); }
+        const img = $('#pe-mano-muestra'), conImagen = !!c.mano_img, sin = !conImagen && c.mano === 'ninguna';
+        if (img) {
+            img.style.visibility = sin ? 'hidden' : 'visible';
+            if (!sin) img.src = conImagen ? MotorPresentacion.urlMano(c.mano_img) : MotorPresentacion.svgMano(c.mano || 'marcador', c.piel);
+        }
+        const dib = $('#pe-mano-dibujada'); if (dib) dib.style.display = conImagen ? 'none' : '';
         const piel = $('#pe-piel'); if (piel) piel.disabled = c.mano === 'lapiz' || sin;
     }
     function panelTema() {
         $$('[data-tema]').forEach(n => { n.value = c.tema[n.dataset.tema] || (n.type === 'color' ? '#ffffff' : ''); });
-        $$('[data-raiz]').forEach(n => { n.value = c[n.dataset.raiz]; });
+        $$('[data-raiz]').forEach(n => { n.value = c[n.dataset.raiz] || (n.dataset.raiz === 'mano_img' ? '' : n.options[0].value); });
         muestraMano();
         $$('.pe-si-color').forEach(n => { n.style.display = c.tema.papel === 'color' ? '' : 'none'; });
         const m = c.musica || {};
@@ -651,7 +692,14 @@
     $('#pe-tab-tema').addEventListener('input', ev => {
         const t = ev.target;
         if (t.dataset.tema) { c.tema[t.dataset.tema] = t.value; cambio('tema-' + t.dataset.tema); panelTema(); }
-        else if (t.dataset.raiz) { c[t.dataset.raiz] = t.value; cambio('raiz-' + t.dataset.raiz); motor.mano(); muestraMano(); }
+        else if (t.dataset.raiz) {
+            c[t.dataset.raiz] = t.value;
+            if (t.dataset.raiz === 'pizarra_modo') {
+                if (!mundo() && modoMapa) salirMapa();
+                if (t.value === 'paginas' && c.escenas.every(s => s.transicion === 'zoom')) c.escenas.forEach(s => { s.transicion = 'borrar'; });
+            }
+            cambio('raiz-' + t.dataset.raiz); motor.mano(); muestraMano(); visibles(); panelEscena();
+        }
         else if (t.id === 'pe-musica-vol') { c.musica.volumen = parseFloat(t.value); cambio('musica-vol', {sinDibujar: true, sinPanel: true}); }
     });
     $('#pe-tab-tema').addEventListener('change', ev => {
@@ -676,8 +724,8 @@
             c.escenas.forEach(s => s.elementos.forEach(el => { el.entrada = el.entrada || {}; el.entrada.efecto = 'ninguno'; }));
         }
         if (!mundo() && modoMapa) salirMapa();
-        $$('.pe-solo-mundo').forEach(n => { n.style.display = mundo() ? '' : 'none'; });
-        cambio('estilo'); panelEscena();
+        visibles();
+        cambio('estilo'); panelEscena(); panelTema();
     }));
 
     // --- Mapa del lienzo (ubicar las escenas) -----------------------------------------------------------------
@@ -757,7 +805,7 @@
         s.espera = 0.6;
         const prueba = Object.assign({}, c, {estilo: c.estilo === 'pizarra' ? 'pizarra' : 'diapositivas', escenas: [Object.assign(s, {x: 0, y: 0, escala: 1, giro: 0})]});
         const m = new MotorPresentacion(canvas, prueba, {urlImagen, duracionAudio: duraciones});
-        m.imagenes = motor.imagenes; m.bocetos = motor.bocetos;
+        m.imagenes = motor.imagenes; m.bocetos = motor.bocetos; m.bancoImg = motor.bancoImg; m.tintes = motor.tintes;
         m.mano().then(() => {
             viendo = true;
             $$('.pe-sel', capa).forEach(n => n.remove());
@@ -766,6 +814,8 @@
                 const t = (performance.now() - t0) / 1000;
                 if (!viendo || t > m.duracion) { viendo = false; dibujar(); return; }
                 m.dibujar(t);
+                const pasoE = m.pasos.find(q => q.tipo === 'escena');
+                if (pasoE) moverCabezal(t - pasoE.anim, Math.max(4, Math.ceil(pasoE.finAnim - pasoE.anim + 1)));
                 requestAnimationFrame(paso);
             };
             requestAnimationFrame(paso);
@@ -830,8 +880,132 @@
         $('#pe-copiar').innerHTML = '<i class="fas fa-check me-1"></i>Copiado';
     });
 
+
+    // --- Pantalla completa ------------------------------------------------------------------------------------
+    function pantallaCompleta(si) {
+        document.body.classList.toggle('pe-pantalla-completa', si);
+        $('#pe-completa').innerHTML = si ? '<i class="fas fa-compress"></i>' : '<i class="fas fa-expand"></i>';
+        $('#pe-completa').title = si ? 'Salir de pantalla completa (Esc)' : 'Pantalla completa';
+        setTimeout(() => { dibujar(); lineaTiempo(); }, 60);
+    }
+    $('#pe-completa').addEventListener('click', () => {
+        const si = !document.body.classList.contains('pe-pantalla-completa');
+        if (si && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+        if (!si && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        pantallaCompleta(si);
+    });
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('pe-pantalla-completa')) pantallaCompleta(false); });
+
+    // --- Línea de tiempo de la escena ---------------------------------------------------------------------------
+    // Cada elemento es una barra: dónde empieza y cuánto dura su animación. Se arrastra para moverla y el borde
+    // derecho cambia la duración. Un clic en la regla muestra ese momento de la escena.
+    const VERBOS = {dibujar: el => el.tipo === 'texto' ? 'escribe' : (el.tipo === 'imagen' ? 'dibuja y colorea' : 'dibuja'),
+        trazo: () => 'contorno', contorno: () => 'contorno y color', revelar: () => 'pinta', mano: () => 'la trae', maquina: () => 'escribe',
+        aparecer: () => 'aparece', deslizar: () => 'desliza', crecer: () => 'crece', girar: () => 'gira', ninguno: () => 'ya está'};
+    const ICONOS_TIPO = {texto: 'fa-font', imagen: 'fa-image', icono: 'fa-shapes', forma: 'fa-square'};
+    let arrastreLinea = null, cabezal = null;
+
+    function motorEscena() {
+        const s = JSON.parse(JSON.stringify(escena()));
+        s.espera = 0.6;
+        const prueba = Object.assign({}, c, {estilo: c.estilo === 'pizarra' ? 'pizarra' : 'diapositivas', pizarra_modo: 'paginas',
+            escenas: [Object.assign(s, {x: 0, y: 0, escala: 1, giro: 0})]});
+        const m = new MotorPresentacion(canvas, prueba, {urlImagen, duracionAudio: duraciones});
+        m.imagenes = motor.imagenes; m.bocetos = motor.bocetos; m.manos = motor.manos; m.bancoImg = motor.bancoImg; m.tintes = motor.tintes;
+        return m;
+    }
+    function tiemposEscena() {
+        const m = motorEscena(), paso = m.pasos.find(p => p.tipo === 'escena');
+        const t0 = paso.anim;
+        const filas = paso.tiempos.map(tm => ({ini: tm.ini - t0, fin: tm.fin - t0}));
+        const fin = Math.max(0, paso.finAnim - t0);
+        return {m, paso, filas, fin, total: Math.max(4, Math.ceil(fin + 1))};
+    }
+    const seg = x => (Math.round(x * 10) / 10).toFixed(1).replace('.', ',') + ' s';
+
+    function lineaTiempo() {
+        const caja = $('#pe-linea');
+        if (!caja || !escena() || modoMapa) { if (caja) caja.innerHTML = ''; return; }
+        const els = escena().elementos;
+        if (!els.length) { caja.innerHTML = '<div class="pe-linea-vacia">La línea de tiempo aparece cuando la escena tenga elementos.</div>'; return; }
+        const {filas, fin, total} = tiemposEscena();
+        const marcas = Array.from({length: total + 1}, (_, k) => `<span style="left:${k / total * 100}%">${k}s</span>`).join('');
+        const nombre = e => e.texto ? esc(e.texto.split('\n')[0].slice(0, 22)) : (e.tipo === 'icono' ? esc((dibujoInfo(e.icono) || {}).t || 'Dibujo') : (e.tipo === 'imagen' ? 'Imagen' : 'Forma'));
+        caja.innerHTML = `<div class="pe-linea-cab"><b><i class="fas fa-clock me-1"></i>Línea de tiempo</b><span class="text-muted">La escena se anima en <b>${seg(fin)}</b>. Arrastre una barra para moverla; su borde derecho cambia cuánto dura.</span></div>` +
+            `<div class="pe-linea-cuerpo"><div class="pe-linea-fila pe-linea-regla"><div class="pe-linea-nom"></div><div class="pe-linea-pista" data-regla="1">${marcas}</div></div>` +
+            els.map((e, j) => {
+                const en = e.entrada || {}, efecto = en.efecto || 'aparecer', f = filas[j] || {ini: 0, fin: 0}, dur = f.fin - f.ini;
+                return `<div class="pe-linea-fila${e.id === sel ? ' activa' : ''}" data-id="${e.id}">` +
+                    `<div class="pe-linea-nom" title="${nombre(e)}"><i class="fas ${ICONOS_TIPO[e.tipo]} me-1"></i>${j + 1}. ${nombre(e)}</div>` +
+                    `<div class="pe-linea-pista"><div class="pe-linea-barra ef-${efecto}" style="left:${f.ini / total * 100}%;width:${Math.max(0.6, dur / total * 100)}%" data-barra="${e.id}">` +
+                    `<span class="pe-linea-txt">${(VERBOS[efecto] || VERBOS.aparecer)(e)} · ${seg(dur)}</span><span class="pe-linea-borde" data-borde="${e.id}"></span></div></div></div>`;
+            }).join('') + `<div class="pe-linea-cabezal" id="pe-cabezal" style="display:none"></div></div>`;
+        if (cabezal != null) moverCabezal(cabezal, total);
+    }
+
+    function moverCabezal(t, total) {
+        const cab = $('#pe-cabezal'), pista = $('#pe-linea .pe-linea-regla .pe-linea-pista');
+        if (!cab || !pista) return;
+        const cuerpo = $('#pe-linea .pe-linea-cuerpo').getBoundingClientRect(), r = pista.getBoundingClientRect();
+        cab.style.display = '';
+        cab.style.left = (r.left - cuerpo.left + Math.min(1, Math.max(0, t / total)) * r.width) + 'px';
+    }
+
+    function verMomento(t) {
+        const {m, paso, total} = tiemposEscena();
+        m.mano().then(() => {
+            $$('.pe-sel', capa).forEach(n => n.remove());
+            m.dibujar(paso.anim + t);
+            cabezal = t; moverCabezal(t, total);
+        });
+    }
+
+    $('#pe-linea').addEventListener('pointerdown', ev => {
+        const barra = ev.target.closest('[data-barra]'), borde = ev.target.closest('[data-borde]');
+        const pista = ev.target.closest('.pe-linea-pista');
+        if (!pista) return;
+        const ancho = pista.getBoundingClientRect().width, {total} = tiemposEscena();
+        if (barra || borde) {
+            const id = (borde || barra).dataset.borde || (borde || barra).dataset.barra;
+            const el = escena().elementos.find(e => e.id === id);
+            if (!el) return;
+            el.entrada = el.entrada || {};
+            sel = id; seleccion(); panel();
+            arrastreLinea = {el, modo: borde ? 'dur' : 'mover', x0: ev.clientX, ancho, total,
+                dur0: el.entrada.dur || 1.5, ret0: el.entrada.retraso || 0, movio: false};
+            $('#pe-linea').setPointerCapture(ev.pointerId);
+            ev.preventDefault();
+        } else {
+            const r = pista.getBoundingClientRect();
+            verMomento(Math.max(0, (ev.clientX - r.left) / r.width * total));
+        }
+    });
+    $('#pe-linea').addEventListener('pointermove', ev => {
+        const a = arrastreLinea;
+        if (!a) return;
+        const d = Math.round((ev.clientX - a.x0) / a.ancho * a.total * 10) / 10;
+        if (d === 0 && !a.movio) return;
+        a.movio = true;
+        if (a.modo === 'dur') a.el.entrada.dur = Math.max(0.1, Math.min(30, Math.round((a.dur0 + d) * 10) / 10));
+        else a.el.entrada.retraso = Math.max(0, Math.min(30, Math.round((a.ret0 + d) * 10) / 10));
+        motor.poner(c);
+        lineaTiempo();
+    });
+    const soltarLinea = () => {
+        if (!arrastreLinea) return;
+        const a = arrastreLinea; arrastreLinea = null;
+        if (a.movio) cambio('linea-' + a.el.id + a.modo);
+        else lineaTiempo();
+    };
+    $('#pe-linea').addEventListener('pointerup', soltarLinea);
+    $('#pe-linea').addEventListener('pointercancel', soltarLinea);
+
     // --- Arranque -----------------------------------------------------------------------------------------------
-    function todo() { lista(); dibujar(); panel(); panelEscena(); panelTema(); $$('.pe-solo-mundo').forEach(n => { n.style.display = mundo() ? '' : 'none'; }); }
+    function visibles() {
+        $$('.pe-solo-mundo').forEach(n => { n.style.display = mundo() ? '' : 'none'; });
+        $$('.pe-solo-pizarra').forEach(n => { n.style.display = c.estilo === 'pizarra' ? '' : 'none'; });
+    }
+    function todo() { lista(); dibujar(); panel(); panelEscena(); panelTema(); visibles(); }
     if (!c.escenas.length) c.escenas.push({id: uid('s'), titulo: '', x: 0, y: 0, escala: 1, giro: 0, fondo: '', transicion: 'fundido', espera: 2, voz: null, notas: '', elementos: []});
     todo();
     motor.cargar().then(() => { dibujar(); miniaturas(); });

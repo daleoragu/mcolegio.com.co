@@ -34,14 +34,59 @@ FONDOS_PAPEL = {'rayado': '#fffdf5', 'cuaderno': '#fffdf5', 'tablero': '#1f3a2e'
 PAPELES_OSCUROS = ('tablero', 'pizarra_negra', 'oscuro', 'plano')
 MANOS = ('marcador', 'lapicero', 'boligrafo', 'pluma', 'resaltador', 'tiza', 'pincel', 'crayon', 'lapiz', 'ninguna')
 PIELES = ('clara', 'triguena', 'morena', 'oscura')
+# Manos en imagen (static/materiales/presentaciones/manos/mano-<clave>.webp).
+MANOS_IMAGEN = (
+    'realista-clara-marcador',
+    'realista-clara-lapicero',
+    'realista-clara-pincel',
+    'realista-clara-tiza',
+    'realista-clara-pluma',
+    'realista-clara-resaltador',
+    'realista-triguena-marcador',
+    'realista-triguena-lapicero',
+    'realista-triguena-pincel',
+    'realista-triguena-tiza',
+    'realista-morena-marcador',
+    'realista-morena-lapicero',
+    'realista-morena-pincel',
+    'realista-morena-tiza',
+    'realista-oscura-marcador',
+    'realista-oscura-lapicero',
+    'realista-oscura-pincel',
+    'realista-oscura-tiza',
+    'animada-clara-marcador',
+    'animada-clara-lapicero',
+    'animada-triguena-marcador',
+    'animada-triguena-lapicero',
+    'animada-morena-marcador',
+    'animada-morena-lapicero',
+    'animada-oscura-marcador',
+    'animada-oscura-lapicero',
+    'gatico-naranja-marcador',
+    'gatico-gris-marcador',
+    'gatico-blanco-marcador',
+    'gatico-negro-marcador',
+    'perrito-negro-marcador',
+    'perrito-cafe-marcador',
+    'perrito-crema-marcador',
+    'perrito-manchas-marcador',
+    'color-azul-marcador',
+    'color-verde-marcador',
+    'color-rosado-marcador',
+    'color-amarillo-marcador',
+    'color-morado-marcador',
+    'color-arcoiris-marcador',
+)
 FUENTES = ('Nunito', 'Caveat', 'Patrick Hand', 'Fredoka', 'Bebas Neue', 'Merriweather', 'Kalam', 'Indie Flower',
            'Gloria Hallelujah', 'Shadows Into Light', 'Amatic SC', 'Permanent Marker', 'Dancing Script', 'Schoolbell')
 TIPOS = ('texto', 'imagen', 'icono', 'forma')
 FORMAS = ('rect', 'redondeado', 'elipse', 'flecha', 'linea', 'estrella', 'triangulo', 'globo')
-EFECTOS = ('dibujar', 'contorno', 'mano', 'revelar', 'maquina', 'aparecer', 'deslizar', 'crecer', 'girar', 'ninguno')
+EFECTOS = ('dibujar', 'trazo', 'contorno', 'mano', 'revelar', 'maquina', 'aparecer', 'deslizar', 'crecer', 'girar', 'ninguno')
 DESDE = ('abajo', 'izquierda', 'derecha', 'arriba')
 PINTADOS = ('liso', 'rayado', 'crayon', 'acuarela')
-TRANSICIONES = ('fundido', 'deslizar', 'zoom', 'empujar', 'corte')
+TRANSICIONES = ('fundido', 'deslizar', 'zoom', 'empujar', 'borrar', 'corte')
+MOVIMIENTOS = ('natural', 'constante')          # cómo se mueve la mano al dibujar
+MODOS_PIZARRA = ('infinita', 'paginas')         # la pizarra: un tablero grande o página por página
 ALINEAR = ('left', 'center', 'right')
 
 _COLOR = re.compile(r'^#[0-9a-fA-F]{6}$')
@@ -178,6 +223,9 @@ def limpiar(datos, estilo=None):
         },
         'mano': _opcion(datos.get('mano'), MANOS, 'marcador'),
         'piel': _opcion(datos.get('piel'), PIELES, 'clara'),
+        'mano_img': _opcion(datos.get('mano_img'), MANOS_IMAGEN, ''),
+        'movimiento': _opcion(datos.get('movimiento'), MOVIMIENTOS, 'natural'),
+        'pizarra_modo': _opcion(datos.get('pizarra_modo'), MODOS_PIZARRA, 'infinita'),
         'musica': {'audio': _entero(musica.get('audio')), 'volumen': _num(musica.get('volumen'), 0, 1, 0.3)},
         'escenas': escenas,
     }
@@ -296,7 +344,8 @@ def plantilla(estilo, nombre, titulo):
     elif estilo == 'pizarra':
         for k, esc in enumerate(escenas):
             esc.update({'x': (k % 3) * 1900, 'y': (k // 3) * 1150, 'escala': 1, 'transicion': 'zoom'})
-    return limpiar({'estilo': estilo, 'tema': tema, 'mano': 'marcador', 'escenas': escenas}, estilo)
+    return limpiar({'estilo': estilo, 'tema': tema, 'mano': 'marcador', 'mano_img': 'realista-clara-marcador',
+                    'escenas': escenas}, estilo)
 
 
 # ---------------------------------------------------------------------------
