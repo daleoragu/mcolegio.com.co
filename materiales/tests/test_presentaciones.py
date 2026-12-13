@@ -113,6 +113,16 @@ class Limpiar(SimpleTestCase):
         for papel in P.PAPELES_OSCUROS:
             self.assertIn(papel, P.FONDOS_PAPEL)
 
+    def test_banco_de_dibujos_tiene_sus_imagenes(self):
+        import re
+        from pathlib import Path
+        base = Path(P.__file__).resolve().parent / 'static' / 'materiales' / 'presentaciones'
+        claves = re.findall(r"'(banco-[a-z0-9-]+)': \{t:", (base / 'iconos.js').read_text())
+        self.assertGreaterEqual(len([c for c in claves if c.startswith('banco-c2-')]), 40)
+        for c in claves:
+            self.assertTrue(P._ICONO.match(c), c)
+            self.assertTrue((base / 'banco' / f'{c}.webp').exists(), c)
+
     def test_plantillas_de_los_tres_estilos(self):
         for estilo in P.ESTILOS:
             for nombre in P.PLANTILLAS:
