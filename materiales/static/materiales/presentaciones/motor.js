@@ -100,7 +100,7 @@
     function familia(nombre, defecto) { return FAMILIAS[nombre] || FAMILIAS[defecto] || FAMILIAS.Nunito; }
 
     // Manos en imagen (512 × 512): dónde queda la punta de la herramienta en cada una.
-    const MANOS_IMAGEN = {'animada-clara-marcador': [61, 79], 'animada-morena-marcador': [66, 90], 'animada-oscura-marcador': [68, 95], 'animada-triguena-marcador': [57, 77], 'color-amarillo-marcador': [47, 93], 'color-arcoiris-marcador': [66, 115], 'color-azul-marcador': [62, 88], 'color-morado-marcador': [68, 121], 'color-rosado-marcador': [65, 85], 'color-verde-marcador': [55, 106], 'gatico-gris-marcador': [81, 86], 'gatico-naranja-marcador': [68, 73], 'perrito-cafe-marcador': [53, 51], 'perrito-manchas-marcador': [63, 52], 'realista-clara-lapicero': [76, 97], 'realista-clara-marcador': [76, 82], 'realista-morena-lapicero': [54, 85], 'realista-morena-marcador': [72, 91], 'realista-oscura-lapicero': [79, 123], 'realista-oscura-marcador': [52, 69], 'realista-triguena-lapicero': [87, 123], 'realista-triguena-marcador': [81, 90]};
+    const MANOS_IMAGEN = {'realista-clara-marcador': [76, 82], 'realista-clara-lapicero': [76, 97], 'realista-clara-pincel': [84, 94], 'realista-clara-tiza': [57, 60], 'realista-clara-pluma': [38, 44], 'realista-clara-resaltador': [64, 76], 'realista-triguena-marcador': [81, 90], 'realista-triguena-lapicero': [87, 123], 'realista-triguena-pincel': [47, 61], 'realista-triguena-tiza': [62, 78], 'realista-morena-marcador': [72, 91], 'realista-morena-lapicero': [54, 85], 'realista-morena-pincel': [60, 71], 'realista-morena-tiza': [83, 96], 'realista-oscura-marcador': [52, 69], 'realista-oscura-lapicero': [79, 123], 'realista-oscura-pincel': [59, 68], 'realista-oscura-tiza': [65, 57], 'animada-clara-marcador': [61, 79], 'animada-clara-lapicero': [71, 125], 'animada-triguena-marcador': [57, 77], 'animada-triguena-lapicero': [57, 101], 'animada-morena-marcador': [66, 90], 'animada-morena-lapicero': [71, 135], 'animada-oscura-marcador': [68, 95], 'animada-oscura-lapicero': [56, 126], 'gatico-naranja-marcador': [68, 73], 'gatico-gris-marcador': [81, 86], 'gatico-blanco-marcador': [68, 64], 'gatico-negro-marcador': [58, 59], 'perrito-negro-marcador': [58, 73], 'perrito-cafe-marcador': [53, 51], 'perrito-crema-marcador': [66, 72], 'perrito-manchas-marcador': [63, 52], 'color-azul-marcador': [62, 88], 'color-verde-marcador': [55, 106], 'color-rosado-marcador': [65, 85], 'color-amarillo-marcador': [47, 93], 'color-morado-marcador': [68, 121], 'color-arcoiris-marcador': [66, 115]};
     const BASE = ((document.currentScript && document.currentScript.src) || '').replace(/[^/]*$/, '');
     const urlMano = clave => BASE + 'manos/mano-' + clave + '.webp';
     const urlBanco = clave => BASE + 'banco/' + clave + '.webp';
@@ -343,11 +343,18 @@
             const b = this.bancoImg[el.icono];
             if (!b) { this.banco(el.icono); return null; }
             const k = Math.min(el.w, el.h), dx = (el.w - k) / 2, dy = (el.h - k) / 2;
+            const info = (window.BANCO_PRESENTACION || {})[el.icono] || {};
+            if (info.c) return this.pintarBancoColor(ctx, s, el, p, b, k, dx, dy);
             const cv = this.tinte(el.icono, el.color || this.colorTexto(s));
             if (p >= 1) { ctx.drawImage(cv, dx, dy, k, k); return null; }
             // La mano repasa la tinta fila por fila, de ida y vuelta.
+            return this.barridoFilas(ctx, b, k, dx, dy, p / 0.95, () => ctx.drawImage(cv, dx, dy, k, k));
+        }
+
+        // Revela por filas (solo por donde hay dibujo) lo que pinte «dibujar»; q es el avance (0..1).
+        barridoFilas(ctx, b, k, dx, dy, q, dibujar) {
             const largos = b.filas.map(f => f.x1 - f.x0), total = largos.reduce((m, v) => m + v, 0) || 1;
-            let falta = lim(p / 0.95, 0, 1) * total, punta = null;
+            let falta = lim(q, 0, 1) * total, punta = null;
             ctx.save();
             ctx.beginPath();
             b.filas.forEach((f, i) => {
@@ -359,9 +366,33 @@
                 falta -= largos[i];
             });
             ctx.clip();
-            ctx.drawImage(cv, dx, dy, k, k);
+            dibujar();
             ctx.restore();
             return punta;
+        }
+
+        // Dibujo ilustrado a color: la mano hace el boceto y después lo colorea.
+        pintarBancoColor(ctx, s, el, p, b, k, dx, dy) {
+            const soloTrazo = this.efecto(el) === 'trazo';
+            if (!soloTrazo && (p >= 1 || this.efecto(el) === 'ninguno')) { ctx.drawImage(b.img, dx, dy, k, k); return null; }
+            if (!(el.icono in this.bocetos)) this.bocetos[el.icono] = bocetoDe(b.img);
+            let boceto = this.bocetos[el.icono];
+            // El boceto toma el color de la letra del papel (claro sobre tablero o pizarra oscura).
+            const tinta = this.colorTexto(s), kb = el.icono + '|boceto|' + tinta;
+            if (boceto && !this.tintes[kb]) {
+                const cv = document.createElement('canvas'); cv.width = boceto.width; cv.height = boceto.height;
+                const x = cv.getContext('2d'); x.drawImage(boceto, 0, 0);
+                x.globalCompositeOperation = 'source-in'; x.fillStyle = tinta; x.fillRect(0, 0, cv.width, cv.height);
+                this.tintes[kb] = cv;
+            }
+            if (boceto) boceto = this.tintes[kb];
+            if (soloTrazo && p >= 1) { if (boceto) ctx.drawImage(boceto, dx, dy, k, k); return null; }
+            const corte = soloTrazo ? 0.95 : 0.5;
+            let punta = this.barridoFilas(ctx, b, k, dx, dy, p / corte, () => {
+                if (boceto) ctx.drawImage(boceto, dx, dy, k, k); else { ctx.globalAlpha *= 0.35; ctx.drawImage(b.img, dx, dy, k, k); }
+            });
+            if (!soloTrazo && p > corte) punta = this.barridoFilas(ctx, b, k, dx, dy, (p - corte) / 0.45, () => ctx.drawImage(b.img, dx, dy, k, k));
+            return p < 0.95 ? punta : null;
         }
 
         claveMano() {

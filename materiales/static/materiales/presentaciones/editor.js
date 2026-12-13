@@ -299,10 +299,12 @@
         Object.entries(window.BANCO_PRESENTACION || {}).forEach(([k, v]) => {
             const nombre = v.t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
             if (f && !nombre.includes(f) && !k.includes(f)) return;
-            (ilustrados[v.g] = ilustrados[v.g] || []).push([k, v]);
+            const g = (v.c ? 'Ilustrados a color · ' : 'Ilustrados en tinta · ') + v.g;
+            (ilustrados[g] = ilustrados[g] || []).push([k, v]);
         });
-        $('#pe-iconos').innerHTML = Object.entries(ilustrados).map(([g, items]) =>
-            `<div class="pe-iconos-grupo"><i class="fas fa-star text-warning me-1"></i>Ilustrados · ${esc(g)}</div><div class="pe-iconos-rejilla pe-ilustrados">` + items.map(([k, v]) =>
+        const ordenIlustrados = Object.entries(ilustrados).sort((x, y) => (y[1][0][1].c || 0) - (x[1][0][1].c || 0));
+        $('#pe-iconos').innerHTML = ordenIlustrados.map(([g, items]) =>
+            `<div class="pe-iconos-grupo"><i class="fas fa-star text-warning me-1"></i>${esc(g)}</div><div class="pe-iconos-rejilla pe-ilustrados">` + items.map(([k, v]) =>
                 `<button type="button" data-icono="${k}"><img src="${MotorPresentacion.urlBanco(k)}" alt="" loading="lazy">${esc(v.t)}</button>`).join('') + '</div>').join('') +
             Object.entries(grupos).map(([g, items]) =>
             `<div class="pe-iconos-grupo">${esc(g)}</div><div class="pe-iconos-rejilla">` + items.map(([k, v]) =>
@@ -518,7 +520,9 @@
                     `<div class="col-7"><select class="form-select form-select-sm" data-prop="fuente"><option value="">La del estilo</option>${opciones(FUENTES.map(f => [f, f]), el.fuente)}</select></div></div>`;
             } else if (el.tipo === 'icono') {
                 const ic = dibujoInfo(el.icono);
-                if (el.icono.startsWith('banco-')) h += `<div class="mb-2"><b>${esc(ic ? ic.t : el.icono)}</b> <button type="button" class="btn btn-sm btn-link" id="pe-cambiar-icono">Cambiar dibujo</button></div>` +
+                if (ic && ic.c) h += `<div class="mb-2"><b>${esc(ic.t)}</b> <button type="button" class="btn btn-sm btn-link" id="pe-cambiar-icono">Cambiar dibujo</button></div>` +
+                    '<div class="small text-muted mb-2">Este dibujo ya trae sus colores: la mano primero hace el boceto y después lo colorea. Con «La mano dibuja solo el contorno» se queda en boceto.</div>';
+                else if (el.icono.startsWith('banco-')) h += `<div class="mb-2"><b>${esc(ic ? ic.t : el.icono)}</b> <button type="button" class="btn btn-sm btn-link" id="pe-cambiar-icono">Cambiar dibujo</button></div>` +
                     `<label class="form-label small mb-1">Color de la tinta</label>${colorCampo('color', el.color, 'Del estilo')}`;
                 else h += `<div class="mb-2"><b>${esc(ic ? ic.t : el.icono)}</b> <button type="button" class="btn btn-sm btn-link" id="pe-cambiar-icono">Cambiar dibujo</button></div>` +
                     `<div class="row g-2 mb-2"><div class="col"><label class="form-label small mb-1">Color</label>${colorCampo('color', el.color, 'Del estilo')}</div>` +
@@ -535,7 +539,7 @@
                 (en.efecto === 'mano' ? `<select class="form-select form-select-sm mb-2" data-entrada="desde">${opciones(DESDE, en.desde || 'abajo')}</select>` : '') +
                 `<div class="row g-2 mb-2"><div class="col"><label class="form-label small mb-1">Dura (s)</label><input type="number" class="form-control form-control-sm" min="0.1" max="30" step="0.1" data-entrada="dur" value="${en.dur}"></div>` +
                 `<div class="col"><label class="form-label small mb-1">Espera antes (s)</label><input type="number" class="form-control form-control-sm" min="0" max="30" step="0.1" data-entrada="retraso" value="${en.retraso || 0}"></div></div>` +
-                (el.tipo !== 'texto' ? `<button type="button" class="btn btn-sm btn-outline-primary w-100 mb-2" id="pe-paso-pintar" title="Deja este elemento como contorno y agrega encima una copia que la mano pinta después"><i class="fas fa-paint-roller me-1"></i>Agregar el paso de pintarlo</button>` : '') +
+                (el.tipo !== 'texto' && !(dibujoInfo(el.icono) || {}).c ? `<button type="button" class="btn btn-sm btn-outline-primary w-100 mb-2" id="pe-paso-pintar" title="Deja este elemento como contorno y agrega encima una copia que la mano pinta después"><i class="fas fa-paint-roller me-1"></i>Agregar el paso de pintarlo</button>` : '') +
                 `<div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="pe-junto" data-entrada="junto"${en.junto ? ' checked' : ''}><label class="form-check-label small" for="pe-junto">Al mismo tiempo que el anterior</label></div>` +
                 `<div class="d-flex flex-wrap gap-1"><button type="button" class="btn btn-sm btn-outline-secondary" data-orden="-1" title="Aparece antes (y queda detrás)"><i class="fas fa-arrow-up"></i> Antes</button>` +
                 `<button type="button" class="btn btn-sm btn-outline-secondary" data-orden="1" title="Aparece después (y queda delante)"><i class="fas fa-arrow-down"></i> Después</button>` +
