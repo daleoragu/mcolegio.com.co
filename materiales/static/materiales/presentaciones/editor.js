@@ -562,12 +562,13 @@
     // Los campos de un elemento (se usan en el panel de la derecha y en la edición rápida del doble clic).
     // La mano de este objeto: la predeterminada (escribe con la herramienta de la presentación y arrastra con la mano abierta)
     // u otra escogida solo para él.
-    const MANOS_EL = [['', 'Predeterminada'], ['abierta', 'Mano abierta, palma abajo (arrastra)'], ['pinza', 'Agarra con dos dedos'],
-        ['senala', 'Empuja con un dedo'], ['escribe', 'La mano que escribe (con su herramienta)'], ['ninguna', 'Sin mano']];
+    const MANOS_EL = [['', 'Predeterminada'], ...Object.entries(MotorPresentacion.POSES_MANO),
+        ['escribe', 'La mano que escribe (con su herramienta)'], ['ninguna', 'Sin mano']];
     function htmlManoElemento(el) {
+        const m = /-(clara|triguena|morena|oscura)-/.exec(c.mano_img || ''), tono = m ? m[1] : (c.piel || 'clara');
         return `<label class="form-label small mb-1"><i class="far fa-hand me-1"></i>Mano de este objeto</label>` +
             `<select class="form-select form-select-sm mb-1" data-prop="mano_el">${opciones(MANOS_EL, el.mano_el || '')}</select>` +
-            `<div class="pe-manos-muestra mb-2">${['abierta', 'pinza', 'senala'].map(p => `<button type="button" class="${el.mano_el === p ? 'activa' : ''}" data-mano-el="${p}" title="${MANOS_EL.find(m => m[0] === p)[1]}"><img src="${MotorPresentacion.svgPose(p, c.piel || 'clara')}" alt=""></button>`).join('')}</div>`;
+            `<div class="pe-manos-muestra mb-2">${Object.keys(MotorPresentacion.POSES_MANO).map(p => `<button type="button" class="${el.mano_el === p ? 'activa' : ''}" data-mano-el="${p}" title="${MotorPresentacion.POSES_MANO[p]}"><img src="${MotorPresentacion.urlPose(p, tono)}" alt="" loading="lazy"></button>`).join('')}</div>`;
     }
     function htmlElemento(el) {
         let h = '';

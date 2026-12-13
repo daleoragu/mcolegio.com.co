@@ -100,7 +100,7 @@
     function familia(nombre, defecto) { return FAMILIAS[nombre] || FAMILIAS[defecto] || FAMILIAS.Nunito; }
 
     // Manos en imagen (512 × 512): dónde queda la punta de la herramienta en cada una.
-    const MANOS_IMAGEN = {'realista-clara-marcador': [76, 82], 'realista-clara-lapicero': [76, 97], 'realista-clara-pincel': [84, 94], 'realista-clara-tiza': [57, 60], 'realista-clara-pluma': [38, 44], 'realista-clara-resaltador': [64, 76], 'realista-triguena-marcador': [81, 90], 'realista-triguena-lapicero': [87, 123], 'realista-triguena-pincel': [47, 61], 'realista-triguena-tiza': [62, 78], 'realista-morena-marcador': [72, 91], 'realista-morena-lapicero': [54, 85], 'realista-morena-pincel': [60, 71], 'realista-morena-tiza': [83, 96], 'realista-oscura-marcador': [52, 69], 'realista-oscura-lapicero': [79, 123], 'realista-oscura-pincel': [59, 68], 'realista-oscura-tiza': [65, 57], 'animada-clara-marcador': [61, 79], 'animada-clara-lapicero': [71, 125], 'animada-triguena-marcador': [57, 77], 'animada-triguena-lapicero': [57, 101], 'animada-morena-marcador': [66, 90], 'animada-morena-lapicero': [71, 135], 'animada-oscura-marcador': [68, 95], 'animada-oscura-lapicero': [56, 126], 'gatico-naranja-marcador': [68, 73], 'gatico-gris-marcador': [81, 86], 'gatico-blanco-marcador': [68, 64], 'gatico-negro-marcador': [58, 59], 'perrito-negro-marcador': [58, 73], 'perrito-cafe-marcador': [53, 51], 'perrito-crema-marcador': [66, 72], 'perrito-manchas-marcador': [63, 52], 'color-azul-marcador': [62, 88], 'color-verde-marcador': [55, 106], 'color-rosado-marcador': [65, 85], 'color-amarillo-marcador': [47, 93], 'color-morado-marcador': [68, 121], 'color-arcoiris-marcador': [66, 115]};
+    const MANOS_IMAGEN = {'realista-clara-marcador': [76, 82], 'realista-clara-lapicero': [76, 97], 'realista-clara-pincel': [84, 94], 'realista-clara-tiza': [57, 60], 'realista-clara-pluma': [38, 44], 'realista-clara-resaltador': [64, 76], 'realista-clara-lapiz': [84, 94], 'realista-triguena-marcador': [81, 90], 'realista-triguena-lapicero': [87, 123], 'realista-triguena-pincel': [47, 61], 'realista-triguena-tiza': [62, 78], 'realista-triguena-lapiz': [70, 145], 'realista-morena-marcador': [72, 91], 'realista-morena-lapicero': [54, 85], 'realista-morena-pincel': [60, 71], 'realista-morena-tiza': [83, 96], 'realista-morena-lapiz': [92, 125], 'realista-oscura-marcador': [52, 69], 'realista-oscura-lapicero': [79, 123], 'realista-oscura-pincel': [59, 68], 'realista-oscura-tiza': [65, 57], 'realista-oscura-lapiz': [84, 266], 'animada-clara-marcador': [61, 79], 'animada-clara-lapicero': [71, 125], 'animada-triguena-marcador': [57, 77], 'animada-triguena-lapicero': [57, 101], 'animada-morena-marcador': [66, 90], 'animada-morena-lapicero': [71, 135], 'animada-oscura-marcador': [68, 95], 'animada-oscura-lapicero': [56, 126], 'gatico-naranja-marcador': [68, 73], 'gatico-gris-marcador': [81, 86], 'gatico-blanco-marcador': [68, 64], 'gatico-negro-marcador': [58, 59], 'perrito-negro-marcador': [58, 73], 'perrito-cafe-marcador': [53, 51], 'perrito-crema-marcador': [66, 72], 'perrito-manchas-marcador': [63, 52], 'color-azul-marcador': [62, 88], 'color-verde-marcador': [55, 106], 'color-rosado-marcador': [65, 85], 'color-amarillo-marcador': [47, 93], 'color-morado-marcador': [68, 121], 'color-arcoiris-marcador': [66, 115]};
     const BASE = ((document.currentScript && document.currentScript.src) || '').replace(/[^/]*$/, '');
     const urlMano = clave => BASE + 'manos/mano-' + clave + '.webp';
     const urlBanco = clave => BASE + 'banco/' + clave + '.webp';
@@ -185,7 +185,13 @@
 
     // Manos para colocar y arrastrar objetos (sin lápiz), vistas desde arriba. La punta de los dedos queda en (40, 40)
     // y el brazo sale hacia abajo a la derecha. Se dibujan con los dedos hacia arriba y se giran 45°.
-    const POSES_MANO = {abierta: 'Mano abierta (arrastra)', pinza: 'Agarra con dos dedos', senala: 'Empuja con un dedo'};
+    const POSES_MANO = {abierta: 'Mano abierta, palma abajo (arrastra)', agarra: 'Agarra con la mano (objetos grandes)', pinza: 'Pinza con dos dedos (objetos pequeños)',
+                        senala: 'Señala con el dedo', toca: 'Toca con el dedo', borra: 'Con borrador'};
+    // Manos en foto para colocar objetos (512 × 512, fondo transparente): dónde tocan el objeto, por pose y tono.
+    // «soltando» es la misma mano abierta al soltar: se usa sola cuando la mano se retira después de arrastrar.
+    const POSES_FOTO = {'abierta-clara': [107, 92], 'abierta-morena': [137, 98], 'abierta-oscura': [117, 104], 'abierta-triguena': [133, 112], 'agarra-clara': [105, 92], 'agarra-morena': [158, 88], 'agarra-oscura': [139, 89], 'agarra-triguena': [114, 126], 'borra-clara': [124, 99], 'borra-morena': [100, 134], 'borra-oscura': [91, 102], 'borra-triguena': [119, 96], 'pinza-clara': [152, 95], 'pinza-morena': [103, 99], 'pinza-oscura': [83, 141], 'pinza-triguena': [118, 119], 'senala-clara': [93, 89], 'senala-morena': [120, 103], 'senala-oscura': [81, 100], 'senala-triguena': [104, 91], 'soltando-clara': [163, 97], 'soltando-morena': [96, 72], 'soltando-oscura': [100, 108], 'soltando-triguena': [128, 88], 'toca-clara': [83, 88], 'toca-morena': [115, 92], 'toca-oscura': [119, 103], 'toca-triguena': [85, 85]};
+    const urlPose = (pose, tono) => BASE + 'manos/pose-' + pose + '-' + tono + '.webp';
+    const SVG_POSES = ['abierta', 'pinza', 'senala'];      // dibujadas en código (respaldo si no carga la foto)
     function svgPose(pose, tono) {
         const [piel, borde] = PIELES[tono] || PIELES.clara, una = 'rgba(255,255,255,.55)';
         const dedo = (x, y, w, l, giro) => `<g transform="translate(${x} ${y}) rotate(${giro || 0})"><rect x="${-w / 2}" y="0" width="${w}" height="${l}" rx="${w / 2}" fill="${piel}" stroke="${borde}" stroke-width="3.5"/>` +
@@ -903,7 +909,7 @@
             else if (this.natural() && this.ultimaMano && t > this.ultimaMano.t && t - this.ultimaMano.t < 0.45) {
                 // Movimiento natural: al terminar, la mano se retira hacia la esquina en vez de desaparecer de golpe.
                 const q = suave((t - this.ultimaMano.t) / 0.45);
-                this.dibujarMano(ctx, {x: lerp(this.ultimaMano.x, w * 1.05, q), y: lerp(this.ultimaMano.y, h * 1.15, q), modo: this.ultimaMano.modo === 'arrastra' ? 'arrastra' : '', mano: this.ultimaMano.mano}, w, h, 1 - q * 0.3);
+                this.dibujarMano(ctx, {x: lerp(this.ultimaMano.x, w * 1.05, q), y: lerp(this.ultimaMano.y, h * 1.15, q), modo: this.ultimaMano.modo === 'arrastra' ? 'arrastra' : '', mano: this.ultimaMano.modo === 'arrastra' && ['', 'abierta', 'agarra'].includes(this.ultimaMano.mano || '') ? 'soltando' : this.ultimaMano.mano}, w, h, 1 - q * 0.3);
             }
         }
 
@@ -1068,9 +1074,11 @@
             const clave = 'pose/' + pose + '/' + this.tonoMano();
             if (this.manos[clave]) return this.manos[clave].complete ? this.manos[clave] : null;
             if (typeof Image === 'undefined') return null;
-            const img = new Image();
+            const img = new Image(), tono = this.tonoMano(), foto = !!POSES_FOTO[pose + '-' + tono];
             img.onload = () => { if (this.op.alCargar) this.op.alCargar(); };
-            img.src = svgPose(pose, this.tonoMano());
+            img.onerror = () => { if (img.dataset.foto !== '0' && SVG_POSES.includes(pose)) { img.dataset.foto = '0'; img.src = svgPose(pose, tono); } };
+            img.dataset.foto = foto ? '1' : '0';
+            img.src = foto ? urlPose(pose, tono) : svgPose(SVG_POSES.includes(pose) ? pose : 'abierta', tono);
             this.manos[clave] = img;
             return img.complete && img.naturalWidth ? img : null;
         }
@@ -1078,15 +1086,16 @@
         dibujarMano(ctx, pos, w, h, alfa) {
             if (pos.mano === 'ninguna') return;
             // Para colocar o arrastrar un objeto, la mano va abierta con la palma hacia abajo (o la que escogió en el objeto).
-            const pose = pos.mano === 'escribe' ? '' : POSES_MANO[pos.mano] ? pos.mano : pos.modo === 'arrastra' ? 'abierta' : '';
+            const pose = pos.mano === 'escribe' ? '' : (POSES_MANO[pos.mano] || pos.mano === 'soltando') ? pos.mano : pos.modo === 'arrastra' ? 'abierta' : '';
             if (pose) {
                 const im = this.imagenPose(pose);
                 if (!im) return;
                 ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
                 if (alfa != null) ctx.globalAlpha = alfa;
-                const tam = h * 0.5, off = 40 / 300 * tam;
+                const tam = h * 0.5, punta = im.dataset.foto === '1' && POSES_FOTO[pose + '-' + this.tonoMano()],
+                      ox = punta ? punta[0] / 512 * tam : 40 / 300 * tam, oy = punta ? punta[1] / 512 * tam : 40 / 300 * tam;
                 if (this.natural()) { const t = this.tActual || 0, giro = Math.sin(t * 1.7) * 1.5 * Math.PI / 180; ctx.translate(pos.x, pos.y); ctx.rotate(giro); ctx.translate(-pos.x, -pos.y); }
-                ctx.drawImage(im, pos.x - off, pos.y - off, tam, tam);
+                ctx.drawImage(im, pos.x - ox, pos.y - oy, tam, tam);
                 ctx.restore();
                 return;
             }
@@ -1550,6 +1559,7 @@
     MotorPresentacion.PERSONAJES = PERSONAJES;
     MotorPresentacion.POSES_MANO = POSES_MANO;
     MotorPresentacion.svgPose = svgPose;
+    MotorPresentacion.urlPose = urlPose;
     MotorPresentacion.urlPersonaje = urlPersonaje;
     MotorPresentacion.duracionHabla = duracionHabla;
     window.MotorPresentacion = MotorPresentacion;
