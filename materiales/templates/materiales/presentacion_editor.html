@@ -104,6 +104,19 @@
             <div class="col"><label class="form-label small mb-1">Color del texto</label><input type="color" class="form-control form-control-color w-100" data-tema="color"></div>
             <div class="col"><label class="form-label small mb-1">Color de acento</label><input type="color" class="form-control form-control-color w-100" data-tema="acento"></div>
           </div>
+          <label class="form-label small mb-1">La mano</label>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <select class="form-select form-select-sm" data-raiz="mano_img">
+              <option value="">Dibujada (elija herramienta y piel)</option>
+              <optgroup label="Realista"><option value="realista-clara-lapicero">piel clara, lapicero</option><option value="realista-clara-marcador">piel clara, marcador</option><option value="realista-morena-lapicero">piel morena, lapicero</option><option value="realista-morena-marcador">piel morena, marcador</option><option value="realista-oscura-lapicero">piel oscura, lapicero</option><option value="realista-oscura-marcador">piel oscura, marcador</option><option value="realista-triguena-lapicero">piel trigueña, lapicero</option><option value="realista-triguena-marcador">piel trigueña, marcador</option></optgroup>
+              <optgroup label="Animada"><option value="animada-clara-marcador">piel clara</option><option value="animada-morena-marcador">piel morena</option><option value="animada-oscura-marcador">piel oscura</option><option value="animada-triguena-marcador">piel trigueña</option></optgroup>
+              <optgroup label="Patita de gatico"><option value="gatico-gris-marcador">Gatico gris</option><option value="gatico-naranja-marcador">Gatico naranja</option></optgroup>
+              <optgroup label="Patita de perrito"><option value="perrito-cafe-marcador">Perrito café</option><option value="perrito-manchas-marcador">Perrito con manchas</option></optgroup>
+              <optgroup label="De colores"><option value="color-amarillo-marcador">amarilla</option><option value="color-arcoiris-marcador">arcoíris</option><option value="color-azul-marcador">azul</option><option value="color-morado-marcador">morada</option><option value="color-rosado-marcador">rosada</option><option value="color-verde-marcador">verde</option></optgroup>
+            </select>
+            <img id="pe-mano-muestra" alt="" width="54" height="54" style="flex:none;object-fit:contain">
+          </div>
+          <div id="pe-mano-dibujada">
           <label class="form-label small mb-1">Con qué dibuja la mano (pizarra)</label>
           <select class="form-select form-select-sm mb-2" data-raiz="mano">
             <option value="marcador">Marcador</option><option value="lapicero">Lapicero</option><option value="boligrafo">Bolígrafo transparente</option>
@@ -115,7 +128,7 @@
             <select class="form-select form-select-sm" id="pe-piel" data-raiz="piel">
               <option value="clara">Clara</option><option value="triguena">Trigueña</option><option value="morena">Morena</option><option value="oscura">Oscura</option>
             </select>
-            <img id="pe-mano-muestra" alt="" width="54" height="54" style="flex:none">
+          </div>
           </div>
           <hr>
           <div class="small fw-semibold mb-1"><i class="fas fa-music me-1"></i>Música de fondo</div>

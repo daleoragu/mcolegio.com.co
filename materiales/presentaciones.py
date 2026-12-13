@@ -34,6 +34,31 @@ FONDOS_PAPEL = {'rayado': '#fffdf5', 'cuaderno': '#fffdf5', 'tablero': '#1f3a2e'
 PAPELES_OSCUROS = ('tablero', 'pizarra_negra', 'oscuro', 'plano')
 MANOS = ('marcador', 'lapicero', 'boligrafo', 'pluma', 'resaltador', 'tiza', 'pincel', 'crayon', 'lapiz', 'ninguna')
 PIELES = ('clara', 'triguena', 'morena', 'oscura')
+# Manos en imagen (static/materiales/presentaciones/manos/mano-<clave>.webp).
+MANOS_IMAGEN = (
+    'realista-clara-lapicero',
+    'realista-clara-marcador',
+    'realista-morena-lapicero',
+    'realista-morena-marcador',
+    'realista-oscura-lapicero',
+    'realista-oscura-marcador',
+    'realista-triguena-lapicero',
+    'realista-triguena-marcador',
+    'animada-clara-marcador',
+    'animada-morena-marcador',
+    'animada-oscura-marcador',
+    'animada-triguena-marcador',
+    'gatico-gris-marcador',
+    'gatico-naranja-marcador',
+    'perrito-cafe-marcador',
+    'perrito-manchas-marcador',
+    'color-amarillo-marcador',
+    'color-arcoiris-marcador',
+    'color-azul-marcador',
+    'color-morado-marcador',
+    'color-rosado-marcador',
+    'color-verde-marcador',
+)
 FUENTES = ('Nunito', 'Caveat', 'Patrick Hand', 'Fredoka', 'Bebas Neue', 'Merriweather', 'Kalam', 'Indie Flower',
            'Gloria Hallelujah', 'Shadows Into Light', 'Amatic SC', 'Permanent Marker', 'Dancing Script', 'Schoolbell')
 TIPOS = ('texto', 'imagen', 'icono', 'forma')
@@ -178,6 +203,7 @@ def limpiar(datos, estilo=None):
         },
         'mano': _opcion(datos.get('mano'), MANOS, 'marcador'),
         'piel': _opcion(datos.get('piel'), PIELES, 'clara'),
+        'mano_img': _opcion(datos.get('mano_img'), MANOS_IMAGEN, ''),
         'musica': {'audio': _entero(musica.get('audio')), 'volumen': _num(musica.get('volumen'), 0, 1, 0.3)},
         'escenas': escenas,
     }

@@ -651,13 +651,17 @@
 
     // --- Estilo (tema) ------------------------------------------------------------------------------------------
     function muestraMano() {
-        const img = $('#pe-mano-muestra'), sin = c.mano === 'ninguna';
-        if (img) { img.style.visibility = sin ? 'hidden' : 'visible'; if (!sin) img.src = MotorPresentacion.svgMano(c.mano || 'marcador', c.piel); }
+        const img = $('#pe-mano-muestra'), conImagen = !!c.mano_img, sin = !conImagen && c.mano === 'ninguna';
+        if (img) {
+            img.style.visibility = sin ? 'hidden' : 'visible';
+            if (!sin) img.src = conImagen ? MotorPresentacion.urlMano(c.mano_img) : MotorPresentacion.svgMano(c.mano || 'marcador', c.piel);
+        }
+        const dib = $('#pe-mano-dibujada'); if (dib) dib.style.display = conImagen ? 'none' : '';
         const piel = $('#pe-piel'); if (piel) piel.disabled = c.mano === 'lapiz' || sin;
     }
     function panelTema() {
         $$('[data-tema]').forEach(n => { n.value = c.tema[n.dataset.tema] || (n.type === 'color' ? '#ffffff' : ''); });
-        $$('[data-raiz]').forEach(n => { n.value = c[n.dataset.raiz]; });
+        $$('[data-raiz]').forEach(n => { n.value = c[n.dataset.raiz] || ''; });
         muestraMano();
         $$('.pe-si-color').forEach(n => { n.style.display = c.tema.papel === 'color' ? '' : 'none'; });
         const m = c.musica || {};

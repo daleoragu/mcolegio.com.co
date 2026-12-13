@@ -99,6 +99,11 @@
 
     function familia(nombre, defecto) { return FAMILIAS[nombre] || FAMILIAS[defecto] || FAMILIAS.Nunito; }
 
+    // Manos en imagen (512 × 512): dónde queda la punta de la herramienta en cada una.
+    const MANOS_IMAGEN = {'animada-clara-marcador': [61, 79], 'animada-morena-marcador': [66, 90], 'animada-oscura-marcador': [68, 95], 'animada-triguena-marcador': [57, 77], 'color-amarillo-marcador': [47, 93], 'color-arcoiris-marcador': [66, 115], 'color-azul-marcador': [62, 88], 'color-morado-marcador': [68, 121], 'color-rosado-marcador': [65, 85], 'color-verde-marcador': [55, 106], 'gatico-gris-marcador': [81, 86], 'gatico-naranja-marcador': [68, 73], 'perrito-cafe-marcador': [53, 51], 'perrito-manchas-marcador': [63, 52], 'realista-clara-lapicero': [76, 97], 'realista-clara-marcador': [76, 82], 'realista-morena-lapicero': [54, 85], 'realista-morena-marcador': [72, 91], 'realista-oscura-lapicero': [79, 123], 'realista-oscura-marcador': [52, 69], 'realista-triguena-lapicero': [87, 123], 'realista-triguena-marcador': [81, 90]};
+    const BASE = ((document.currentScript && document.currentScript.src) || '').replace(/[^/]*$/, '');
+    const urlMano = clave => BASE + 'manos/mano-' + clave + '.webp';
+
     // Mano que dibuja (dibujos propios). La punta de la herramienta está en (8, 8) de un cuadro de 300 × 300 y la
     // herramienta va en diagonal hacia la mano.
     const PIELES = {clara: ['#f3c9a8', '#b77b57'], triguena: ['#d9a066', '#8a5a2b'], morena: ['#a86b3c', '#5f3517'], oscura: ['#6b4226', '#2e1a0e']};
@@ -289,14 +294,19 @@
             });
         }
 
+        claveMano() {
+            if (this.c.mano_img && MANOS_IMAGEN[this.c.mano_img]) return 'img/' + this.c.mano_img;
+            return (this.c.mano || 'marcador') + '/' + (this.c.piel || 'clara');
+        }
+
         mano() {
-            const tipo = this.c.mano || 'marcador', clave = tipo + '/' + (this.c.piel || 'clara');
-            if (tipo === 'ninguna' || this.manos[clave]) return Promise.resolve();
+            const tipo = this.c.mano || 'marcador', clave = this.claveMano();
+            if ((tipo === 'ninguna' && !this.c.mano_img) || this.manos[clave]) return Promise.resolve();
             return new Promise(res => {
                 const img = new Image();
                 img.onload = () => { this.manos[clave] = img; res(); };
                 img.onerror = () => res();
-                img.src = svgMano(tipo, this.c.piel);
+                img.src = clave.startsWith('img/') ? urlMano(this.c.mano_img) : svgMano(tipo, this.c.piel);
             });
         }
 
@@ -548,7 +558,7 @@
             ctx.rotate((el.giro || 0) * Math.PI / 180);
             ctx.translate(-el.w / 2, -el.h / 2);
             ctx.globalAlpha *= (el.opacidad == null ? 1 : el.opacidad);
-            const conMano = op && op.mano !== false && p < 1 && this.c.mano !== 'ninguna';
+            const conMano = op && op.mano !== false && p < 1 && (this.c.mano !== 'ninguna' || !!this.c.mano_img);
             if (p >= 1 || efecto === 'ninguno') this.pintar(ctx, s, el, 1);
             else if (efecto === 'aparecer') { ctx.globalAlpha *= salir(p); this.pintar(ctx, s, el, 1); }
             else if (efecto === 'deslizar') { ctx.translate(0, (1 - salir(p)) * 90); ctx.globalAlpha *= salir(p); this.pintar(ctx, s, el, 1); }
@@ -594,13 +604,17 @@
         }
 
         dibujarMano(ctx, pos, w, h) {
-            const img = this.manos[(this.c.mano || 'marcador') + '/' + (this.c.piel || 'clara')];
+            const clave = this.claveMano(), img = this.manos[clave];
             if (!img) return;
-            const tam = h * 0.42;
             ctx.save();
             ctx.setTransform(1, 0, 0, 1, 0, 0);
-            const off = 8 / 300 * tam;
-            ctx.drawImage(img, pos.x - off, pos.y - off, tam, tam);
+            if (clave.startsWith('img/')) {
+                const tam = h * 0.5, [px, py] = MANOS_IMAGEN[this.c.mano_img];
+                ctx.drawImage(img, pos.x - px / 512 * tam, pos.y - py / 512 * tam, tam, tam);
+            } else {
+                const tam = h * 0.42, off = 8 / 300 * tam;
+                ctx.drawImage(img, pos.x - off, pos.y - off, tam, tam);
+            }
             ctx.restore();
         }
 
@@ -826,5 +840,7 @@
     MotorPresentacion.familia = familia;
     MotorPresentacion.partirLineas = partirLineas;
     MotorPresentacion.svgMano = svgMano;
+    MotorPresentacion.MANOS_IMAGEN = MANOS_IMAGEN;
+    MotorPresentacion.urlMano = urlMano;
     window.MotorPresentacion = MotorPresentacion;
 })();

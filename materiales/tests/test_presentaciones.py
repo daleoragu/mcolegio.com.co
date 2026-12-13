@@ -67,6 +67,13 @@ class Limpiar(SimpleTestCase):
         self.assertEqual((ic['pintado'], ic['entrada']['efecto']), ('acuarela', 'revelar'))
         self.assertEqual((t['fuente'], t['entrada']['efecto']), ('Dancing Script', 'maquina'))
         self.assertEqual(P.limpiar({'piel': 'verde'})['piel'], 'clara')
+        self.assertEqual(P.limpiar({'mano_img': 'gatico-naranja-marcador'})['mano_img'], 'gatico-naranja-marcador')
+        self.assertEqual(P.limpiar({'mano_img': '../../etc/passwd'})['mano_img'], '')
+        import os
+        from django.conf import settings
+        carpeta = os.path.join(settings.BASE_DIR, 'materiales', 'static', 'materiales', 'presentaciones', 'manos')
+        for clave in P.MANOS_IMAGEN:           # cada mano del menú tiene su imagen
+            self.assertTrue(os.path.exists(os.path.join(carpeta, f'mano-{clave}.webp')), clave)
         solo = P.limpiar({'escenas': [{'elementos': [dict(base, entrada={'efecto': 'trazo'})]}]})
         self.assertEqual(solo['escenas'][0]['elementos'][0]['entrada']['efecto'], 'trazo')
         # Cada papel oscuro tiene su fondo para PowerPoint
