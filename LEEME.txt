@@ -1,30 +1,19 @@
-MEJORAS MCOLEGIO 0160 — Editor de presentaciones
-================================================
+MEJORA URGENTE 0161 — Error 500 en el panel (enlace del ajedrez)
+================================================================
 
-Copie el contenido de «mejoras-mcolegio» sobre la raíz del proyecto. No hay
-migraciones nuevas ni cambios en config/settings.py o config/urls.py.
-Después:  python manage.py collectstatic --noinput   y reinicie el servidor.
-(Si el navegador muestra lo anterior, recargue con Ctrl+F5.)
+Causa: el menú superior (desde el zip 0158) trae el enlace «Entrenador de
+ajedrez». Si en el servidor no se agregó la app 'ajedrez' en config/settings.py
+y config/urls.py, ese enlace no existe y toda página con el menú da Error 500.
 
-Qué trae
---------
-1. Pantalla completa al abrir: el editor ocupa toda la ventana y con el primer
-   clic pasa a pantalla completa. Al ver la presentación, igual con el primer
-   toque o tecla. (Los navegadores no permiten hacerlo sin un toque.)
-2. La mano escribe siguiendo el trazo de cada letra: empieza arriba a la
-   izquierda, baja por los palos, recorre las curvas y viaja levantada entre
-   letra y letra, con un ritmo más natural.
-3. Barras de desplazamiento en el escenario (pantalla infinita y con lupa);
-   también se recorre con la rueda o arrastrando el fondo (o con la barra
-   espaciadora presionada).
-4. Lupa: botones − / % / +, Ctrl + rueda, Ctrl + / Ctrl − / Ctrl 0, y «ver todo»
-   en la pantalla infinita (se ven las escenas vecinas y el marco de la escena).
-5. Doble clic en un elemento del escenario, en su barra o nombre de la línea de
-   tiempo, o en la lista «Orden en que aparecen»: ventana de edición rápida con
-   cómo aparece (escribir, pintar, colocar con la mano, aparecer...), letra,
-   tamaño, color, duración, espera, tamaño exacto, giro, voltear y transición.
-   Tiradores en las 4 esquinas (estiran parejo) y en los 4 lados (estiran hacia
-   ese lado); con Alt se estira desde el centro. Voltear horizontal y vertical
-   (también sale volteado en el PowerPoint).
+Arreglo inmediato: copie estos 2 archivos sobre el proyecto y reinicie:
+    notas/templates/notas/includes/_topbar.html
+    aula/templates/aula/inicio.html
+Con esto el menú simplemente no muestra el ajedrez mientras no esté configurado.
 
-Pruebas:  python manage.py test materiales.tests.test_presentaciones
+Para tener el ajedrez (opcional, cuando pueda):
+1. config/settings.py, en INSTALLED_APPS, después de 'aula':     'ajedrez',
+2. config/urls.py, después de la línea de 'materiales/':
+       path('ajedrez/', include('ajedrez.urls', namespace='ajedrez')),
+3. python manage.py migrate ajedrez
+4. python manage.py collectstatic --noinput
+5. Reinicie la aplicación.
