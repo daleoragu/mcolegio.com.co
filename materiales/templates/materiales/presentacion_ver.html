@@ -1,0 +1,355 @@
+{% load static %}<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{ p.titulo }}</title>
+<link rel="stylesheet" href="{% static 'materiales/presentaciones/fuentes.css' %}">
+<style>
+  :root{--acento:#7c3aed}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0b0b10;color:#f8fafc;font-family:Nunito,system-ui,sans-serif;overflow:hidden}
+  #escena{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #lienzo{display:block;max-width:100vw;max-height:100vh;aspect-ratio:16/9;width:min(100vw,177.78vh);height:auto;background:#fff;cursor:pointer}
+  .barra{position:fixed;left:0;right:0;bottom:0;padding:10px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.78));display:flex;align-items:center;gap:8px;transition:opacity .3s}
+  body.quieto .barra,body.quieto .arriba{opacity:0;pointer-events:none}
+  body.quieto{cursor:none}
+  .barra button,.arriba a,.arriba button{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:10px;height:38px;min-width:38px;padding:0 10px;font:inherit;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+  .barra button:hover,.arriba a:hover,.arriba button:hover{background:rgba(255,255,255,.25)}
+  .barra svg,.arriba svg{width:18px;height:18px;fill:currentColor}
+  #avance{flex:1;position:relative;height:22px;cursor:pointer;display:flex;align-items:center}
+  #avance .riel{position:absolute;left:0;right:0;height:5px;border-radius:3px;background:rgba(255,255,255,.25)}
+  #avance .lleno{position:absolute;left:0;height:5px;border-radius:3px;background:var(--acento)}
+  #avance .marca{position:absolute;width:2px;height:9px;background:rgba(255,255,255,.6);top:6.5px}
+  #contador{font-variant-numeric:tabular-nums;font-size:.85rem;min-width:52px;text-align:center}
+  .arriba{position:fixed;top:10px;left:12px;right:12px;display:flex;gap:8px;align-items:center;transition:opacity .3s}
+  .arriba .titulo{font-weight:700;text-shadow:0 1px 3px #000;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+  #portada{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.35)}
+  #portada button{width:96px;height:96px;border-radius:50%;border:0;background:var(--acento);color:#fff;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  #portada button svg{width:42px;height:42px;fill:#fff;margin-left:6px}
+  #portada .ayuda{font-size:.9rem;text-shadow:0 1px 3px #000;text-align:center;padding:0 16px}
+  .modo.activo{background:var(--acento)!important}
+  #espera{position:fixed;right:18px;bottom:66px;font-size:.8rem;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:8px;display:none}
+  /* Grabar video */
+  #grabar{position:fixed;inset:0;background:rgba(10,10,16,.9);display:none;align-items:center;justify-content:center;padding:16px}
+  #grabar.abierto{display:flex}
+  #grabar .caja{background:#fff;color:#1f2937;border-radius:16px;max-width:460px;width:100%;padding:22px}
+  #grabar h2{margin:0 0 6px;font-size:1.25rem}
+  #grabar p{margin:.4rem 0;font-size:.92rem;color:#475569}
+  #grabar select,#grabar .btn{font:inherit;border-radius:10px;padding:8px 12px;border:1px solid #cbd5e1}
+  #grabar .btn{background:var(--acento);color:#fff;border:0;cursor:pointer;font-weight:700}
+  #grabar .btn.sec{background:#e2e8f0;color:#1f2937}
+  #grabar .fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  #grabar .medidor{height:10px;background:#e2e8f0;border-radius:6px;overflow:hidden;margin-top:12px;display:none}
+  #grabar .medidor div{height:100%;width:0;background:var(--acento)}
+  #grabar .vista{width:100%;border-radius:10px;margin-top:10px;display:none;background:#000;aspect-ratio:16/9}
+  @media (max-width:560px){.barra .ocultable{display:none}}
+</style>
+</head>
+<body>
+<div id="escena"><canvas id="lienzo" width="1600" height="900" aria-label="{{ p.titulo }}"></canvas></div>
+
+<div class="arriba">
+  {% if volver %}<a href="{{ volver }}" title="Volver al editor"><svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg><span class="ocultable">Editor</span></a>{% endif %}
+  <span class="titulo">{{ p.titulo }}</span>
+  {% if es_docente %}<button type="button" id="abrir-grabar" title="Descargar como video"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg>Video</button>{% endif %}
+</div>
+
+<div id="portada">
+  <button type="button" id="empezar" aria-label="Empezar"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button>
+  <div class="ayuda">Toque la pantalla o use las flechas del teclado para avanzar.</div>
+</div>
+<div id="espera">Toque o presione → para seguir</div>
+
+<div class="barra">
+  <button type="button" id="ant" title="Anterior (←)"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+  <button type="button" id="play" title="Reproducir o pausar (espacio)"><svg viewBox="0 0 24 24"><path id="icono-play" d="M7 4v16l13-8z"/></svg></button>
+  <button type="button" id="sig" title="Siguiente (→)"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
+  <div id="avance"><div class="riel"></div><div class="lleno"></div></div>
+  <span id="contador">1 / 1</span>
+  <button type="button" class="modo ocultable" id="modo" title="Avanzar solo o con un toque">Con toque</button>
+  <button type="button" id="sonido" title="Sonido"><svg viewBox="0 0 24 24"><path id="icono-sonido" d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+  <button type="button" id="completa" title="Pantalla completa (F)"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7zm-2-4h2V7h3V5H5zm12 7h-3v2h5v-5h-2zM14 5v2h3v3h2V5z"/></svg></button>
+</div>
+
+{% if es_docente %}
+<div id="grabar" role="dialog" aria-modal="true" aria-labelledby="grabar-titulo">
+  <div class="caja">
+    <h2 id="grabar-titulo">Descargar como video</h2>
+    <p>La presentación se reproduce de principio a fin mientras se graba, con las voces y la música. Dura <b id="g-dura"></b>.</p>
+    <p>No cambie de pestaña ni minimice la ventana mientras graba.</p>
+    <div class="fila">
+      <label for="g-calidad">Calidad</label>
+      <select id="g-calidad"><option value="1280">HD (1280 × 720)</option><option value="1920">Full HD (1920 × 1080)</option><option value="854">Liviano (854 × 480)</option></select>
+    </div>
+    <div class="medidor"><div></div></div>
+    <p id="g-estado"></p>
+    <video class="vista" id="g-vista" controls playsinline></video>
+    <div class="fila">
+      <button type="button" class="btn" id="g-empezar">Grabar</button>
+      <a class="btn" id="g-bajar" style="display:none;text-decoration:none">Descargar</a>
+      <button type="button" class="btn sec" id="g-cerrar">Cerrar</button>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+{{ motor|json_script:"datos" }}
+<script src="{% static 'materiales/presentaciones/iconos.js' %}"></script>
+<script src="{% static 'materiales/presentaciones/motor.js' %}"></script>
+<script>
+(function () {
+  'use strict';
+  const datos = JSON.parse(document.getElementById('datos').textContent);
+  const base = datos.base, c = datos.contenido;
+  const canvas = document.getElementById('lienzo');
+  const motor = new MotorPresentacion(canvas, c, {urlImagen: id => base + 'img/' + id + '/', duracionAudio: datos.audios || {}});
+  const $ = id => document.getElementById(id);
+  const parametros = new URLSearchParams(location.search);
+
+  let t = 0, andando = false, ultimo = 0, conToque = c.estilo !== 'pizarra', silencio = false, grabando = false;
+  try { const m = localStorage.getItem('pe-modo'); if (m) conToque = m === 'toque'; } catch (e) {}
+
+  // --- Tamaño nítido del canvas ---------------------------------------------------------------------------
+  function medir() {
+    if (grabando) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.min(innerWidth, innerHeight * 16 / 9);
+    canvas.width = Math.round(Math.min(1920 * dpr, w * dpr)); canvas.height = Math.round(canvas.width * 9 / 16);
+    pintar();
+  }
+  addEventListener('resize', medir);
+
+  // --- Sonido: una voz por escena y la música de fondo -----------------------------------------------------
+  const voces = {};
+  c.escenas.forEach(s => { if (s.voz && !voces[s.voz]) { const a = new Audio(base + 'audio/' + s.voz + '/'); a.preload = 'auto'; voces[s.voz] = a; } });
+  const musica = c.musica && c.musica.audio ? new Audio(base + 'audio/' + c.musica.audio + '/') : null;
+  if (musica) { musica.loop = true; musica.volume = c.musica.volumen == null ? 0.3 : c.musica.volumen; }
+  const todos = () => Object.values(voces).concat(musica ? [musica] : []);
+
+  function sonar() {
+    const k = motor.pasoEn(t), paso = motor.pasos[k];
+    let actual = null, pos = 0;
+    if (paso && paso.tipo === 'escena') {
+      const s = c.escenas[paso.i];
+      if (s.voz && voces[s.voz]) { actual = voces[s.voz]; pos = t - paso.anim; }
+    }
+    Object.values(voces).forEach(a => {
+      const dur = isFinite(a.duration) ? a.duration : 1e9;
+      if (a === actual && andando && pos >= 0 && pos < dur) {
+        if (Math.abs(a.currentTime - pos) > 0.35) a.currentTime = pos;
+        if (a.paused) a.play().catch(() => {});
+      } else if (!a.paused) a.pause();
+    });
+    if (musica) {
+      if (andando && !musica.ended) { if (musica.paused) musica.play().catch(() => {}); }
+      else if (!musica.paused) musica.pause();
+    }
+  }
+
+  // --- Avance -------------------------------------------------------------------------------------------
+  // Con «toque», cada escena se queda quieta al terminar de animarse (y de hablar) hasta que se toque.
+  function topeDe(paso) {
+    if (!paso || paso.tipo !== 'escena') return paso ? paso.fin : 0;
+    const s = c.escenas[paso.i], voz = s.voz ? (datos.audios[s.voz] || 0) : 0;
+    return Math.min(paso.fin, Math.max(paso.finAnim, paso.anim + voz) + 0.15);
+  }
+  function tope() {
+    if (!conToque || grabando) return Infinity;
+    const k = motor.pasoEn(t), paso = motor.pasos[k];
+    if (!paso || paso.tipo !== 'escena') return Infinity;
+    const tp = topeDe(paso);
+    return t <= tp + 1e-6 ? tp : Infinity;
+  }
+  let detenidoEn = null;
+
+  function cuadro(ahora) {
+    if (!andando) return;
+    const dt = Math.min(0.1, (ahora - ultimo) / 1000); ultimo = ahora;
+    const tp = tope();
+    if (detenidoEn === null) {
+      t += dt;
+      if (t >= tp) { t = tp; detenidoEn = tp; }
+    }
+    if (t >= motor.duracion) { t = motor.duracion; pausar(); terminado(); }
+    $('espera').style.display = detenidoEn !== null && !grabando ? 'block' : 'none';
+    pintar(); sonar();
+    if (andando) requestAnimationFrame(cuadro);
+  }
+  function reproducir() {
+    if (t >= motor.duracion - 0.01) { t = 0; detenidoEn = null; }
+    andando = true; ultimo = performance.now();
+    $('portada').style.display = 'none';
+    $('icono-play').setAttribute('d', 'M6 5h4v14H6zm8 0h4v14h-4z');
+    requestAnimationFrame(cuadro);
+  }
+  function pausar() {
+    andando = false;
+    $('icono-play').setAttribute('d', 'M7 4v16l13-8z');
+    todos().forEach(a => a.pause());
+  }
+  function terminado() { if (!grabando) quieto(false); }
+
+  function siguiente() {
+    $('portada').style.display = 'none';
+    const k = motor.pasoEn(t), paso = motor.pasos[k];
+    if (paso && paso.tipo === 'escena' && t < topeDe(paso) - 0.05) t = topeDe(paso);        // terminar de animar
+    else if (k + 1 < motor.pasos.length) t = motor.pasos[k + 1].ini + 0.001;               // la siguiente
+    else t = motor.duracion;
+    detenidoEn = null;
+    if (!andando) reproducir(); else { pintar(); sonar(); }
+  }
+  function anterior() {
+    const i = motor.escenaEn(t), k = motor.pasoEn(t), paso = motor.pasos[k];
+    const enLaMisma = paso && paso.tipo === 'escena' && t > paso.anim + 0.6;
+    const destino = enLaMisma ? i : i - 1;
+    if (destino < 0) { t = 0; }
+    else { const p2 = motor.pasos.find(q => q.tipo === 'escena' && q.i === destino); t = topeDe(p2); }
+    detenidoEn = conToque ? t : null;
+    pintar(); sonar();
+  }
+
+  function pintar() {
+    motor.dibujar(t, canvas.getContext('2d'), canvas.width, canvas.height);
+    const n = c.escenas.length, i = motor.escenaEn(t);
+    $('contador').textContent = `${Math.min(n, i + 1)} / ${n}`;
+    document.querySelector('#avance .lleno').style.width = (100 * t / Math.max(0.01, motor.duracion)) + '%';
+  }
+
+  // Marcas de las escenas en la barra de avance.
+  function marcas() {
+    const av = $('avance');
+    av.querySelectorAll('.marca').forEach(m => m.remove());
+    motor.pasos.forEach(p => { if (p.tipo === 'escena' && p.ini > 0) { const m = document.createElement('div'); m.className = 'marca'; m.style.left = (100 * p.ini / motor.duracion) + '%'; av.appendChild(m); } });
+  }
+  $('avance').addEventListener('pointerdown', ev => {
+    const r = $('avance').getBoundingClientRect();
+    t = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * motor.duracion;
+    detenidoEn = null; $('portada').style.display = 'none';
+    pintar(); sonar();
+  });
+
+  // --- Controles ----------------------------------------------------------------------------------------
+  function ponerModo() { $('modo').textContent = conToque ? 'Con toque' : 'Avanza solo'; $('modo').classList.toggle('activo', !conToque); }
+  $('modo').addEventListener('click', () => {
+    conToque = !conToque; detenidoEn = null; ponerModo();
+    try { localStorage.setItem('pe-modo', conToque ? 'toque' : 'solo'); } catch (e) {}
+  });
+  ponerModo();
+  $('play').addEventListener('click', () => andando ? pausar() : reproducir());
+  $('empezar').addEventListener('click', () => reproducir());
+  $('sig').addEventListener('click', siguiente);
+  $('ant').addEventListener('click', anterior);
+  canvas.addEventListener('click', () => { if (!andando && t === 0) reproducir(); else siguiente(); });
+  $('sonido').addEventListener('click', () => {
+    silencio = !silencio; todos().forEach(a => { a.muted = silencio; });
+    $('icono-sonido').setAttribute('d', silencio ? 'M3 9v6h4l5 5V4L7 9zm16.6 3 2.1-2.1-1.4-1.4-2.1 2.1-2.1-2.1-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4z' : 'M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z');
+  });
+  function completa() {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+  }
+  $('completa').addEventListener('click', completa);
+  document.addEventListener('keydown', ev => {
+    if (grabando || ev.target.closest('select,input')) return;
+    if (['ArrowRight', 'PageDown', 'Enter'].includes(ev.key) || ev.key === ' ' && conToque) { ev.preventDefault(); siguiente(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(ev.key)) { ev.preventDefault(); anterior(); }
+    else if (ev.key === ' ' || ev.key.toLowerCase() === 'k') { ev.preventDefault(); andando ? pausar() : reproducir(); }
+    else if (ev.key.toLowerCase() === 'f') completa();
+    else if (ev.key === 'Home') { t = 0; detenidoEn = null; pintar(); sonar(); }
+  });
+
+  // La barra se esconde sola.
+  let tQuieto = null;
+  function quieto(si) { document.body.classList.toggle('quieto', !!si); }
+  addEventListener('pointermove', () => { quieto(false); clearTimeout(tQuieto); tQuieto = setTimeout(() => { if (andando) quieto(true); }, 2500); });
+
+  // --- Grabar video (solo el docente) -------------------------------------------------------------------
+  {% if es_docente %}
+  const g = {caja: $('grabar')};
+  const reloj = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+  function abrirGrabar() { pausar(); $('g-dura').textContent = reloj(motor.duracion); g.caja.classList.add('abierto'); }
+  $('abrir-grabar').addEventListener('click', abrirGrabar);
+  $('g-cerrar').addEventListener('click', () => { if (g.rec && g.rec.state === 'recording') { g.cancelado = true; g.rec.stop(); } g.caja.classList.remove('abierto'); });
+
+  function tipoVideo() {
+    const opciones = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,opus', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+    return opciones.find(x => window.MediaRecorder && MediaRecorder.isTypeSupported(x)) || '';
+  }
+  $('g-empezar').addEventListener('click', async () => {
+    if (!window.MediaRecorder || !canvas.captureStream) { $('g-estado').textContent = 'Este navegador no puede grabar video. Use Chrome, Edge o Firefox en un computador.'; return; }
+    const ancho = +$('g-calidad').value, alto = Math.round(ancho * 9 / 16 / 2) * 2;
+    const tipo = tipoVideo();
+    $('g-empezar').disabled = true; $('g-bajar').style.display = 'none'; $('g-vista').style.display = 'none';
+    $('g-estado').textContent = 'Preparando…';
+    await motor.cargar();
+    // Lienzo aparte para grabar con el tamaño exacto.
+    const cv = document.createElement('canvas'); cv.width = ancho; cv.height = alto;
+    const ctx = cv.getContext('2d');
+    const flujo = cv.captureStream(30);
+    // Mezcla de audio: voces y música van al video (y se siguen oyendo).
+    let actx = null;
+    if (todos().length) {
+      actx = g.actx || new (window.AudioContext || window.webkitAudioContext)();
+      g.actx = actx;
+      g.destino = g.destino || actx.createMediaStreamDestination();
+      g.fuentes = g.fuentes || new Map();
+      todos().forEach(a => {
+        if (!g.fuentes.has(a)) { const f = actx.createMediaElementSource(a); f.connect(g.destino); f.connect(actx.destination); g.fuentes.set(a, f); }
+      });
+      await actx.resume();
+      g.destino.stream.getAudioTracks().forEach(tr => flujo.addTrack(tr));
+    }
+    const partes = [];
+    g.rec = new MediaRecorder(flujo, Object.assign({videoBitsPerSecond: ancho >= 1920 ? 8e6 : ancho >= 1280 ? 5e6 : 2.5e6}, tipo ? {mimeType: tipo} : {}));
+    g.rec.ondataavailable = e => { if (e.data.size) partes.push(e.data); };
+    g.cancelado = false;
+    const medidor = g.caja.querySelector('.medidor'), barra = medidor.firstElementChild;
+    medidor.style.display = 'block';
+    g.rec.onstop = () => {
+      grabando = false; andando = false; todos().forEach(a => a.pause());
+      $('g-empezar').disabled = false; medidor.style.display = 'none';
+      if (g.cancelado) { $('g-estado').textContent = 'Grabación cancelada.'; return; }
+      const mime = (g.rec.mimeType || tipo || 'video/webm').split(';')[0];
+      const blob = new Blob(partes, {type: mime}), url = URL.createObjectURL(blob);
+      const ext = mime.includes('mp4') ? 'mp4' : 'webm';
+      const nombre = (document.title.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'presentacion') + '.' + ext;
+      $('g-bajar').href = url; $('g-bajar').download = nombre; $('g-bajar').style.display = '';
+      $('g-vista').src = url; $('g-vista').style.display = 'block';
+      $('g-estado').textContent = ext === 'mp4' ? `Listo: ${nombre} (${(blob.size / 1048576).toFixed(1)} MB).`
+        : `Listo: ${nombre} (${(blob.size / 1048576).toFixed(1)} MB). Este navegador graba en formato WebM; YouTube, Drive y WhatsApp Web lo abren. Para MP4 use Chrome o Edge actualizados.`;
+    };
+    // Reproduce de principio a fin al ritmo real.
+    grabando = true; t = 0; detenidoEn = null; andando = true;
+    g.rec.start(1000);
+    const t0 = performance.now();
+    const paso = ahora => {
+      if (!grabando) return;
+      t = Math.min(motor.duracion, (ahora - t0) / 1000);
+      motor.dibujar(t, ctx, ancho, alto);
+      sonar();
+      barra.style.width = (100 * t / motor.duracion) + '%';
+      $('g-estado').textContent = `Grabando… ${reloj(t)} de ${reloj(motor.duracion)}`;
+      if (t >= motor.duracion) { setTimeout(() => g.rec.state === 'recording' && g.rec.stop(), 400); return; }
+      requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (grabando && document.hidden) { g.cancelado = true; g.rec.stop(); setTimeout(() => { $('g-estado').textContent = 'La grabación se detuvo porque la ventana quedó oculta. Vuelva a intentarlo sin cambiar de pestaña.'; }, 50); }
+  });
+  {% endif %}
+
+  // --- Arranque -----------------------------------------------------------------------------------------
+  medir();
+  motor.dibujarEscena(0, canvas.getContext('2d'), canvas.width, canvas.height);
+  motor.cargar().then(() => {
+    marcas();
+    if (!andando) motor.dibujarEscena(0, canvas.getContext('2d'), canvas.width, canvas.height);
+    {% if es_docente %}if (parametros.get('video') === '1') abrirGrabar();{% endif %}
+  });
+})();
+</script>
+</body>
+</html>

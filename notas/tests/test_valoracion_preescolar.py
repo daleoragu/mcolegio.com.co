@@ -12,7 +12,7 @@ from notas.views.preescolar_views import valor_de_nivel
 from .base import ColegioDePrueba
 
 
-class ValoracionPreescolar(ColegioDePrueba):
+class MontajePreescolar(ColegioDePrueba):
 
     @classmethod
     def setUpTestData(cls):
@@ -31,6 +31,9 @@ class ValoracionPreescolar(ColegioDePrueba):
 
     def url(self):
         return reverse('notas:valoracion_preescolar') + f'?asignacion_id={self.asig_pre.id}&periodo_id={self.p1.id}'
+
+
+class ValoracionPreescolar(MontajePreescolar):
 
     def test_valor_dentro_del_rango_de_cada_desempeno(self):
         self.assertEqual(valor_de_nivel(self.a, 'SUPERIOR'), Decimal('4.8'))
@@ -111,3 +114,81 @@ class ValoracionPreescolar(ColegioDePrueba):
         r = self.cliente(self.u_docente).get(reverse('notas:ingresar_notas_periodo') +
                                              f'?asignacion_id={self.asig_pre.id}&periodo_id={self.p1.id}')
         self.assertContains(r, 'Ir a la valoración de preescolar')
+
+
+class PreescolarEnLaPlanilla(MontajePreescolar):
+    """Las notas de la planilla normal (en línea o Excel) se ven como salen en el boletín de preescolar."""
+
+    def test_en_boletin_sigue_el_diseno(self):
+        from notas.boletin.dimensiones import diseno, en_boletin
+        dz = diseno(self.a)
+        self.assertEqual(en_boletin('BÁSICO', dz), '😐 Básico')
+        self.assertEqual(en_boletin('SUPERIOR', {**dz, 'letra': True}), 'S · Superior')
+        self.assertEqual(en_boletin('Alto', {**dz, 'carita': False, 'letra': False}), 'Alto')
+        self.assertEqual(en_boletin('Excelente', dz), 'Excelente')    # nombre propio del colegio: tal cual
+
+    def test_planilla_en_linea_trae_el_desempeno_del_boletin(self):
+        url = reverse('notas:ingresar_notas_periodo') + f'?asignacion_id={self.asig_pre.id}&periodo_id={self.p1.id}'
+        r = self.cliente(self.u_docente).get(url)
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, 'id="pre-boletin-json"')
+        self.assertContains(r, 'id="pre-caritas"')
+        self.assertContains(r, 'el sistema las convierte solo al desempeño del boletín')
+        self.assertTrue(r.context['pre_boletin']['carita'])
+        self.assertIn({'v': 'SUPERIOR', 'txt': 'Superior'}, r.context['pre_boletin']['niveles'].values())
+
+    def test_planilla_de_otro_nivel_no_lo_trae(self):
+        url = reverse('notas:ingresar_notas_periodo') + f'?asignacion_id={self.asig.id}&periodo_id={self.p1.id}'
+        r = self.cliente(self.u_docente).get(url)
+        self.assertEqual(r.status_code, 200)
+        self.assertNotContains(r, 'id="pre-boletin-json"')
+
+    def test_excel_de_preescolar_muestra_en_el_boletin(self):
+        import io
+        import openpyxl
+        from notas.planillas.excel import generar_libro
+        libro = openpyxl.load_workbook(io.BytesIO(generar_libro(self.a, self.p1, [self.asig, self.asig_pre])))
+        esc = libro['Escala']
+        self.assertEqual(esc['D1'].value, 'En el boletín')
+        self.assertIn('😄 Superior', [c.value for c in esc['D']])
+        normal, pre = [h for h in libro.worksheets if h.sheet_state == 'visible'][:2]
+
+        def encabezados(h):
+            return {c.value: c.column for c in h[3] if c.value}
+        self.assertIn('Desempeño', encabezados(normal))
+        self.assertNotIn('En el boletín', encabezados(normal))
+        col = encabezados(pre)['En el boletín']
+        formula = pre.cell(pre.max_row, col).value
+        formulas = [pre.cell(f, col).value for f in range(5, pre.max_row + 1)]
+        self.assertTrue(any(isinstance(v, str) and '!$D$2:$D$' in v for v in formulas), formula)
+        self.assertTrue(all('!$D$' not in str(normal.cell(f, encabezados(normal)['Desempeño']).value)
+                            for f in range(5, normal.max_row + 1)))
+
+
+class FallasYNotaEnLaValoracion(MontajePreescolar):
+
+    def test_boton_para_traer_las_fallas_de_asistencia(self):
+        r = self.cliente(self.u_docente).get(self.url())
+        self.assertContains(r, 'class="btn btn-outline-secondary vp-sync"', count=2)
+        self.assertContains(r, 'id="vp-sync-todas"')
+        self.assertContains(r, reverse('notas:get_inasistencias_auto'))
+
+    def test_nota_en_la_vista_previa_solo_con_nota_y_puesto(self):
+        r = self.cliente(self.u_docente).get(self.url())
+        self.assertNotContains(r, 'class="vp-nota"')
+        self.assertEqual(r.context['valores']['SUPERIOR'], '4,8')
+        self.a.diseno_preescolar = {'puesto': True}
+        self.a.save()
+        r = self.cliente(self.u_docente).get(self.url())
+        self.assertContains(r, 'class="vp-nota"')
+        self.assertContains(r, '<th>NOTA</th>')
+
+    def test_diseno_guarda_nota_y_puesto(self):
+        r = self.cliente(self.rectora).get(reverse('notas:diseno_preescolar'))
+        self.assertContains(r, 'name="puesto"')
+        r = self.cliente(self.rectora).post(reverse('notas:diseno_preescolar'), {'puesto': 'on', 'fallas': 'on'})
+        self.assertIn(r.status_code, (200, 302))
+        self.a.refresh_from_db()
+        self.assertTrue(self.a.diseno_preescolar['puesto'])
+        r = self.cliente(self.rectora).post(reverse('notas:diseno_preescolar'), {'puesto': 'on', 'accion': 'muestra'})
+        self.assertEqual(r['Content-Type'], 'application/pdf')

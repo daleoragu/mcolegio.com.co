@@ -167,9 +167,34 @@ OPCIONES_POR_FILA = [(1, 'Una dimensión por fila'), (2, 'Dos dimensiones por fi
 TAMANO_IMAGEN = {'NORMAL': (26, 88), 'GRANDE': (32, 120), 'PEQUENA': (18, 55), 'NINGUNA': (0, 0)}
 LETRAS = {'SUPERIOR': 'S', 'ALTO': 'A', 'BASICO': 'Bs', 'BAJO': 'Bj'}
 
+CARITA_EMOJI = {'SUPERIOR': '😄', 'ALTO': '🙂', 'BASICO': '😐', 'BAJO': '🙁'}
+
+
+def nivel_carita(nombre):
+    """'BÁSICO', 'Básico'… → 'BASICO' (la clave de la carita), o '' si no es uno de los cuatro niveles."""
+    llano = _llano(nombre).upper()
+    return llano if llano in NOMBRES else ''
+
+
+def en_boletin(nombre, dz):
+    """Cómo sale en el boletín de preescolar el desempeño `nombre` con el diseño `dz` (texto plano).
+
+    Lo usan la planilla en línea y el Excel para que el docente vea la carita/letra al poner la nota.
+    """
+    v = nivel_carita(nombre)
+    txt = NOMBRES.get(v) or (nombre or '').capitalize()
+    if dz.get('letra'):
+        return f"{LETRAS.get(v) or (nombre or '')[:2].capitalize()} · {txt}"
+    if dz.get('carita') and v:
+        return f'{CARITA_EMOJI[v]} {txt}'
+    return txt
+
+
 DISENO_DEFECTO = {
     'docente': True, 'fallas': True, 'horas': True, 'desempeno': 'CARITA_TEXTO', 'imagen': 'NORMAL',
     'indicadores': 'COLEGIO', 'por_fila': 1, 'color': '', 'leyenda': True, 'titulo': '', 'etiqueta': 'DIMENSION',
+    # Nota y puesto: para colegios que califican preescolar con números (planilla o Excel).
+    'puesto': False,
 }
 
 
@@ -184,7 +209,7 @@ def limpiar_diseno(datos):
     """Solo claves y valores conocidos; lo demás toma el valor por defecto."""
     d = dict(DISENO_DEFECTO)
     datos = datos if isinstance(datos, dict) else {}
-    for clave in ('docente', 'fallas', 'horas', 'leyenda'):
+    for clave in ('docente', 'fallas', 'horas', 'leyenda', 'puesto'):
         if clave in datos:
             d[clave] = bool(datos[clave])
     for clave, opciones in (('desempeno', OPCIONES_DESEMPENO), ('imagen', OPCIONES_IMAGEN),
@@ -214,8 +239,8 @@ def diseno(colegio):
     d['redactar'] = (d['indicadores'] == 'REDACTADOS' or
                      (d['indicadores'] == 'COLEGIO' and getattr(colegio, 'formatear_logros_automatico', False)))
     n_desemp = int(d['texto']) + int(d['carita'])
-    d['n_columnas'] = 1 + int(d['docente']) + int(d['fallas']) + int(d['horas']) + n_desemp
-    d['n_columnas_comp'] = 1 + int(d['docente']) + n_desemp
+    d['n_columnas'] = 1 + int(d['docente']) + int(d['fallas']) + int(d['horas']) + int(d['puesto']) + n_desemp
+    d['n_columnas_comp'] = 1 + int(d['docente']) + int(d['puesto']) + n_desemp
     d['colspan_texto'] = d['n_columnas'] - 1 if d['con_imagen'] else d['n_columnas']
     d['colspan_texto_comp'] = d['n_columnas_comp'] - 1 if d['con_imagen'] else d['n_columnas_comp']
     d['n_desempeno'] = n_desemp

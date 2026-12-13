@@ -1,6 +1,7 @@
 from django.urls import path
 
 from . import views, views_banco, views_biblioteca as vb, views_equipo as ve, views_ia as vi, views_juegos as vjg
+from . import views_presentaciones as vp
 
 app_name = 'materiales'
 
@@ -19,6 +20,24 @@ urlpatterns = [
     path('juegos/ejemplo/<str:tipo>/', vjg.juego_ejemplo, name='juego_ejemplo'),
     path('juegos/ejemplo/<str:tipo>/<str:banco>/', vjg.juego_ejemplo, name='juego_ejemplo_banco'),
     path('juegos/logica/<slug:juego>/', vjg.logica_probar, name='logica_probar'),
+    # Mis presentaciones: diapositivas, pizarra animada y lienzo con zoom
+    path('presentaciones/', vp.lista, name='presentaciones'),
+    path('presentaciones/crear/', vp.crear, name='presentacion_crear'),
+    path('presentaciones/audio/', vp.audio_subir, name='presentacion_audio_subir'),
+    path('presentaciones/<int:pk>/', vp.editor, name='presentacion_editor'),
+    path('presentaciones/<int:pk>/guardar/', vp.guardar, name='presentacion_guardar'),
+    path('presentaciones/<int:pk>/presentar/', vp.presentar, name='presentacion_presentar'),
+    path('presentaciones/<int:pk>/duplicar/', vp.duplicar, name='presentacion_duplicar'),
+    path('presentaciones/<int:pk>/eliminar/', vp.eliminar, name='presentacion_eliminar'),
+    path('presentaciones/<int:pk>/compartir/', vp.compartir, name='presentacion_compartir'),
+    path('presentaciones/<int:pk>/enviar/', vp.enviar, name='presentacion_enviar'),
+    path('presentaciones/<int:pk>/pptx/', vp.pptx, name='presentacion_pptx'),
+    path('presentaciones/<int:pk>/pdf/', vp.pdf, name='presentacion_pdf'),
+    path('presentaciones/<int:pk>/img/<int:img>/', vp.imagen, name='presentacion_imagen'),
+    path('presentaciones/<int:pk>/audio/<int:aud>/', vp.audio, name='presentacion_audio'),
+    path('p/<str:token>/', vp.publica, name='presentacion_publica'),
+    path('p/<str:token>/img/<int:img>/', vp.publica_imagen, name='presentacion_publica_imagen'),
+    path('p/<str:token>/audio/<int:aud>/', vp.publica_audio, name='presentacion_publica_audio'),
     path('nuevo/', views.nuevo, name='nuevo'),
     path('encabezado/', views.encabezado, name='encabezado'),
     path('encabezado/logo/<str:cual>/', views.encabezado_logo, name='encabezado_logo'),

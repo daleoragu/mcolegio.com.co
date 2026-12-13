@@ -21,7 +21,7 @@
 .vp-caras label svg{width:30px;height:30px}
 .vp-caras input:checked+label{border-color:#2563eb;background:#eff6ff;font-weight:700}
 .vp-caras input:focus-visible+label{outline:2px solid #2563eb;outline-offset:2px}
-.vp-fallas{width:80px}
+.vp-fallas{width:80px}.vp-fallas-grupo{width:auto}.vp-fallas-grupo .vp-fallas{flex:0 0 80px}
 .vp-frases{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .vp-frases button{font-size:.72rem;border:1px solid #d1d5db;background:#f9fafb;border-radius:999px;padding:1px 8px}
 .vp-cuenta{font-size:.72rem;color:#6b7280;text-align:right}
@@ -65,7 +65,8 @@
         {% else %}<div class="small text-warning-emphasis">Este periodo no tiene indicadores.</div>{% endif %}
         <a class="small" href="{% url 'notas:ingresar_notas_periodo' %}?asignacion_id={{ asignacion.pk }}&periodo_id={{ periodo.pk }}">{% if indicadores %}Editar indicadores{% else %}Agregar indicadores{% endif %}</a>
     </div>
-    <div class="text-end small"><strong id="vp-marcados">{{ marcados }}</strong> de {{ filas|length }} valorados</div>
+    <div class="text-end small"><strong id="vp-marcados">{{ marcados }}</strong> de {{ filas|length }} valorados
+        {% if not cerrado and not es_comportamiento and filas %}<div class="mt-1"><button type="button" class="btn btn-sm btn-outline-secondary" id="vp-sync-todas" title="Trae las fallas tomadas en asistencia para todos"><i class="fas fa-sync-alt me-1"></i>Actualizar fallas de todos</button></div>{% endif %}</div>
 </div>
 
 {% if cerrado %}<div class="alert alert-warning">El periodo está cerrado: solo puede consultar.</div>{% endif %}
@@ -83,8 +84,11 @@
         </div>
         {% if not es_comportamiento %}
         <div class="mt-2 d-flex align-items-center gap-2"><label class="small" for="f{{ f.e.id }}">Fallas</label>
-            <input type="number" min="0" max="999" class="form-control form-control-sm vp-fallas" name="fallas_{{ f.e.id }}" id="f{{ f.e.id }}" value="{{ f.fallas }}" data-tomadas="{{ f.tomadas }}"{% if cerrado %} disabled{% endif %}></div>
-        <div class="small text-muted">{% if f.tomadas %}{{ f.tomadas }} tomada{{ f.tomadas|pluralize }} en asistencia. {% endif %}En el boletín sale la mayor.</div>
+            <div class="input-group input-group-sm vp-fallas-grupo">
+            <input type="number" min="0" max="999" class="form-control form-control-sm vp-fallas" name="fallas_{{ f.e.id }}" id="f{{ f.e.id }}" value="{{ f.fallas }}" data-tomadas="{{ f.tomadas }}" data-est="{{ f.e.id }}"{% if cerrado %} disabled{% endif %}>
+            {% if not cerrado %}<button type="button" class="btn btn-outline-secondary vp-sync" title="Traer las fallas tomadas en asistencia" aria-label="Traer las fallas tomadas en asistencia"><i class="fas fa-sync-alt"></i></button>{% endif %}
+            </div></div>
+        <div class="small text-muted vp-tomadas">{% if f.tomadas %}{{ f.tomadas }} tomada{{ f.tomadas|pluralize }} en asistencia. {% endif %}En el boletín sale la mayor.</div>
         {% endif %}
     </div>
     <div>
@@ -99,11 +103,12 @@
     <div>
         <div class="small text-muted mb-1">Así sale en el boletín</div>
         <table class="vp-prev" style="--borde:{{ dz.borde }};--fondo:{{ dz.fondo_cabecera }};--letra-cab:{{ dz.texto_cabecera }}">
-            <tr class="cab">{% if es_comportamiento %}<th></th>{% else %}<th>{{ dz.nombre_bloque|upper }}</th>{% endif %}{% if dz.docente %}<th>DOCENTE</th>{% endif %}{% if not es_comportamiento %}{% if dz.fallas %}<th>FALLAS</th>{% endif %}{% if dz.horas %}<th>HRS</th>{% endif %}{% endif %}<th colspan="{{ dz.n_desempeno }}">DESEMPEÑO</th></tr>
+            <tr class="cab">{% if es_comportamiento %}<th></th>{% else %}<th>{{ dz.nombre_bloque|upper }}</th>{% endif %}{% if dz.docente %}<th>DOCENTE</th>{% endif %}{% if not es_comportamiento %}{% if dz.fallas %}<th>FALLAS</th>{% endif %}{% if dz.horas %}<th>HRS</th>{% endif %}{% endif %}{% if dz.puesto %}<th>NOTA</th>{% endif %}<th colspan="{{ dz.n_desempeno }}">DESEMPEÑO</th></tr>
             <tr class="val">
                 <td><b>{{ asignacion.materia.nombre|upper }}</b></td>
                 {% if dz.docente %}<td>{{ asignacion.docente.user.get_full_name }}</td>{% endif %}
                 {% if not es_comportamiento %}{% if dz.fallas %}<td class="vp-f">{{ f.en_boletin }}</td>{% endif %}{% if dz.horas %}<td>{{ asignacion.intensidad_horaria_semanal|default_if_none:"" }}</td>{% endif %}{% endif %}
+                {% if dz.puesto %}<td class="vp-nota"><b>—</b></td>{% endif %}
                 {% if dz.texto %}<td class="vp-txt">—</td>{% endif %}
                 {% if dz.carita %}<td class="vp-cara"></td>{% endif %}
             </tr>
@@ -124,6 +129,7 @@
 </form>
 
 {{ indicadores|json_script:"vp-indicadores" }}
+{{ valores|json_script:"vp-valores" }}
 <template id="vp-caritas">{% for v, txt in NIVELES %}<span data-v="{{ v }}" data-txt="{{ txt }}">{% include "notas/fragmentos/carita_desempeno.html" %}</span>{% endfor %}</template>
 <script>
 (function () {
@@ -131,6 +137,7 @@
     var formatear = {{ dz.redactar|yesno:"true,false" }};
     var conLetra = {{ dz.letra|yesno:"true,false" }};
     var LETRAS = {SUPERIOR: 'S', ALTO: 'A', BASICO: 'Bs', BAJO: 'Bj'};
+    var VALORES = JSON.parse(document.getElementById('vp-valores').textContent);
     var caritas = {};
     document.getElementById('vp-caritas').content.querySelectorAll('span').forEach(function (s) {
         caritas[s.dataset.v] = {svg: s.innerHTML, txt: s.dataset.txt};
@@ -149,6 +156,8 @@
         var txt = fila.querySelector('.vp-txt'), cara = fila.querySelector('.vp-cara');
         if (txt) txt.textContent = v ? (conLetra ? LETRAS[v] + ' · ' : '') + caritas[v].txt : '—';
         if (cara) cara.innerHTML = v ? caritas[v].svg : '';
+        var nota = fila.querySelector('.vp-nota b');
+        if (nota) nota.textContent = v ? VALORES[v] : '—';
         var f = fila.querySelector('.vp-fallas'), vf = fila.querySelector('.vp-f');
         if (f && vf) vf.textContent = Math.max(parseInt(f.value || '0', 10) || 0, parseInt(f.dataset.tomadas || '0', 10));
         var caja = fila.querySelector('.vp-texto');
@@ -181,6 +190,39 @@
             });
         });
     });
+    // ⟳ Trae las fallas tomadas en Asistencia (como en la planilla de notas).
+    var URL_FALLAS = '{% url "notas:get_inasistencias_auto" %}?asignacion_id={{ asignacion.pk }}&periodo_id={{ periodo.pk }}&estudiante_id=';
+    function traerFallas(fila) {
+        var f = fila.querySelector('.vp-fallas'), b = fila.querySelector('.vp-sync');
+        if (!f || !b) return Promise.resolve();
+        b.disabled = true;
+        b.querySelector('i').classList.add('fa-spin');
+        return fetch(URL_FALLAS + f.dataset.est, {credentials: 'same-origin'})
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+                if (d.status !== 'success') return;
+                var n = parseInt(d.inasistencias_auto, 10) || 0;
+                f.dataset.tomadas = n;
+                f.value = n;
+                var nota = fila.querySelector('.vp-tomadas');
+                if (nota) nota.textContent = (n ? n + (n === 1 ? ' tomada' : ' tomadas') + ' en asistencia. ' : 'Sin fallas en asistencia. ') + 'En el boletín sale la mayor.';
+                f.dispatchEvent(new Event('input', {bubbles: true}));
+            })
+            .catch(function () {})
+            .then(function () { b.disabled = false; b.querySelector('i').classList.remove('fa-spin'); });
+    }
+    document.querySelectorAll('.vp-est').forEach(function (fila) {
+        var b = fila.querySelector('.vp-sync');
+        if (b) b.addEventListener('click', function () { traerFallas(fila); });
+    });
+    var todas = document.getElementById('vp-sync-todas');
+    if (todas) todas.addEventListener('click', function () {
+        todas.disabled = true;
+        var filas = Array.prototype.slice.call(document.querySelectorAll('.vp-est'));
+        filas.reduce(function (p, fila) { return p.then(function () { return traerFallas(fila); }); }, Promise.resolve())
+            .then(function () { todas.disabled = false; });
+    });
+
     var cambiado = false, form = document.getElementById('vp-form');
     if (form) {
         form.addEventListener('input', function () { cambiado = true; });

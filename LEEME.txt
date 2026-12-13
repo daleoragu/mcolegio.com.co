@@ -1,36 +1,85 @@
-MEJORAS 0155 - Solo los periodos del año que se trabaja
-=======================================================
+Mejora 0158 · Entrenador de ajedrez y más estilos para Mis presentaciones
 
-Qué trae
-- Al abrir el año nuevo, estas pantallas muestran solo los periodos del año vigente:
-  * Control de periodos (abrir/cerrar ingreso de notas, reporte parcial, nivelaciones),
-    con la etiqueta «Periodos de 2027».
-  * Publicación de boletines y selector de boletines por periodo.
-  * Reporte de dificultades del estudiante.
-  * Actas de comisión (el periodo).
-  * Evaluaciones de PuntoExacto (el periodo).
-  * Tareas y juegos del salón (el periodo).
-  Las de ingreso de notas, planillas, sábana, valoración de preescolar y plan de mejoramiento ya
-  iban por año.
-- Para ver o manejar otro año: escójalo en el menú de años (arriba). Ese año queda en solo consulta.
-- Un registro guardado con un periodo de otro año conserva su periodo al editarlo.
+Qué cambia:
+- Nuevo «Entrenador de ajedrez» (menú: Académico para estudiantes; Mi salón y portal
+  para docentes; también en Mi Salón Virtual de las cuentas individuales).
+- Aperturas y defensas (12 líneas): italiana, española, escocesa, gambito de dama,
+  sistema Londres; siciliana, francesa, Caro-Kann, escandinava; eslava, india de rey;
+  y cómo frenar el mate del pastor.
+  · «Aprender»: jugada por jugada, con la idea de cada una y el plan después.
+  · «Practicar»: usted juega su lado y el tablero responde. Pista al segundo error.
+    Repaso espaciado: cada línea sin errores sube de nivel y vuelve en 1, 3, 7, 14 y 30 días.
+- Principios de la apertura con flechas en el tablero.
+- 15 ejercicios (mates en 1 y en 2, horquillas, clavada, rayos X, ataque doble y
+  descubierto), revisados con un programa que comprueba cada solución.
+- El progreso se guarda por persona («Mi progreso»).
+- Las reglas del ajedrez las pone la librería chess.js (licencia BSD, incluida);
+  el tablero y las piezas están dibujados para mcolegio.
 
-Cómo instalar
-1. Copie el contenido de la carpeta mejoras-mcolegio sobre el proyecto (respetando las rutas).
-2. No hay migraciones nuevas.
-3. Reinicie la aplicación.
+- Mis presentaciones (mejoras):
+  · La mano de la pizarra: 9 herramientas (marcador, lapicero, bolígrafo, pluma,
+    resaltador, tiza, pincel, crayón, lápiz) y 4 tonos de piel.
+  · Banco de 115 dibujos SVG por área (Matemáticas, Ciencias, Sociales, Lenguaje,
+    Artes, Deportes, Tecnología, Ajedrez, Emociones) y guía de qué imágenes usar.
+  · 8 letras manuscritas nuevas (incluidas en el proyecto, sin internet).
+  · 13 papeles para el tablero y el lienzo: cuaderno, puntos, milimetrado,
+    pizarra negra, plano azul, corcho, etc.
+  · Relleno liso, rayado, crayón o acuarela, pintado por la mano.
+  · Entradas nuevas: contorno y luego color, la mano lo pinta, la mano lo trae
+    desde cualquier lado, máquina de escribir y girar.
 
-Archivos
-- actas/forms.py
-- actas/views.py
-- aula/views.py
-- aula/views_juegos.py
-- notas/anos.py
-- notas/templates/notas/admin_tools/panel_control_periodos.html
-- notas/tests/test_anos_lectivos.py
-- notas/views/admin_tools_views.py
-- notas/views/boletin_views.py
-- notas/views/publicacion_views.py
-- notas/views/reporte_parcial_views.py
-- puntoexacto/forms.py
-- puntoexacto/views.py
+Instalación:
+1. Copie los archivos sobre el proyecto.
+2. En config/settings.py, dentro de INSTALLED_APPS, agregue después de 'aula':
+       'ajedrez',
+3. En config/urls.py, dentro de urlpatterns, agregue después de la línea de 'materiales/':
+       path('ajedrez/', include('ajedrez.urls', namespace='ajedrez')),
+4. Aplique la migración:   python manage.py migrate ajedrez
+5. Reúna los estáticos:    python manage.py collectstatic --noinput
+6. Reinicie la aplicación.
+
+Lista de archivos:
+- ajedrez/__init__.py
+- ajedrez/admin.py
+- ajedrez/apps.py
+- ajedrez/migrations/0001_initial.py
+- ajedrez/migrations/__init__.py
+- ajedrez/models.py
+- ajedrez/static/ajedrez/LICENCIA-chess.js.txt
+- ajedrez/static/ajedrez/chess.js
+- ajedrez/static/ajedrez/entrenador.css
+- ajedrez/static/ajedrez/entrenador.js
+- ajedrez/static/ajedrez/repertorio.js
+- ajedrez/templates/ajedrez/inicio.html
+- ajedrez/tests/__init__.py
+- ajedrez/tests/test_ajedrez.py
+- ajedrez/urls.py
+- ajedrez/views.py
+- aula/templates/aula/inicio.html
+- materiales/presentaciones.py
+- materiales/static/materiales/presentaciones/editor.js
+- materiales/static/materiales/presentaciones/fuentes.css
+- materiales/static/materiales/presentaciones/fuentes/LICENCIA-amatic-sc.txt
+- materiales/static/materiales/presentaciones/fuentes/LICENCIA-dancing-script.txt
+- materiales/static/materiales/presentaciones/fuentes/LICENCIA-gloria-hallelujah.txt
+- materiales/static/materiales/presentaciones/fuentes/LICENCIA-indie-flower.txt
+- materiales/static/materiales/presentaciones/fuentes/LICENCIA-kalam.txt
+- materiales/static/materiales/presentaciones/fuentes/LICENCIA-permanent-marker.txt
+- materiales/static/materiales/presentaciones/fuentes/LICENCIA-schoolbell.txt
+- materiales/static/materiales/presentaciones/fuentes/LICENCIA-shadows-into-light.txt
+- materiales/static/materiales/presentaciones/fuentes/amatic-sc-latin-400-normal.woff2
+- materiales/static/materiales/presentaciones/fuentes/amatic-sc-latin-700-normal.woff2
+- materiales/static/materiales/presentaciones/fuentes/dancing-script-latin-400-normal.woff2
+- materiales/static/materiales/presentaciones/fuentes/dancing-script-latin-700-normal.woff2
+- materiales/static/materiales/presentaciones/fuentes/gloria-hallelujah-latin-400-normal.woff2
+- materiales/static/materiales/presentaciones/fuentes/indie-flower-latin-400-normal.woff2
+- materiales/static/materiales/presentaciones/fuentes/kalam-latin-400-normal.woff2
+- materiales/static/materiales/presentaciones/fuentes/kalam-latin-700-normal.woff2
+- materiales/static/materiales/presentaciones/fuentes/permanent-marker-latin-400-normal.woff2
+- materiales/static/materiales/presentaciones/fuentes/schoolbell-latin-400-normal.woff2
+- materiales/static/materiales/presentaciones/fuentes/shadows-into-light-latin-400-normal.woff2
+- materiales/static/materiales/presentaciones/iconos.js
+- materiales/static/materiales/presentaciones/motor.js
+- materiales/templates/materiales/presentacion_editor.html
+- materiales/tests/test_presentaciones.py
+- notas/templates/notas/includes/_topbar.html

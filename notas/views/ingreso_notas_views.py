@@ -188,6 +188,18 @@ class IngresoNotasView(LoginRequiredMixin, View):
 
         context['escala_valoracion_json'] = json.dumps(escala_valoracion, cls=DjangoJSONEncoder)
 
+        # Preescolar: junto a la definitiva se ve el desempeño tal como sale en el boletín (carita o letra).
+        if _asig and _asig.curso.nivel == 'PRE':
+            from ..boletin import dimensiones
+            dz = dimensiones.diseno(request.colegio)
+            context['pre_boletin'] = {
+                'carita': dz['carita'],
+                'niveles': {n.nombre_desempeno: {
+                    'v': dimensiones.nivel_carita(n.nombre_desempeno),
+                    'txt': dimensiones.en_boletin(n.nombre_desempeno, {**dz, 'carita': False}),
+                } for n in niveles},
+            }
+
         return render(request, self.template_name, context)
 
     @transaction.atomic

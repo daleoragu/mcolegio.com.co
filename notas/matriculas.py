@@ -135,13 +135,15 @@ class NoSePuede(Exception):
 
 
 def cursos_para_anticipada(estudiante):
-    """Cursos del grado siguiente (o todos los de grado mayor si el curso no tiene grado)."""
+    """Cursos del grado siguiente; si no hay, los de grados mayores (nunca uno menor).
+    Si el curso no tiene grado, todos los demás."""
     cursos = Curso.objects.filter(colegio=estudiante.colegio).exclude(pk=estudiante.curso_id)
     g = estudiante.curso.grado if estudiante.curso_id else None
     if g is not None:
         siguientes = cursos.filter(grado=g + 1)
         if siguientes.exists():
             return siguientes.order_by('orden', 'nombre')
+        return cursos.filter(grado__gt=g).order_by('grado', 'orden', 'nombre')
     return cursos.order_by('grado', 'orden', 'nombre')
 
 

@@ -440,6 +440,28 @@ document.addEventListener('DOMContentLoaded', function () {
     // Colores por posición en la escala (el más bajo en rojo, el más alto en azul),
     // así sirven para cualquier nombre de desempeño y cualquier número de niveles.
     const COLORES = [['#dc3545', '#fff'], ['#ffc107', '#212529'], ['#28a745', '#fff'], ['#0d6efd', '#fff']];
+    // Preescolar: debajo de la definitiva, el desempeño tal como sale en el boletín (carita o letra).
+    let PRE = null;
+    const preEl = document.getElementById('pre-boletin-json');
+    if (preEl) {
+        try { PRE = JSON.parse(preEl.textContent); } catch (e) { PRE = null; }
+        if (PRE) {
+            PRE.svg = {};
+            const tpl = document.getElementById('pre-caritas');
+            if (tpl) tpl.content.querySelectorAll('span').forEach(s => { PRE.svg[s.dataset.v] = s.innerHTML; });
+        }
+    }
+    function pintarBoletin(celda, nombre) {
+        if (!PRE) return;
+        const n = (PRE.niveles || {})[nombre];
+        if (!n) return;
+        const span = document.createElement('span');
+        span.className = 'pre-boletin';
+        span.innerHTML = (PRE.carita && PRE.svg[n.v]) ? PRE.svg[n.v] : '';
+        span.appendChild(document.createTextNode(n.txt));
+        celda.appendChild(span);
+        celda.title = 'En el boletín: ' + n.txt;
+    }
     function redondear(x, d) { const f = Math.pow(10, d); return Math.round((x + Number.EPSILON) * f) / f; }
     function nivelDe(nota) {
         // Con la nota a una décima (como se lee), el nivel es el último cuyo mínimo no la supera:
@@ -517,6 +539,7 @@ document.addEventListener('DOMContentLoaded', function () {
             defCelda.style.backgroundColor = COLORES[pos][0];
             defCelda.style.color = COLORES[pos][1];
             defCelda.title = ESCALA[k].nombre;
+            if (tiposPintados.length) pintarBoletin(defCelda, ESCALA[k].nombre);
         } else {
             defCelda.classList.add('desempeno-default');
             defCelda.title = '';

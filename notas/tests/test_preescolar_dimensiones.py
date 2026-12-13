@@ -131,6 +131,25 @@ class BoletinPorDimensiones(ColegioDePrueba):
             from weasyprint import HTML
             HTML(string=html, base_url='/').write_pdf(os.environ['GUARDAR_PDF_PRUEBA'])
 
+    def test_nota_y_puesto_opcional(self):
+        from decimal import Decimal
+        from notas.models import Calificacion
+        sara = self.crear_estudiante('sara', curso=self.transicion)
+        for est, valor in ((self.nino, '4.8'), (sara, '3.5')):
+            for asig in self.asigs[:2]:
+                Calificacion.objects.create(colegio=self.a, estudiante=est, materia=asig.materia, periodo=self.p1,
+                                            tipo_nota='PROM_PERIODO', valor_nota=Decimal(valor), docente=self.docente)
+        html = self.pdf('DIMENSIONES')['html']
+        self.assertNotIn('PUESTO:', html)
+        self.assertNotIn('>NOTA<', html)
+        self.a.diseno_preescolar = {'puesto': True}
+        self.a.save()
+        html = self.pdf('DIMENSIONES')['html']
+        for texto in ('>NOTA<', '4,8', '3,5', 'PROMEDIO DEL PERIODO:', 'PUESTO:</strong> 1', 'PUESTO:</strong> 2'):
+            self.assertIn(texto, html, texto)
+        self.assertTrue(dimensiones.diseno(self.a)['puesto'])
+        self.assertFalse(dimensiones.limpiar_diseno({})['puesto'])
+
 
 class MarcaDeAgua(ColegioDePrueba):
 
