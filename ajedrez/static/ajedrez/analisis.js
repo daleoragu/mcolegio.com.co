@@ -28,12 +28,12 @@ export class Motor {
         });
     }
     // {mejor (uci), pv: [uci…], cp, mate} desde el punto de vista del bando que juega en esa posición.
-    analizar(fen, {profundidad = 12, ms = 800} = {}) {
+    analizar(fen, {profundidad = 12, ms = 800, nodos = 0} = {}) {
         const tarea = this.cola.then(async () => {
             await this.iniciar();
             let info = null;
             this.enviar('position fen ' + fen);
-            this.enviar(`go depth ${profundidad} movetime ${ms}`);
+            this.enviar(nodos ? `go nodes ${nodos}` : `go depth ${profundidad} movetime ${ms}`);
             const fin = await this.esperar(l => l.startsWith('bestmove'), l => {
                 if (l.startsWith('info') && / score /.test(l) && / pv /.test(l) && !/ multipv [2-9]/.test(l) && !/ (lower|upper)bound/.test(l)) info = l;
             });
@@ -46,6 +46,12 @@ export class Motor {
             }
             return r;
         });
+        this.cola = tarea.catch(() => {});
+        return tarea;
+    }
+    // Opciones UCI (nivel de juego): se aplican en orden, antes de la siguiente búsqueda.
+    config(lineas) {
+        const tarea = this.cola.then(async () => { await this.iniciar(); lineas.forEach(l => this.enviar(l)); this.enviar('isready'); await this.esperar(l => l === 'readyok'); });
         this.cola = tarea.catch(() => {});
         return tarea;
     }
@@ -86,3 +92,27 @@ export function textoEval(r, turnoBlancas) {
 }
 // Centipeones desde el punto de vista de las blancas (mate = ±100000, para la barra).
 export const cpBlancas = (r, turnoBlancas) => r ? (turnoBlancas ? r.cp : -r.cp) : 0;
+
+// Nivel de la computadora (Elo aproximado). Por debajo de 1350 Stockfish no limita por Elo: se usa «Skill Level» y poca profundidad.
+export function nivelMotor(elo) {
+    if (elo >= 3000) return {opciones: ['setoption name UCI_LimitStrength value false', 'setoption name Skill Level value 20'], busqueda: {profundidad: 30, ms: 1200}, azar: 0};
+    if (elo >= 1350) return {opciones: ['setoption name Skill Level value 20', 'setoption name UCI_LimitStrength value true', `setoption name UCI_Elo value ${elo}`], busqueda: {profundidad: 30, ms: 600}, azar: 0};
+    const tabla = {400: [0, 1, .35], 600: [0, 1, .18], 800: [1, 2, .08], 1000: [3, 3, .03], 1200: [6, 5, 0]};
+    const k = Object.keys(tabla).map(Number).reduce((a, b) => Math.abs(b - elo) < Math.abs(a - elo) ? b : a);
+    const [skill, prof, azar] = tabla[k];
+    return {opciones: ['setoption name UCI_LimitStrength value false', `setoption name Skill Level value ${skill}`], busqueda: {profundidad: prof, ms: 400}, azar};
+}
+
+// Analiza una partida entera (sin pantalla): evaluaciones, mejor jugada y clase de cada jugada.
+export async function analizarLinea(motor, Chess, fen0, sans, opc, alAvanzar, sigue) {
+    const ch = new Chess(fen0 || undefined), fens = [ch.fen()], ucis = [], sanes = [];
+    for (const s of sans) { let r; try { r = ch.move(s); } catch (e) { break; } ucis.push(r.from + r.to + (r.promotion || '')); sanes.push(r.san); fens.push(ch.fen()); }
+    const evals = [];
+    for (let k = 0; k < fens.length; k++) {
+        if (sigue && !sigue()) return null;
+        evals[k] = await motor.analizar(fens[k], opc);
+        if (alAvanzar) alAvanzar(k + 1, fens.length);
+    }
+    const clases = sanes.map((s, j) => clasificar(evals[j].cp, -evals[j + 1].cp, ucis[j] === evals[j].mejor, new Chess(fens[j]).moves().length));
+    return {fens, ucis, sans: sanes, evals, clases};
+}

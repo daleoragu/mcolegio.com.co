@@ -18,7 +18,10 @@ class Limpiar(SimpleTestCase):
                      'ejercicios': {'e1': {'resuelto': 1, 'intentos': 2, 'fecha': 'nada'}}, 'otro': 1})
         self.assertEqual(d['lineas'], {'italiana': {'caja': 5, 'proxima': '2026-12-20', 'aciertos': 3, 'intentos': 0}})
         self.assertEqual(d['ejercicios'], {'e1': {'resuelto': True, 'intentos': 2, 'fecha': None}})
-        self.assertEqual(limpiar('basura'), {'lineas': {}, 'ejercicios': {}, 'plan': {}, 'propios': []})
+        vacio = limpiar('basura')
+        self.assertEqual({k: vacio[k] for k in ('lineas', 'ejercicios', 'plan', 'propios')}, {'lineas': {}, 'ejercicios': {}, 'plan': {}, 'propios': []})
+        self.assertEqual(vacio['tactica']['rating'], 1200)
+        self.assertEqual(vacio['juego']['cuenta'], {})
         self.assertEqual(limpiar({'plan': {'p1': '2026-12-13', 'p2': 'no', '<x>': '2026-12-13'}})['plan'], {'p1': '2026-12-13'})
 
     def test_propios(self):
@@ -45,7 +48,31 @@ class Limpiar(SimpleTestCase):
         self.assertEqual(d[1]['sol'], ['Rd8#'])
         self.assertTrue(d[1]['mate'])
         self.assertEqual(d[2]['titulo'], 'Sin título')
-        self.assertEqual(len(limpiar({'propios': [dict(bien[2], id=f'mp_{k}') for k in range(400)]})['propios']), 300)
+        self.assertEqual(len(limpiar({'propios': [dict(bien[2], id=f'mp_{k}') for k in range(700)]})['propios']), 500)
+
+    def test_partidas_jugadas_tactica_y_cuenta(self):
+        partida = {'id': 'mp_j1', 'tipo': 'partida', 'titulo': 'vs rival77', 'lado': 'b', 'jugadas': [['e4', ''], ['e5', '']],
+                   'origen': 'chesscom', 'fecha': '2026-12-10', 'rival': '<b>rival77</b>', 'elo_rival': '1310', 'mi_elo': 1290,
+                   'resultado': 'gane', 'ritmo': 'rápida', 'url': 'https://www.chess.com/game/live/111', 'precision': 91.234,
+                   'errores': [1, 0, 2], 'raro': 'x'}
+        error = {'id': 'mp_e1', 'tipo': 'ejercicio', 'tema': 'errores', 'de': 'mp_j1', 'fen': '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', 'sol': ['Rd8#']}
+        malo = dict(partida, id='mp_j2', url='javascript:alert(1)', origen='otro', resultado='x', precision='a')
+        d = limpiar({'propios': [partida, error, malo],
+                     'tactica': {'rating': 99999, 'rd': 10, 'historia': [['2026-12-13', 1350], ['mal', 1]], 'temas': {'fork': [3, 5], '<x>': [1, 1]},
+                                 'recientes': ['abc12', '<script>'], 'racha': 4},
+                     'juego': {'nivel': 1550, 'color': 'b', 'cuenta': {'sitio': 'chesscom', 'usuario': 'Mi_Usuario'},
+                               'historial': [['2026-12-13', 1550, 'gane'], ['2026-12-13', 1550, 'trampa']]}})
+        p, e, m = d['propios']
+        self.assertEqual((p['origen'], p['rival'], p['elo_rival'], p['resultado'], p['precision'], p['errores']), ('chesscom', 'brival77/b', 1310, 'gane', 91.2, [1, 0, 2]))
+        self.assertEqual(p['url'], 'https://www.chess.com/game/live/111')
+        self.assertNotIn('raro', p)
+        self.assertEqual((e['tema'], e['de']), ('errores', 'mp_j1'))
+        self.assertNotIn('url', m); self.assertNotIn('origen', m); self.assertNotIn('resultado', m); self.assertNotIn('precision', m)
+        t = d['tactica']
+        self.assertEqual((t['rating'], t['rd'], t['historia'], t['temas'], t['recientes'], t['racha']), (3500, 40, [['2026-12-13', 1350]], {'fork': [3, 5]}, ['abc12'], 4))
+        j = d['juego']
+        self.assertEqual((j['nivel'], j['color'], j['cuenta'], j['historial']), (1550, 'b', {'sitio': 'chesscom', 'usuario': 'Mi_Usuario'}, [['2026-12-13', 1550, 'gane']]))
+        self.assertEqual(limpiar({'juego': {'cuenta': {'sitio': 'chesscom', 'usuario': 'a b/../x'}}})['juego']['cuenta'], {})
 
     def test_archivos_y_licencia(self):
         rep = (ESTATICOS / 'repertorio.js').read_text()
@@ -90,12 +117,16 @@ class Entrenador(TestCase):
         self.assertContains(r, 'id="aj-p-analizar"')
         self.assertContains(r, 'ajedrez/motor/stockfish.wasm')
         self.assertContains(r, 'id="aj-completa"')
+        self.assertContains(r, 'id="aj-p-jugar"')
+        self.assertContains(r, 'id="aj-cu-traer"')
         self.assertContains(r, 'data-ia="/materiales/ia/ajedrez/"')
         datos = {'lineas': {'escandinava': {'caja': 1, 'proxima': '2026-12-13', 'aciertos': 1, 'intentos': 1}},
                  'ejercicios': {'e8': {'resuelto': True, 'intentos': 1, 'fecha': '2026-12-12'}}, 'plan': {'p1': '2026-12-13'}, 'propios': []}
         r = self.c.post('/ajedrez/guardar/', json.dumps(datos), content_type='application/json')
         self.assertTrue(r.json()['ok'])
-        self.assertEqual(ProgresoAjedrez.objects.get(usuario=self.u).datos, datos)
+        guardado = ProgresoAjedrez.objects.get(usuario=self.u).datos
+        self.assertEqual({k: guardado[k] for k in datos}, datos)
+        self.assertIn('tactica', guardado)
         r = self.c.get('/ajedrez/')
         self.assertContains(r, '"escandinava"')                      # vuelve a la página
         self.assertEqual(self.c.post('/ajedrez/guardar/', 'no es json', content_type='application/json').status_code, 400)

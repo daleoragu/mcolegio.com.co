@@ -14,7 +14,13 @@ _ID = re.compile(r'^[a-z0-9_]{1,40}$')
 _SAN = re.compile(r'^[a-hKQRBNO1-8x=+#O-]{2,10}$')
 _FEN = re.compile(r'^[pnbrqkPNBRQK1-8/]{15,90} [wb] (-|[KQkq]{1,4}) (-|[a-h][36]) \d{1,3} \d{1,4}$')
 MAX_CAJA = 5
-MAX_PROPIOS = 300
+MAX_PROPIOS = 500
+MAX_CUERPO = 3_000_000
+ORIGENES = ('', 'archivo', 'mcolegio', 'chesscom', 'lichess', 'imagen')
+_URL_PARTIDA = re.compile(r'^https://(www\.chess\.com|lichess\.org)/[A-Za-z0-9/_\-?=.#]{1,120}$')
+_USUARIO = re.compile(r'^[A-Za-z0-9_\-]{2,30}$')
+_PUZ = re.compile(r'^[A-Za-z0-9]{3,8}$')
+_TEMA = re.compile(r'^[A-Za-z0-9]{2,30}$')
 
 
 def _texto(v, n):
@@ -36,9 +42,68 @@ def _propio(v):
     sol = [str(s) for s in (v.get('sol') or [])[:20] if _SAN.match(str(s))]
     if tipo == 'partida' and not jugadas or tipo == 'ejercicio' and not (fen and sol) or tipo == 'posicion' and not fen:
         return None
-    return {'id': v['id'], 'tipo': tipo, 'titulo': _texto(v.get('titulo'), 80) or 'Sin título', 'fen': fen,
-            'lado': 'b' if v.get('lado') == 'b' else 'w', 'jugadas': jugadas, 'sol': sol, 'mate': bool(v.get('mate')),
-            'nota': _texto(v.get('nota'), 300)}
+    p = {'id': v['id'], 'tipo': tipo, 'titulo': _texto(v.get('titulo'), 80) or 'Sin título', 'fen': fen,
+         'lado': 'b' if v.get('lado') == 'b' else 'w', 'jugadas': jugadas, 'sol': sol, 'mate': bool(v.get('mate')),
+         'nota': _texto(v.get('nota'), 300)}
+    # Datos de las partidas jugadas (en mcolegio o traídas de Chess.com / Lichess) y de los errores para repasar
+    if v.get('origen') in ORIGENES and v.get('origen'):
+        p['origen'] = v['origen']
+    if _fecha(v.get('fecha')):
+        p['fecha'] = _fecha(v.get('fecha'))
+    if v.get('rival'):
+        p['rival'] = _texto(v.get('rival'), 40)
+    for k in ('elo_rival', 'mi_elo', 'nivel'):
+        if v.get(k) not in (None, ''):
+            p[k] = _entero(v.get(k), 0, 4000)
+    if v.get('resultado') in ('gane', 'perdi', 'tablas'):
+        p['resultado'] = v['resultado']
+    if v.get('ritmo'):
+        p['ritmo'] = _texto(v.get('ritmo'), 20)
+    if isinstance(v.get('url'), str) and _URL_PARTIDA.match(v['url']):
+        p['url'] = v['url']
+    if isinstance(v.get('precision'), (int, float)):
+        p['precision'] = max(0, min(100, round(float(v['precision']), 1)))
+    if isinstance(v.get('errores'), list) and len(v['errores']) == 3:
+        p['errores'] = [_entero(x, 0, 500) for x in v['errores']]
+    if v.get('tema') == 'errores' and tipo == 'ejercicio':
+        p['tema'] = 'errores'
+        if _ID.match(str(v.get('de') or '')):
+            p['de'] = v['de']                         # la partida de donde salió el error
+    return p
+
+
+def _tactica(v):
+    """Puntaje de táctica (como en las páginas de ajedrez), racha, historia y temas."""
+    v = v if isinstance(v, dict) else {}
+    historia = []
+    for x in (v.get('historia') or [])[-400:]:
+        if isinstance(x, (list, tuple)) and len(x) == 2 and _fecha(x[0]):
+            historia.append([_fecha(x[0]), _entero(x[1], 100, 3500)])
+    temas = {}
+    for k, x in list((v.get('temas') or {}).items())[:120]:
+        if _TEMA.match(str(k)) and isinstance(x, (list, tuple)) and len(x) == 2:
+            temas[k] = [_entero(x[0], 0, 100000), _entero(x[1], 0, 100000)]
+    ids = lambda lista, n: [str(i) for i in (lista or [])[-n:] if _PUZ.match(str(i))]
+    return {'rating': _entero(v.get('rating') or 1200, 100, 3500), 'rd': _entero(v.get('rd') or 300, 40, 350),
+            'hechos': _entero(v.get('hechos'), 0, 10 ** 7), 'aciertos': _entero(v.get('aciertos'), 0, 10 ** 7),
+            'racha': _entero(v.get('racha'), 0, 100000), 'mejor_racha': _entero(v.get('mejor_racha'), 0, 100000),
+            'dias': _entero(v.get('dias'), 0, 100000), 'ultima': _fecha(v.get('ultima')),
+            'rush': _entero(v.get('rush'), 0, 1000), 'historia': historia, 'temas': temas,
+            'recientes': ids(v.get('recientes'), 400), 'fallados': ids(v.get('fallados'), 200)}
+
+
+def _juego(v):
+    """Preferencias para jugar contra la computadora, la cuenta en línea y el historial de partidas."""
+    v = v if isinstance(v, dict) else {}
+    cuenta = v.get('cuenta') if isinstance(v.get('cuenta'), dict) else {}
+    salida = {'nivel': _entero(v.get('nivel') or 1200, 400, 3200), 'color': v.get('color') if v.get('color') in ('w', 'b', 'azar') else 'azar',
+              'reloj': _texto(v.get('reloj'), 10), 'cuenta': {}, 'historial': []}
+    if cuenta.get('sitio') in ('chesscom', 'lichess') and _USUARIO.match(str(cuenta.get('usuario') or '')):
+        salida['cuenta'] = {'sitio': cuenta['sitio'], 'usuario': cuenta['usuario']}
+    for x in (v.get('historial') or [])[-300:]:
+        if isinstance(x, (list, tuple)) and len(x) == 3 and _fecha(x[0]) and x[2] in ('gane', 'perdi', 'tablas'):
+            salida['historial'].append([_fecha(x[0]), _entero(x[1], 400, 3200), x[2]])
+    return salida
 
 
 def _fecha(v):
@@ -77,7 +142,8 @@ def limpiar(datos):
         if p and p['id'] not in vistos:
             vistos.add(p['id'])
             propios.append(p)
-    return {'lineas': lineas, 'ejercicios': ejercicios, 'plan': plan, 'propios': propios}
+    return {'lineas': lineas, 'ejercicios': ejercicios, 'plan': plan, 'propios': propios,
+            'tactica': _tactica(datos.get('tactica')), 'juego': _juego(datos.get('juego'))}
 
 
 def _base(request):
@@ -107,7 +173,7 @@ def _url_ia():
 @require_POST
 @login_required
 def guardar(request):
-    if len(request.body or b'') > 1_500_000:
+    if len(request.body or b'') > MAX_CUERPO:
         return JsonResponse({'ok': False, 'error': 'Demasiados datos.'}, status=400)
     try:
         datos = json.loads(request.body or b'{}')

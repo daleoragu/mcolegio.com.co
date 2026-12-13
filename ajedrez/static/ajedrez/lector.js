@@ -27,7 +27,7 @@
         const items = [];
         let intro = '', i = 0;
         const s = String(texto || '');
-        const nota = c => { c = c.trim(); if (!c) return; if (items.length) items[items.length - 1].nota = (items[items.length - 1].nota ? items[items.length - 1].nota + ' ' : '') + c; else intro += (intro ? ' ' : '') + c; };
+        const nota = c => { c = c.replace(/\[%[^\]]*\]/g, '').trim(); if (!c) return; if (items.length) items[items.length - 1].nota = (items[items.length - 1].nota ? items[items.length - 1].nota + ' ' : '') + c; else intro += (intro ? ' ' : '') + c; };
         while (i < s.length) {
             const c = s[i];
             if (c === '{') { const f = s.indexOf('}', i); nota(s.slice(i + 1, f < 0 ? s.length : f)); i = f < 0 ? s.length : f + 1; continue; }
