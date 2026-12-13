@@ -578,12 +578,72 @@
             return {cx: lerp(a.cx, b.cx, q), cy: lerp(a.cy, b.cy, q), ancho, giro: a.giro + dg * q};
         }
 
+        // Cámara dentro de la escena: cada elemento puede pedir que la cámara se acerque a él (o a una parte)
+        // mientras aparece. Devuelve el cuadro en coordenadas de la escena, o null = la escena completa.
+        cuadroFoco(el) {
+            const c = el.camara;
+            if (!c || !c.modo || c.modo === 'escena') return undefined;
+            let x, y, w, h;
+            if (c.modo === 'parte') ({x, y, w, h} = c);
+            else {
+                const m = c.cerca || 1.6;           // 1 = el elemento llena la pantalla; más = más aire alrededor
+                w = el.w * m; h = el.h * m; x = el.x + el.w / 2 - w / 2; y = el.y + el.h / 2 - h / 2;
+            }
+            if (!(w > 0 && h > 0)) return undefined;
+            // Mismo formato de la pantalla (16:9): se agranda el lado que falte.
+            if (w / h > ANCHO / ALTO) { const nh = w * ALTO / ANCHO; y -= (nh - h) / 2; h = nh; }
+            else { const nw = h * ANCHO / ALTO; x -= (nw - w) / 2; w = nw; }
+            return {x, y, w, h};
+        }
+
+        focosDe(paso) {
+            if (paso._focos) return paso._focos;
+            const s = this.c.escenas[paso.i], focos = [];
+            s.elementos.forEach((el, j) => {
+                const r = this.cuadroFoco(el);
+                if (r === undefined) return;
+                const tm = paso.tiempos[j];
+                focos.push({t: Math.max(paso.anim, tm.ini - 0.45), r, vuelve: (el.camara || {}).volver !== false ? tm.fin + 0.9 : null});
+            });
+            focos.sort((a, b) => a.t - b.t);
+            // «Volver a la escena completa» solo si antes no empieza otro acercamiento (el siguiente manda).
+            const ev = [];
+            focos.forEach((f, n) => {
+                ev.push({t: f.t, r: f.r});
+                const sig = focos[n + 1];
+                if (f.vuelve != null && (!sig || sig.t > f.vuelve)) ev.push({t: f.vuelve, r: null});
+            });
+            return (paso._focos = ev);
+        }
+
+        camaraDeCuadro(s, r) {
+            if (!r) return this.camaraEscena(s);
+            const e = s.escala || 1, a = (s.giro || 0) * Math.PI / 180, px = r.x + r.w / 2, py = r.y + r.h / 2;
+            return {cx: s.x + (px * Math.cos(a) - py * Math.sin(a)) * e, cy: s.y + (px * Math.sin(a) + py * Math.cos(a)) * e,
+                    ancho: r.w * e, giro: s.giro || 0};
+        }
+
+        // El cuadro de la escena que se ve en el instante t: {r, previo, q} (q = avance del movimiento).
+        focoEn(paso, t) {
+            const ev = this.focosDe(paso);
+            let k = -1;
+            for (let n = 0; n < ev.length; n++) if (ev[n].t <= t) k = n;
+            if (k < 0) return null;
+            const D = 0.9, q = lim((t - ev[k].t) / D, 0, 1);
+            return {r: ev[k].r, previo: k > 0 ? ev[k - 1].r : null, q};
+        }
+
         camaraEn(t) {
             const k = this.pasoEn(t), p = this.pasos[k];
             if (!p) return {cx: ANCHO / 2, cy: ALTO / 2, ancho: ANCHO, giro: 0};
+            if (p.tipo === 'escena' && t >= p.anim) {
+                const f = this.focoEn(p, t), s = this.c.escenas[p.i];
+                if (f) return f.q >= 1 ? this.camaraDeCuadro(s, f.r) : this.volar(this.camaraDeCuadro(s, f.previo), this.camaraDeCuadro(s, f.r), f.q);
+            }
             const destino = p.tipo === 'general' ? this.camaraGeneral() : this.camaraEscena(this.c.escenas[p.i]);
-            const anterior = k === 0 ? null : (this.pasos[k - 1].tipo === 'general' ? this.camaraGeneral()
-                : this.camaraEscena(this.c.escenas[this.pasos[k - 1].i]));
+            const pa = k === 0 ? null : this.pasos[k - 1];
+            let anterior = !pa ? null : (pa.tipo === 'general' ? this.camaraGeneral() : this.camaraEscena(this.c.escenas[pa.i]));
+            if (pa && pa.tipo === 'escena') { const f = this.focoEn(pa, pa.fin); if (f && f.r) anterior = this.camaraDeCuadro(this.c.escenas[pa.i], f.r); }
             const vuelo = p.tipo === 'general' ? (p.final ? 1.8 : 0) : (p.anim - p.ini);
             if (!anterior || vuelo <= 0 || t >= p.ini + vuelo) return destino;
             return this.volar(anterior, destino, (t - p.ini) / vuelo);
@@ -764,7 +824,13 @@
                 pintar(p, p.anim, nuevo);
                 return;
             }
-            pintar(p, t, () => {});
+            // Dentro de la hoja la cámara también puede acercarse a un elemento o a una parte.
+            const f = p.tipo === 'escena' ? this.focoEn(p, t) : null;
+            if (!f) { pintar(p, t, () => {}); return; }
+            const completo = {x: 0, y: 0, w: ANCHO, h: ALTO}, a = f.previo || completo, b = f.r || completo, q = suave(f.q);
+            const r = {x: lerp(a.x, b.x, q), y: lerp(a.y, b.y, q), w: Math.exp(lerp(Math.log(a.w), Math.log(b.w), q))};
+            const cx = lerp(a.x + a.w / 2, b.x + b.w / 2, q), cy = lerp(a.y + a.h / 2, b.y + b.h / 2, q), z = ANCHO / r.w;
+            pintar(p, t, c => { c.translate(w / 2, h / 2); c.scale(z, z); c.translate(-cx * k0, -cy * k0); });
         }
 
         dibujarMundo(t, ctx, w, h) {

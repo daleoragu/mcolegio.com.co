@@ -581,12 +581,66 @@
             `<div class="col"><label class="form-label small mb-1">Espera antes (s)</label><input type="number" class="form-control form-control-sm" min="0" max="30" step="0.1" data-entrada="retraso" value="${en.retraso || 0}"></div></div>` +
             (el.tipo !== 'texto' && !(dibujoInfo(el.icono) || {}).c ? `<button type="button" class="btn btn-sm btn-outline-primary w-100 mb-2" id="pe-paso-pintar" title="Deja este elemento como contorno y agrega encima una copia que la mano pinta después"><i class="fas fa-paint-roller me-1"></i>Agregar el paso de pintarlo</button>` : '') +
             `<div class="form-check mb-2"><label class="form-check-label small"><input class="form-check-input" type="checkbox" data-entrada="junto"${en.junto ? ' checked' : ''}> Al mismo tiempo que el anterior</label></div>` +
+            htmlCamara(el) +
             `<div class="d-flex flex-wrap gap-1"><button type="button" class="btn btn-sm btn-outline-secondary" data-orden="-1" title="Aparece antes (y queda detrás)"><i class="fas fa-arrow-up"></i> Antes</button>` +
             `<button type="button" class="btn btn-sm btn-outline-secondary" data-orden="1" title="Aparece después (y queda delante)"><i class="fas fa-arrow-down"></i> Después</button>` +
             `<button type="button" class="btn btn-sm btn-outline-secondary" id="pe-dup-el"><i class="far fa-copy"></i></button>` +
             `<button type="button" class="btn btn-sm btn-outline-danger ms-auto" id="pe-del-el"><i class="far fa-trash-can"></i></button></div>`;
         return h;
     }
+
+    // Cámara al grabar o presentar: qué se ve mientras aparece este elemento.
+    function htmlCamara(el) {
+        const cam = el.camara || {}, modo = cam.modo || 'escena';
+        let h = `<div class="pe-camara mb-2"><div class="small fw-semibold mb-1"><i class="fas fa-video me-1"></i>Cámara al grabar o presentar</div>` +
+            `<select class="form-select form-select-sm mb-1" data-camara-modo>${opciones([['escena', 'Ver la escena completa'], ['elemento', 'Acercarse a este elemento'], ['parte', 'Acercarse a una parte que yo marco']], modo)}</select>`;
+        if (modo === 'elemento') h += `<label class="form-label small mb-0">Aire alrededor: <span>${(cam.cerca || 1.6).toFixed(1)}</span></label>` +
+            `<input type="range" class="form-range" min="1" max="3.5" step="0.1" data-camara="cerca" value="${cam.cerca || 1.6}">` +
+            '<div class="form-text mt-0">1 = el elemento llena la pantalla; más = se ve más de lo que lo rodea.</div>';
+        if (modo === 'parte') h += '<div class="pe-cam-parte"><canvas></canvas></div><div class="form-text mt-0">Arrastre sobre la escena para marcar lo que se debe ver. El cuadro morado es lo que se grabará.</div>';
+        if (modo !== 'escena') h += `<div class="form-check mt-1"><label class="form-check-label small"><input class="form-check-input" type="checkbox" data-camara="volver"${cam.volver !== false ? ' checked' : ''}> Al terminar, volver a la escena completa</label></div>` +
+            '<button type="button" class="btn btn-sm btn-outline-primary w-100 mt-1" data-ver-camara><i class="fas fa-play me-1"></i>Ver cómo se graba esta escena</button>';
+        return h + '</div>';
+    }
+    function marcoCamara(el) {
+        const cam = el.camara || {};
+        if (cam.modo === 'parte' && cam.w) return {x: cam.x, y: cam.y, w: cam.w, h: cam.h};
+        const w = el.w * 1.6, h = Math.max(el.h * 1.6, w * ALTO / ANCHO);
+        return {x: el.x + el.w / 2 - w / 2, y: el.y + el.h / 2 - h / 2, w, h};
+    }
+    function pintarCamaras() {
+        const el = elemento();
+        if (!el || !el.camara || el.camara.modo !== 'parte') return;
+        $$('.pe-cam-parte canvas').forEach(cv => {
+            const ancho = cv.clientWidth || 260, dpr = Math.min(2, window.devicePixelRatio || 1);
+            cv.width = Math.round(ancho * dpr); cv.height = Math.round(ancho * dpr * ALTO / ANCHO);
+            const ctx = cv.getContext('2d'), k = cv.width / ANCHO, r = marcoCamara(el);
+            motor.dibujarEscena(actual, ctx, cv.width, cv.height);
+            ctx.save(); ctx.fillStyle = 'rgba(15,23,42,0.35)';
+            ctx.beginPath(); ctx.rect(0, 0, cv.width, cv.height); ctx.rect(r.x * k, r.y * k, r.w * k, r.h * k); ctx.fill('evenodd');
+            ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 2 * dpr; ctx.strokeRect(r.x * k, r.y * k, r.w * k, r.h * k); ctx.restore();
+        });
+    }
+    // Marcar la parte: arrastrar sobre la miniatura de la escena (el cuadro queda en formato de pantalla, 16:9).
+    document.addEventListener('pointerdown', ev => {
+        const cv = ev.target.closest && ev.target.closest('.pe-cam-parte canvas'), el = elemento();
+        if (!cv || !el || !el.camara) return;
+        ev.preventDefault();
+        const caja = cv.getBoundingClientRect(), aEscena = e => [(e.clientX - caja.left) / caja.width * ANCHO, (e.clientY - caja.top) / caja.height * ALTO];
+        const [x0, y0] = aEscena(ev);
+        const mover = e => {
+            const [x1, y1] = aEscena(e);
+            let w = Math.max(60, Math.abs(x1 - x0)), h = w * ALTO / ANCHO;
+            if (Math.abs(y1 - y0) > h) { h = Math.abs(y1 - y0); w = h * ANCHO / ALTO; }
+            Object.assign(el.camara, {x: Math.round(x1 < x0 ? x0 - w : x0), y: Math.round(y1 < y0 ? y0 - h : y0), w: Math.round(w), h: Math.round(h)});
+            pintarCamaras();
+        };
+        const soltar = () => {
+            window.removeEventListener('pointermove', mover); window.removeEventListener('pointerup', soltar);
+            cambio('camara-' + el.id, {sinPanel: true});
+        };
+        window.addEventListener('pointermove', mover); window.addEventListener('pointerup', soltar);
+    });
 
     function panel(op) {
         const caja = $('#pe-props'), el = elemento();
@@ -602,6 +656,7 @@
                 els.map(e => `<li><a href="#" data-ir="${e.id}"${e.id === sel ? ' class="fw-bold"' : ''}>${esc(nombres[e.tipo])}${e.texto ? ': ' + esc(e.texto.slice(0, 28)) : (e.tipo === 'icono' ? ': ' + esc((dibujoInfo(e.icono) || {}).t || '') : '')}</a></li>`).join('') + '</ol>';
         }
         caja.innerHTML = h;
+        pintarCamaras();
         if (!(op && op.sinRapido)) actualizarRapido();
     }
 
@@ -610,6 +665,26 @@
         const el = elemento(), t = ev.target, desdeRapido = ev.currentTarget === rapido;
         if (!el) return;
         if (t.dataset.geo || t.dataset.geoParejo != null) return cambiarGeo(el, t);
+        if (t.dataset.camaraModo != null) {
+            if (t.value === 'escena') delete el.camara;
+            else {
+                el.camara = Object.assign({cerca: 1.6, volver: true}, el.camara || {}, {modo: t.value});
+                if (t.value === 'parte' && !el.camara.w) Object.assign(el.camara, marcoCamara(Object.assign({}, el, {camara: {}})));
+            }
+            cambio('camara-' + el.id); return;
+        }
+        if (t.dataset.camara) {
+            el.camara = el.camara || {modo: 'elemento'};
+            if (t.dataset.camara === 'volver') el.camara.volver = t.checked;
+            else {
+                el.camara.cerca = parseFloat(t.value) || 1.6;
+                const s = t.previousElementSibling && t.previousElementSibling.querySelector('span');
+                if (s) s.textContent = el.camara.cerca.toFixed(1);
+            }
+            cambio('camara-' + el.id + t.dataset.camara, {sinPanel: true});
+            if (desdeRapido) panel({sinRapido: true}); else actualizarRapido();
+            return;
+        }
         if (t.dataset.rapidoEsc) { escena()[t.dataset.rapidoEsc] = t.value; cambio('esc-' + escena().id + 'tr', {sinPanel: true}); panelEscena(); return; }
         if (t.dataset.prop) {
             const p = t.dataset.prop;
@@ -632,6 +707,7 @@
         if (b.dataset.ir) { ev.preventDefault(); sel = b.dataset.ir; seleccion(); panel(); if (dobleToque(b.dataset.ir)) abrirRapido(b.dataset.ir, ev.clientX, ev.clientY); return; }
         if (b.hasAttribute('data-cerrar-rapido')) { cerrarRapido(); return; }
         if (b.hasAttribute('data-previa-otra')) { previa.t0 = performance.now(); return; }
+        if (b.hasAttribute('data-ver-camara')) { cerrarRapido(); $('#pe-ver-escena').click(); return; }
         if (!el) return;
         if (b.dataset.estilo) { el.entrada = el.entrada || {}; el.entrada.efecto = b.dataset.estilo; if (!el.entrada.dur) el.entrada.dur = duracionInicial(el); cambio('estilo-rapido'); return; }
         if (b.dataset.girar) { el.giro = Math.round(((el.giro || 0) + +b.dataset.girar + 540) % 360 - 180); cambio('girar-' + el.id); return; }
@@ -723,7 +799,7 @@
         const cuerpo = $('.pe-rapido-cuerpo', rapido), arriba = cuerpo ? cuerpo.scrollTop : 0;
         rapido.innerHTML = htmlRapido(el);
         $('.pe-rapido-cuerpo', rapido).scrollTop = arriba;
-        iniciarPrevia();
+        iniciarPrevia(); pintarCamaras();
     }
     function actualizarRapido() { if (!rapido.hidden) pintarRapido(); }
     function cerrarRapido() { rapido.hidden = true; rapido.innerHTML = ''; cancelAnimationFrame(previa.cuadro); previa.cuadro = 0; }

@@ -59,6 +59,19 @@ class Limpiar(SimpleTestCase):
         self.assertEqual((b['espejo_h'], b['espejo_v']), (False, True))
         self.assertIs(f['espejo_h'], True)
 
+    def test_camara_al_grabar(self):
+        base = {'tipo': 'forma', 'forma': 'rect', 'x': 0, 'y': 0, 'w': 100, 'h': 100}
+        c = P.limpiar({'escenas': [{'elementos': [
+            dict(base, camara={'modo': 'elemento', 'cerca': 99, 'volver': False}),
+            dict(base, camara={'modo': 'parte', 'x': 10, 'y': 20, 'w': 480, 'h': 270}),
+            dict(base, camara={'modo': 'escena'}),
+            dict(base, camara={'modo': '<script>'}), dict(base, camara='nada')]}]}, 'pizarra')
+        a, b, sin, mala, rara = c['escenas'][0]['elementos']
+        self.assertEqual(a['camara'], {'modo': 'elemento', 'cerca': 4, 'volver': False})
+        self.assertEqual(b['camara'], {'modo': 'parte', 'cerca': 1.6, 'volver': True, 'x': 10, 'y': 20, 'w': 480, 'h': 270})
+        for e in (sin, mala, rara):
+            self.assertNotIn('camara', e)
+
     def test_estilos_de_mano_letra_papel_y_pintado(self):
         base = {'tipo': 'forma', 'forma': 'rect', 'x': 0, 'y': 0, 'w': 100, 'h': 100}
         c = P.limpiar({'tema': {'papel': 'corcho', 'fuente': 'Kalam', 'fuente_titulo': 'Permanent Marker'},

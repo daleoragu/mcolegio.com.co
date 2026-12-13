@@ -129,6 +129,10 @@ def _entero(v):
     return n if n > 0 else None
 
 
+
+CAMARAS = ('escena', 'elemento', 'parte')
+
+
 def _limpiar_elemento(e, k):
     if not isinstance(e, dict) or e.get('tipo') not in TIPOS:
         return None
@@ -149,6 +153,13 @@ def _limpiar_elemento(e, k):
             'desde': _opcion(entrada.get('desde'), DESDE, 'abajo'),
         },
     }
+    cam = e.get('camara') if isinstance(e.get('camara'), dict) else {}
+    modo = _opcion(cam.get('modo'), CAMARAS, 'escena')
+    if modo != 'escena':        # la cámara se acerca a este elemento (o a una parte de la escena) mientras aparece
+        el['camara'] = {'modo': modo, 'cerca': _num(cam.get('cerca'), 1, 4, 1.6), 'volver': bool(cam.get('volver', True))}
+        if modo == 'parte':
+            el['camara'].update({'x': _num(cam.get('x'), -4000, 8000, 0), 'y': _num(cam.get('y'), -4000, 8000, 0),
+                                 'w': _num(cam.get('w'), 40, 8000, 960), 'h': _num(cam.get('h'), 20, 8000, 540)})
     if tipo == 'texto':
         el.update({
             'texto': _texto(e.get('texto'), MAX_TEXTO), 'tam': _num(e.get('tam'), 8, 400, 48),
