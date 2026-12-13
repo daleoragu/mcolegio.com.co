@@ -77,6 +77,10 @@ class Limpiar(SimpleTestCase):
         j = d['juego']
         self.assertEqual((j['nivel'], j['color'], j['cuenta'], j['historial']), (1550, 'b', {'sitio': 'chesscom', 'usuario': 'Mi_Usuario'}, [['2026-12-13', 1550, 'gane']]))
         self.assertEqual(limpiar({'juego': {'cuenta': {'sitio': 'chesscom', 'usuario': 'a b/../x'}}})['juego']['cuenta'], {})
+        act = limpiar({'actividad': {'dias': {'2026-12-13': {'t': '15', 'l': 2, 'x': 9, 'a': -1}, 'malo': {'t': 1}, '2026-12-12': 'x'},
+                                     'metas': {'t': 100, 'j': '3', 'z': 1, 'l': 99999}}})['actividad']
+        self.assertEqual(act, {'dias': {'2026-12-13': {'t': 15, 'l': 2}}, 'metas': {'t': 100, 'j': 3, 'l': 2000}})
+        self.assertEqual(len(limpiar({'actividad': {'dias': {f'2026-{m:02d}-{d:02d}': {'t': 1} for m in range(1, 13) for d in range(1, 28)}}})['actividad']['dias']), 120)
 
     def test_archivos_y_licencia(self):
         rep = (ESTATICOS / 'repertorio.js').read_text()

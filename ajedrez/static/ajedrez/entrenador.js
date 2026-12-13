@@ -369,7 +369,7 @@ function terminarPractica() {
     l.intentos++;
     if (practica.errores === 0) { l.aciertos++; l.caja = Math.min(5, l.caja + 1); } else l.caja = practica.errores <= 1 && !practica.ayudado ? Math.max(1, l.caja) : 1;
     l.proxima = sumarDias(HOY, INTERVALOS[l.caja]);
-    progreso.lineas[ap.id] = l; guardar();
+    progreso.lineas[ap.id] = l; anotar('l'); guardar();
     $('#aj-ap-lado').innerHTML = `${ladoTexto(ap.lado)} · ${nivelHtml(ap.id)}`;
     const cuando = INTERVALOS[l.caja] === 1 ? 'mañana' : `en ${INTERVALOS[l.caja]} días`;
     mensaje(practica.errores === 0 ? `¡Perfecto, sin errores! Sube al nivel ${l.caja}. Repásela ${cuando}.` : `Terminó con ${practica.errores} ${practica.errores === 1 ? 'error' : 'errores'}. Vuelva a intentarlo: cuando la haga sin errores, sube de nivel.`, practica.errores === 0 ? 'bien' : 'mal');
@@ -433,7 +433,7 @@ function resuelto(otraSolucion) {
     tablero.alMover = null;
     const pr = progreso.ejercicios[ej.id] || {resuelto: false, intentos: 0};
     pr.intentos++; pr.resuelto = true; pr.fecha = HOY;
-    progreso.ejercicios[ej.id] = pr; guardar();
+    progreso.ejercicios[ej.id] = pr; anotar('e'); guardar();
     mensaje(ejFallos === 0 ? (otraSolucion ? '¡Resuelto! Esa también sirve.' : '¡Resuelto a la primera!') : '¡Resuelto!', 'bien');
 }
 $('#aj-pista').addEventListener('click', () => {
@@ -531,20 +531,209 @@ $('#aj-plan').addEventListener('click', e => {
 });
 
 // --- Mi progreso ----------------------------------------------------------------------------------------------------
-function panelProgreso() {
-    const lineas = R.aperturas.map(a => ({a, l: progreso.lineas[a.id]}));
-    const sabidas = lineas.filter(x => x.l && x.l.caja >= 3).length, empezadas = lineas.filter(x => x.l).length;
-    const resueltos = R.ejercicios.filter(e => (progreso.ejercicios[e.id] || {}).resuelto).length;
-    const pendientes = lineas.filter(x => toca(x.a.id)).length;
-    $('#aj-progreso').innerHTML = `<div class="aj-tarjetas mb-3">
-        <div class="aj-tarjeta"><div class="cifra">${empezadas}<span class="fs-6 text-muted">/${R.aperturas.length}</span></div><div class="texto">líneas practicadas</div></div>
-        <div class="aj-tarjeta"><div class="cifra text-success">${sabidas}</div><div class="texto">líneas bien aprendidas (nivel 3 o más)</div></div>
-        <div class="aj-tarjeta"><div class="cifra">${resueltos}<span class="fs-6 text-muted">/${R.ejercicios.length}</span></div><div class="texto">ejercicios resueltos</div></div>
-        <div class="aj-tarjeta"><div class="cifra text-warning">${pendientes}</div><div class="texto">para repasar hoy</div></div></div>` +
-        '<div class="table-responsive"><table class="table table-sm align-middle small"><thead><tr><th>Línea</th><th>Nivel</th><th>Próximo repaso</th><th>Sin errores</th></tr></thead><tbody>' +
-        lineas.map(({a, l}) => `<tr><td>${esc(a.nombre)}</td><td>${nivelHtml(a.id)}</td><td>${l && l.proxima ? (l.proxima <= HOY ? '<span class="badge text-bg-warning">Hoy</span>' : l.proxima.split('-').reverse().join('/')) : '<span class="text-muted">—</span>'}</td><td>${l ? `${l.aciertos} de ${l.intentos}` : '—'}</td></tr>`).join('') +
-        '</tbody></table></div>';
+// Qué hizo cada día (t táctica, l líneas, a análisis, e ejercicios, j partidas) y metas por semana: se guardan en progreso.actividad.
+var METAS_BASE = {t: 100, l: 10, j: 3, a: 3, e: 10};
+var METAS_TXT = {t: ['Problemas de táctica', 'fa-bolt'], l: ['Repasos de repertorio', 'fa-chess-knight'], j: ['Partidas lentas jugadas', 'fa-chess'],
+    a: ['Partidas analizadas', 'fa-magnifying-glass-chart'], e: ['Ejercicios y errores repasados', 'fa-puzzle-piece']};
+function actividad() {
+    const a = progreso.actividad = progreso.actividad || {};
+    a.dias = a.dias || {}; a.metas = a.metas || {};
+    return a;
 }
+function anotar(clave, n = 1) {
+    const d = actividad().dias;
+    d[HOY] = d[HOY] || {};
+    d[HOY][clave] = (d[HOY][clave] || 0) + n;
+}
+const metas = () => Object.assign({}, METAS_BASE, actividad().metas);
+function semanaActual() {
+    const d = new Date(HOY + 'T12:00:00'), lunes = new Date(d);
+    lunes.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    return [0, 1, 2, 3, 4, 5, 6].map(k => { const x = new Date(lunes); x.setDate(lunes.getDate() + k); return x.toISOString().slice(0, 10); });
+}
+const JUGADAS_ORIGEN_P = ['mcolegio', 'chesscom', 'lichess'];
+function hechoSemana(dias) {
+    const d = actividad().dias, suma = k => dias.reduce((s, f) => s + ((d[f] || {})[k] || 0), 0);
+    // Las partidas jugadas cuentan también las traídas de Chess.com / Lichess (por su fecha).
+    const jugadas = progreso.propios.filter(p => p.tipo === 'partida' && JUGADAS_ORIGEN_P.includes(p.origen) && dias.includes(p.fecha)).length;
+    return {t: suma('t'), l: suma('l'), a: suma('a'), e: suma('e'), j: Math.max(jugadas, suma('j'))};
+}
+const PLAN_SEMANA = [
+    ['Lunes', 'Táctica (20 problemas) y repaso del repertorio.'],
+    ['Martes', 'Una partida lenta (15+10) y analizarla.'],
+    ['Miércoles', 'Táctica de su tema más débil y finales en «Ejercicios».'],
+    ['Jueves', 'Una rama nueva del repertorio y táctica.'],
+    ['Viernes', 'Una partida lenta y analizarla: repase sus errores.'],
+    ['Sábado', 'Contrarreloj de táctica y «Repasar fallados».'],
+    ['Domingo', 'Descanso o partida libre. Mire este panel: ¿qué falló esta semana?'],
+];
+
+// Gráfica de línea sencilla (una serie), con ayuda al pasar el mouse por cada punto.
+function lineaSvg(puntos, fmt, unidad) {
+    if (puntos.length < 2) return '<div class="aj-graf-vacia">Faltan datos: aparecerá cuando tenga al menos dos días.</div>';
+    const W = 600, H = 190, iz = 44, de = 12, ar = 12, ab = 26;
+    const ys = puntos.map(p => p.y), lo = Math.min(...ys), hi = Math.max(...ys), pad = Math.max(5, (hi - lo) * .15);
+    const min = Math.floor((lo - pad) / 10) * 10, max = Math.ceil((hi + pad) / 10) * 10;
+    const X = i => iz + (W - iz - de) * (puntos.length === 1 ? .5 : i / (puntos.length - 1)), Y = v => ar + (H - ar - ab) * (1 - (v - min) / (max - min || 1));
+    const marcas = [0, 1, 2, 3].map(k => min + (max - min) * k / 3);
+    const paso = (W - iz - de) / Math.max(1, puntos.length - 1);
+    const fecha = f => f ? f.slice(8, 10) + '/' + f.slice(5, 7) : '';
+    return `<svg class="aj-graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfica">
+      ${marcas.map(v => `<line class="rejilla" x1="${iz}" x2="${W - de}" y1="${Y(v)}" y2="${Y(v)}"/><text class="eje" x="${iz - 6}" y="${Y(v) + 4}" text-anchor="end">${fmt(v)}</text>`).join('')}
+      <text class="eje" x="${iz}" y="${H - 6}">${fecha(puntos[0].f)}</text><text class="eje" x="${W - de}" y="${H - 6}" text-anchor="end">${fecha(puntos[puntos.length - 1].f)}</text>
+      <polyline class="serie" points="${puntos.map((p, i) => `${X(i)},${Y(p.y)}`).join(' ')}"/>
+      <circle class="ultimo" cx="${X(puntos.length - 1)}" cy="${Y(puntos[puntos.length - 1].y)}" r="4.5"/>
+      ${puntos.map((p, i) => `<g class="punto"><rect x="${X(i) - paso / 2}" y="${ar}" width="${paso}" height="${H - ar - ab}"/><line x1="${X(i)}" x2="${X(i)}" y1="${ar}" y2="${H - ab}"/><circle cx="${X(i)}" cy="${Y(p.y)}" r="4.5"/><title>${esc(p.t || fecha(p.f))}: ${fmt(p.y)}${unidad}</title></g>`).join('')}
+    </svg>`;
+}
+function barrasHtml(filas, fmt) {
+    return filas.map(f => `<div class="aj-barra-fila ${f.k ? 'tocable' : ''}" ${f.k ? `data-hoy="tema:${esc(f.k)}" role="button" tabindex="0" title="Practicar ${esc(f.nombre)}"` : ''}><span class="nombre">${esc(f.nombre)}</span><span class="pista"><span class="valor ${f.clase || ''}" style="width:${f.pct > 0 ? Math.max(2, Math.min(100, f.pct)) : 0}%"></span></span><span class="cifra">${fmt(f)}</span></div>`).join('');
+}
+
+function planDeHoy() {
+    const t = tacDatos(), hoy = actividad().dias[HOY] || {}, items = [];
+    const repasos = R.aperturas.filter(a => toca(a.id));
+    if (repasos.length) items.push({icono: 'fa-calendar-check', txt: `Repasar ${repasos.length} ${repasos.length === 1 ? 'línea' : 'líneas'} de su repertorio (${repasos.slice(0, 3).map(a => esc(a.nombre)).join(', ')}${repasos.length > 3 ? '…' : ''})`, ir: 'repaso:' + repasos[0].id});
+    items.push({icono: 'fa-bolt', txt: `Táctica: ${hoy.t || 0} de 15 problemas hoy`, ir: 'tactica', hecho: (hoy.t || 0) >= 15});
+    const debil = temasOrdenados()[0];
+    if (debil && debil.pct < 65) items.push({icono: 'fa-bullseye', txt: `Su tema más débil: <b>${esc(TEMAS_ES[debil.k])}</b> (${debil.pct} % de aciertos). Haga 10 problemas de ese tema.`, ir: 'tema:' + debil.k});
+    const errores = R.ejercicios.filter(e => e.tema === 'Mis errores para repasar' && !(progreso.ejercicios[e.id] || {}).resuelto);
+    if (errores.length) items.push({icono: 'fa-rotate', txt: `Repasar ${Math.min(3, errores.length)} de sus ${errores.length} errores de partidas`, ir: 'error:' + errores[0].id});
+    const sinAnalizar = progreso.propios.filter(p => p.tipo === 'partida' && JUGADAS_ORIGEN_P.includes(p.origen) && p.precision === undefined && p.jugadas.length >= 4).length;
+    if (sinAnalizar) items.push({icono: 'fa-magnifying-glass-chart', txt: `Analizar ${sinAnalizar} ${sinAnalizar === 1 ? 'partida nueva' : 'partidas nuevas'} y sacar sus errores`, ir: 'analizar'});
+    const sem = hechoSemana(semanaActual()), dia = (new Date(HOY + 'T12:00:00').getDay() + 6) % 7;
+    if (sem.j < metas().j && (dia === 1 || dia === 4 || dia >= 5)) items.push({icono: 'fa-chess', txt: `Jugar una partida lenta (15+10) contra la computadora en nivel ${progreso.juego && progreso.juego.nivel || 1200} y analizarla`, ir: 'jugar', hecho: !!hoy.j});
+    return items;
+}
+function temasOrdenados() {
+    const t = tacDatos();
+    return Object.entries(t.temas).filter(([k, v]) => TEMAS_ES[k] && !TEMAS_GENERALES.has(k) && v[1] >= 5)
+        .map(([k, v]) => ({k, a: v[0], n: v[1], pct: Math.round(100 * v[0] / v[1])})).sort((x, y) => x.pct - y.pct || y.n - x.n);
+}
+function aperturasPropias() {
+    // Partidas jugadas agrupadas por las 3 primeras jugadas (y el color): dónde gana y dónde pierde.
+    const g = {};
+    for (const p of progreso.propios.filter(p => p.tipo === 'partida' && JUGADAS_ORIGEN_P.includes(p.origen) && !p.fen && p.jugadas.length >= 4)) {
+        const k = (p.lado === 'w' ? 'Con blancas: ' : 'Con negras: ') + p.jugadas.slice(0, 3).map((j, i) => (i % 2 ? '' : (i / 2 + 1) + '.') + j[0]).join(' ');
+        const x = g[k] = g[k] || {k, n: 0, g: 0, t: 0, p: 0, prec: []};
+        x.n++; if (p.resultado === 'gane') x.g++; else if (p.resultado === 'tablas') x.t++; else if (p.resultado === 'perdi') x.p++;
+        if (p.precision !== undefined) x.prec.push(p.precision);
+    }
+    return Object.values(g).sort((a, b) => b.n - a.n).slice(0, 8);
+}
+function erroresPorFase() {
+    const f = {apertura: 0, medio: 0, final: 0};
+    for (const p of progreso.propios.filter(p => p.tema === 'errores')) {
+        const n = +(p.fen.split(' ')[5] || 1), piezas = p.fen.split(' ')[0].replace(/[^qrbnQRBN]/g, '').length;
+        f[n <= 12 ? 'apertura' : piezas <= 6 ? 'final' : 'medio']++;
+    }
+    return f;
+}
+
+function panelProgreso() {
+    const t = tacDatos(), a = actividad(), m = metas(), dias = semanaActual(), sem = hechoSemana(dias);
+    const jugadas = progreso.propios.filter(p => p.tipo === 'partida' && JUGADAS_ORIGEN_P.includes(p.origen));
+    const analizadas = jugadas.filter(p => p.precision !== undefined && p.fecha).sort((x, y) => x.fecha < y.fecha ? -1 : 1);
+    const ult10 = analizadas.slice(-10), precMedia = ult10.length ? Math.round(ult10.reduce((s, p) => s + p.precision, 0) / ult10.length) : null;
+    const hace30 = sumarDias(HOY, -30), antes = [...t.historia].reverse().find(h => h[0] <= hace30) || t.historia[0];
+    const cambio = antes ? t.rating - antes[1] : 0;
+    const res = k => jugadas.filter(p => p.resultado === k).length;
+    const plan = planDeHoy();
+    const lineas = R.aperturas.map(x => ({a: x, l: progreso.lineas[x.id]}));
+    const sabidas = lineas.filter(x => x.l && x.l.caja >= 3).length;
+    const temas = temasOrdenados(), fases = erroresPorFase(), totalFases = fases.apertura + fases.medio + fases.final;
+    const aps = aperturasPropias();
+    const diaN = (new Date(HOY + 'T12:00:00').getDay() + 6) % 7;
+    const activo = f => { const d = a.dias[f] || {}; return Object.values(d).some(Boolean) || jugadas.some(p => p.fecha === f); };
+
+    $('#aj-progreso').innerHTML = `
+    <div class="aj-tarjetas mb-3">
+      <div class="aj-tarjeta"><div class="cifra">${t.rating}${t.rd > 150 ? '<span class="fs-6 text-muted">?</span>' : ''}</div><div class="texto">puntaje de táctica${t.historia.length > 1 ? ` · <span class="${cambio >= 0 ? 'text-success' : 'text-danger'}">${cambio >= 0 ? '▲ +' : '▼ '}${cambio}</span> en 30 días` : ''}</div></div>
+      <div class="aj-tarjeta"><div class="cifra">${precMedia === null ? '—' : precMedia + '<span class="fs-6 text-muted"> %</span>'}</div><div class="texto">precisión media (últimas ${ult10.length || 10} partidas)</div></div>
+      <div class="aj-tarjeta"><div class="cifra">${res('gane')}<span class="fs-6 text-muted"> / ${res('tablas')} / ${res('perdi')}</span></div><div class="texto">ganadas / tablas / perdidas</div></div>
+      <div class="aj-tarjeta"><div class="cifra">${t.dias || 0}</div><div class="texto">días seguidos con táctica · mejor racha ${t.mejor_racha || 0} problemas</div></div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-lg-6"><div class="aj-caja-prog">
+        <h3 class="h6 fw-bold"><i class="fas fa-list-check me-1"></i>Su plan para hoy</h3>
+        ${plan.map(x => `<div class="aj-hoy ${x.hecho ? 'hecho' : ''}"><i class="fas ${x.hecho ? 'fa-circle-check text-success' : x.icono}"></i><span class="flex-grow-1">${x.txt}</span><button class="btn btn-sm ${x.hecho ? 'btn-outline-secondary' : 'btn-primary'} py-0" data-hoy="${esc(x.ir)}">${x.hecho ? 'Más' : 'Ir'}</button></div>`).join('')}
+      </div></div>
+      <div class="col-lg-6"><div class="aj-caja-prog">
+        <h3 class="h6 fw-bold"><i class="fas fa-calendar-week me-1"></i>Esta semana</h3>
+        <div class="aj-semana">${dias.map((f, k) => `<div class="aj-dia ${activo(f) ? 'activo' : ''} ${f === HOY ? 'hoy' : ''}" title="${PLAN_SEMANA[k][0]}: ${PLAN_SEMANA[k][1]}"><span>${PLAN_SEMANA[k][0].slice(0, 2)}</span><i class="fas ${activo(f) ? 'fa-check' : f < HOY ? 'fa-minus' : 'fa-circle'}"></i></div>`).join('')}</div>
+        ${Object.keys(METAS_TXT).map(k => `<div class="aj-meta"><div class="d-flex justify-content-between"><span><i class="fas ${METAS_TXT[k][1]} me-1 text-muted"></i>${METAS_TXT[k][0]}</span><span class="${sem[k] >= m[k] ? 'text-success fw-bold' : ''}">${sem[k]} / ${m[k]}${sem[k] >= m[k] ? ' ✓' : ''}</span></div>
+          <div class="progress" style="height:6px" role="progressbar" aria-valuenow="${sem[k]}" aria-valuemax="${m[k]}"><div class="progress-bar ${sem[k] >= m[k] ? 'bg-success' : ''}" style="width:${m[k] ? Math.min(100, 100 * sem[k] / m[k]) : 0}%"></div></div></div>`).join('')}
+        <details class="mt-2 small"><summary>Cambiar mis metas semanales</summary>
+          <div class="aj-metas-form">${Object.keys(METAS_TXT).map(k => `<label>${METAS_TXT[k][0]}<input type="number" class="form-control form-control-sm" min="0" max="2000" data-meta="${k}" value="${m[k]}"></label>`).join('')}</div></details>
+      </div></div>
+
+      <div class="col-12"><div class="aj-caja-prog">
+        <h3 class="h6 fw-bold"><i class="fas fa-route me-1"></i>Plan semanal para subir de nivel</h3>
+        <p class="small text-muted mb-2">Para pasar de 1300 a 1500 lo que más sirve es: táctica todos los días, partidas lentas analizadas (no solo rápidas) y conocer bien 1 apertura con blancas y 2 defensas con negras.</p>
+        <div class="aj-plan-semana">${PLAN_SEMANA.map(([d, txt], k) => `<div class="${k === diaN ? 'hoy' : ''}"><b>${d}</b><span>${txt}</span></div>`).join('')}</div>
+      </div></div>
+
+      <div class="col-lg-6"><div class="aj-caja-prog">
+        <h3 class="h6 fw-bold mb-0">Puntaje de táctica</h3><div class="small text-muted mb-1">Un punto por día que resolvió problemas.</div>
+        ${lineaSvg(t.historia.slice(-90).map(h => ({f: h[0], y: h[1]})), v => Math.round(v), '')}
+      </div></div>
+      <div class="col-lg-6"><div class="aj-caja-prog">
+        <h3 class="h6 fw-bold mb-0">Precisión de sus partidas</h3><div class="small text-muted mb-1">Cada punto es una partida analizada por la computadora.</div>
+        ${lineaSvg(analizadas.slice(-40).map(p => ({f: p.fecha, y: p.precision, t: `${p.fecha.split('-').reverse().join('/')} · ${p.titulo}`})), v => Math.round(v), ' %')}
+      </div></div>
+
+      <div class="col-lg-6"><div class="aj-caja-prog">
+        <h3 class="h6 fw-bold mb-0">Temas de táctica</h3><div class="small text-muted mb-2">% de aciertos (temas con 5 problemas o más). Toque uno para practicarlo.</div>
+        ${temas.length ? `<div class="fw-semibold small">Para mejorar</div>${barrasHtml(temas.slice(0, 5).map(x => ({nombre: TEMAS_ES[x.k], pct: x.pct, n: x.n, k: x.k, clase: 'debil'})), f => `${f.pct} % <span class="text-muted">de ${f.n}</span>`)}
+          ${temas.length > 5 ? `<div class="fw-semibold small mt-2">Sus fuertes</div>${barrasHtml(temas.slice(-3).reverse().filter(x => !temas.slice(0, 5).includes(x)).map(x => ({nombre: TEMAS_ES[x.k], pct: x.pct, n: x.n})), f => `${f.pct} % <span class="text-muted">de ${f.n}</span>`)}` : ''}`
+          : '<div class="aj-graf-vacia">Resuelva unos 30 problemas de táctica y aquí verá sus temas débiles.</div>'}
+      </div></div>
+      <div class="col-lg-6"><div class="aj-caja-prog">
+        <h3 class="h6 fw-bold mb-0">¿Dónde pierde puntos?</h3><div class="small text-muted mb-2">Errores encontrados al analizar sus partidas, por fase de la partida.</div>
+        ${totalFases ? barrasHtml([['apertura', 'Apertura (jugadas 1-12)'], ['medio', 'Medio juego'], ['final', 'Final']].map(([k, n]) => ({nombre: n, pct: 100 * fases[k] / totalFases, n: fases[k]})), f => `${f.n} <span class="text-muted">(${Math.round(f.pct)} %)</span>`)
+          + `<div class="small mt-2">${fases.apertura >= fases.medio && fases.apertura >= fases.final ? 'Consejo: repase su repertorio; muchos errores llegan en la apertura.' : fases.final >= fases.medio ? 'Consejo: practique finales en «Ejercicios»; allí se le escapan puntos.' : 'Consejo: antes de cada jugada revise jaques, capturas y amenazas (las suyas y las del rival).'}</div>`
+          : '<div class="aj-graf-vacia">Traiga o juegue partidas y toque «Analizar mis partidas» en «Subir partidas».</div>'}
+      </div></div>
+
+      ${aps.length ? `<div class="col-12"><div class="aj-caja-prog">
+        <h3 class="h6 fw-bold mb-0">Sus aperturas en partidas reales</h3><div class="small text-muted mb-2">Agrupadas por las tres primeras jugadas. Si pierde mucho en una, súbala a su repertorio y practíquela.</div>
+        <div class="table-responsive"><table class="table table-sm align-middle small mb-0"><thead><tr><th>Apertura</th><th class="text-end">Partidas</th><th>Resultados</th><th class="text-end">Precisión</th></tr></thead><tbody>
+        ${aps.map(x => `<tr><td>${esc(x.k)}</td><td class="text-end">${x.n}</td><td><div class="aj-res-barra" title="${x.g} ganadas, ${x.t} tablas, ${x.p} perdidas">${x.g ? `<span class="g" style="flex:${x.g}">${x.g}</span>` : ''}${x.t ? `<span class="t" style="flex:${x.t}">${x.t}</span>` : ''}${x.p ? `<span class="p" style="flex:${x.p}">${x.p}</span>` : ''}</div></td><td class="text-end">${x.prec.length ? Math.round(x.prec.reduce((s, v) => s + v, 0) / x.prec.length) + ' %' : '—'}</td></tr>`).join('')}
+        </tbody></table></div></div></div>` : ''}
+
+      <div class="col-12"><details class="aj-caja-prog"><summary class="h6 fw-bold mb-0">Mis líneas de aperturas · ${sabidas} bien aprendidas de ${lineas.length}</summary>
+        <div class="table-responsive mt-2"><table class="table table-sm align-middle small"><thead><tr><th>Línea</th><th>Nivel</th><th>Próximo repaso</th><th>Sin errores</th></tr></thead><tbody>
+        ${lineas.map(({a: x, l}) => `<tr><td>${esc(x.repertorio ? x.repertorio + ' · ' + x.nombre : x.nombre)}</td><td>${nivelHtml(x.id)}</td><td>${l && l.proxima ? (l.proxima <= HOY ? '<span class="badge text-bg-warning">Hoy</span>' : l.proxima.split('-').reverse().join('/')) : '<span class="text-muted">—</span>'}</td><td>${l ? `${l.aciertos} de ${l.intentos}` : '—'}</td></tr>`).join('')}
+        </tbody></table></div></details></div>
+    </div>`;
+}
+$('#aj-progreso').addEventListener('change', e => {
+    const c = e.target.closest('[data-meta]');
+    if (!c) return;
+    actividad().metas[c.dataset.meta] = Math.max(0, Math.min(2000, parseInt(c.value, 10) || 0));
+    guardar(); panelProgreso();
+    const d = $('#aj-progreso details.mt-2'); if (d) d.open = true;
+});
+$('#aj-progreso').addEventListener('click', e => {
+    const b = e.target.closest('[data-hoy]');
+    if (!b) return;
+    const [que, dato] = b.dataset.hoy.split(':');
+    if (que === 'repaso') { irA('#aj-p-aperturas'); abrirApertura(dato, 'practicar'); }
+    else if (que === 'tactica' || que === 'tema') {
+        if (que === 'tema') {
+            if (!$(`#aj-tac-tema option[value="${dato}"]`)) $('#aj-tac-tema').insertAdjacentHTML('beforeend', `<option value="${dato}">${esc(TEMAS_ES[dato] || dato)}</option>`);
+            $('#aj-tac-tema').value = dato; tac = null;
+        }
+        tacModo = que === 'tema' ? 'tema' : tacModo === 'rush' ? 'entrenar' : tacModo;
+        $$('.aj-tac-modos [data-modo]').forEach(x => x.classList.toggle('activo', x.dataset.modo === tacModo));
+        $('#aj-tac-tema').classList.toggle('d-none', tacModo !== 'tema'); $('#aj-tac-rush').classList.add('d-none'); rush = null;
+        irA('#aj-p-tactica');
+    }
+    else if (que === 'error') { irA('#aj-p-ejercicios'); abrirEjercicio(dato); }
+    else if (que === 'analizar') { irA('#aj-p-subir'); setTimeout(() => $('#aj-lote').scrollIntoView({block: 'center', behavior: 'smooth'}), 200); }
+    else if (que === 'jugar') irA('#aj-p-jugar');
+});
 
 // --- General --------------------------------------------------------------------------------------------------------
 function posicionLibre(fen) {
@@ -587,6 +776,7 @@ $$('.aj-pestanas [data-bs-toggle]').forEach(b => b.addEventListener('shown.bs.ta
         else if (anPedidoFen) { const f = anPedidoFen; anPedidoFen = null; anNueva(f); $('#aj-an-partida').value = ''; tablero.orient = f.split(' ')[1]; estadoAn(''); pintarAn(); if ($('#aj-an-vivo').checked) evaluar(0).then(() => enAnalisis && pintarAn(false)).catch(() => {}); }
     }
     if (destino === '#aj-p-subir') listaMios();
+    raiz.classList.toggle('sin-tablero', destino === '#aj-p-progreso');   // el panel de progreso usa todo el ancho
     if (destino === '#aj-p-progreso') panelProgreso();
     if (destino === '#aj-p-ejercicios' && !ej) { listaEjercicios(); posicionLibre(); }
     if (destino === '#aj-p-aperturas') { if (ap) abrirApertura(ap.id, modo); else { listaAperturas(); posicionLibre(); } }
@@ -1240,6 +1430,7 @@ function registrarAnalisis(p, res) {
     const mias = res.clases.map((c, j) => ({c, j})).filter(x => turnoB(res.fens[x.j]) === (p.lado === 'w'));
     if (!mias.length) return 0;
     p.precision = Math.round(mias.reduce((s, x) => s + precision(x.c.perdida), 0) / mias.length * 10) / 10;
+    anotar('a');
     p.errores = ['imprecision', 'error', 'grave'].map(k => mias.filter(x => x.c.clase === k).length);
     let nuevos = 0;
     for (const {c, j} of mias) {
@@ -1536,7 +1727,7 @@ function terminar(resultado, motivo) {
     pararReloj(); p.fin = true; p.pensando = false; p.revisando = false;
     clearInterval(tReloj);
     $('#aj-jg-aviso').innerHTML = '';
-    progreso.juego.historial.push([HOY, p.nivel, resultado]);
+    progreso.juego.historial.push([HOY, p.nivel, resultado]); anotar('j');
     let guardada = null;
     if (p.sans.length >= 2) {
         // Si ya no cabe, se va la partida jugada más vieja (las propias del usuario nunca se borran solas).
@@ -1778,7 +1969,7 @@ function terminarTac(acierto, jugo) {
     if (acierto) t.fallados = t.fallados.filter(x => x !== tac.id);
     else if (!t.fallados.includes(tac.id)) { t.fallados.push(tac.id); if (t.fallados.length > 200) t.fallados.shift(); }
     if (tacModo === 'dia' && acierto) t.dia = HOY;
-    anotarDia(); guardar(); cabezaTactica();
+    anotar('t'); anotarDia(); guardar(); cabezaTactica();
     const temas = tac.temas.filter(x => TEMAS_ES[x] && !TEMAS_GENERALES.has(x)).map(x => TEMAS_ES[x]);
     const dtxt = puntua ? ` <span class="${delta >= 0 ? 'text-success' : 'text-danger'} fw-bold">${delta >= 0 ? '+' : ''}${delta}</span>` : ' <span class="text-muted small">(sin puntaje)</span>';
     txt = acierto ? `<div class="fw-bold text-success"><i class="fas fa-circle-check me-1"></i>¡Resuelto!${dtxt}</div>`
@@ -1859,7 +2050,7 @@ $('#aj-tac-rush').addEventListener('click', e => {
 function rushResultado(acierto) {
     if (!rush || rush.fin) return;
     if (acierto) { rush.bien++; rush.dificultad += 60; } else { rush.mal++; rush.dificultad = Math.max(400, rush.dificultad - 40); }
-    tacDatos().recientes.push(tac.id);
+    tacDatos().recientes.push(tac.id); anotar('t');
     mensaje(acierto ? '¡Bien!' : 'Fallo.', acierto ? 'bien' : 'mal');
     pintarRush();
     if (rush.mal >= 3) return finRush();

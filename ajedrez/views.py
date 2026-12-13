@@ -109,6 +109,20 @@ def _juego(v):
     return salida
 
 
+ACTIVIDADES = ('t', 'l', 'a', 'e', 'j')       # táctica, líneas de repertorio, análisis, ejercicios, partidas contra la computadora
+
+
+def _actividad(v):
+    """Lo que hizo cada día (para el plan semanal) y sus metas por semana."""
+    v = v if isinstance(v, dict) else {}
+    dias = {}
+    for k, x in sorted(((k, x) for k, x in (v.get('dias') or {}).items() if _fecha(k) and isinstance(x, dict)), reverse=True)[:120]:
+        dias[_fecha(k)] = {a: n for a in ACTIVIDADES if (n := _entero(x.get(a), 0, 10000))}
+    metas_in = v.get('metas') if isinstance(v.get('metas'), dict) else {}
+    metas = {a: _entero(metas_in.get(a), 0, 2000) for a in ACTIVIDADES if metas_in.get(a) not in (None, '')}
+    return {'dias': dias, 'metas': metas}
+
+
 def _fecha(v):
     try:
         return datetime.date.fromisoformat(str(v)[:10]).isoformat()
@@ -146,7 +160,8 @@ def limpiar(datos):
             vistos.add(p['id'])
             propios.append(p)
     return {'lineas': lineas, 'ejercicios': ejercicios, 'plan': plan, 'propios': propios,
-            'tactica': _tactica(datos.get('tactica')), 'juego': _juego(datos.get('juego'))}
+            'tactica': _tactica(datos.get('tactica')), 'juego': _juego(datos.get('juego')),
+            'actividad': _actividad(datos.get('actividad'))}
 
 
 def _base(request):

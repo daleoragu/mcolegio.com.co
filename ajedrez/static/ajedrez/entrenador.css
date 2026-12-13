@@ -169,3 +169,47 @@ body.aj-sin-scroll{overflow:hidden}
 .aj .aj-rep > summary .aj-grupo-tit { margin: 0; }
 .aj .aj-imp-ramas { font-size: .8em; color: var(--bs-secondary-color); white-space: normal; }
 .aj .aj-ap-ramas button b { font-weight: 600; }
+
+/* Mi progreso (panel premium) */
+.aj { --aj-serie: #257de0; --aj-tinta2: #666; --aj-rejilla: #e7e7e7; --aj-sup: #fff; --aj-bien: #0aac23; --aj-mal: #dc3c3d; --aj-medio: #9c9c9c; }
+[data-bs-theme="dark"] .aj { --aj-serie: #338ced; --aj-tinta2: #9c9c9c; --aj-rejilla: #303030; --aj-sup: #191919; }
+.aj .aj-caja-prog { background: var(--bs-body-bg); border: 1px solid var(--bs-border-color); border-radius: .75rem; padding: .85rem 1rem; height: 100%; }
+.aj details.aj-caja-prog > summary { cursor: pointer; }
+.aj .aj-hoy { display: flex; align-items: center; gap: .6rem; padding: .45rem 0; border-bottom: 1px dashed var(--bs-border-color); font-size: .9rem; }
+.aj .aj-hoy:last-child { border-bottom: 0; }
+.aj .aj-hoy > i { width: 1.2rem; text-align: center; color: var(--aj-serie); }
+.aj .aj-hoy.hecho > span { color: var(--aj-tinta2); text-decoration: line-through; }
+.aj .aj-semana { display: grid; grid-template-columns: repeat(7, 1fr); gap: .3rem; margin-bottom: .6rem; }
+.aj .aj-dia { text-align: center; border-radius: .5rem; padding: .25rem 0; background: var(--bs-tertiary-bg); font-size: .75rem; color: var(--aj-tinta2); }
+.aj .aj-dia span { display: block; font-weight: 600; }
+.aj .aj-dia.activo { background: rgba(10, 172, 35, .15); color: var(--bs-body-color); }
+.aj .aj-dia.activo i { color: var(--aj-bien); }
+.aj .aj-dia.hoy { outline: 2px solid var(--aj-serie); }
+.aj .aj-meta { font-size: .85rem; margin-bottom: .45rem; }
+.aj .aj-metas-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .4rem; margin-top: .4rem; }
+.aj .aj-plan-semana { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .4rem; font-size: .82rem; }
+.aj .aj-plan-semana > div { border: 1px solid var(--bs-border-color); border-radius: .5rem; padding: .4rem .55rem; }
+.aj .aj-plan-semana > div.hoy { border-color: var(--aj-serie); box-shadow: inset 0 0 0 1px var(--aj-serie); }
+.aj .aj-plan-semana b { display: block; }
+.aj .aj-graf { width: 100%; height: auto; display: block; }
+.aj .aj-graf .rejilla { stroke: var(--aj-rejilla); stroke-width: 1; }
+.aj .aj-graf .eje { fill: var(--aj-tinta2); font-size: 11px; }
+.aj .aj-graf .serie { fill: none; stroke: var(--aj-serie); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.aj .aj-graf .ultimo { fill: var(--aj-serie); stroke: var(--aj-sup); stroke-width: 2; }
+.aj .aj-graf .punto rect { fill: transparent; }
+.aj .aj-graf .punto line, .aj .aj-graf .punto circle { opacity: 0; }
+.aj .aj-graf .punto line { stroke: var(--aj-tinta2); stroke-width: 1; stroke-dasharray: 3 3; }
+.aj .aj-graf .punto circle { fill: var(--aj-serie); stroke: var(--aj-sup); stroke-width: 2; }
+.aj .aj-graf .punto:hover line, .aj .aj-graf .punto:hover circle { opacity: 1; }
+.aj .aj-graf-vacia { color: var(--aj-tinta2); font-size: .85rem; padding: 1.2rem .5rem; text-align: center; background: var(--bs-tertiary-bg); border-radius: .5rem; }
+.aj .aj-barra-fila { display: grid; grid-template-columns: minmax(90px, 34%) 1fr auto; align-items: center; gap: .5rem; font-size: .85rem; margin: .25rem 0; }
+.aj .aj-barra-fila .pista { height: 10px; background: var(--bs-tertiary-bg); border-radius: 5px; overflow: hidden; }
+.aj .aj-barra-fila .valor { display: block; height: 100%; background: var(--aj-serie); border-radius: 0 4px 4px 0; }
+.aj .aj-barra-fila .cifra { min-width: 5.5rem; text-align: right; }
+.aj .aj-res-barra { display: flex; gap: 2px; min-width: 120px; height: 18px; font-size: .7rem; line-height: 18px; color: #fff; text-align: center; }
+.aj .aj-res-barra span { border-radius: 3px; min-width: 16px; }
+.aj .aj-res-barra .g { background: var(--aj-bien); }
+.aj .aj-res-barra .t { background: var(--aj-medio); }
+.aj .aj-res-barra .p { background: var(--aj-mal); }
+.aj .aj-barra-fila.tocable { cursor: pointer; border-radius: .35rem; } .aj .aj-barra-fila.tocable:hover { background: var(--bs-tertiary-bg); }
+.aj.sin-tablero .aj-cuerpo{grid-template-columns:1fr}.aj.sin-tablero .aj-tablero-caja{display:none}
