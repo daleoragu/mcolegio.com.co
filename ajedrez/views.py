@@ -29,7 +29,7 @@ def _entero(v, minimo, maximo):
 
 
 def limpiar(datos):
-    """Solo lo que el entrenador guarda: {lineas: {id: {caja, proxima, aciertos, intentos}}, ejercicios: {id: {...}}}."""
+    """Solo lo que el entrenador guarda: {lineas: {id: {caja, proxima, aciertos, intentos}}, ejercicios: {id: {...}}, plan: {sesión: fecha}}."""
     datos = datos if isinstance(datos, dict) else {}
     lineas, ejercicios = {}, {}
     for clave, v in list((datos.get('lineas') or {}).items())[:100]:
@@ -40,7 +40,11 @@ def limpiar(datos):
         if _ID.match(str(clave)) and isinstance(v, dict):
             ejercicios[clave] = {'resuelto': bool(v.get('resuelto')), 'intentos': _entero(v.get('intentos'), 0, 100000),
                                  'fecha': _fecha(v.get('fecha'))}
-    return {'lineas': lineas, 'ejercicios': ejercicios}
+    plan = {}
+    for clave, v in list((datos.get('plan') or {}).items())[:100]:
+        if _ID.match(str(clave)) and _fecha(v):
+            plan[clave] = _fecha(v)
+    return {'lineas': lineas, 'ejercicios': ejercicios, 'plan': plan}
 
 
 def _base(request):

@@ -31,11 +31,21 @@
   .gm-cruz { width:54px; height:54px; position:relative; }
   .gm-cruz::before, .gm-cruz::after { content:""; position:absolute; background:#111; border-radius:3px; }
   .gm-cruz::before { left:18px; top:0; width:18px; height:54px; } .gm-cruz::after { top:18px; left:0; width:54px; height:18px; }
+  .gm-barra { display:flex; flex-wrap:wrap; align-items:center; gap:10px; background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:12px 14px; margin-bottom:12px; }
+  .gm-barra > div { flex:1 1 260px; }
+  .gm-item .gm-usar { margin-left:auto; flex:0 0 auto; background:#2b8a3e; color:#fff; font-size:7px; padding:6px 8px; border-radius:4px; cursor:pointer; }
+  .gm-item .gm-usar:hover { background:#40c057; }
+  .gm-item .gm-usar + .gm-ins { margin-left:8px; }
   .gm-redondos { display:flex; gap:10px; } .gm-redondos span { width:26px; height:26px; border-radius:50%; background:#c92a2a; box-shadow:inset 0 -3px 0 #7a1414; }
 </style>
 <div class="au">
 <div class="row g-3">
-  <div class="{% if c.es_docente %}col-lg-7{% else %}col-lg-8 mx-auto{% endif %}">
+  <div class="col-12 col-xl-10 mx-auto">
+    {% if c.es_docente %}<div class="gm-barra">
+      <div><b><i class="fas fa-gamepad me-1"></i>Juegos de la clase</b><span class="d-block small text-muted">Los juegos se crean en el menú de creación y se envían a una o varias clases.</span></div>
+      <a class="btn au-oro" href="{% url 'materiales:juegos' %}#crear"><i class="fas fa-plus me-1"></i>Nuevo juego con sus preguntas</a>
+      <a class="btn btn-outline-secondary" href="{% url 'materiales:juegos' %}"><i class="fas fa-folder-open me-1"></i>Mis juegos</a>
+    </div>{% endif %}
     <div class="gm-consola">
       <div class="gm-pantalla" id="gm-pantalla">
         <div class="gm-titulo">AULA ARCADE</div>
@@ -56,6 +66,10 @@
           <span class="cursor">►</span><span>ROMPECABEZAS Y RETOS<span class="tipo">Tangram, Hanói, Trancón, Safari, Cerditos, Ranas, Tablero 36, Cuadrantes, Empuja cajas, Bloque rodante, Cubo del binomio, Conejos, Perrito, Picas y fijas y más.</span></span>
         </a>
 
+        {% url 'ajedrez:inicio' as url_ajedrez %}{% if url_ajedrez %}<a class="gm-item" href="{{ url_ajedrez }}">
+          <span class="cursor">►</span><span>ENTRENADOR DE AJEDREZ<span class="tipo">Plan de entrenamiento por niveles, aperturas y defensas jugada por jugada, ejercicios de táctica y principios.</span></span>
+        </a>{% endif %}
+
         <div class="gm-seccion">▸ MASCOTA ACADÉMICA</div>
         <a class="gm-item" href="{% url 'aula:mascota' aula.pk %}">
           <span class="cursor">►</span><span>{% if c.es_docente %}MASCOTAS DE LA CLASE{% else %}MI MASCOTA{% endif %}<span class="tipo">Cuídela respondiendo preguntas: comida, sueño y baño. ¿Cuántos días la mantiene viva?</span></span>
@@ -66,6 +80,7 @@
         {% for k, nombre, desc, ins in tipos %}
         <a class="gm-item gm-practica" data-tipo="{{ k }}" href="{% url 'aula:juego_practica' aula.pk k 'matematicas' %}">
           <span class="cursor">►</span><span>{{ nombre|upper }}<span class="tipo">{{ desc }}</span></span>
+          {% if c.es_docente %}<span class="gm-usar" role="button" title="Crear un juego así con mis preguntas" data-href="{% url 'materiales:juegos' %}?tipo={{ k }}#crear">USAR</span>{% endif %}
           <span class="gm-ins" role="button" title="Instrucciones" data-instr="{{ ins }}" data-titulo="{{ nombre }}">?</span>
         </a>
         {% endfor %}
@@ -75,65 +90,9 @@
     </div>
   </div>
 
-  {% if c.es_docente %}
-  <div class="col-lg-5">
-    <form method="post" class="au-tarjeta" id="gm-form">{% csrf_token %}
-      <h6><i class="fas fa-plus me-1"></i>Nuevo juego con sus preguntas</h6>
-      <div class="small text-muted mb-2"><i class="fas fa-lightbulb me-1 text-warning"></i>También puede crearlo y probarlo en <a href="{% url 'materiales:juegos' %}">Planeación → Mis juegos</a> y enviarlo a varias clases a la vez.</div>
-      <label class="form-label small fw-bold mb-1">Juego</label>
-      <div class="row g-2 mb-2">
-        {% for k, nombre, desc, ins in tipos %}
-        <div class="col-6"><label class="border rounded-3 p-2 d-block h-100 small" style="cursor:pointer">
-          <input type="radio" name="tipo" value="{{ k }}" class="form-check-input me-1" {% if borrador.tipo == k or not borrador.tipo and forloop.first %}checked{% endif %}>
-          <b>{{ nombre }}</b><span class="d-block text-muted" style="font-size:.75rem">{{ desc }}</span>
-          <details class="ins-linea" onclick="event.stopPropagation()"><summary>Instrucciones</summary><p>{{ ins }}</p></details></label></div>
-        {% endfor %}
-      </div>
-      <input name="titulo" class="form-control mb-2" maxlength="60" required placeholder="Título (ej.: Fracciones, Unidad 2)" value="{{ borrador.titulo }}">
-      <label class="form-label small fw-bold mb-1" for="gm-preguntas">Preguntas estilo Saber</label>
-      <div id="gm-animaplano" class="border rounded-3 p-2 mb-2 small" style="display:none;background:#fff9db">
-        <b>Animaplano:</b> cada respuesta correcta es un punto de la cuadrícula (del 1 al 100); uniéndolos en orden aparece la figura.
-        Pegue sus operaciones (escriba <b>(nuevo trazo)</b> al comienzo de una pregunta para levantar el lápiz) o <b>deje el cuadro vacío</b> y la plataforma las arma:
-        <div class="d-flex gap-2 mt-1">
-          <select name="figura" class="form-select form-select-sm">{% for k, n in figuras %}<option value="{{ k }}" {% if borrador.figura == k %}selected{% endif %}>{{ n }}</option>{% endfor %}</select>
-          <select name="operaciones" class="form-select form-select-sm">{% for k, n in operaciones.items %}<option value="{{ k }}" {% if borrador.operaciones == k %}selected{% endif %}>{{ n }}</option>{% endfor %}</select>
-        </div>
-      </div>
-      <textarea name="preguntas" id="gm-preguntas" class="form-control mb-1" rows="9" required
-                style="font-family:ui-monospace,Consolas,monospace;font-size:.85rem"
-                placeholder="1. ¿Cuánto es 3/4 + 1/4?&#10;A) 1/2&#10;*B) 1&#10;C) 4/8&#10;D) 3/16&#10;&#10;2. ¿Qué fracción es mayor?&#10;A) 1/3&#10;*B) 1/2&#10;C) 1/4">{{ borrador.preguntas }}</textarea>
-      <div class="form-text mb-1 ep-ayuda-pegar">Pegue las preguntas numeradas, cada una con sus opciones (A, B, C…) y la correcta marcada con <b>*</b> o con una línea <b>RESPUESTA: B</b>. El juego pone cada opción en una galleta, un tanque, un ave, una plataforma o una baldosa, y cada 3 preguntas sube de nivel. «Une con líneas» usa solo la respuesta correcta de cada pregunta.</div>
-      <div class="d-flex align-items-center gap-2 mb-2"><label class="small fw-bold" for="gm-seg">Segundos por pregunta</label>
-        <input type="number" name="segundos" id="gm-seg" class="form-control form-control-sm" style="max-width:90px" min="5" max="120" value="{{ borrador.segundos|default:'20' }}">
-        <span class="form-text m-0">(los juegos con reloj)</span></div>
-      <div class="d-flex align-items-center gap-2 mb-2"><label class="small fw-bold" for="gm-vel">Velocidad</label>
-        <select name="velocidad" id="gm-vel" class="form-select form-select-sm" style="max-width:140px">
-          <option value="lenta" {% if borrador.velocidad == 'lenta' %}selected{% endif %}>Lenta</option>
-          <option value="normal" {% if not borrador.velocidad or borrador.velocidad == 'normal' %}selected{% endif %}>Normal</option>
-          <option value="rapida" {% if borrador.velocidad == 'rapida' %}selected{% endif %}>Rápida</option>
-        </select>
-        <span class="form-text m-0">(lenta: todo se mueve más despacio y hay más tiempo)</span></div>
-      <div class="d-flex align-items-center gap-2 mb-2"><label class="small fw-bold" for="gm-min">Minutos del partido</label>
-        <input type="number" name="minutos" id="gm-min" class="form-control form-control-sm" style="max-width:90px" min="1" max="60" value="{{ borrador.minutos|default:'5' }}">
-        <span class="form-text m-0">(solo tenis)</span></div>
-      {% include 'aula/_para.html' with actual=None prefijo='g' %}
-      {% include 'aula/_periodo_componente.html' with obj=None %}
-      <div class="form-check small mb-2"><input class="form-check-input" type="checkbox" name="al_banco" id="gm-al-banco">
-        <label class="form-check-label" for="gm-al-banco">Guardar estas preguntas en mi <a href="{% url 'aula:banco' %}" target="_blank">banco de preguntas</a> (tema: el título del juego)</label></div>
-      <button class="btn au-oro w-100">Publicar el juego</button>
-    </form>
-  </div>
-  {% endif %}
 </div>
 </div>
 {% include 'aula/_invertida_js.html' %}
-{% if c.es_docente %}
-<script src="{% static 'aula/juegos/editor.js' %}"></script>
-{{ max_opciones|json_script:"gm-max-opciones" }}
-<script>EditorPreguntas.montar({form: document.getElementById('gm-form'), texto: document.getElementById('gm-preguntas'), tipos: JSON.parse(document.getElementById('gm-max-opciones').textContent),
-                          banco: '{% url 'aula:banco_json' %}', planilla: '{% url 'aula:banco_planilla' %}', csrf: '{{ csrf_token }}',
-                          ia: '{% url 'materiales:ia' 'actividad' %}'});</script>
-{% endif %}
 <script>
 (function () {
   const BANCOS = [{% for k, n in bancos.items %}['{{ k }}', '{{ n|upper|escapejs }}'],{% endfor %}];
@@ -161,16 +120,8 @@
   });
 })();
 
-// Animaplano: las preguntas son opcionales (la plataforma las arma con la figura)
-(function () {
-  const caja = document.getElementById('gm-animaplano'), txt = document.getElementById('gm-preguntas');
-  if (!caja || !txt) return;
-  function ver() {
-    const t = document.querySelector('input[name="tipo"]:checked');
-    const es = t && t.value === 'animaplano';
-    caja.style.display = es ? '' : 'none'; txt.dataset.opcional = es ? '1' : '';
-  }
-  document.querySelectorAll('input[name="tipo"]').forEach(r => r.addEventListener('change', ver)); ver();
-})();
+// «Usar»: lleva al menú de creación con ese juego ya escogido
+document.querySelectorAll('.gm-usar').forEach(b => b.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); location.href = b.dataset.href; }));
+
 </script>
 {% endblock %}

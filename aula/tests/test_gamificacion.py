@@ -207,9 +207,14 @@ class Gamificacion(ColegioDePrueba):
         self.assertEqual((j.tipo, len(j.preguntas[0]['opciones'])), ('boxeo', 2))
         r = self.jugar(self.ana, [{'i': 0, 'opcion': 1}], j)
         self.assertEqual((r['aciertos'], r['total']), (1, 1))
-        # La página trae el editor con lo que cabe en cada juego
+        # Gamificación ya no trae el formulario: lleva al menú de creación (Mis juegos), que tiene el editor
         r = self.profe.get(f'{self.base}/')
+        self.assertNotContains(r, 'id="gm-form"')
+        self.assertContains(r, '/materiales/juegos/?tipo=boxeo#crear')
+        self.assertContains(r, '/ajedrez/')
+        r = self.profe.get('/materiales/juegos/?tipo=boxeo')
         self.assertContains(r, 'aula/juegos/editor.js')
+        self.assertContains(r, 'value="boxeo" class="form-check-input me-1" checked')
         self.assertContains(r, '"boxeo": 2')
         # El boxeo termina por KO: la nota es sobre lo respondido, y se puede jugar entre dos
         self.assertIn('boxeo', JuegoAula.TERMINAN_SOLOS)
@@ -466,7 +471,7 @@ class Gamificacion(ColegioDePrueba):
         self.assertTrue(PreguntaBanco.objects.filter(tema='Repaso de potencias', texto='¿2³?').exists())
         # Los estudiantes no entran
         self.assertEqual(self.cliente(self.ana.user).get('/aula/banco/').status_code, 403)
-        self.assertContains(self.profe.get(f'{self.base}/'), '/aula/banco/json/')
+        self.assertContains(self.profe.get('/materiales/juegos/'), '/aula/banco/json/')
 
     def test_planilla_de_preguntas_banco_y_editor(self):
         import io
@@ -492,7 +497,7 @@ class Gamificacion(ColegioDePrueba):
         self.assertIn('*A) 3/4', j['texto'])
         j = self.profe.post('/aula/banco/planilla/?leer=1&max=2', {'archivo': SimpleUploadedFile('p.xlsx', out.getvalue())}).json()
         self.assertEqual((j['texto'], len(j['errores'])), ('', 1))
-        self.assertContains(self.profe.get(f'{self.base}/'), '/aula/banco/planilla/')
+        self.assertContains(self.profe.get('/materiales/juegos/'), '/aula/banco/planilla/')
         # Práctica libre con las preguntas de la olimpiada de cada grado
         r = self.cliente(self.ana.user).get(f'{self.base}/practica/laberinto/olimpiada9/')
         self.assertEqual(r.status_code, 200)

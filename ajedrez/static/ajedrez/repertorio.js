@@ -269,6 +269,22 @@
          fen: 'r4rk1/pp2qppp/2nbbn2/2pp4/3P4/2PBPN2/PP1NQPPP/R4RK1 w - - 0 10', flechas: [['a1', 'e1'], ['f1', 'd1']]},
         {titulo: 'Piense en el plan del rival', texto: 'Antes de cada jugada pregúntese: ¿qué amenaza la jugada del rival? ¿Qué piezas quedaron sin defensa? Así se evitan la mayoría de errores.',
          fen: 'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 3 3', flechas: [['f3', 'f7'], ['c4', 'f7']]},
+        {titulo: 'Mate con dama y rey', texto: 'La dama encierra al rey en un cuadro cada vez más pequeño (dejándole una casilla de distancia, como un caballo). Cuando quede en la orilla, acerque su rey y dé mate. ¡Cuidado con ahogarlo: siempre déjele una jugada!',
+         fen: '8/8/8/4k3/8/8/8/3QK3 w - - 0 1', flechas: [['d1', 'd4'], ['e1', 'e2']]},
+        {titulo: 'Mate con torre y rey', texto: 'La torre corta al rey en una fila o columna. Los reyes se ponen frente a frente (oposición) y entonces la torre da jaque y lo empuja una fila. Repita hasta la orilla.',
+         fen: '8/8/8/4k3/8/8/8/R3K3 w - - 0 1', flechas: [['a1', 'a4'], ['e1', 'e2']]},
+        {titulo: 'La oposición', texto: 'Los reyes frente a frente con una casilla en medio: el que NO tiene que mover gana la pelea, porque el otro debe ceder el paso. Con rey y peón contra rey, el rey va delante del peón.',
+         fen: '8/8/4k3/8/4K3/4P3/8/8 b - - 0 1', flechas: [['e4', 'e5']]},
+        {titulo: 'La regla del cuadrado', texto: 'Para saber si el rey alcanza a un peón: dibuje un cuadrado desde el peón hasta la casilla donde corona. Si el rey puede entrar al cuadrado, lo alcanza.',
+         fen: '7k/8/8/8/p7/8/8/5K2 w - - 0 1', flechas: [['a4', 'a1'], ['f1', 'e2']]},
+        {titulo: 'Torres detrás de los peones pasados', texto: 'En los finales, la torre va detrás del peón pasado (el suyo o el del rival): a medida que el peón avanza, la torre gana fuerza.',
+         fen: '8/4k3/8/P7/8/8/8/R5K1 w - - 0 1', flechas: [['a1', 'a5'], ['a5', 'a8']]},
+        {titulo: 'El rey se activa en el final', texto: 'Con pocas piezas en el tablero ya no hay mate que temer: el rey se vuelve una pieza de ataque. Llévelo al centro y hacia los peones.',
+         fen: '8/5pk1/6p1/8/8/6P1/5PK1/8 w - - 0 1', flechas: [['g2', 'f3'], ['f3', 'e4']]},
+        {titulo: 'Un caballo en casilla fuerte', texto: 'Una casilla fuerte es la que ningún peón rival puede atacar. Un caballo apoyado por un peón en esa casilla vale tanto como una torre.',
+         fen: 'r4rk1/pp3ppp/3p4/3N4/4P3/8/PPP2PPP/R4RK1 w - - 0 1', flechas: [['e4', 'd5']]},
+        {titulo: 'Torres en la columna abierta', texto: 'Una columna sin peones es una autopista para las torres. Quien la tome primero puede entrar a la séptima fila del rival.',
+         fen: '2r2rk1/pp3ppp/8/8/8/8/PP3PPP/2R2RK1 w - - 0 1', flechas: [['c1', 'c7']]},
     ];
 
     // Ejercicios: fen, solución (jugada del jugador, respuesta, jugada del jugador…), tema y pista.
@@ -304,6 +320,20 @@
          pista: 'Una torre corta la séptima fila y la otra da mate en la octava.'},
         {id: 'e15', tema: 'Ataque descubierto', titulo: 'El caballo se aparta', fen: '4q3/7k/8/8/4N3/8/5PPP/4R1K1 w - - 0 1', sol: ['Nf6+', 'Kg6', 'Nxe8'], otras: ['Ng5+'],
          pista: 'Mueva el caballo con jaque: la torre queda mirando a la dama, y el caballo también puede atacarla.'},
+        {id: 'e16', tema: 'Mate en 1', titulo: 'Dama y alfil contra h7', fen: '5rk1/5ppp/8/7Q/8/3B4/5PPP/6K1 w - - 0 1', sol: ['Qxh7#'],
+         pista: 'El alfil de d3 apoya a la dama en la diagonal que llega a h7.'},
+        {id: 'e17', tema: 'Mate en 1', titulo: 'El pasillo, ahora con negras', fen: 'r5k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1', sol: ['Ra1#'],
+         pista: 'El rey blanco también está encerrado por sus peones.'},
+        {id: 'e18', tema: 'Mate en 1', titulo: 'El rey en la esquina', fen: '7k/8/6K1/8/8/8/8/3Q4 w - - 0 1', sol: ['Qd8#'],
+         pista: 'Su rey ya cuida g7 y h7. Falta cerrar la octava fila.'},
+        {id: 'e19', tema: 'Mate en 2', titulo: 'La dama abre el pasillo', fen: '3r2k1/5ppp/8/8/8/8/4QPPP/4R1K1 w - - 0 1', sol: ['Qe8+', 'Rxe8', 'Rxe8#'],
+         pista: 'La torre negra es la única que cuida la octava fila: oblíguela a irse.'},
+        {id: 'e20', tema: 'Ensartada', titulo: 'Jaque y la dama de atrás', fen: '8/8/8/q2k4/8/8/8/6KR w - - 0 1', sol: ['Rh5+', 'Kc6', 'Rxa5'],
+         pista: 'El rey y la dama negra están en la misma fila. Dé jaque por esa fila.'},
+        {id: 'e21', tema: 'Horquilla', titulo: 'El peón también hace horquillas', fen: '6k1/8/2n1b3/8/3PP3/8/8/6K1 w - - 0 1', sol: ['d5', 'Ne5', 'dxe6'],
+         pista: 'Un peón que avanza ataca en diagonal a dos casillas a la vez.'},
+        {id: 'e22', tema: 'Pieza sin defensa', titulo: 'La dama quedó sola', fen: '4k3/8/8/3q4/8/8/8/3RK3 w - - 0 1', sol: ['Rxd5'],
+         pista: 'Antes de jugar, mire qué piezas del rival no tienen quién las defienda.'},
     ];
 
     raiz.REPERTORIO_AJEDREZ = {aperturas, principios, ejercicios};

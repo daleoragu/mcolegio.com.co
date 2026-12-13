@@ -162,8 +162,8 @@ class Espacios(TestCase):
         from aula.models import Aula
         aula = Aula.objects.create(grupo=self.grupo)
         r = self.client.get(f'/aula/{aula.pk}/')
-        self.assertContains(r, 'class="me-grupos"')                   # barra lateral con los grupos
-        self.assertContains(r, 'Código ' + self.grupo.codigo)
+        self.assertContains(r, 'class="me-grupos"')                   # franja con los grupos
+        self.assertContains(r, f'<small>{self.grupo.codigo}</small>')
         self.assertContains(r, 'Panel del Aula')
         r = self.client.get('/materiales/')
         self.assertContains(r, 'Estudio de Planeación')

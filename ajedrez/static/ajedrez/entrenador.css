@@ -63,4 +63,22 @@
 .aj-tarjeta{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px}
 .aj-tarjeta .cifra{font-size:1.7rem;font-weight:800;line-height:1}
 .aj-tarjeta .texto{font-size:.8rem;color:#64748b}
+.aj-plan-cabeza{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.aj-etapa{border:1px solid #e2e8f0;border-left:5px solid var(--etapa);border-radius:12px;background:#fff;margin-bottom:10px;padding:0 12px}
+.aj-etapa summary{display:flex;align-items:center;gap:8px;padding:10px 0;cursor:pointer;font-weight:800;color:var(--etapa)}
+.aj-etapa summary .cuenta{margin-left:auto;font-size:.8rem;color:#64748b}
+.aj-etapa .meta{font-size:.85rem;color:#475569;margin:0 0 8px}
+.aj-sesion{border-top:1px dashed #e2e8f0;padding:10px 0}
+.aj-sesion .tit{font-weight:700}
+.aj-sesion .obj{font-size:.85rem;color:#64748b}
+.aj-sesion.hecha .tit{color:#64748b;text-decoration:line-through}
+.aj-sesion.siguiente{background:linear-gradient(90deg,rgba(29,78,216,.06),transparent);margin:0 -12px;padding:10px 12px}
+.aj-hecha{font-size:.8rem;white-space:nowrap;display:flex;align-items:center;gap:4px;cursor:pointer}
+.aj-acts{display:grid;gap:6px;margin-top:8px}
+.aj-act{display:flex;align-items:flex-start;gap:8px;text-align:left;width:100%;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:7px 10px;font-size:.88rem}
+button.aj-act:hover{border-color:var(--etapa,#1d4ed8);background:#fff}
+.aj-act > i{margin-top:3px;color:var(--etapa,#1d4ed8);width:16px;text-align:center}
+.aj-act.tarea{background:#fffbeb;border-color:#fde68a}
+.aj-act.tarea > i{color:#b45309}
+.aj-lecturas{display:grid;gap:4px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;font-size:.88rem}
 @media (prefers-reduced-motion:reduce){.aj-pieza{transition:none}.aj-tablero.error{animation:none}.aj-casilla.pista::before{animation:none}}
