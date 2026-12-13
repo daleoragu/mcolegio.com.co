@@ -27,6 +27,7 @@
                         {% if 'salon' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'aula' %}active{% endif %}" href="{% url 'aula:inicio' %}"><i class="fas fa-chalkboard-user fa-fw me-2 text-muted"></i>Mi Salón Virtual</a>{% endif %}
                         {% if 'acuerdos' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'acuerdos' %}active{% endif %}" href="{% url 'acuerdos:estudiante' %}"><i class="fas fa-handshake fa-fw me-2 text-muted"></i>Acuerdos pedagógicos</a>{% endif %}
                         {% if 'horarios' in mods %}<a class="dropdown-item {% if request.resolver_match.url_name == 'mi_horario' %}active{% endif %}" href="{% url 'horarios:mi_horario' %}"><i class="fas fa-calendar-week fa-fw me-2 text-muted"></i>Horario de clases</a>{% endif %}
+                        <a class="dropdown-item {% if request.resolver_match.app_name == 'ajedrez' %}active{% endif %}" href="{% url 'ajedrez:inicio' %}"><i class="fas fa-chess-knight fa-fw me-2 text-muted"></i>Entrenador de ajedrez</a>
                         {% if 'piar' in mods and user.estudiante.es_inclusion %}<a class="dropdown-item {% if request.resolver_match.url_name == 'mi_piar' %}active{% endif %}" href="{% url 'piar:mi_piar' %}"><i class="fas fa-universal-access fa-fw me-2 text-muted"></i>Mi PIAR</a>{% endif %}
                     </div>
                 </section>
@@ -117,6 +118,7 @@
                     <div class="mc-grupo-items">
                         {% if 'salon' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'aula' %}active{% endif %}" href="{% url 'aula:inicio' %}"><i class="fas fa-chalkboard-user fa-fw me-2 text-muted"></i>Mi Salón Virtual</a>{% endif %}
                         {% if 'salon' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'materiales' %}active{% endif %}" href="{% url 'materiales:lista' %}"><i class="fas fa-book-open-reader fa-fw me-2 text-muted"></i>Mis materiales</a>{% endif %}
+                        <a class="dropdown-item {% if request.resolver_match.app_name == 'ajedrez' %}active{% endif %}" href="{% url 'ajedrez:inicio' %}"><i class="fas fa-chess-knight fa-fw me-2 text-muted"></i>Entrenador de ajedrez</a>
                         {% if 'portal' in mods %}<a class="dropdown-item {% if 'configuracion-portal' in request.path %}active{% endif %}" href="{% url 'notas:configuracion_portal' %}"><i class="fas fa-newspaper fa-fw me-2 text-muted"></i>Gestionar Portal</a>{% endif %}
                     </div>
                 </section>

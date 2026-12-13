@@ -1,0 +1,76 @@
+{% extends base %}
+{% load static %}
+{% block page_title %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'ajedrez/entrenador.css' %}">
+<div class="aj" id="aj" data-guardar="{% url 'ajedrez:guardar' %}" data-hoy="{{ hoy }}">
+  {% csrf_token %}
+  <div class="aj-cabeza">
+    <h1 class="h3 fw-bold mb-0"><span class="aj-logo" aria-hidden="true"></span>Entrenador de ajedrez</h1>
+    <p class="text-muted mb-0 small">Aprenda aperturas y defensas jugada por jugada, practíquelas hasta sabérselas y resuelva ejercicios.</p>
+  </div>
+  <ul class="nav nav-pills aj-pestanas" role="tablist">
+    <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#aj-p-aperturas" type="button" role="tab"><i class="fas fa-chess-knight me-1"></i>Aperturas y defensas</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-ejercicios" type="button" role="tab" id="aj-tab-ejercicios"><i class="fas fa-puzzle-piece me-1"></i>Ejercicios</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-principios" type="button" role="tab"><i class="fas fa-lightbulb me-1"></i>Principios</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-progreso" type="button" role="tab"><i class="fas fa-chart-line me-1"></i>Mi progreso</button></li>
+  </ul>
+
+  <div class="aj-cuerpo">
+    <div class="aj-tablero-caja">
+      <div class="aj-tablero" id="aj-tablero" aria-label="Tablero de ajedrez"></div>
+      <div class="aj-bajo">
+        <div class="aj-mensaje" id="aj-mensaje" role="status" aria-live="polite"></div>
+        <div class="aj-controles" id="aj-controles"></div>
+      </div>
+    </div>
+
+    <div class="tab-content aj-lado">
+      <div class="tab-pane fade show active" id="aj-p-aperturas" role="tabpanel">
+        <div id="aj-repasar" class="aj-repasar"></div>
+        <div id="aj-lista-aperturas"></div>
+        <div id="aj-apertura" class="d-none">
+          <button class="btn btn-sm btn-link px-0" id="aj-volver-lista"><i class="fas fa-arrow-left me-1"></i>Todas las aperturas</button>
+          <h2 class="h5 fw-bold mb-1" id="aj-ap-nombre"></h2>
+          <div class="small text-muted mb-2" id="aj-ap-lado"></div>
+          <p class="mb-2" id="aj-ap-resumen"></p>
+          <div class="btn-group w-100 mb-2" role="group">
+            <input type="radio" class="btn-check" name="aj-modo" id="aj-modo-ver" value="ver" checked><label class="btn btn-outline-primary btn-sm" for="aj-modo-ver"><i class="fas fa-book-open me-1"></i>Aprender</label>
+            <input type="radio" class="btn-check" name="aj-modo" id="aj-modo-practicar" value="practicar"><label class="btn btn-outline-primary btn-sm" for="aj-modo-practicar"><i class="fas fa-dumbbell me-1"></i>Practicar</label>
+          </div>
+          <div class="aj-explicacion" id="aj-explicacion"></div>
+          <div class="aj-jugadas" id="aj-jugadas"></div>
+          <details class="mt-2"><summary class="fw-semibold small">El plan después de la apertura</summary><p class="small mt-1 mb-0" id="aj-ap-plan"></p></details>
+        </div>
+      </div>
+      <div class="tab-pane fade" id="aj-p-ejercicios" role="tabpanel">
+        <div id="aj-lista-ejercicios"></div>
+        <div id="aj-ejercicio" class="d-none">
+          <button class="btn btn-sm btn-link px-0" id="aj-volver-ejercicios"><i class="fas fa-arrow-left me-1"></i>Todos los ejercicios</button>
+          <div class="small text-uppercase fw-bold text-muted" id="aj-ej-tema"></div>
+          <h2 class="h5 fw-bold mb-1" id="aj-ej-titulo"></h2>
+          <p class="mb-2" id="aj-ej-turno"></p>
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-sm btn-outline-warning" id="aj-pista"><i class="far fa-lightbulb me-1"></i>Pista</button>
+            <button class="btn btn-sm btn-outline-secondary" id="aj-solucion"><i class="far fa-eye me-1"></i>Ver la solución</button>
+            <button class="btn btn-sm btn-outline-secondary" id="aj-reintentar"><i class="fas fa-rotate-left me-1"></i>Otra vez</button>
+            <button class="btn btn-sm btn-primary ms-auto" id="aj-siguiente-ej">Siguiente <i class="fas fa-arrow-right ms-1"></i></button>
+          </div>
+          <div class="small mt-2 text-muted" id="aj-ej-pista"></div>
+        </div>
+      </div>
+      <div class="tab-pane fade" id="aj-p-principios" role="tabpanel">
+        <p class="small text-muted">Ideas que sirven en cualquier apertura. Toque una para verla en el tablero.</p>
+        <div id="aj-principios" class="aj-principios"></div>
+      </div>
+      <div class="tab-pane fade" id="aj-p-progreso" role="tabpanel">
+        <div id="aj-progreso"></div>
+        <p class="small text-muted mt-3 mb-0">Cada línea que practica sin errores sube de nivel y vuelve a aparecer más tarde (1, 3, 7, 14 y 30 días). Si se equivoca, vuelve a empezar. Así se aprende de memoria sin cansarse.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{{ progreso|json_script:"aj-progreso-datos" }}
+<script src="{% static 'ajedrez/repertorio.js' %}"></script>
+<script type="module" src="{% static 'ajedrez/entrenador.js' %}"></script>
+{% endblock %}
