@@ -1,23 +1,24 @@
-MEJORAS MCOLEGIO 0163 — ACUMULADO (incluye 0158, 0159, 0160 y el arreglo urgente 0161)
-=====================================================================================
+MEJORAS MCOLEGIO 0164 (va después de la 0163)
+=============================================
 
 1. Arrastre el contenido de la carpeta «mejoras-mcolegio» sobre la raíz del
    proyecto y acepte reemplazar.
-2. Ejecute los comandos del final (migrate ajedrez y collectstatic)
+2. Ejecute:   python manage.py collectstatic --noinput
 3. Reinicie la aplicación.
+(No hay migraciones nuevas ni cambios en config/.)
 
-Con eso el Error 500 del panel queda resuelto (el menú ya no se rompe aunque
-el ajedrez no esté configurado) y quedan todas las mejoras de presentaciones:
-manos en imagen, 80 dibujos a color, línea de tiempo, pantalla completa, lupa,
-barras, edición rápida con doble clic, escritura por el contorno de cada letra.
-
-AHORA SÍ TRAE config/settings.py y config/urls.py con el ajedrez ya activado.
-(Las claves, base de datos y correo se siguen leyendo de las variables del
-servidor, así que no se pierde nada.)
-
-DESPUÉS DE PEGAR, ejecute en este orden:
-    python manage.py migrate ajedrez
-    python manage.py collectstatic --noinput
-y reinicie la aplicación. Aparece en el menú como «Entrenador de ajedrez».
-
-Por precaución, antes de pegar guarde una copia de su carpeta config/.
+QUÉ TRAE
+- Mis Estudiantes: los grupos quedan en una franja horizontal arriba; el
+  contenido usa todo el ancho.
+- Gamificación: ya no está el formulario largo a la derecha. El botón
+  «Nuevo juego con sus preguntas» y el botón verde «USAR» de cada juego llevan
+  al menú de creación (Planeación → Mis juegos) con ese juego ya escogido.
+- El Entrenador de ajedrez aparece dentro de «Juegos de lógica».
+- Ajedrez: nueva pestaña «Plan de entrenamiento» con 4 etapas (Iniciación,
+  Básico, Intermedio, Avanzado) y 24 sesiones; cada sesión tiene actividades
+  que abren la apertura, los ejercicios o el principio, y se marca «Hecha».
+  Además: 8 principios nuevos (mates básicos, oposición, regla del cuadrado,
+  finales de torre, casillas fuertes, columnas abiertas) y 7 ejercicios nuevos.
+- Presentaciones: al dar doble clic, la edición rápida muestra arriba una
+  vista previa animada de cómo aparece el elemento (escribir, pintar, colocar
+  con la mano…), con su tiempo. Se actualiza al cambiar el estilo.

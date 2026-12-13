@@ -359,6 +359,65 @@ $('#aj-principios').addEventListener('click', e => {
     tablero.pintar();
 });
 
+// --- Plan de entrenamiento ---------------------------------------------------------------------------------------------
+const P = window.PLAN_AJEDREZ || {etapas: [], lecturas: []};
+progreso.plan = progreso.plan || {};
+let principioPedido = null;
+const irA = sel => { const b = $(`.aj-pestanas [data-bs-target="${sel}"]`); if (b) b.click(); };
+function actividadHtml(a) {
+    if (a.ap) {
+        const x = R.aperturas.find(y => y.id === a.ap);
+        return x ? `<button class="aj-act" data-plan-ap="${x.id}"><i class="fas fa-chess-knight"></i><span><b>${esc(x.nombre)}</b> ${nivelHtml(x.id)}</span></button>` : '';
+    }
+    if (a.ej) {
+        const lista = R.ejercicios.filter(e => e.tema === a.ej);
+        if (!lista.length) return '';
+        const hechos = lista.filter(e => (progreso.ejercicios[e.id] || {}).resuelto).length;
+        return `<button class="aj-act" data-plan-ej="${esc(a.ej)}"><i class="fas fa-puzzle-piece"></i><span><b>Ejercicios: ${esc(a.ej)}</b> <small class="${hechos === lista.length ? 'text-success' : 'text-muted'}">${hechos}/${lista.length}</small></span></button>`;
+    }
+    if (a.pr) {
+        const k = R.principios.findIndex(y => y.titulo === a.pr);
+        return k < 0 ? '' : `<button class="aj-act" data-plan-pr="${k}"><i class="fas fa-lightbulb"></i><span><b>${esc(a.pr)}</b></span></button>`;
+    }
+    return `<div class="aj-act tarea"><i class="fas fa-pencil"></i><span>${esc(a.t)}</span></div>`;
+}
+function listaPlan() {
+    const todas = P.etapas.flatMap(e => e.sesiones);
+    const hechas = todas.filter(s => progreso.plan[s.id]).length;
+    const siguiente = todas.find(s => !progreso.plan[s.id]);
+    $('#aj-plan').innerHTML = `<div class="aj-plan-cabeza"><div><b>${hechas}</b> de ${todas.length} sesiones hechas</div>
+        <div class="progress" style="height:8px"><div class="progress-bar bg-success" style="width:${todas.length ? 100 * hechas / todas.length : 0}%"></div></div>
+        <div class="small text-muted mt-1">Dos o tres sesiones por semana, de 30 a 45 minutos. Marque cada sesión cuando la termine.</div></div>` +
+        P.etapas.map(et => {
+            const n = et.sesiones.filter(s => progreso.plan[s.id]).length;
+            const abierta = et.sesiones.includes(siguiente) || (!siguiente && et === P.etapas[P.etapas.length - 1]);
+            return `<details class="aj-etapa" style="--etapa:${et.color}" ${abierta ? 'open' : ''}><summary><span class="nombre">${esc(et.nombre)}</span><span class="cuenta">${n}/${et.sesiones.length}</span></summary>
+                <p class="meta">${esc(et.meta)}</p>` +
+                et.sesiones.map(s => `<div class="aj-sesion ${progreso.plan[s.id] ? 'hecha' : ''} ${s === siguiente ? 'siguiente' : ''}" id="aj-ses-${s.id}">
+                    <div class="d-flex align-items-start gap-2"><div class="flex-grow-1"><div class="tit">${esc(s.titulo)}${s === siguiente ? ' <span class="badge text-bg-primary">Sigue</span>' : ''}</div>
+                    <div class="obj">${esc(s.objetivo)}</div></div>
+                    <label class="aj-hecha"><input type="checkbox" data-plan-hecha="${s.id}" ${progreso.plan[s.id] ? 'checked' : ''}> Hecha</label></div>
+                    <div class="aj-acts">${s.actividades.map(actividadHtml).join('')}</div></div>`).join('') + '</details>';
+        }).join('') +
+        (P.lecturas.length ? `<div class="aj-lecturas"><div class="fw-bold small mb-1"><i class="fas fa-book me-1"></i>Para leer y seguir practicando</div>${P.lecturas.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.titulo)}</a>`).join('')}</div>` : '');
+}
+$('#aj-plan').addEventListener('change', e => {
+    const c = e.target.closest('[data-plan-hecha]');
+    if (!c) return;
+    if (c.checked) progreso.plan[c.dataset.planHecha] = HOY; else delete progreso.plan[c.dataset.planHecha];
+    guardar(); listaPlan();
+});
+$('#aj-plan').addEventListener('click', e => {
+    const b = e.target.closest('[data-plan-ap],[data-plan-ej],[data-plan-pr]');
+    if (!b) return;
+    if (b.dataset.planAp) { abrirApertura(b.dataset.planAp, 'ver'); irA('#aj-p-aperturas'); }
+    else if (b.dataset.planEj) {
+        const lista = R.ejercicios.filter(x => x.tema === b.dataset.planEj);
+        const e1 = lista.find(x => !(progreso.ejercicios[x.id] || {}).resuelto) || lista[0];
+        abrirEjercicio(e1.id); irA('#aj-p-ejercicios');
+    } else { principioPedido = +b.dataset.planPr; irA('#aj-p-principios'); }
+});
+
 // --- Mi progreso ----------------------------------------------------------------------------------------------------
 function panelProgreso() {
     const lineas = R.aperturas.map(a => ({a, l: progreso.lineas[a.id]}));
@@ -405,10 +464,16 @@ $$('.aj-pestanas [data-bs-toggle]').forEach(b => b.addEventListener('shown.bs.ta
     if (destino === '#aj-p-progreso') panelProgreso();
     if (destino === '#aj-p-ejercicios' && !ej) { listaEjercicios(); posicionLibre(); }
     if (destino === '#aj-p-aperturas') { if (ap) abrirApertura(ap.id, modo); else { listaAperturas(); posicionLibre(); } }
-    if (destino === '#aj-p-principios') { listaPrincipios(); const p = $('.aj-principio'); if (p) p.click(); }
+    if (destino === '#aj-p-principios') {
+        listaPrincipios();
+        const p = principioPedido != null ? $(`.aj-principio[data-pr="${principioPedido}"]`) : $('.aj-principio');
+        principioPedido = null;
+        if (p) { p.click(); p.scrollIntoView({block: 'nearest'}); }
+    }
+    if (destino === '#aj-p-plan') { listaPlan(); posicionLibre(); }
 }));
 
-listaAperturas(); listaEjercicios(); listaPrincipios();
+listaPlan(); listaAperturas(); listaEjercicios(); listaPrincipios();
 posicionLibre();
 const pedido = new URLSearchParams(location.search).get('repasar');
 if (pedido && R.aperturas.some(a => a.id === pedido)) abrirApertura(pedido, 'practicar');

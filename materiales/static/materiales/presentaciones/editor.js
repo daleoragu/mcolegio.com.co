@@ -631,6 +631,7 @@
         if (!b) return;
         if (b.dataset.ir) { ev.preventDefault(); sel = b.dataset.ir; seleccion(); panel(); if (dobleToque(b.dataset.ir)) abrirRapido(b.dataset.ir, ev.clientX, ev.clientY); return; }
         if (b.hasAttribute('data-cerrar-rapido')) { cerrarRapido(); return; }
+        if (b.hasAttribute('data-previa-otra')) { previa.t0 = performance.now(); return; }
         if (!el) return;
         if (b.dataset.estilo) { el.entrada = el.entrada || {}; el.entrada.efecto = b.dataset.estilo; if (!el.entrada.dur) el.entrada.dur = duracionInicial(el); cambio('estilo-rapido'); return; }
         if (b.dataset.girar) { el.giro = Math.round(((el.giro || 0) + +b.dataset.girar + 540) % 360 - 180); cambio('girar-' + el.id); return; }
@@ -687,6 +688,9 @@
             ['aparecer', 'Aparecer', 'fa-wand-magic-sparkles'], ['ninguno', 'Ya está', 'fa-thumbtack']];
         let h = `<div class="pe-rapido-cab"><b><i class="fas fa-sliders me-1"></i>${nombres[el.tipo]}${el.texto ? ': ' + esc(el.texto.split('\n')[0].slice(0, 24)) : ''}</b>` +
             `<button type="button" class="btn-close btn-sm" data-cerrar-rapido title="Cerrar (Esc)"></button></div><div class="pe-rapido-cuerpo">` +
+            `<div class="pe-rapido-previa"><canvas aria-label="Vista previa de cómo aparece"></canvas>` +
+            `<button type="button" class="btn btn-sm btn-light" data-previa-otra title="Ver otra vez"><i class="fas fa-rotate-right"></i></button>` +
+            `<span class="pe-previa-tiempo"></span></div>` +
             `<div class="small fw-semibold mb-1">¿Cómo aparece?</div><div class="pe-rapido-estilos mb-2">` +
             estilos.map(([v, t, i]) => `<button type="button" class="btn btn-sm ${en.efecto === v ? 'btn-primary' : 'btn-outline-secondary'}" data-estilo="${v}"><i class="fas ${i} me-1"></i>${t}</button>`).join('') + '</div>' +
             htmlElemento(el) +
@@ -719,9 +723,48 @@
         const cuerpo = $('.pe-rapido-cuerpo', rapido), arriba = cuerpo ? cuerpo.scrollTop : 0;
         rapido.innerHTML = htmlRapido(el);
         $('.pe-rapido-cuerpo', rapido).scrollTop = arriba;
+        iniciarPrevia();
     }
     function actualizarRapido() { if (!rapido.hidden) pintarRapido(); }
-    function cerrarRapido() { rapido.hidden = true; rapido.innerHTML = ''; }
+    function cerrarRapido() { rapido.hidden = true; rapido.innerHTML = ''; cancelAnimationFrame(previa.cuadro); previa.cuadro = 0; }
+
+    // Vista previa: el elemento aparece solo, en bucle, con su efecto, su tiempo y la mano (se reinicia con cada cambio).
+    const previa = {cuadro: 0, t0: 0};
+    function iniciarPrevia() {
+        cancelAnimationFrame(previa.cuadro);
+        const cv = $('.pe-rapido-previa canvas', rapido);
+        if (!cv) return;
+        const dpr = Math.min(2, window.devicePixelRatio || 1), cw = cv.clientWidth || 300, ch = Math.round(cw * 9 / 16);
+        cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+        previa.t0 = performance.now();
+        const paso = ahora => {
+            const el = elemento(), s = escena();
+            if (!el || rapido.hidden || !cv.isConnected) return;
+            const en = el.entrada || {}, efecto = motor.efecto(el), dur = efecto === 'ninguno' ? 0 : (en.dur || 1.5);
+            const ciclo = dur + 1.4, t = ((ahora - previa.t0) / 1000) % ciclo, p = dur ? Math.min(1, t / dur) : 1;
+            const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.fillStyle = s.fondo || motor.papel().fondo || '#fff'; ctx.fillRect(0, 0, W, H);
+            // Encuadre: el elemento (girado) con un margen alrededor.
+            const g = (el.giro || 0) * Math.PI / 180, bw = Math.abs(el.w * Math.cos(g)) + Math.abs(el.h * Math.sin(g)),
+                bh = Math.abs(el.w * Math.sin(g)) + Math.abs(el.h * Math.cos(g));
+            // «Colocar con la mano» y «deslizar» traen el elemento desde lejos: el cuadro abarca todo el recorrido.
+            const viaje = efecto === 'mano' ? ({abajo: [500, 900], izquierda: [-1700, 150], derecha: [1700, 150], arriba: [300, -1000]}[en.desde || 'abajo'] || [500, 900])
+                : efecto === 'deslizar' ? [0, 90] : [0, 0];
+            const k = Math.min(W / ((bw + Math.abs(viaje[0])) * 1.25), H / ((bh + Math.abs(viaje[1])) * 1.35));
+            const cx = el.x + el.w / 2 + viaje[0] / 2, cy = el.y + el.h / 2 + viaje[1] / 2;
+            ctx.save();
+            ctx.setTransform(k, 0, 0, k, W / 2 - k * cx, H / 2 - k * cy);
+            motor.manoEn = null; motor.tActual = t;
+            try { motor.dibujarElemento(ctx, s, el, p, {}); } catch (e) { /* un elemento a medio cargar no rompe el editor */ }
+            ctx.restore();
+            if (motor.manoEn && p < 1) motor.dibujarMano(ctx, motor.manoEn, W, H);
+            const etiqueta = $('.pe-previa-tiempo', rapido);
+            if (etiqueta) etiqueta.textContent = dur ? `${Math.min(t, dur).toFixed(1)} / ${dur.toFixed(1)} s` : 'Ya está en la escena';
+            previa.cuadro = requestAnimationFrame(paso);
+        };
+        previa.cuadro = requestAnimationFrame(paso);
+    }
     // Se cierra al tocar fuera (menos el escenario, la línea de tiempo y las ventanas que abre).
     document.addEventListener('pointerdown', ev => {
         if (rapido.hidden || !ev.target.closest) return;

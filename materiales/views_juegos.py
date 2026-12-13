@@ -108,8 +108,14 @@ def juegos(request, a):
         j.save()
         messages.success(request, f'«{j.titulo}» quedó en Mis juegos con {len(j.preguntas)} pregunta(s). Pruébelo y, cuando esté listo, envíelo a sus clases.')
         return redirect(reverse('materiales:juegos') + f'#j{j.pk}')
-    ctx = _contexto_formulario(a)
+    tipo = request.GET.get('tipo')                  # «Usar» desde Gamificación: llega con el juego escogido
+    ctx = _contexto_formulario(a, borrador={'tipo': tipo} if tipo in dict(_tipos_validos()) else None)
     return render(request, 'materiales/juegos.html', dict(ctx, mios=_lista(request, a), aulas=a.aulas(), logica=_logica()))
+
+
+def _tipos_validos():
+    from aula.models import JuegoAula
+    return JuegoAula.TIPOS
 
 
 def _lista(request, a):
