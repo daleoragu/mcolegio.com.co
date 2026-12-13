@@ -26,8 +26,17 @@
     const escala = () => escenario.clientWidth / ANCHO;
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
     const mundo = () => c.estilo === 'lienzo' || (c.estilo === 'pizarra' && c.pizarra_modo !== 'paginas');
+    const lim = (x, a, b) => Math.max(a, Math.min(b, x));
+    // Lupa y desplazamiento: qué parte de la escena se ve (z = aumento; ox, oy = esquina de arriba a la izquierda).
+    let vista = {z: 1, ox: 0, oy: 0};
+    const kz = () => escala() * vista.z;                 // px de pantalla por unidad de la escena
+    const vistaNormal = () => vista.z === 1 && !vista.ox && !vista.oy;
+    const usaVista = () => !modoMapa && (mundo() || !vistaNormal());
     // Las ventanas (modales) van al final de la página para que se vean también en pantalla completa.
     $$('.modal', raiz).forEach(m => document.body.appendChild(m));
+    const rapido = document.createElement('div');
+    rapido.id = 'pe-rapido'; rapido.className = 'pe-rapido'; rapido.hidden = true;
+    document.body.appendChild(rapido);
 
     // --- Deshacer / rehacer y guardado -----------------------------------------------------------------------
     let historial = [JSON.stringify(c)], pos = 0, ultimaClave = '', ultimaVez = 0;
@@ -85,8 +94,10 @@
         motor.poner(c);
         if (modoMapa) return dibujarMapa();
         const ocultar = escribiendo ? new Set([escribiendo]) : null;
-        motor.dibujarEscena(actual, canvas.getContext('2d'), canvas.width, canvas.height, {ocultar});
+        motor.dibujarEscena(actual, canvas.getContext('2d'), canvas.width, canvas.height,
+            {ocultar, vista: usaVista() ? Object.assign({mundo: mundo()}, vista) : null});
         seleccion();
+        barras();
         cabezal = null;
         if (!arrastreLinea) lineaTiempo();
     }
@@ -95,14 +106,17 @@
         $$('.pe-sel', capa).forEach(n => n.remove());
         const el = elemento();
         if (!el || modoMapa) return;
-        const k = escala(), d = document.createElement('div');
+        const k = kz(), d = document.createElement('div');
         d.className = 'pe-sel';
-        Object.assign(d.style, {left: el.x * k + 'px', top: el.y * k + 'px', width: el.w * k + 'px', height: el.h * k + 'px',
+        Object.assign(d.style, {left: (el.x - vista.ox) * k + 'px', top: (el.y - vista.oy) * k + 'px', width: el.w * k + 'px', height: el.h * k + 'px',
             transform: `rotate(${el.giro || 0}deg)`});
         const n = escena().elementos.indexOf(el) + 1;
         const efectos = {dibujar: 'dibujar', trazo: 'solo contorno', contorno: 'contorno y color', mano: 'la mano lo trae', revelar: 'la mano lo pinta', maquina: 'máquina', aparecer: 'aparece', deslizar: 'desliza', crecer: 'crece', girar: 'gira', ninguno: 'ya está'};
-        d.innerHTML = `<span class="t-orden">${n} · ${efectos[(el.entrada || {}).efecto] || ''}</span><span class="tirador t-tam" data-accion="tam"></span>` +
-            (el.tipo === 'texto' ? '<span class="tirador t-ancho" data-accion="ancho"></span>' : '') + '<span class="tirador t-giro" data-accion="giro"></span>';
+        // Esquinas: estiran parejo (sin deformar). Lados: estiran solo hacia ese lado. Con Alt, desde el centro.
+        const TIRADORES = [['nw', -1, -1], ['n', 0, -1], ['ne', 1, -1], ['e', 1, 0], ['se', 1, 1], ['s', 0, 1], ['sw', -1, 1], ['w', -1, 0]];
+        d.innerHTML = `<span class="t-orden">${n} · ${efectos[(el.entrada || {}).efecto] || ''}${el.giro ? ' · ' + Math.round(el.giro) + '°' : ''}</span>` +
+            TIRADORES.map(([c2, sx, sy]) => `<span class="tirador t-${c2}${sx && sy ? ' t-esq' : ' t-lado'}" data-accion="tam" data-sx="${sx}" data-sy="${sy}" title="${sx && sy ? 'Estirar parejo (Mayús: libre, Alt: desde el centro)' : 'Estirar hacia este lado'}"></span>`).join('') +
+            '<span class="tirador t-giro" data-accion="giro" title="Girar (se acomoda cada 15°)"></span>';
         capa.appendChild(d);
     }
 
@@ -157,6 +171,7 @@
     function irA(i) {
         terminarEscritura();
         actual = Math.max(0, Math.min(c.escenas.length - 1, i)); sel = null;
+        vista = {z: 1, ox: 0, oy: 0};
         if (modoMapa) salirMapa();
         $$('#pe-lista li').forEach((li, k) => li.classList.toggle('activa', k === actual));
         dibujar(); panel(); panelEscena();
@@ -327,8 +342,8 @@
 
     // --- Mover, cambiar tamaño y girar ----------------------------------------------------------------------------
     function puntoEscena(ev) {
-        const r = escenario.getBoundingClientRect(), k = r.width / ANCHO;
-        return [(ev.clientX - r.left) / k, (ev.clientY - r.top) / k];
+        const r = escenario.getBoundingClientRect(), k = r.width / ANCHO * vista.z;
+        return [(ev.clientX - r.left) / k + vista.ox, (ev.clientY - r.top) / k + vista.oy];
     }
     function dentro(el, x, y) {
         const cx = el.x + el.w / 2, cy = el.y + el.h / 2, a = -(el.giro || 0) * Math.PI / 180;
@@ -342,19 +357,26 @@
         const [x, y] = puntoEscena(ev);
         const tirador = ev.target.closest('[data-accion]');
         let el = elemento();
+        if (ev.button === 1 || espacio) { ev.preventDefault(); empezarPaneo(ev); return; }
         if (!tirador) {
             const els = escena().elementos;
             el = null;
             for (let k = els.length - 1; k >= 0; k--) if (dentro(els[k], x, y)) { el = els[k]; break; }
             if ((!el || el.id !== sel)) { sel = el ? el.id : null; seleccion(); panel(); }
-            if (!el) return;
+            // En el fondo: si se puede recorrer (pantalla infinita o con lupa), arrastrar mueve la vista.
+            if (!el) { if (usaVista()) empezarPaneo(ev); return; }
         }
         ev.preventDefault();
         capa.setPointerCapture(ev.pointerId);
-        gesto = {accion: tirador ? tirador.dataset.accion : 'mover', x0: x, y0: y, el, ini: JSON.parse(JSON.stringify(el)), movido: false};
+        gesto = {accion: tirador ? tirador.dataset.accion : 'mover', x0: x, y0: y, el, ini: JSON.parse(JSON.stringify(el)), movido: false,
+            sx: tirador ? +tirador.dataset.sx || 0 : 0, sy: tirador ? +tirador.dataset.sy || 0 : 0};
     });
     capa.addEventListener('pointermove', ev => {
         if (!gesto) return;
+        if (gesto.accion === 'pan') {
+            vista.ox = gesto.ox - (ev.clientX - gesto.cx) / kz(); vista.oy = gesto.oy - (ev.clientY - gesto.cy) / kz();
+            limitarVista(); dibujar(); return;
+        }
         const [x, y] = puntoEscena(ev), el = gesto.el, ini = gesto.ini;
         gesto.movido = true;
         const a = (ini.giro || 0) * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a);
@@ -367,40 +389,54 @@
             const cerca = Math.round(g / 15) * 15;
             el.giro = Math.abs(g - cerca) < 4 ? cerca : Math.round(g);
         } else {
-            // La esquina de arriba a la izquierda queda quieta (en los ejes del elemento).
+            // Estirar desde un tirador: queda quieto el lado (o la esquina) opuesto, o el centro con Alt.
+            const sx = gesto.sx, sy = gesto.sy, desdeCentro = ev.altKey;
             const cx0 = ini.x + ini.w / 2, cy0 = ini.y + ini.h / 2;
-            const ax = cx0 + (-ini.w / 2) * cos - (-ini.h / 2) * sin, ay = cy0 + (-ini.w / 2) * sin + (-ini.h / 2) * cos;
-            const vx = (x - ax) * cos + (y - ay) * sin, vy = -(x - ax) * sin + (y - ay) * cos;
-            let w = Math.max(30, vx), h = Math.max(20, vy);
-            if (gesto.accion === 'ancho') h = ini.h;
-            else if (el.tipo === 'imagen' || el.tipo === 'icono' || el.tipo === 'texto' || ev.shiftKey) {
-                const s = Math.max(w / ini.w, h / ini.h, 0.05); w = ini.w * s; h = ini.h * s;
-                if (el.tipo === 'texto') el.tam = Math.max(8, Math.round(ini.tam * s));
-            }
-            const ncx = ax + (w / 2) * cos - (h / 2) * sin, ncy = ay + (w / 2) * sin + (h / 2) * cos;
+            const lx = (x - cx0) * cos + (y - cy0) * sin, ly = -(x - cx0) * sin + (y - cy0) * cos;
+            let w = ini.w, h = ini.h;
+            if (sx) w = desdeCentro ? 2 * sx * lx : sx * lx + ini.w / 2;
+            if (sy) h = desdeCentro ? 2 * sy * ly : sy * ly + ini.h / 2;
+            w = Math.max(20, w); h = Math.max(16, h);
+            const parejo = sx && sy && (el.tipo === 'forma' ? ev.shiftKey : !ev.shiftKey);
+            if (parejo) { const f = Math.max(w / ini.w, h / ini.h, 0.05); w = ini.w * f; h = ini.h * f; }
+            if (el.tipo === 'texto' && parejo) el.tam = Math.max(8, Math.round(ini.tam * w / ini.w));
+            const lcx = desdeCentro || !sx ? 0 : sx * (w - ini.w) / 2, lcy = desdeCentro || !sy ? 0 : sy * (h - ini.h) / 2;
+            const ncx = cx0 + lcx * cos - lcy * sin, ncy = cy0 + lcx * sin + lcy * cos;
             el.w = Math.round(w); el.h = Math.round(h); el.x = Math.round(ncx - w / 2); el.y = Math.round(ncy - h / 2);
         }
         dibujar();
     });
     capa.addEventListener('pointerup', () => {
-        if (gesto && gesto.movido) cambio('gesto');
+        if (gesto && gesto.movido && gesto.accion !== 'pan') cambio('gesto');
+        if (gesto && gesto.accion === 'pan') capa.classList.remove('paneando');
         gesto = null;
     });
+    // Doble clic: abre la edición rápida del elemento (y en textos, además, se escribe ahí mismo).
     capa.addEventListener('dblclick', ev => {
         if (modoMapa) return;
         const el = elemento();
-        if (el && (el.tipo === 'texto' || el.tipo === 'forma')) empezarEscritura(el);
+        if (!el) return;
+        abrirRapido(el.id, ev.clientX, ev.clientY);
+        if (el.tipo === 'texto' || el.tipo === 'forma') empezarEscritura(el);
     });
+    function empezarPaneo(ev) {
+        capa.setPointerCapture(ev.pointerId);
+        capa.classList.add('paneando');
+        gesto = {accion: 'pan', cx: ev.clientX, cy: ev.clientY, ox: vista.ox, oy: vista.oy};
+    }
+    let espacio = false;
+    document.addEventListener('keydown', ev => { if (ev.code === 'Space' && !(ev.target.closest && ev.target.closest('input,textarea,select,[contenteditable]'))) { if (usaVista()) ev.preventDefault(); espacio = true; capa.classList.add('panear'); } });
+    document.addEventListener('keyup', ev => { if (ev.code === 'Space') { espacio = false; capa.classList.remove('panear'); } });
 
     // Escribir dentro del escenario.
     function empezarEscritura(el) {
         terminarEscritura();
         escribiendo = el.id;
-        const k = escala(), t = document.createElement('textarea');
+        const k = kz(), t = document.createElement('textarea');
         t.className = 'pe-escribir';
         t.value = el.texto || '';
         const tema = c.tema;
-        Object.assign(t.style, {left: el.x * k + 'px', top: el.y * k + 'px', width: el.w * k + 'px', height: Math.max(el.h, (el.tam || 48) * 1.3) * k + 'px',
+        Object.assign(t.style, {left: (el.x - vista.ox) * k + 'px', top: (el.y - vista.oy) * k + 'px', width: el.w * k + 'px', height: Math.max(el.h, (el.tam || 48) * 1.3) * k + 'px',
             transform: `rotate(${el.giro || 0}deg)`, font: `${el.cursiva ? 'italic ' : ''}${el.negrita ? 700 : 400} ${(el.tam || 48) * k}px ${MotorPresentacion.familia(el.fuente, tema.fuente)}`,
             color: el.color || (['tablero', 'pizarra_negra', 'oscuro', 'plano'].includes(tema.papel) ? '#0f172a' : tema.color), textAlign: el.tipo === 'forma' ? 'center' : (el.alinear || 'left')});
         t.addEventListener('input', () => { el.texto = t.value; cambio('texto-' + el.id, {sinDibujar: true, sinPanel: true}); });
@@ -420,6 +456,12 @@
     document.addEventListener('keydown', ev => {
         const enCampo = ev.target.closest && ev.target.closest('input,textarea,select,[contenteditable]');
         const ctrl = ev.ctrlKey || ev.metaKey;
+        if (ev.key === 'Escape' && !rapido.hidden && !escribiendo) { cerrarRapido(); return; }
+        if (ctrl && !enCampo && !modoMapa && ['+', '=', '-', '0'].includes(ev.key)) {
+            ev.preventDefault();
+            if (ev.key === '0') ajustarVista(); else zoomEn(vista.z * (ev.key === '-' ? 1 / 1.25 : 1.25));
+            return;
+        }
         if (ctrl && ev.key.toLowerCase() === 'z' && !enCampo) { ev.preventDefault(); volverA(pos - 1); return; }
         if (ctrl && (ev.key.toLowerCase() === 'y' || (ev.shiftKey && ev.key.toLowerCase() === 'z')) && !enCampo) { ev.preventDefault(); volverA(pos + 1); return; }
         if (enCampo || viendo) return;
@@ -476,6 +518,7 @@
     const EFECTOS = [['dibujar', 'La mano lo dibuja'], ['trazo', 'La mano dibuja solo el contorno (sin color)'], ['contorno', 'La mano dibuja el contorno y luego lo colorea'], ['revelar', 'La mano lo pinta de lado a lado'],
         ['mano', 'La mano lo trae (lo mueve a su sitio)'], ['maquina', 'Máquina de escribir (letra por letra)'], ['aparecer', 'Aparecer'], ['deslizar', 'Deslizar'],
         ['crecer', 'Crecer'], ['girar', 'Girar'], ['ninguno', 'Sin animación (ya está)']];
+    const TRANSICIONES = [['borrar', 'La mano borra la página'], ['fundido', 'Fundido'], ['deslizar', 'Deslizar (hoja nueva)'], ['empujar', 'Empujar'], ['zoom', 'Zoom'], ['corte', 'Sin transición']];
     const DESDE = [['abajo', 'Desde abajo'], ['izquierda', 'Desde la izquierda'], ['derecha', 'Desde la derecha'], ['arriba', 'Desde arriba']];
     const PINTADOS = [['liso', 'Liso'], ['rayado', 'Rayado (líneas)'], ['crayon', 'Crayón (garabato)'], ['acuarela', 'Acuarela']];
     const AYUDA_EFECTO = {
@@ -492,60 +535,65 @@
     const colorCampo = (prop, valor, quitar) => `<div class="pe-fila"><input type="color" class="form-control form-control-color" data-prop="${prop}" value="${valor || (prop === 'color' ? (motor.colorTexto(escena()) || '#1f2937') : '#ffffff')}"${valor ? '' : ' style="opacity:.45"'}>` +
         (quitar ? `<button type="button" class="btn btn-sm btn-link px-1" data-quitar="${prop}">${valor ? quitar : '<span class="text-muted">(ninguno)</span>'}</button>` : '') + '</div>';
 
-    function panel() {
+    // Los campos de un elemento (se usan en el panel de la derecha y en la edición rápida del doble clic).
+    function htmlElemento(el) {
+        let h = '';
+        const en = el.entrada || {};
+        if (el.tipo === 'texto') {
+            h += `<label class="form-label small mb-1">Texto</label><textarea class="form-control form-control-sm mb-2" rows="3" data-prop="texto">${esc(el.texto)}</textarea>` +
+                `<div class="row g-2 mb-2"><div class="col-5"><label class="form-label small mb-1">Tamaño</label><input type="number" class="form-control form-control-sm" min="8" max="400" data-prop="tam" value="${el.tam}"></div>` +
+                `<div class="col-7"><label class="form-label small mb-1">Letra</label><select class="form-select form-select-sm" data-prop="fuente"><option value="">La del estilo</option>${opciones(FUENTES.map(f => [f, f]), el.fuente)}</select></div></div>` +
+                `<div class="btn-group btn-group-sm mb-2 w-100">` +
+                `<button type="button" class="btn btn-outline-secondary${el.negrita ? ' active' : ''}" data-alternar="negrita"><b>N</b></button>` +
+                `<button type="button" class="btn btn-outline-secondary${el.cursiva ? ' active' : ''}" data-alternar="cursiva"><i>C</i></button>` +
+                ['left', 'center', 'right'].map(a => `<button type="button" class="btn btn-outline-secondary${el.alinear === a ? ' active' : ''}" data-alinear="${a}"><i class="fas fa-align-${a}"></i></button>`).join('') + '</div>' +
+                `<div class="row g-2 mb-2"><div class="col"><label class="form-label small mb-1">Color</label>${colorCampo('color', el.color, 'Del estilo')}</div>` +
+                `<div class="col"><label class="form-label small mb-1">Resaltado</label>${colorCampo('fondo', el.fondo, 'Quitar')}</div></div>`;
+        } else if (el.tipo === 'forma') {
+            h += `<label class="form-label small mb-1">Forma</label><select class="form-select form-select-sm mb-2" data-prop="forma">${opciones([['rect', 'Rectángulo'], ['redondeado', 'Redondeado'], ['elipse', 'Elipse'], ['globo', 'Globo de diálogo'], ['triangulo', 'Triángulo'], ['estrella', 'Estrella'], ['flecha', 'Flecha'], ['linea', 'Línea']], el.forma)}</select>` +
+                `<div class="row g-2 mb-2"><div class="col"><label class="form-label small mb-1">Borde</label>${colorCampo('color', el.color, 'Del estilo')}</div>` +
+                `<div class="col"><label class="form-label small mb-1">Relleno</label>${colorCampo('relleno', el.relleno, 'Quitar')}</div></div>` +
+                `<label class="form-label small mb-1">Cómo se pinta el relleno</label><select class="form-select form-select-sm mb-2" data-prop="pintado">${opciones(PINTADOS, el.pintado || 'liso')}</select>` +
+                `<label class="form-label small mb-1">Grosor del borde: ${el.grosor}</label><input type="range" class="form-range" min="0" max="30" data-prop="grosor" value="${el.grosor}">` +
+                `<label class="form-label small mb-1">Texto dentro</label><textarea class="form-control form-control-sm mb-2" rows="2" data-prop="texto">${esc(el.texto)}</textarea>` +
+                `<div class="row g-2 mb-2"><div class="col-5"><input type="number" class="form-control form-control-sm" min="8" max="300" data-prop="tam" value="${el.tam}" title="Tamaño del texto"></div>` +
+                `<div class="col-7"><select class="form-select form-select-sm" data-prop="fuente"><option value="">La del estilo</option>${opciones(FUENTES.map(f => [f, f]), el.fuente)}</select></div></div>`;
+        } else if (el.tipo === 'icono') {
+            const ic = dibujoInfo(el.icono);
+            if (ic && ic.c) h += `<div class="mb-2"><b>${esc(ic.t)}</b> <button type="button" class="btn btn-sm btn-link" id="pe-cambiar-icono">Cambiar dibujo</button></div>` +
+                '<div class="small text-muted mb-2">Este dibujo ya trae sus colores: la mano primero hace el boceto y después lo colorea. Con «La mano dibuja solo el contorno» se queda en boceto.</div>';
+            else if (el.icono.startsWith('banco-')) h += `<div class="mb-2"><b>${esc(ic ? ic.t : el.icono)}</b> <button type="button" class="btn btn-sm btn-link" id="pe-cambiar-icono">Cambiar dibujo</button></div>` +
+                `<label class="form-label small mb-1">Color de la tinta</label>${colorCampo('color', el.color, 'Del estilo')}`;
+            else h += `<div class="mb-2"><b>${esc(ic ? ic.t : el.icono)}</b> <button type="button" class="btn btn-sm btn-link" id="pe-cambiar-icono">Cambiar dibujo</button></div>` +
+                `<div class="row g-2 mb-2"><div class="col"><label class="form-label small mb-1">Color</label>${colorCampo('color', el.color, 'Del estilo')}</div>` +
+                `<div class="col"><label class="form-label small mb-1">Relleno</label>${colorCampo('relleno', el.relleno, 'Quitar')}</div></div>` +
+                `<label class="form-label small mb-1">Cómo se pinta el relleno</label><select class="form-select form-select-sm mb-2" data-prop="pintado">${opciones(PINTADOS, el.pintado || 'liso')}</select>` +
+                `<label class="form-label small mb-1">Grosor del trazo: ${el.grosor}</label><input type="range" class="form-range" min="1" max="12" step="0.5" data-prop="grosor" value="${el.grosor}">`;
+        } else {
+            h += `<button type="button" class="btn btn-sm btn-outline-secondary mb-2" id="pe-cambiar-imagen"><i class="far fa-image me-1"></i>Cambiar imagen</button>`;
+        }
+        h += `<label class="form-label small mb-1">Transparencia</label><input type="range" class="form-range" min="0.1" max="1" step="0.05" data-prop="opacidad" value="${el.opacidad == null ? 1 : el.opacidad}">` +
+            `<hr class="my-2"><div class="small fw-semibold mb-1"><i class="fas fa-wand-magic-sparkles me-1"></i>Cómo entra</div>` +
+            `<select class="form-select form-select-sm mb-1" data-entrada="efecto">${opciones(EFECTOS, en.efecto)}</select>` +
+            (AYUDA_EFECTO[en.efecto] ? `<div class="form-text mt-0 mb-2">${AYUDA_EFECTO[en.efecto]}</div>` : '<div class="mb-2"></div>') +
+            (en.efecto === 'mano' ? `<select class="form-select form-select-sm mb-2" data-entrada="desde">${opciones(DESDE, en.desde || 'abajo')}</select>` : '') +
+            `<div class="row g-2 mb-2"><div class="col"><label class="form-label small mb-1">Dura (s)</label><input type="number" class="form-control form-control-sm" min="0.1" max="30" step="0.1" data-entrada="dur" value="${en.dur}"></div>` +
+            `<div class="col"><label class="form-label small mb-1">Espera antes (s)</label><input type="number" class="form-control form-control-sm" min="0" max="30" step="0.1" data-entrada="retraso" value="${en.retraso || 0}"></div></div>` +
+            (el.tipo !== 'texto' && !(dibujoInfo(el.icono) || {}).c ? `<button type="button" class="btn btn-sm btn-outline-primary w-100 mb-2" id="pe-paso-pintar" title="Deja este elemento como contorno y agrega encima una copia que la mano pinta después"><i class="fas fa-paint-roller me-1"></i>Agregar el paso de pintarlo</button>` : '') +
+            `<div class="form-check mb-2"><label class="form-check-label small"><input class="form-check-input" type="checkbox" data-entrada="junto"${en.junto ? ' checked' : ''}> Al mismo tiempo que el anterior</label></div>` +
+            `<div class="d-flex flex-wrap gap-1"><button type="button" class="btn btn-sm btn-outline-secondary" data-orden="-1" title="Aparece antes (y queda detrás)"><i class="fas fa-arrow-up"></i> Antes</button>` +
+            `<button type="button" class="btn btn-sm btn-outline-secondary" data-orden="1" title="Aparece después (y queda delante)"><i class="fas fa-arrow-down"></i> Después</button>` +
+            `<button type="button" class="btn btn-sm btn-outline-secondary" id="pe-dup-el"><i class="far fa-copy"></i></button>` +
+            `<button type="button" class="btn btn-sm btn-outline-danger ms-auto" id="pe-del-el"><i class="far fa-trash-can"></i></button></div>`;
+        return h;
+    }
+
+    function panel(op) {
         const caja = $('#pe-props'), el = elemento();
         let h = '';
         if (!el) {
-            h = '<div class="pe-vacio">Toque un elemento del escenario para cambiarlo, o agregue uno con la barra de arriba.</div>';
-        } else {
-            const en = el.entrada || {};
-            if (el.tipo === 'texto') {
-                h += `<label class="form-label small mb-1">Texto</label><textarea class="form-control form-control-sm mb-2" rows="3" data-prop="texto">${esc(el.texto)}</textarea>` +
-                    `<div class="row g-2 mb-2"><div class="col-5"><label class="form-label small mb-1">Tamaño</label><input type="number" class="form-control form-control-sm" min="8" max="400" data-prop="tam" value="${el.tam}"></div>` +
-                    `<div class="col-7"><label class="form-label small mb-1">Letra</label><select class="form-select form-select-sm" data-prop="fuente"><option value="">La del estilo</option>${opciones(FUENTES.map(f => [f, f]), el.fuente)}</select></div></div>` +
-                    `<div class="btn-group btn-group-sm mb-2 w-100">` +
-                    `<button type="button" class="btn btn-outline-secondary${el.negrita ? ' active' : ''}" data-alternar="negrita"><b>N</b></button>` +
-                    `<button type="button" class="btn btn-outline-secondary${el.cursiva ? ' active' : ''}" data-alternar="cursiva"><i>C</i></button>` +
-                    ['left', 'center', 'right'].map(a => `<button type="button" class="btn btn-outline-secondary${el.alinear === a ? ' active' : ''}" data-alinear="${a}"><i class="fas fa-align-${a}"></i></button>`).join('') + '</div>' +
-                    `<div class="row g-2 mb-2"><div class="col"><label class="form-label small mb-1">Color</label>${colorCampo('color', el.color, 'Del estilo')}</div>` +
-                    `<div class="col"><label class="form-label small mb-1">Resaltado</label>${colorCampo('fondo', el.fondo, 'Quitar')}</div></div>`;
-            } else if (el.tipo === 'forma') {
-                h += `<label class="form-label small mb-1">Forma</label><select class="form-select form-select-sm mb-2" data-prop="forma">${opciones([['rect', 'Rectángulo'], ['redondeado', 'Redondeado'], ['elipse', 'Elipse'], ['globo', 'Globo de diálogo'], ['triangulo', 'Triángulo'], ['estrella', 'Estrella'], ['flecha', 'Flecha'], ['linea', 'Línea']], el.forma)}</select>` +
-                    `<div class="row g-2 mb-2"><div class="col"><label class="form-label small mb-1">Borde</label>${colorCampo('color', el.color, 'Del estilo')}</div>` +
-                    `<div class="col"><label class="form-label small mb-1">Relleno</label>${colorCampo('relleno', el.relleno, 'Quitar')}</div></div>` +
-                    `<label class="form-label small mb-1">Cómo se pinta el relleno</label><select class="form-select form-select-sm mb-2" data-prop="pintado">${opciones(PINTADOS, el.pintado || 'liso')}</select>` +
-                    `<label class="form-label small mb-1">Grosor del borde: ${el.grosor}</label><input type="range" class="form-range" min="0" max="30" data-prop="grosor" value="${el.grosor}">` +
-                    `<label class="form-label small mb-1">Texto dentro</label><textarea class="form-control form-control-sm mb-2" rows="2" data-prop="texto">${esc(el.texto)}</textarea>` +
-                    `<div class="row g-2 mb-2"><div class="col-5"><input type="number" class="form-control form-control-sm" min="8" max="300" data-prop="tam" value="${el.tam}" title="Tamaño del texto"></div>` +
-                    `<div class="col-7"><select class="form-select form-select-sm" data-prop="fuente"><option value="">La del estilo</option>${opciones(FUENTES.map(f => [f, f]), el.fuente)}</select></div></div>`;
-            } else if (el.tipo === 'icono') {
-                const ic = dibujoInfo(el.icono);
-                if (ic && ic.c) h += `<div class="mb-2"><b>${esc(ic.t)}</b> <button type="button" class="btn btn-sm btn-link" id="pe-cambiar-icono">Cambiar dibujo</button></div>` +
-                    '<div class="small text-muted mb-2">Este dibujo ya trae sus colores: la mano primero hace el boceto y después lo colorea. Con «La mano dibuja solo el contorno» se queda en boceto.</div>';
-                else if (el.icono.startsWith('banco-')) h += `<div class="mb-2"><b>${esc(ic ? ic.t : el.icono)}</b> <button type="button" class="btn btn-sm btn-link" id="pe-cambiar-icono">Cambiar dibujo</button></div>` +
-                    `<label class="form-label small mb-1">Color de la tinta</label>${colorCampo('color', el.color, 'Del estilo')}`;
-                else h += `<div class="mb-2"><b>${esc(ic ? ic.t : el.icono)}</b> <button type="button" class="btn btn-sm btn-link" id="pe-cambiar-icono">Cambiar dibujo</button></div>` +
-                    `<div class="row g-2 mb-2"><div class="col"><label class="form-label small mb-1">Color</label>${colorCampo('color', el.color, 'Del estilo')}</div>` +
-                    `<div class="col"><label class="form-label small mb-1">Relleno</label>${colorCampo('relleno', el.relleno, 'Quitar')}</div></div>` +
-                    `<label class="form-label small mb-1">Cómo se pinta el relleno</label><select class="form-select form-select-sm mb-2" data-prop="pintado">${opciones(PINTADOS, el.pintado || 'liso')}</select>` +
-                    `<label class="form-label small mb-1">Grosor del trazo: ${el.grosor}</label><input type="range" class="form-range" min="1" max="12" step="0.5" data-prop="grosor" value="${el.grosor}">`;
-            } else {
-                h += `<button type="button" class="btn btn-sm btn-outline-secondary mb-2" id="pe-cambiar-imagen"><i class="far fa-image me-1"></i>Cambiar imagen</button>`;
-            }
-            h += `<label class="form-label small mb-1">Transparencia</label><input type="range" class="form-range" min="0.1" max="1" step="0.05" data-prop="opacidad" value="${el.opacidad == null ? 1 : el.opacidad}">` +
-                `<hr class="my-2"><div class="small fw-semibold mb-1"><i class="fas fa-wand-magic-sparkles me-1"></i>Cómo entra</div>` +
-                `<select class="form-select form-select-sm mb-1" data-entrada="efecto">${opciones(EFECTOS, en.efecto)}</select>` +
-                (AYUDA_EFECTO[en.efecto] ? `<div class="form-text mt-0 mb-2">${AYUDA_EFECTO[en.efecto]}</div>` : '<div class="mb-2"></div>') +
-                (en.efecto === 'mano' ? `<select class="form-select form-select-sm mb-2" data-entrada="desde">${opciones(DESDE, en.desde || 'abajo')}</select>` : '') +
-                `<div class="row g-2 mb-2"><div class="col"><label class="form-label small mb-1">Dura (s)</label><input type="number" class="form-control form-control-sm" min="0.1" max="30" step="0.1" data-entrada="dur" value="${en.dur}"></div>` +
-                `<div class="col"><label class="form-label small mb-1">Espera antes (s)</label><input type="number" class="form-control form-control-sm" min="0" max="30" step="0.1" data-entrada="retraso" value="${en.retraso || 0}"></div></div>` +
-                (el.tipo !== 'texto' && !(dibujoInfo(el.icono) || {}).c ? `<button type="button" class="btn btn-sm btn-outline-primary w-100 mb-2" id="pe-paso-pintar" title="Deja este elemento como contorno y agrega encima una copia que la mano pinta después"><i class="fas fa-paint-roller me-1"></i>Agregar el paso de pintarlo</button>` : '') +
-                `<div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="pe-junto" data-entrada="junto"${en.junto ? ' checked' : ''}><label class="form-check-label small" for="pe-junto">Al mismo tiempo que el anterior</label></div>` +
-                `<div class="d-flex flex-wrap gap-1"><button type="button" class="btn btn-sm btn-outline-secondary" data-orden="-1" title="Aparece antes (y queda detrás)"><i class="fas fa-arrow-up"></i> Antes</button>` +
-                `<button type="button" class="btn btn-sm btn-outline-secondary" data-orden="1" title="Aparece después (y queda delante)"><i class="fas fa-arrow-down"></i> Después</button>` +
-                `<button type="button" class="btn btn-sm btn-outline-secondary" id="pe-dup-el"><i class="far fa-copy"></i></button>` +
-                `<button type="button" class="btn btn-sm btn-outline-danger ms-auto" id="pe-del-el"><i class="far fa-trash-can"></i></button></div>`;
-        }
+            h = '<div class="pe-vacio">Toque un elemento del escenario para cambiarlo, o agregue uno con la barra de arriba. Doble clic en un elemento abre la edición rápida.</div>';
+        } else h = htmlElemento(el);
         // Orden de aparición de la escena.
         const els = escena() ? escena().elementos : [];
         if (els.length) {
@@ -554,12 +602,15 @@
                 els.map(e => `<li><a href="#" data-ir="${e.id}"${e.id === sel ? ' class="fw-bold"' : ''}>${esc(nombres[e.tipo])}${e.texto ? ': ' + esc(e.texto.slice(0, 28)) : (e.tipo === 'icono' ? ': ' + esc((dibujoInfo(e.icono) || {}).t || '') : '')}</a></li>`).join('') + '</ol>';
         }
         caja.innerHTML = h;
+        if (!(op && op.sinRapido)) actualizarRapido();
     }
 
     const props = $('#pe-props');
-    props.addEventListener('input', ev => {
-        const el = elemento(), t = ev.target;
+    function alEntrar(ev) {
+        const el = elemento(), t = ev.target, desdeRapido = ev.currentTarget === rapido;
         if (!el) return;
+        if (t.dataset.geo || t.dataset.geoParejo != null) return cambiarGeo(el, t);
+        if (t.dataset.rapidoEsc) { escena()[t.dataset.rapidoEsc] = t.value; cambio('esc-' + escena().id + 'tr', {sinPanel: true}); panelEscena(); return; }
         if (t.dataset.prop) {
             const p = t.dataset.prop;
             el[p] = ['tam', 'grosor', 'opacidad'].includes(p) ? parseFloat(t.value) || 0 : t.value;
@@ -571,13 +622,20 @@
             el.entrada[p] = p === 'junto' ? t.checked : (p === 'efecto' || p === 'desde') ? t.value : parseFloat(t.value) || 0;
             cambio('entrada-' + el.id + p, {sinPanel: true});
         }
-    });
-    props.addEventListener('change', ev => { if (ev.target.dataset.entrada === 'efecto' || ev.target.dataset.prop === 'forma') panel(); });
-    props.addEventListener('click', ev => {
+        // El otro lugar donde se edita el mismo elemento se pone al día (sin quitarle el cursor a este).
+        if (desdeRapido) panel({sinRapido: true}); else actualizarRapido();
+    }
+    function alCambiar(ev) { if (ev.target.dataset.entrada === 'efecto' || ev.target.dataset.prop === 'forma') panel(); }
+    function alClic(ev) {
         const el = elemento(), b = ev.target.closest('button,a');
         if (!b) return;
-        if (b.dataset.ir) { ev.preventDefault(); sel = b.dataset.ir; seleccion(); panel(); return; }
+        if (b.dataset.ir) { ev.preventDefault(); sel = b.dataset.ir; seleccion(); panel(); if (dobleToque(b.dataset.ir)) abrirRapido(b.dataset.ir, ev.clientX, ev.clientY); return; }
+        if (b.hasAttribute('data-cerrar-rapido')) { cerrarRapido(); return; }
         if (!el) return;
+        if (b.dataset.estilo) { el.entrada = el.entrada || {}; el.entrada.efecto = b.dataset.estilo; if (!el.entrada.dur) el.entrada.dur = duracionInicial(el); cambio('estilo-rapido'); return; }
+        if (b.dataset.girar) { el.giro = Math.round(((el.giro || 0) + +b.dataset.girar + 540) % 360 - 180); cambio('girar-' + el.id); return; }
+        if (b.dataset.voltear) { const k = b.dataset.voltear === 'h' ? 'espejo_h' : 'espejo_v'; el[k] = !el[k]; cambio('voltear'); return; }
+        if (b.hasAttribute('data-centrar')) { el.x = Math.round((ANCHO - el.w) / 2); el.y = Math.round((ALTO - el.h) / 2); cambio('centrar'); return; }
         if (b.dataset.alternar) { el[b.dataset.alternar] = !el[b.dataset.alternar]; cambio('alt'); }
         else if (b.dataset.alinear) { el.alinear = b.dataset.alinear; cambio('alinear'); }
         else if (b.dataset.quitar) { el[b.dataset.quitar] = ''; cambio('quitar'); }
@@ -587,6 +645,98 @@
         else if (b.id === 'pe-del-el') borrarElemento();
         else if (b.id === 'pe-cambiar-icono') { reemplazarIcono = true; bootstrap.Modal.getOrCreateInstance('#pe-modal-icono').show(); }
         else if (b.id === 'pe-cambiar-imagen') { reemplazarImagen = true; bootstrap.Modal.getOrCreateInstance('#pe-modal-imagen').show(); }
+    }
+    [props, rapido].forEach(caja => {
+        caja.addEventListener('input', alEntrar);
+        caja.addEventListener('change', alCambiar);
+        caja.addEventListener('click', alClic);
+    });
+
+    // Tamaño, giro y espejo con números (edición rápida).
+    let parejo = true;
+    function cambiarGeo(el, t) {
+        if (t.dataset.geoParejo != null) { parejo = t.checked; return; }
+        const g = t.dataset.geo, v = parseFloat(t.value);
+        if (!isFinite(v)) return;
+        if (g === 'giro') el.giro = Math.max(-360, Math.min(360, Math.round(v)));
+        else {
+            const cx = el.x + el.w / 2, cy = el.y + el.h / 2, n = Math.max(10, Math.min(8000, v));
+            let w = el.w, h = el.h;
+            if (g === 'w') { if (parejo) h = h * n / w; w = n; } else { if (parejo) w = w * n / h; h = n; }
+            if (el.tipo === 'texto' && parejo) el.tam = Math.max(8, Math.round((el.tam || 48) * w / el.w));
+            el.w = Math.round(w); el.h = Math.round(h); el.x = Math.round(cx - w / 2); el.y = Math.round(cy - h / 2);
+        }
+        cambio('geo-' + el.id + g, {sinPanel: true});
+        const caja = t.closest('.pe-geo');
+        if (caja) ['w', 'h'].forEach(k => { const i = caja.querySelector(`[data-geo=${k}]`); if (i && i !== t) i.value = Math.round(el[k]); });
+    }
+
+    // Doble toque (para listas que se redibujan entre un clic y otro).
+    let ultimoToque = {id: null, t: 0};
+    function dobleToque(id) {
+        const ahora = Date.now(), doble = ultimoToque.id === id && ahora - ultimoToque.t < 420;
+        ultimoToque = {id: doble ? null : id, t: ahora};
+        return doble;
+    }
+
+    // --- Edición rápida (doble clic) ---------------------------------------------------------------------------
+    function htmlRapido(el) {
+        const en = el.entrada || {}, nombres = {texto: 'Texto', imagen: 'Imagen', icono: 'Dibujo', forma: 'Forma'};
+        const estilos = [['dibujar', el.tipo === 'texto' ? 'Escribir' : 'Dibujar', 'fa-pen-nib'], ['revelar', 'Pintar', 'fa-paint-roller'],
+            ['mano', 'Colocar con la mano', 'fa-hand'], ...(el.tipo === 'texto' ? [['maquina', 'Máquina', 'fa-keyboard']] : []),
+            ['aparecer', 'Aparecer', 'fa-wand-magic-sparkles'], ['ninguno', 'Ya está', 'fa-thumbtack']];
+        let h = `<div class="pe-rapido-cab"><b><i class="fas fa-sliders me-1"></i>${nombres[el.tipo]}${el.texto ? ': ' + esc(el.texto.split('\n')[0].slice(0, 24)) : ''}</b>` +
+            `<button type="button" class="btn-close btn-sm" data-cerrar-rapido title="Cerrar (Esc)"></button></div><div class="pe-rapido-cuerpo">` +
+            `<div class="small fw-semibold mb-1">¿Cómo aparece?</div><div class="pe-rapido-estilos mb-2">` +
+            estilos.map(([v, t, i]) => `<button type="button" class="btn btn-sm ${en.efecto === v ? 'btn-primary' : 'btn-outline-secondary'}" data-estilo="${v}"><i class="fas ${i} me-1"></i>${t}</button>`).join('') + '</div>' +
+            htmlElemento(el) +
+            `<div class="pe-geo"><hr class="my-2"><div class="small fw-semibold mb-1"><i class="fas fa-up-right-and-down-left-from-center me-1"></i>Tamaño, giro y espejo</div>` +
+            `<div class="row g-1 mb-1"><div class="col-4"><label class="form-label small mb-0">Ancho</label><input type="number" class="form-control form-control-sm" data-geo="w" min="10" max="8000" value="${Math.round(el.w)}"></div>` +
+            `<div class="col-4"><label class="form-label small mb-0">Alto</label><input type="number" class="form-control form-control-sm" data-geo="h" min="10" max="8000" value="${Math.round(el.h)}"></div>` +
+            `<div class="col-4"><label class="form-label small mb-0">Giro (°)</label><input type="number" class="form-control form-control-sm" data-geo="giro" min="-360" max="360" value="${Math.round(el.giro || 0)}"></div></div>` +
+            `<div class="form-check small mb-1"><label class="form-check-label"><input type="checkbox" class="form-check-input" data-geo-parejo${parejo ? ' checked' : ''}> Estirar parejo (sin deformar)</label></div>` +
+            `<div class="d-flex flex-wrap gap-1 mb-1"><button type="button" class="btn btn-sm btn-outline-secondary" data-girar="-15" title="Girar a la izquierda"><i class="fas fa-rotate-left"></i> 15°</button>` +
+            `<button type="button" class="btn btn-sm btn-outline-secondary" data-girar="15" title="Girar a la derecha"><i class="fas fa-rotate-right"></i> 15°</button>` +
+            `<button type="button" class="btn btn-sm ${el.espejo_h ? 'btn-secondary' : 'btn-outline-secondary'}" data-voltear="h" title="Voltear de izquierda a derecha"><i class="fas fa-left-right"></i></button>` +
+            `<button type="button" class="btn btn-sm ${el.espejo_v ? 'btn-secondary' : 'btn-outline-secondary'}" data-voltear="v" title="Voltear de arriba a abajo"><i class="fas fa-up-down"></i></button>` +
+            `<button type="button" class="btn btn-sm btn-outline-secondary" data-centrar title="Llevar al centro de la escena"><i class="fas fa-crosshairs"></i></button></div>` +
+            `<div class="form-text mt-0">En el escenario: las esquinas estiran parejo (Mayús: libre), los lados estiran hacia ese lado, Alt estira desde el centro y el punto de arriba gira.</div></div>`;
+        if (!mundo()) h += `<hr class="my-2"><label class="form-label small mb-1">${c.estilo === 'pizarra' ? 'Cómo cambia la hoja (esta escena)' : 'Transición al llegar a esta escena'}</label>` +
+            `<select class="form-select form-select-sm mb-1" data-rapido-esc="transicion">${opciones(TRANSICIONES, escena().transicion)}</select>`;
+        return h + '</div>';
+    }
+    function abrirRapido(id, x, y) {
+        sel = id; seleccion(); panel({sinRapido: true});
+        rapido.hidden = false;
+        pintarRapido();
+        const r = rapido.getBoundingClientRect();
+        rapido.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x + 18)) + 'px';
+        rapido.style.top = Math.max(8, Math.min(innerHeight - r.height - 8, y - 40)) + 'px';
+    }
+    function pintarRapido() {
+        const el = elemento();
+        if (!el) return cerrarRapido();
+        const cuerpo = $('.pe-rapido-cuerpo', rapido), arriba = cuerpo ? cuerpo.scrollTop : 0;
+        rapido.innerHTML = htmlRapido(el);
+        $('.pe-rapido-cuerpo', rapido).scrollTop = arriba;
+    }
+    function actualizarRapido() { if (!rapido.hidden) pintarRapido(); }
+    function cerrarRapido() { rapido.hidden = true; rapido.innerHTML = ''; }
+    // Se cierra al tocar fuera (menos el escenario, la línea de tiempo y las ventanas que abre).
+    document.addEventListener('pointerdown', ev => {
+        if (rapido.hidden || !ev.target.closest) return;
+        if (ev.target.closest('#pe-rapido, #pe-capa, #pe-linea, .modal, #pe-props')) return;
+        cerrarRapido();
+    }, true);
+    // Se puede arrastrar por la barra de arriba.
+    rapido.addEventListener('pointerdown', ev => {
+        const cab = ev.target.closest('.pe-rapido-cab');
+        if (!cab || ev.target.closest('button')) return;
+        const r = rapido.getBoundingClientRect(), dx = ev.clientX - r.left, dy = ev.clientY - r.top;
+        const mover = e => { rapido.style.left = Math.max(0, Math.min(innerWidth - 60, e.clientX - dx)) + 'px'; rapido.style.top = Math.max(0, Math.min(innerHeight - 40, e.clientY - dy)) + 'px'; };
+        const soltar = () => { removeEventListener('pointermove', mover); removeEventListener('pointerup', soltar); };
+        addEventListener('pointermove', mover); addEventListener('pointerup', soltar);
+        ev.preventDefault();
     });
 
     // --- Panel de la escena -------------------------------------------------------------------------------------
@@ -595,7 +745,7 @@
         if (!s) { caja.innerHTML = ''; return; }
         const durVoz = s.voz ? (duraciones[s.voz] || 0) : 0;
         let h = `<label class="form-label small mb-1">Nombre (solo para usted)</label><input class="form-control form-control-sm mb-2" data-esc="titulo" maxlength="120" value="${esc(s.titulo)}" placeholder="${esc(nombreEscena(s))}">`;
-        if (!mundo()) h += `<label class="form-label small mb-1">${c.estilo === 'pizarra' ? 'Cómo cambia la hoja' : 'Transición al llegar'}</label><select class="form-select form-select-sm mb-2" data-esc="transicion">${opciones([['borrar', 'La mano borra la página'], ['fundido', 'Fundido'], ['deslizar', 'Deslizar (hoja nueva)'], ['empujar', 'Empujar'], ['zoom', 'Zoom'], ['corte', 'Sin transición']], s.transicion)}</select>`;
+        if (!mundo()) h += `<label class="form-label small mb-1">${c.estilo === 'pizarra' ? 'Cómo cambia la hoja' : 'Transición al llegar'}</label><select class="form-select form-select-sm mb-2" data-esc="transicion">${opciones(TRANSICIONES, s.transicion)}</select>`;
         else h += '<p class="small text-muted mb-2">La cámara vuela hasta esta escena. Ubíquela con el botón «Mapa».</p>';
         h += `<label class="form-label small mb-1">Se queda (s) después de animar</label><input type="number" class="form-control form-control-sm mb-2" min="0" max="120" step="0.5" data-esc="espera" value="${s.espera}">` +
             `<label class="form-label small mb-1">Fondo de esta escena</label>${colorCampo('fondo', s.fondo, 'Quitar').replace('data-prop', 'data-esc').replace('data-quitar', 'data-esc-quitar')}` +
@@ -892,9 +1042,27 @@
         const si = !document.body.classList.contains('pe-pantalla-completa');
         if (si && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
         if (!si && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        if (!si) noForzarCompleta();
         pantallaCompleta(si);
     });
-    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('pe-pantalla-completa')) pantallaCompleta(false); });
+    document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && document.body.classList.contains('pe-pantalla-completa')) { pantallaCompleta(false); noForzarCompleta(); }
+    });
+    // Al abrir, el editor ocupa toda la ventana; con el primer clic pasa a pantalla completa de verdad (el navegador
+    // solo lo permite después de un toque). Si la persona sale, no se vuelve a forzar en esta pestaña.
+    function noForzarCompleta() { try { sessionStorage.setItem('pe-sin-completa', '1'); } catch (e) { /* sin almacenamiento */ } }
+    let forzarCompleta = true;
+    try { forzarCompleta = sessionStorage.getItem('pe-sin-completa') !== '1'; } catch (e) { /* sin almacenamiento */ }
+    if (forzarCompleta) {
+        pantallaCompleta(true);
+        const primerToque = ev => {
+            document.removeEventListener('click', primerToque, true);
+            if (ev.target.closest && ev.target.closest('#pe-completa, #pe-presentar, a[href]')) return;
+            if (document.body.classList.contains('pe-pantalla-completa') && !document.fullscreenElement && document.documentElement.requestFullscreen)
+                document.documentElement.requestFullscreen().catch(() => {});
+        };
+        document.addEventListener('click', primerToque, true);
+    }
 
     // --- Línea de tiempo de la escena ---------------------------------------------------------------------------
     // Cada elemento es una barra: dónde empieza y cuánto dura su animación. Se arrastra para moverla y el borde
@@ -931,7 +1099,7 @@
         const {filas, fin, total} = tiemposEscena();
         const marcas = Array.from({length: total + 1}, (_, k) => `<span style="left:${k / total * 100}%">${k}s</span>`).join('');
         const nombre = e => e.texto ? esc(e.texto.split('\n')[0].slice(0, 22)) : (e.tipo === 'icono' ? esc((dibujoInfo(e.icono) || {}).t || 'Dibujo') : (e.tipo === 'imagen' ? 'Imagen' : 'Forma'));
-        caja.innerHTML = `<div class="pe-linea-cab"><b><i class="fas fa-clock me-1"></i>Línea de tiempo</b><span class="text-muted">La escena se anima en <b>${seg(fin)}</b>. Arrastre una barra para moverla; su borde derecho cambia cuánto dura.</span></div>` +
+        caja.innerHTML = `<div class="pe-linea-cab"><b><i class="fas fa-clock me-1"></i>Línea de tiempo</b><span class="text-muted">La escena se anima en <b>${seg(fin)}</b>. Arrastre una barra para moverla; su borde derecho cambia cuánto dura. <b>Doble clic</b> para editarla.</span></div>` +
             `<div class="pe-linea-cuerpo"><div class="pe-linea-fila pe-linea-regla"><div class="pe-linea-nom"></div><div class="pe-linea-pista" data-regla="1">${marcas}</div></div>` +
             els.map((e, j) => {
                 const en = e.entrada || {}, efecto = en.efecto || 'aparecer', f = filas[j] || {ini: 0, fin: 0}, dur = f.fin - f.ini;
@@ -962,7 +1130,10 @@
 
     $('#pe-linea').addEventListener('pointerdown', ev => {
         const barra = ev.target.closest('[data-barra]'), borde = ev.target.closest('[data-borde]');
-        const pista = ev.target.closest('.pe-linea-pista');
+        const pista = ev.target.closest('.pe-linea-pista'), fila = ev.target.closest('.pe-linea-fila[data-id]');
+        // Doble clic en una fila (nombre o barra): edición rápida de ese elemento.
+        if (fila && dobleToque(fila.dataset.id)) { ev.preventDefault(); abrirRapido(fila.dataset.id, ev.clientX, ev.clientY); return; }
+        if (fila && !pista) { sel = fila.dataset.id; seleccion(); panel(); lineaTiempo(); return; }
         if (!pista) return;
         const ancho = pista.getBoundingClientRect().width, {total} = tiemposEscena();
         if (barra || borde) {
@@ -999,6 +1170,99 @@
     };
     $('#pe-linea').addEventListener('pointerup', soltarLinea);
     $('#pe-linea').addEventListener('pointercancel', soltarLinea);
+
+    // --- Lupa y barras de desplazamiento ------------------------------------------------------------------------
+    const aMundo = (s, x, y) => { const e = s.escala || 1, a = (s.giro || 0) * Math.PI / 180; return [s.x + (x * Math.cos(a) - y * Math.sin(a)) * e, s.y + (x * Math.sin(a) + y * Math.cos(a)) * e]; };
+    const aLocal = (s, X, Y) => { const e = s.escala || 1, a = (s.giro || 0) * Math.PI / 180, dx = X - s.x, dy = Y - s.y; return [(dx * Math.cos(a) + dy * Math.sin(a)) / e, (-dx * Math.sin(a) + dy * Math.cos(a)) / e]; };
+    // Hasta dónde hay algo: la escena, sus elementos y (en la pantalla infinita) las escenas vecinas, con margen.
+    function extension(sinMargen) {
+        const e = {x0: 0, y0: 0, x1: ANCHO, y1: ALTO};
+        const inc = (x, y) => { e.x0 = Math.min(e.x0, x); e.y0 = Math.min(e.y0, y); e.x1 = Math.max(e.x1, x); e.y1 = Math.max(e.y1, y); };
+        escena().elementos.forEach(el => { inc(el.x, el.y); inc(el.x + el.w, el.y + el.h); });
+        if (mundo()) c.escenas.forEach((o, j) => {
+            if (j === actual) return;
+            [[0, 0], [ANCHO, 0], [0, ALTO], [ANCHO, ALTO]].forEach(([px, py]) => { const [X, Y] = aMundo(o, px, py); inc(...aLocal(escena(), X, Y)); });
+        });
+        if (!sinMargen) { const m = mundo() ? ANCHO * 0.5 : ANCHO * 0.06; e.x0 -= m; e.y0 -= m; e.x1 += m; e.y1 += m; }
+        return e;
+    }
+    function limitarVista() {
+        if (mundo()) return;                         // la pantalla infinita no tiene bordes
+        const e = extension(), vw = ANCHO / vista.z, vh = ALTO / vista.z;
+        vista.ox = vw >= e.x1 - e.x0 ? (ANCHO - vw) / 2 : lim(vista.ox, e.x0, e.x1 - vw);
+        vista.oy = vh >= e.y1 - e.y0 ? (ALTO - vh) / 2 : lim(vista.oy, e.y0, e.y1 - vh);
+        if (vista.z === 1 && Math.abs(vista.ox) < 1 && Math.abs(vista.oy) < 1) vista.ox = vista.oy = 0;
+    }
+    // Aumenta o disminuye dejando quieto el punto (px, py) del escenario (por defecto, el centro).
+    function zoomEn(z, px, py) {
+        if (modoMapa) return;
+        if (px == null) { px = escenario.clientWidth / 2; py = escenario.clientHeight / 2; }
+        const k0 = kz(), sx = vista.ox + px / k0, sy = vista.oy + py / k0;
+        z = lim(z, 0.2, 6);
+        vista.z = Math.abs(z - 1) < 0.03 ? 1 : Math.round(z * 1000) / 1000;
+        const k1 = kz();
+        vista.ox = sx - px / k1; vista.oy = sy - py / k1;
+        limitarVista(); dibujar();
+    }
+    function ajustarVista() { vista = {z: 1, ox: 0, oy: 0}; dibujar(); }
+    function verTodo() {
+        const e = extension(true), m = 60;
+        const z = Math.min(ANCHO / (e.x1 - e.x0 + 2 * m), ALTO / (e.y1 - e.y0 + 2 * m), 1);
+        vista = {z: lim(z, 0.2, 1), ox: 0, oy: 0};
+        vista.ox = (e.x0 + e.x1) / 2 - ANCHO / vista.z / 2; vista.oy = (e.y0 + e.y1) / 2 - ALTO / vista.z / 2;
+        limitarVista(); dibujar();
+    }
+    let ext = null;
+    function barras() {
+        const ver = usaVista() && !viendo;
+        escenario.classList.toggle('con-barras', ver);
+        const valor = $('#pe-lupa-valor');
+        if (valor) valor.textContent = Math.round(vista.z * 100) + '%';
+        if (!ver) return;
+        const e = extension(), vw = ANCHO / vista.z, vh = ALTO / vista.z;
+        ext = {X0: Math.min(e.x0, vista.ox), X1: Math.max(e.x1, vista.ox + vw), Y0: Math.min(e.y0, vista.oy), Y1: Math.max(e.y1, vista.oy + vh)};
+        const ph = $('#pe-barra-h .pe-pulgar'), pv = $('#pe-barra-v .pe-pulgar');
+        ph.style.left = (vista.ox - ext.X0) / (ext.X1 - ext.X0) * 100 + '%'; ph.style.width = vw / (ext.X1 - ext.X0) * 100 + '%';
+        pv.style.top = (vista.oy - ext.Y0) / (ext.Y1 - ext.Y0) * 100 + '%'; pv.style.height = vh / (ext.Y1 - ext.Y0) * 100 + '%';
+        $('#pe-barra-h').classList.toggle('lleno', vw >= ext.X1 - ext.X0 - 1);
+        $('#pe-barra-v').classList.toggle('lleno', vh >= ext.Y1 - ext.Y0 - 1);
+    }
+    // Arrastrar el pulgar de una barra (o tocar la barra para saltar a ese sitio).
+    ['h', 'v'].forEach(eje => {
+        const barra = $('#pe-barra-' + eje);
+        if (!barra) return;
+        barra.addEventListener('pointerdown', ev => {
+            ev.preventDefault(); ev.stopPropagation();
+            const r = barra.getBoundingClientRect(), largo = eje === 'h' ? r.width : r.height, e0 = Object.assign({}, ext);
+            const tam = eje === 'h' ? e0.X1 - e0.X0 : e0.Y1 - e0.Y0, desde = eje === 'h' ? e0.X0 : e0.Y0, ver = eje === 'h' ? ANCHO / vista.z : ALTO / vista.z;
+            const pos = c2 => eje === 'h' ? c2.clientX : c2.clientY;
+            if (!ev.target.classList.contains('pe-pulgar')) {
+                const u = (pos(ev) - (eje === 'h' ? r.left : r.top)) / largo;
+                vista[eje === 'h' ? 'ox' : 'oy'] = desde + u * tam - ver / 2;
+                limitarVista(); dibujar();
+            }
+            const p0 = pos(ev), o0 = vista[eje === 'h' ? 'ox' : 'oy'];
+            barra.setPointerCapture(ev.pointerId);
+            const mover = e => { vista[eje === 'h' ? 'ox' : 'oy'] = o0 + (pos(e) - p0) / largo * tam; limitarVista(); dibujar(); };
+            const soltar = () => { barra.removeEventListener('pointermove', mover); barra.removeEventListener('pointerup', soltar); };
+            barra.addEventListener('pointermove', mover); barra.addEventListener('pointerup', soltar);
+        });
+    });
+    // Rueda: mueve la vista (Mayús: de lado). Ctrl + rueda (o pellizcar): lupa en el punto del puntero.
+    escenario.addEventListener('wheel', ev => {
+        if (modoMapa || viendo) return;
+        const r = escenario.getBoundingClientRect();
+        if (ev.ctrlKey || ev.metaKey) { ev.preventDefault(); zoomEn(vista.z * Math.exp(-ev.deltaY * 0.0018), ev.clientX - r.left, ev.clientY - r.top); return; }
+        if (!usaVista()) return;
+        ev.preventDefault();
+        vista.ox += (ev.shiftKey ? ev.deltaY : ev.deltaX) / kz();
+        if (!ev.shiftKey) vista.oy += ev.deltaY / kz();
+        limitarVista(); dibujar();
+    }, {passive: false});
+    $('#pe-lupa-menos').addEventListener('click', () => zoomEn(vista.z / 1.25));
+    $('#pe-lupa-mas').addEventListener('click', () => zoomEn(vista.z * 1.25));
+    $('#pe-lupa-valor').addEventListener('click', ajustarVista);
+    $('#pe-lupa-todo').addEventListener('click', verTodo);
 
     // --- Arranque -----------------------------------------------------------------------------------------------
     function visibles() {

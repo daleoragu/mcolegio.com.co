@@ -68,15 +68,24 @@
         </div>
         <span class="pe-sep"></span>
         <button class="btn btn-sm btn-light" id="pe-ver-escena" title="Ver cómo entra esta escena"><i class="fas fa-play"></i> <span>Ver escena</span></button>
+        <span class="pe-sep"></span>
+        <div class="btn-group btn-group-sm pe-lupa" role="group" aria-label="Lupa">
+          <button class="btn btn-light" id="pe-lupa-menos" title="Alejar (Ctrl −, o Ctrl + rueda)"><i class="fas fa-magnifying-glass-minus"></i></button>
+          <button class="btn btn-light fw-semibold" id="pe-lupa-valor" title="Volver a ver la escena completa (Ctrl 0)">100%</button>
+          <button class="btn btn-light" id="pe-lupa-mas" title="Acercar (Ctrl +, o Ctrl + rueda)"><i class="fas fa-magnifying-glass-plus"></i></button>
+          <button class="btn btn-light pe-solo-mundo" id="pe-lupa-todo" title="Ver todo lo que hay alrededor"><i class="fas fa-expand"></i></button>
+        </div>
       </div>
       <div class="pe-marco" id="pe-marco">
         <div class="pe-escenario" id="pe-escenario">
           <canvas id="pe-canvas" width="1600" height="900"></canvas>
           <div class="pe-capa" id="pe-capa"></div>
+          <div class="pe-barra-h" id="pe-barra-h" title="Desplazarse a los lados"><div class="pe-pulgar"></div></div>
+          <div class="pe-barra-v" id="pe-barra-v" title="Desplazarse arriba y abajo"><div class="pe-pulgar"></div></div>
         </div>
       </div>
       <div class="pe-linea" id="pe-linea"></div>
-      <p class="small text-muted mt-2 mb-0 pe-ayuda"><i class="far fa-lightbulb me-1"></i>Doble clic en un texto para escribir. Arrastre para mover; la esquina cambia el tamaño y el punto de arriba lo gira. Supr borra; Ctrl+D duplica. Puede pegar imágenes con Ctrl+V. El orden de los elementos es el orden en que aparecen.</p>
+      <p class="small text-muted mt-2 mb-0 pe-ayuda"><i class="far fa-lightbulb me-1"></i><b>Doble clic</b> en un elemento (o en su barra de la línea de tiempo) abre la edición rápida; en un texto, además, se escribe ahí mismo. Arrastre para mover; las esquinas estiran parejo, los lados hacia un lado y el punto de arriba gira. Lupa: Ctrl + rueda; para recorrer use las barras, la rueda o arrastre el fondo. Supr borra; Ctrl+D duplica. Puede pegar imágenes con Ctrl+V. El orden de los elementos es el orden en que aparecen.</p>
     </section>
 
     <!-- Propiedades -->
