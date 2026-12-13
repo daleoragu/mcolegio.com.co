@@ -33,20 +33,44 @@
 
     function familia(nombre, defecto) { return FAMILIAS[nombre] || FAMILIAS[defecto] || FAMILIAS.Nunito; }
 
-    // Mano que dibuja (dibujos propios). La punta del marcador está en (12, 12) de un cuadro de 300 × 300.
-    function svgMano(tipo) {
-        const piel = '#f3c9a8', bordePiel = '#b77b57';
-        const herramienta = tipo === 'tiza'
-            ? '<path d="M8 8 L30 16 L118 104 L104 118 L16 30 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>'
-            : '<path d="M6 6 L34 20 L20 34 Z" fill="#111827"/><path d="M30 16 L120 106 L106 120 L16 30 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="3"/>' +
-              '<path d="M96 82 L124 110" stroke="#1e3a8a" stroke-width="6"/>';
-        const mano = '<path d="M88 92 C96 74 120 70 134 84 L170 112 C190 100 222 104 240 124 L300 190 L300 300 L190 300 ' +
+    // Mano que dibuja (dibujos propios). La punta de la herramienta está en (8, 8) de un cuadro de 300 × 300 y la
+    // herramienta va en diagonal hacia la mano.
+    const PIELES = {clara: ['#f3c9a8', '#b77b57'], triguena: ['#d9a066', '#8a5a2b'], morena: ['#a86b3c', '#5f3517'], oscura: ['#6b4226', '#2e1a0e']};
+    // Cuerpo en diagonal: un rectángulo de ancho a, desde la distancia d0 hasta d1 (medidas sobre la diagonal).
+    function barra(d0, d1, a, relleno, borde, extra) {
+        const k = Math.SQRT1_2, p = (d, s) => [8 + d * k - s * k, 8 + d * k + s * k].map(n => n.toFixed(1)).join(' ');
+        return `<path d="M${p(d0, -a / 2)} L${p(d1, -a / 2)} L${p(d1, a / 2)} L${p(d0, a / 2)} Z" fill="${relleno}" stroke="${borde}" stroke-width="3" stroke-linejoin="round"${extra || ''}/>`;
+    }
+    function punta(d1, a, relleno, borde) {           // cono desde la punta (0) hasta d1 con ancho a
+        const k = Math.SQRT1_2, p = (d, s) => [8 + d * k - s * k, 8 + d * k + s * k].map(n => n.toFixed(1)).join(' ');
+        return `<path d="M${p(0, 0)} L${p(d1, -a / 2)} L${p(d1, a / 2)} Z" fill="${relleno}" stroke="${borde}" stroke-width="2.5" stroke-linejoin="round"/>`;
+    }
+    function linea(d0, d1, s, color, ancho) {
+        const k = Math.SQRT1_2, p = d => [8 + d * k - s * k, 8 + d * k + s * k].map(n => n.toFixed(1)).join(' ');
+        return `<path d="M${p(d0)} L${p(d1)}" stroke="${color}" stroke-width="${ancho || 3}" stroke-linecap="round"/>`;
+    }
+    const HERRAMIENTAS = {
+        marcador: () => punta(18, 16, '#111827', '#111827') + barra(16, 175, 28, '#2563eb', '#1e3a8a') + barra(150, 175, 30, '#1e3a8a', '#1e3a8a'),
+        lapicero: () => punta(10, 6, '#94a3b8', '#475569') + punta(24, 12, '#cbd5e1', '#475569').replace('M8.0 8.0', 'M15.1 15.1') +
+            barra(22, 190, 13, '#1d4ed8', '#1e3a8a') + barra(100, 150, 14, '#1e40af', '#172554') + linea(110, 175, 9, '#cbd5e1', 3) + barra(190, 204, 8, '#e2e8f0', '#64748b'),
+        boligrafo: () => punta(10, 5, '#334155', '#334155') + punta(26, 13, '#f8fafc', '#94a3b8').replace('M8.0 8.0', 'M15.1 15.1') +
+            barra(24, 196, 15, 'rgba(226,232,240,.75)', '#94a3b8') + linea(28, 190, 0, '#2563eb', 3) + barra(186, 200, 15, '#2563eb', '#1e3a8a'),
+        pluma: () => `<path d="M8 8 L40 22 Q34 34 22 40 Z" fill="#d4a017" stroke="#92400e" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 8 L26 26" stroke="#92400e" stroke-width="2"/>` +
+            barra(30, 200, 20, '#111827', '#000') + barra(60, 72, 21, '#d4a017', '#92400e') + barra(188, 200, 20, '#d4a017', '#92400e'),
+        resaltador: () => `<path d="M2 14 L14 2 L34 22 L22 34 Z" fill="#facc15" stroke="#a16207" stroke-width="2.5"/>` + barra(24, 185, 34, '#fde047', '#ca8a04') + barra(150, 185, 36, '#eab308', '#a16207'),
+        tiza: () => barra(0, 150, 20, '#f8fafc', '#94a3b8'),
+        pincel: () => `<path d="M8 8 C14 20 26 30 40 30 L30 40 C30 26 20 14 8 8 Z" fill="#1f2937"/>` + barra(30, 48, 14, '#94a3b8', '#475569') + barra(46, 205, 11, '#b45309', '#78350f'),
+        crayon: () => punta(22, 20, '#dc2626', '#991b1b') + barra(20, 165, 22, '#dc2626', '#991b1b') + barra(44, 150, 23, '#fde68a', '#b45309') + linea(52, 142, 0, '#b45309', 2),
+    };
+    function svgMano(tipo, tono) {
+        const [piel, bordePiel] = PIELES[tono] || PIELES.clara;
+        const mano = '<g transform="translate(22 22)"><path d="M88 92 C96 74 120 70 134 84 L170 112 C190 100 222 104 240 124 L300 190 L300 300 L190 300 ' +
             'C170 270 150 250 128 236 C108 222 100 206 108 190 C92 180 86 164 96 150 C84 140 82 124 94 114 C86 108 84 100 88 92 Z" ' +
             `fill="${piel}" stroke="${bordePiel}" stroke-width="4" stroke-linejoin="round"/>` +
-            `<path d="M100 118 C116 122 130 134 140 148 M98 154 C114 158 128 168 136 180 M110 192 C122 196 132 204 138 214 M134 86 C150 98 160 112 156 128" fill="none" stroke="${bordePiel}" stroke-width="4" stroke-linecap="round"/>`;
-        const lapiz = '<path d="M6 6 L30 14 L14 30 Z" fill="#f5d0a9" stroke="#92400e" stroke-width="3"/><path d="M6 6 L14 9 L9 14 Z" fill="#111"/>' +
-            '<path d="M30 14 L210 194 L194 210 L14 30 Z" fill="#facc15" stroke="#a16207" stroke-width="3"/><path d="M210 194 L232 216 L216 232 L194 210 Z" fill="#f472b6" stroke="#9d174d" stroke-width="3"/>';
-        const cuerpo = tipo === 'lapiz' ? lapiz : herramienta + mano;
+            `<path d="M100 118 C116 122 130 134 140 148 M98 154 C114 158 128 168 136 180 M110 192 C122 196 132 204 138 214 M134 86 C150 98 160 112 156 128" fill="none" stroke="${bordePiel}" stroke-width="4" stroke-linecap="round"/></g>`;
+        const lapiz = '<path d="M8 8 L32 16 L16 32 Z" fill="#f5d0a9" stroke="#92400e" stroke-width="3"/><path d="M8 8 L16 11 L11 16 Z" fill="#111"/>' +
+            '<path d="M32 16 L210 194 L194 210 L16 32 Z" fill="#facc15" stroke="#a16207" stroke-width="3"/><path d="M210 194 L232 216 L216 232 L194 210 Z" fill="#f472b6" stroke="#9d174d" stroke-width="3"/>';
+        const cuerpo = tipo === 'lapiz' ? lapiz : (HERRAMIENTAS[tipo] || HERRAMIENTAS.marcador)() + mano;
         return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
             `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">${cuerpo}</svg>`);
     }
@@ -200,13 +224,13 @@
         }
 
         mano() {
-            const tipo = this.c.mano || 'marcador';
-            if (tipo === 'ninguna' || this.manos[tipo]) return Promise.resolve();
+            const tipo = this.c.mano || 'marcador', clave = tipo + '/' + (this.c.piel || 'clara');
+            if (tipo === 'ninguna' || this.manos[clave]) return Promise.resolve();
             return new Promise(res => {
                 const img = new Image();
-                img.onload = () => { this.manos[tipo] = img; res(); };
+                img.onload = () => { this.manos[clave] = img; res(); };
                 img.onerror = () => res();
-                img.src = svgMano(tipo);
+                img.src = svgMano(tipo, this.c.piel);
             });
         }
 
@@ -497,12 +521,12 @@
         }
 
         dibujarMano(ctx, pos, w, h) {
-            const img = this.manos[this.c.mano || 'marcador'];
+            const img = this.manos[(this.c.mano || 'marcador') + '/' + (this.c.piel || 'clara')];
             if (!img) return;
             const tam = h * 0.42;
             ctx.save();
             ctx.setTransform(1, 0, 0, 1, 0, 0);
-            const off = (this.c.mano === 'lapiz' ? 6 : 12) / 300 * tam;
+            const off = 8 / 300 * tam;
             ctx.drawImage(img, pos.x - off, pos.y - off, tam, tam);
             ctx.restore();
         }
@@ -667,5 +691,6 @@
     MotorPresentacion.FAMILIAS = FAMILIAS;
     MotorPresentacion.familia = familia;
     MotorPresentacion.partirLineas = partirLineas;
+    MotorPresentacion.svgMano = svgMano;
     window.MotorPresentacion = MotorPresentacion;
 })();

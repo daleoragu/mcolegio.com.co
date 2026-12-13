@@ -5,7 +5,7 @@ Contenido (JSON) de una presentación::
     {"v": 1, "estilo": "diapositivas" | "pizarra" | "lienzo",
      "tema": {"fondo": "#ffffff", "papel": "blanco", "fuente": "Nunito", "fuente_titulo": "Caveat",
               "color": "#1f2937", "acento": "#2563eb"},
-     "mano": "marcador" | "tiza" | "lapiz" | "ninguna",
+     "mano": herramienta de MANOS ("marcador", "lapicero", "tiza"… o "ninguna"), "piel": tono de PIELES,
      "musica": {"audio": <id> | null, "volumen": 0.3},
      "escenas": [{"id", "titulo", "x", "y", "escala", "giro", "fondo", "transicion", "espera", "voz", "notas",
                   "elementos": [{"id", "tipo": "texto" | "imagen" | "icono" | "forma", "x", "y", "w", "h", "giro",
@@ -27,7 +27,8 @@ MAX_TEXTO = 1500
 
 ESTILOS = ('diapositivas', 'pizarra', 'lienzo')
 PAPELES = ('blanco', 'cuadricula', 'rayado', 'tablero', 'oscuro', 'kraft', 'color')
-MANOS = ('marcador', 'tiza', 'lapiz', 'ninguna')
+MANOS = ('marcador', 'lapicero', 'boligrafo', 'pluma', 'resaltador', 'tiza', 'pincel', 'crayon', 'lapiz', 'ninguna')
+PIELES = ('clara', 'triguena', 'morena', 'oscura')
 FUENTES = ('Nunito', 'Caveat', 'Patrick Hand', 'Fredoka', 'Bebas Neue', 'Merriweather')
 TIPOS = ('texto', 'imagen', 'icono', 'forma')
 FORMAS = ('rect', 'redondeado', 'elipse', 'flecha', 'linea', 'estrella', 'triangulo', 'globo')
@@ -166,6 +167,7 @@ def limpiar(datos, estilo=None):
             'color': _color(tema.get('color'), '#1f2937'), 'acento': _color(tema.get('acento'), '#2563eb'),
         },
         'mano': _opcion(datos.get('mano'), MANOS, 'marcador'),
+        'piel': _opcion(datos.get('piel'), PIELES, 'clara'),
         'musica': {'audio': _entero(musica.get('audio')), 'volumen': _num(musica.get('volumen'), 0, 1, 0.3)},
         'escenas': escenas,
     }

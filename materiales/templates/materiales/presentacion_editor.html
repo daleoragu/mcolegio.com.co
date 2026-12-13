@@ -102,10 +102,19 @@
             <div class="col"><label class="form-label small mb-1">Color del texto</label><input type="color" class="form-control form-control-color w-100" data-tema="color"></div>
             <div class="col"><label class="form-label small mb-1">Color de acento</label><input type="color" class="form-control form-control-color w-100" data-tema="acento"></div>
           </div>
-          <label class="form-label small mb-1">Quién dibuja (pizarra)</label>
+          <label class="form-label small mb-1">Con qué dibuja la mano (pizarra)</label>
           <select class="form-select form-select-sm mb-2" data-raiz="mano">
-            <option value="marcador">Mano con marcador</option><option value="tiza">Mano con tiza</option><option value="lapiz">Solo el lápiz</option><option value="ninguna">Nadie (sin mano)</option>
+            <option value="marcador">Marcador</option><option value="lapicero">Lapicero</option><option value="boligrafo">Bolígrafo transparente</option>
+            <option value="pluma">Pluma estilográfica</option><option value="resaltador">Resaltador</option><option value="tiza">Tiza</option>
+            <option value="pincel">Pincel</option><option value="crayon">Crayón</option><option value="lapiz">Solo el lápiz (sin mano)</option><option value="ninguna">Nada (sin mano)</option>
           </select>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <label class="small mb-0" for="pe-piel">Piel</label>
+            <select class="form-select form-select-sm" id="pe-piel" data-raiz="piel">
+              <option value="clara">Clara</option><option value="triguena">Trigueña</option><option value="morena">Morena</option><option value="oscura">Oscura</option>
+            </select>
+            <img id="pe-mano-muestra" alt="" width="54" height="54" style="flex:none">
+          </div>
           <hr>
           <div class="small fw-semibold mb-1"><i class="fas fa-music me-1"></i>Música de fondo</div>
           <div id="pe-musica"></div>
@@ -122,6 +131,15 @@
     <div class="modal-body">
       <label class="btn btn-primary btn-sm mb-2"><i class="fas fa-upload me-1"></i>Subir imagen<input type="file" id="pe-archivo-imagen" accept="image/*" hidden></label>
       <span class="small text-muted ms-2">También puede pegarla con Ctrl+V en el escenario. Las imágenes cuentan en su nube ({{ nube.usado_mb }} de {{ nube.cuota_mb }} MB).</span>
+      <div class="alert alert-info small py-2 px-3 mt-2 mb-2">
+        <b>¿Qué imágenes usar?</b>
+        <ul class="mb-0 ps-3">
+          <li>Para la <b>pizarra animada</b>, lo mejor son los <b>Dibujos</b> (botón «Dibujo»): son SVG de líneas y la mano los traza de verdad, nítidos a cualquier tamaño.</li>
+          <li>Si sube una imagen propia para la pizarra, que sea un <b>dibujo sencillo de líneas oscuras sobre fondo blanco</b> (PNG o JPG): la mano lo dibuja como un boceto.</li>
+          <li>Las <b>fotos</b> quedan mejor en diapositivas y en el lienzo con el efecto «Aparecer»; en la pizarra se ven como boceto.</li>
+          <li>Use imágenes propias o con permiso de uso (libres de derechos).</li>
+        </ul>
+      </div>
       <div class="small fw-semibold mt-2 mb-1">Mis imágenes</div>
       <div class="pe-galeria" id="pe-galeria">
         {% for im in imagenes %}<button type="button" data-imagen="{{ im.pk }}" data-ancho="{{ im.ancho }}" data-alto="{{ im.alto }}"><img loading="lazy" src="{% url 'materiales:presentacion_imagen' p.pk im.pk %}" alt=""></button>{% empty %}<div class="small text-muted">Aún no tiene imágenes subidas.</div>{% endfor %}
@@ -133,7 +151,8 @@
   <div class="modal fade" id="pe-modal-icono" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
     <div class="modal-header"><h6 class="modal-title"><i class="fas fa-shapes me-1"></i>Dibujos para la pizarra</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body">
-      <input class="form-control form-control-sm mb-2" id="pe-buscar-icono" placeholder="Buscar: libro, reloj, idea…">
+      <div class="alert alert-success small py-2 px-3 mb-2"><i class="fas fa-pen-nib me-1"></i>Estos dibujos son <b>SVG de líneas hechos para la pizarra</b>: la mano los traza línea por línea. Son los que mejor se ven con el efecto «Dibujar a mano». Puede cambiarles el color, el grosor y el relleno.</div>
+      <input class="form-control form-control-sm mb-2" id="pe-buscar-icono" placeholder="Buscar: libro, regla, célula, mapa, caballo…">
       <div id="pe-iconos"></div>
     </div>
   </div></div></div>

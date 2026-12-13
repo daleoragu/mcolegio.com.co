@@ -618,9 +618,15 @@
     }
 
     // --- Estilo (tema) ------------------------------------------------------------------------------------------
+    function muestraMano() {
+        const img = $('#pe-mano-muestra'), sin = c.mano === 'ninguna';
+        if (img) { img.style.visibility = sin ? 'hidden' : 'visible'; if (!sin) img.src = MotorPresentacion.svgMano(c.mano || 'marcador', c.piel); }
+        const piel = $('#pe-piel'); if (piel) piel.disabled = c.mano === 'lapiz' || sin;
+    }
     function panelTema() {
         $$('[data-tema]').forEach(n => { n.value = c.tema[n.dataset.tema] || (n.type === 'color' ? '#ffffff' : ''); });
         $$('[data-raiz]').forEach(n => { n.value = c[n.dataset.raiz]; });
+        muestraMano();
         $$('.pe-si-color').forEach(n => { n.style.display = c.tema.papel === 'color' ? '' : 'none'; });
         const m = c.musica || {};
         $('#pe-musica').innerHTML = m.audio
@@ -630,7 +636,7 @@
     $('#pe-tab-tema').addEventListener('input', ev => {
         const t = ev.target;
         if (t.dataset.tema) { c.tema[t.dataset.tema] = t.value; cambio('tema-' + t.dataset.tema); panelTema(); }
-        else if (t.dataset.raiz) { c[t.dataset.raiz] = t.value; cambio('raiz-' + t.dataset.raiz); motor.mano(); }
+        else if (t.dataset.raiz) { c[t.dataset.raiz] = t.value; cambio('raiz-' + t.dataset.raiz); motor.mano(); muestraMano(); }
         else if (t.id === 'pe-musica-vol') { c.musica.volumen = parseFloat(t.value); cambio('musica-vol', {sinDibujar: true, sinPanel: true}); }
     });
     $('#pe-tab-tema').addEventListener('change', ev => {
