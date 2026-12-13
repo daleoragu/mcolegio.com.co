@@ -237,6 +237,45 @@ class CreditosYAsistente(ColegioDePrueba):
             self.assertEqual(self._ia(profe, 'personaje', {'foto': 'data:image/png;base64,AAAA'}).status_code, 400)
         api.assert_not_called()
 
+    def test_ajedrez_desde_una_imagen(self):
+        import base64
+        import io
+
+        from PIL import Image as PILImage
+
+        from materiales.ia import fen_valido
+        self.assertTrue(fen_valido('6k1/5ppp/8/8/8/8/5PPP/3R2K1'))
+        self.assertFalse(fen_valido('6k1/5ppp/8/8/8/8/5PPP/3R4'))           # falta el rey blanco
+        self.assertFalse(fen_valido('6k1/5ppp/8/8/8/8/5PPP'))               # 7 filas
+        self.assertFalse(fen_valido('6k1/5ppp/9/8/8/8/5PPP/3R2K1'))         # una fila de 9
+        profe = self.cliente(self.u_docente)
+        buf = io.BytesIO()
+        PILImage.new('RGB', (2400, 1800), (240, 240, 240)).save(buf, 'PNG')
+        foto = 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()
+        leido = {'posiciones': [
+            {'fen': '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', 'turno': 'w', 'titulo': 'Diagrama 1', 'solucion': '1.Td8#'},
+            {'fen': '8/8/8/8/8/8/8/8', 'turno': 'b', 'titulo': 'Vacío'},
+            {'fen': 'r5k1/8/8/8/8/8/8/6K1', 'turno': 'x', 'titulo': '<b>Negras</b>'}]}
+        with mock.patch.dict(os.environ, IA_LISTA), mock.patch('materiales.ia._llamar_api', return_value=respuesta_ia(leido)) as api:
+            j = self._ia(profe, 'ajedrez', {'foto': foto}).json()
+        self.assertTrue(j['ok'], j)
+        self.assertEqual([p['fen'] for p in j['posiciones']], ['6k1/5ppp/8/8/8/8/5PPP/3R2K1', 'r5k1/8/8/8/8/8/8/6K1'])
+        self.assertEqual([p['turno'] for p in j['posiciones']], ['w', 'w'])
+        self.assertEqual(j['posiciones'][0]['solucion'], '1.Td8#')
+        self.assertNotIn('<b>', j['posiciones'][1]['titulo'])
+        enviada = PILImage.open(io.BytesIO(base64.b64decode(api.call_args[0][1][0]['source']['data'])))
+        self.assertLessEqual(max(enviada.size), 1400)
+        self.assertEqual(MovimientoIA.objects.get(accion='ajedrez').creditos, 2)
+        # Sin tableros válidos: no se cobra
+        with mock.patch.dict(os.environ, IA_LISTA), mock.patch('materiales.ia._llamar_api', return_value=respuesta_ia({'posiciones': [{'fen': 'nada'}]})):
+            r = self._ia(profe, 'ajedrez', {'foto': foto})
+        self.assertFalse(r.json()['ok'])
+        self.assertTrue(MovimientoIA.objects.filter(accion='ajedrez', devuelto=True).exists())
+        # Sin imagen no se llama a la IA
+        with mock.patch.dict(os.environ, IA_LISTA), mock.patch('materiales.ia._llamar_api') as api:
+            self.assertEqual(self._ia(profe, 'ajedrez', {}).status_code, 400)
+        api.assert_not_called()
+
     def test_retroalimentacion_en_la_ficha(self):
         ana = self.estudiantes[0]
         profe = self.cliente(self.u_docente)

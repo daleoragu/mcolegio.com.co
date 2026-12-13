@@ -82,6 +82,7 @@ class Tablero {
     puedeMover(sq) { const p = this.ch.get(sq); return this.alMover && p && p.color === this.ch.turn() && (!this.soloColor || p.color === this.soloColor); }
     bajar(e) {
         const sq = this.casillaEn(e);
+        if (sq && this.alEditar) { this.alEditar(sq); return; }
         if (!sq || !this.alMover) return;
         if (this.sel && sq !== this.sel && this.intentar(this.sel, sq)) return;
         if (this.puedeMover(sq)) {
@@ -174,15 +175,18 @@ function abrirApertura(id, m) {
     mostrarTablero();
 }
 
+// Número y color de la jugada k (0 = la primera), también cuando la partida empieza en otra posición.
+const esNegra = k => (k + (ap.fen && ap.fen.split(' ')[1] === 'b' ? 1 : 0)) % 2 === 1;
+const numero = k => (ap.fen ? +ap.fen.split(' ')[5] || 1 : 1) + Math.floor((k + (ap.fen && ap.fen.split(' ')[1] === 'b' ? 1 : 0)) / 2);
 function listaJugadas(hasta, ocultarDesde) {
-    $('#aj-jugadas').innerHTML = ap.jugadas.map(([san], k) => (k % 2 === 0 ? `<span class="num">${k / 2 + 1}.</span>` : '') +
+    $('#aj-jugadas').innerHTML = ap.jugadas.map(([san], k) => (!esNegra(k) ? `<span class="num">${numero(k)}.</span>` : k === 0 ? `<span class="num">${numero(0)}…</span>` : '') +
         `<button data-k="${k + 1}" class="${k + 1 === hasta ? 'actual' : ''} ${ocultarDesde != null && k >= ocultarDesde ? 'oculta' : ''}">${ocultarDesde != null && k >= ocultarDesde ? '…' : san}</button>`).join(' ');
 }
 $('#aj-jugadas').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b && modo === 'ver') verEn(+b.dataset.k); });
 
 function verEn(k) {
     idx = Math.max(0, Math.min(ap.jugadas.length, k));
-    const ch = new Chess(); let ultima = null;
+    const ch = new Chess(ap.fen || undefined); let ultima = null;
     for (let j = 0; j < idx; j++) { const r = ch.move(ap.jugadas[j][0]); ultima = {from: r.from, to: r.to}; }
     tablero.ch = ch; tablero.ultima = ultima; tablero.marcas = []; tablero.sel = null;
     // En «Aprender» también puede jugar la siguiente jugada en el tablero.
@@ -193,7 +197,7 @@ function verEn(k) {
     };
     tablero.pintar();
     const n = idx === 0 ? null : ap.jugadas[idx - 1];
-    $('#aj-explicacion').innerHTML = n ? `<span class="jug">${Math.ceil(idx / 2)}.${idx % 2 === 0 ? '..' : ''} ${esc(n[0])}</span> <span class="small text-muted">(${idx % 2 === 1 ? 'blancas' : 'negras'})</span><div>${esc(n[1])}</div>`
+    $('#aj-explicacion').innerHTML = n ? `<span class="jug">${numero(idx - 1)}.${esNegra(idx - 1) ? '..' : ''} ${esc(n[0])}</span> <span class="small text-muted">(${esNegra(idx - 1) ? 'negras' : 'blancas'})</span><div>${esc(n[1])}</div>`
         : '<div class="text-muted">Posición inicial. Avance con → o toque una jugada de la lista.</div>';
     listaJugadas(idx);
     mensaje(idx === ap.jugadas.length ? '¡Fin de la línea! Ahora pruebe en «Practicar».' : '', idx === ap.jugadas.length ? 'bien' : '');
@@ -206,7 +210,7 @@ function verEn(k) {
 
 function empezarPractica() {
     practica = {errores: 0, fallosAqui: 0, ayudado: false};
-    tablero.ch = new Chess(); tablero.ultima = null; tablero.marcas = []; tablero.sel = null; tablero.soloColor = ap.lado;
+    tablero.ch = new Chess(ap.fen || undefined); tablero.ultima = null; tablero.marcas = []; tablero.sel = null; tablero.soloColor = ap.lado;
     idx = 0;
     $('#aj-explicacion').innerHTML = `<div>${ladoTexto(ap.lado)}. Juegue las jugadas de la línea; el tablero responde por el rival.</div>`;
     listaJugadas(0, 0);
@@ -219,7 +223,7 @@ function empezarPractica() {
 }
 function turnoRival() {
     if (idx >= ap.jugadas.length) return terminarPractica();
-    const lado = idx % 2 === 0 ? 'w' : 'b';
+    const lado = tablero.ch.turn();
     if (lado !== ap.lado) {
         tablero.alMover = null;
         despues(450, () => {
@@ -291,7 +295,7 @@ function abrirEjercicio(id) {
     $('#aj-lista-ejercicios').classList.add('d-none'); $('#aj-ejercicio').classList.remove('d-none');
     $('#aj-ej-tema').textContent = ej.tema; $('#aj-ej-titulo').textContent = ej.titulo; $('#aj-ej-pista').textContent = '';
     const turno = ej.fen.split(' ')[1];
-    $('#aj-ej-turno').innerHTML = `Juegan las <b>${turno === 'w' ? 'blancas' : 'negras'}</b>. ${/^Mate/.test(ej.tema) ? 'Encuentre el mate.' : 'Encuentre la mejor jugada.'}`;
+    $('#aj-ej-turno').innerHTML = `Juegan las <b>${turno === 'w' ? 'blancas' : 'negras'}</b>. ${/^Mate/.test(ej.tema) || ej.mate ? 'Encuentre el mate.' : 'Encuentre la mejor jugada.'}`;
     tablero.ch = new Chess(ej.fen); tablero.orient = turno; tablero.ultima = null; tablero.marcas = []; tablero.flechas = []; tablero.soloColor = turno;
     tablero.alMover = mov => intentoEjercicio(mov);
     controles(''); mensaje('');
@@ -303,7 +307,7 @@ function intentoEjercicio(mov) {
     const esperada = ej.sol[paso];
     const final = paso === ej.sol.length - 1;
     const valeOtra = paso === 0 && (ej.otras || []).some(o => new Chess(ej.fen).move(o).san === r.san);
-    const valeMate = final && /^Mate/.test(ej.tema) && prueba.isCheckmate();
+    const valeMate = (final || ej.mate) && (/^Mate/.test(ej.tema) || ej.mate) && prueba.isCheckmate();
     if (r.san === esperada || valeOtra || valeMate) {
         tablero.jugar(mov);
         if (final || valeOtra) return resuelto(valeOtra);
@@ -435,12 +439,13 @@ function panelProgreso() {
 }
 
 // --- General --------------------------------------------------------------------------------------------------------
-function posicionLibre() {
+function posicionLibre(fen) {
     limpiarTiempos();
-    tablero.ch = new Chess(); tablero.orient = 'w'; tablero.ultima = null; tablero.marcas = []; tablero.flechas = []; tablero.soloColor = null;
+    editorFuera();
+    tablero.ch = new Chess(fen || undefined); tablero.orient = fen ? tablero.ch.turn() : 'w'; tablero.ultima = null; tablero.marcas = []; tablero.flechas = []; tablero.soloColor = null;
     tablero.alMover = mov => { tablero.jugar(mov); mensaje(tablero.ch.isCheckmate() ? '¡Jaque mate!' : ''); };
     controles('<button class="btn btn-sm btn-outline-secondary" data-c="nueva"><i class="fas fa-chess-board me-1"></i>Tablero nuevo</button><button class="btn btn-sm btn-outline-secondary" data-c="atras"><i class="fas fa-rotate-left me-1"></i>Deshacer</button><button class="btn btn-sm btn-outline-secondary ms-auto" data-c="girar" title="Girar el tablero"><i class="fas fa-retweet"></i></button>');
-    mensaje('Tablero libre: mueva las piezas como quiera, o escoja una apertura.');
+    mensaje(fen ? 'Posición abierta en el tablero: mueva las piezas para analizarla.' : 'Tablero libre: mueva las piezas como quiera, o escoja una apertura.');
     tablero.pintar();
 }
 $('#aj-controles').addEventListener('click', e => {
@@ -461,6 +466,8 @@ document.addEventListener('keydown', e => {
 });
 $$('.aj-pestanas [data-bs-toggle]').forEach(b => b.addEventListener('shown.bs.tab', () => {
     const destino = b.dataset.bsTarget;
+    if (destino !== '#aj-p-subir') editorFuera();
+    if (destino === '#aj-p-subir') listaMios();
     if (destino === '#aj-p-progreso') panelProgreso();
     if (destino === '#aj-p-ejercicios' && !ej) { listaEjercicios(); posicionLibre(); }
     if (destino === '#aj-p-aperturas') { if (ap) abrirApertura(ap.id, modo); else { listaAperturas(); posicionLibre(); } }
@@ -473,7 +480,300 @@ $$('.aj-pestanas [data-bs-toggle]').forEach(b => b.addEventListener('shown.bs.ta
     if (destino === '#aj-p-plan') { listaPlan(); posicionLibre(); }
 }));
 
+mezclarPropios();
 listaPlan(); listaAperturas(); listaEjercicios(); listaPrincipios();
 posicionLibre();
 const pedido = new URLSearchParams(location.search).get('repasar');
 if (pedido && R.aperturas.some(a => a.id === pedido)) abrirApertura(pedido, 'practicar');
+
+// --- Subir partidas y ejercicios ------------------------------------------------------------------------------------
+// Lo que la persona sube se guarda en progreso.propios y se mezcla con el repertorio: las partidas van a
+// «Aperturas y defensas» (grupo «Mis partidas»), los ejercicios a «Ejercicios» (tema «Mis ejercicios») y las
+// posiciones sin solución quedan en la lista de esta pestaña para abrirlas en el tablero.
+// (var: estas funciones se llaman al cargar, antes de llegar a esta parte del archivo).
+var LECTOR = window.LECTOR_AJEDREZ;
+var vistaImp = [];          // lo leído, antes de guardar
+var editor = null;          // {item, pieza, ch} mientras se arregla una posición
+var MAX_MIOS = 300;
+progreso.propios = Array.isArray(progreso.propios) ? progreso.propios : [];
+
+function mezclarPropios() {
+    R.aperturas = R.aperturas.filter(a => !a.propio);
+    R.ejercicios = R.ejercicios.filter(e => !e.propio);
+    for (const p of progreso.propios || []) {
+        if (p.tipo === 'partida') R.aperturas.push({id: p.id, propio: true, nombre: p.titulo, grupo: 'Mis partidas', lado: p.lado, nivel: 1, fen: p.fen || '',
+            resumen: p.nota || 'Partida que usted subió.', plan: p.nota || 'Repásela en «Aprender» y luego juéguela de memoria en «Practicar».', jugadas: p.jugadas});
+        else if (p.tipo === 'ejercicio') R.ejercicios.push({id: p.id, propio: true, tema: 'Mis ejercicios', titulo: p.titulo, fen: p.fen, sol: p.sol, mate: p.mate,
+            pista: p.nota || (p.mate ? 'Busque primero los jaques.' : 'Mire jaques, capturas y amenazas.')});
+    }
+}
+
+const estadoImp = (t, tipo) => { const e = $('#aj-imp-estado'); e.innerHTML = t || ''; e.className = 'small mb-2' + (tipo ? ' text-' + tipo : ''); };
+const idNuevo = () => 'mp_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const TIPOS = {partida: ['fa-chess-knight', 'Partida'], ejercicio: ['fa-puzzle-piece', 'Ejercicio'], posicion: ['fa-chess-board', 'Posición']};
+
+function detalleItem(it) {
+    if (it.tipo === 'partida') return `${Math.ceil(it.jugadas.length / 2)} jugadas${it.resultado && it.resultado !== '*' ? ' · ' + esc(it.resultado) : ''}`;
+    const turno = it.fen.split(' ')[1] === 'b' ? 'negras' : 'blancas';
+    if (it.tipo === 'ejercicio') return `Juegan ${turno} · ${it.mate ? `mate en ${Math.ceil(it.sol.length / 2)}` : `${Math.ceil(it.sol.length / 2)} jugada(s)`}${it.encontrado ? ' <span class="badge text-bg-info">solución hallada por el entrenador</span>' : ''}`;
+    return `Juegan ${turno} · sin solución: queda para analizar en el tablero`;
+}
+
+function pintarVista() {
+    const v = $('#aj-imp-vista');
+    if (!vistaImp.length) { v.innerHTML = ''; return; }
+    v.innerHTML = `<div class="aj-imp-lista">${vistaImp.map((it, k) => `
+      <div class="aj-imp-item ${it.incluir ? '' : 'fuera'}" data-k="${k}">
+        <input type="checkbox" class="form-check-input mt-1" data-imp="incluir" ${it.incluir ? 'checked' : ''} title="Guardar este">
+        <i class="fas ${TIPOS[it.tipo][0]} aj-imp-icono" title="${TIPOS[it.tipo][1]}"></i>
+        <div class="flex-grow-1 min-w-0">
+          <input class="form-control form-control-sm mb-1" data-imp="titulo" value="${esc(it.titulo)}" maxlength="80" aria-label="Título">
+          <div class="text-muted">${TIPOS[it.tipo][1]} · ${detalleItem(it)}${it.revisar ? ' · <b class="text-warning-emphasis">revise la posición</b>' : ''}</div>
+          <div class="d-flex flex-wrap gap-1 mt-1">
+            <button class="btn btn-sm btn-outline-secondary py-0" data-imp="ver"><i class="far fa-eye me-1"></i>Ver</button>
+            ${it.tipo === 'partida' ? `<select class="form-select form-select-sm py-0 w-auto" data-imp="lado" title="Con qué color la practica"><option value="w" ${it.lado === 'w' ? 'selected' : ''}>La practico con blancas</option><option value="b" ${it.lado === 'b' ? 'selected' : ''}>La practico con negras</option></select>`
+                : '<button class="btn btn-sm btn-outline-secondary py-0" data-imp="editar"><i class="fas fa-pen me-1"></i>Arreglar la posición</button>'}
+          </div>
+        </div>
+      </div>`).join('')}</div>
+      <div class="d-flex gap-2 mt-2"><button class="btn btn-sm btn-success" id="aj-imp-guardar"><i class="fas fa-floppy-disk me-1"></i>Guardar ${vistaImp.filter(x => x.incluir).length}</button>
+      <button class="btn btn-sm btn-outline-secondary" id="aj-imp-descartar">Descartar</button></div>`;
+}
+
+function agregarLeidos(r, origen) {
+    const nuevos = r.items.map(it => Object.assign({incluir: true, lado: 'w'}, it));
+    vistaImp = vistaImp.concat(nuevos);
+    pintarVista();
+    const cuenta = t => nuevos.filter(x => x.tipo === t).length;
+    const partes = [[cuenta('partida'), 'partida', 'partidas'], [cuenta('ejercicio'), 'ejercicio', 'ejercicios'], [cuenta('posicion'), 'posición', 'posiciones']]
+        .filter(x => x[0]).map(x => `${x[0]} ${x[0] === 1 ? x[1] : x[2]}`);
+    const avisos = r.avisos.length ? `<div class="text-warning-emphasis">${r.avisos.slice(0, 4).map(esc).join('<br>')}</div>` : '';
+    estadoImp(nuevos.length ? `<i class="fas fa-check text-success me-1"></i>${origen}: ${partes.join(', ')}. Revise la lista y toque «Guardar».${avisos}`
+        : `No encontré partidas ni posiciones en ${origen.toLowerCase()}.${avisos}`, nuevos.length ? '' : 'danger');
+}
+
+function leerTexto(texto, origen) {
+    if (!texto.trim()) { estadoImp('Pegue el texto o suba un archivo primero.', 'danger'); return; }
+    estadoImp('<i class="fas fa-spinner fa-spin me-1"></i>Ordenando…');
+    // Dejar que se pinte el aviso: buscar mates puede tardar un poco.
+    setTimeout(() => {
+        try { agregarLeidos(LECTOR.leer(texto, Chess), origen); }
+        catch (e) { estadoImp('No pude leer el texto: ' + esc(e.message), 'danger'); }
+    }, 30);
+}
+
+$('#aj-imp-leer').addEventListener('click', () => leerTexto($('#aj-imp-texto').value, 'Texto'));
+$('#aj-imp-archivo').addEventListener('change', async e => {
+    const archivos = Array.from(e.target.files || []).slice(0, 10);
+    e.target.value = '';
+    if (!archivos.length) return;
+    if (archivos.some(f => f.size > 2 * 1024 * 1024)) { estadoImp('Cada archivo puede pesar hasta 2 MB.', 'danger'); return; }
+    const textos = await Promise.all(archivos.map(f => f.text()));
+    leerTexto(textos.join('\n\n'), archivos.length === 1 ? `Archivo «${esc(archivos[0].name)}»` : `${archivos.length} archivos`);
+});
+
+// Imagen: se achica en el navegador y la IA de Mis materiales copia las posiciones; la persona las revisa.
+function achicar(archivo, lado) {
+    return new Promise((ok, mal) => {
+        const img = new Image(), url = URL.createObjectURL(archivo);
+        img.onload = () => {
+            const k = Math.min(1, lado / Math.max(img.width, img.height));
+            const c = document.createElement('canvas');
+            c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+            const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+            URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', 0.9));
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); mal(new Error('La imagen no se pudo abrir.')); };
+        img.src = url;
+    });
+}
+$('#aj-imp-imagen').addEventListener('change', async e => {
+    const f = (e.target.files || [])[0];
+    e.target.value = '';
+    if (!f) return;
+    if (!raiz.dataset.ia) { estadoImp('Leer imágenes no está disponible en este colegio.', 'danger'); return; }
+    if (!/^image\/(png|jpeg)$/.test(f.type)) { estadoImp('Use una imagen PNG o JPG.', 'danger'); return; }
+    estadoImp('<i class="fas fa-spinner fa-spin me-1"></i>Leyendo los diagramas de la imagen…');
+    try {
+        const foto = await achicar(f, 1600);
+        const r = await fetch(raiz.dataset.ia, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf}, body: JSON.stringify({foto})});
+        const d = await r.json().catch(() => ({ok: false, error: r.status === 403 ? 'Leer imágenes es para docentes con créditos de IA.' : 'El servidor no respondió bien.'}));
+        if (!d.ok) { estadoImp(esc(d.error || 'No se pudo leer la imagen.'), 'danger'); return; }
+        const items = [], avisos = [];
+        for (const p of d.posiciones || []) {
+            const fen = `${p.fen} ${p.turno === 'b' ? 'b' : 'w'} - - 0 1`;
+            let it;
+            try { new Chess(fen); it = LECTOR.ejercicioDe(Chess, fen, p.solucion || '', p.titulo || ''); }
+            catch (err) { it = {tipo: 'posicion', fen, titulo: p.titulo || 'Posición'}; }
+            if (it.tipo === 'error') it = {tipo: 'posicion', fen, titulo: p.titulo || 'Posición'};
+            it.revisar = true; it.textoSol = p.solucion || '';
+            items.push(it);
+        }
+        agregarLeidos({items, avisos}, 'Imagen');
+    } catch (err) { estadoImp('No se pudo leer la imagen: ' + esc(err.message), 'danger'); }
+});
+
+$('#aj-imp-vista').addEventListener('input', e => {
+    const c = e.target.closest('[data-imp]'), fila = e.target.closest('[data-k]');
+    if (!c || !fila) return;
+    const it = vistaImp[+fila.dataset.k];
+    if (c.dataset.imp === 'titulo') it.titulo = c.value;
+});
+$('#aj-imp-vista').addEventListener('change', e => {
+    const c = e.target.closest('[data-imp]'), fila = e.target.closest('[data-k]');
+    if (!c || !fila) return;
+    const it = vistaImp[+fila.dataset.k];
+    if (c.dataset.imp === 'incluir') { it.incluir = c.checked; pintarVista(); }
+    if (c.dataset.imp === 'lado') it.lado = c.value;
+});
+$('#aj-imp-vista').addEventListener('click', e => {
+    if (e.target.closest('#aj-imp-guardar')) return guardarLeidos();
+    if (e.target.closest('#aj-imp-descartar')) { vistaImp = []; pintarVista(); editorFuera(); estadoImp(''); return; }
+    const b = e.target.closest('button[data-imp]'), fila = e.target.closest('[data-k]');
+    if (!b || !fila) return;
+    const it = vistaImp[+fila.dataset.k];
+    if (b.dataset.imp === 'ver') verLeido(it);
+    if (b.dataset.imp === 'editar') abrirEditor(it);
+});
+
+function verLeido(it) {
+    editorFuera();
+    let fen = it.fen || undefined;
+    try {
+        if (it.tipo === 'partida') { const c = new Chess(fen); it.jugadas.forEach(j => c.move(j[0])); fen = c.fen(); }
+        posicionLibre(fen);
+        tablero.orient = it.tipo === 'partida' ? it.lado : tablero.ch.turn(); tablero.pintar();
+        mensaje(it.tipo === 'partida' ? 'Así termina la partida. Guárdela para verla jugada por jugada.' : it.tipo === 'ejercicio' ? `Solución: ${it.sol.join(' ')}` : 'Posición abierta en el tablero.');
+    } catch (err) { mensaje('Esta posición no es válida: arréglela con «Arreglar la posición».', 'mal'); }
+    mostrarTablero();
+}
+
+function guardarLeidos() {
+    const elegidos = vistaImp.filter(x => x.incluir);
+    if (!elegidos.length) { estadoImp('Marque al menos uno para guardar.', 'danger'); return; }
+    const malos = elegidos.filter(x => x.tipo !== 'partida' && !fenSirve(x.fen));
+    if (malos.length) { estadoImp(`Hay ${malos.length} posición(es) que no son válidas (por ejemplo, falta un rey). Arréglelas o desmárquelas.`, 'danger'); return; }
+    const cupo = MAX_MIOS - progreso.propios.length;
+    if (cupo <= 0) { estadoImp(`Ya tiene ${MAX_MIOS} guardados. Quite algunos de «Mis partidas y ejercicios».`, 'danger'); return; }
+    const guardados = elegidos.slice(0, cupo).map(x => ({id: idNuevo(), tipo: x.tipo, titulo: (x.titulo || '').trim().slice(0, 80) || TIPOS[x.tipo][1],
+        fen: x.fen || '', lado: x.lado === 'b' ? 'b' : 'w', jugadas: x.jugadas || [], sol: x.sol || [], mate: !!x.mate, nota: (x.nota || '').slice(0, 300)}));
+    progreso.propios = progreso.propios.concat(guardados);
+    guardar(); mezclarPropios(); listaAperturas(); listaEjercicios(); listaMios();
+    vistaImp = []; pintarVista(); editorFuera(); $('#aj-imp-texto').value = '';
+    const n = t => guardados.filter(x => x.tipo === t).length;
+    estadoImp(`<i class="fas fa-check text-success me-1"></i>Guardado. ${n('partida') ? `Las partidas están en «Aperturas y defensas» → Mis partidas. ` : ''}${n('ejercicio') ? 'Los ejercicios están en «Ejercicios» → Mis ejercicios. ' : ''}${n('posicion') ? 'Las posiciones están aquí abajo.' : ''}${elegidos.length > cupo ? ` (Solo cupieron ${cupo}.)` : ''}`);
+}
+const fenSirve = fen => { try { new Chess(fen); return true; } catch (e) { return false; } };
+
+function listaMios() {
+    const caja = $('#aj-mios');
+    if (!progreso.propios.length) { caja.innerHTML = '<div class="text-muted">Todavía no ha subido nada.</div>'; return; }
+    const hechos = id => (progreso.ejercicios[id] || {}).resuelto ? ' <i class="fas fa-circle-check text-success" title="Resuelto"></i>' : '';
+    caja.innerHTML = `<div class="text-muted mb-1">${progreso.propios.length} de ${MAX_MIOS}</div>` + progreso.propios.map(p => `
+      <div class="aj-mio" data-mio="${p.id}"><i class="fas ${TIPOS[p.tipo][0]} aj-imp-icono"></i><span class="flex-grow-1 min-w-0 text-truncate" title="${esc(p.titulo)}">${esc(p.titulo)}${p.tipo === 'ejercicio' ? hechos(p.id) : ''}</span>
+        <button class="btn btn-sm btn-outline-primary py-0" data-mio-abrir>${p.tipo === 'partida' ? 'Practicar' : p.tipo === 'ejercicio' ? 'Resolver' : 'Abrir en el tablero'}</button>
+        <button class="btn btn-sm btn-outline-danger py-0" data-mio-quitar title="Quitar"><i class="fas fa-trash-can"></i></button></div>`).join('');
+}
+$('#aj-mios').addEventListener('click', e => {
+    const fila = e.target.closest('[data-mio]');
+    if (!fila) return;
+    const p = progreso.propios.find(x => x.id === fila.dataset.mio);
+    if (!p) return;
+    if (e.target.closest('[data-mio-quitar]')) {
+        if (!confirm(`¿Quitar «${p.titulo}»?`)) return;
+        progreso.propios = progreso.propios.filter(x => x !== p);
+        delete progreso.lineas[p.id]; delete progreso.ejercicios[p.id];
+        if (ap && ap.id === p.id) ap = null;
+        if (ej && ej.id === p.id) ej = null;
+        guardar(); mezclarPropios(); listaAperturas(); listaEjercicios(); listaMios();
+        return;
+    }
+    if (!e.target.closest('[data-mio-abrir]')) return;
+    if (p.tipo === 'partida') { irA('#aj-p-aperturas'); abrirApertura(p.id, 'ver'); }
+    else if (p.tipo === 'ejercicio') { irA('#aj-p-ejercicios'); abrirEjercicio(p.id); }
+    else { posicionLibre(p.fen); mostrarTablero(); }
+});
+
+// --- Editor de posición (para arreglar lo que leyó la IA o un FEN con errores) -----------------------------------
+const PIEZAS_ED = ['K', 'Q', 'R', 'B', 'N', 'P', 'k', 'q', 'r', 'b', 'n', 'p'];
+function colocar(ch, colocacion) {
+    ch.clear();
+    colocacion.split('/').forEach((fila, i) => {
+        let c = 0;
+        for (const x of fila) {
+            if (/\d/.test(x)) { c += +x; continue; }
+            if (c < 8) ch.put({type: x.toLowerCase(), color: x === x.toUpperCase() ? 'w' : 'b'}, 'abcdefgh'[c] + (8 - i));
+            c++;
+        }
+    });
+}
+function abrirEditor(it) {
+    limpiarTiempos();
+    const ch = new Chess();
+    colocar(ch, it.fen.split(' ')[0]);
+    editor = {item: it, pieza: 'K', ch};
+    tablero.ch = ch; tablero.alMover = null; tablero.ultima = null; tablero.marcas = []; tablero.flechas = []; tablero.sel = null; tablero.orient = 'w';
+    tablero.alEditar = sq => {
+        const actual = ch.get(sq);
+        const p = editor.pieza;
+        if (p === 'x' || (actual && (actual.color === 'w' ? actual.type.toUpperCase() : actual.type) === p)) ch.remove(sq);
+        else {
+            // Solo un rey de cada color: si ya hay uno, se muda.
+            if (p.toLowerCase() === 'k') ch.board().flat().forEach(c => { if (c && c.type === 'k' && c.color === (p === 'K' ? 'w' : 'b')) ch.remove(c.square); });
+            ch.remove(sq);
+            ch.put({type: p.toLowerCase(), color: p === p.toUpperCase() ? 'w' : 'b'}, sq);
+        }
+        tablero.pintar();
+    };
+    controles('<button class="btn btn-sm btn-outline-secondary" data-c="girar" title="Girar el tablero"><i class="fas fa-retweet"></i></button>');
+    mensaje('Toque una pieza de la paleta y luego la casilla. Tocar la misma pieza otra vez la quita.');
+    const turno = it.fen.split(' ')[1] === 'b' ? 'b' : 'w';
+    const ed = $('#aj-editor-pos');
+    ed.innerHTML = `<div class="fw-bold mb-1"><i class="fas fa-pen me-1"></i>Arreglar «${esc(it.titulo)}»</div>
+      <div class="aj-paleta">${PIEZAS_ED.map(p => `<button type="button" data-pieza="${p}" class="${p === 'K' ? 'activa' : ''}" title="${p === p.toUpperCase() ? 'Blanca' : 'Negra'}">${svgPieza(p.toLowerCase(), p === p.toUpperCase() ? 'w' : 'b')}</button>`).join('')}
+        <button type="button" data-pieza="x" title="Borrar"><i class="fas fa-eraser"></i></button></div>
+      <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+        <select class="form-select form-select-sm w-auto" id="aj-ed-turno"><option value="w" ${turno === 'w' ? 'selected' : ''}>Juegan blancas</option><option value="b" ${turno === 'b' ? 'selected' : ''}>Juegan negras</option></select>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-ed="vaciar">Vaciar</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-ed="inicial">Posición inicial</button>
+      </div>
+      <input class="form-control form-control-sm mt-2" id="aj-ed-sol" placeholder="Solución (opcional), por ejemplo: 1.Dh5+ g6 2.Dxe5" value="${esc(it.textoSol || (it.sol || []).join(' '))}">
+      <div class="d-flex gap-2 mt-2"><button type="button" class="btn btn-sm btn-success" data-ed="listo"><i class="fas fa-check me-1"></i>Listo</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-ed="cancelar">Cancelar</button></div>
+      <div class="small mt-1" id="aj-ed-msg"></div>`;
+    ed.classList.remove('d-none');
+    tablero.pintar(); mostrarTablero();
+}
+function editorFuera() {
+    if (!editor) return;
+    editor = null; tablero.alEditar = null;
+    const ed = $('#aj-editor-pos'); ed.classList.add('d-none'); ed.innerHTML = '';
+}
+$('#aj-editor-pos').addEventListener('click', e => {
+    if (!editor) return;
+    const p = e.target.closest('[data-pieza]');
+    if (p) { editor.pieza = p.dataset.pieza; $$('#aj-editor-pos [data-pieza]').forEach(b => b.classList.toggle('activa', b === p)); return; }
+    const b = e.target.closest('[data-ed]');
+    if (!b) return;
+    const accion = b.dataset.ed;
+    if (accion === 'vaciar') { editor.ch.clear(); tablero.pintar(); }
+    if (accion === 'inicial') { colocar(editor.ch, 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR'); tablero.pintar(); }
+    if (accion === 'cancelar') { editorFuera(); posicionLibre(); }
+    if (accion === 'listo') {
+        const it = editor.item;
+        const fen = `${editor.ch.fen().split(' ')[0]} ${$('#aj-ed-turno').value} - - 0 1`;
+        let error = '';
+        try { new Chess(fen); } catch (err) { error = err.message; }
+        if (error) { $('#aj-ed-msg').innerHTML = `<span class="text-danger">La posición no es válida: ${esc(/king/i.test(error) ? 'debe haber un rey blanco y un rey negro.' : /check/i.test(error) ? 'el rey del bando que no juega no puede estar en jaque.' : error)}</span>`; return; }
+        const textoSol = $('#aj-ed-sol').value;
+        $('#aj-ed-msg').innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Revisando…';
+        setTimeout(() => {
+            const nuevo = LECTOR.ejercicioDe(Chess, fen, textoSol, it.titulo);
+            if (nuevo.tipo === 'error') { $('#aj-ed-msg').innerHTML = `<span class="text-danger">${esc(nuevo.error)}</span>`; return; }
+            Object.assign(it, nuevo, {titulo: it.titulo, revisar: false, textoSol, incluir: true});
+            if (nuevo.tipo === 'posicion') { it.sol = []; it.mate = false; }
+            editorFuera(); pintarVista(); verLeido(it);
+            estadoImp(`<i class="fas fa-check text-success me-1"></i>Posición arreglada: ${TIPOS[it.tipo][1].toLowerCase()}${it.tipo === 'ejercicio' ? ` (solución ${it.sol.join(' ')})` : ''}.`);
+        }, 30);
+    }
+});

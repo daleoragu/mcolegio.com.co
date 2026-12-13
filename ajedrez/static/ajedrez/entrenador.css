@@ -82,3 +82,17 @@ button.aj-act:hover{border-color:var(--etapa,#1d4ed8);background:#fff}
 .aj-act.tarea > i{color:#b45309}
 .aj-lecturas{display:grid;gap:4px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;font-size:.88rem}
 @media (prefers-reduced-motion:reduce){.aj-pieza{transition:none}.aj-tablero.error{animation:none}.aj-casilla.pista::before{animation:none}}
+
+/* Subir partidas y ejercicios */
+.aj-imp-lista { display: flex; flex-direction: column; gap: .4rem; max-height: 46vh; overflow-y: auto; padding-right: .2rem; }
+.aj-imp-item { display: flex; gap: .5rem; align-items: flex-start; border: 1px solid #dee2e6; border-radius: .5rem; padding: .45rem .55rem; background: #fff; font-size: .82rem; }
+.aj-imp-item.fuera { opacity: .55; }
+.aj-imp-icono { color: #6c5ce7; width: 1.1rem; text-align: center; margin-top: .3rem; }
+.min-w-0 { min-width: 0; }
+.aj-mio { display: flex; align-items: center; gap: .4rem; padding: .3rem 0; border-bottom: 1px solid #eef0f3; }
+.aj-mio .aj-imp-icono { margin-top: 0; }
+.aj-editor-pos { border: 2px dashed #6c5ce7; border-radius: .6rem; padding: .6rem; margin-top: .6rem; background: #f8f7ff; font-size: .85rem; }
+.aj-paleta { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .25rem; }
+.aj-paleta button { aspect-ratio: 1; border: 1px solid #ced4da; border-radius: .4rem; background: #fff; padding: 2px; display: flex; align-items: center; justify-content: center; }
+.aj-paleta button svg { width: 100%; height: 100%; }
+.aj-paleta button.activa { border-color: #6c5ce7; box-shadow: 0 0 0 2px #6c5ce7; background: #efecff; }
