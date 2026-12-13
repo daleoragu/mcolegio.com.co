@@ -1,6 +1,10 @@
 """Entrenador de ajedrez: página, progreso guardado y limpio, y menú."""
 import json
+import shutil
+import subprocess
+import tempfile
 from pathlib import Path
+from unittest import skipUnless
 
 from django.contrib.auth.models import User
 from django.test import Client, SimpleTestCase, TestCase
@@ -77,6 +81,10 @@ class Limpiar(SimpleTestCase):
         j = d['juego']
         self.assertEqual((j['nivel'], j['color'], j['cuenta'], j['historial']), (1550, 'b', {'sitio': 'chesscom', 'usuario': 'Mi_Usuario'}, [['2026-12-13', 1550, 'gane']]))
         self.assertEqual(limpiar({'juego': {'cuenta': {'sitio': 'chesscom', 'usuario': 'a b/../x'}}})['juego']['cuenta'], {})
+        self.assertNotIn('elo', j)
+        j = limpiar({'juego': {'elo': '99999', 'partidas_elo': -3, 'adaptar': True}})['juego']
+        self.assertEqual((j['elo'], j['partidas_elo'], j['adaptar']), (3200, 0, True))
+        self.assertFalse(limpiar({'juego': {'adaptar': 'si'}})['juego']['adaptar'])
         est = limpiar({'juego': {'estilo': {'casillas': 'propio', 'claro': '#ffeecc', 'oscuro': 'red', 'piezas': 'animales', 'coords': False}}})['juego']['estilo']
         self.assertEqual(est, {'casillas': 'verde', 'piezas': 'animales', 'coords': False, 'destinos': True})
         est = limpiar({'juego': {'estilo': {'casillas': 'propio', 'claro': '#ffeecc', 'oscuro': '#336699', 'piezas': '../x'}}})['juego']['estilo']
@@ -86,6 +94,18 @@ class Limpiar(SimpleTestCase):
         self.assertEqual(act, {'dias': {'2026-12-13': {'t': 15, 'l': 2}}, 'metas': {'t': 100, 'j': 3, 'l': 2000}})
         self.assertEqual(len(limpiar({'actividad': {'dias': {f'2026-{m:02d}-{d:02d}': {'t': 1} for m in range(1, 13) for d in range(1, 28)}}})['actividad']['dias']), 120)
 
+    @skipUnless(shutil.which('node'), 'Necesita node para revisar las jugadas')
+    def test_jugadas_del_repertorio_son_legales(self):
+        with tempfile.TemporaryDirectory() as d:
+            chess = Path(d) / 'chess.mjs'
+            shutil.copy(ESTATICOS / 'chess.js', chess)
+            r = subprocess.run(['node', str(Path(__file__).parent / 'revisar_repertorio.mjs'), str(chess), str(ESTATICOS / 'repertorio.js'),
+                                str(ESTATICOS / 'variantes.js')], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        datos = json.loads(r.stdout.strip().splitlines()[-1])
+        self.assertGreaterEqual(datos['variantes'], 30)
+        self.assertGreaterEqual(datos['ejercicios'], 29)
+
     def test_archivos_y_licencia(self):
         for e in ('madera', 'caricatura', 'plano', 'marmol', 'animales'):
             for c in 'wb':
@@ -94,6 +114,9 @@ class Limpiar(SimpleTestCase):
         rep = (ESTATICOS / 'repertorio.js').read_text()
         for id_ in ('italiana', 'siciliana', 'india_rey', 'contra_pastor'):
             self.assertIn(f"id: '{id_}'", rep)
+        var = (ESTATICOS / 'variantes.js').read_text()
+        for id_ in ('italiana_dos_caballos', 'espanola_marshall', 'siciliana_alapin', 'trampa_legal', 't1'):
+            self.assertIn(f"'{id_}'", var)
         self.assertIn('export {', (ESTATICOS / 'chess.js').read_text())
         plan = (ESTATICOS / 'plan.js').read_text()
         for n in range(1, 25):

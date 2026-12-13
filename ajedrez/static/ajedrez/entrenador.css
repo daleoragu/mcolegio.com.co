@@ -6,7 +6,12 @@
 .aj-cuerpo{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:900px){.aj-cuerpo{grid-template-columns:1fr}}
 .aj-tablero-caja{position:sticky;top:70px}
-@media (max-width:900px){.aj-tablero-caja{position:static}}
+.aj-barra-tablero{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-bottom:6px}
+.aj-barra-tablero .btn{border-radius:999px;background:#fff}
+@media (max-width:900px){.aj-barra-tablero{justify-content:center}}
+/* iPad y lápiz: sin zoom por doble toque ni menú de copiar sobre el tablero. */
+.aj{touch-action:manipulation}
+.aj-tablero,.aj-tablero *{-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .aj-tablero{position:relative;width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border-radius:10px;overflow:hidden;box-shadow:0 6px 20px rgba(15,23,42,.18);user-select:none;touch-action:none}
 .aj-casilla{position:relative;background:var(--claro)}
 .aj-casilla.os{background:var(--oscuro)}
@@ -111,15 +116,14 @@ button.aj-act:hover{border-color:var(--etapa,#1d4ed8);background:#fff}
 .aj-an-tabla th:first-child{text-align:left}
 
 /* Pantalla completa */
-.aj.completa{position:fixed;inset:0;z-index:1085;background:#f4f6fb;overflow:auto;padding:10px 18px 18px;margin:0;max-width:none}
+.aj.completa{position:fixed;inset:0;z-index:1085;background:#f4f6fb;overflow:auto;padding:10px 18px 18px;margin:0;max-width:none;height:100vh;height:100dvh;overscroll-behavior:contain}
 .aj.completa .aj-cabeza{display:none}
-.aj:not(.completa) #aj-completa span{display:none}
-.aj:not(.completa) #aj-completa i{margin:0!important}
 .aj.completa .aj-pestanas{margin-bottom:8px}
 .aj.completa .aj-cuerpo{grid-template-columns:minmax(0,min(calc(100vh - 140px),62vw)) minmax(300px,1fr)}
 .aj.completa .aj-tablero-caja{top:0}
 .aj.completa .aj-lado{max-height:calc(100vh - 80px);overflow-y:auto;padding-right:4px}
-@media (max-width:900px){.aj.completa .aj-cuerpo{grid-template-columns:1fr}.aj.completa .aj-lado{max-height:none}}
+@media (max-width:900px){.aj.completa .aj-cuerpo{grid-template-columns:1fr}.aj.completa .aj-lado{max-height:none}
+  .aj.completa .aj-tablero-caja{top:-10px}.aj.completa .aj-tablero{width:min(100%,56vh,56dvh)}}
 body.aj-sin-scroll{overflow:hidden}
 .aj-an-jugadas button.actual{background:#1d4ed8;color:#fff}
 
@@ -225,3 +229,13 @@ body.aj-sin-scroll{overflow:hidden}
 .aj-muestra{width:34px;height:34px;border-radius:6px;background:conic-gradient(var(--o) 0 25%,var(--c) 0 50%,var(--o) 0 75%,var(--c) 0) 0 0/50% 50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
 .aj-est-pz{display:flex;height:34px}
 .aj-est-pz svg,.aj-est-pz img{width:30px;height:34px;object-fit:contain}
+/* En pantallas angostas (iPad vertical, teléfono) el tablero queda fijo arriba mientras se desplaza el panel. */
+@media (max-width:900px){
+  .aj-tablero-caja{position:sticky;top:56px;z-index:20;background:#f4f6fb;padding:6px 0 4px;box-shadow:0 8px 10px -10px rgba(15,23,42,.35)}
+  .aj-tablero{width:min(100%,46vh,46dvh);margin:0 auto}
+  .aj-bajo{max-width:min(100%,92vw);margin:0 auto}
+  .aj-estilo{max-height:38vh;overflow-y:auto}
+  /* Lo que se trae a la vista queda debajo del tablero fijo y encima de la barra de abajo. */
+  .aj-lado *{scroll-margin-top:calc(46vh + 200px);scroll-margin-bottom:80px}
+}
+@media (max-width:900px) and (orientation:landscape){.aj-tablero-caja{position:static}}

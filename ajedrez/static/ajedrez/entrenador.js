@@ -145,6 +145,7 @@ class Tablero {
 const tablero = new Tablero($('#aj-tablero'));
 // Al abrir algo, que el tablero quede a la vista (debajo de la barra superior).
 function mostrarTablero() {
+    if (matchMedia('(max-width:900px)').matches || raiz.classList.contains('completa')) return;
     const r = $('#aj-tablero').getBoundingClientRect();
     if (r.top < 70 || r.bottom > innerHeight) scrollTo({top: Math.max(0, scrollY + r.top - 80), behavior: 'smooth'});
 }
@@ -174,13 +175,25 @@ function nivelHtml(id) { const c = (progreso.lineas[id] || {}).caja || 0; return
 function listaAperturas() {
     const grupos = {};
     R.aperturas.forEach(a => (grupos[a.grupo] = grupos[a.grupo] || []).push(a));
-    const item = a => `<button class="aj-item" data-ap="${a.id}"><span class="aj-icono">${svgPieza('n', a.lado)}</span><span><span class="nombre d-block">${esc(a.nombre)}</span><span class="detalle">${a.repertorio ? '' : '★'.repeat(a.nivel) + '☆'.repeat(3 - a.nivel) + ' · '}${Math.ceil(a.jugadas.length / 2)} jugadas</span></span><span class="estado">${toca(a.id) ? '<span class="badge text-bg-warning me-1">Repasar</span>' : ''}${nivelHtml(a.id)}</span></button>`;
-    $('#aj-lista-aperturas').innerHTML = Object.entries(grupos).map(([g, items]) => {
-        if (!items[0].repertorio) return `<div class="aj-grupo-tit">${esc(g)}</div>` + items.map(item).join('');
-        const rep = items[0].repertorio, hoy = items.filter(a => toca(a.id)).length, sabidas = items.filter(a => (progreso.lineas[a.id] || {}).caja >= 3).length;
-        return `<details class="aj-rep" ${items.length <= 6 || repAbierto === rep ? 'open' : ''}><summary><span class="aj-grupo-tit d-inline">${esc(g)}</span>
+    const item = a => `<button class="aj-item" data-ap="${a.id}"><span class="aj-icono">${svgPieza('n', a.lado)}</span><span><span class="nombre d-block">${esc(a.nombre)}</span><span class="detalle">${a.trampa ? '<span class="badge text-bg-danger-subtle text-danger-emphasis me-1">Trampa</span>' : ''}${a.variante ? 'Variante · ' : a.repertorio && !a.nivel ? '' : '★'.repeat(a.nivel || 1) + '☆'.repeat(3 - (a.nivel || 1)) + ' · '}${Math.ceil(a.jugadas.length / 2)} jugadas</span></span><span class="estado">${toca(a.id) ? '<span class="badge text-bg-warning me-1">Repasar</span>' : ''}${nivelHtml(a.id)}</span></button>`;
+    const repHtml = (titulo, items, rep) => {
+        const hoy = items.filter(a => toca(a.id)).length, sabidas = items.filter(a => (progreso.lineas[a.id] || {}).caja >= 3).length;
+        return `<details class="aj-rep" ${repAbierto === rep ? 'open' : ''}><summary><span class="aj-grupo-tit d-inline">${esc(titulo)}</span>
           <span class="small text-muted ms-1">${items.length} ramas · ${sabidas} bien sabidas${hoy ? ` · <b class="text-warning-emphasis">${hoy} para hoy</b>` : ''}</span>
           <button class="btn btn-sm btn-primary py-0 ms-2" data-rep-practicar="${esc(rep)}"><i class="fas fa-dumbbell me-1"></i>Practicar este repertorio</button></summary>${items.map(item).join('')}</details>`;
+    };
+    $('#aj-lista-aperturas').innerHTML = Object.entries(grupos).map(([g, items]) => {
+        // Dentro de cada sección, las aperturas con variantes se agrupan en un desplegable.
+        const partes = [], porRep = {};
+        items.forEach(a => {
+            if (!a.repertorio) return partes.push(a);
+            if (!porRep[a.repertorio]) { porRep[a.repertorio] = []; partes.push(porRep[a.repertorio]); }
+            porRep[a.repertorio].push(a);
+        });
+        if (partes.length === 1 && Array.isArray(partes[0]))
+            return repHtml(g, partes[0], partes[0][0].repertorio).replace('<details class="aj-rep" ', `<details class="aj-rep" ${partes[0].length <= 6 ? 'open' : ''} `);
+        return `<div class="aj-grupo-tit">${esc(g)}</div>` + partes.map(x => !Array.isArray(x) ? item(x) : x.length === 1 ? item(x[0])
+            : repHtml(x[0].nombreRep || x[0].nombre, x, x[0].repertorio)).join('');
     }).join('');
     const pendientes = R.aperturas.filter(a => toca(a.id));
     $('#aj-repasar').innerHTML = pendientes.length ? `<div class="alert alert-warning py-2 px-3 small mb-2"><i class="fas fa-calendar-check me-1"></i>Para repasar hoy: ${pendientes.map(a => `<a href="#" data-repasar="${a.id}">${esc(a.nombre)}</a>`).join(', ')}.</div>` : '';
@@ -253,8 +266,8 @@ function verEn(k) {
     mensaje(idx === ap.jugadas.length ? '¡Fin de la línea! Ahora pruebe en «Practicar».' : '', idx === ap.jugadas.length ? 'bien' : '');
     pintarRamas(); pintarEditar();
     controles(`<button class="btn btn-sm btn-outline-secondary" data-c="ini" title="Al principio"><i class="fas fa-backward-fast"></i></button>
-      <button class="btn btn-sm btn-outline-secondary" data-c="ant" title="Anterior (←)"><i class="fas fa-chevron-left"></i></button>
-      <button class="btn btn-sm btn-primary" data-c="sig" title="Siguiente (→)"><i class="fas fa-chevron-right"></i></button>
+      <button class="btn btn-sm btn-outline-secondary" data-c="ant" title="Devolver una jugada (←)"><i class="fas fa-chevron-left me-1"></i>Devolver</button>
+      <button class="btn btn-sm btn-primary" data-c="sig" title="Siguiente jugada (→)">Adelante<i class="fas fa-chevron-right ms-1"></i></button>
       <button class="btn btn-sm btn-outline-secondary" data-c="fin" title="Al final"><i class="fas fa-forward-fast"></i></button>
       <button class="btn btn-sm btn-outline-secondary ms-auto" data-c="girar" title="Girar el tablero"><i class="fas fa-retweet"></i></button>`);
 }
@@ -341,9 +354,32 @@ function empezarPractica() {
     idx = 0;
     $('#aj-explicacion').innerHTML = `<div>${ladoTexto(ap.lado)}. Juegue las jugadas de la línea; el tablero responde por el rival.</div>`;
     listaJugadas(0, 0);
-    controles(`<button class="btn btn-sm btn-outline-warning" data-c="pista-linea"><i class="far fa-lightbulb me-1"></i>Pista</button>
-      <button class="btn btn-sm btn-outline-secondary" data-c="reiniciar"><i class="fas fa-rotate-left me-1"></i>Empezar otra vez</button>`);
+    controlesPractica();
     mensaje('');
+    tablero.alMover = mov => intentoPractica(mov);
+    tablero.pintar();
+    turnoRival();
+}
+function controlesPractica() {
+    controles(`<button class="btn btn-sm btn-outline-secondary" data-c="devolver" title="Devolver su última jugada"><i class="fas fa-rotate-left me-1"></i>Devolver</button>
+      <button class="btn btn-sm btn-outline-warning" data-c="pista-linea"><i class="far fa-lightbulb me-1"></i>Pista</button>
+      <button class="btn btn-sm btn-outline-secondary" data-c="reiniciar"><i class="fas fa-arrows-rotate me-1"></i>Empezar otra vez</button>`);
+}
+// Devuelve hasta antes de la última jugada suya (y la respuesta del rival, si ya la hizo).
+const colorDe = k => esNegra(k) ? 'b' : 'w';
+function devolverPractica() {
+    if (!ap || !practica) return;
+    let k = idx;
+    while (k > 0 && colorDe(k - 1) !== ap.lado) k--;
+    if (k === 0) { mensaje('Todavía no ha jugado nada para devolver.', ''); return; }
+    k--;
+    limpiarTiempos();
+    const ch = new Chess(ap.fen || undefined); let ultima = null;
+    for (let j = 0; j < k; j++) { const r = ch.move(ap.jugadas[j][0]); ultima = {from: r.from, to: r.to}; }
+    tablero.ch = ch; tablero.ultima = ultima; tablero.marcas = []; tablero.sel = null;
+    idx = k; practica.fallosAqui = 0;
+    $('#aj-explicacion').innerHTML = '<div class="text-muted">Jugada devuelta. Inténtelo otra vez.</div>';
+    listaJugadas(idx, idx); controlesPractica(); mensaje('');
     tablero.alMover = mov => intentoPractica(mov);
     tablero.pintar();
     turnoRival();
@@ -400,6 +436,7 @@ function terminarPractica() {
     if (ap.repertorio && R.aperturas.filter(a => a.repertorio === ap.repertorio).length > 1)
         controles(`<button class="btn btn-sm btn-primary" data-c="otra-rama"><i class="fas fa-code-branch me-1"></i>Otra rama del repertorio</button>
           <button class="btn btn-sm btn-outline-secondary" data-c="reiniciar"><i class="fas fa-rotate-left me-1"></i>Repetir esta</button>`);
+    else controles(`<button class="btn btn-sm btn-outline-secondary" data-c="reiniciar"><i class="fas fa-rotate-left me-1"></i>Repetir esta</button>`);
 }
 
 // --- Ejercicios -----------------------------------------------------------------------------------------------------
@@ -457,7 +494,10 @@ function resuelto(otraSolucion) {
     pr.intentos++; pr.resuelto = true; pr.fecha = HOY;
     progreso.ejercicios[ej.id] = pr; anotar('e'); guardar();
     mensaje(ejFallos === 0 ? (otraSolucion ? '¡Resuelto! Esa también sirve.' : '¡Resuelto a la primera!') : '¡Resuelto!', 'bien');
+    mostrarIdea();
 }
+// Los trucos de posición explican la idea al terminar, para recordarla en partidas.
+function mostrarIdea() { if (ej && ej.idea) $('#aj-ej-pista').innerHTML = `<div class="alert alert-info py-2 px-3 mb-0"><b><i class="far fa-lightbulb me-1"></i>La idea:</b> ${esc(ej.idea)}</div>`; }
 $('#aj-pista').addEventListener('click', () => {
     if (!ej) return;
     $('#aj-ej-pista').textContent = ej.pista;
@@ -469,6 +509,7 @@ $('#aj-solucion').addEventListener('click', () => {
     limpiarTiempos(); abrirEjercicio(ej.id); tablero.alMover = null;
     mensaje('Solución: ' + ej.sol.join(' '), '');
     ej.sol.forEach((m, k) => despues(700 * (k + 1), () => tablero.jugar(m)));
+    despues(700 * (ej.sol.length + 1), mostrarIdea);
 });
 $('#aj-reintentar').addEventListener('click', () => ej && abrirEjercicio(ej.id));
 $('#aj-siguiente-ej').addEventListener('click', () => {
@@ -774,6 +815,7 @@ $('#aj-controles').addEventListener('click', e => {
     if (c === 'ini') verEn(0); else if (c === 'ant') verEn(idx - 1); else if (c === 'sig') verEn(idx + 1); else if (c === 'fin') verEn(ap.jugadas.length);
     else if (c === 'girar') { tablero.orient = tablero.orient === 'w' ? 'b' : 'w'; tablero.pintar(); }
     else if (c === 'reiniciar') empezarPractica();
+    else if (c === 'devolver') devolverPractica();
     else if (c === 'otra-rama' && ap) practicarRepertorio(ap.repertorio, ap.id);
     else if (c === 'pista-linea' && ap && idx < ap.jugadas.length) { const m = new Chess(tablero.ch.fen()).move(ap.jugadas[idx][0]); tablero.marcas = [m.from]; practica.ayudado = true; tablero.pintar(); }
     else if (c === 'nueva') posicionLibre();
@@ -1427,17 +1469,24 @@ function ponerCompleta(si) {
     document.body.classList.toggle('aj-sin-scroll', si);
     const b = $('#aj-completa');
     b.querySelector('i').className = si ? 'fas fa-compress me-1' : 'fas fa-expand me-1';
-    b.querySelector('span').textContent = si ? 'Salir' : 'Pantalla completa';
+    b.querySelector('span').textContent = si ? 'Salir de pantalla completa' : 'Pantalla completa';
     tablero.pintar();
 }
 $('#aj-completa').addEventListener('click', () => {
-    if (raiz.classList.contains('completa')) { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); ponerCompleta(false); return; }
+    if (raiz.classList.contains('completa')) {
+        if (enCompleta()) (document.exitFullscreen || document.webkitExitFullscreen).call(document)?.catch?.(() => {});
+        ponerCompleta(false); return;
+    }
     ponerCompleta(true);
-    // Si el navegador no deja (iPhone), igual queda ocupando toda la ventana.
-    if (raiz.requestFullscreen) raiz.requestFullscreen().catch(() => {});
+    // Safari del iPad usa el nombre con «webkit». Si el navegador no deja (iPhone), igual queda ocupando toda la ventana.
+    try { const p = (raiz.requestFullscreen || raiz.webkitRequestFullscreen)?.call(raiz); p?.catch?.(() => {}); } catch (_) {}
 });
-document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && raiz.classList.contains('completa')) ponerCompleta(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && raiz.classList.contains('completa') && !document.fullscreenElement) ponerCompleta(false); });
+const enCompleta = () => document.fullscreenElement || document.webkitFullscreenElement;
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { if (!enCompleta() && raiz.classList.contains('completa')) ponerCompleta(false); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && raiz.classList.contains('completa') && !enCompleta()) ponerCompleta(false); });
+// iPad con lápiz: que pellizcar o tocar dos veces no haga zoom dentro del entrenador.
+['gesturestart', 'gesturechange'].forEach(ev => raiz.addEventListener(ev, e => e.preventDefault(), {passive: false}));
+raiz.addEventListener('dblclick', e => { if (!e.target.closest('input,textarea,select')) e.preventDefault(); });
 
 // --- Partidas jugadas y errores para repasar ----------------------------------------------------------------------
 var JUGADAS_ORIGEN = ['mcolegio', 'chesscom', 'lichess'];
@@ -1569,9 +1618,38 @@ $('#aj-cu-traer').addEventListener('click', async () => {
 // --- Jugar contra la computadora -----------------------------------------------------------------------------------
 var rival = null, partida = null, enJugar = false, tReloj = null;
 const NIVEL_TXT = n => +n >= 3000 ? 'máximo' : String(n);
+// --- ELO aproximado: se calcula con la fórmula de Elo después de cada partida contra la computadora ----------------------
+const ELO_INICIAL = 800;
+function nuevoElo(elo, n, nivelRival, resultado, ayudas) {
+    const esperado = 1 / (1 + Math.pow(10, (Math.min(nivelRival, 3200) - elo) / 400));
+    const puntos = resultado === 'gane' ? 1 : resultado === 'tablas' ? .5 : 0;
+    let k = n < 10 ? 60 : n < 30 ? 40 : 24;          // al principio cambia rápido; después se estabiliza
+    if (ayudas) k /= 2;                               // con avisos de error cuenta menos
+    return Math.round(Math.max(100, Math.min(3200, elo + k * (puntos - esperado))));
+}
+// Si ya había jugado antes de existir el cálculo, se estima con su historial.
+if (!progreso.juego.elo) {
+    let e = ELO_INICIAL, n = 0;
+    (progreso.juego.historial || []).forEach(([, nivel, r]) => { e = nuevoElo(e, n, nivel, r, false); n++; });
+    progreso.juego.elo = e; progreso.juego.partidas_elo = n;
+}
+// Nivel de la computadora para el modo adaptado: un poco por encima del suyo si viene ganando, un poco por debajo si viene perdiendo.
+function nivelAdaptado() {
+    const ult = progreso.juego.historial.slice(-3).map(x => x[2]);
+    const racha = ult.length === 3 && ult.every(r => r === 'gane') ? 75 : ult.length === 3 && ult.every(r => r === 'perdi') ? -75 : 0;
+    return Math.max(400, Math.min(3200, Math.round((progreso.juego.elo + racha) / 25) * 25));
+}
+function pintarElo() {
+    const j = progreso.juego, n = j.partidas_elo || 0;
+    $('#aj-jg-nivel option[value="auto"]').textContent = `Se adapta a mi nivel (ELO ≈ ${j.elo})`;
+    $('#aj-jg-elo').innerHTML = n ? `Su nivel aproximado: <b>ELO ≈ ${j.elo}</b>, según ${n} ${n === 1 ? 'partida' : 'partidas'}. Es una aproximación: se ajusta con cada partida.`
+        : `Todavía no tiene partidas: empezamos suponiendo un ELO de ${j.elo}. Con «Se adapta a mi nivel» la computadora se ajusta sola después de cada partida.`;
+}
 (function prefsJuego() {
     const j = progreso.juego;
-    if ($(`#aj-jg-nivel option[value="${j.nivel}"]`)) $('#aj-jg-nivel').value = j.nivel;
+    if (j.adaptar) $('#aj-jg-nivel').value = 'auto';
+    else if ($(`#aj-jg-nivel option[value="${j.nivel}"]`)) $('#aj-jg-nivel').value = j.nivel;
+    pintarElo();
     const c = $(`[name=aj-jg-color][value="${j.color}"]`); if (c) c.checked = true;
     $('#aj-jg-reloj').value = j.reloj || '';
 })();
@@ -1625,10 +1703,11 @@ function pintarJuego() {
 }
 
 async function empezarPartida(revancha) {
-    const nivel = revancha ? partida.nivel : +$('#aj-jg-nivel').value;
+    const adaptar = revancha ? partida.adaptar : $('#aj-jg-nivel').value === 'auto';
+    const nivel = adaptar ? nivelAdaptado() : revancha ? partida.nivel : +$('#aj-jg-nivel').value;
     let color = revancha ? (partida.lado === 'w' ? 'b' : 'w') : $('[name=aj-jg-color]:checked').value;
     const reloj = revancha ? partida.ritmo : $('#aj-jg-reloj').value;
-    if (!revancha) { Object.assign(progreso.juego, {nivel, color, reloj}); guardar(); }
+    if (!revancha) { Object.assign(progreso.juego, {nivel, color, reloj, adaptar}); guardar(); }
     if (color === 'azar') color = Math.random() < .5 ? 'w' : 'b';
     let fen0;
     if (!revancha && $('#aj-jg-posicion').checked) {
@@ -1637,7 +1716,7 @@ async function empezarPartida(revancha) {
     } else if (revancha) fen0 = partida.fen0;
     const [min, inc] = reloj ? reloj.split('+').map(Number) : [0, 0];
     const ch = new Chess(fen0 || undefined);
-    partida = {lado: color, nivel, ritmo: reloj, fen0: ch.fen(), ch, sans: [], ucis: [], fens: [ch.fen()], antes: {}, ayudas: 0,
+    partida = {lado: color, nivel, adaptar, ritmo: reloj, fen0: ch.fen(), ch, sans: [], ucis: [], fens: [ch.fen()], antes: {}, ayudas: 0,
         reloj: reloj ? {w: min * 60000, b: min * 60000, inc: inc * 1000} : null, marca: null, fin: false, pensando: false, revisando: false};
     limpiarTiempos(); editorFuera();
     $('#aj-jg-config').classList.add('d-none'); $('#aj-jg-partida').classList.remove('d-none');
@@ -1750,6 +1829,13 @@ function terminar(resultado, motivo) {
     clearInterval(tReloj);
     $('#aj-jg-aviso').innerHTML = '';
     progreso.juego.historial.push([HOY, p.nivel, resultado]); anotar('j');
+    const eloAntes = progreso.juego.elo;
+    if (p.sans.length >= 4 || resultado === 'gane') {       // una partida abandonada al empezar no cuenta
+        progreso.juego.elo = nuevoElo(eloAntes, progreso.juego.partidas_elo || 0, p.nivel, resultado, p.ayudas > 0);
+        progreso.juego.partidas_elo = (progreso.juego.partidas_elo || 0) + 1;
+    }
+    const dif = progreso.juego.elo - eloAntes;
+    pintarElo();
     let guardada = null;
     if (p.sans.length >= 2) {
         // Si ya no cabe, se va la partida jugada más vieja (las propias del usuario nunca se borran solas).
@@ -1765,7 +1851,8 @@ function terminar(resultado, motivo) {
     guardar(); mezclarPropios();
     const ganadas = progreso.juego.historial.filter(x => x[1] === p.nivel).slice(-2).every(x => x[2] === 'gane') && progreso.juego.historial.filter(x => x[1] === p.nivel).length >= 2;
     $('#aj-jg-fin').innerHTML = `<div class="aj-jg-resultado ${resultado}">${resultado === 'gane' ? '<i class="fas fa-trophy me-1"></i>' : resultado === 'tablas' ? '<i class="far fa-handshake me-1"></i>' : '<i class="far fa-face-frown me-1"></i>'}${RES_TXT[resultado]}</div>
-      <div class="small mb-2">${esc(motivo)}${ganadas && resultado === 'gane' ? ' <b>Ganó las dos últimas en este nivel: ¡suba al siguiente!</b>' : ''}</div>
+      <div class="small mb-2">${esc(motivo)}${ganadas && resultado === 'gane' && !p.adaptar ? ' <b>Ganó las dos últimas en este nivel: ¡suba al siguiente!</b>' : ''}</div>
+      <div class="small mb-2"><i class="fas fa-chart-line me-1"></i>Su ELO aproximado: <b>${progreso.juego.elo}</b>${dif ? ` (${dif > 0 ? '+' : ''}${dif})` : ''}${p.adaptar ? ` · La próxima partida será contra ${nivelAdaptado()}.` : ''}</div>
       <div class="d-flex flex-wrap gap-2">
         ${guardada ? '<button class="btn btn-sm btn-primary" data-fin="analizar"><i class="fas fa-magnifying-glass-chart me-1"></i>Analizar la partida y guardar mis errores</button>' : ''}
         <button class="btn btn-sm btn-outline-primary" data-fin="revancha"><i class="fas fa-rotate me-1"></i>Revancha (cambiando color)</button>
