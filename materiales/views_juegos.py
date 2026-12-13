@@ -3,8 +3,10 @@
 Lo que el docente juega aquí es una prueba: no guarda nota. En la clase, el juego queda como juego del aula (JuegoAula),
 con sus resultados, su análisis de preguntas y su paso a la planilla."""
 import random
+from pathlib import Path
 
 from django.contrib import messages
+from django.templatetags.static import static
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -25,6 +27,19 @@ def _aula():
 def _tipos():
     animaplano, bancos_juegos, instrucciones, JuegoAula, vg = _aula()
     return [(k, n, vg.DESCRIPCIONES.get(k, ''), instrucciones.arcade(k)) for k, n in JuegoAula.TIPOS]
+
+
+MINIS = Path(__file__).resolve().parent / 'static' / 'materiales' / 'juegos' / 'minis'
+
+
+def _mini(nombre):
+    """Miniatura de un juego (captura del propio juego), o '' si todavía no tiene."""
+    return static(f'materiales/juegos/minis/{nombre}.webp') if (MINIS / f'{nombre}.webp').exists() else ''
+
+
+def _catalogo():
+    """Los juegos con preguntas, con su miniatura, para el catálogo y el formulario."""
+    return [{'k': k, 'nombre': n, 'desc': d, 'mini': _mini('a-' + k)} for k, n, d, _ in _tipos()]
 
 
 def _mio(request, pk):
@@ -66,7 +81,7 @@ def _contexto_formulario(a, j=None, borrador=None):
     if borrador is None and j is not None:
         borrador = {'titulo': j.titulo, 'tipo': j.tipo, 'preguntas': j.texto_preguntas, 'segundos': j.segundos,
                     'minutos': j.minutos, 'velocidad': j.velocidad}
-    return {'base': a.base, 'acceso': a, 'tipos': _tipos(), 'borrador': borrador or {},
+    return {'base': a.base, 'acceso': a, 'tipos': _tipos(), 'catalogo': _catalogo(), 'borrador': borrador or {},
             'figuras': [(k, n) for k, (n, _) in animaplano.FIGURAS.items()], 'operaciones': animaplano.OPERACIONES,
             'max_opciones': {k: JuegoAula.MAX_OPCIONES.get(k, 4) for k, _ in JuegoAula.TIPOS}}
 
@@ -104,13 +119,19 @@ def juegos(request, a):
             messages.warning(request, error)
             ctx = _contexto_formulario(a, borrador={k: request.POST.get(k, '') for k in
                                                    ('titulo', 'preguntas', 'tipo', 'segundos', 'minutos', 'velocidad', 'figura', 'operaciones')})
-            return render(request, 'materiales/juegos.html', dict(ctx, mios=_lista(request, a), aulas=a.aulas(), logica=_logica()))
+            return render(request, 'materiales/juegos.html', dict(ctx, mios=_lista(request, a), aulas=a.aulas(), logica=_logica(), acciones=True))
         j.save()
+        despues = request.POST.get('despues')
+        if request.POST.getlist('aulas'):           # «Para:» las clases escogidas en el formulario
+            respuesta = _enviar(request, a, j)
+            return redirect('materiales:juego_probar', j.pk) if despues == 'probar' else respuesta
+        if despues == 'probar':
+            return redirect('materiales:juego_probar', j.pk)
         messages.success(request, f'«{j.titulo}» quedó en Mis juegos con {len(j.preguntas)} pregunta(s). Pruébelo y, cuando esté listo, envíelo a sus clases.')
         return redirect(reverse('materiales:juegos') + f'#j{j.pk}')
     tipo = request.GET.get('tipo')                  # «Usar» desde Gamificación: llega con el juego escogido
     ctx = _contexto_formulario(a, borrador={'tipo': tipo} if tipo in dict(_tipos_validos()) else None)
-    return render(request, 'materiales/juegos.html', dict(ctx, mios=_lista(request, a), aulas=a.aulas(), logica=_logica()))
+    return render(request, 'materiales/juegos.html', dict(ctx, mios=_lista(request, a), aulas=a.aulas(), logica=_logica(), acciones=True))
 
 
 def _tipos_validos():
@@ -128,7 +149,7 @@ def _lista(request, a):
 
 def _logica():
     from aula.views_logica import JUEGOS, MODO_DE
-    return [(i, n, d) for i, n, d, _ in JUEGOS if MODO_DE.get(i, i) == i]
+    return [(i, n, d, _mini('l-' + i)) for i, n, d, _ in JUEGOS if MODO_DE.get(i, i) == i]
 
 
 @vista
@@ -219,9 +240,12 @@ def logica_probar(request, a, juego):
 @vista
 def juego_enviar(request, a, pk):
     """Enviar el juego a una o varias clases: allá queda como juego del aula (con nota y planilla)."""
+    return _enviar(request, a, _mio(request, pk))
+
+
+def _enviar(request, a, j):
     from aula import logica
     from aula.models import JuegoAula
-    j = _mio(request, pk)
     mias = {x.pk: x for x in a.aulas()}
     elegidas = [mias[int(x)] for x in request.POST.getlist('aulas') if x.isdigit() and int(x) in mias]
     if not elegidas:

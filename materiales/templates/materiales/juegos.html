@@ -6,24 +6,81 @@
 {% block content %}
 {% include 'materiales/_estilos.html' %}
 {% include 'aula/_instrucciones.html' %}
+{% include 'materiales/_juego_estilos.html' %}
 <style>
-.mj-juego{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.mj-col-tit{font-weight:800;font-size:1.05rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.mj-buscar{position:relative;margin-bottom:12px}.mj-buscar i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#94a3b8}
+.mj-buscar input{padding-left:36px;border-radius:12px}
+.mj-sec{background:#fff;border:1px solid #e2e8f0;border-radius:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.mj-sec>summary{list-style:none;cursor:pointer;padding:12px 16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.mj-sec>summary::-webkit-details-marker{display:none}
+.mj-sec>summary::after{content:"\f078";font-family:"Font Awesome 6 Free","Font Awesome 5 Free";font-weight:900;margin-left:auto;color:#94a3b8;transition:transform .2s}
+.mj-sec[open]>summary::after{transform:rotate(180deg)}
+.mj-sec>summary .badge{font-weight:600}
+.mj-sec-cuerpo{padding:0 14px 14px}
+.mj-cartas{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:10px}
+.mj-carta{border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .15s,border-color .15s}
+.mj-carta:hover{border-color:#10b981;box-shadow:0 6px 14px rgba(15,23,42,.08)}
+.mj-carta.mj-sel{border-color:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.3)}
+.mj-carta img,.mj-carta .mj-sinmini{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#f1f5f9}
+.mj-sinmini{display:grid!important;place-items:center;font-size:2rem;color:#fff;background:linear-gradient(135deg,#6366f1,#0ea5e9)!important}
+.mj-carta-txt{padding:8px 10px 4px;flex:1}.mj-carta-txt b{display:block;font-size:.88rem;line-height:1.2}
+.mj-carta-txt small{color:#64748b;font-size:.72rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mj-carta-btn{display:flex;gap:6px;padding:6px 10px 10px}.mj-carta-btn .btn{flex:1;white-space:nowrap;padding:.2rem .3rem;font-size:.75rem}
+.mj-juego{border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;margin-bottom:10px}
 .mj-juego:target{box-shadow:0 0 0 3px rgba(16,185,129,.35)}
-.mj-ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;color:#fff;background:linear-gradient(135deg,#10b981,#0ea5e9);flex:0 0 46px}
-.mj-tipo:has(input:checked){border-color:#10b981!important;background:#ecfdf5}
-.mj-galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.mj-galeria a{display:block;border:1px solid #e2e8f0;border-radius:14px;padding:10px;text-decoration:none;color:#0f172a;background:#fff;height:100%}
-.mj-galeria a:hover{border-color:#10b981;box-shadow:0 6px 14px rgba(15,23,42,.08)}
-.mj-galeria b{display:block;font-size:.9rem}.mj-galeria small{color:#64748b;font-size:.74rem;line-height:1.25;display:block}
+.mj-ic{width:56px;height:40px;border-radius:10px;overflow:hidden;display:grid;place-items:center;font-size:1.2rem;color:#fff;background:linear-gradient(135deg,#10b981,#0ea5e9);flex:0 0 56px}
+.mj-ic img{width:100%;height:100%;object-fit:cover}
+@media (max-width:575px){.mj-cartas{grid-template-columns:repeat(2,minmax(0,1fr))}.mj-carta-btn{flex-direction:column}}
+.mj-vacio{display:none;text-align:center;color:#64748b;padding:18px}
 </style>
 <div class="mm">
 <div class="row g-3">
-  <div class="col-lg-7">
-    <h6 class="fw-bold mb-2">Mis juegos ({{ mios|length }})</h6>
+  <div class="col-xl-7">
+    <h5 class="mj-col-tit"><i class="fas fa-layer-group text-success"></i>Catálogo y búsqueda de juegos</h5>
+    <div class="mj-buscar"><i class="fas fa-magnifying-glass"></i>
+      <input type="search" id="mj-buscar" class="form-control" placeholder="Buscar juego por nombre o tema (ej.: carrera, fracciones, sudoku)…" aria-label="Buscar juegos"></div>
+
+    <details class="mj-sec" open data-sec>
+      <summary><i class="fas fa-bolt text-warning"></i>Juegos de preguntas (arcade) <span class="badge rounded-pill text-bg-light border" data-cuenta>{{ catalogo|length }}</span></summary>
+      <div class="mj-sec-cuerpo"><p class="small text-muted mb-2">Pruebe cada uno con preguntas de ejemplo, o pulse <b>Usar</b> para crearlo con las suyas.</p>
+      <div class="mj-cartas">
+        {% for c in catalogo %}<div class="mj-carta" data-buscar="{{ c.nombre }} {{ c.desc }}" data-k="{{ c.k }}">
+          {% if c.mini %}<img src="{{ c.mini }}" alt="" loading="lazy">{% else %}<span class="mj-sinmini"><i class="fas fa-gamepad"></i></span>{% endif %}
+          <div class="mj-carta-txt"><b>{{ c.nombre }}</b><small>{{ c.desc }}</small></div>
+          <div class="mj-carta-btn"><a class="btn btn-outline-secondary" href="{% url 'materiales:juego_ejemplo' c.k %}"><i class="fas fa-play me-1"></i>Jugar demo</a>
+            <button type="button" class="btn btn-success" data-usar="{{ c.k }}"><i class="fas fa-check me-1"></i>Usar</button></div>
+        </div>{% endfor %}
+      </div><div class="mj-vacio">Ningún juego de preguntas coincide.</div></div>
+    </details>
+
+    <details class="mj-sec" id="logica" data-sec>
+      <summary><i class="fas fa-puzzle-piece text-primary"></i>Juegos de lógica <span class="badge rounded-pill text-bg-light border" data-cuenta>{{ logica|length }}</span></summary>
+      <div class="mj-sec-cuerpo"><p class="small text-muted mb-2">Rompecabezas con niveles. Pruébelos aquí; en cada clase están en Gamificación → Juegos de lógica.</p>
+      <div class="mj-cartas">
+        {% for i, nombre, desc, mini in logica %}<div class="mj-carta" data-buscar="{{ nombre }} {{ desc }}">
+          {% if mini %}<img src="{{ mini }}" alt="" loading="lazy">{% else %}<span class="mj-sinmini"><i class="fas fa-puzzle-piece"></i></span>{% endif %}
+          <div class="mj-carta-txt"><b>{{ nombre }}</b><small>{{ desc }}</small></div>
+          <div class="mj-carta-btn"><a class="btn btn-outline-primary" href="{% url 'materiales:logica_probar' i %}"><i class="fas fa-play me-1"></i>Jugar</a></div>
+        </div>{% endfor %}
+      </div><div class="mj-vacio">Ningún juego de lógica coincide.</div></div>
+    </details>
+
+    <details class="mj-sec" data-sec>
+      <summary><i class="fas fa-paw" style="color:#f97316"></i>Mascota académica <span class="badge rounded-pill text-bg-light border" data-cuenta>{{ aulas|length }}</span></summary>
+      <div class="mj-sec-cuerpo"><p class="small text-muted mb-2" data-buscar="mascota académica cuidar alimentar preguntas">Cada clase tiene su mascota: los estudiantes la cuidan respondiendo preguntas. Ábrala desde la clase.</p>
+        {% for x in aulas %}<a class="btn btn-sm btn-outline-warning me-1 mb-1" data-buscar="mascota {{ x.titulo }} {{ x.subtitulo }}" href="{% url 'aula:mascota' x.pk %}"><i class="fas fa-paw me-1"></i>{{ x.titulo }}{% if x.subtitulo %} · {{ x.subtitulo }}{% endif %}</a>
+        {% empty %}<div class="small text-muted">Aparece cuando tenga clases.</div>{% endfor %}
+      <div class="mj-vacio">Nada coincide.</div></div>
+    </details>
+
+    <details class="mj-sec" id="mios" data-sec {% if mios %}open{% endif %}>
+      <summary><i class="fas fa-floppy-disk text-success"></i>Mis juegos guardados <span class="badge rounded-pill text-bg-success" data-cuenta>{{ mios|length }}</span></summary>
+      <div class="mj-sec-cuerpo">
     {% for j in mios %}
-    <div class="mj-juego" id="j{{ j.pk }}">
+    <div class="mj-juego" id="j{{ j.pk }}" data-buscar="{{ j.titulo }} {{ j.nombre_tipo }}">
       <div class="d-flex align-items-start gap-3">
-        <span class="mj-ic"><i class="fas fa-gamepad"></i></span>
+        <span class="mj-ic" data-mini-de="{{ j.tipo }}"><i class="fas fa-gamepad"></i></span>
         <div class="flex-grow-1" style="min-width:0">
           <b class="d-block">{{ j.titulo }}</b>
           <div class="small text-muted">{{ j.nombre_tipo }} · {{ j.preguntas|length }} pregunta{{ j.preguntas|length|pluralize }} · modificado {{ j.actualizado|date:"d/m/Y" }}</div>
@@ -50,23 +107,14 @@
       </form>{% endif %}
     </div>
     {% empty %}
-    <div class="mj-juego text-center text-muted py-4"><i class="fas fa-gamepad fa-2x d-block mb-2" style="color:#10b981"></i>Todavía no tiene juegos. Cree el primero con el formulario y pruébelo de una vez.</div>
+    <div class="text-center text-muted py-3"><i class="fas fa-gamepad fa-2x d-block mb-2" style="color:#10b981"></i>Todavía no tiene juegos. Escoja uno en el catálogo, pulse <b>Usar</b> y llene sus preguntas a la derecha.</div>
     {% endfor %}
-
-    <h6 class="fw-bold mt-4 mb-1">Conozca cada juego</h6>
-    <p class="small text-muted mb-2">Juéguelos con preguntas de ejemplo de la plataforma, sin crear nada.</p>
-    <div class="mj-galeria mb-4">
-      {% for k, nombre, desc, ins in tipos %}<a href="{% url 'materiales:juego_ejemplo' k %}"><b><i class="fas fa-play me-1 text-success"></i>{{ nombre }}</b><small>{{ desc }}</small></a>{% endfor %}
-    </div>
-    <h6 class="fw-bold mb-1" id="logica">Juegos de lógica</h6>
-    <p class="small text-muted mb-2">Rompecabezas con niveles. Pruébelos aquí; en cada clase están en Gamificación → Juegos de lógica.</p>
-    <div class="mj-galeria">
-      {% for i, nombre, desc in logica %}<a href="{% url 'materiales:logica_probar' i %}"><b><i class="fas fa-puzzle-piece me-1 text-primary"></i>{{ nombre }}</b><small>{{ desc }}</small></a>{% endfor %}
-    </div>
+      <div class="mj-vacio">Ninguno de sus juegos coincide.</div></div>
+    </details>
   </div>
-  <div class="col-lg-5">
-    <form method="post" class="mm-tarjeta" id="gm-form"><span id="crear"></span>{% csrf_token %}
-      <h6><i class="fas fa-plus me-1"></i>Nuevo juego con mis preguntas</h6>
+  <div class="col-xl-5">
+    <form method="post" class="gm-panel" id="gm-form"><span id="crear"></span>{% csrf_token %}
+      <h5 class="mj-col-tit mb-1"><i class="fas fa-wand-magic-sparkles text-success"></i>Creación y configuración del juego</h5>
       {% include 'materiales/_juego_form.html' with boton='Guardar en Mis juegos' %}
     </form>
   </div>
