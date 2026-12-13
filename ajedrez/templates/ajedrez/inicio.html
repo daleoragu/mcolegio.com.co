@@ -12,6 +12,7 @@
   <ul class="nav nav-pills aj-pestanas" role="tablist">
     <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#aj-p-plan" type="button" role="tab"><i class="fas fa-route me-1"></i>Plan de entrenamiento</button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-jugar" type="button" role="tab"><i class="fas fa-chess me-1"></i>Jugar</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-tactica" type="button" role="tab"><i class="fas fa-bolt me-1"></i>Táctica</button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-aperturas" type="button" role="tab"><i class="fas fa-chess-knight me-1"></i>Aperturas y defensas</button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-ejercicios" type="button" role="tab" id="aj-tab-ejercicios"><i class="fas fa-puzzle-piece me-1"></i>Ejercicios</button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-principios" type="button" role="tab"><i class="fas fa-lightbulb me-1"></i>Principios</button></li>
@@ -74,6 +75,28 @@
           </div>
           <div id="aj-jg-fin" class="d-none mt-3"></div>
         </div>
+      </div>
+      <div class="tab-pane fade" id="aj-p-tactica" role="tabpanel">
+        <div class="aj-tac-cabeza" id="aj-tac-cabeza"></div>
+        <div class="aj-tac-modos" role="group" aria-label="Modo">
+          <button type="button" class="activo" data-modo="entrenar"><i class="fas fa-dumbbell"></i>Entrenar</button>
+          <button type="button" data-modo="tema"><i class="fas fa-tags"></i>Por tema</button>
+          <button type="button" data-modo="rush"><i class="fas fa-stopwatch"></i>Contrarreloj</button>
+          <button type="button" data-modo="dia"><i class="far fa-calendar-check"></i>Del día</button>
+          <button type="button" data-modo="fallados"><i class="fas fa-rotate"></i>Repasar fallados</button>
+        </div>
+        <select class="form-select form-select-sm mb-2 d-none" id="aj-tac-tema" aria-label="Tema"></select>
+        <div id="aj-tac-rush" class="d-none"></div>
+        <div class="aj-explicacion" id="aj-tac-info"></div>
+        <div class="d-flex flex-wrap gap-2 mt-2" id="aj-tac-botones">
+          <button class="btn btn-sm btn-outline-warning" data-tac="pista" type="button"><i class="far fa-lightbulb me-1"></i>Pista</button>
+          <button class="btn btn-sm btn-outline-secondary" data-tac="solucion" type="button"><i class="far fa-eye me-1"></i>Ver solución</button>
+          <button class="btn btn-sm btn-primary" data-tac="siguiente" type="button"><i class="fas fa-forward me-1"></i>Siguiente</button>
+          <button class="btn btn-sm btn-outline-primary" data-tac="analizar" type="button" title="Abrir esta posición en «Analizar jugadas»"><i class="fas fa-magnifying-glass-chart"></i></button>
+          <div class="form-check form-switch small ms-auto align-self-center mb-0"><input class="form-check-input" type="checkbox" id="aj-tac-auto" checked><label class="form-check-label" for="aj-tac-auto">Seguir solo al acertar</label></div>
+        </div>
+        <div id="aj-tac-temas" class="mt-3"></div>
+        <p class="small text-muted mt-2 mb-0">Problemas de la base pública de Lichess (dominio público, CC0). Su puntaje sube cuando resuelve problemas de su nivel o más difíciles.</p>
       </div>
       <div class="tab-pane fade" id="aj-p-aperturas" role="tabpanel">
         <div id="aj-repasar" class="aj-repasar"></div>
@@ -162,6 +185,7 @@
   </div>
 </div>
 {{ progreso|json_script:"aj-progreso-datos" }}
+{{ tactica_urls|json_script:"aj-tactica-urls" }}
 <script src="{% static 'ajedrez/repertorio.js' %}"></script>
 <script src="{% static 'ajedrez/plan.js' %}"></script>
 <script src="{% static 'ajedrez/lector.js' %}"></script>

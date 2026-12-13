@@ -1,0 +1,8 @@
+Problemas de táctica del entrenador de ajedrez
+==============================================
+r04.json … r27.json: 48 000 problemas tomados de la base pública de problemas de Lichess
+(https://database.lichess.org/#puzzles), que se publica bajo la licencia Creative Commons CC0
+(dominio público). Se eligieron los mejor valorados (popularidad >= 85, al menos 300 intentos),
+2 000 por cada franja de 100 puntos de dificultad, de 400 a 2799.
+Cada fila: [id, FEN, jugadas UCI (la primera es la del rival), dificultad, temas].
+Gracias a Lichess.org y a su comunidad.

@@ -91,6 +91,15 @@ class Limpiar(SimpleTestCase):
         self.assertGreater((motor / 'stockfish.wasm').stat().st_size, 1_000_000)
         self.assertIn('Stockfish', (motor / 'stockfish.js').read_text()[:600])
         self.assertIn('GNU GENERAL PUBLIC LICENSE', (motor / 'LICENCIA-stockfish.txt').read_text())
+        # Táctica: 24 archivos (400-2799) con problemas de Lichess (CC0)
+        tactica = ESTATICOS / 'tactica'
+        for b in range(4, 28):
+            filas = json.loads((tactica / f'r{b:02d}.json').read_text())
+            self.assertGreater(len(filas), 1000)
+            pid, fen, jugadas, dificultad, temas = filas[0]
+            self.assertTrue(b * 100 <= dificultad < b * 100 + 100)
+            self.assertEqual(len(fen.split(' ')), 6)
+        self.assertIn('CC0', (tactica / 'LEEME-tactica.txt').read_text())
         analisis = (ESTATICOS / 'analisis.js').read_text()
         for x in ('class Motor', 'export function clasificar', "grave: {nombre: 'Error grave'", 'imprecision'):
             self.assertIn(x, analisis)
@@ -119,6 +128,8 @@ class Entrenador(TestCase):
         self.assertContains(r, 'id="aj-completa"')
         self.assertContains(r, 'id="aj-p-jugar"')
         self.assertContains(r, 'id="aj-cu-traer"')
+        self.assertContains(r, 'id="aj-p-tactica"')
+        self.assertContains(r, 'ajedrez/tactica/r12.json')
         self.assertContains(r, 'data-ia="/materiales/ia/ajedrez/"')
         datos = {'lineas': {'escandinava': {'caja': 1, 'proxima': '2026-12-13', 'aciertos': 1, 'intentos': 1}},
                  'ejercicios': {'e8': {'resuelto': True, 'intentos': 1, 'fecha': '2026-12-12'}}, 'plan': {'p1': '2026-12-13'}, 'propios': []}

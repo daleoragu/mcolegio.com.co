@@ -469,9 +469,15 @@ $$('.aj-pestanas [data-bs-toggle]').forEach(b => b.addEventListener('shown.bs.ta
     const destino = b.dataset.bsTarget;
     if (destino !== '#aj-p-subir') editorFuera();
     if (destino !== '#aj-p-jugar') salirJugar();
+    if (destino !== '#aj-p-tactica') salirTactica();
+    if (destino === '#aj-p-tactica') entrarTactica();
     if (destino === '#aj-p-jugar') entrarJugar();
     enAnalisis = destino === '#aj-p-analizar';
-    if (enAnalisis) { entrarAnalisis(); if (anPedido) { const id = anPedido; anPedido = null; cargarPartidaAn(id); } }
+    if (enAnalisis) {
+        entrarAnalisis();
+        if (anPedido) { const id = anPedido; anPedido = null; cargarPartidaAn(id); }
+        else if (anPedidoFen) { const f = anPedidoFen; anPedidoFen = null; anNueva(f); $('#aj-an-partida').value = ''; tablero.orient = f.split(' ')[1]; estadoAn(''); pintarAn(); if ($('#aj-an-vivo').checked) evaluar(0).then(() => enAnalisis && pintarAn(false)).catch(() => {}); }
+    }
     if (destino === '#aj-p-subir') listaMios();
     if (destino === '#aj-p-progreso') panelProgreso();
     if (destino === '#aj-p-ejercicios' && !ej) { listaEjercicios(); posicionLibre(); }
@@ -1429,3 +1435,278 @@ function entrarJugar() {
     mensaje('Escoja el nivel y toque «Jugar». También puede armar una posición en el tablero y jugarla desde ahí.');
 }
 function salirJugar() { if (enJugar && partida && !partida.fin && !partida.pensando && !partida.revisando) pararReloj(); if (tablero.alMover === jugadaMia) tablero.alMover = null; enJugar = false; }
+
+// --- Táctica con puntaje (problemas de la base pública de Lichess, CC0) --------------------------------------------
+var TAC_URLS = JSON.parse(($('#aj-tactica-urls') || {}).textContent || '{}');
+var tacCache = {}, tac = null, tacModo = 'entrenar', rush = null, enTactica = false;
+const TEMAS_ES = {
+    fork: 'Horquilla', pin: 'Clavada', skewer: 'Ensartada', discoveredAttack: 'Ataque descubierto', discoveredCheck: 'Jaque descubierto',
+    doubleCheck: 'Jaque doble', hangingPiece: 'Pieza sin defensa', trappedPiece: 'Pieza atrapada', sacrifice: 'Sacrificio', deflection: 'Desviación',
+    attraction: 'Atracción', clearance: 'Despeje', interference: 'Interferencia', intermezzo: 'Jugada intermedia', quietMove: 'Jugada tranquila',
+    defensiveMove: 'Jugada defensiva', capturingDefender: 'Eliminar al defensor', xRayAttack: 'Rayos X', zugzwang: 'Zugzwang',
+    advancedPawn: 'Peón avanzado', promotion: 'Coronación', underPromotion: 'Subpromoción', enPassant: 'Captura al paso', exposedKing: 'Rey expuesto',
+    kingsideAttack: 'Ataque al enroque', queensideAttack: 'Ataque en el flanco de dama', attackingF2F7: 'Ataque a f2/f7', castling: 'Enroque',
+    mate: 'Mate', mateIn1: 'Mate en 1', mateIn2: 'Mate en 2', mateIn3: 'Mate en 3', mateIn4: 'Mate en 4', mateIn5: 'Mate en 5 o más',
+    backRankMate: 'Mate del pasillo', smotheredMate: 'Mate de la coz', anastasiaMate: 'Mate de Anastasia', arabianMate: 'Mate árabe',
+    bodenMate: 'Mate de Boden', hookMate: 'Mate del gancho', operaMate: 'Mate de la ópera', pillsburysMate: 'Mate de Pillsbury',
+    epauletteMate: 'Mate de las charreteras', dovetailMate: 'Mate de la cola de paloma', doubleBishopMate: 'Mate de los dos alfiles',
+    opening: 'Apertura', middlegame: 'Medio juego', endgame: 'Final', rookEndgame: 'Final de torres', pawnEndgame: 'Final de peones',
+    bishopEndgame: 'Final de alfiles', knightEndgame: 'Final de caballos', queenEndgame: 'Final de damas', queenRookEndgame: 'Final de dama y torre',
+    crushing: 'Ventaja decisiva', advantage: 'Ventaja', equality: 'Igualar', oneMove: 'Una jugada', short: 'Corto', long: 'Largo', veryLong: 'Muy largo',
+};
+const TEMAS_GENERALES = new Set(['crushing', 'advantage', 'equality', 'oneMove', 'short', 'long', 'veryLong', 'master', 'masterVsMaster', 'superGM', 'middlegame', 'endgame', 'opening', 'mate']);
+const TEMAS_MENU = ['mateIn1', 'mateIn2', 'mateIn3', 'fork', 'pin', 'skewer', 'discoveredAttack', 'doubleCheck', 'hangingPiece', 'trappedPiece', 'sacrifice',
+    'deflection', 'attraction', 'capturingDefender', 'clearance', 'interference', 'intermezzo', 'quietMove', 'defensiveMove', 'xRayAttack', 'zugzwang',
+    'backRankMate', 'smotheredMate', 'kingsideAttack', 'exposedKing', 'attackingF2F7', 'advancedPawn', 'promotion', 'opening', 'endgame', 'rookEndgame', 'pawnEndgame'];
+
+function tacDatos() {
+    const t = progreso.tactica = progreso.tactica || {};
+    t.rating = t.rating || 1200; t.rd = t.rd || 300; t.historia = t.historia || []; t.temas = t.temas || {};
+    t.recientes = t.recientes || []; t.fallados = t.fallados || [];
+    ['hechos', 'aciertos', 'racha', 'mejor_racha', 'dias', 'rush'].forEach(k => { t[k] = t[k] || 0; });
+    return t;
+}
+async function franja(b) {
+    b = Math.max(4, Math.min(27, b));
+    if (!tacCache[b]) tacCache[b] = fetch(TAC_URLS[b]).then(r => { if (!r.ok) throw new Error('No se pudieron cargar los problemas.'); return r.json(); });
+    return tacCache[b];
+}
+const hashTexto = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+
+async function elegirProblema() {
+    const t = tacDatos(), vistos = new Set(t.recientes);
+    if (tacModo === 'fallados') {
+        const id = t.fallados[0];
+        if (!id) return null;
+        for (let b = 4; b <= 27; b++) { const l = await franja(b); const p = l.find(x => x[0] === id); if (p) return p; }
+        t.fallados.shift(); return elegirProblema();
+    }
+    if (tacModo === 'dia') {
+        const l = await franja(Math.floor(t.rating / 100));
+        return l[hashTexto(HOY) % l.length];
+    }
+    const objetivo = tacModo === 'rush' ? rush.dificultad : t.rating + Math.round((Math.random() - .45) * 160);
+    const tema = tacModo === 'tema' ? $('#aj-tac-tema').value : '';
+    for (let d = 0; d <= 6; d++) {
+        const bandas = d === 0 ? [Math.floor(objetivo / 100)] : [Math.floor(objetivo / 100) - d, Math.floor(objetivo / 100) + d];
+        for (const b of bandas) {
+            if (b < 4 || b > 27) continue;
+            const l = (await franja(b)).filter(p => !vistos.has(p[0]) && (!tema || p[4].split(' ').includes(tema)));
+            if (l.length) { l.sort((a, c) => Math.abs(a[3] - objetivo) - Math.abs(c[3] - objetivo)); return l[Math.floor(Math.random() * Math.min(25, l.length))]; }
+        }
+    }
+    return null;
+}
+
+function cabezaTactica() {
+    const t = tacDatos();
+    const hoy = t.historia.length && t.historia[t.historia.length - 1][0] === HOY;
+    const ayer = t.historia.length > 1 ? t.historia[t.historia.length - 2][1] : null;
+    const cambio = hoy && ayer !== null ? t.rating - ayer : 0;
+    $('#aj-tac-cabeza').innerHTML = `<div class="aj-tac-puntaje"><div class="n">${t.rating}${t.rd > 110 ? '<span class="prov" title="Puntaje provisional: se ajusta rápido en los primeros problemas">?</span>' : ''}</div><div class="t">Puntaje de táctica${cambio ? ` <b class="${cambio > 0 ? 'text-success' : 'text-danger'}">${cambio > 0 ? '+' : ''}${cambio} hoy</b>` : ''}</div></div>
+      <div class="aj-tac-dato"><b>${t.racha}</b><span>seguidos</span></div><div class="aj-tac-dato"><b>${t.dias}</b><span>días de racha</span></div>
+      <div class="aj-tac-dato"><b>${t.hechos ? Math.round(100 * t.aciertos / t.hechos) : 0}%</b><span>aciertos (${t.hechos})</span></div><div class="aj-tac-dato"><b>${t.rush}</b><span>récord contrarreloj</span></div>`;
+    const btn = $('[data-modo="fallados"]');
+    btn.innerHTML = `<i class="fas fa-rotate"></i>Repasar fallados${t.fallados.length ? ` <span class="badge text-bg-danger">${t.fallados.length}</span>` : ''}`;
+    $('[data-modo="dia"]').classList.toggle('hecho', t.dia === HOY);
+    // Temas débiles
+    const temas = Object.entries(t.temas).filter(([k, v]) => v[1] >= 3 && !TEMAS_GENERALES.has(k)).map(([k, v]) => ({k, a: v[0], n: v[1], p: v[0] / v[1]}));
+    if (temas.length < 2) { $('#aj-tac-temas').innerHTML = ''; return; }
+    temas.sort((a, b) => a.p - b.p);
+    const barra = x => `<div class="aj-tema-fila" data-tema-ir="${x.k}" title="Practicar ${esc(TEMAS_ES[x.k] || x.k)}"><span>${esc(TEMAS_ES[x.k] || x.k)}</span><div class="aj-tema-barra"><i style="width:${Math.round(x.p * 100)}%;background:${x.p < .5 ? '#dc2626' : x.p < .75 ? '#ca8a04' : '#16a34a'}"></i></div><small>${Math.round(x.p * 100)}% · ${x.n}</small></div>`;
+    $('#aj-tac-temas').innerHTML = `<div class="fw-semibold small mb-1">Sus temas más débiles (toque uno para practicarlo)</div>${temas.slice(0, 5).map(barra).join('')}` +
+        (temas.length > 5 ? `<div class="fw-semibold small mt-2 mb-1">Sus temas más fuertes</div>${temas.slice(-3).reverse().map(barra).join('')}` : '');
+}
+
+async function siguienteProblema() {
+    limpiarTiempos();
+    if (tacModo === 'rush' && (!rush || rush.fin)) { pintarRush(); return; }
+    $('#aj-tac-info').innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Buscando un problema…';
+    let p;
+    try { p = await elegirProblema(); } catch (e) { $('#aj-tac-info').innerHTML = `<span class="text-danger">${esc(e.message)}</span>`; return; }
+    if (!enTactica) return;
+    if (!p) { $('#aj-tac-info').innerHTML = tacModo === 'fallados' ? '¡No tiene problemas fallados por repasar!' : 'No encontré más problemas con ese filtro. Pruebe otro tema.'; tablero.alMover = null; return; }
+    const [id, fen, mov, dif, temas] = p;
+    const jugadas = mov.split(' ');
+    const ch = new Chess(fen);
+    tac = {id, fen, jugadas, dif, temas: temas.split(' '), paso: 0, ch, fallo: false, pista: false, fin: false};
+    tablero.ch = ch; tablero.ultima = null; tablero.marcas = []; tablero.flechas = []; tablero.sel = null;
+    // La primera jugada es la del rival: se ve y luego le toca a usted.
+    const lado = ch.turn() === 'w' ? 'b' : 'w';
+    tablero.orient = lado; tablero.soloColor = lado; tablero.alMover = null; tablero.pintar();
+    const temaTxt = tacModo === 'tema' ? ` · ${esc(TEMAS_ES[$('#aj-tac-tema').value] || '')}` : '';
+    $('#aj-tac-info').innerHTML = `<div class="fw-bold">Juegan las ${lado === 'w' ? 'blancas' : 'negras'}: encuentre la mejor jugada.</div><div class="small text-muted">Dificultad ${dif}${temaTxt}${tacModo === 'dia' ? ' · Problema del día' : ''}</div>`;
+    mensaje('');
+    botonesTac();
+    despues(450, () => { if (tac && tac.id === id) { jugarTac(jugadas[0]); tac.paso = 1; tablero.alMover = m => intentoTac(m); tablero.pintar(); mostrarTablero(); } });
+}
+const uciAMov = u => ({from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4]});
+function jugarTac(u) { const r = tablero.jugar(uciAMov(u)); return r; }
+function botonesTac() {
+    const fin = !tac || tac.fin;
+    $('[data-tac="pista"]').disabled = fin || tacModo === 'rush';
+    $('[data-tac="solucion"]').disabled = fin || tacModo === 'rush';
+    $('[data-tac="siguiente"]').classList.toggle('d-none', !fin);
+    $('[data-tac="analizar"]').disabled = !tac;
+}
+function intentoTac(mov) {
+    if (!tac || tac.fin) return;
+    const esperada = tac.jugadas[tac.paso];
+    const prueba = new Chess(tablero.ch.fen()), r = prueba.move(mov);
+    const uci = r.from + r.to + (r.promotion || '');
+    // Vale la jugada esperada, o cualquier otra que dé mate (como en Lichess).
+    if (uci === esperada || prueba.isCheckmate()) {
+        tablero.jugar(mov); tablero.marcas = [];
+        tac.paso++;
+        if (tac.paso >= tac.jugadas.length || prueba.isCheckmate()) return terminarTac(true);
+        mensaje('¡Bien! Siga…', 'bien');
+        tablero.alMover = null;
+        despues(450, () => { jugarTac(tac.jugadas[tac.paso]); tac.paso++; tablero.alMover = m => intentoTac(m); tablero.pintar(); });
+    } else {
+        tablero.error(); tablero.pintar();
+        terminarTac(false, r.san);
+    }
+}
+function actualizarPuntaje(acierto) {
+    const t = tacDatos();
+    const esperado = 1 / (1 + Math.pow(10, (tac.dif - t.rating) / 400));
+    const k = 16 + 48 * Math.max(0, Math.min(1, (t.rd - 50) / 250));
+    const delta = Math.round(k * ((acierto ? 1 : 0) - esperado));
+    t.rating = Math.max(100, Math.min(3500, t.rating + delta));
+    t.rd = Math.max(50, t.rd - 12);
+    return delta;
+}
+function anotarDia() {
+    const t = tacDatos();
+    if (t.ultima !== HOY) {
+        const ayer = new Date(HOY + 'T12:00:00'); ayer.setDate(ayer.getDate() - 1);
+        t.dias = t.ultima === ayer.toISOString().slice(0, 10) ? t.dias + 1 : 1;
+        t.ultima = HOY;
+    }
+    const h = t.historia;
+    if (h.length && h[h.length - 1][0] === HOY) h[h.length - 1][1] = t.rating; else h.push([HOY, t.rating]);
+    if (h.length > 400) h.splice(0, h.length - 400);
+}
+function terminarTac(acierto, jugo) {
+    const t = tacDatos();
+    tac.fin = true; tablero.alMover = null;
+    let txt = '';
+    if (tacModo === 'rush') return rushResultado(acierto);
+    const puntua = !tac.pista && !tac.vioSolucion && tacModo !== 'fallados' && !(tacModo === 'dia' && t.dia === HOY);
+    let delta = 0;
+    if (puntua) delta = actualizarPuntaje(acierto);
+    t.hechos++; if (acierto) t.aciertos++;
+    t.racha = acierto ? t.racha + 1 : 0; t.mejor_racha = Math.max(t.mejor_racha, t.racha);
+    for (const tema of tac.temas) { if (!TEMAS_ES[tema]) continue; const v = t.temas[tema] || [0, 0]; v[1]++; if (acierto) v[0]++; t.temas[tema] = v; }
+    t.recientes.push(tac.id); if (t.recientes.length > 400) t.recientes.splice(0, t.recientes.length - 400);
+    if (acierto) t.fallados = t.fallados.filter(x => x !== tac.id);
+    else if (!t.fallados.includes(tac.id)) { t.fallados.push(tac.id); if (t.fallados.length > 200) t.fallados.shift(); }
+    if (tacModo === 'dia' && acierto) t.dia = HOY;
+    anotarDia(); guardar(); cabezaTactica();
+    const temas = tac.temas.filter(x => TEMAS_ES[x] && !TEMAS_GENERALES.has(x)).map(x => TEMAS_ES[x]);
+    const dtxt = puntua ? ` <span class="${delta >= 0 ? 'text-success' : 'text-danger'} fw-bold">${delta >= 0 ? '+' : ''}${delta}</span>` : ' <span class="text-muted small">(sin puntaje)</span>';
+    txt = acierto ? `<div class="fw-bold text-success"><i class="fas fa-circle-check me-1"></i>¡Resuelto!${dtxt}</div>`
+        : `<div class="fw-bold text-danger"><i class="fas fa-circle-xmark me-1"></i>${jugo ? esc(jugo) + ' no es la jugada.' : 'No resuelto.'}${dtxt}</div><div class="small">Quedó en «Repasar fallados». Mire la solución para aprender el truco.</div>`;
+    $('#aj-tac-info').innerHTML = txt + `<div class="small text-muted mt-1">Dificultad ${tac.dif}${temas.length ? ' · ' + temas.join(', ') : ''} · <a href="https://lichess.org/training/${encodeURIComponent(tac.id)}" target="_blank" rel="noopener noreferrer">ver en Lichess</a></div>`;
+    mensaje('');
+    botonesTac();
+    if (!acierto) { $('[data-tac="solucion"]').disabled = false; }
+    if (acierto && $('#aj-tac-auto').checked && tacModo !== 'dia' && tacModo !== 'fallados') despues(1300, () => { if (enTactica && tac && tac.fin) siguienteProblema(); });
+    if (acierto && tacModo === 'fallados') despues(1300, () => { if (enTactica && tac && tac.fin) siguienteProblema(); });
+}
+function verSolucionTac() {
+    if (!tac) return;
+    const id = tac.id;
+    if (!tac.fin) { tac.vioSolucion = true; terminarTac(false); }
+    limpiarTiempos();
+    tablero.ch = new Chess(tac.fen); tablero.ultima = null; tablero.marcas = []; tablero.pintar();
+    const ch = new Chess(tac.fen), sans = [];
+    try { tac.jugadas.forEach(u => sans.push(ch.move(uciAMov(u)).san)); } catch (e) { /* problema dañado: se muestra hasta donde se pueda */ }
+    sans.forEach((x, k) => despues(700 * (k + 1), () => { if (tac && tac.id === id) jugarTac(tac.jugadas[k]); }));
+    mensaje('Solución: ' + sans.slice(1).join(' '), '');
+}
+$('#aj-tac-botones').addEventListener('click', e => {
+    const b = e.target.closest('[data-tac]');
+    if (!b) return;
+    const c = b.dataset.tac;
+    if (c === 'siguiente') siguienteProblema();
+    if (c === 'solucion') verSolucionTac();
+    if (c === 'pista' && tac && !tac.fin) {
+        const u = tac.jugadas[tac.paso];
+        if (!u) return;
+        tac.pista = true; tablero.marcas = [u.slice(0, 2)]; tablero.pintar();
+        mensaje('Pista: mueva la pieza marcada. (Este problema ya no cuenta para el puntaje.)');
+    }
+    if (c === 'analizar' && tac) { anPedidoFen = tablero.ch.fen(); irA('#aj-p-analizar'); }
+});
+$$('.aj-tac-modos [data-modo]').forEach(b => b.addEventListener('click', () => {
+    tacModo = b.dataset.modo;
+    $$('.aj-tac-modos [data-modo]').forEach(x => x.classList.toggle('activo', x === b));
+    $('#aj-tac-tema').classList.toggle('d-none', tacModo !== 'tema');
+    $('#aj-tac-rush').classList.toggle('d-none', tacModo !== 'rush');
+    if (tacModo === 'rush') { rush = null; tac = null; tablero.alMover = null; pintarRush(); $('#aj-tac-info').innerHTML = ''; botonesTac(); return; }
+    rush = null;
+    siguienteProblema();
+}));
+$('#aj-tac-tema').innerHTML = TEMAS_MENU.map(k => `<option value="${k}">${esc(TEMAS_ES[k])}</option>`).join('');
+$('#aj-tac-tema').addEventListener('change', () => siguienteProblema());
+$('#aj-tac-temas').addEventListener('click', e => {
+    const f = e.target.closest('[data-tema-ir]');
+    if (!f) return;
+    if (!$(`#aj-tac-tema option[value="${f.dataset.temaIr}"]`)) $('#aj-tac-tema').insertAdjacentHTML('beforeend', `<option value="${f.dataset.temaIr}">${esc(TEMAS_ES[f.dataset.temaIr] || f.dataset.temaIr)}</option>`);
+    $('#aj-tac-tema').value = f.dataset.temaIr;
+    $('[data-modo="tema"]').click();
+});
+
+// Contrarreloj: 3 minutos, cada acierto sube la dificultad, 3 fallos y se acaba.
+function pintarRush() {
+    const t = tacDatos(), caja = $('#aj-tac-rush');
+    if (!rush) {
+        caja.innerHTML = `<div class="aj-rush-inicio"><div class="fw-bold">Contrarreloj: 3 minutos</div><div class="small mb-2">Resuelva todos los que pueda. Empiezan fáciles y se ponen difíciles. Con 3 fallos se acaba. Su récord: <b>${t.rush}</b>.</div>
+          <button class="btn btn-primary btn-sm" data-rush="empezar"><i class="fas fa-play me-1"></i>Empezar</button></div>`;
+        return;
+    }
+    const resto = Math.max(0, rush.hasta - Date.now());
+    caja.innerHTML = `<div class="aj-rush"><span class="t ${resto < 20000 ? 'poco' : ''}">${fmtT(resto)}</span><span class="pts"><i class="fas fa-check text-success"></i> ${rush.bien}</span><span class="fallos">${'<i class="fas fa-xmark"></i>'.repeat(rush.mal)}${'<i class="far fa-circle"></i>'.repeat(3 - rush.mal)}</span></div>` +
+        (rush.fin ? `<div class="aj-rush-fin"><div class="fs-4 fw-bold">${rush.bien} resueltos</div>${rush.record ? '<div class="text-success fw-bold">¡Nuevo récord!</div>' : `<div class="small">Récord: ${t.rush}</div>`}<button class="btn btn-primary btn-sm mt-2" data-rush="empezar"><i class="fas fa-rotate me-1"></i>Otra vez</button></div>` : '');
+}
+$('#aj-tac-rush').addEventListener('click', e => {
+    if (!e.target.closest('[data-rush="empezar"]')) return;
+    rush = {hasta: Date.now() + 180000, bien: 0, mal: 0, dificultad: Math.max(500, tacDatos().rating - 500), fin: false};
+    clearInterval(rush.t);
+    rush.t = setInterval(() => {
+        if (!rush || rush.fin) return;
+        if (Date.now() >= rush.hasta) finRush(); else if (enTactica) pintarRush();
+    }, 250);
+    pintarRush(); siguienteProblema();
+});
+function rushResultado(acierto) {
+    if (!rush || rush.fin) return;
+    if (acierto) { rush.bien++; rush.dificultad += 60; } else { rush.mal++; rush.dificultad = Math.max(400, rush.dificultad - 40); }
+    tacDatos().recientes.push(tac.id);
+    mensaje(acierto ? '¡Bien!' : 'Fallo.', acierto ? 'bien' : 'mal');
+    pintarRush();
+    if (rush.mal >= 3) return finRush();
+    despues(acierto ? 350 : 900, () => { if (rush && !rush.fin) siguienteProblema(); });
+}
+function finRush() {
+    if (!rush || rush.fin) return;
+    rush.fin = true; clearInterval(rush.t); limpiarTiempos();
+    tablero.alMover = null;
+    const t = tacDatos();
+    if (rush.bien > t.rush) { t.rush = rush.bien; rush.record = true; }
+    anotarDia(); guardar(); cabezaTactica(); pintarRush();
+    $('#aj-tac-info').innerHTML = 'Se acabó. Toque «Otra vez» para intentarlo de nuevo.';
+}
+
+function entrarTactica() {
+    enTactica = true; editorFuera(); limpiarTiempos();
+    cabezaTactica();
+    controles('<button class="btn btn-sm btn-outline-secondary ms-auto" data-c="girar" title="Girar el tablero"><i class="fas fa-retweet"></i></button>');
+    if (tacModo === 'rush') { pintarRush(); return; }
+    if (tac && !tac.fin) { tablero.ch = tac.ch; tablero.orient = tac.ch.turn(); tablero.soloColor = tac.ch.turn(); tablero.alMover = m => intentoTac(m); tablero.flechas = []; tablero.pintar(); botonesTac(); return; }
+    siguienteProblema();
+}
+function salirTactica() { enTactica = false; if (rush && !rush.fin) finRush(); }
+
+var anPedidoFen = null;

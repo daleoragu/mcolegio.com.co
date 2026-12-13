@@ -88,7 +88,7 @@ def _tactica(v):
             'hechos': _entero(v.get('hechos'), 0, 10 ** 7), 'aciertos': _entero(v.get('aciertos'), 0, 10 ** 7),
             'racha': _entero(v.get('racha'), 0, 100000), 'mejor_racha': _entero(v.get('mejor_racha'), 0, 100000),
             'dias': _entero(v.get('dias'), 0, 100000), 'ultima': _fecha(v.get('ultima')),
-            'rush': _entero(v.get('rush'), 0, 1000), 'historia': historia, 'temas': temas,
+            'rush': _entero(v.get('rush'), 0, 1000), 'dia': _fecha(v.get('dia')), 'historia': historia, 'temas': temas,
             'recientes': ids(v.get('recientes'), 400), 'fallados': ids(v.get('fallados'), 200)}
 
 
@@ -158,7 +158,14 @@ def inicio(request):
         'progreso': limpiar(progreso.datos if progreso else {}),
         'hoy': datetime.date.today().isoformat(),
         'url_ia': _url_ia(),
+        'tactica_urls': _tactica_urls(),
     })
+
+
+def _tactica_urls():
+    """Un archivo de problemas por cada franja de 100 puntos (se cargan solo cuando hacen falta)."""
+    from django.templatetags.static import static
+    return {str(b): static(f'ajedrez/tactica/r{b:02d}.json') for b in range(4, 28)}
 
 
 def _url_ia():
