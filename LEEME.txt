@@ -1,19 +1,23 @@
-MEJORA URGENTE 0161 — Error 500 en el panel (enlace del ajedrez)
-================================================================
+MEJORAS MCOLEGIO 0163 — ACUMULADO (incluye 0158, 0159, 0160 y el arreglo urgente 0161)
+=====================================================================================
 
-Causa: el menú superior (desde el zip 0158) trae el enlace «Entrenador de
-ajedrez». Si en el servidor no se agregó la app 'ajedrez' en config/settings.py
-y config/urls.py, ese enlace no existe y toda página con el menú da Error 500.
+1. Arrastre el contenido de la carpeta «mejoras-mcolegio» sobre la raíz del
+   proyecto y acepte reemplazar.
+2. Ejecute los comandos del final (migrate ajedrez y collectstatic)
+3. Reinicie la aplicación.
 
-Arreglo inmediato: copie estos 2 archivos sobre el proyecto y reinicie:
-    notas/templates/notas/includes/_topbar.html
-    aula/templates/aula/inicio.html
-Con esto el menú simplemente no muestra el ajedrez mientras no esté configurado.
+Con eso el Error 500 del panel queda resuelto (el menú ya no se rompe aunque
+el ajedrez no esté configurado) y quedan todas las mejoras de presentaciones:
+manos en imagen, 80 dibujos a color, línea de tiempo, pantalla completa, lupa,
+barras, edición rápida con doble clic, escritura por el contorno de cada letra.
 
-Para tener el ajedrez (opcional, cuando pueda):
-1. config/settings.py, en INSTALLED_APPS, después de 'aula':     'ajedrez',
-2. config/urls.py, después de la línea de 'materiales/':
-       path('ajedrez/', include('ajedrez.urls', namespace='ajedrez')),
-3. python manage.py migrate ajedrez
-4. python manage.py collectstatic --noinput
-5. Reinicie la aplicación.
+AHORA SÍ TRAE config/settings.py y config/urls.py con el ajedrez ya activado.
+(Las claves, base de datos y correo se siguen leyendo de las variables del
+servidor, así que no se pierde nada.)
+
+DESPUÉS DE PEGAR, ejecute en este orden:
+    python manage.py migrate ajedrez
+    python manage.py collectstatic --noinput
+y reinicie la aplicación. Aparece en el menú como «Entrenador de ajedrez».
+
+Por precaución, antes de pegar guarde una copia de su carpeta config/.

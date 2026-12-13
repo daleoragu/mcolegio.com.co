@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     'copias',          # <--- Copia de seguridad de cada persona en su Drive u OneDrive
     'votaciones',      # <--- Elecciones escolares (gobierno escolar)
     'aula',            # <--- Aula virtual (mcolegio por asignación y Salón Digital por grupo)
+    'ajedrez',         # <--- Entrenador de ajedrez (aperturas, defensas y ejercicios)
 ]
 
 # YouTube exige saber desde qué sitio se reproduce un video insertado (si no, muestra «Error 153»).
