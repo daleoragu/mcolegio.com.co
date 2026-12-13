@@ -162,3 +162,10 @@ body.aj-sin-scroll{overflow:hidden}
 .aj-rush .t{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums}.aj-rush .t.poco{color:#f87171}
 .aj-rush .pts{font-size:1.2rem;font-weight:700}.aj-rush .fallos{margin-left:auto;color:#f87171;display:flex;gap:4px}
 .aj-rush-inicio,.aj-rush-fin{border:1px dashed #94a3b8;border-radius:12px;padding:10px 12px;margin-bottom:8px;text-align:center}
+
+/* Repertorios con variantes */
+.aj .aj-rep { margin-bottom: .25rem; }
+.aj .aj-rep > summary { cursor: pointer; list-style: revert; padding: .25rem 0; }
+.aj .aj-rep > summary .aj-grupo-tit { margin: 0; }
+.aj .aj-imp-ramas { font-size: .8em; color: var(--bs-secondary-color); white-space: normal; }
+.aj .aj-ap-ramas button b { font-weight: 600; }

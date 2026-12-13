@@ -48,7 +48,11 @@ class Limpiar(SimpleTestCase):
         self.assertEqual(d[1]['sol'], ['Rd8#'])
         self.assertTrue(d[1]['mate'])
         self.assertEqual(d[2]['titulo'], 'Sin título')
-        self.assertEqual(len(limpiar({'propios': [dict(bien[2], id=f'mp_{k}') for k in range(700)]})['propios']), 500)
+        self.assertEqual(len(limpiar({'propios': [dict(bien[2], id=f'mp_{k}') for k in range(1700)]})['propios']), 1500)
+        # Ramas de un repertorio con variantes
+        rama = limpiar({'propios': [dict(bien[0], id='mp_r1', grupo='Mi <siciliana>' + 'x' * 80, rama='2...Nc6 3.d4')]})['propios'][0]
+        self.assertEqual((rama['grupo'][:12], len(rama['grupo']), rama['rama']), ('Mi siciliana', 60, '2...Nc6 3.d4'))
+        self.assertNotIn('grupo', limpiar({'propios': [dict(bien[1], grupo='x')]})['propios'][0])
 
     def test_partidas_jugadas_tactica_y_cuenta(self):
         partida = {'id': 'mp_j1', 'tipo': 'partida', 'titulo': 'vs rival77', 'lado': 'b', 'jugadas': [['e4', ''], ['e5', '']],

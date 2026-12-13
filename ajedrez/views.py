@@ -14,8 +14,8 @@ _ID = re.compile(r'^[a-z0-9_]{1,40}$')
 _SAN = re.compile(r'^[a-hKQRBNO1-8x=+#O-]{2,10}$')
 _FEN = re.compile(r'^[pnbrqkPNBRQK1-8/]{15,90} [wb] (-|[KQkq]{1,4}) (-|[a-h][36]) \d{1,3} \d{1,4}$')
 MAX_CAJA = 5
-MAX_PROPIOS = 500
-MAX_CUERPO = 3_000_000
+MAX_PROPIOS = 1500
+MAX_CUERPO = 6_000_000
 ORIGENES = ('', 'archivo', 'mcolegio', 'chesscom', 'lichess', 'imagen')
 _URL_PARTIDA = re.compile(r'^https://(www\.chess\.com|lichess\.org)/[A-Za-z0-9/_\-?=.#]{1,120}$')
 _USUARIO = re.compile(r'^[A-Za-z0-9_\-]{2,30}$')
@@ -65,6 +65,9 @@ def _propio(v):
         p['precision'] = max(0, min(100, round(float(v['precision']), 1)))
     if isinstance(v.get('errores'), list) and len(v['errores']) == 3:
         p['errores'] = [_entero(x, 0, 500) for x in v['errores']]
+    if tipo == 'partida' and v.get('grupo'):          # rama de un repertorio con variantes
+        p['grupo'] = _texto(v.get('grupo'), 60)
+        p['rama'] = _texto(v.get('rama'), 80)
     if v.get('tema') == 'errores' and tipo == 'ejercicio':
         p['tema'] = 'errores'
         if _ID.match(str(v.get('de') or '')):

@@ -152,12 +152,33 @@ function nivelHtml(id) { const c = (progreso.lineas[id] || {}).caja || 0; return
 function listaAperturas() {
     const grupos = {};
     R.aperturas.forEach(a => (grupos[a.grupo] = grupos[a.grupo] || []).push(a));
-    $('#aj-lista-aperturas').innerHTML = Object.entries(grupos).map(([g, items]) => `<div class="aj-grupo-tit">${esc(g)}</div>` + items.map(a =>
-        `<button class="aj-item" data-ap="${a.id}"><span class="aj-icono">${svgPieza('n', a.lado)}</span><span><span class="nombre d-block">${esc(a.nombre)}</span><span class="detalle">${'★'.repeat(a.nivel)}${'☆'.repeat(3 - a.nivel)} · ${Math.ceil(a.jugadas.length / 2)} jugadas</span></span><span class="estado">${toca(a.id) ? '<span class="badge text-bg-warning me-1">Repasar</span>' : ''}${nivelHtml(a.id)}</span></button>`).join('')).join('');
+    const item = a => `<button class="aj-item" data-ap="${a.id}"><span class="aj-icono">${svgPieza('n', a.lado)}</span><span><span class="nombre d-block">${esc(a.nombre)}</span><span class="detalle">${a.repertorio ? '' : '★'.repeat(a.nivel) + '☆'.repeat(3 - a.nivel) + ' · '}${Math.ceil(a.jugadas.length / 2)} jugadas</span></span><span class="estado">${toca(a.id) ? '<span class="badge text-bg-warning me-1">Repasar</span>' : ''}${nivelHtml(a.id)}</span></button>`;
+    $('#aj-lista-aperturas').innerHTML = Object.entries(grupos).map(([g, items]) => {
+        if (!items[0].repertorio) return `<div class="aj-grupo-tit">${esc(g)}</div>` + items.map(item).join('');
+        const rep = items[0].repertorio, hoy = items.filter(a => toca(a.id)).length, sabidas = items.filter(a => (progreso.lineas[a.id] || {}).caja >= 3).length;
+        return `<details class="aj-rep" ${items.length <= 6 || repAbierto === rep ? 'open' : ''}><summary><span class="aj-grupo-tit d-inline">${esc(g)}</span>
+          <span class="small text-muted ms-1">${items.length} ramas · ${sabidas} bien sabidas${hoy ? ` · <b class="text-warning-emphasis">${hoy} para hoy</b>` : ''}</span>
+          <button class="btn btn-sm btn-primary py-0 ms-2" data-rep-practicar="${esc(rep)}"><i class="fas fa-dumbbell me-1"></i>Practicar este repertorio</button></summary>${items.map(item).join('')}</details>`;
+    }).join('');
     const pendientes = R.aperturas.filter(a => toca(a.id));
     $('#aj-repasar').innerHTML = pendientes.length ? `<div class="alert alert-warning py-2 px-3 small mb-2"><i class="fas fa-calendar-check me-1"></i>Para repasar hoy: ${pendientes.map(a => `<a href="#" data-repasar="${a.id}">${esc(a.nombre)}</a>`).join(', ')}.</div>` : '';
 }
-$('#aj-lista-aperturas').addEventListener('click', e => { const b = e.target.closest('[data-ap]'); if (b) abrirApertura(b.dataset.ap, 'ver'); });
+$('#aj-lista-aperturas').addEventListener('click', e => {
+    const r = e.target.closest('[data-rep-practicar]');
+    if (r) { e.preventDefault(); practicarRepertorio(r.dataset.repPracticar); return; }
+    const b = e.target.closest('[data-ap]'); if (b) abrirApertura(b.dataset.ap, 'ver');
+});
+var repAbierto = '';
+// Repertorio: primero las ramas que tocan hoy, luego las que nunca practicó y luego las de nivel más bajo.
+function practicarRepertorio(rep, menos) {
+    const ramas = R.aperturas.filter(a => a.repertorio === rep && a.id !== menos);
+    if (!ramas.length) return;
+    const caja = a => (progreso.lineas[a.id] || {}).caja || 0;
+    const peso = a => toca(a.id) ? 0 : !progreso.lineas[a.id] ? 1 : 2 + caja(a);
+    const min = Math.min(...ramas.map(peso)), elegibles = ramas.filter(a => peso(a) === min);
+    repAbierto = rep;
+    abrirApertura(elegibles[Math.floor(Math.random() * elegibles.length)].id, 'practicar');
+}
 $('#aj-repasar').addEventListener('click', e => { const a = e.target.closest('[data-repasar]'); if (a) { e.preventDefault(); abrirApertura(a.dataset.repasar, 'practicar'); } });
 $('#aj-volver-lista').addEventListener('click', () => { ap = null; limpiarTiempos(); $('#aj-apertura').classList.add('d-none'); $('#aj-lista-aperturas').classList.remove('d-none'); $('#aj-repasar').classList.remove('d-none'); listaAperturas(); posicionLibre(); });
 $$('[name=aj-modo]').forEach(r => r.addEventListener('change', () => { if (ap) abrirApertura(ap.id, r.value); }));
@@ -172,6 +193,7 @@ function abrirApertura(id, m) {
     $('#aj-ap-resumen').textContent = ap.resumen;
     $('#aj-ap-plan').textContent = ap.plan;
     tablero.orient = ap.lado; tablero.flechas = []; tablero.soloColor = null;
+    $('#aj-ap-editar').innerHTML = ''; $('#aj-ap-ramas').innerHTML = '';
     if (m === 'ver') verEn(0); else empezarPractica();
     mostrarTablero();
 }
@@ -194,7 +216,12 @@ function verEn(k) {
     tablero.alMover = mov => {
         const sig = ap.jugadas[idx];
         const prueba = new Chess(ch.fen()); const r = prueba.move(mov);
-        if (sig && r.san === sig[0]) verEn(idx + 1); else { tablero.error(); mensaje('Esa no es la jugada de la línea. Use → para verla.', 'mal'); tablero.pintar(); }
+        if (sig && r.san === sig[0]) return verEn(idx + 1);
+        const otra = ramasDesde(idx).find(a => a.jugadas[idx][0] === r.san);
+        if (otra) { const k = idx; abrirApertura(otra.id, 'ver'); verEn(k + 1); mensaje(`Pasó a la rama «${otra.nombre}».`, 'bien'); return; }
+        if (ap.propio && !sig) return agregarJugada(r.san);
+        if (ap.propio) { tablero.pintar(); return ofrecerRama(r.san); }
+        tablero.error(); mensaje('Esa no es la jugada de la línea. Use → para verla.', 'mal'); tablero.pintar();
     };
     tablero.pintar();
     const n = idx === 0 ? null : ap.jugadas[idx - 1];
@@ -202,6 +229,7 @@ function verEn(k) {
         : '<div class="text-muted">Posición inicial. Avance con → o toque una jugada de la lista.</div>';
     listaJugadas(idx);
     mensaje(idx === ap.jugadas.length ? '¡Fin de la línea! Ahora pruebe en «Practicar».' : '', idx === ap.jugadas.length ? 'bien' : '');
+    pintarRamas(); pintarEditar();
     controles(`<button class="btn btn-sm btn-outline-secondary" data-c="ini" title="Al principio"><i class="fas fa-backward-fast"></i></button>
       <button class="btn btn-sm btn-outline-secondary" data-c="ant" title="Anterior (←)"><i class="fas fa-chevron-left"></i></button>
       <button class="btn btn-sm btn-primary" data-c="sig" title="Siguiente (→)"><i class="fas fa-chevron-right"></i></button>
@@ -209,7 +237,83 @@ function verEn(k) {
       <button class="btn btn-sm btn-outline-secondary ms-auto" data-c="girar" title="Girar el tablero"><i class="fas fa-retweet"></i></button>`);
 }
 
+// --- Repertorio con variantes: ramas que se separan en la jugada k y edición de las líneas propias ----------------------
+function ramasDesde(k) {
+    if (!ap || !ap.repertorio) return [];
+    return R.aperturas.filter(a => a.repertorio === ap.repertorio && a.id !== ap.id && a.jugadas.length > k &&
+        (a.fen || '') === (ap.fen || '') && a.jugadas.slice(0, k).every((j, i) => j[0] === ap.jugadas[i][0]) && (!ap.jugadas[k] || a.jugadas[k][0] !== ap.jugadas[k][0]));
+}
+function pintarRamas() {
+    const caja = $('#aj-ap-ramas');
+    if (!ap || !ap.repertorio || modo !== 'ver') { caja.innerHTML = ''; return; }
+    const otras = ramasDesde(idx), porJugada = {};
+    otras.forEach(a => (porJugada[a.jugadas[idx][0]] = porJugada[a.jugadas[idx][0]] || []).push(a));
+    const quien = esNegra(idx) ? 'negras' : 'blancas', propia = (ap.lado === 'w') === !esNegra(idx);
+    caja.innerHTML = Object.keys(porJugada).length ? `<div class="fw-semibold mt-2">${propia ? 'Otras jugadas suyas aquí' : `Si las ${quien} juegan otra cosa`}:</div>` +
+        Object.entries(porJugada).map(([san, l]) => `<button class="btn btn-sm btn-outline-secondary py-0 me-1 mt-1" data-rama="${l[0].id}"><b>${numero(idx)}.${esNegra(idx) ? '..' : ''}${esc(san)}</b>${l.length > 1 ? ` · ${l.length} ramas` : l[0].nombre.includes(san) ? '' : ` · ${esc(l[0].nombre)}`}</button>`).join('') : '';
+}
+$('#aj-ap-ramas').addEventListener('click', e => {
+    const b = e.target.closest('[data-rama]');
+    if (!b) return;
+    const k = idx; abrirApertura(b.dataset.rama, 'ver'); verEn(k + 1);
+});
+const propioDe = a => progreso.propios.find(p => p.id === (a || ap).id);
+function pintarEditar() {
+    const caja = $('#aj-ap-editar');
+    if (!ap || !ap.propio || modo !== 'ver') { caja.innerHTML = ''; return; }
+    caja.innerHTML = `<div class="d-flex flex-wrap gap-1 mt-2">
+        ${idx > 0 ? '<button class="btn btn-sm btn-outline-secondary py-0" data-ed="nota"><i class="far fa-comment me-1"></i>Consejo de esta jugada</button>' : ''}
+        ${idx < ap.jugadas.length ? '<button class="btn btn-sm btn-outline-danger py-0" data-ed="cortar"><i class="fas fa-scissors me-1"></i>Borrar desde aquí</button>' : ''}
+      </div><div class="text-muted mt-1">${idx === ap.jugadas.length ? 'Mueva una pieza en el tablero para alargar esta línea.' : 'Mueva otra pieza en el tablero para crear una rama nueva desde aquí.'}</div>`;
+}
+$('#aj-ap-editar').addEventListener('click', e => {
+    const b = e.target.closest('[data-ed]');
+    if (!b || !ap) return;
+    const p = propioDe();
+    if (!p) return;
+    if (b.dataset.ed === 'nota') {
+        $('#aj-ap-editar').innerHTML = `<div class="mt-2"><textarea class="form-control form-control-sm" id="aj-ed-nota" rows="2" maxlength="300" placeholder="Idea, trampa o consejo para esta jugada">${esc(p.jugadas[idx - 1][1] || '')}</textarea>
+          <div class="d-flex gap-1 mt-1"><button class="btn btn-sm btn-success py-0" data-ed="nota-ok">Guardar consejo</button><button class="btn btn-sm btn-outline-secondary py-0" data-ed="nota-no">Cancelar</button></div></div>`;
+        $('#aj-ed-nota').focus();
+    } else if (b.dataset.ed === 'nota-ok') {
+        p.jugadas[idx - 1][1] = $('#aj-ed-nota').value.trim().slice(0, 300);
+        guardar(); verEn(idx);
+    } else if (b.dataset.ed === 'nota-no') pintarEditar();
+    else if (b.dataset.ed === 'cortar') {
+        if (idx === 0) return;
+        if (!confirm(`¿Borrar las jugadas desde ${numero(idx)}.${esNegra(idx) ? '..' : ''}${ap.jugadas[idx][0]} hasta el final de esta línea?`)) return;
+        p.jugadas.length = idx; ap.jugadas = p.jugadas;
+        guardar(); verEn(idx);
+    } else if (b.dataset.ed === 'rama') crearRama(b.dataset.san);
+});
+function agregarJugada(san) {
+    const p = propioDe();
+    if (!p || p.jugadas.length >= 400) return;
+    p.jugadas.push([san, '']); ap.jugadas = p.jugadas;
+    guardar(); verEn(idx + 1);
+    mensaje(`${san} agregada a la línea.`, 'bien');
+}
+function ofrecerRama(san) {
+    mensaje(`${san} no está en esta línea.`, '');
+    $('#aj-ap-editar').innerHTML = `<div class="mt-2"><button class="btn btn-sm btn-success py-0" data-ed="rama" data-san="${esc(san)}"><i class="fas fa-code-branch me-1"></i>Crear rama nueva con ${esc(san)}</button>
+      <button class="btn btn-sm btn-outline-secondary py-0" data-ed="nota-no">Cancelar</button></div>`;
+}
+function crearRama(san) {
+    const p = propioDe();
+    if (!p) return;
+    if (progreso.propios.length >= MAX_MIOS) { mensaje(`Ya tiene ${MAX_MIOS} guardados.`, 'mal'); return; }
+    if (!p.grupo) { p.grupo = p.titulo.slice(0, 60); p.rama = 'Línea principal'; }
+    const nombre = `${numero(idx)}.${esNegra(idx) ? '..' : ''}${san}`;
+    const nueva = {id: idNuevo(), tipo: 'partida', titulo: (p.grupo + ' · ' + nombre).slice(0, 80), grupo: p.grupo, rama: nombre, fen: p.fen || '', lado: p.lado,
+        jugadas: p.jugadas.slice(0, idx).map(j => [j[0], j[1]]).concat([[san, '']]), sol: [], mate: false, nota: ''};
+    progreso.propios.push(nueva);
+    const k = idx;
+    guardar(); mezclarPropios(); abrirApertura(nueva.id, 'ver'); verEn(k + 1);
+    mensaje(`Rama nueva «${nombre}». Siga moviendo para alargarla.`, 'bien');
+}
+
 function empezarPractica() {
+    $('#aj-ap-editar').innerHTML = ''; $('#aj-ap-ramas').innerHTML = '';
     practica = {errores: 0, fallosAqui: 0, ayudado: false};
     tablero.ch = new Chess(ap.fen || undefined); tablero.ultima = null; tablero.marcas = []; tablero.sel = null; tablero.soloColor = ap.lado;
     idx = 0;
@@ -271,6 +375,9 @@ function terminarPractica() {
     mensaje(practica.errores === 0 ? `¡Perfecto, sin errores! Sube al nivel ${l.caja}. Repásela ${cuando}.` : `Terminó con ${practica.errores} ${practica.errores === 1 ? 'error' : 'errores'}. Vuelva a intentarlo: cuando la haga sin errores, sube de nivel.`, practica.errores === 0 ? 'bien' : 'mal');
     tablero.alMover = null;
     listaJugadas(idx);
+    if (ap.repertorio && R.aperturas.filter(a => a.repertorio === ap.repertorio).length > 1)
+        controles(`<button class="btn btn-sm btn-primary" data-c="otra-rama"><i class="fas fa-code-branch me-1"></i>Otra rama del repertorio</button>
+          <button class="btn btn-sm btn-outline-secondary" data-c="reiniciar"><i class="fas fa-rotate-left me-1"></i>Repetir esta</button>`);
 }
 
 // --- Ejercicios -----------------------------------------------------------------------------------------------------
@@ -456,6 +563,7 @@ $('#aj-controles').addEventListener('click', e => {
     if (c === 'ini') verEn(0); else if (c === 'ant') verEn(idx - 1); else if (c === 'sig') verEn(idx + 1); else if (c === 'fin') verEn(ap.jugadas.length);
     else if (c === 'girar') { tablero.orient = tablero.orient === 'w' ? 'b' : 'w'; tablero.pintar(); }
     else if (c === 'reiniciar') empezarPractica();
+    else if (c === 'otra-rama' && ap) practicarRepertorio(ap.repertorio, ap.id);
     else if (c === 'pista-linea' && ap && idx < ap.jugadas.length) { const m = new Chess(tablero.ch.fen()).move(ap.jugadas[idx][0]); tablero.marcas = [m.from]; practica.ayudado = true; tablero.pintar(); }
     else if (c === 'nueva') posicionLibre();
     else if (c === 'atras') { tablero.ch.undo(); tablero.ultima = null; tablero.pintar(); }
@@ -505,7 +613,7 @@ if (pedido && R.aperturas.some(a => a.id === pedido)) abrirApertura(pedido, 'pra
 var LECTOR = window.LECTOR_AJEDREZ;
 var vistaImp = [];          // lo leído, antes de guardar
 var editor = null;          // {item, pieza, ch} mientras se arregla una posición
-var MAX_MIOS = 500;
+var MAX_MIOS = 1500;
 progreso.propios = Array.isArray(progreso.propios) ? progreso.propios : [];
 
 function mezclarPropios() {
@@ -515,8 +623,9 @@ function mezclarPropios() {
     for (const p of progreso.propios || []) {
         // Las partidas jugadas (contra la computadora, Chess.com, Lichess) no son líneas para memorizar: van a «Analizar».
         if (p.tipo === 'partida' && ['mcolegio', 'chesscom', 'lichess'].includes(p.origen)) R.jugadas.push(p);
-        else if (p.tipo === 'partida') R.aperturas.push({id: p.id, propio: true, nombre: p.titulo, grupo: 'Mis partidas', lado: p.lado, nivel: 1, fen: p.fen || '',
-            resumen: p.nota || 'Partida que usted subió.', plan: p.nota || 'Repásela en «Aprender» y luego juéguela de memoria en «Practicar».', jugadas: p.jugadas});
+        else if (p.tipo === 'partida') R.aperturas.push({id: p.id, propio: true, nombre: p.grupo ? p.rama || p.titulo : p.titulo, grupo: p.grupo ? 'Mi repertorio · ' + p.grupo : 'Mis partidas',
+            repertorio: p.grupo || '', lado: p.lado, nivel: 1, fen: p.fen || '',
+            resumen: p.nota || (p.grupo ? `Rama del repertorio «${p.grupo}».` : 'Partida que usted subió.'), plan: p.nota || 'Repásela en «Aprender» y luego juéguela de memoria en «Practicar».', jugadas: p.jugadas});
         else if (p.tipo === 'ejercicio') R.ejercicios.push({id: p.id, propio: true, tema: p.tema === 'errores' ? 'Mis errores para repasar' : 'Mis ejercicios', titulo: p.titulo, fen: p.fen, sol: p.sol, mate: p.mate,
             pista: p.nota || (p.mate ? 'Busque primero los jaques.' : 'Mire jaques, capturas y amenazas.')});
     }
@@ -524,9 +633,10 @@ function mezclarPropios() {
 
 const estadoImp = (t, tipo) => { const e = $('#aj-imp-estado'); e.innerHTML = t || ''; e.className = 'small mb-2' + (tipo ? ' text-' + tipo : ''); };
 const idNuevo = () => 'mp_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const TIPOS = {partida: ['fa-chess-knight', 'Partida'], ejercicio: ['fa-puzzle-piece', 'Ejercicio'], posicion: ['fa-chess-board', 'Posición']};
+const TIPOS = {partida: ['fa-chess-knight', 'Partida'], ejercicio: ['fa-puzzle-piece', 'Ejercicio'], posicion: ['fa-chess-board', 'Posición'], repertorio: ['fa-sitemap', 'Repertorio']};
 
 function detalleItem(it) {
+    if (it.tipo === 'repertorio') return `${it.ramas.length} ${it.ramas.length === 1 ? 'rama' : 'ramas'}${it.grupo ? ` · en «${esc(it.grupo)}»` : ''}<div class="aj-imp-ramas">${it.ramas.slice(0, 8).map(r => esc(r.nombre)).join(' · ')}${it.ramas.length > 8 ? ` · y ${it.ramas.length - 8} más` : ''}</div>`;
     if (it.tipo === 'partida') return `${Math.ceil(it.jugadas.length / 2)} jugadas${RES_TXT[it.resultado] ? ` · <span class="aj-res ${it.resultado}">${RES_TXT[it.resultado]}</span>` : it.resultado && it.resultado !== '*' ? ' · ' + esc(it.resultado) : ''}${it.fecha ? ' · ' + it.fecha : ''}`;
     const turno = it.fen.split(' ')[1] === 'b' ? 'negras' : 'blancas';
     if (it.tipo === 'ejercicio') return `Juegan ${turno} · ${it.mate ? `mate en ${Math.ceil(it.sol.length / 2)}` : `${Math.ceil(it.sol.length / 2)} jugada(s)`}${it.encontrado ? ' <span class="badge text-bg-info">solución hallada por el entrenador</span>' : ''}`;
@@ -545,7 +655,7 @@ function pintarVista() {
           <div class="text-muted">${TIPOS[it.tipo][1]} · ${detalleItem(it)}${it.revisar ? ' · <b class="text-warning-emphasis">revise la posición</b>' : ''}</div>
           <div class="d-flex flex-wrap gap-1 mt-1">
             <button class="btn btn-sm btn-outline-secondary py-0" data-imp="ver"><i class="far fa-eye me-1"></i>Ver</button>
-            ${it.tipo === 'partida' ? `<select class="form-select form-select-sm py-0 w-auto" data-imp="lado" title="Con qué color la practica"><option value="w" ${it.lado === 'w' ? 'selected' : ''}>La practico con blancas</option><option value="b" ${it.lado === 'b' ? 'selected' : ''}>La practico con negras</option></select>`
+            ${it.tipo === 'partida' || it.tipo === 'repertorio' ? `<select class="form-select form-select-sm py-0 w-auto" data-imp="lado" title="Con qué color la practica"><option value="w" ${it.lado === 'w' ? 'selected' : ''}>La practico con blancas</option><option value="b" ${it.lado === 'b' ? 'selected' : ''}>La practico con negras</option></select>`
                 : '<button class="btn btn-sm btn-outline-secondary py-0" data-imp="editar"><i class="fas fa-pen me-1"></i>Arreglar la posición</button>'}
           </div>
         </div>
@@ -555,11 +665,11 @@ function pintarVista() {
 }
 
 function agregarLeidos(r, origen) {
-    const nuevos = r.items.map(it => Object.assign({incluir: true, lado: 'w'}, it));
+    const nuevos = r.items.map(it => Object.assign({incluir: true}, it, {lado: it.lado || 'w'}));
     vistaImp = vistaImp.concat(nuevos);
     pintarVista();
     const cuenta = t => nuevos.filter(x => x.tipo === t).length;
-    const partes = [[cuenta('partida'), 'partida', 'partidas'], [cuenta('ejercicio'), 'ejercicio', 'ejercicios'], [cuenta('posicion'), 'posición', 'posiciones']]
+    const partes = [[cuenta('repertorio'), 'repertorio con variantes', 'repertorios con variantes'], [cuenta('partida'), 'partida', 'partidas'], [cuenta('ejercicio'), 'ejercicio', 'ejercicios'], [cuenta('posicion'), 'posición', 'posiciones']]
         .filter(x => x[0]).map(x => `${x[0]} ${x[0] === 1 ? x[1] : x[2]}`);
     const avisos = r.avisos.length ? `<div class="text-warning-emphasis">${r.avisos.slice(0, 4).map(esc).join('<br>')}</div>` : '';
     estadoImp(nuevos.length ? `<i class="fas fa-check text-success me-1"></i>${origen}: ${partes.join(', ')}. Revise la lista y toque «Guardar».${avisos}`
@@ -581,9 +691,37 @@ $('#aj-imp-archivo').addEventListener('change', async e => {
     const archivos = Array.from(e.target.files || []).slice(0, 10);
     e.target.value = '';
     if (!archivos.length) return;
-    if (archivos.some(f => f.size > 2 * 1024 * 1024)) { estadoImp('Cada archivo puede pesar hasta 2 MB.', 'danger'); return; }
-    const textos = await Promise.all(archivos.map(f => f.text()));
-    leerTexto(textos.join('\n\n'), archivos.length === 1 ? `Archivo «${esc(archivos[0].name)}»` : `${archivos.length} archivos`);
+    const esZip = f => /\.zip$/i.test(f.name), zips = archivos.filter(esZip), planos = archivos.filter(f => !esZip(f));
+    if (planos.some(f => f.size > 2 * 1024 * 1024) || zips.some(f => f.size > 10 * 1024 * 1024)) { estadoImp('Cada archivo puede pesar hasta 2 MB (un .zip, hasta 10 MB).', 'danger'); return; }
+    if (!zips.length) {
+        const textos = await Promise.all(planos.map(f => f.text()));
+        return leerTexto(textos.join('\n\n'), archivos.length === 1 ? `Archivo «${esc(archivos[0].name)}»` : `${archivos.length} archivos`);
+    }
+    if (typeof DecompressionStream === 'undefined') { estadoImp('Este navegador no abre .zip. Actualícelo o suba los .pgn sueltos.', 'danger'); return; }
+    estadoImp('<i class="fas fa-spinner fa-spin me-1"></i>Abriendo el .zip…');
+    try {
+        const r = {items: [], avisos: []};
+        for (const z of zips) {
+            const grupo = z.name.replace(/\.zip$/i, '').replace(/[_-]+/g, ' ').trim().slice(0, 60) || 'Repertorio';
+            const capitulos = await LECTOR.leerZip(await z.arrayBuffer());
+            if (!capitulos.length) r.avisos.push(`«${z.name}» no trae archivos .pgn ni .txt.`);
+            for (const c of capitulos) {
+                const leido = LECTOR.leer(c.texto, Chess);
+                r.avisos.push(...leido.avisos.map(a => `${c.nombre}: ${a}`));
+                const varios = leido.items.filter(x => x.tipo === 'repertorio' || x.tipo === 'partida').length > 1;
+                for (const it of leido.items) {
+                    if (it.tipo === 'repertorio' || it.tipo === 'partida') {
+                        it.grupo = it.grupo || grupo;
+                        const generico = !it.titulo || it.titulo === 'Repertorio' || it.titulo.startsWith('Partida: ');
+                        it.titulo = (generico ? c.nombre : varios ? it.titulo : c.nombre).replace(/[_-]+/g, ' ').slice(0, 80);
+                    }
+                    r.items.push(it);
+                }
+            }
+        }
+        for (const f of planos) { const leido = LECTOR.leer(await f.text(), Chess); r.items.push(...leido.items); r.avisos.push(...leido.avisos); }
+        agregarLeidos(r, zips.length === 1 && !planos.length ? `Zip «${esc(zips[0].name)}»` : `${archivos.length} archivos`);
+    } catch (err) { estadoImp('No pude abrir el .zip: ' + esc(err.message), 'danger'); }
 });
 
 // Imagen: se achica en el navegador y la IA de Mis materiales copia las posiciones; la persona las revisa.
@@ -654,10 +792,11 @@ function verLeido(it) {
     editorFuera();
     let fen = it.fen || undefined;
     try {
-        if (it.tipo === 'partida') { const c = new Chess(fen); it.jugadas.forEach(j => c.move(j[0])); fen = c.fen(); }
+        const linea = it.tipo === 'repertorio' ? it.ramas[0].jugadas : it.jugadas;
+        if (linea) { const c = new Chess(fen); linea.forEach(j => c.move(j[0])); fen = c.fen(); }
         posicionLibre(fen);
-        tablero.orient = it.tipo === 'partida' ? it.lado : tablero.ch.turn(); tablero.pintar();
-        mensaje(it.tipo === 'partida' ? 'Así termina la partida. Guárdela para verla jugada por jugada.' : it.tipo === 'ejercicio' ? `Solución: ${it.sol.join(' ')}` : 'Posición abierta en el tablero.');
+        tablero.orient = linea ? it.lado : tablero.ch.turn(); tablero.pintar();
+        mensaje(it.tipo === 'repertorio' ? 'Así termina la línea principal. Guarde el repertorio para ver y practicar cada rama.' : it.tipo === 'partida' ? 'Así termina la partida. Guárdela para verla jugada por jugada.' : it.tipo === 'ejercicio' ? `Solución: ${it.sol.join(' ')}` : 'Posición abierta en el tablero.');
     } catch (err) { mensaje('Esta posición no es válida: arréglela con «Arreglar la posición».', 'mal'); }
     mostrarTablero();
 }
@@ -665,18 +804,31 @@ function verLeido(it) {
 function guardarLeidos() {
     const elegidos = vistaImp.filter(x => x.incluir);
     if (!elegidos.length) { estadoImp('Marque al menos uno para guardar.', 'danger'); return; }
-    const malos = elegidos.filter(x => x.tipo !== 'partida' && !fenSirve(x.fen));
+    const malos = elegidos.filter(x => x.tipo !== 'partida' && x.tipo !== 'repertorio' && !fenSirve(x.fen));
     if (malos.length) { estadoImp(`Hay ${malos.length} posición(es) que no son válidas (por ejemplo, falta un rey). Arréglelas o desmárquelas.`, 'danger'); return; }
+    // Un repertorio se guarda como una partida por rama, todas con el mismo «grupo».
+    const plano = [];
+    for (const x of elegidos) {
+        if (x.tipo === 'repertorio') {
+            const g = ((x.grupo || x.titulo || '').trim() || 'Repertorio').slice(0, 60);
+            x.ramas.forEach((r, i) => {
+                const rama = ((x.grupo && x.titulo && x.titulo !== x.grupo ? x.titulo + ' · ' : '') + r.nombre).slice(0, 80);
+                plano.push(Object.assign({}, x, {tipo: 'partida', jugadas: r.jugadas, grupo: g, rama, titulo: (g + ' · ' + rama).slice(0, 80), nota: i === 0 ? x.nota : ''}));
+            });
+        } else if (x.tipo === 'partida' && x.grupo) plano.push(Object.assign({}, x, {grupo: x.grupo.slice(0, 60), rama: (x.titulo || 'Línea').slice(0, 80)}));
+        else plano.push(x);
+    }
     const cupo = MAX_MIOS - progreso.propios.length;
     if (cupo <= 0) { estadoImp(`Ya tiene ${MAX_MIOS} guardados. Quite algunos de «Mis partidas y ejercicios».`, 'danger'); return; }
-    const guardados = elegidos.slice(0, cupo).map(x => ({id: idNuevo(), tipo: x.tipo, titulo: (x.titulo || '').trim().slice(0, 80) || TIPOS[x.tipo][1],
+    const guardados = plano.slice(0, cupo).map(x => ({id: idNuevo(), tipo: x.tipo, titulo: (x.titulo || '').trim().slice(0, 80) || TIPOS[x.tipo][1],
         fen: x.fen || '', lado: x.lado === 'b' ? 'b' : 'w', jugadas: x.jugadas || [], sol: x.sol || [], mate: !!x.mate, nota: (x.nota || '').slice(0, 300),
-        ...Object.fromEntries(['origen', 'fecha', 'rival', 'elo_rival', 'mi_elo', 'resultado', 'ritmo', 'url'].filter(k => x[k] !== undefined && x[k] !== '').map(k => [k, x[k]]))}));
+        ...Object.fromEntries(['origen', 'fecha', 'rival', 'elo_rival', 'mi_elo', 'resultado', 'ritmo', 'url', 'grupo', 'rama'].filter(k => x[k] !== undefined && x[k] !== '').map(k => [k, x[k]]))}));
     progreso.propios = progreso.propios.concat(guardados);
     guardar(); mezclarPropios(); listaAperturas(); listaEjercicios(); listaMios();
     vistaImp = []; pintarVista(); editorFuera(); $('#aj-imp-texto').value = '';
     const n = t => guardados.filter(x => x.tipo === t).length;
-    estadoImp(`<i class="fas fa-check text-success me-1"></i>Guardado. ${n('partida') ? `Las partidas están en «Aperturas y defensas» → Mis partidas. ` : ''}${n('ejercicio') ? 'Los ejercicios están en «Ejercicios» → Mis ejercicios. ' : ''}${n('posicion') ? 'Las posiciones están aquí abajo.' : ''}${elegidos.length > cupo ? ` (Solo cupieron ${cupo}.)` : ''}`);
+    const nRep = new Set(guardados.filter(x => x.grupo).map(x => x.grupo)).size;
+    estadoImp(`<i class="fas fa-check text-success me-1"></i>Guardado. ${nRep ? `${nRep === 1 ? 'El repertorio está' : 'Los repertorios están'} en «Aperturas y defensas» → Mi repertorio, con cada rama para aprender y practicar. ` : n('partida') ? `Las partidas están en «Aperturas y defensas» → Mis partidas. ` : ''}${n('ejercicio') ? 'Los ejercicios están en «Ejercicios» → Mis ejercicios. ' : ''}${n('posicion') ? 'Las posiciones están aquí abajo.' : ''}${plano.length > cupo ? ` (Solo cupieron ${cupo}.)` : ''}`);
 }
 const fenSirve = fen => { try { new Chess(fen); return true; } catch (e) { return false; } };
 
@@ -686,15 +838,39 @@ function listaMios() {
     const hechos = id => (progreso.ejercicios[id] || {}).resuelto ? ' <i class="fas fa-circle-check text-success" title="Resuelto"></i>' : '';
     const jugada = p => p.tipo === 'partida' && ['mcolegio', 'chesscom', 'lichess'].includes(p.origen);
     const extra = p => jugada(p) ? ` <span class="aj-res ${p.resultado || ''}">${RES_TXT[p.resultado] || ''}</span>${p.precision !== undefined ? ` <span class="text-muted" title="Precisión · imprecisiones/errores/errores graves">${Math.round(p.precision)}% · ${(p.errores || []).join('/')}</span>` : ''}${p.fecha ? ` <span class="text-muted">${p.fecha}</span>` : ''}` : '';
-    const orden = [...progreso.propios.filter(jugada).reverse(), ...progreso.propios.filter(p => !jugada(p) && p.tema !== 'errores')];
+    const vistos = new Set(), orden = [...progreso.propios.filter(jugada).reverse()];
+    for (const p of progreso.propios.filter(p => !jugada(p) && p.tema !== 'errores')) {
+        if (!p.grupo) { orden.push(p); continue; }
+        if (vistos.has(p.grupo)) continue;
+        vistos.add(p.grupo);
+        orden.push({repertorio: p.grupo, n: progreso.propios.filter(x => x.grupo === p.grupo).length});
+    }
+    const filaRep = g => `<div class="aj-mio" data-mio-rep="${esc(g.repertorio)}"><i class="fas fa-sitemap aj-imp-icono"></i><span class="flex-grow-1 min-w-0 text-truncate" title="${esc(g.repertorio)}">${esc(g.repertorio)} <span class="text-muted">· repertorio de ${g.n} ${g.n === 1 ? 'rama' : 'ramas'}</span></span>
+        <button class="btn btn-sm btn-outline-primary py-0" data-rep-abrir>Ver ramas</button><button class="btn btn-sm btn-outline-danger py-0" data-rep-quitar title="Quitar el repertorio"><i class="fas fa-trash-can"></i></button></div>`;
     const nErr = progreso.propios.filter(p => p.tema === 'errores').length;
-    caja.innerHTML = `<div class="text-muted mb-1">${progreso.propios.length} de ${MAX_MIOS}${nErr ? ` · ${nErr} errores para repasar en «Ejercicios»` : ''}</div>` + orden.map(p => `
+    caja.innerHTML = `<div class="text-muted mb-1">${progreso.propios.length} de ${MAX_MIOS}${nErr ? ` · ${nErr} errores para repasar en «Ejercicios»` : ''}</div>` + orden.map(p => p.repertorio ? filaRep(p) : `
       <div class="aj-mio" data-mio="${p.id}"><i class="fas ${jugada(p) ? 'fa-chess' : TIPOS[p.tipo][0]} aj-imp-icono"></i><span class="flex-grow-1 min-w-0 text-truncate" title="${esc(p.titulo)}">${esc(p.titulo)}${p.tipo === 'ejercicio' ? hechos(p.id) : ''}${extra(p)}</span>
         ${p.url ? `<a class="btn btn-sm btn-link py-0 px-1" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" title="Ver en ${p.origen === 'lichess' ? 'Lichess' : 'Chess.com'}"><i class="fas fa-arrow-up-right-from-square"></i></a>` : ''}
         <button class="btn btn-sm btn-outline-primary py-0" data-mio-abrir>${jugada(p) ? 'Analizar' : p.tipo === 'partida' ? 'Practicar' : p.tipo === 'ejercicio' ? 'Resolver' : 'Abrir en el tablero'}</button>
         <button class="btn btn-sm btn-outline-danger py-0" data-mio-quitar title="Quitar"><i class="fas fa-trash-can"></i></button></div>`).join('');
 }
 $('#aj-mios').addEventListener('click', e => {
+    const rep = e.target.closest('[data-mio-rep]');
+    if (rep) {
+        const g = rep.dataset.mioRep, ramas = progreso.propios.filter(x => x.grupo === g);
+        if (e.target.closest('[data-rep-quitar]')) {
+            if (!confirm(`¿Quitar el repertorio «${g}» con sus ${ramas.length} ramas?`)) return;
+            progreso.propios = progreso.propios.filter(x => x.grupo !== g);
+            ramas.forEach(x => delete progreso.lineas[x.id]);
+            if (ap && ap.repertorio === g) ap = null;
+            guardar(); mezclarPropios(); listaAperturas(); listaMios();
+        } else if (e.target.closest('[data-rep-abrir]')) {
+            repAbierto = g; irA('#aj-p-aperturas'); $('#aj-volver-lista').click();
+            const d = [...$$('#aj-lista-aperturas .aj-rep')].find(x => x.querySelector(`[data-rep-practicar]`).dataset.repPracticar === g);
+            if (d) { d.open = true; d.scrollIntoView({block: 'start', behavior: 'smooth'}); }
+        }
+        return;
+    }
     const fila = e.target.closest('[data-mio]');
     if (!fila) return;
     const p = progreso.propios.find(x => x.id === fila.dataset.mio);

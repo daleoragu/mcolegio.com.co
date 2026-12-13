@@ -112,6 +112,8 @@
           </div>
           <div class="aj-explicacion" id="aj-explicacion"></div>
           <div class="aj-jugadas" id="aj-jugadas"></div>
+          <div id="aj-ap-editar" class="aj-ap-editar small"></div>
+          <div id="aj-ap-ramas" class="aj-ap-ramas small"></div>
           <button class="btn btn-sm btn-outline-primary mt-2" id="aj-ap-analizar" type="button"><i class="fas fa-magnifying-glass-chart me-1"></i>Analizar esta partida con la computadora</button>
           <details class="mt-2"><summary class="fw-semibold small">El plan después de la apertura</summary><p class="small mt-1 mb-0" id="aj-ap-plan"></p></details>
         </div>
@@ -161,12 +163,13 @@
           </div>
           <div class="small text-muted mt-1">Solo se leen sus partidas públicas; no se pide contraseña. Después toque «Analizar mis partidas» y sus errores quedan como ejercicios para repasar.</div>
         </div>
-        <p class="small text-muted mb-2">Pegue o suba sus partidas y ejercicios: el entrenador los ordena para practicar. Sirve con archivos <b>PGN</b>, posiciones <b>FEN</b> (con la solución al lado, si la tiene), listas de jugadas como <code>1.e4 e5 2.Cf3 Cc6</code> (también en español) e <b>imágenes</b> de diagramas.</p>
+        <p class="small text-muted mb-2">Pegue o suba sus partidas y ejercicios: el entrenador los ordena para practicar. Sirve con archivos <b>PGN</b>, posiciones <b>FEN</b> (con la solución al lado, si la tiene), listas de jugadas como <code>1.e4 e5 2.Cf3 Cc6</code> (también en español) e <b>imágenes</b> de diagramas.
+          <b>Repertorios con variantes</b>: un PGN con ramas entre paréntesis, o un <b>.zip</b> con un archivo por capítulo, queda como un repertorio con cada variante para practicar, con sus consejos y trampas.</p>
         <textarea id="aj-imp-texto" class="form-control form-control-sm mb-2" rows="6" spellcheck="false" style="font-family:ui-monospace,Consolas,monospace"
                   placeholder="[Event &quot;Partida de clase&quot;]&#10;1. e4 e5 2. Nf3 {Ataca el peón} Nc6 3. Bc4 Bc5&#10;&#10;6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1  Td8#&#10;&#10;r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4"></textarea>
         <div class="d-flex flex-wrap gap-2 mb-2">
           <button class="btn btn-sm btn-primary" id="aj-imp-leer" type="button"><i class="fas fa-wand-magic-sparkles me-1"></i>Ordenar</button>
-          <label class="btn btn-sm btn-outline-secondary mb-0"><i class="fas fa-file-lines me-1"></i>Subir archivo (.pgn, .txt)<input type="file" id="aj-imp-archivo" accept=".pgn,.txt,.fen,text/plain" hidden multiple></label>
+          <label class="btn btn-sm btn-outline-secondary mb-0"><i class="fas fa-file-lines me-1"></i>Subir archivo (.pgn, .txt, .zip)<input type="file" id="aj-imp-archivo" accept=".pgn,.txt,.fen,.zip,text/plain,application/zip" hidden multiple></label>
           <label class="btn btn-sm btn-outline-secondary mb-0" title="Docentes: la IA lee los diagramas (2 créditos)"><i class="far fa-image me-1"></i>Subir imagen (PNG o JPG)<input type="file" id="aj-imp-imagen" accept="image/png,image/jpeg" hidden></label>
         </div>
         <div id="aj-imp-estado" class="small mb-2" role="status" aria-live="polite"></div>
