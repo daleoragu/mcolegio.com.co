@@ -613,6 +613,7 @@
                 `<div class="form-text mt-0 mb-2">${conVoz ? 'Esta escena tiene voz: la boca se mueve con la voz y este texto ayuda a formar cada sílaba.' : 'Habla a ritmo de lectura (unas 13 letras por segundo) después de aparecer.'}</div>` +
                 (conVoz ? `<div class="form-check mb-1"><label class="form-check-label small"><input class="form-check-input" type="checkbox" data-prop="voz_escena"${el.voz_escena !== false ? ' checked' : ''}> Mover la boca con la voz de la escena</label></div>` : '') +
                 `<div class="form-check mb-2"><label class="form-check-label small"><input class="form-check-input" type="checkbox" data-prop="globo"${el.globo ? ' checked' : ''}> Mostrar lo que dice en un globo</label></div>` +
+                panelVozEquipo(el, conVoz) +
                 `<div class="row g-2 mb-2"><div class="col-6"><label class="form-label small mb-1">Boca</label><select class="form-select form-select-sm" data-prop="boca">${opciones([['caricatura', 'Caricatura'], ['ilustrada', 'Ilustrada']], el.boca || 'caricatura')}</select></div>` +
                 `<div class="col-6"><label class="form-label small mb-1">Callado</label><select class="form-select form-select-sm" data-prop="gesto">${opciones([['sonrisa', 'Sonríe'], ['reposo', 'Boca cerrada']], el.gesto || 'reposo')}</select></div></div>` +
                 `<label class="form-label small mb-1">Color de los labios</label><select class="form-select form-select-sm mb-2" data-prop="labios">${opciones([['', 'El del personaje'], ['claro', 'Claro'], ['medio', 'Medio'], ['oscuro', 'Oscuro']], el.labios || '')}</select>` +
@@ -1120,14 +1121,37 @@
     }
     $('#pe-mapa').addEventListener('click', () => modoMapa ? salirMapa() : entrarMapa());
 
+    // Voz del equipo (voces instaladas en el computador o celular) para lo que dice el personaje.
+    function panelVozEquipo(el, conVoz) {
+        if (!window.VozEquipo || !VozEquipo.hay()) return '';
+        if (conVoz) return '<div class="form-text mt-0 mb-2">La voz del equipo no se usa en escenas que ya tienen voz grabada o subida.</div>';
+        const lista = VozEquipo.voces().map(v => [v.name, v.name + ' (' + v.lang + ')']);
+        if (el.voz_eq && el.voz_eq !== 'auto' && !lista.some(o => o[0] === el.voz_eq)) lista.unshift([el.voz_eq, el.voz_eq + ' (no está en este equipo)']);
+        return `<div class="border rounded p-2 mb-2 bg-light"><div class="small fw-semibold mb-1"><i class="fas fa-volume-high me-1"></i>Voz del equipo</div>` +
+            `<select class="form-select form-select-sm mb-1" data-prop="voz_eq">${opciones([['', 'Sin voz'], ['auto', 'La mejor voz en español del equipo']].concat(lista), el.voz_eq || '')}</select>` +
+            `<div class="d-flex gap-2 align-items-center mb-1"><select class="form-select form-select-sm" data-prop="voz_tono">${opciones([['normal', 'Tono normal'], ['grave', 'Grave'], ['aguda', 'Aguda'], ['nino', 'De niño o niña']], el.voz_tono || 'normal')}</select>` +
+            `<button type="button" class="btn btn-sm btn-outline-primary text-nowrap" id="pe-probar-voz-eq"><i class="fas fa-play me-1"></i>Probar</button></div>` +
+            `<div class="form-text mt-0">Suena al presentar y en «Ver escena», con las voces de cada computador o celular (pueden cambiar de un equipo a otro). En el video descargado no queda: para el video, grabe o suba la voz de la escena.</div></div>`;
+    }
+    if (window.VozEquipo && VozEquipo.hay() && 'onvoiceschanged' in speechSynthesis) speechSynthesis.addEventListener('voiceschanged', () => { const el = elemento(); if (el && el.tipo === 'personaje' && !(document.activeElement && document.activeElement.closest('#pe-props'))) panel(); });
+    document.addEventListener('click', ev => {
+        if (!ev.target.closest('#pe-probar-voz-eq')) return;
+        const el = elemento();
+        if (!el) return;
+        VozEquipo.callar();
+        VozEquipo.decir(el.habla || 'Hola, así sueno.', {voz: el.voz_eq || 'auto', tono: el.voz_tono});
+    });
+
     // --- Ver cómo entra la escena -------------------------------------------------------------------------------
     $('#pe-ver-escena').addEventListener('click', () => {
-        if (viendo) { viendo = false; return; }
+        if (viendo) { viendo = false; if (window.VozEquipo) VozEquipo.callar(); return; }
         terminarEscritura();
         const s = JSON.parse(JSON.stringify(escena()));
         s.espera = 0.6;
         const prueba = Object.assign({}, c, {estilo: c.estilo === 'pizarra' ? 'pizarra' : 'diapositivas', escenas: [Object.assign(s, {x: 0, y: 0, escala: 1, giro: 0})]});
-        const m = new MotorPresentacion(canvas, prueba, {urlImagen, urlAudio, duracionAudio: duraciones});
+        const m = new MotorPresentacion(canvas, prueba, {urlImagen, urlAudio, duracionAudio: duraciones,
+            alHablar: (el, texto) => { if (!viendo || !window.VozEquipo) return false; VozEquipo.decir(texto, {voz: el.voz_eq, tono: el.voz_tono}); }});
+        if (window.VozEquipo) VozEquipo.callar();
         m.imagenes = motor.imagenes; m.bocetos = motor.bocetos; m.bancoImg = motor.bancoImg; m.tintes = motor.tintes; m.extras = motor.extras; m.envolventes = motor.envolventes;
         m.mano().then(() => {
             viendo = true;

@@ -133,8 +133,9 @@ class Limpiar(SimpleTestCase):
         base = {'tipo': 'personaje', 'x': 10, 'y': 10, 'w': 400, 'h': 400}
         c = P.limpiar({'escenas': [{'elementos': [
             dict(base, personaje='docente-mujer', habla='Hola <b>' + 'a' * 900, boca='ilustrada', gesto='sonrisa',
-                 labios='oscuro', globo=1, voz_escena=False, bx=2, by=0.4, bw='nada'),
-            dict(base, personaje='docente-mujer', boca='rara', gesto='enojo', labios='verde'),
+                 labios='oscuro', globo=1, voz_escena=False, bx=2, by=0.4, bw='nada',
+                 voz_eq='Microsoft Salome Online (Natural)' + 'x' * 200, voz_tono='nino'),
+            dict(base, personaje='docente-mujer', boca='rara', gesto='enojo', labios='verde', voz_eq={'a': 1}, voz_tono='chillona'),
             dict(base, personaje='../../etc/passwd'),
             dict(base)]}]})
         els = c['escenas'][0]['elementos']
@@ -146,6 +147,8 @@ class Limpiar(SimpleTestCase):
         self.assertNotIn('bw', a)                          # inválido: se usa el del personaje
         self.assertEqual((b['boca'], b['gesto'], b['labios'], b['globo'], b['voz_escena']), ('caricatura', 'reposo', '', False, True))
         self.assertNotIn('bx', b)
+        self.assertEqual((len(a['voz_eq']), a['voz_tono']), (100, 'nino'))     # voz del equipo
+        self.assertEqual((b['voz_eq'], b['voz_tono']), ('', 'normal'))
         # Cada personaje y cada boca tienen su imagen; la tabla de bocas del motor coincide con la del servidor.
         import re
         from pathlib import Path

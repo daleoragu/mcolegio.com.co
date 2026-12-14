@@ -909,6 +909,7 @@
             if (this.porPaginas) this.dibujarDiapositivas(t, ctx, w, h);
             else this.dibujarMundo(t, ctx, w, h);
             ctx.restore();
+            this.avisarHabla(t);
             if (!this.op.mostrarMano) return;
             if (this.manoEn) { this.dibujarMano(ctx, this.manoEn, w, h); this.ultimaMano = {x: this.manoEn.x, y: this.manoEn.y, t, modo: this.manoEn.modo, mano: this.manoEn.mano}; }
             else if (this.natural() && this.ultimaMano && t > this.ultimaMano.t && t - this.ultimaMano.t < 0.45) {
@@ -919,6 +920,28 @@
         }
 
         natural() { return (this.c.movimiento || 'natural') === 'natural'; }
+
+        // Voz del equipo: avisa una vez cuando un personaje con voz empieza a decir su texto.
+        // Si alHablar devuelve false (p. ej. en pausa) no se marca como dicho.
+        avisarHabla(t) {
+            const f = this.op.alHablar;
+            if (!f) return;
+            if (!this.dichos || (this.tHabla != null && t < this.tHabla - 0.05)) this.dichos = new Set();
+            this.tHabla = t;
+            this.pasos.forEach((paso, k) => {
+                if (paso.tipo !== 'escena') return;
+                const s = this.c.escenas[paso.i];
+                if (!s) return;
+                s.elementos.forEach((el, j) => {
+                    const tm = paso.tiempos[j], texto = (el.habla || '').trim();
+                    if (!tm || tm.h0 == null || !el.voz_eq || !texto || t < tm.h0 || t >= tm.h1) return;
+                    const clave = k + ':' + j;
+                    if (this.dichos.has(clave)) return;
+                    if (f(el, texto, tm.h1 - t) !== false) this.dichos.add(clave);
+                });
+            });
+        }
+        reiniciarHabla() { this.dichos = new Set(); }
 
         progresoElemento(paso, j, t) {
             const tm = paso.tiempos[j];
