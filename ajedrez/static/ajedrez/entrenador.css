@@ -308,3 +308,34 @@ body.aj-sin-scroll{overflow:hidden}
 .aj-pos-barra.solo{background:#e2e8f0}.aj-pos-barra.solo span{background:#2563eb;border:0}
 .aj-pq{display:block;margin-top:4px;padding:4px 8px;border-radius:8px;background:#fff7ed;border-left:3px solid #f97316}
 .aj-pq.bien{background:#f0fdf4;border-left-color:#16a34a}
+/* Mapa del tablero */
+.aj-casilla.mw1{box-shadow:inset 0 0 0 100px rgba(37,99,235,.22)}.aj-casilla.mw2{box-shadow:inset 0 0 0 100px rgba(37,99,235,.42)}
+.aj-casilla.mb1{box-shadow:inset 0 0 0 100px rgba(234,88,12,.22)}.aj-casilla.mb2{box-shadow:inset 0 0 0 100px rgba(234,88,12,.42)}
+.aj-casilla.m-colgada .aj-pieza{filter:drop-shadow(0 0 3px #dc2626) drop-shadow(0 0 6px #dc2626)}
+.aj-casilla.m-puesto{outline:3px solid #eab308;outline-offset:-3px}
+.aj-mapa-ley{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.75rem;color:#475569;margin-top:4px;justify-content:center}
+.aj-mapa-ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.aj-mapa-ley .m-w{background:rgba(37,99,235,.45)}.aj-mapa-ley .m-b{background:rgba(234,88,12,.45)}
+.aj-mapa-ley .m-c{background:#fff;box-shadow:0 0 0 2px #dc2626}.aj-mapa-ley .m-p{background:#fff;box-shadow:0 0 0 2px #eab308}
+#aj-mapa.active{background:#1e40af;color:#fff;border-color:#1e40af}
+/* Gráfica de la partida, momentos clave y repaso guiado */
+.aj-graf svg{display:block;width:100%;height:72px;border-radius:8px;cursor:pointer;border:1px solid #cbd5e1}
+.aj-momentos{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.aj-guia{background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:8px 10px;color:#1f2937}
+.aj.aj-guia-pensar #aj-an-jugadas,.aj.aj-guia-pensar #aj-an-explica,.aj.aj-guia-pensar #aj-an-pos,.aj.aj-guia-pensar #aj-an-grafica,
+.aj.aj-guia-pensar #aj-an-barra,.aj.aj-guia-pensar .aj-ma-caja{visibility:hidden}
+/* Jugada brillante */
+@keyframes aj-brillo{0%{box-shadow:0 0 0 0 rgba(8,145,178,.0)}30%{box-shadow:0 0 0 10px rgba(8,145,178,.55),0 0 40px 10px rgba(103,232,249,.7)}100%{box-shadow:0 6px 20px rgba(15,23,42,.18)}}
+.aj-tablero.aj-brilla{animation:aj-brillo 1.6s ease-out}
+.aj-an-jugadas button.c-mejor i,.aj-an-jugadas button i{font-style:normal}
+/* Logros y avisos */
+.aj-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:2000;background:#0f172a;color:#fff;border-radius:14px;padding:12px 18px;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:all .35s;display:flex;gap:12px;align-items:center;max-width:92vw}
+.aj-toast.ver{opacity:1;transform:translateX(-50%) translateY(0)}
+.aj-toast .ico{font-size:1.8rem}
+.aj-logros{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.aj-logro{border:1px solid #e2e8f0;border-radius:12px;padding:8px;text-align:center;background:#fff;font-size:.8rem}
+.aj-logro .ico{font-size:1.6rem;display:block}
+.aj-logro.no{opacity:.45;filter:grayscale(1)}
+.aj-logro.si{border-color:#facc15;background:#fefce8}
+.aj-estilo-fila{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #e2e8f0;font-size:.85rem}
+@media (prefers-reduced-motion:reduce){.aj-tablero.aj-brilla{animation:none}.aj-toast{transition:none}}

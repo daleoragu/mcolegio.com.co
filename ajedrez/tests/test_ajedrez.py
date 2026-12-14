@@ -122,6 +122,12 @@ class Limpiar(SimpleTestCase):
         self.assertEqual(p['clases'], 'mbg')
         self.assertEqual(limpiar({'propios': [dict(base, motivos='tcmrx')]})['propios'][0]['motivos'], 'tcmrx')
         self.assertNotIn('motivos', limpiar({'propios': [dict(base, motivos='t<z>')]})['propios'][0])
+        self.assertEqual(limpiar({'propios': [dict(base, brillantes=3)]})['propios'][0]['brillantes'], 3)
+        self.assertNotIn('brillantes', limpiar({'propios': [dict(base, brillantes=True)]})['propios'][0])
+        err = {'id': 'mp_e9', 'tipo': 'ejercicio', 'tema': 'errores', 'fen': '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', 'sol': ['Rd8#']}
+        self.assertEqual(limpiar({'propios': [dict(err, motivo='r')]})['propios'][0]['motivo'], 'r')
+        self.assertNotIn('motivo', limpiar({'propios': [dict(err, motivo='rr')]})['propios'][0])
+        self.assertEqual(limpiar({'juego': {'logros': ['ini', 'racha7', '<b>', 5]}})['juego']['logros'], ['ini', 'racha7'])
         j = limpiar({'juego': {'ayuda_libro': False, 'ayuda_eval': 'si', 'finales': {'dama': [3, 2, 9], '<x>': [1, 1, 1], 'torre': [1, 2]},
                                'ventaja': [5, '2', -1], 'adivina': [1, 2]}})['juego']
         self.assertFalse(j['ayuda_libro']); self.assertNotIn('ayuda_eval', j)

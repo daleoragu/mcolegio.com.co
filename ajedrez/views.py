@@ -77,6 +77,8 @@ def _propio(v):
         p['clases'] = v['clases'][:len(jugadas)]      # una letra por jugada: cómo la calificó la computadora
     if tipo == 'partida' and isinstance(v.get('motivos'), str) and _MOTIVOS.match(v['motivos']):
         p['motivos'] = v['motivos']                  # de dónde vino cada error: táctica, centro, movilidad, rey…
+    if tipo == 'partida' and isinstance(v.get('brillantes'), int) and not isinstance(v.get('brillantes'), bool):
+        p['brillantes'] = _entero(v['brillantes'], 0, 500)
     if tipo == 'partida' and v.get('grupo'):          # rama de un repertorio con variantes
         p['grupo'] = _texto(v.get('grupo'), 60)
         p['rama'] = _texto(v.get('rama'), 80)
@@ -84,6 +86,8 @@ def _propio(v):
         p['tema'] = 'errores'
         if _ID.match(str(v.get('de') or '')):
             p['de'] = v['de']                         # la partida de donde salió el error
+        if isinstance(v.get('motivo'), str) and len(v['motivo']) == 1 and v['motivo'] in 'tmcsdreax':
+            p['motivo'] = v['motivo']                 # qué empeoró: táctica, centro, rey…
     return p
 
 
@@ -131,6 +135,7 @@ def _juego(v):
         x = v.get(k)
         if isinstance(x, (list, tuple)) and len(x) == 3:
             salida[k] = [_entero(x[0], 0, 100000), _entero(x[1], 0, 1000000), _entero(x[2], 0, 100000)]
+    salida['logros'] = [x for x in (v.get('logros') or [])[:80] if isinstance(x, str) and _ID.match(x)]
     for x in (v.get('historial') or [])[-300:]:
         if isinstance(x, (list, tuple)) and len(x) == 3 and _fecha(x[0]) and x[2] in ('gane', 'perdi', 'tablas'):
             salida['historial'].append([_fecha(x[0]), _entero(x[1], 400, 3200), x[2]])

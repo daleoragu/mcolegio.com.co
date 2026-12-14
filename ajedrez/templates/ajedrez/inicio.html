@@ -25,10 +25,12 @@
     <div class="aj-tablero-caja">
       <div class="aj-barra-tablero">
         <button class="btn btn-sm btn-outline-secondary" id="aj-estilo-btn" type="button" title="Colores del tablero y estilo de las piezas" aria-expanded="false" aria-controls="aj-estilo"><i class="fas fa-palette me-1"></i><span>Tablero y piezas</span></button>
+        <button class="btn btn-sm btn-outline-secondary" id="aj-mapa" type="button" aria-pressed="false" title="Mapa: quién controla cada casilla, piezas sin defensa y puestos fuertes"><i class="fas fa-layer-group me-1"></i><span>Mapa</span></button>
         <span class="aj-lupa" role="group" aria-label="Tamaño del tablero"><button type="button" id="aj-zoom-menos" title="Achicar el tablero"><i class="fas fa-magnifying-glass-minus"></i></button><span id="aj-zoom-txt" title="Tamaño normal" role="button">100%</span><button type="button" id="aj-zoom-mas" title="Agrandar el tablero"><i class="fas fa-magnifying-glass-plus"></i></button></span>
         <button class="btn btn-sm btn-outline-secondary" id="aj-completa" type="button" title="Pantalla completa (Esc para salir)"><i class="fas fa-expand me-1"></i><span>Pantalla completa</span></button>
       </div>
       <div class="aj-tablero" id="aj-tablero" aria-label="Tablero de ajedrez"></div>
+      <div class="aj-mapa-ley d-none" id="aj-mapa-ley"><span><i class="m-w"></i>controlan blancas</span><span><i class="m-b"></i>controlan negras</span><span><i class="m-c"></i>pieza sin defensa</span><span><i class="m-p"></i>puesto fuerte</span></div>
       <div class="aj-bajo">
         <div class="aj-mensaje" id="aj-mensaje" role="status" aria-live="polite"></div>
         <div class="aj-controles" id="aj-controles"></div>
@@ -76,6 +78,7 @@
             <div class="d-flex flex-wrap gap-2">
               <button class="btn btn-sm btn-outline-success" type="button" data-esp="ventaja"><i class="fas fa-arrow-trend-up me-1"></i>Convertir la ventaja</button>
               <button class="btn btn-sm btn-outline-primary" type="button" data-esp="finales"><i class="fas fa-chess-king me-1"></i>Finales básicos</button>
+              <button class="btn btn-sm btn-outline-danger" type="button" data-esp="rivales"><i class="fas fa-user-group me-1"></i>Contra lo que me juegan mis rivales</button>
             </div>
             <div id="aj-jg-especial" class="small mt-2"></div>
           </div>
@@ -170,6 +173,7 @@
         <div id="aj-an-estado" class="small mb-2" role="status" aria-live="polite"></div>
         <div class="aj-an-barra" id="aj-an-barra" title="Evaluación: a la derecha, ventaja de las blancas"><div class="neg"></div><span></span></div>
         <div id="aj-an-resumen"></div>
+        <div id="aj-an-grafica" class="mb-2"></div>
         <div class="aj-explicacion" id="aj-an-explica"></div>
         <div id="aj-an-pos" class="small mb-2"></div>
         <div class="aj-jugadas aj-an-jugadas" id="aj-an-jugadas"></div>

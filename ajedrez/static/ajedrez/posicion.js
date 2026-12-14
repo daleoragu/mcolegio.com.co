@@ -279,3 +279,37 @@ export function queGana(fenAntes, uci) {
 
 export const MOTIVOS = {t: 'Táctica: piezas sin defensa o material', m: 'Movilidad (piezas con pocas jugadas)', c: 'Dominio del centro', s: 'Espacio',
     d: 'Desarrollo y enroque', r: 'Seguridad del rey', e: 'Estructura de peones', a: 'Actividad de las piezas', x: 'Cálculo (difícil de ver)'};
+
+// Mapa del tablero: quién controla cada casilla, piezas sin defensa y puestos fuertes (para pintarlo encima del tablero).
+export function mapaCasillas(fen) {
+    const t = leer(fen), att = {w: [], b: []};
+    for (const c of 'wb') att[c] = Array.from({length: 8}, () => Array(8).fill(0));
+    for (let f = 0; f < 8; f++) for (let r = 0; r < 8; r++) if (t[f][r]) for (const [x, y] of ataques(t, f, r)) att[t[f][r].c][x][y]++;
+    const R = rasgos(fen), res = {};
+    for (let f = 0; f < 8; f++) for (let r = 0; r < 8; r++) {
+        const d = att.w[f][r] - att.b[f][r];
+        res[casilla(f, r)] = {ctrl: Math.max(-2, Math.min(2, d)), w: att.w[f][r], b: att.b[f][r]};
+    }
+    for (const c of ['w', 'b']) {
+        R[c].colgadas.filter(p => p.t !== 'p').forEach(p => { res[p.casa].colgada = c; });
+        R[c].puestos.forEach(sq => { res[sq].puesto = c; });
+    }
+    return res;
+}
+
+// Jugada brillante: la mejor (o casi) y además entrega material: la pieza movida (o otra) queda atacada y sin defensa
+// suficiente, sin haber capturado algo de igual valor. Y no era una posición ya ganada de sobra.
+export function esBrillante(fenAntes, uci, cpAntes, cpDespues) {
+    if (cpAntes === undefined || cpDespues === undefined || cpAntes > 500 || cpDespues < -40 || cpAntes - cpDespues > 40) return null;
+    const yo = fenAntes.split(' ')[1], a = jugar(fenAntes, uci);
+    if (!a) return null;
+    const R0 = rasgos(fenAntes), R1 = rasgos(a.fen);
+    const ganado = a.r.captured ? VAL[a.r.captured] : 0;
+    const antes = new Set(R0[yo].colgadas.map(p => p.casa));
+    const entregada = R1[yo].colgadas.filter(p => VAL[p.t] >= 3 && VAL[p.t] > ganado + 1 && (p.casa === a.r.to || !antes.has(p.casa)))
+        .sort((x, y) => VAL[y.t] - VAL[x.t])[0];
+    if (!entregada) return null;
+    // Si el rival no puede tomarla de verdad (la captura es ilegal), no es sacrificio.
+    try { const ch = new Chess(a.fen); if (!ch.moves({verbose: true}).some(m => m.to === entregada.casa)) return null; } catch (e) { return null; }
+    return {t: entregada.t, casa: entregada.casa, nombre: NOMBRE[entregada.t]};
+}
