@@ -196,8 +196,8 @@ def _tactica_urls():
     return {str(b): static(f'ajedrez/tactica/r{b:02d}.json') for b in range(4, 28)}
 
 
-ESTILOS_PIEZAS = ('madera', 'caricatura', 'plano', 'marmol', 'animales')
-COLORES_TABLERO = ('verde', 'madera', 'azul', 'gris', 'morado', 'coral', 'noche', 'propio')
+ESTILOS_PIEZAS = ('madera', 'caricatura', 'plano', 'marmol', 'animales', 'merida', 'chessnut')
+COLORES_TABLERO = ('verde', 'caoba', 'madera', 'azul', 'gris', 'morado', 'coral', 'noche', 'propio')
 _HEX = re.compile(r'^#[0-9a-fA-F]{6}$')
 
 

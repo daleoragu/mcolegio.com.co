@@ -94,6 +94,9 @@ class Limpiar(SimpleTestCase):
         self.assertFalse(limpiar({'juego': {'adaptar': 'si'}})['juego']['adaptar'])
         est = limpiar({'juego': {'estilo': {'casillas': 'propio', 'claro': '#ffeecc', 'oscuro': 'red', 'piezas': 'animales', 'coords': False}}})['juego']['estilo']
         self.assertEqual(est, {'casillas': 'verde', 'piezas': 'animales', 'coords': False, 'destinos': True})
+        est2 = limpiar({'juego': {'estilo': {'casillas': 'caoba', 'piezas': 'merida'}}})['juego']['estilo']
+        self.assertEqual((est2['casillas'], est2['piezas']), ('caoba', 'merida'))
+        self.assertEqual(limpiar({'juego': {'estilo': {'piezas': 'chessnut'}}})['juego']['estilo']['piezas'], 'chessnut')
         est = limpiar({'juego': {'estilo': {'casillas': 'propio', 'claro': '#ffeecc', 'oscuro': '#336699', 'piezas': '../x'}}})['juego']['estilo']
         self.assertEqual((est['casillas'], est['oscuro'], est['piezas']), ('propio', '#336699', 'clasicas'))
         act = limpiar({'actividad': {'dias': {'2026-12-13': {'t': '15', 'l': 2, 'x': 9, 'a': -1}, 'malo': {'t': 1}, '2026-12-12': 'x'},
