@@ -1,5 +1,6 @@
 /* Entrenador de ajedrez de mcolegio. Las reglas las pone chess.js; el tablero y las piezas son propios. */
 import { Chess } from './chess.js';
+import { Sonidos } from './sonidos.js';
 import { Motor, CLASES, clasificar, precision, textoEval, cpBlancas, ganar, nivelMotor, analizarLinea } from './analisis.js';
 
 const $ = (s, r) => (r || document).querySelector(s);
@@ -37,7 +38,7 @@ const COLORES = {verde: ['Verde', '#eef2e3', '#7a9a6b'], caoba: ['Caoba (con vet
     morado: ['Morado', '#efe6f7', '#9a7bb8'], coral: ['Coral', '#fbe7dc', '#d98a6c'], noche: ['Noche', '#9aa5b1', '#3f4b5a']};
 function estiloTablero() {
     const p = JSON.parse($('#aj-progreso-datos').textContent || '{}');
-    return Object.assign({casillas: 'verde', piezas: 'clasicas', coords: true, destinos: true}, (p.juego || {}).estilo || {});
+    return Object.assign({casillas: 'verde', piezas: 'clasicas', coords: true, destinos: true, sonido: true, sonido_jaque: true, sonido_entreno: true, sonido_juego: 'madera', volumen: 70, silencio: false}, (p.juego || {}).estilo || {});
 }
 let estilo = estiloTablero();
 function htmlPieza(tipo, color) {
@@ -52,6 +53,7 @@ function aplicarColores() {
     r.classList.toggle('tablero-caoba', estilo.casillas === 'caoba');
 }
 aplicarColores();
+Sonidos.configurar(estilo);
 
 // --- Tablero ------------------------------------------------------------------------------------------------------
 class Tablero {
@@ -139,8 +141,8 @@ class Tablero {
         this.alMover({from: m.from, to: m.to, promotion: m.promotion});
         return true;
     }
-    jugar(m) { const r = this.ch.move(m); this.ultima = {from: r.from, to: r.to}; this.pintar(); return r; }
-    error() { this.nodo.classList.remove('error'); void this.nodo.offsetWidth; this.nodo.classList.add('error'); }
+    jugar(m) { const r = this.ch.move(m); this.ultima = {from: r.from, to: r.to}; this.pintar(); Sonidos.jugada(r, this.ch); return r; }
+    error() { Sonidos.tocar('error'); this.nodo.classList.remove('error'); void this.nodo.offsetWidth; this.nodo.classList.add('error'); }
 }
 
 const tablero = new Tablero($('#aj-tablero'));
@@ -150,7 +152,10 @@ function mostrarTablero() {
     const r = $('#aj-tablero').getBoundingClientRect();
     if (r.top < 70 || r.bottom > innerHeight) scrollTo({top: Math.max(0, scrollY + r.top - 80), behavior: 'smooth'});
 }
-const mensaje = (t, tipo) => { const m = $('#aj-mensaje'); m.textContent = t || ''; m.className = 'aj-mensaje' + (tipo ? ' ' + tipo : ''); };
+const mensaje = (t, tipo) => {
+    // Sonido del entrenamiento: «bien», «resuelto» y «error» (un poco después del golpe de la pieza).
+    if (t && (tipo === 'bien' || tipo === 'mal')) { const s = tipo === 'mal' ? 'error' : /Resuelto|Perfecto|Ganó/.test(t) ? 'logro' : 'bien'; setTimeout(() => Sonidos.tocar(s), 110); }
+    const m = $('#aj-mensaje'); m.textContent = t || ''; m.className = 'aj-mensaje' + (tipo ? ' ' + tipo : ''); };
 const controles = html => { $('#aj-controles').innerHTML = html || ''; };
 const despues = (ms, fn) => { const id = setTimeout(fn, ms); temporizadores.push(id); };
 let temporizadores = [];
@@ -1422,7 +1427,7 @@ function entrarAnalisis() {
             $('#aj-an-partida').value = '';
         }
         an.sans.push(r.san); an.ucis.push(r.from + r.to + (r.promotion || '')); an.fens.push(ch.fen()); an.idx++;
-        pintarAn();
+        pintarAn(); Sonidos.jugada(r, ch);
         if ($('#aj-an-vivo').checked) {
             const g = gen, k = an.idx;
             if (!(motor && motor.listo)) estadoAn('<i class="fas fa-spinner fa-spin me-1"></i>Cargando la computadora (solo la primera vez)…');
@@ -1766,6 +1771,7 @@ function aplicar(mov) {
     const p = partida, c = p.ch.turn();
     pararReloj();
     const r = p.ch.move(mov);
+    Sonidos.jugada(r, p.ch);
     p.sans.push(r.san); p.ucis.push(r.from + r.to + (r.promotion || '')); p.fens.push(p.ch.fen());
     ajustarRelojTras(c);
     p.marcas = [];
@@ -1803,6 +1809,7 @@ async function jugadaMia(mov) {
             const despues = await motorAn().analizar(p.ch.fen(), OPC_AVISO);
             if (partida !== p || p.fin) return;
             const c = antes && despues ? clasificar(antes.cp, -despues.cp, r.from + r.to + (r.promotion || '') === antes.mejor, new Chess(fenAntes).moves().length) : null;
+            if (c && ['imprecision', 'error', 'grave'].includes(c.clase)) Sonidos.tocar(c.clase);
             if (c && (c.clase === 'grave' || c.clase === 'error')) {
                 const resp = movDe(p.ch.fen(), despues.mejor);
                 const k = CLASES[c.clase];
@@ -1854,6 +1861,7 @@ function terminar(resultado, motivo) {
     if (p.fin) return;
     pararReloj(); p.fin = true; p.pensando = false; p.revisando = false;
     clearInterval(tReloj);
+    setTimeout(() => Sonidos.tocar({gane: 'logro', perdi: 'derrota', tablas: 'tablas'}[resultado]), p.ch.isCheckmate() ? 1100 : 150);
     $('#aj-jg-aviso').innerHTML = '';
     progreso.juego.historial.push([HOY, p.nivel, resultado]); anotar('j');
     const eloAntes = progreso.juego.elo;
@@ -2108,6 +2116,7 @@ function terminarTac(acierto, jugo) {
     anotar('t'); anotarDia(); guardar(); cabezaTactica();
     const temas = tac.temas.filter(x => TEMAS_ES[x] && !TEMAS_GENERALES.has(x)).map(x => TEMAS_ES[x]);
     const dtxt = puntua ? ` <span class="${delta >= 0 ? 'text-success' : 'text-danger'} fw-bold">${delta >= 0 ? '+' : ''}${delta}</span>` : ' <span class="text-muted small">(sin puntaje)</span>';
+    setTimeout(() => Sonidos.tocar(acierto ? 'logro' : 'error'), 120);
     txt = acierto ? `<div class="fw-bold text-success"><i class="fas fa-circle-check me-1"></i>¡Resuelto!${dtxt}</div>`
         : `<div class="fw-bold text-danger"><i class="fas fa-circle-xmark me-1"></i>${jugo ? esc(jugo) + ' no es la jugada.' : 'No resuelto.'}${dtxt}</div><div class="small">Quedó en «Repasar fallados». Mire la solución para aprender el truco.</div>`;
     $('#aj-tac-info').innerHTML = txt + `<div class="small text-muted mt-1">Dificultad ${tac.dif}${temas.length ? ' · ' + temas.join(', ') : ''} · <a href="https://lichess.org/training/${encodeURIComponent(tac.id)}" target="_blank" rel="noopener noreferrer">ver en Lichess</a></div>`;
@@ -2229,11 +2238,23 @@ function pintarEstilo() {
         <label><input type="checkbox" class="form-check-input me-1" data-est="coords" ${estilo.coords ? 'checked' : ''}>Mostrar letras y números</label>
         <label><input type="checkbox" class="form-check-input me-1" data-est="destinos" ${estilo.destinos ? 'checked' : ''}>Marcar a dónde puede ir la pieza</label>
       </div>
+      <div class="small fw-semibold mt-2"><i class="fas fa-volume-high me-1"></i>Sonidos</div>
+      <div class="d-flex flex-wrap gap-3 small aj-est-sonidos">
+        <label><input type="checkbox" class="form-check-input me-1" data-est="sonido" ${estilo.sonido ? 'checked' : ''}>Al mover y capturar</label>
+        <label><input type="checkbox" class="form-check-input me-1" data-est="sonido_jaque" ${estilo.sonido_jaque ? 'checked' : ''}>Jaque y jaque mate</label>
+        <label><input type="checkbox" class="form-check-input me-1" data-est="sonido_entreno" ${estilo.sonido_entreno ? 'checked' : ''}>Entrenamiento (bien, imprecisión, error, resuelto)</label>
+      </div>
+      <div class="d-flex flex-wrap align-items-center gap-2 mt-1 small">
+        <span>Tipo:</span>${[['madera', 'Madera'], ['suave', 'Suave'], ['electronico', 'Electrónico']].map(([k, n]) => `<button type="button" class="aj-est-op py-1 ${estilo.sonido_juego === k ? 'activo' : ''}" data-sonido-juego="${k}">${n}</button>`).join('')}
+        <label class="d-flex align-items-center gap-1 ms-2">Volumen <input type="range" min="0" max="100" step="5" value="${estilo.volumen}" data-est-volumen style="width:110px"></label>
+      </div>
+      <div class="d-flex flex-wrap gap-1 mt-1">${[['mover', 'Mover'], ['captura', 'Captura'], ['jaque', 'Jaque'], ['mate', 'Mate'], ['bien', 'Bien'], ['imprecision', 'Imprecisión'], ['error', 'Error'], ['logro', 'Resuelto']].map(([k, n]) => `<button type="button" class="btn btn-sm btn-outline-secondary py-0" data-probar="${k}"><i class="fas fa-play me-1"></i>${n}</button>`).join('')}</div>
       <div class="aj-creditos">Piezas Staunton (Mérida): Armando Hernández Marroquín, licencia GPL. Chessnut: Alexis Luengas, licencia Apache 2.0. Ambas vía Lichess.</div>`;
 }
 function guardarEstilo() {
     progreso.juego = progreso.juego || {};
     progreso.juego.estilo = Object.assign({}, estilo);
+    Sonidos.configurar(estilo); pintarBotonSonido();
     aplicarColores(); tablero.pintar(); pintarEstilo(); guardar();
 }
 // El tablero queda fijo debajo de la barra superior del sitio: se mide su altura real (cambia según la cuenta y la pantalla).
@@ -2268,7 +2289,21 @@ $('#aj-estilo-btn').addEventListener('click', () => {
     $('#aj-estilo-btn').setAttribute('aria-expanded', String(abrir));
     if (abrir) p.scrollIntoView({block: 'nearest', behavior: 'smooth'});
 });
+// Botón rápido para silenciar todo (al lado de «Tablero y piezas»).
+$('#aj-estilo-btn').insertAdjacentHTML('afterend', '<button class="btn btn-sm btn-outline-secondary" id="aj-sonido-btn" type="button"></button>');
+function pintarBotonSonido() {
+    const b = $('#aj-sonido-btn'); if (!b) return;
+    b.innerHTML = `<i class="fas ${estilo.silencio ? 'fa-volume-xmark' : 'fa-volume-high'}"></i>`;
+    b.title = estilo.silencio ? 'Sonidos apagados: toque para activarlos' : 'Sonidos activos: toque para silenciar';
+    b.setAttribute('aria-label', b.title); b.classList.toggle('apagado', !!estilo.silencio);
+}
+pintarBotonSonido();
+$('#aj-sonido-btn').addEventListener('click', () => { estilo.silencio = !estilo.silencio; guardarEstilo(); if (!estilo.silencio) Sonidos.tocar('mover'); });
 $('#aj-estilo').addEventListener('click', e => {
+    const pr = e.target.closest('[data-probar]');
+    if (pr) return Sonidos.tocar(pr.dataset.probar, {forzar: true});
+    const sj = e.target.closest('[data-sonido-juego]');
+    if (sj) { estilo.sonido_juego = sj.dataset.sonidoJuego; guardarEstilo(); return Sonidos.tocar('captura', {forzar: true}); }
     const b = e.target.closest('[data-casillas],[data-piezas],[data-est="cerrar"]');
     if (!b) return;
     if (b.dataset.est === 'cerrar') { $('#aj-estilo').classList.add('d-none'); $('#aj-estilo-btn').setAttribute('aria-expanded', 'false'); return; }
@@ -2285,6 +2320,7 @@ $('#aj-estilo').addEventListener('input', e => {
 });
 $('#aj-estilo').addEventListener('change', e => {
     if (e.target.closest('[data-propio]')) return guardarEstilo();
+    if (e.target.matches('[data-est-volumen]')) { estilo.volumen = +e.target.value; guardarEstilo(); return Sonidos.tocar('mover', {forzar: true}); }
     const c = e.target.closest('[data-est]');
     if (c) { estilo[c.dataset.est] = c.checked; guardarEstilo(); }
 });

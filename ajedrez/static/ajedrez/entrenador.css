@@ -87,7 +87,7 @@ button.aj-act:hover{border-color:var(--etapa,#1d4ed8);background:#fff}
 .aj-act.tarea > i{color:#b45309}
 .aj-act.tarea.respondida{background:#f0fdf4;border-color:#bbf7d0}.aj-act.tarea.respondida > i{color:#15803d}
 .aj-resp{margin-top:6px}.aj-resp-hecha{margin-top:6px;background:#fff;border:1px solid #dcfce7;border-radius:8px;padding:6px 8px;font-size:.85rem;white-space:pre-wrap}
-.aj-resp-abrir{padding:.1rem .5rem;font-size:.78rem}.aj-pestana-estilo{color:#6d28d9}.aj-pestana-subir{color:#047857;font-weight:600}
+.aj-resp-abrir{padding:.1rem .5rem;font-size:.78rem}.aj-pestana-estilo{color:#6d28d9}.aj-pestana-subir{color:#047857;font-weight:600}#aj-sonido-btn.apagado{color:#b91c1c;border-color:#fca5a5}.aj-est-sonidos label{cursor:pointer}
 .aj-lecturas{display:grid;gap:4px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;font-size:.88rem}
 @media (prefers-reduced-motion:reduce){.aj-pieza{transition:none}.aj-tablero.error{animation:none}.aj-casilla.pista::before{animation:none}}
 

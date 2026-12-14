@@ -212,7 +212,13 @@ def _estilo(v):
     v = v if isinstance(v, dict) else {}
     e = {'casillas': v.get('casillas') if v.get('casillas') in COLORES_TABLERO else 'verde',
          'piezas': v.get('piezas') if v.get('piezas') in ESTILOS_PIEZAS + ('clasicas',) else 'clasicas',
-         'coords': v.get('coords') is not False, 'destinos': v.get('destinos') is not False}
+         'coords': v.get('coords') is not False, 'destinos': v.get('destinos') is not False,
+         # Sonidos: al mover, jaque y mate, avisos del entrenamiento; tipo de sonido, volumen y silencio total
+         'sonido': v.get('sonido') is not False, 'sonido_jaque': v.get('sonido_jaque') is not False,
+         'sonido_entreno': v.get('sonido_entreno') is not False,
+         'sonido_juego': v.get('sonido_juego') if v.get('sonido_juego') in ('madera', 'suave', 'electronico') else 'madera',
+         'volumen': _entero(v.get('volumen'), 0, 100) if v.get('volumen') not in (None, '') else 70,
+         'silencio': v.get('silencio') is True}
     if e['casillas'] == 'propio':
         if _HEX.match(str(v.get('claro') or '')) and _HEX.match(str(v.get('oscuro') or '')):
             e['claro'], e['oscuro'] = v['claro'], v['oscuro']

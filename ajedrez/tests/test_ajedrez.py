@@ -93,7 +93,11 @@ class Limpiar(SimpleTestCase):
         self.assertEqual((j['elo'], j['partidas_elo'], j['adaptar']), (3200, 0, True))
         self.assertFalse(limpiar({'juego': {'adaptar': 'si'}})['juego']['adaptar'])
         est = limpiar({'juego': {'estilo': {'casillas': 'propio', 'claro': '#ffeecc', 'oscuro': 'red', 'piezas': 'animales', 'coords': False}}})['juego']['estilo']
-        self.assertEqual(est, {'casillas': 'verde', 'piezas': 'animales', 'coords': False, 'destinos': True})
+        self.assertEqual(est, {'casillas': 'verde', 'piezas': 'animales', 'coords': False, 'destinos': True, 'sonido': True,
+                               'sonido_jaque': True, 'sonido_entreno': True, 'sonido_juego': 'madera', 'volumen': 70, 'silencio': False})
+        son = limpiar({'juego': {'estilo': {'sonido': False, 'sonido_juego': 'electronico', 'volumen': '250', 'silencio': 'si'}}})['juego']['estilo']
+        self.assertEqual((son['sonido'], son['sonido_juego'], son['volumen'], son['silencio']), (False, 'electronico', 100, False))
+        self.assertEqual(limpiar({'juego': {'estilo': {'sonido_juego': '<x>', 'silencio': True}}})['juego']['estilo']['sonido_juego'], 'madera')
         est2 = limpiar({'juego': {'estilo': {'casillas': 'caoba', 'piezas': 'merida'}}})['juego']['estilo']
         self.assertEqual((est2['casillas'], est2['piezas']), ('caoba', 'merida'))
         self.assertEqual(limpiar({'juego': {'estilo': {'piezas': 'chessnut'}}})['juego']['estilo']['piezas'], 'chessnut')
