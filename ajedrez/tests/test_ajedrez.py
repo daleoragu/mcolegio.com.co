@@ -120,6 +120,8 @@ class Limpiar(SimpleTestCase):
         p = limpiar({'propios': [dict(base, relojes=['a', None], clases='mbgoooo')]})['propios'][0]
         self.assertNotIn('relojes', p)
         self.assertEqual(p['clases'], 'mbg')
+        self.assertEqual(limpiar({'propios': [dict(base, motivos='tcmrx')]})['propios'][0]['motivos'], 'tcmrx')
+        self.assertNotIn('motivos', limpiar({'propios': [dict(base, motivos='t<z>')]})['propios'][0])
         j = limpiar({'juego': {'ayuda_libro': False, 'ayuda_eval': 'si', 'finales': {'dama': [3, 2, 9], '<x>': [1, 1, 1], 'torre': [1, 2]},
                                'ventaja': [5, '2', -1], 'adivina': [1, 2]}})['juego']
         self.assertFalse(j['ayuda_libro']); self.assertNotIn('ayuda_eval', j)

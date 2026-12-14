@@ -294,6 +294,17 @@ body.aj-sin-scroll{overflow:hidden}
 .aj-adv{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:.9rem}
 .aj-adv-marcador{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font-size:.95rem}
 .aj-adv-ultimo{margin-top:6px;padding:6px 10px;background:#fff;border-radius:8px}
-.aj.aj-adivinando #aj-an-jugadas,.aj.aj-adivinando #aj-an-explica,.aj.aj-adivinando #aj-an-barra,.aj.aj-adivinando #aj-an-resumen,
+.aj.aj-adivinando #aj-an-jugadas,.aj.aj-adivinando #aj-an-pos,.aj.aj-adivinando #aj-an-explica,.aj.aj-adivinando #aj-an-barra,.aj.aj-adivinando #aj-an-resumen,
 .aj.aj-adivinando .aj-ma-caja,.aj.aj-adivinando [data-c="an-mejor"],.aj.aj-adivinando [data-c="an-sig"],.aj.aj-adivinando [data-c="an-fin"],
 .aj.aj-adivinando [data-c="an-ant"],.aj.aj-adivinando [data-c="an-ini"],.aj.aj-adivinando [data-c="an-nueva"]{display:none!important}
+
+/* Balance de la posición y «por qué» de cada jugada */
+.aj-pos{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:6px 10px}
+.aj-pos summary{font-weight:600;cursor:pointer;margin-bottom:4px}
+.aj-pos-tabla{font-size:.8rem;margin:0}.aj-pos-tabla td,.aj-pos-tabla th{padding:2px 6px;vertical-align:middle}
+.aj-pos-tabla tr.v-w td:nth-child(2),.aj-pos-tabla tr.v-b td:nth-child(4){font-weight:700;color:#166534}
+.aj-pos-barra{height:8px;border-radius:4px;background:#334155;overflow:hidden;min-width:60px}
+.aj-pos-barra span{display:block;height:100%;background:#f1f5f9;border-right:1px solid #94a3b8}
+.aj-pos-barra.solo{background:#e2e8f0}.aj-pos-barra.solo span{background:#2563eb;border:0}
+.aj-pq{display:block;margin-top:4px;padding:4px 8px;border-radius:8px;background:#fff7ed;border-left:3px solid #f97316}
+.aj-pq.bien{background:#f0fdf4;border-left-color:#16a34a}

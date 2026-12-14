@@ -18,6 +18,7 @@ MAX_CAJA = 5
 MAX_PROPIOS = 1500
 MAX_CUERPO = 6_000_000
 _CLASES = re.compile(r'^[mueboig.-]{0,400}$')
+_MOTIVOS = re.compile(r'^[tmcsdreax]{0,400}$')
 ORIGENES = ('', 'archivo', 'mcolegio', 'chesscom', 'lichess', 'imagen')
 _URL_PARTIDA = re.compile(r'^https://(www\.chess\.com|lichess\.org)/[A-Za-z0-9/_\-?=.#]{1,120}$')
 _USUARIO = re.compile(r'^[A-Za-z0-9_\-]{2,30}$')
@@ -74,6 +75,8 @@ def _propio(v):
             p['inc'] = _entero(v.get('inc'), 0, 600)
     if tipo == 'partida' and isinstance(v.get('clases'), str) and _CLASES.match(v['clases']):
         p['clases'] = v['clases'][:len(jugadas)]      # una letra por jugada: cómo la calificó la computadora
+    if tipo == 'partida' and isinstance(v.get('motivos'), str) and _MOTIVOS.match(v['motivos']):
+        p['motivos'] = v['motivos']                  # de dónde vino cada error: táctica, centro, movilidad, rey…
     if tipo == 'partida' and v.get('grupo'):          # rama de un repertorio con variantes
         p['grupo'] = _texto(v.get('grupo'), 60)
         p['rama'] = _texto(v.get('rama'), 80)

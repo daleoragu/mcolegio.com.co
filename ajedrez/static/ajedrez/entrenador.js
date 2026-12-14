@@ -3,6 +3,7 @@ import { Chess } from './chess.js';
 import { Sonidos } from './sonidos.js';
 import { Voz, ENTRENADORES, vocesEspanol, jugadaEnPalabras } from './voz.js';
 import { Maestros } from './maestros.js';
+import { balance, porQue, queGana, origenVentaja, MOTIVOS } from './posicion.js';
 import { Motor, CLASES, clasificar, precision, textoEval, cpBlancas, ganar, nivelMotor, analizarLinea } from './analisis.js';
 
 const $ = (s, r) => (r || document).querySelector(s);
@@ -749,6 +750,32 @@ function aperturasPropias() {
     return Object.values(g).sort((a, b) => b.n - a.n).slice(0, 8);
 }
 // Sus errores y el reloj: con las partidas que traen el tiempo de cada jugada (Chess.com, Lichess) y ya analizadas.
+// De dónde vienen sus errores: táctica o posición (centro, movilidad, rey, peones, desarrollo, actividad, espacio).
+const CONSEJO_MOTIVO = {
+    t: 'Antes de cada jugada revise: ¿qué piezas mías quedan atacadas y sin defensa? ¿Qué jaques y capturas tiene el rival? Haga táctica todos los días.',
+    m: 'Sus piezas se quedan encerradas. Busque casillas donde tengan más jugadas: caballos al centro, alfiles en diagonales abiertas, torres en columnas abiertas.',
+    c: 'Pierde el centro con frecuencia. En la apertura ponga peones en e4/d4 (o e5/d5) y apúntele con sus piezas; no los cambie sin motivo.',
+    s: 'El rival le gana espacio. Avance sus peones centrales cuando pueda y no deje que lo encierren.',
+    d: 'Se atrasa en el desarrollo. Saque caballos y alfiles, enroque pronto y no mueva la misma pieza dos veces en la apertura.',
+    r: 'Debilita a su rey. No mueva los peones de delante del enroque sin necesidad y cuide las columnas abiertas cerca de su rey.',
+    e: 'Su estructura de peones sufre: evite peones doblados y aislados, y frene a tiempo los peones pasados del rival.',
+    a: 'Sus piezas quedan pasivas. Ponga las torres en columnas abiertas, busque puestos fuertes para los caballos y conserve la pareja de alfiles.',
+    x: 'Son errores de cálculo difíciles de ver: practique ejercicios de 2 y 3 jugadas y visualice la posición antes de mover.',
+};
+function motivosHtml() {
+    const ps = progreso.propios.filter(p => p.tipo === 'partida' && typeof p.motivos === 'string');
+    const total = {};
+    ps.forEach(p => [...p.motivos].forEach(l => { total[l] = (total[l] || 0) + 1; }));
+    const n = Object.values(total).reduce((s, v) => s + v, 0);
+    const pend = progreso.propios.filter(p => p.tipo === 'partida' && p.precision !== undefined && p.motivos === undefined).length;
+    if (!n) return pend ? `<div class="col-12"><div class="aj-caja-prog"><h3 class="h6 fw-bold mb-1"><i class="fas fa-chess-board me-1"></i>De dónde vienen sus errores</h3><div class="small text-muted">Toque «Analizar mis partidas y sacar mis errores» (en «Subir partidas») para saber si sus errores son de táctica o de posición: centro, movilidad, rey, peones, desarrollo…</div></div></div>` : '';
+    const orden = Object.entries(total).sort((a, b) => b[1] - a[1]);
+    const filas = orden.map(([l, v]) => `<tr><td>${esc(MOTIVOS[l] || l)}</td><td class="text-end">${v}</td><td style="width:45%"><div class="aj-pos-barra solo"><span style="width:${Math.round(100 * v / orden[0][1])}%"></span></div></td><td class="text-end"><b>${Math.round(100 * v / n)}%</b></td></tr>`).join('');
+    const top = orden.filter(([l]) => l !== 'x').slice(0, 2);
+    return `<div class="col-12"><div class="aj-caja-prog"><h3 class="h6 fw-bold mb-0"><i class="fas fa-chess-board me-1"></i>De dónde vienen sus errores</h3><div class="small text-muted mb-2">${n} imprecisiones y errores en ${ps.length} partidas, según qué empeoró en la posición frente a la mejor jugada.${pend ? ` Faltan ${pend} partidas por revisar (toque «Analizar mis partidas»).` : ''}</div>
+        <div class="table-responsive"><table class="table table-sm small mb-2"><thead><tr><th>Motivo</th><th class="text-end">Veces</th><th></th><th class="text-end">%</th></tr></thead><tbody>${filas}</tbody></table></div>
+        ${top.map(([l]) => `<div class="small mb-1"><i class="far fa-lightbulb text-warning me-1"></i><b>${esc(MOTIVOS[l])}:</b> ${CONSEJO_MOTIVO[l]}</div>`).join('')}</div></div>`;
+}
 function relojHtml() {
     const cats = {rapida: [0, 0], normal: [0, 0], larga: [0, 0], apuro: [0, 0]};
     let partidas = 0;
@@ -905,6 +932,7 @@ function panelProgreso() {
         <div class="table-responsive"><table class="table table-sm align-middle small mb-0"><thead><tr><th>Apertura</th><th class="text-end">Partidas</th><th>Resultados</th><th class="text-end">Precisión</th></tr></thead><tbody>
         ${aps.map(x => `<tr><td>${esc(x.k)}</td><td class="text-end">${x.n}</td><td><div class="aj-res-barra" title="${x.g} ganadas, ${x.t} tablas, ${x.p} perdidas">${x.g ? `<span class="g" style="flex:${x.g}">${x.g}</span>` : ''}${x.t ? `<span class="t" style="flex:${x.t}">${x.t}</span>` : ''}${x.p ? `<span class="p" style="flex:${x.p}">${x.p}</span>` : ''}</div></td><td class="text-end">${x.prec.length ? Math.round(x.prec.reduce((s, v) => s + v, 0) / x.prec.length) + ' %' : '—'}</td></tr>`).join('')}
         </tbody></table></div></div></div>` : ''}
+      ${motivosHtml()}
       ${relojHtml()}
       ${aps.length && Maestros.hay() ? '<div class="col-12"><div class="aj-caja-prog" id="aj-prog-maestros"><i class="fas fa-spinner fa-spin me-1"></i>Comparando sus aperturas con las de los maestros…</div></div>' : ''}
 
@@ -1475,6 +1503,7 @@ function explicar(j) {
     else if (c.clase === 'mejor') p.push('Es la misma jugada que escoge la computadora.' + (e0.mate > 0 ? ` Va hacia el mate en ${e0.mate}.` : ''));
     else if (c.clase === 'unica') p.push('Era la única jugada posible.');
     else if (c.clase === 'excelente' || c.clase === 'buena') p.push(`Muy cerca de lo mejor. La computadora prefería <b>${esc(mejor.san)}</b> (${describir(mejor)}).`);
+    if (!fin.isGameOver() && ['mejor', 'excelente', 'buena'].includes(c.clase)) { const g = queGana(an.fens[j], an.ucis[j]); if (g) p.push(`<span class="aj-pq bien"><i class="fas fa-arrow-trend-up me-1"></i>Con esta jugada gana ${g}.</span>`); }
     else {
         if (e0.mate > 0) p.push(`Había <b>mate en ${e0.mate}</b> empezando con <b>${esc(mejor.san)}</b> (${describir(mejor)}).`);
         else p.push(`Era mejor <b>${esc(mejor.san)}</b> (${describir(mejor)}).`);
@@ -1484,11 +1513,34 @@ function explicar(j) {
             else if (resp.captured) p.push(`Ahora el rival puede jugar <b>${esc(resp.san)}</b> y ganar un peón.`);
             else p.push(`La respuesta fuerte del rival es <b>${esc(resp.san)}</b>.`);
         }
+        const pq = porQue(an.fens[j], an.ucis[j], e0.mejor, {tactico: !!(e1.mate > 0 || (resp && resp.captured && resp.captured !== 'p'))});
+        if (pq.frases.length) p.push(`<span class="aj-pq"><b><i class="fas fa-chess-board me-1"></i>En la posición:</b> ${pq.frases.join(' ')}</span>`);
     }
     if (!fin.isGameOver() && c.clase !== 'mejor' && c.clase !== 'unica') p.push(`<span class="text-muted">Evaluación: de ${antes} a ${despues}.</span>`);
     if (!fin.isGameOver() && mejor && c.clase !== 'mejor' && c.clase !== 'unica' && e0.pv.length) p.push(`<span class="small text-muted">Mejor continuación: ${esc(lineaSan(an.fens[j], e0.pv, 5))}</span>`);
     return t + `<div>${p.join(' ')}</div>`;
 }
+
+// Balance de la posición: no solo material; también jugadas disponibles, centro, espacio, rey, peones y actividad.
+function balanceHtml(fen, e) {
+    const {filas} = balance(fen);
+    let cab = '';
+    if (e && !new Chess(fen).isGameOver()) {
+        const cpW = cpBlancas(e, turnoB(fen));
+        if (Math.abs(cpW) >= 80) {
+            const quien = cpW > 0 ? 'w' : 'b', o = origenVentaja(fen, quien);
+            cab = `<div class="mb-1">Ventaja de las <b>${quien === 'w' ? 'blancas' : 'negras'}</b> (${textoEval(e, turnoB(fen))})${o ? `: ${o}` : ''}.</div>`;
+        } else cab = '<div class="mb-1 text-muted">La posición está pareja según la computadora.</div>';
+    }
+    const filasHtml = filas.map(f => `<tr class="${f.ventaja ? 'v-' + f.ventaja : ''}"><td>${f.nombre}</td><td class="text-end">${esc(f.w)}</td>
+        <td><div class="aj-pos-barra" title="${f.ventaja ? 'Mejor las ' + (f.ventaja === 'w' ? 'blancas' : 'negras') : 'Parejos'}"><span style="width:${f.pct}%"></span></div></td><td>${esc(f.b)}</td></tr>`).join('');
+    return `<details class="aj-pos" ${posAbierto ? 'open' : ''}><summary><i class="fas fa-scale-balanced me-1"></i>Balance de la posición</summary>${cab}
+        <table class="table table-sm aj-pos-tabla mb-1"><thead><tr><th></th><th class="text-end">Blancas</th><th></th><th>Negras</th></tr></thead><tbody>${filasHtml}</tbody></table>
+        <div class="text-muted">Jugadas disponibles: cuántas jugadas legales tiene cada bando. Centro: control y peones en d4, e4, d5, e5 (y alrededor). Espacio: casillas que controla en el campo rival.</div></details>`;
+}
+var posAbierto = true;
+try { posAbierto = localStorage.getItem('aj-pos') !== '0'; } catch (_) {}
+document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('aj-pos')) { posAbierto = e.target.open; try { localStorage.setItem('aj-pos', posAbierto ? '1' : '0'); } catch (_) {} } }, true);
 
 function resumenAn() {
     const n = an.sans.length;
@@ -1525,6 +1577,7 @@ function pintarAn(moverTablero = true) {
     $('#aj-an-resumen').innerHTML = resumenAn();
     // La voz explica cada jugada una sola vez, cuando ya está revisada.
     if (j >= 0 && an.clases[j] && Voz.ajustes.activa) { const clave = an.fens[j + 1] + an.clases[j].clase; if (clave !== anDicho) { anDicho = clave; Voz.decir(jugadaEnPalabras(an.sans[j]) + '. ' + explicar(j)); } }
+    $('#aj-an-pos').innerHTML = balanceHtml(an.fens[an.idx], e);
     $('#aj-an-explica').innerHTML = j >= 0 ? explicar(j) : `<div class="text-muted">${an.sans.length ? 'Posición inicial. Avance con → o toque una jugada.' : 'Mueva las piezas de los dos bandos en el tablero; cada jugada queda revisada aquí.'}</div>`;
     $('#aj-an-jugadas').innerHTML = an.sans.map((s, k) => {
         const f = an.fens[k].split(' '), cl = an.clases[k];
@@ -1956,6 +2009,14 @@ function registrarAnalisis(p, res) {
     anotar('a');
     p.errores = ['imprecision', 'error', 'grave'].map(k => mias.filter(x => x.c.clase === k).length);
     p.clases = res.clases.map(c => c ? LETRA_CLASE[c.clase] || '.' : '.').join('');
+    // De dónde vienen sus errores (táctica, centro, movilidad, rey…): una letra por cada imprecisión o error suyo.
+    const porques = {};
+    p.motivos = mias.filter(x => ['imprecision', 'error', 'grave'].includes(x.c.clase) && res.evals[x.j].mejor).map(({j}) => {
+        const e1 = res.evals[j + 1], resp = movDe(res.fens[j + 1], e1.mejor);
+        const pq = porQue(res.fens[j], res.ucis[j], res.evals[j].mejor, {tactico: !!(e1.mate > 0 || (resp && resp.captured && resp.captured !== 'p'))});
+        porques[j] = pq;
+        return pq.letra;
+    }).join('').slice(0, 400);
     let nuevos = 0;
     for (const {c, j} of mias) {
         if (c.clase !== 'error' && c.clase !== 'grave') continue;
@@ -1970,7 +2031,7 @@ function registrarAnalisis(p, res) {
         const f = fen.split(' ');
         progreso.propios.push({id: idNuevo(), tipo: 'ejercicio', tema: 'errores', de: p.id, fen, sol, mate: e0.mate > 0,
             titulo: `${f[5]}.${f[1] === 'b' ? '..' : ''} ${p.rival ? 'vs ' + p.rival : p.titulo}`.slice(0, 80),
-            nota: `En la partida jugó ${res.sans[j]} (${CLASES[c.clase].nombre.toLowerCase()})${resp ? ' y el rival tenía ' + resp.san : ''}.`.slice(0, 300),
+            nota: `En la partida jugó ${res.sans[j]} (${CLASES[c.clase].nombre.toLowerCase()})${resp ? ' y el rival tenía ' + resp.san : ''}.${porques[j] && porques[j].frases.length ? ' ' + porques[j].frases[0] : ''}`.slice(0, 300),
             lado: f[1], jugadas: [], fecha: p.fecha || HOY});
         nuevos++;
     }
@@ -1985,7 +2046,7 @@ var lote = null;
 $('#aj-lote').addEventListener('click', async () => {
     const b = $('#aj-lote'), est = $('#aj-lote-estado');
     if (lote) { lote.sigue = false; return; }
-    const pendientes = progreso.propios.filter(p => p.tipo === 'partida' && JUGADAS_ORIGEN.includes(p.origen) && (p.precision === undefined || (p.relojes && !p.clases)) && p.jugadas.length >= 4);
+    const pendientes = progreso.propios.filter(p => p.tipo === 'partida' && JUGADAS_ORIGEN.includes(p.origen) && (p.precision === undefined || (p.relojes && !p.clases) || p.motivos === undefined) && p.jugadas.length >= 4);
     if (!pendientes.length) { est.innerHTML = 'Todas sus partidas jugadas ya están analizadas. Traiga más de Chess.com o juegue contra la computadora.'; return; }
     lote = {sigue: true};
     b.innerHTML = '<i class="fas fa-stop me-1"></i>Detener';
@@ -2282,7 +2343,7 @@ async function revisarOportunidad(p) {
     if (partida !== p || p.fin || p.ch.fen() !== fen || !a) return;
     if (ayuda('eval')) {
         const ev = textoEval(a, blancas), v = a.mate ? (a.mate > 0 ? 9 : -9) : a.cp / 100;
-        notaCoach('eval', `<i class="fas fa-scale-balanced me-1"></i>Evaluación: <b>${ev}</b> · ${v >= 1.5 ? 'usted va ganando' : v >= 0.5 ? 'usted va un poco mejor' : v > -0.5 ? 'la posición está igual' : v > -1.5 ? 'la computadora va un poco mejor' : 'la computadora va ganando'}.`);
+        notaCoach('eval', `<i class="fas fa-scale-balanced me-1"></i>Evaluación: <b>${ev}</b> · ${v >= 1.5 ? 'usted va ganando' : v >= 0.5 ? 'usted va un poco mejor' : v > -0.5 ? 'la posición está igual' : v > -1.5 ? 'la computadora va un poco mejor' : 'la computadora va ganando'}.${Math.abs(v) >= 0.8 ? (o => o ? ' <span class="text-muted">' + o.charAt(0).toUpperCase() + o.slice(1) + '.</span>' : '')(origenVentaja(fen, v > 0 ? p.lado : (p.lado === 'w' ? 'b' : 'w'))) : ''}`);
     }
     if (!ayuda('chances')) return;
     const previa = p.fens.length >= 2 ? p.antes[p.fens[p.fens.length - 2]] : null;
