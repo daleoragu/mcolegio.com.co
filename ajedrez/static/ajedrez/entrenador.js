@@ -1,6 +1,7 @@
 /* Entrenador de ajedrez de mcolegio. Las reglas las pone chess.js; el tablero y las piezas son propios. */
 import { Chess } from './chess.js';
 import { Sonidos } from './sonidos.js';
+import { Voz, ENTRENADORES, vocesEspanol, jugadaEnPalabras } from './voz.js';
 import { Motor, CLASES, clasificar, precision, textoEval, cpBlancas, ganar, nivelMotor, analizarLinea } from './analisis.js';
 
 const $ = (s, r) => (r || document).querySelector(s);
@@ -38,7 +39,7 @@ const COLORES = {verde: ['Verde', '#eef2e3', '#7a9a6b'], caoba: ['Caoba (con vet
     morado: ['Morado', '#efe6f7', '#9a7bb8'], coral: ['Coral', '#fbe7dc', '#d98a6c'], noche: ['Noche', '#9aa5b1', '#3f4b5a']};
 function estiloTablero() {
     const p = JSON.parse($('#aj-progreso-datos').textContent || '{}');
-    return Object.assign({casillas: 'verde', piezas: 'clasicas', coords: true, destinos: true, sonido: true, sonido_jaque: true, sonido_entreno: true, sonido_juego: 'madera', volumen: 70, silencio: false}, (p.juego || {}).estilo || {});
+    return Object.assign({casillas: 'verde', piezas: 'clasicas', coords: true, destinos: true, sonido: true, sonido_jaque: true, sonido_entreno: true, sonido_juego: 'madera', volumen: 70, silencio: false, voz: false, entrenador: 'ana', voz_nombre: '', voz_vel: 100, voz_jugadas: false}, (p.juego || {}).estilo || {});
 }
 let estilo = estiloTablero();
 function htmlPieza(tipo, color) {
@@ -53,7 +54,7 @@ function aplicarColores() {
     r.classList.toggle('tablero-caoba', estilo.casillas === 'caoba');
 }
 aplicarColores();
-Sonidos.configurar(estilo);
+Sonidos.configurar(estilo); Voz.configurar(estilo);
 
 // --- Tablero ------------------------------------------------------------------------------------------------------
 class Tablero {
@@ -155,6 +156,10 @@ function mostrarTablero() {
 const mensaje = (t, tipo) => {
     // Sonido del entrenamiento: «bien», «resuelto» y «error» (un poco después del golpe de la pieza).
     if (t && (tipo === 'bien' || tipo === 'mal')) { const s = tipo === 'mal' ? 'error' : /Resuelto|Perfecto|Ganó/.test(t) ? 'logro' : 'bien'; setTimeout(() => Sonidos.tocar(s), 110); }
+    // El entrenador con voz lo dice (después de lo que estaba explicando).
+    if (t && (tipo === 'bien' || tipo === 'mal')) Voz.reaccion(tipo === 'mal' ? 'mal' : /Resuelto|Perfecto|Ganó/.test(t) ? 'logro' : 'bien', t);
+    else if (t && t !== mensaje.dicho) Voz.decir(t, {cola: true});
+    mensaje.dicho = t;
     const m = $('#aj-mensaje'); m.textContent = t || ''; m.className = 'aj-mensaje' + (tipo ? ' ' + tipo : ''); };
 const controles = html => { $('#aj-controles').innerHTML = html || ''; };
 const despues = (ms, fn) => { const id = setTimeout(fn, ms); temporizadores.push(id); };
@@ -268,6 +273,7 @@ function verEn(k) {
     const n = idx === 0 ? null : ap.jugadas[idx - 1];
     $('#aj-explicacion').innerHTML = n ? `<span class="jug">${numero(idx - 1)}.${esNegra(idx - 1) ? '..' : ''} ${esc(n[0])}</span> <span class="small text-muted">(${esNegra(idx - 1) ? 'negras' : 'blancas'})</span><div>${esc(n[1])}</div>`
         : '<div class="text-muted">Posición inicial. Avance con → o toque una jugada de la lista.</div>';
+    if (n) Voz.decir(jugadaEnPalabras(n[0]) + '. ' + (n[1] || ''), {espanol: true});
     listaJugadas(idx);
     mensaje(idx === ap.jugadas.length ? '¡Fin de la línea! Ahora pruebe en «Practicar».' : '', idx === ap.jugadas.length ? 'bien' : '');
     pintarRamas(); pintarEditar();
@@ -410,6 +416,7 @@ function intentoPractica(mov) {
         tablero.jugar(mov);
         idx++; practica.fallosAqui = 0;
         $('#aj-explicacion').innerHTML = `<span class="jug">${esc(r.san)}</span> <span class="text-success fw-bold">✓</span><div>${esc(esperada[1])}</div>`;
+        if (esperada[1]) Voz.decir(esperada[1], {espanol: true});
         mensaje('¡Bien!', 'bien');
         listaJugadas(idx, idx);
         turnoRival();
@@ -1386,6 +1393,7 @@ function resumenAn() {
     return `<table class="table table-sm aj-an-tabla mb-2"><thead><tr><th></th><th>Precisión</th><th title="Imprecisiones">?!</th><th title="Errores">?</th><th title="Errores graves">??</th></tr></thead><tbody>${fila('w', 'Blancas')}${fila('b', 'Negras')}</tbody></table>`;
 }
 
+var anDicho = '';
 function pintarAn(moverTablero = true) {
     const j = an.idx - 1;
     if (moverTablero) {
@@ -1403,6 +1411,8 @@ function pintarAn(moverTablero = true) {
     b.querySelector('.neg').style.width = (100 - w) + '%';
     b.querySelector('span').textContent = fin.isCheckmate() ? 'Jaque mate' : fin.isDraw() || fin.isStalemate() ? 'Tablas' : e ? textoEval(e, turnoB(an.fens[an.idx])) : (an.sans.length || $('#aj-an-vivo').checked ? '…' : '');
     $('#aj-an-resumen').innerHTML = resumenAn();
+    // La voz explica cada jugada una sola vez, cuando ya está revisada.
+    if (j >= 0 && an.clases[j] && Voz.ajustes.activa) { const clave = an.fens[j + 1] + an.clases[j].clase; if (clave !== anDicho) { anDicho = clave; Voz.decir(jugadaEnPalabras(an.sans[j]) + '. ' + explicar(j)); } }
     $('#aj-an-explica').innerHTML = j >= 0 ? explicar(j) : `<div class="text-muted">${an.sans.length ? 'Posición inicial. Avance con → o toque una jugada.' : 'Mueva las piezas de los dos bandos en el tablero; cada jugada queda revisada aquí.'}</div>`;
     $('#aj-an-jugadas').innerHTML = an.sans.map((s, k) => {
         const f = an.fens[k].split(' '), cl = an.clases[k];
@@ -1815,8 +1825,9 @@ async function jugadaMia(mov) {
                 const k = CLASES[c.clase];
                 $('#aj-jg-aviso').innerHTML = `<div class="aj-jg-alerta" style="border-color:${k.color}"><div class="fw-bold" style="color:${k.color}">${k.simbolo} ¡Cuidado! ${esc(r.san)} parece ${c.clase === 'grave' ? 'un error grave' : 'un error'}.</div>
                   <div class="small">${despues.mate > 0 ? `El rival tendría mate en ${despues.mate}.` : resp && resp.captured ? `El rival podría responder ${esc(resp.san)} y ganar su ${NOMBRE_PIEZA[resp.captured]}.` : 'El rival tendría una respuesta muy fuerte.'} ¿Quiere pensar otra jugada?</div>
-                  <div class="d-flex gap-2 mt-2"><button class="btn btn-sm btn-warning" data-aviso="otra"><i class="fas fa-rotate-left me-1"></i>Pensar otra jugada</button><button class="btn btn-sm btn-outline-secondary" data-aviso="seguir">Jugarla así</button></div></div>`;
+                  <div class="d-flex gap-2 mt-2 no-voz"><button class="btn btn-sm btn-warning" data-aviso="otra"><i class="fas fa-rotate-left me-1"></i>Pensar otra jugada</button><button class="btn btn-sm btn-outline-secondary" data-aviso="seguir">Jugarla así</button></div></div>`;
                 estadoJuego('');
+                Voz.decir($('#aj-jg-aviso').innerHTML);
                 return;                                                // espera la decisión
             }
         } catch (e) { /* si el analista falla, se sigue jugando */ }
@@ -1850,7 +1861,8 @@ async function turnoComputadora() {
     const espera = Math.max(0, 450 - (Date.now() - inicio));
     await new Promise(ok => setTimeout(ok, espera));
     if (partida !== p || p.fin || !mov) return;
-    aplicar(mov);
+    const rCompu = aplicar(mov);
+    Voz.jugada(rCompu.san);
     p.pensando = false;
     if (revisarFin()) { pintarJuego(); return; }
     estadoJuego('Su turno.' + (p.ch.inCheck() ? ' <b class="text-danger">¡Está en jaque!</b>' : ''));
@@ -1862,6 +1874,7 @@ function terminar(resultado, motivo) {
     pararReloj(); p.fin = true; p.pensando = false; p.revisando = false;
     clearInterval(tReloj);
     setTimeout(() => Sonidos.tocar({gane: 'logro', perdi: 'derrota', tablas: 'tablas'}[resultado]), p.ch.isCheckmate() ? 1100 : 150);
+    Voz.decir(motivo, {cola: true});
     $('#aj-jg-aviso').innerHTML = '';
     progreso.juego.historial.push([HOY, p.nivel, resultado]); anotar('j');
     const eloAntes = progreso.juego.elo;
@@ -2117,6 +2130,7 @@ function terminarTac(acierto, jugo) {
     const temas = tac.temas.filter(x => TEMAS_ES[x] && !TEMAS_GENERALES.has(x)).map(x => TEMAS_ES[x]);
     const dtxt = puntua ? ` <span class="${delta >= 0 ? 'text-success' : 'text-danger'} fw-bold">${delta >= 0 ? '+' : ''}${delta}</span>` : ' <span class="text-muted small">(sin puntaje)</span>';
     setTimeout(() => Sonidos.tocar(acierto ? 'logro' : 'error'), 120);
+    Voz.reaccion(acierto ? 'logro' : 'mal', acierto ? '' : 'Mire la solución para aprender el truco.');
     txt = acierto ? `<div class="fw-bold text-success"><i class="fas fa-circle-check me-1"></i>¡Resuelto!${dtxt}</div>`
         : `<div class="fw-bold text-danger"><i class="fas fa-circle-xmark me-1"></i>${jugo ? esc(jugo) + ' no es la jugada.' : 'No resuelto.'}${dtxt}</div><div class="small">Quedó en «Repasar fallados». Mire la solución para aprender el truco.</div>`;
     $('#aj-tac-info').innerHTML = txt + `<div class="small text-muted mt-1">Dificultad ${tac.dif}${temas.length ? ' · ' + temas.join(', ') : ''} · <a href="https://lichess.org/training/${encodeURIComponent(tac.id)}" target="_blank" rel="noopener noreferrer">ver en Lichess</a></div>`;
@@ -2249,12 +2263,23 @@ function pintarEstilo() {
         <label class="d-flex align-items-center gap-1 ms-2">Volumen <input type="range" min="0" max="100" step="5" value="${estilo.volumen}" data-est-volumen style="width:110px"></label>
       </div>
       <div class="d-flex flex-wrap gap-1 mt-1">${[['mover', 'Mover'], ['captura', 'Captura'], ['jaque', 'Jaque'], ['mate', 'Mate'], ['bien', 'Bien'], ['imprecision', 'Imprecisión'], ['error', 'Error'], ['logro', 'Resuelto']].map(([k, n]) => `<button type="button" class="btn btn-sm btn-outline-secondary py-0" data-probar="${k}"><i class="fas fa-play me-1"></i>${n}</button>`).join('')}</div>
+      <div class="small fw-semibold mt-3"><i class="fas fa-user-tie me-1"></i>Entrenador con voz</div>
+      ${Voz.disponible() ? `<label class="small"><input type="checkbox" class="form-check-input me-1" data-est="voz" ${estilo.voz ? 'checked' : ''}>Que el entrenador lea en voz alta las explicaciones y los avisos</label>
+      <div class="aj-est-opciones mt-1">${Object.entries(ENTRENADORES).map(([k, e]) => `<button type="button" class="aj-est-op aj-entrenador ${estilo.entrenador === k ? 'activo' : ''}" data-entrenador="${k}"><b>${e.nombre}</b><span>${e.desc}</span></button>`).join('')}</div>
+      <div class="d-flex flex-wrap align-items-center gap-2 mt-1 small">
+        <label class="d-flex align-items-center gap-1">Voz <select class="form-select form-select-sm py-0" data-voz-nombre style="max-width:260px"><option value="">Automática (la mejor en español)</option>${vocesEspanol().map(v => `<option value="${esc(v.name)}" ${estilo.voz_nombre === v.name ? 'selected' : ''}>${esc(v.name)} · ${esc(v.lang)}</option>`).join('')}</select></label>
+        <label class="d-flex align-items-center gap-1">Velocidad <input type="range" min="60" max="160" step="10" value="${estilo.voz_vel}" data-voz-vel style="width:100px"></label>
+        <label><input type="checkbox" class="form-check-input me-1" data-est="voz_jugadas" ${estilo.voz_jugadas ? 'checked' : ''}>Decir las jugadas de la computadora</label>
+        <button type="button" class="btn btn-sm btn-outline-primary py-0" data-voz-probar><i class="fas fa-play me-1"></i>Escuchar</button>
+      </div>
+      <div class="text-muted" style="font-size:.75rem">Usa las voces instaladas en este equipo o celular. ${vocesEspanol().length ? `Hay ${vocesEspanol().length} voces en español.` : 'Si la lista sale vacía, espere un momento o instale voces en español en la configuración del equipo.'} En Microsoft Edge salen voces «naturales» muy buenas.</div>`
+        : '<div class="small text-muted">Este navegador no puede leer en voz alta.</div>'}
       <div class="aj-creditos">Piezas Staunton (Mérida): Armando Hernández Marroquín, licencia GPL. Chessnut: Alexis Luengas, licencia Apache 2.0. Ambas vía Lichess.</div>`;
 }
 function guardarEstilo() {
     progreso.juego = progreso.juego || {};
     progreso.juego.estilo = Object.assign({}, estilo);
-    Sonidos.configurar(estilo); pintarBotonSonido();
+    Sonidos.configurar(estilo); Voz.configurar(estilo); pintarBotonSonido(); pintarBotonVoz();
     aplicarColores(); tablero.pintar(); pintarEstilo(); guardar();
 }
 // El tablero queda fijo debajo de la barra superior del sitio: se mide su altura real (cambia según la cuenta y la pantalla).
@@ -2298,10 +2323,30 @@ function pintarBotonSonido() {
     b.setAttribute('aria-label', b.title); b.classList.toggle('apagado', !!estilo.silencio);
 }
 pintarBotonSonido();
+// Botón del entrenador con voz (al lado del parlante).
+$('#aj-sonido-btn').insertAdjacentHTML('afterend', '<button class="btn btn-sm btn-outline-secondary" id="aj-voz-btn" type="button"></button>');
+function pintarBotonVoz() {
+    const b = $('#aj-voz-btn'); if (!b) return;
+    if (!Voz.disponible()) { b.hidden = true; return; }
+    const e = ENTRENADORES[estilo.entrenador] || ENTRENADORES.ana;
+    b.innerHTML = `<i class="fas ${estilo.voz ? 'fa-comment-dots' : 'fa-comment-slash'} me-1"></i><span>${estilo.voz ? e.nombre : 'Voz'}</span>`;
+    b.title = estilo.voz ? `${e.nombre} le explica en voz alta: toque para callarlo` : 'Entrenador con voz: toque para que le explique en voz alta';
+    b.classList.toggle('activo', !!estilo.voz);
+}
+function saludoEntrenador(forzar) {
+    const e = ENTRENADORES[estilo.entrenador] || ENTRENADORES.ana;
+    Voz.decir(`Hola, soy ${e.nombre}. Le voy a explicar las jugadas. Por ejemplo: caballo f3 desarrolla una pieza y controla el centro.`, {forzar});
+}
+pintarBotonVoz();
+$('#aj-voz-btn').addEventListener('click', () => { estilo.voz = !estilo.voz; guardarEstilo(); if (estilo.voz) saludoEntrenador(); else Voz.callar(); });
+if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', () => { if (!$('#aj-estilo').classList.contains('d-none')) pintarEstilo(); });
 $('#aj-sonido-btn').addEventListener('click', () => { estilo.silencio = !estilo.silencio; guardarEstilo(); if (!estilo.silencio) Sonidos.tocar('mover'); });
 $('#aj-estilo').addEventListener('click', e => {
     const pr = e.target.closest('[data-probar]');
     if (pr) return Sonidos.tocar(pr.dataset.probar, {forzar: true});
+    const en = e.target.closest('[data-entrenador]');
+    if (en) { estilo.entrenador = en.dataset.entrenador; estilo.voz = true; guardarEstilo(); return saludoEntrenador(); }
+    if (e.target.closest('[data-voz-probar]')) return saludoEntrenador(true);
     const sj = e.target.closest('[data-sonido-juego]');
     if (sj) { estilo.sonido_juego = sj.dataset.sonidoJuego; guardarEstilo(); return Sonidos.tocar('captura', {forzar: true}); }
     const b = e.target.closest('[data-casillas],[data-piezas],[data-est="cerrar"]');
@@ -2320,6 +2365,8 @@ $('#aj-estilo').addEventListener('input', e => {
 });
 $('#aj-estilo').addEventListener('change', e => {
     if (e.target.closest('[data-propio]')) return guardarEstilo();
+    if (e.target.matches('[data-voz-nombre]')) { estilo.voz_nombre = e.target.value; guardarEstilo(); return saludoEntrenador(true); }
+    if (e.target.matches('[data-voz-vel]')) { estilo.voz_vel = +e.target.value; guardarEstilo(); return saludoEntrenador(true); }
     if (e.target.matches('[data-est-volumen]')) { estilo.volumen = +e.target.value; guardarEstilo(); return Sonidos.tocar('mover', {forzar: true}); }
     const c = e.target.closest('[data-est]');
     if (c) { estilo[c.dataset.est] = c.checked; guardarEstilo(); }

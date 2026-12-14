@@ -218,7 +218,13 @@ def _estilo(v):
          'sonido_entreno': v.get('sonido_entreno') is not False,
          'sonido_juego': v.get('sonido_juego') if v.get('sonido_juego') in ('madera', 'suave', 'electronico') else 'madera',
          'volumen': _entero(v.get('volumen'), 0, 100) if v.get('volumen') not in (None, '') else 70,
-         'silencio': v.get('silencio') is True}
+         'silencio': v.get('silencio') is True,
+         # Entrenador con voz (voces del propio equipo): quién habla, qué voz, velocidad y si dice las jugadas
+         'voz': v.get('voz') is True,
+         'entrenador': v.get('entrenador') if v.get('entrenador') in ('ana', 'leo', 'tomas', 'robot') else 'ana',
+         'voz_nombre': _texto(v.get('voz_nombre'), 100),
+         'voz_vel': _entero(v.get('voz_vel'), 60, 160) if v.get('voz_vel') not in (None, '') else 100,
+         'voz_jugadas': v.get('voz_jugadas') is True}
     if e['casillas'] == 'propio':
         if _HEX.match(str(v.get('claro') or '')) and _HEX.match(str(v.get('oscuro') or '')):
             e['claro'], e['oscuro'] = v['claro'], v['oscuro']
