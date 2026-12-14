@@ -119,7 +119,7 @@ def juegos(request, a):
             messages.warning(request, error)
             ctx = _contexto_formulario(a, borrador={k: request.POST.get(k, '') for k in
                                                    ('titulo', 'preguntas', 'tipo', 'segundos', 'minutos', 'velocidad', 'figura', 'operaciones')})
-            return render(request, 'materiales/juegos.html', dict(ctx, mios=_lista(request, a), aulas=a.aulas(), logica=_logica(), acciones=True, **_html(a)))
+            return render(request, 'materiales/juegos.html', dict(ctx, mios=_lista(request, a), aulas=a.aulas(), logica=_logica(), acciones=True, **_html(a), **_ajedrez()))
         j.save()
         despues = request.POST.get('despues')
         if request.POST.getlist('aulas'):           # «Para:» las clases escogidas en el formulario
@@ -131,7 +131,16 @@ def juegos(request, a):
         return redirect(reverse('materiales:juegos') + f'#j{j.pk}')
     tipo = request.GET.get('tipo')                  # «Usar» desde Gamificación: llega con el juego escogido
     ctx = _contexto_formulario(a, borrador={'tipo': tipo} if tipo in dict(_tipos_validos()) else None)
-    return render(request, 'materiales/juegos.html', dict(ctx, mios=_lista(request, a), aulas=a.aulas(), logica=_logica(), acciones=True, **_html(a)))
+    return render(request, 'materiales/juegos.html', dict(ctx, mios=_lista(request, a), aulas=a.aulas(), logica=_logica(), acciones=True, **_html(a), **_ajedrez()))
+
+
+def _ajedrez():
+    """El entrenador de ajedrez, si está instalado: su dirección y su miniatura."""
+    from django.urls import NoReverseMatch
+    try:
+        return {'ajedrez_url': reverse('ajedrez:inicio'), 'ajedrez_mini': _mini('l-ajedrez')}
+    except NoReverseMatch:
+        return {'ajedrez_url': ''}
 
 
 def _html(a):

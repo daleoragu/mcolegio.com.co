@@ -214,7 +214,8 @@ class Gamificacion(ColegioDePrueba):
         self.assertContains(r, '/ajedrez/')
         r = self.profe.get('/materiales/juegos/?tipo=boxeo')
         self.assertContains(r, 'aula/juegos/editor.js')
-        self.assertContains(r, 'value="boxeo" class="form-check-input me-1" checked')
+        self.assertRegex(r.content.decode(), r'name="tipo" value="boxeo" required[^>]*checked>')
+        self.assertNotContains(r, 'id="gm-vacio" >')      # llega con el juego escogido: el formulario ya se ve
         self.assertContains(r, '"boxeo": 2')
         # El boxeo termina por KO: la nota es sobre lo respondido, y se puede jugar entre dos
         self.assertIn('boxeo', JuegoAula.TERMINAN_SOLOS)
