@@ -242,3 +242,12 @@ body.aj-sin-scroll{overflow:hidden}
   .aj-lado *{scroll-margin-top:calc(46vh + 200px);scroll-margin-bottom:80px}
 }
 @media (max-width:900px) and (orientation:landscape){.aj-tablero-caja{position:static}}
+
+/* Tablero de caoba: vetas de madera en las casillas y marco oscuro */
+.aj.tablero-caoba .aj-casilla{background:repeating-linear-gradient(97deg,rgba(255,255,255,0) 0 7px,rgba(160,110,50,.10) 7px 8px,rgba(255,255,255,0) 8px 15px,rgba(120,80,30,.07) 15px 17px),linear-gradient(160deg,#f0dbb3,#e3c493)}
+.aj.tablero-caoba .aj-casilla.os{background:repeating-linear-gradient(83deg,rgba(0,0,0,0) 0 6px,rgba(80,20,0,.16) 6px 8px,rgba(0,0,0,0) 8px 13px,rgba(255,170,120,.10) 13px 15px),linear-gradient(200deg,#bd5b30,#a2461f)}
+.aj.tablero-caoba .aj-tablero{box-sizing:border-box;border:7px solid #6d2a17;outline:1px solid #4a1a0d;outline-offset:-1px;border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.aj.tablero-caoba .aj-casilla .coord{font-weight:600;opacity:.9}
+.aj.tablero-caoba .aj-casilla:not(.os) .coord{color:#5b3a1e}.aj.tablero-caoba .aj-casilla.os .coord{color:#f6e3c4}
+.aj-creditos{margin-top:8px;font-size:.72rem;color:#64748b}
+.aj.tablero-caoba .aj-casilla.jaque{background:radial-gradient(circle,#ef4444 0,#ef4444 30%,transparent 75%),linear-gradient(160deg,#e9cfa0,#c9874f)}

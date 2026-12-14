@@ -22,6 +22,10 @@
 .mj-filtros button{border:1px solid #e2e8f0;background:#fff;border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;color:#334155}
 .mj-filtros button.activo{background:#0f172a;border-color:#0f172a;color:#fff}
 .mj-filtros button .n{opacity:.65;font-weight:500;margin-left:3px}
+.mj-ajedrez{display:flex;gap:14px;align-items:center;border:1px solid #e2e8f0;border-radius:14px;padding:10px;background:#f7fdf9}
+.mj-ajedrez img{width:200px;max-width:42%;aspect-ratio:16/10;object-fit:cover;border-radius:10px}
+.mj-ajedrez b{display:block;font-size:1rem}.mj-ajedrez small{display:block;color:#475569;font-size:.8rem;line-height:1.3}
+@media (max-width:575px){.mj-ajedrez{flex-direction:column;align-items:stretch}.mj-ajedrez img{width:100%;max-width:none}}
 .mj-html-ic{background:linear-gradient(135deg,#f59e0b,#ef4444)!important}
 .mj-agregar{border:2px dashed #10b981;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:180px;color:#047857;text-decoration:none;font-weight:700;background:#f0fdf4;text-align:center;padding:10px}
 .mj-agregar i{font-size:1.8rem}.mj-agregar small{font-weight:500;color:#475569}
@@ -50,6 +54,7 @@
     <div class="mj-filtros" role="group" aria-label="Filtrar el catálogo">
       <button type="button" class="activo" data-filtro="">Todos</button>
       <button type="button" data-filtro="preguntas">Con preguntas<span class="n">{{ catalogo|length }}</span></button>
+      {% if ajedrez_url %}<button type="button" data-filtro="ajedrez">Ajedrez</button>{% endif %}
       <button type="button" data-filtro="logica">Lógica<span class="n">{{ logica|length }}</span></button>
       {% if html_cuenta %}<button type="button" data-filtro="html">HTML<span class="n">{{ paginas_html|length }}</span></button>{% endif %}
       <button type="button" data-filtro="mascota">Mascota</button>
@@ -68,6 +73,22 @@
         </div>{% endfor %}
       </div><div class="mj-vacio">Ningún juego de preguntas coincide.</div></div>
     </details>
+
+    {% if ajedrez_url %}
+    <details class="mj-sec" id="ajedrez" data-sec="ajedrez" open>
+      <summary><i class="fas fa-chess-knight" style="color:#166534"></i>Ajedrez</summary>
+      <div class="mj-sec-cuerpo">
+        <div class="mj-ajedrez" data-buscar="ajedrez entrenador aperturas defensas tactica jugar computadora mate">
+          {% if ajedrez_mini %}<img src="{{ ajedrez_mini }}" alt="" loading="lazy">{% endif %}
+          <div class="flex-grow-1" style="min-width:0">
+            <b>Entrenador de ajedrez</b>
+            <small>Plan de entrenamiento por etapas, jugar contra la computadora con un nivel que se adapta, táctica con puntaje, aperturas y defensas jugada por jugada, ejercicios y su progreso.</small>
+            <div class="d-flex flex-wrap gap-2 mt-2"><a class="btn btn-sm btn-success" href="{{ ajedrez_url }}"><i class="fas fa-chess me-1"></i>Abrir el entrenador</a></div>
+          </div>
+        </div>
+      <div class="mj-vacio">No coincide.</div></div>
+    </details>
+    {% endif %}
 
     <details class="mj-sec" id="logica" data-sec="logica">
       <summary><i class="fas fa-puzzle-piece text-primary"></i>Juegos de lógica <span class="badge rounded-pill text-bg-light border" data-cuenta>{{ logica|length }}</span></summary>

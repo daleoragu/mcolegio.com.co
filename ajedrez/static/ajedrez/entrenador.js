@@ -32,8 +32,8 @@ const NOMBRE_PIEZA = {p: 'peón', n: 'caballo', b: 'alfil', r: 'torre', q: 'dama
 
 // --- Estilo del tablero: colores de las casillas y juego de piezas (se guarda en progreso.juego.estilo) ------------
 const PIEZAS_URLS = JSON.parse(($('#aj-piezas-urls') || {}).textContent || '{}');
-const JUEGOS_PIEZAS = [['clasicas', 'Clásicas'], ['plano', 'Planas'], ['madera', 'Madera'], ['marmol', 'Mármol'], ['caricatura', 'Caricatura'], ['animales', 'Animales']];
-const COLORES = {verde: ['Verde', '#eef2e3', '#7a9a6b'], madera: ['Madera', '#f0d9b5', '#b58863'], azul: ['Azul', '#dee3e6', '#8ca2ad'], gris: ['Gris', '#e8e8e8', '#a0a0a0'],
+const JUEGOS_PIEZAS = [['clasicas', 'Clásicas'], ['merida', 'Staunton (Mérida)'], ['chessnut', 'Chessnut'], ['plano', 'Planas'], ['madera', 'Madera'], ['marmol', 'Mármol'], ['caricatura', 'Caricatura'], ['animales', 'Animales']];
+const COLORES = {verde: ['Verde', '#eef2e3', '#7a9a6b'], caoba: ['Caoba (con vetas)', '#ebd2a6', '#b3542c'], madera: ['Madera', '#f0d9b5', '#b58863'], azul: ['Azul', '#dee3e6', '#8ca2ad'], gris: ['Gris', '#e8e8e8', '#a0a0a0'],
     morado: ['Morado', '#efe6f7', '#9a7bb8'], coral: ['Coral', '#fbe7dc', '#d98a6c'], noche: ['Noche', '#9aa5b1', '#3f4b5a']};
 function estiloTablero() {
     const p = JSON.parse($('#aj-progreso-datos').textContent || '{}');
@@ -49,6 +49,7 @@ function aplicarColores() {
     const r = $('#aj');
     r.style.setProperty('--claro', claro); r.style.setProperty('--oscuro', oscuro);
     r.classList.toggle('pz-imagen', estilo.piezas !== 'clasicas');
+    r.classList.toggle('tablero-caoba', estilo.casillas === 'caoba');
 }
 aplicarColores();
 
@@ -2227,7 +2228,8 @@ function pintarEstilo() {
       <div class="d-flex flex-wrap gap-3 mt-2 small">
         <label><input type="checkbox" class="form-check-input me-1" data-est="coords" ${estilo.coords ? 'checked' : ''}>Mostrar letras y números</label>
         <label><input type="checkbox" class="form-check-input me-1" data-est="destinos" ${estilo.destinos ? 'checked' : ''}>Marcar a dónde puede ir la pieza</label>
-      </div>`;
+      </div>
+      <div class="aj-creditos">Piezas Staunton (Mérida): Armando Hernández Marroquín, licencia GPL. Chessnut: Alexis Luengas, licencia Apache 2.0. Ambas vía Lichess.</div>`;
 }
 function guardarEstilo() {
     progreso.juego = progreso.juego || {};

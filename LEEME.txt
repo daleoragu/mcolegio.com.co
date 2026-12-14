@@ -1,47 +1,38 @@
-MEJORAS MCOLEGIO — PAQUETE 0173
-================================
-
-IMPORTANTE: en sus capturas, el Entrenador de ajedrez y Mis juegos todavía se ven en la
-versión antigua. En ajedrez solo salen 5 pestañas; deberían salir Jugar, Táctica, Analizar
-jugadas, Subir partidas y ejercicios, y ahora Estilo. Por eso este paquete trae el
-ENTRENADOR DE AJEDREZ COMPLETO (toda la carpeta ajedrez/), para dejarlo al día de una vez
-aunque falte algún paquete anterior.
-
-Orden de instalación
---------------------
-1. Si no lo ha hecho, instale primero el paquete 0170 (Mis juegos con miniaturas y el paso
-   manual de config/settings.py para el error 403). Este paquete usa sus miniaturas.
-2. Copie el contenido de esta carpeta mejoras-mcolegio sobre el proyecto, respetando las rutas.
-   La carpeta ajedrez/ reemplaza a la que tiene. No se pierde el progreso de nadie: el progreso
-   está en la base de datos, no en estos archivos.
-3. python manage.py migrate
-   (No crea nada nuevo si su base ya tiene la tabla del ajedrez; es por seguridad.)
-4. python manage.py collectstatic --noinput
-5. Reinicie la aplicación (Reload en PythonAnywhere).
-6. Abra el entrenador y Mis juegos con Ctrl + F5. En el iPad, borre la caché de Safari.
+MEJORAS MCOLEGIO — PAQUETE 0175 (Ajedrez: piezas y tablero de caoba)
+====================================================================
 
 Qué trae
 --------
-A. Entrenador de ajedrez
-   - Pestaña "Estilo" justo al lado de "Mi progreso": abre los colores del tablero y el
-     estilo de las piezas (clásicas, planas, madera, mármol, caricatura, animales).
-   - Botones de arriba del tablero ya no quedan tapados por la barra del sitio.
-   - Botón "Responder" en cada tarea con lápiz del plan, para escribir y enviar la respuesta.
-   - Todo lo anterior del entrenador: jugar contra la computadora con nivel que se adapta,
-     táctica con puntaje, analizar jugadas, subir partidas y ejercicios, variantes y trampas
-     por apertura, "Devolver" al practicar, y panel de progreso.
-   Nota: "Subir partidas y ejercicios" puede leer tableros desde una foto con la IA de
-   Mis materiales. Esa parte usa materiales/ia.py y materiales/views_ia.py del paquete 0165.
-   Si no los tiene, el resto funciona igual y solo no aparece la opción de leer la foto.
+En la pestaña "Estilo" del Entrenador de ajedrez:
+- Piezas "Staunton (Mérida)": el estilo clásico de diagrama, con sombras, como el de la
+  imagen que envió.
+- Piezas "Chessnut": también clásicas, con trazo más marcado.
+- Casillas "Caoba (con vetas)": madera clara y caoba con vetas, marco oscuro, y las letras
+  y números en las esquinas de las casillas (números arriba a la izquierda en la columna a,
+  letras abajo a la derecha en la fila 1).
 
-B. Mis juegos
-   - Buscador y filtros arriba: Todos, Con preguntas, Lógica, HTML, Mascota y Mis guardados.
-   - Cada lista se desplaza dentro de su propio cuadro (sube y baja), así la página no se
-     hace larguísima.
-   - A la derecha solo sale "Escoja un juego del catálogo". Al pulsar "Usar" en un juego
-     aparecen su imagen grande, "Ver cómo es", "Cambiar de juego", el título, las preguntas
-     (escribir, pegar, traer del banco, generar con IA, subir planilla), la configuración
-     y los botones para guardar, probar y publicar.
-   - Sección "Juegos HTML" (cuentas de Mi Salón Virtual): muestra sus actividades HTML y el
-     botón "Agregar juego HTML" para subir un .html o un .zip. Si la cuenta todavía no está
-     verificada, el botón lleva a verificarla.
+Licencias (ya incluidas, no hay que hacer nada)
+-----------------------------------------------
+- Mérida: Armando Hernández Marroquín, licencia GPL versión 2 o posterior.
+- Chessnut: Alexis Luengas, licencia Apache 2.0.
+Ambas vienen del proyecto Lichess. En cada carpeta de piezas van el archivo LICENCIA.txt
+y los originales en la carpeta "fuente". En la pestaña Estilo aparece el crédito a los autores.
+Las piezas que se ven en programas comerciales (por ejemplo ChessBase o Chess.com) no se
+usaron: tienen derechos de autor.
+
+Archivos
+--------
+- ajedrez/views.py
+- ajedrez/static/ajedrez/entrenador.js y entrenador.css
+- ajedrez/static/ajedrez/piezas/merida/ y ajedrez/static/ajedrez/piezas/chessnut/ (nuevas)
+
+Cómo instalar
+-------------
+Va después del paquete 0173 (el entrenador completo).
+1. Copie el contenido de la carpeta mejoras-mcolegio sobre el proyecto, respetando las rutas.
+2. python manage.py collectstatic --noinput
+3. Reinicie la aplicación (Reload en PythonAnywhere).
+4. Abra el entrenador con Ctrl + F5. En "Estilo", escoja "Caoba (con vetas)" y
+   "Staunton (Mérida)". Queda guardado para la próxima vez.
+
+No necesita migraciones.
