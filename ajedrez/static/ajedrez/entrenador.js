@@ -929,7 +929,7 @@ function datosEstilo() {
     }
     return {n: ps.length, agr: mov ? agr / mov : 0, enroque: enroques.length ? enroques.reduce((s, v) => s + v, 0) / enroques.length : null, sinEnroque: ps.length - enroques.length, tipos, fases};
 }
-async function pintarEstilo() {
+async function pintarEstiloJuego() {
     const caja = $('#aj-prog-estilo');
     if (!caja) return;
     const d = datosEstilo();
@@ -1175,7 +1175,7 @@ function panelProgreso() {
         ${lineas.map(({a: x, l}) => `<tr><td>${esc(x.repertorio ? x.repertorio + ' · ' + x.nombre : x.nombre)}</td><td>${nivelHtml(x.id)}</td><td>${l && l.proxima ? (l.proxima <= HOY ? '<span class="badge text-bg-warning">Hoy</span>' : l.proxima.split('-').reverse().join('/')) : '<span class="text-muted">—</span>'}</td><td>${l ? `${l.aciertos} de ${l.intentos}` : '—'}</td></tr>`).join('')}
         </tbody></table></div></details></div>
     </div>`;
-    pintarProgMaestros(); pintarEstilo();
+    pintarProgMaestros(); pintarEstiloJuego();
 }
 $('#aj-progreso').addEventListener('change', e => {
     const c = e.target.closest('[data-meta]');
