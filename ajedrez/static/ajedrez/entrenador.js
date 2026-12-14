@@ -2,6 +2,7 @@
 import { Chess } from './chess.js';
 import { Sonidos } from './sonidos.js';
 import { Voz, ENTRENADORES, vocesEspanol, jugadaEnPalabras } from './voz.js';
+import { Maestros } from './maestros.js';
 import { Motor, CLASES, clasificar, precision, textoEval, cpBlancas, ganar, nivelMotor, analizarLinea } from './analisis.js';
 
 const $ = (s, r) => (r || document).querySelector(s);
@@ -276,7 +277,7 @@ function verEn(k) {
     if (n) Voz.decir(jugadaEnPalabras(n[0]) + '. ' + (n[1] || ''), {espanol: true});
     listaJugadas(idx);
     mensaje(idx === ap.jugadas.length ? '¡Fin de la línea! Ahora pruebe en «Practicar».' : '', idx === ap.jugadas.length ? 'bien' : '');
-    pintarRamas(); pintarEditar();
+    pintarRamas(); pintarEditar(); pintarApMaestros(ch.fen(), ap.jugadas[idx] && ap.jugadas[idx][0]);
     controles(`<button class="btn btn-sm btn-outline-secondary" data-c="ini" title="Al principio"><i class="fas fa-backward-fast"></i></button>
       <button class="btn btn-sm btn-outline-secondary" data-c="ant" title="Devolver una jugada (←)"><i class="fas fa-chevron-left me-1"></i>Devolver</button>
       <button class="btn btn-sm btn-primary" data-c="sig" title="Siguiente jugada (→)">Adelante<i class="fas fa-chevron-right ms-1"></i></button>
@@ -360,7 +361,7 @@ function crearRama(san) {
 }
 
 function empezarPractica() {
-    $('#aj-ap-editar').innerHTML = ''; $('#aj-ap-ramas').innerHTML = '';
+    $('#aj-ap-editar').innerHTML = ''; $('#aj-ap-ramas').innerHTML = ''; $('#aj-ap-maestros').innerHTML = '';
     practica = {errores: 0, fallosAqui: 0, ayudado: false};
     tablero.ch = new Chess(ap.fen || undefined); tablero.ultima = null; tablero.marcas = []; tablero.sel = null; tablero.soloColor = ap.lado;
     idx = 0;
@@ -723,6 +724,52 @@ function aperturasPropias() {
     }
     return Object.values(g).sort((a, b) => b.n - a.n).slice(0, 8);
 }
+// Sus aperturas frente a los maestros: con qué apertura juega, cómo le va y dónde se sale de la teoría.
+async function pintarProgMaestros() {
+    const caja = $('#aj-prog-maestros');
+    if (!caja) return;
+    const partidas = progreso.propios.filter(p => p.tipo === 'partida' && JUGADAS_ORIGEN_P.includes(p.origen) && !p.fen && p.jugadas.length >= 6);
+    const g = {};
+    try {
+        for (const p of partidas) {
+            const ch = new Chess(), fens = [ch.fen()], sans = [];
+            for (const [san] of p.jugadas.slice(0, 30)) { try { const r = ch.move(san); sans.push(r.san); fens.push(ch.fen()); } catch (e) { break; } }
+            const cam = await Maestros.porCamino(fens, sans);
+            const k = (p.lado === 'b' ? 'b' : 'w') + '|' + (cam.nombre || 'Sin nombre conocido');
+            const x = g[k] = g[k] || {lado: p.lado, nombre: cam.nombre || 'Sin nombre conocido', n: 0, g: 0, t: 0, p: 0, plies: [], salidas: {}};
+            x.n++; if (p.resultado === 'gane') x.g++; else if (p.resultado === 'tablas') x.t++; else if (p.resultado === 'perdi') x.p++;
+            const d = cam.profundidad;
+            if (d >= 0 && cam.jugo) {
+                x.plies.push(d);
+                const suya = (d % 2 === 0) === (p.lado !== 'b');
+                if (suya && !cam.enLibro) {
+                    const clave = numJugada(fens[d]) + ' ' + cam.jugo;
+                    const sal = x.salidas[clave] = x.salidas[clave] || {txt: clave, n: 0, maestros: cam.aqui.jugadas.slice(0, 2).map(j => numJugada(fens[d]) + ' ' + j.san), id: p.id};
+                    sal.n++;
+                }
+            }
+        }
+    } catch (e) { caja.innerHTML = `<span class="text-danger small">${esc(e.message)}</span>`; return; }
+    const filas = Object.values(g).sort((a, b) => b.n - a.n).slice(0, 10);
+    caja.innerHTML = `<h3 class="h6 fw-bold mb-0"><i class="fas fa-crown text-warning me-1"></i>Sus aperturas frente a los maestros</h3>
+        <div class="small text-muted mb-2">Con la base de partidas de maestros: cómo le va en cada apertura, en qué jugada (en promedio) la partida deja de parecerse a las de los maestros y dónde se sale usted. Toque una salida para verla en «Analizar jugadas».</div>
+        <div class="table-responsive"><table class="table table-sm align-middle small mb-0"><thead><tr><th>Apertura</th><th class="text-end">Partidas</th><th>Resultados</th><th class="text-end" title="Jugada media en que la partida sale de la teoría">Sale de la teoría</th><th>Donde usted se sale más · qué juegan los maestros</th></tr></thead><tbody>
+        ${filas.map(x => {
+            const sal = Object.values(x.salidas).sort((a, b) => b.n - a.n)[0];
+            const media = x.plies.length ? Math.round(x.plies.reduce((s, v) => s + v, 0) / x.plies.length) : null;
+            return `<tr><td>${x.lado === 'b' ? '<span class="badge text-bg-dark me-1">N</span>' : '<span class="badge text-bg-light border me-1">B</span>'}${esc(x.nombre)}</td><td class="text-end">${x.n}</td>` +
+                `<td><div class="aj-res-barra" title="${x.g} ganadas, ${x.t} tablas, ${x.p} perdidas">${x.g ? `<span class="g" style="flex:${x.g}">${x.g}</span>` : ''}${x.t ? `<span class="t" style="flex:${x.t}">${x.t}</span>` : ''}${x.p ? `<span class="p" style="flex:${x.p}">${x.p}</span>` : ''}</div></td>` +
+                `<td class="text-end">${media === null ? '—' : 'jugada ' + (Math.floor(media / 2) + 1)}</td>` +
+                `<td>${sal ? `<a href="#" data-prog-partida="${esc(sal.id)}"><b>${esc(sal.txt)}</b></a> (${sal.n} ${sal.n === 1 ? 'vez' : 'veces'})${sal.maestros.length ? ' · maestros: ' + sal.maestros.map(esc).join(', ') : ''}` : '<span class="text-muted">—</span>'}</td></tr>`;
+        }).join('')}
+        </tbody></table></div>`;
+}
+$('#aj-progreso').addEventListener('click', e => {
+    const a = e.target.closest('[data-prog-partida]');
+    if (!a) return;
+    e.preventDefault(); anPedido = a.dataset.progPartida; irA('#aj-p-analizar');
+});
+
 function erroresPorFase() {
     const f = {apertura: 0, medio: 0, final: 0};
     for (const p of progreso.propios.filter(p => p.tema === 'errores')) {
@@ -803,12 +850,14 @@ function panelProgreso() {
         <div class="table-responsive"><table class="table table-sm align-middle small mb-0"><thead><tr><th>Apertura</th><th class="text-end">Partidas</th><th>Resultados</th><th class="text-end">Precisión</th></tr></thead><tbody>
         ${aps.map(x => `<tr><td>${esc(x.k)}</td><td class="text-end">${x.n}</td><td><div class="aj-res-barra" title="${x.g} ganadas, ${x.t} tablas, ${x.p} perdidas">${x.g ? `<span class="g" style="flex:${x.g}">${x.g}</span>` : ''}${x.t ? `<span class="t" style="flex:${x.t}">${x.t}</span>` : ''}${x.p ? `<span class="p" style="flex:${x.p}">${x.p}</span>` : ''}</div></td><td class="text-end">${x.prec.length ? Math.round(x.prec.reduce((s, v) => s + v, 0) / x.prec.length) + ' %' : '—'}</td></tr>`).join('')}
         </tbody></table></div></div></div>` : ''}
+      ${aps.length && Maestros.hay() ? '<div class="col-12"><div class="aj-caja-prog" id="aj-prog-maestros"><i class="fas fa-spinner fa-spin me-1"></i>Comparando sus aperturas con las de los maestros…</div></div>' : ''}
 
       <div class="col-12"><details class="aj-caja-prog"><summary class="h6 fw-bold mb-0">Mis líneas de aperturas · ${sabidas} bien aprendidas de ${lineas.length}</summary>
         <div class="table-responsive mt-2"><table class="table table-sm align-middle small"><thead><tr><th>Línea</th><th>Nivel</th><th>Próximo repaso</th><th>Sin errores</th></tr></thead><tbody>
         ${lineas.map(({a: x, l}) => `<tr><td>${esc(x.repertorio ? x.repertorio + ' · ' + x.nombre : x.nombre)}</td><td>${nivelHtml(x.id)}</td><td>${l && l.proxima ? (l.proxima <= HOY ? '<span class="badge text-bg-warning">Hoy</span>' : l.proxima.split('-').reverse().join('/')) : '<span class="text-muted">—</span>'}</td><td>${l ? `${l.aciertos} de ${l.intentos}` : '—'}</td></tr>`).join('')}
         </tbody></table></div></details></div>
     </div>`;
+    pintarProgMaestros();
 }
 $('#aj-progreso').addEventListener('change', e => {
     const c = e.target.closest('[data-meta]');
@@ -1423,6 +1472,7 @@ function pintarAn(moverTablero = true) {
     const act = $('#aj-an-jugadas .actual');
     if (act) act.scrollIntoView({block: 'nearest'});
     mensaje('');
+    pintarMaestros();
 }
 
 function irAn(k) { an.idx = Math.max(0, Math.min(an.sans.length, k)); pintarAn(); }
@@ -1437,6 +1487,7 @@ function entrarAnalisis() {
             $('#aj-an-partida').value = '';
         }
         an.sans.push(r.san); an.ucis.push(r.from + r.to + (r.promotion || '')); an.fens.push(ch.fen()); an.idx++;
+        an.parecidasHtml = null;
         pintarAn(); Sonidos.jugada(r, ch);
         if ($('#aj-an-vivo').checked) {
             const g = gen, k = an.idx;
@@ -1466,6 +1517,7 @@ function listaPartidasAn() {
     sel.value = R.aperturas.some(a => a.id === actual) || (R.jugadas || []).some(a => a.id === actual) ? actual : '';
 }
 function cargarPartidaAn(id) {
+    maVolver = null;
     const a = R.aperturas.find(x => x.id === id) || (R.jugadas || []).find(x => x.id === id);
     if (!a) { anNueva(); estadoAn(''); pintarAn(); return; }
     anNueva(a.fen || undefined, a.jugadas.map(x => x[0]), a.nombre || a.titulo);
@@ -1474,6 +1526,7 @@ function cargarPartidaAn(id) {
     $('#aj-an-partida').value = id;
     pintarAn();
     analizarTodo();
+    if (an.propio && Maestros.hay() && an.sans.length >= 8) buscarParecidas();
 }
 $('#aj-an-partida').addEventListener('change', e => cargarPartidaAn(e.target.value));
 $('#aj-an-estado').addEventListener('click', e => { if (e.target.closest('[data-ir-errores]')) { e.preventDefault(); irA('#aj-p-ejercicios'); } });
@@ -1485,7 +1538,7 @@ $('#aj-controles').addEventListener('click', async e => {
     if (!b || !an) return;
     const c = b.dataset.c;
     if (c === 'an-ini') irAn(0); else if (c === 'an-ant') irAn(an.idx - 1); else if (c === 'an-sig') irAn(an.idx + 1); else if (c === 'an-fin') irAn(an.sans.length);
-    else if (c === 'an-nueva') { anNueva(); $('#aj-an-partida').value = ''; tablero.orient = 'w'; estadoAn(''); pintarAn(); }
+    else if (c === 'an-nueva') { maVolver = null; anNueva(); $('#aj-an-partida').value = ''; tablero.orient = 'w'; estadoAn(''); pintarAn(); }
     else if (c === 'an-mejor') {
         const fen = an.fens[an.idx];
         if (new Chess(fen).isGameOver()) return;
@@ -1504,6 +1557,184 @@ document.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') { e.preventDefault(); irAn(an.idx + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); irAn(an.idx - 1); }
 });
+
+// --- Maestros: qué juegan aquí, partidas parecidas y partidas famosas ----------------------------------------------
+// Todo se busca en el navegador con la base de maestros (maestros.js); las partidas propias no salen del equipo.
+const corto = n => { const m = /^([^,]+),\s*(.+)$/.exec(n || ''); return m ? m[2] + ' ' + m[1] : (n || '?'); };
+const numPly = (p, san) => `${Math.ceil(p / 2)}.${p % 2 === 0 ? '..' : ''}${san ? ' ' + san : ''}`;
+const RES_FRASE = pg => pg.res === '1-0' ? `Ganó ${pg.famosa ? pg.blancas : corto(pg.blancas)} (blancas)` : pg.res === '0-1' ? `Ganó ${pg.famosa ? pg.negras : corto(pg.negras)} (negras)` : 'Terminó en tablas';
+const listaY = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1] : (l[0] || '');
+var maVolver = null, maTimer = null;
+
+function pintarMaestros() {
+    if (!Maestros.hay()) { $('#aj-maestros').classList.add('d-none'); return; }
+    clearTimeout(maTimer); maTimer = setTimeout(pintarMaestrosYa, 60);
+}
+async function pintarMaestrosYa() {
+    if (!an) return;
+    const a = an, fen = an.fens[an.idx], sig = an.sans[an.idx];
+    pintarPartidaMaestro();
+    pintarParecidas();
+    let ex;
+    try { ex = await Maestros.explorar(fen); } catch (e) { $('#aj-ma-explorar').innerHTML = `<span class="text-danger">${esc(e.message)}</span>`; return; }
+    if (an !== a || an.fens[an.idx] !== fen) return;
+    $('#aj-ma-explorar').innerHTML = htmlExplorar(ex, sig, fen);
+}
+function htmlExplorar(ex, sig, fen) {
+    const num = numJugada(fen);
+    const nombre = ex.nombre ? `<div class="fw-semibold mb-1"><i class="fas fa-book me-1 text-muted"></i>${esc(ex.nombre)}</div>` : '';
+    if (!ex.total) return nombre + `<div class="text-muted">Ningún maestro de la base llegó a esta posición.${an && an.maestro ? '' : ' Aquí su partida ya es única; las partidas parecidas (abajo) comparan la posición aunque se haya llegado por otro camino.'}</div>`;
+    const filas = ex.jugadas.slice(0, 6).map(j => {
+        const w = Math.round(100 * j.w / j.n), d = Math.round(100 * j.d / j.n);
+        return `<tr class="${j.san === sig ? 'aj-ma-suya' : ''}"><td><button class="btn btn-link btn-sm p-0 fw-bold" data-ma-jugar="${esc(j.san)}" title="Jugarla en el tablero">${num}${esc(j.san)}</button>` +
+            `${j.mejor ? ' <i class="fas fa-star text-warning" title="La que mejor resultado les da"></i>' : ''}${j.san === sig ? ' <span class="badge text-bg-primary">la de esta partida</span>' : ''}</td>` +
+            `<td class="text-end">${j.n} <span class="text-muted">(${j.pct}%)</span></td><td><div class="aj-ma-barra" title="Blancas ganan ${w}% · tablas ${d}% · negras ganan ${100 - w - d}%"><span class="w" style="width:${w}%"></span><span class="d" style="width:${d}%"></span><span class="b" style="width:${100 - w - d}%"></span></div></td><td class="text-end">${j.puntos}%</td></tr>`;
+    }).join('');
+    const fuera = sig && !ex.jugadas.some(j => j.san === sig);
+    const mejor = ex.jugadas.find(j => j.mejor);
+    return nombre + (fuera ? `<div class="aj-ma-aviso"><i class="fas fa-route me-1"></i>En esta partida se jugó <b>${num}${esc(sig)}</b>, que ningún maestro de la base jugó aquí.${mejor ? ` La opción que mejor les resulta es <b>${num}${esc(mejor.san)}</b> (${mejor.puntos}% de los puntos).` : ''}</div>` : '') +
+        `<table class="table table-sm aj-ma-tabla mb-1"><thead><tr><th>Jugada</th><th class="text-end">Partidas</th><th>Resultados</th><th class="text-end" title="Puntos que sacó el bando que mueve (ganar = 1, tablas = ½)">Puntos</th></tr></thead><tbody>${filas}</tbody></table>` +
+        `<div class="text-muted">${ex.total.toLocaleString('es-CO')} partidas de maestros llegaron aquí. <i class="fas fa-star text-warning"></i> la que mejor resultado les da. Barra: <span class="aj-ma-ley w"></span> blancas ganan, <span class="aj-ma-ley d"></span> tablas, <span class="aj-ma-ley b"></span> negras ganan.</div>`;
+}
+const numJugada = fen => { const f = fen.split(' '); return `${f[5]}.${f[1] === 'b' ? '..' : ''}`; };
+
+function miLado() {
+    const p = an && an.propio && (R.jugadas || []).find(x => x.id === an.propio);
+    return p ? p.lado : tablero.orient;
+}
+
+// Partidas parecidas: por el mismo camino (apertura) y por la posición (peones, reyes y material).
+function pintarParecidas() {
+    const caja = $('#aj-ma-parecidas');
+    if (an.maestro) { caja.innerHTML = '<div class="text-muted">Está viendo una partida de la base. Vuelva a su partida para buscar las parecidas.</div>' + famosasHtml(); return; }
+    if (an.parecidasHtml) { caja.innerHTML = an.parecidasHtml + famosasHtml(); return; }
+    caja.innerHTML = (an.sans.length >= 8 ? `<button class="btn btn-sm btn-outline-primary mb-2" data-ma-buscar><i class="fas fa-magnifying-glass me-1"></i>Buscar partidas de maestros parecidas a esta</button>`
+        : '<div class="text-muted mb-2">Cargue una de sus partidas (arriba) o juegue al menos 8 jugadas para buscar partidas de maestros parecidas.</div>') + famosasHtml();
+}
+var famosasLista = null;
+function famosasHtml() {
+    if (!famosasLista) { Maestros.clasicas().then(l => { famosasLista = l; if (enAnalisis && an) pintarParecidas(); }).catch(() => {}); return ''; }
+    return `<div class="fw-semibold mt-2 mb-1"><i class="fas fa-landmark me-1 text-muted"></i>Partidas famosas comentadas</div><div class="d-flex flex-wrap gap-1">` +
+        famosasLista.map(c => `<button class="btn btn-sm btn-outline-secondary py-0" data-ma-ver="c:${esc(c.id)}" data-ply="0" title="${esc(c.blancas)}${c.negras ? ' – ' + esc(c.negras) : ''}${c.ano ? ', ' + c.ano : ''}">${esc(c.nombre)}</button>`).join('') + '</div>';
+}
+async function partidaMaestro(id) {
+    if (String(id).startsWith('c:')) {
+        const c = (await Maestros.clasicas()).find(x => 'c:' + x.id === id);
+        return c && Object.assign({}, c, {famosa: true, id});
+    }
+    return Maestros.partida(+id);
+}
+function tituloMaestro(pg) {
+    return pg.famosa ? `<b>${esc(pg.nombre)}</b> · ${esc(pg.blancas)}${pg.negras ? ' – ' + esc(pg.negras) : ''}${pg.ano ? ', ' + pg.ano : ''}`
+        : `<b>${esc(corto(pg.blancas))}</b> <span class="text-muted">${pg.tituloB ? pg.tituloB + ' ' : ''}${pg.eloB}</span> – <b>${esc(corto(pg.negras))}</b> <span class="text-muted">${pg.tituloN ? pg.tituloN + ' ' : ''}${pg.eloN}</span> · ${esc(pg.evento)}${pg.ano && !String(pg.evento).includes(pg.ano) ? ' ' + pg.ano : ''}`;
+}
+const siguieron = (pg, ply, n = 4) => pg.sans.slice(ply, ply + n).map((s, k) => (ply + k) % 2 === 0 || k === 0 ? numPly(ply + k + 1, s) : s).join(' ');
+
+async function buscarParecidas() {
+    const a = an, caja = $('#aj-ma-parecidas');
+    caja.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Buscando entre las partidas de maestros…';
+    let cam, pos;
+    try { cam = await Maestros.porCamino(a.fens, a.sans); pos = await Maestros.porPosicion(a.fens, {sin: (cam.tops || []).slice(0, 3)}); }
+    catch (e) { caja.innerHTML = `<span class="text-danger">${esc(e.message)}</span>`; return; }
+    const lado = miLado(), partes = [];
+    // 1) El camino: hasta dónde fue igual y dónde salió de la teoría.
+    if (cam.nombre) partes.push(`<div class="fw-semibold"><i class="fas fa-book me-1 text-muted"></i>${esc(cam.nombre)}</div>`);
+    const d = cam.profundidad;
+    if (d >= 0) {
+        const t = [];
+        if (d > 0) t.push(`Su partida fue igual a partidas de maestros hasta <b>${numAn(d - 1)} ${esc(a.sans[d - 1])}</b>.`);
+        if (cam.jugo && !cam.enLibro) {
+            const top = cam.aqui.jugadas.slice(0, 3).map(j => `<b>${esc(j.san)}</b> (${j.n} partidas, ${j.puntos}% de puntos)`);
+            t.push(`En <b>${numAn(d)} ${esc(cam.jugo)}</b> se salió de la teoría. Los maestros aquí juegan ${listaY(top)}.`);
+            const m = cam.aqui.jugadas.find(j => j.mejor);
+            if (m) t.push(`<i class="fas fa-star text-warning"></i> La que mejor les resulta: <b>${esc(m.san)}</b>.`);
+        } else if (cam.jugo && cam.enLibro) t.push(`Después de <b>${numAn(d)} ${esc(cam.jugo)}</b> (${cam.enLibro.n} ${cam.enLibro.n === 1 ? 'partida' : 'partidas'} de maestros) la posición ya no se repite en la base.`);
+        partes.push(`<div class="mb-1">${t.join(' ')} <button class="btn btn-link btn-sm p-0" data-ma-ir="${d}">Ver esa posición</button></div>`);
+        const mismas = [];
+        for (const id of cam.tops.slice(0, 3)) { const pg = await Maestros.partida(id).catch(() => null); if (pg) mismas.push(pg); }
+        if (mismas.length) partes.push(`<div class="small text-muted mb-1">Partidas de maestros por el mismo camino:</div>` + mismas.map(pg =>
+            `<div class="aj-ma-item">${tituloMaestro(pg)}<div>${RES_FRASE(pg)}. Desde aquí siguieron con ${esc(siguieron(pg, d))}.</div>` +
+            `<button class="btn btn-sm btn-outline-primary py-0 mt-1" data-ma-ver="${pg.id}" data-ply="${d}"><i class="fas fa-eye me-1"></i>Ver la partida</button></div>`).join(''));
+    }
+    // 2) Posiciones parecidas, aunque se haya llegado por otro camino.
+    if (pos.length) {
+        partes.push(`<div class="fw-semibold mt-2"><i class="fas fa-chess-board me-1 text-muted"></i>Posiciones parecidas a la suya</div>`);
+        for (const r of pos) {
+            const pg = await partidaMaestro(r.id).catch(() => null);
+            if (!pg) continue;
+            const que = [r.detalle.peones === 0 ? 'los mismos peones' : r.detalle.peones <= 2 ? 'casi los mismos peones' : 'una estructura de peones parecida'];
+            if (r.detalle.reyes) que.push('los reyes en los mismos lados');
+            if (r.detalle.material) que.push('el mismo material');
+            const suyo = pg.res === '1/2-1/2' ? '' : ((pg.res === '1-0') === (lado === 'w')) ? ' El bando que usted llevaba ganó: mire cómo lo hizo.' : ' Su bando perdió esa partida: vea qué evitar.';
+            partes.push(`<div class="aj-ma-item${pg.famosa ? ' famosa' : ''}">${pg.famosa ? '<span class="badge text-bg-warning me-1">Famosa</span>' : ''}${tituloMaestro(pg)}` +
+                `<div>Después de su <b>${numAn(r.uply - 1)} ${esc(a.sans[r.uply - 1])}</b> su posición se parece en un <b>${r.parecido}%</b> a la de esta partida en la jugada ${numPly(r.ply, pg.sans[r.ply - 1])}: ${listaY(que)}. ${RES_FRASE(pg)}.${suyo}` +
+                `${pg.sans.length > r.ply ? ` Siguieron con ${esc(siguieron(pg, r.ply))}.` : ''}</div>` +
+                `<button class="btn btn-sm btn-outline-secondary py-0 mt-1 me-1" data-ma-ir="${r.uply}">Mi posición</button><button class="btn btn-sm btn-outline-primary py-0 mt-1" data-ma-ver="${r.id}" data-ply="${r.ply}"><i class="fas fa-eye me-1"></i>Ver la partida</button></div>`);
+        }
+    } else partes.push('<div class="text-muted mt-2">No encontré posiciones de maestros parecidas a esta partida (más del 55 %).</div>');
+    a.parecidasHtml = partes.join('');
+    if (an === a && enAnalisis) pintarParecidas();
+}
+
+async function abrirMaestro(id, ply) {
+    const pg = await partidaMaestro(id).catch(() => null);
+    if (!pg) { estadoAn('No se pudo abrir esa partida.', 'danger'); return; }
+    if (!an.maestro) maVolver = {an, sel: $('#aj-an-partida').value, orient: tablero.orient};
+    gen++; if (motor) motor.parar();
+    const vieja = an;
+    anNueva(undefined, pg.sans, pg.famosa ? pg.nombre : `${corto(pg.blancas)} – ${corto(pg.negras)}`);
+    an.maestro = pg;
+    if (vieja && vieja.maestro && maVolver) { /* sigue la misma vuelta */ }
+    $('#aj-an-partida').value = '';
+    estadoAn('');
+    irAn(ply || 0);
+    $('#aj-maestros').scrollIntoView({block: 'nearest'});
+}
+function volverDeMaestro() {
+    if (!maVolver) return;
+    gen++; if (motor) motor.parar();
+    an = maVolver.an; tablero.orient = maVolver.orient; $('#aj-an-partida').value = maVolver.sel; maVolver = null;
+    pintarAn();
+}
+var maNotaDicha = '';
+function pintarPartidaMaestro() {
+    const caja = $('#aj-ma-partida'), pg = an && an.maestro;
+    if (!pg) { caja.innerHTML = ''; return; }
+    const nota = pg.famosa && pg.notas ? pg.notas[String(an.idx)] : '';
+    const proxima = pg.famosa && pg.notas ? Object.keys(pg.notas).map(Number).sort((x, y) => x - y).find(k => k > an.idx) : null;
+    caja.innerHTML = `<div class="aj-ma-viendo"><div class="d-flex gap-2 align-items-start"><div class="flex-grow-1"><div class="small text-muted">Partida de la base de maestros</div>${tituloMaestro(pg)} · ${RES_FRASE(pg)}.</div>` +
+        (maVolver ? `<button class="btn btn-sm btn-primary text-nowrap" data-ma-volver><i class="fas fa-arrow-left me-1"></i>Volver a mi partida</button>` : '') + `</div>` +
+        (pg.idea && an.idx === 0 ? `<div class="mt-1"><b>La idea:</b> ${esc(pg.idea)}</div>` : '') +
+        (nota ? `<div class="aj-ma-nota mt-1"><i class="far fa-comment me-1"></i><b>${numPly(an.idx, pg.sans[an.idx - 1])}</b> ${esc(nota)}</div>` : '') +
+        (!nota && proxima ? `<div class="small text-muted mt-1">Siguiente comentario en la jugada ${numPly(proxima, pg.sans[proxima - 1])} (avance con →).</div>` : '') + `</div>`;
+    if (nota && Voz.ajustes.activa && maNotaDicha !== pg.id + ':' + an.idx) { maNotaDicha = pg.id + ':' + an.idx; Voz.decir(nota, {espanol: true, cola: true}); }
+}
+$('#aj-maestros').addEventListener('click', e => {
+    const t = e.target.closest('[data-ma-jugar],[data-ma-buscar],[data-ma-ver],[data-ma-ir],[data-ma-volver]');
+    if (!t || !an) return;
+    if (t.dataset.maJugar) { try { tablero.alMover(t.dataset.maJugar); } catch (err) { /* jugada que ya no sirve */ } }
+    else if (t.hasAttribute('data-ma-buscar')) buscarParecidas();
+    else if (t.dataset.maVer) abrirMaestro(t.dataset.maVer, +t.dataset.ply || 0);
+    else if (t.dataset.maIr) irAn(+t.dataset.maIr);
+    else if (t.hasAttribute('data-ma-volver')) volverDeMaestro();
+});
+
+// En «Aprender» de una apertura: qué juegan los maestros en cada posición de la línea.
+async function pintarApMaestros(fen, sig) {
+    const caja = $('#aj-ap-maestros');
+    if (!Maestros.hay() || modo !== 'ver') { caja.innerHTML = ''; return; }
+    let ex;
+    try { ex = await Maestros.explorar(fen); } catch (e) { caja.innerHTML = ''; return; }
+    if (tablero.ch.fen() !== fen) return;
+    if (!ex.total) { caja.innerHTML = '<div class="aj-ap-ma"><i class="fas fa-crown text-warning me-1"></i><span class="text-muted">Los maestros de la base no llegaron a esta posición.</span></div>'; return; }
+    const num = numJugada(fen), linea = sig && ex.jugadas.find(j => j.san === sig), mejor = ex.jugadas.find(j => j.mejor);
+    let aviso = '';
+    if (sig && !linea) aviso = `La línea sigue con <b>${num}${esc(sig)}</b>, que los maestros de la base no juegan aquí.`;
+    else if (linea && mejor && mejor !== linea && mejor.puntos - linea.puntos >= 8 && mejor.n >= 15) aviso = `Opción mejor según los maestros: <b>${num}${esc(mejor.san)}</b> saca ${mejor.puntos}% de los puntos; la de la línea, ${linea.puntos}%.`;
+    caja.innerHTML = `<div class="aj-ap-ma"><i class="fas fa-crown text-warning me-1"></i><b>Maestros aquí</b> (${ex.total.toLocaleString('es-CO')} partidas)${ex.nombre ? ` · ${esc(ex.nombre)}` : ''}: ` +
+        ex.jugadas.slice(0, 4).map(j => `<span class="${j.san === sig ? 'aj-ma-suya' : ''}">${esc(j.san)} ${j.pct}%${j.mejor ? ' <i class="fas fa-star text-warning"></i>' : ''}</span>`).join(' · ') +
+        (aviso ? `<div class="mt-1 aj-ma-aviso">${aviso}</div>` : '') + '</div>';
+}
 
 // --- Pantalla completa ------------------------------------------------------------------------------------------------
 function ponerCompleta(si) {

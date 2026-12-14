@@ -120,6 +120,7 @@
           <div class="aj-jugadas" id="aj-jugadas"></div>
           <div id="aj-ap-editar" class="aj-ap-editar small"></div>
           <div id="aj-ap-ramas" class="aj-ap-ramas small"></div>
+          <div id="aj-ap-maestros" class="aj-ap-maestros small"></div>
           <button class="btn btn-sm btn-outline-primary mt-2" id="aj-ap-analizar" type="button"><i class="fas fa-magnifying-glass-chart me-1"></i>Analizar esta partida con la computadora</button>
           <details class="mt-2"><summary class="fw-semibold small">El plan después de la apertura</summary><p class="small mt-1 mb-0" id="aj-ap-plan"></p></details>
         </div>
@@ -156,6 +157,11 @@
         <div id="aj-an-resumen"></div>
         <div class="aj-explicacion" id="aj-an-explica"></div>
         <div class="aj-jugadas aj-an-jugadas" id="aj-an-jugadas"></div>
+        <div class="aj-maestros" id="aj-maestros">
+          <div id="aj-ma-partida"></div>
+          <div class="aj-ma-caja"><h3 class="h6 fw-bold mb-1"><i class="fas fa-crown me-1 text-warning"></i>Qué juegan los maestros aquí</h3><div id="aj-ma-explorar" class="small"></div></div>
+          <div class="aj-ma-caja"><h3 class="h6 fw-bold mb-1"><i class="fas fa-people-arrows me-1 text-primary"></i>Partidas de maestros parecidas</h3><div id="aj-ma-parecidas" class="small"></div></div>
+        </div>
         <p class="small text-muted mt-2 mb-0">La evaluación se mide en peones: +1.0 es como tener un peón de más con blancas; −1.0, con negras; M3 es mate en 3. Motor: Stockfish (licencia GPL v3).</p>
       </div>
       <div class="tab-pane fade" id="aj-p-subir" role="tabpanel">
@@ -196,6 +202,7 @@
 {{ progreso|json_script:"aj-progreso-datos" }}
 {{ tactica_urls|json_script:"aj-tactica-urls" }}
 {{ piezas_urls|json_script:"aj-piezas-urls" }}
+{% if maestros_urls %}{{ maestros_urls|json_script:"aj-maestros-urls" }}{% endif %}
 <script src="{% static 'ajedrez/repertorio.js' %}"></script>
 <script src="{% static 'ajedrez/variantes.js' %}"></script>
 <script src="{% static 'ajedrez/plan.js' %}"></script>

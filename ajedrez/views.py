@@ -1,6 +1,7 @@
 """Entrenador de ajedrez: aperturas, defensas, principios y ejercicios. Para docentes y estudiantes."""
 import datetime
 import json
+import os
 import re
 
 from django.contrib.auth.decorators import login_required
@@ -187,6 +188,7 @@ def inicio(request):
         'url_ia': _url_ia(),
         'tactica_urls': _tactica_urls(),
         'piezas_urls': _piezas_urls(),
+        'maestros_urls': _maestros_urls(),
     })
 
 
@@ -194,6 +196,22 @@ def _tactica_urls():
     """Un archivo de problemas por cada franja de 100 puntos (se cargan solo cuando hacen falta)."""
     from django.templatetags.static import static
     return {str(b): static(f'ajedrez/tactica/r{b:02d}.json') for b in range(4, 28)}
+
+
+def _maestros_urls():
+    """Base de partidas de maestros (static/ajedrez/maestros): árbol de aperturas, nombres, posiciones y lotes de partidas."""
+    from django.templatetags.static import static
+    carpeta = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', 'ajedrez', 'maestros')
+    try:
+        archivos = sorted(os.listdir(carpeta))
+    except OSError:
+        return None
+    urls = {}
+    for f in archivos:
+        nombre, ext = os.path.splitext(f)
+        if ext in ('.json', '.bin'):
+            urls[nombre] = static(f'ajedrez/maestros/{f}')
+    return urls if {'arbol', 'nombres', 'estructuras'} <= set(urls) else None
 
 
 ESTILOS_PIEZAS = ('madera', 'caricatura', 'plano', 'marmol', 'animales', 'merida', 'chessnut')

@@ -251,3 +251,22 @@ body.aj-sin-scroll{overflow:hidden}
 .aj.tablero-caoba .aj-casilla:not(.os) .coord{color:#5b3a1e}.aj.tablero-caoba .aj-casilla.os .coord{color:#f6e3c4}
 .aj-creditos{margin-top:8px;font-size:.72rem;color:#64748b}
 .aj.tablero-caoba .aj-casilla.jaque{background:radial-gradient(circle,#ef4444 0,#ef4444 30%,transparent 75%),linear-gradient(160deg,#e9cfa0,#c9874f)}
+/* Maestros: qué juegan aquí, partidas parecidas y famosas */
+.aj-maestros{margin-top:12px}
+.aj-ma-caja{border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin-top:10px;background:#fff}
+.aj-ma-tabla{font-size:.82rem}
+.aj-ma-tabla td,.aj-ma-tabla th{padding:2px 4px;vertical-align:middle}
+.aj-ma-tabla tr.aj-ma-suya td{background:#eff6ff}
+.aj-ma-barra{display:flex;height:12px;min-width:90px;border-radius:6px;overflow:hidden;border:1px solid #cbd5e1}
+.aj-ma-barra span,.aj-ma-ley{display:inline-block;height:100%}
+.aj-ma-barra .w,.aj-ma-ley.w{background:#f8fafc}
+.aj-ma-barra .d,.aj-ma-ley.d{background:#94a3b8}
+.aj-ma-barra .b,.aj-ma-ley.b{background:#334155}
+.aj-ma-ley{width:10px;height:10px;border:1px solid #94a3b8;border-radius:2px;vertical-align:middle}
+.aj-ma-aviso{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:6px 8px;margin-bottom:6px}
+.aj-ma-item{border-top:1px solid #e2e8f0;padding:6px 0}
+.aj-ma-item.famosa{background:#fffbeb;padding:6px;border-radius:8px}
+.aj-ma-viendo{background:#eef2ff;border:1px solid #c7d2fe;border-radius:12px;padding:8px 10px;margin-top:10px;font-size:.88rem}
+.aj-ma-nota{background:#fff;border-left:3px solid #6366f1;padding:6px 8px;border-radius:6px}
+.aj-ap-ma{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;margin-top:8px}
+.aj-ap-ma .aj-ma-suya{font-weight:700;color:#1d4ed8}
