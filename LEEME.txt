@@ -1,38 +1,12 @@
-MEJORAS MCOLEGIO — PAQUETE 0175 (Ajedrez: piezas y tablero de caoba)
-====================================================================
+Paquete 0176 — Botón «Subir entrenamiento o ejercicios» en el entrenador de ajedrez
 
-Qué trae
---------
-En la pestaña "Estilo" del Entrenador de ajedrez:
-- Piezas "Staunton (Mérida)": el estilo clásico de diagrama, con sombras, como el de la
-  imagen que envió.
-- Piezas "Chessnut": también clásicas, con trazo más marcado.
-- Casillas "Caoba (con vetas)": madera clara y caoba con vetas, marco oscuro, y las letras
-  y números en las esquinas de las casillas (números arriba a la izquierda en la columna a,
-  letras abajo a la derecha en la fila 1).
+Copie las carpetas encima del proyecto (reemplazan 2 archivos):
+  ajedrez/static/ajedrez/entrenador.js
+  ajedrez/static/ajedrez/entrenador.css
 
-Licencias (ya incluidas, no hay que hacer nada)
------------------------------------------------
-- Mérida: Armando Hernández Marroquín, licencia GPL versión 2 o posterior.
-- Chessnut: Alexis Luengas, licencia Apache 2.0.
-Ambas vienen del proyecto Lichess. En cada carpeta de piezas van el archivo LICENCIA.txt
-y los originales en la carpeta "fuente". En la pestaña Estilo aparece el crédito a los autores.
-Las piezas que se ven en programas comerciales (por ejemplo ChessBase o Chess.com) no se
-usaron: tienen derechos de autor.
+Después ejecute:  python manage.py collectstatic --noinput
+y recargue la página del entrenador con Ctrl+F5.
 
-Archivos
---------
-- ajedrez/views.py
-- ajedrez/static/ajedrez/entrenador.js y entrenador.css
-- ajedrez/static/ajedrez/piezas/merida/ y ajedrez/static/ajedrez/piezas/chessnut/ (nuevas)
-
-Cómo instalar
--------------
-Va después del paquete 0173 (el entrenador completo).
-1. Copie el contenido de la carpeta mejoras-mcolegio sobre el proyecto, respetando las rutas.
-2. python manage.py collectstatic --noinput
-3. Reinicie la aplicación (Reload en PythonAnywhere).
-4. Abra el entrenador con Ctrl + F5. En "Estilo", escoja "Caoba (con vetas)" y
-   "Staunton (Mérida)". Queda guardado para la próxima vez.
-
-No necesita migraciones.
+Novedad: al lado de «Estilo» aparece el botón verde «Subir entrenamiento o ejercicios».
+Abre de una vez el selector de archivos (.zip con capítulos, .pgn o .txt). Lo que suba queda solo en su cuenta.
+No hay cambios en la base de datos (no requiere migrate).
