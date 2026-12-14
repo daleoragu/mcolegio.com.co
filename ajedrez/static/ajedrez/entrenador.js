@@ -2253,6 +2253,14 @@ $('#aj-estilo-pestana').addEventListener('click', () => {
     if ($('#aj-estilo').classList.contains('d-none')) $('#aj-estilo-btn').click();
     $('#aj-estilo').scrollIntoView({behavior: 'smooth', block: 'center'});
 });
+// Al lado de «Estilo»: subir de una vez un entrenamiento completo (.zip con capítulos) o ejercicios (.pgn / .txt).
+document.querySelector('.aj-pestanas').insertAdjacentHTML('beforeend', '<li class="nav-item"><button class="nav-link aj-pestana-subir" type="button" id="aj-subir-pestana" title="Suba un plan de entrenamiento (.zip) o un archivo de ejercicios (.pgn, .txt); queda solo para usted"><i class="fas fa-cloud-arrow-up me-1"></i>Subir entrenamiento o ejercicios</button></li>');
+$('#aj-subir-pestana').addEventListener('click', () => {
+    const tab = document.querySelector('[data-bs-target="#aj-p-subir"]');
+    if (tab) (window.bootstrap && bootstrap.Tab ? bootstrap.Tab.getOrCreateInstance(tab).show() : tab.click());
+    $('#aj-imp-archivo').click();
+    setTimeout(() => $('#aj-imp-estado').scrollIntoView({behavior: 'smooth', block: 'center'}), 200);
+});
 $('#aj-estilo-btn').addEventListener('click', () => {
     const p = $('#aj-estilo'), abrir = p.classList.contains('d-none');
     if (abrir) pintarEstilo();
