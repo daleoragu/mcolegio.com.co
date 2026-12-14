@@ -17,6 +17,7 @@ _FEN = re.compile(r'^[pnbrqkPNBRQK1-8/]{15,90} [wb] (-|[KQkq]{1,4}) (-|[a-h][36]
 MAX_CAJA = 5
 MAX_PROPIOS = 1500
 MAX_CUERPO = 6_000_000
+_CLASES = re.compile(r'^[mueboig.-]{0,400}$')
 ORIGENES = ('', 'archivo', 'mcolegio', 'chesscom', 'lichess', 'imagen')
 _URL_PARTIDA = re.compile(r'^https://(www\.chess\.com|lichess\.org)/[A-Za-z0-9/_\-?=.#]{1,120}$')
 _USUARIO = re.compile(r'^[A-Za-z0-9_\-]{2,30}$')
@@ -66,6 +67,13 @@ def _propio(v):
         p['precision'] = max(0, min(100, round(float(v['precision']), 1)))
     if isinstance(v.get('errores'), list) and len(v['errores']) == 3:
         p['errores'] = [_entero(x, 0, 500) for x in v['errores']]
+    if tipo == 'partida' and isinstance(v.get('relojes'), list):    # segundos que quedaban en el reloj después de cada jugada (-1: no se sabe)
+        rel = [_entero(x, -1, 36000) if isinstance(x, (int, float)) else -1 for x in v['relojes'][:len(jugadas)]]
+        if any(x >= 0 for x in rel):
+            p['relojes'] = rel
+            p['inc'] = _entero(v.get('inc'), 0, 600)
+    if tipo == 'partida' and isinstance(v.get('clases'), str) and _CLASES.match(v['clases']):
+        p['clases'] = v['clases'][:len(jugadas)]      # una letra por jugada: cómo la calificó la computadora
     if tipo == 'partida' and v.get('grupo'):          # rama de un repertorio con variantes
         p['grupo'] = _texto(v.get('grupo'), 60)
         p['rama'] = _texto(v.get('rama'), 80)
@@ -108,6 +116,18 @@ def _juego(v):
         salida['partidas_elo'] = _entero(v.get('partidas_elo'), 0, 100000)
     if cuenta.get('sitio') in ('chesscom', 'lichess') and _USUARIO.match(str(cuenta.get('usuario') or '')):
         salida['cuenta'] = {'sitio': cuenta['sitio'], 'usuario': cuenta['usuario']}
+    for k in ('ayuda_libro', 'ayuda_chances', 'ayuda_eval'):   # el entrenador al lado mientras juega
+        if isinstance(v.get(k), bool):
+            salida[k] = v[k]
+    finales = {}
+    for k, x in list((v.get('finales') or {}).items())[:40]:
+        if _ID.match(str(k)) and isinstance(x, (list, tuple)) and len(x) == 3:
+            finales[k] = [_entero(x[0], 0, 100000), _entero(x[1], 0, 100000), _entero(x[2], 0, 1000)]
+    salida['finales'] = finales
+    for k in ('ventaja', 'adivina'):            # [intentos, logrados, mejor]
+        x = v.get(k)
+        if isinstance(x, (list, tuple)) and len(x) == 3:
+            salida[k] = [_entero(x[0], 0, 100000), _entero(x[1], 0, 1000000), _entero(x[2], 0, 100000)]
     for x in (v.get('historial') or [])[-300:]:
         if isinstance(x, (list, tuple)) and len(x) == 3 and _fecha(x[0]) and x[2] in ('gane', 'perdi', 'tablas'):
             salida['historial'].append([_fecha(x[0]), _entero(x[1], 400, 3200), x[2]])
@@ -155,6 +175,9 @@ def limpiar(datos):
         if _ID.match(str(clave)) and isinstance(v, dict):
             ejercicios[clave] = {'resuelto': bool(v.get('resuelto')), 'intentos': _entero(v.get('intentos'), 0, 100000),
                                  'fecha': _fecha(v.get('fecha'))}
+            if v.get('caja') is not None:             # repaso espaciado (mates que se escaparon)
+                ejercicios[clave]['caja'] = _entero(v.get('caja'), 0, MAX_CAJA)
+                ejercicios[clave]['proxima'] = _fecha(v.get('proxima'))
     plan = {}
     for clave, v in list((datos.get('plan') or {}).items())[:100]:
         if _ID.match(str(clave)) and _fecha(v):

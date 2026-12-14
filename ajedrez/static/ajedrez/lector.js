@@ -27,7 +27,10 @@
         const items = [];
         let intro = '', i = 0;
         const s = String(texto || '');
-        const nota = c => { c = c.replace(/\[%[^\]]*\]/g, '').trim(); if (!c) return; if (items.length) items[items.length - 1].nota = (items[items.length - 1].nota ? items[items.length - 1].nota + ' ' : '') + c; else intro += (intro ? ' ' : '') + c; };
+        const nota = c => {
+            const k = /\[%clk\s+(\d+):(\d+):(\d+(?:\.\d+)?)\]/.exec(c);              // reloj de Chess.com / Lichess
+            if (k && items.length) items[items.length - 1].clk = Math.round(+k[1] * 3600 + +k[2] * 60 + +k[3]);
+            c = c.replace(/\[%[^\]]*\]/g, '').trim(); if (!c) return; if (items.length) items[items.length - 1].nota = (items[items.length - 1].nota ? items[items.length - 1].nota + ' ' : '') + c; else intro += (intro ? ' ' : '') + c; };
         while (i < s.length) {
             const c = s[i];
             if (c === '{') { const f = s.indexOf('}', i); nota(s.slice(i + 1, f < 0 ? s.length : f)); i = f < 0 ? s.length : f + 1; continue; }
@@ -249,7 +252,12 @@
                 if (sol.length % 2 === 0) sol = sol.slice(0, -1);
                 const c = new Chess(fen); sol.forEach(s => c.move(s));
                 items.push({tipo: 'ejercicio', fen, sol, mate: c.isCheckmate(), titulo: titulo || (c.isCheckmate() ? `Mate en ${Math.ceil(sol.length / 2)}` : 'Ejercicio'), nota: f.intro});
-            } else items.push({tipo: 'partida', fen, jugadas: r.jugadas, titulo: titulo || 'Partida: ' + r.jugadas.slice(0, 4).map((j, k) => (k % 2 ? '' : (k / 2 + 1) + '.') + j[0]).join(' '), nota: f.intro, resultado: cab.Result || '', grupo: cab.StudyName || ''});
+            } else {
+                const p = {tipo: 'partida', fen, jugadas: r.jugadas, titulo: titulo || 'Partida: ' + r.jugadas.slice(0, 4).map((j, k) => (k % 2 ? '' : (k / 2 + 1) + '.') + j[0]).join(' '), nota: f.intro, resultado: cab.Result || '', grupo: cab.StudyName || ''};
+                const rel = f.items.slice(0, r.jugadas.length).map(it => it.clk === undefined ? -1 : it.clk);
+                if (rel.some(x => x >= 0)) { p.relojes = rel; p.inc = +((/\+(\d+)/.exec(cab.TimeControl || '') || [])[1] || 0); }
+                items.push(p);
+            }
         };
         for (const linea of lineas) {
             const cab = /^\s*\[(\w+)\s+"(.*)"\s*\]\s*$/.exec(linea);

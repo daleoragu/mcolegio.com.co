@@ -92,6 +92,17 @@ export const Maestros = {
         return {id, blancas, negras, eloB, eloN, ano, evento, res, tituloB, tituloN, sans: jugadas.split(' ')};
     },
 
+    // Una partida al azar que terminó con ganador y es larga (para «Adivine la jugada del maestro»).
+    async azar() {
+        const a = await this.arbol(), n = a.mostradas || a.lote;
+        let pg = null;
+        for (let i = 0; i < 12; i++) {
+            pg = await this.partida(Math.floor(Math.random() * n)).catch(() => null);
+            if (pg && pg.res !== '1/2-1/2' && pg.sans.length >= 40) return pg;
+        }
+        return pg;
+    },
+
     async clasicas() {
         const lista = await traer('clasicas');
         lista.forEach(c => { if (!c.sans) c.sans = c.jugadas.split(' '); });

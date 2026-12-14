@@ -112,6 +112,23 @@ class Limpiar(SimpleTestCase):
         self.assertEqual(len(limpiar({'actividad': {'dias': {f'2026-{m:02d}-{d:02d}': {'t': 1} for m in range(1, 13) for d in range(1, 28)}}})['actividad']['dias']), 120)
 
     @skipUnless(shutil.which('node'), 'Necesita node para revisar las jugadas')
+    def test_reloj_clases_y_entrenamientos(self):
+        base = {'id': 'mp_r1', 'tipo': 'partida', 'titulo': 'x', 'lado': 'w', 'jugadas': [['e4', ''], ['e5', ''], ['Nf3', '']], 'origen': 'lichess'}
+        p = limpiar({'propios': [dict(base, relojes=[599, 'x', 99999, 5, 7], inc=9999, clases='mb?g<script>')]})['propios'][0]
+        self.assertEqual((p['relojes'], p['inc']), ([599, -1, 36000], 600))
+        self.assertNotIn('clases', p)
+        p = limpiar({'propios': [dict(base, relojes=['a', None], clases='mbgoooo')]})['propios'][0]
+        self.assertNotIn('relojes', p)
+        self.assertEqual(p['clases'], 'mbg')
+        j = limpiar({'juego': {'ayuda_libro': False, 'ayuda_eval': 'si', 'finales': {'dama': [3, 2, 9], '<x>': [1, 1, 1], 'torre': [1, 2]},
+                               'ventaja': [5, '2', -1], 'adivina': [1, 2]}})['juego']
+        self.assertFalse(j['ayuda_libro']); self.assertNotIn('ayuda_eval', j)
+        self.assertEqual(j['finales'], {'dama': [3, 2, 9]})
+        self.assertEqual(j['ventaja'], [5, 2, 0]); self.assertNotIn('adivina', j)
+        e = limpiar({'ejercicios': {'mp_e1': {'resuelto': True, 'intentos': 2, 'caja': 3, 'proxima': '2026-12-20'}, 'mp_e2': {'resuelto': False, 'intentos': 1}}})['ejercicios']
+        self.assertEqual((e['mp_e1']['caja'], e['mp_e1']['proxima']), (3, '2026-12-20'))
+        self.assertNotIn('caja', e['mp_e2'])
+
     def test_jugadas_del_repertorio_son_legales(self):
         with tempfile.TemporaryDirectory() as d:
             chess = Path(d) / 'chess.mjs'

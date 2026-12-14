@@ -25,6 +25,7 @@
     <div class="aj-tablero-caja">
       <div class="aj-barra-tablero">
         <button class="btn btn-sm btn-outline-secondary" id="aj-estilo-btn" type="button" title="Colores del tablero y estilo de las piezas" aria-expanded="false" aria-controls="aj-estilo"><i class="fas fa-palette me-1"></i><span>Tablero y piezas</span></button>
+        <span class="aj-lupa" role="group" aria-label="Tamaño del tablero"><button type="button" id="aj-zoom-menos" title="Achicar el tablero"><i class="fas fa-magnifying-glass-minus"></i></button><span id="aj-zoom-txt" title="Tamaño normal" role="button">100%</span><button type="button" id="aj-zoom-mas" title="Agrandar el tablero"><i class="fas fa-magnifying-glass-plus"></i></button></span>
         <button class="btn btn-sm btn-outline-secondary" id="aj-completa" type="button" title="Pantalla completa (Esc para salir)"><i class="fas fa-expand me-1"></i><span>Pantalla completa</span></button>
       </div>
       <div class="aj-tablero" id="aj-tablero" aria-label="Tablero de ajedrez"></div>
@@ -63,14 +64,28 @@
             <option value="15+10">15 min + 10 s</option><option value="30+0">30 min</option>
           </select>
           <div class="form-check form-switch small"><input class="form-check-input" type="checkbox" id="aj-jg-avisos" checked><label class="form-check-label" for="aj-jg-avisos">Avisarme si cometo un error grave (puedo pensar otra jugada)</label></div>
+          <div class="aj-jg-ayudas small mb-1"><div class="fw-semibold"><i class="fas fa-user-graduate me-1"></i>Entrenador al lado</div>
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="aj-jg-libro" checked><label class="form-check-label" for="aj-jg-libro">Decirme si voy por la teoría (jugadas de libro de los maestros)</label></div>
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="aj-jg-chances" checked><label class="form-check-label" for="aj-jg-chances">Avisarme cuando tenga mate o una jugada ganadora (sin decirme cuál)</label></div>
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="aj-jg-eval"><label class="form-check-label" for="aj-jg-eval">Mostrar quién va ganando</label></div>
+          </div>
           <div class="form-check form-switch small mb-2"><input class="form-check-input" type="checkbox" id="aj-jg-posicion"><label class="form-check-label" for="aj-jg-posicion">Empezar desde la posición que hay en el tablero</label></div>
           <button class="btn btn-primary w-100" id="aj-jg-empezar" type="button"><i class="fas fa-play me-1"></i>Jugar</button>
+          <div class="aj-jg-especiales mt-3">
+            <div class="fw-semibold small mb-1"><i class="fas fa-dumbbell me-1"></i>Entrenamientos contra la computadora</div>
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn btn-sm btn-outline-success" type="button" data-esp="ventaja"><i class="fas fa-arrow-trend-up me-1"></i>Convertir la ventaja</button>
+              <button class="btn btn-sm btn-outline-primary" type="button" data-esp="finales"><i class="fas fa-chess-king me-1"></i>Finales básicos</button>
+            </div>
+            <div id="aj-jg-especial" class="small mt-2"></div>
+          </div>
           <div id="aj-jg-historial" class="small mt-3"></div>
         </div>
         <div id="aj-jg-partida" class="d-none">
           <div class="aj-reloj rival" id="aj-jg-reloj-rival"><span class="quien"></span><span class="t"></span></div>
           <div class="aj-jg-estado" id="aj-jg-estado" role="status" aria-live="polite"></div>
           <div id="aj-jg-aviso"></div>
+          <div class="aj-jg-coach" id="aj-jg-coach"><div id="aj-jg-c-libro"></div><div id="aj-jg-c-chance"></div><div id="aj-jg-c-eval"></div></div>
           <div class="aj-jugadas" id="aj-jg-jugadas"></div>
           <div class="aj-reloj mio" id="aj-jg-reloj-mio"><span class="quien"></span><span class="t"></span></div>
           <div class="d-flex flex-wrap gap-2 mt-2" id="aj-jg-botones">
