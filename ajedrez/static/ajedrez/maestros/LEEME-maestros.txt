@@ -1,0 +1,20 @@
+Base de partidas de maestros del entrenador de ajedrez
+======================================================
+
+arbol.json, p000.json ... p038.json, estructuras.bin
+  Hechos a partir de las partidas de las transmisiones oficiales de Lichess (https://database.lichess.org/#broadcasts),
+  publicadas bajo la licencia Creative Commons Atribución-CompartirIgual 4.0 (CC BY-SA 4.0,
+  https://creativecommons.org/licenses/by-sa/4.0/). Estos archivos derivados se comparten bajo la misma licencia.
+  Se tomaron las 42 708 partidas de 2020 a 2026 en las que los dos jugadores tenían 2500 o más de Elo (sin partidas
+  entre programas ni de bala o relámpago). arbol.json resume qué se jugó en cada posición de las primeras 12 jugadas (con al menos 3 partidas)
+  y cómo terminó; los lotes p*.json guardan 19 339 de esas partidas; estructuras.bin guarda los peones, los reyes y el
+  material de cada una en las jugadas 9, 13 y 17 para encontrar posiciones parecidas.
+  Gracias a Lichess.org, a los organizadores de los torneos y a quienes transmiten las partidas.
+
+nombres.json
+  Nombres de las aperturas de https://github.com/lichess-org/chess-openings (dominio público, CC0), con los nombres
+  de las familias traducidos al español.
+
+clasicas.json
+  Partidas clásicas famosas (1750-1956). Las jugadas son hechos históricos; la idea y los comentarios son propios de
+  mcolegio.

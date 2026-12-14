@@ -1,12 +1,25 @@
-Paquete 0176 — Botón «Subir entrenamiento o ejercicios» en el entrenador de ajedrez
+Mejoras mcolegio 0181 - Ajedrez: 6 entrenamientos nuevos y lupa del tablero
+=========================================================================
 
-Copie las carpetas encima del proyecto (reemplazan 2 archivos):
+Copie estas carpetas sobre el proyecto (mismas rutas) y despliegue.
+No hay migraciones. Después ejecute: python manage.py collectstatic
+
+Archivos:
+  ajedrez/views.py                        (guarda relojes, calificaciones, ayudas, finales, ventaja, adivina y repaso de mates)
+  ajedrez/templates/ajedrez/inicio.html   (interruptores del entrenador, botones de entrenamientos, lupa)
   ajedrez/static/ajedrez/entrenador.js
   ajedrez/static/ajedrez/entrenador.css
+  ajedrez/static/ajedrez/lector.js        (lee los relojes [%clk] de los PGN)
+  ajedrez/static/ajedrez/maestros.js      (partida de maestros al azar)
 
-Después ejecute:  python manage.py collectstatic --noinput
-y recargue la página del entrenador con Ctrl+F5.
+Qué trae:
+ 1. Jugar: entrenador al lado (jugada de libro / salió de la teoría, aviso de mate o ventaja sin decir cuál, evaluación opcional).
+ 2. Jugar: «Convertir la ventaja» con posiciones de sus propias partidas en las que iba ganando.
+ 3. Ejercicios: «Mates que se me escaparon» con repaso espaciado (1, 3, 7, 14 y 30 días) y botón «Repasar hoy».
+ 4. Analizar y Mi progreso: tiempo que pensó cada jugada y tarjeta «Sus errores y el reloj».
+ 5. Analizar: juego «Adivine la jugada del maestro» (3, 2, 1 o 0 puntos por jugada).
+ 6. Jugar: finales básicos (dama, dos torres, torre, rey y peón, regla del cuadrado, Lucena y Philidor).
+ +  Lupa (- 100% +) arriba del tablero para achicarlo o agrandarlo; sirve en pantalla completa del iPad.
 
-Novedad: al lado de «Estilo» aparece el botón verde «Subir entrenamiento o ejercicios».
-Abre de una vez el selector de archivos (.zip con capítulos, .pgn o .txt). Lo que suba queda solo en su cuenta.
-No hay cambios en la base de datos (no requiere migrate).
+Para tener el tiempo por jugada en sus partidas ya guardadas: vuelva a tocar «Traer» (Chess.com o Lichess)
+y después «Analizar mis partidas».

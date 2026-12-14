@@ -3,7 +3,7 @@
 .aj-logo{display:inline-block;width:30px;height:30px;vertical-align:-6px;margin-right:8px;background:linear-gradient(135deg,var(--oscuro) 25%,var(--claro) 25%,var(--claro) 50%,var(--oscuro) 50%,var(--oscuro) 75%,var(--claro) 75%);background-size:15px 15px;border-radius:6px}
 .aj-pestanas{gap:4px;margin-bottom:12px;flex-wrap:wrap}
 .aj-pestanas .nav-link{border-radius:999px;padding:.35rem .9rem;font-size:.9rem}
-.aj-cuerpo{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:20px;align-items:start}
+.aj-cuerpo{display:grid;grid-template-columns:minmax(0,calc(560px * var(--aj-zoom,1))) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:900px){.aj-cuerpo{grid-template-columns:1fr}}
 .aj-tablero-caja{position:sticky;top:calc(var(--aj-cab,64px) + 6px)}
 .aj-barra-tablero{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-bottom:6px}
@@ -87,7 +87,7 @@ button.aj-act:hover{border-color:var(--etapa,#1d4ed8);background:#fff}
 .aj-act.tarea > i{color:#b45309}
 .aj-act.tarea.respondida{background:#f0fdf4;border-color:#bbf7d0}.aj-act.tarea.respondida > i{color:#15803d}
 .aj-resp{margin-top:6px}.aj-resp-hecha{margin-top:6px;background:#fff;border:1px solid #dcfce7;border-radius:8px;padding:6px 8px;font-size:.85rem;white-space:pre-wrap}
-.aj-resp-abrir{padding:.1rem .5rem;font-size:.78rem}.aj-pestana-estilo{color:#6d28d9}.aj-pestana-subir{color:#047857;font-weight:600}
+.aj-resp-abrir{padding:.1rem .5rem;font-size:.78rem}.aj-pestana-estilo{color:#6d28d9}.aj-pestana-subir{color:#047857;font-weight:600}#aj-sonido-btn.apagado{color:#b91c1c;border-color:#fca5a5}.aj-est-sonidos label{cursor:pointer}
 .aj-lecturas{display:grid;gap:4px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;font-size:.88rem}
 @media (prefers-reduced-motion:reduce){.aj-pieza{transition:none}.aj-tablero.error{animation:none}.aj-casilla.pista::before{animation:none}}
 
@@ -122,11 +122,11 @@ button.aj-act:hover{border-color:var(--etapa,#1d4ed8);background:#fff}
 .aj.completa{position:fixed;inset:0;z-index:1085;background:#f4f6fb;overflow:auto;padding:10px 18px 18px;margin:0;max-width:none;height:100vh;height:100dvh;overscroll-behavior:contain}
 .aj.completa .aj-cabeza{display:none}
 .aj.completa .aj-pestanas{margin-bottom:8px}
-.aj.completa .aj-cuerpo{grid-template-columns:minmax(0,min(calc(100vh - 140px),62vw)) minmax(300px,1fr)}
+.aj.completa .aj-cuerpo{grid-template-columns:minmax(0,min(calc((100vh - 140px) * var(--aj-zoom,1)),calc(62vw * var(--aj-zoom,1)),calc(100vw - 340px))) minmax(300px,1fr)}
 .aj.completa .aj-tablero-caja{top:0}
 .aj.completa .aj-lado{max-height:calc(100vh - 80px);overflow-y:auto;padding-right:4px}
 @media (max-width:900px){.aj.completa .aj-cuerpo{grid-template-columns:1fr}.aj.completa .aj-lado{max-height:none}
-  .aj.completa .aj-tablero-caja{top:-10px}.aj.completa .aj-tablero{width:min(100%,56vh,56dvh)}}
+  .aj.completa .aj-tablero-caja{top:-10px}.aj.completa .aj-tablero{width:min(100%,calc(56vh * var(--aj-zoom,1)),calc(56dvh * var(--aj-zoom,1)));margin:0 auto}}
 body.aj-sin-scroll{overflow:hidden}
 .aj-an-jugadas button.actual{background:#1d4ed8;color:#fff}
 
@@ -235,7 +235,7 @@ body.aj-sin-scroll{overflow:hidden}
 /* En pantallas angostas (iPad vertical, teléfono) el tablero queda fijo arriba mientras se desplaza el panel. */
 @media (max-width:900px){
   .aj-tablero-caja{position:sticky;top:var(--aj-cab,56px);z-index:20;background:#f4f6fb;padding:6px 0 4px;box-shadow:0 8px 10px -10px rgba(15,23,42,.35)}
-  .aj-tablero{width:min(100%,46vh,46dvh);margin:0 auto}
+  .aj-tablero{width:min(100%,calc(46vh * var(--aj-zoom,1)),calc(46dvh * var(--aj-zoom,1)));margin:0 auto}
   .aj-bajo{max-width:min(100%,92vw);margin:0 auto}
   .aj-estilo{max-height:38vh;overflow-y:auto}
   /* Lo que se trae a la vista queda debajo del tablero fijo y encima de la barra de abajo. */
@@ -251,3 +251,49 @@ body.aj-sin-scroll{overflow:hidden}
 .aj.tablero-caoba .aj-casilla:not(.os) .coord{color:#5b3a1e}.aj.tablero-caoba .aj-casilla.os .coord{color:#f6e3c4}
 .aj-creditos{margin-top:8px;font-size:.72rem;color:#64748b}
 .aj.tablero-caoba .aj-casilla.jaque{background:radial-gradient(circle,#ef4444 0,#ef4444 30%,transparent 75%),linear-gradient(160deg,#e9cfa0,#c9874f)}
+/* Maestros: qué juegan aquí, partidas parecidas y famosas */
+.aj-maestros{margin-top:12px}
+.aj-ma-caja{border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin-top:10px;background:#fff}
+.aj-ma-tabla{font-size:.82rem}
+.aj-ma-tabla td,.aj-ma-tabla th{padding:2px 4px;vertical-align:middle}
+.aj-ma-tabla tr.aj-ma-suya td{background:#eff6ff}
+.aj-ma-barra{display:flex;height:12px;min-width:90px;border-radius:6px;overflow:hidden;border:1px solid #cbd5e1}
+.aj-ma-barra span,.aj-ma-ley{display:inline-block;height:100%}
+.aj-ma-barra .w,.aj-ma-ley.w{background:#f8fafc}
+.aj-ma-barra .d,.aj-ma-ley.d{background:#94a3b8}
+.aj-ma-barra .b,.aj-ma-ley.b{background:#334155}
+.aj-ma-ley{width:10px;height:10px;border:1px solid #94a3b8;border-radius:2px;vertical-align:middle}
+.aj-ma-aviso{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:6px 8px;margin-bottom:6px}
+.aj-ma-item{border-top:1px solid #e2e8f0;padding:6px 0}
+.aj-ma-item.famosa{background:#fffbeb;padding:6px;border-radius:8px}
+.aj-ma-viendo{background:#eef2ff;border:1px solid #c7d2fe;border-radius:12px;padding:8px 10px;margin-top:10px;font-size:.88rem}
+.aj-ma-nota{background:#fff;border-left:3px solid #6366f1;padding:6px 8px;border-radius:6px}
+.aj-ap-ma{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 8px;margin-top:8px}
+.aj-ap-ma .aj-ma-suya{font-weight:700;color:#1d4ed8}
+.aj-an-t{font-size:.65rem;color:#94a3b8;margin-left:2px;font-weight:400}
+.aj-an-t.rapida{color:#dc2626}
+.aj-an-t.larga{color:#2563eb}
+
+/* Lupa del tablero (iPad: achicarlo para que quepa todo en pantalla completa, o agrandarlo) */
+.aj-lupa{display:inline-flex;align-items:center;border:1px solid #6c757d;border-radius:999px;background:#fff;overflow:hidden}
+.aj-lupa button{border:0;background:transparent;padding:2px 10px;font-size:.85rem;color:#495057;min-height:31px}
+.aj-lupa button:hover{background:#e9ecef}.aj-lupa button:disabled{opacity:.35}
+.aj-lupa span{font-size:.75rem;color:#6c757d;min-width:38px;text-align:center}
+/* Entrenador al lado (jugar contra la computadora) */
+.aj-jg-ayudas{display:flex;flex-wrap:wrap;gap:4px 14px;padding:6px 10px;border:1px dashed #cbd5e1;border-radius:10px;margin-bottom:8px}
+.aj-jg-coach:empty{display:none}
+.aj-jg-nota{font-size:.85rem;border-radius:10px;padding:6px 10px;margin-top:6px;background:#f1f5f9;border-left:4px solid #64748b}
+.aj-jg-nota.libro{border-left-color:#8b5cf6;background:#f5f3ff}
+.aj-jg-nota.chance{border-left-color:#f59e0b;background:#fffbeb}
+.aj-jg-nota.bien{border-left-color:#16a34a;background:#f0fdf4}
+.aj-jg-nota.eval{border-left-color:#0ea5e9;background:#f0f9ff}
+.aj-jg-especiales{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+#aj-jg-especial{font-size:.85rem;margin-top:6px}
+.aj-esp-item{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:6px;background:#fff}
+/* Adivine la jugada del maestro: se ocultan las jugadas que vienen y lo que las delata */
+.aj-adv{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:.9rem}
+.aj-adv-marcador{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font-size:.95rem}
+.aj-adv-ultimo{margin-top:6px;padding:6px 10px;background:#fff;border-radius:8px}
+.aj.aj-adivinando #aj-an-jugadas,.aj.aj-adivinando #aj-an-explica,.aj.aj-adivinando #aj-an-barra,.aj.aj-adivinando #aj-an-resumen,
+.aj.aj-adivinando .aj-ma-caja,.aj.aj-adivinando [data-c="an-mejor"],.aj.aj-adivinando [data-c="an-sig"],.aj.aj-adivinando [data-c="an-fin"],
+.aj.aj-adivinando [data-c="an-ant"],.aj.aj-adivinando [data-c="an-ini"],.aj.aj-adivinando [data-c="an-nueva"]{display:none!important}

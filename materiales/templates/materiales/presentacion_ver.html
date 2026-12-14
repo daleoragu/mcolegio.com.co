@@ -98,6 +98,7 @@
 {{ motor|json_script:"datos" }}
 <script src="{% static 'materiales/presentaciones/iconos.js' %}"></script>
 <script src="{% static 'materiales/presentaciones/motor.js' %}"></script>
+<script src="{% static 'materiales/presentaciones/voz_equipo.js' %}"></script>
 <script>
 (function () {
   'use strict';
@@ -106,6 +107,11 @@
   const canvas = document.getElementById('lienzo');
   const motor = new MotorPresentacion(canvas, c, {urlImagen: id => base + 'img/' + id + '/', urlAudio: id => base + 'audio/' + id + '/', duracionAudio: datos.audios || {}});
   const $ = id => document.getElementById(id);
+  // Voz del equipo: el personaje lee lo que dice con las voces instaladas (solo al presentar, no en el video).
+  motor.op.alHablar = (el, texto) => {
+    if (!andando || silencio || grabando || !window.VozEquipo) return false;
+    VozEquipo.decir(texto, {voz: el.voz_eq, tono: el.voz_tono});
+  };
   const parametros = new URLSearchParams(location.search);
 
   let t = 0, andando = false, ultimo = 0, conToque = c.estilo !== 'pizarra', silencio = false, grabando = false;
@@ -188,6 +194,7 @@
     andando = false;
     $('icono-play').setAttribute('d', 'M7 4v16l13-8z');
     todos().forEach(a => a.pause());
+    if (window.VozEquipo) { VozEquipo.callar(); motor.reiniciarHabla(); }
   }
   function terminado() { if (!grabando) quieto(false); }
 
@@ -244,6 +251,7 @@
   canvas.addEventListener('click', () => { if (!andando && t === 0) reproducir(); else siguiente(); });
   $('sonido').addEventListener('click', () => {
     silencio = !silencio; todos().forEach(a => { a.muted = silencio; });
+    if (silencio && window.VozEquipo) VozEquipo.callar();
     $('icono-sonido').setAttribute('d', silencio ? 'M3 9v6h4l5 5V4L7 9zm16.6 3 2.1-2.1-1.4-1.4-2.1 2.1-2.1-2.1-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4z' : 'M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z');
   });
   function completa() {

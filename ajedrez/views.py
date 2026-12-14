@@ -1,6 +1,7 @@
 """Entrenador de ajedrez: aperturas, defensas, principios y ejercicios. Para docentes y estudiantes."""
 import datetime
 import json
+import os
 import re
 
 from django.contrib.auth.decorators import login_required
@@ -16,6 +17,7 @@ _FEN = re.compile(r'^[pnbrqkPNBRQK1-8/]{15,90} [wb] (-|[KQkq]{1,4}) (-|[a-h][36]
 MAX_CAJA = 5
 MAX_PROPIOS = 1500
 MAX_CUERPO = 6_000_000
+_CLASES = re.compile(r'^[mueboig.-]{0,400}$')
 ORIGENES = ('', 'archivo', 'mcolegio', 'chesscom', 'lichess', 'imagen')
 _URL_PARTIDA = re.compile(r'^https://(www\.chess\.com|lichess\.org)/[A-Za-z0-9/_\-?=.#]{1,120}$')
 _USUARIO = re.compile(r'^[A-Za-z0-9_\-]{2,30}$')
@@ -65,6 +67,13 @@ def _propio(v):
         p['precision'] = max(0, min(100, round(float(v['precision']), 1)))
     if isinstance(v.get('errores'), list) and len(v['errores']) == 3:
         p['errores'] = [_entero(x, 0, 500) for x in v['errores']]
+    if tipo == 'partida' and isinstance(v.get('relojes'), list):    # segundos que quedaban en el reloj después de cada jugada (-1: no se sabe)
+        rel = [_entero(x, -1, 36000) if isinstance(x, (int, float)) else -1 for x in v['relojes'][:len(jugadas)]]
+        if any(x >= 0 for x in rel):
+            p['relojes'] = rel
+            p['inc'] = _entero(v.get('inc'), 0, 600)
+    if tipo == 'partida' and isinstance(v.get('clases'), str) and _CLASES.match(v['clases']):
+        p['clases'] = v['clases'][:len(jugadas)]      # una letra por jugada: cómo la calificó la computadora
     if tipo == 'partida' and v.get('grupo'):          # rama de un repertorio con variantes
         p['grupo'] = _texto(v.get('grupo'), 60)
         p['rama'] = _texto(v.get('rama'), 80)
@@ -107,6 +116,18 @@ def _juego(v):
         salida['partidas_elo'] = _entero(v.get('partidas_elo'), 0, 100000)
     if cuenta.get('sitio') in ('chesscom', 'lichess') and _USUARIO.match(str(cuenta.get('usuario') or '')):
         salida['cuenta'] = {'sitio': cuenta['sitio'], 'usuario': cuenta['usuario']}
+    for k in ('ayuda_libro', 'ayuda_chances', 'ayuda_eval'):   # el entrenador al lado mientras juega
+        if isinstance(v.get(k), bool):
+            salida[k] = v[k]
+    finales = {}
+    for k, x in list((v.get('finales') or {}).items())[:40]:
+        if _ID.match(str(k)) and isinstance(x, (list, tuple)) and len(x) == 3:
+            finales[k] = [_entero(x[0], 0, 100000), _entero(x[1], 0, 100000), _entero(x[2], 0, 1000)]
+    salida['finales'] = finales
+    for k in ('ventaja', 'adivina'):            # [intentos, logrados, mejor]
+        x = v.get(k)
+        if isinstance(x, (list, tuple)) and len(x) == 3:
+            salida[k] = [_entero(x[0], 0, 100000), _entero(x[1], 0, 1000000), _entero(x[2], 0, 100000)]
     for x in (v.get('historial') or [])[-300:]:
         if isinstance(x, (list, tuple)) and len(x) == 3 and _fecha(x[0]) and x[2] in ('gane', 'perdi', 'tablas'):
             salida['historial'].append([_fecha(x[0]), _entero(x[1], 400, 3200), x[2]])
@@ -154,6 +175,9 @@ def limpiar(datos):
         if _ID.match(str(clave)) and isinstance(v, dict):
             ejercicios[clave] = {'resuelto': bool(v.get('resuelto')), 'intentos': _entero(v.get('intentos'), 0, 100000),
                                  'fecha': _fecha(v.get('fecha'))}
+            if v.get('caja') is not None:             # repaso espaciado (mates que se escaparon)
+                ejercicios[clave]['caja'] = _entero(v.get('caja'), 0, MAX_CAJA)
+                ejercicios[clave]['proxima'] = _fecha(v.get('proxima'))
     plan = {}
     for clave, v in list((datos.get('plan') or {}).items())[:100]:
         if _ID.match(str(clave)) and _fecha(v):
@@ -187,6 +211,7 @@ def inicio(request):
         'url_ia': _url_ia(),
         'tactica_urls': _tactica_urls(),
         'piezas_urls': _piezas_urls(),
+        'maestros_urls': _maestros_urls(),
     })
 
 
@@ -194,6 +219,22 @@ def _tactica_urls():
     """Un archivo de problemas por cada franja de 100 puntos (se cargan solo cuando hacen falta)."""
     from django.templatetags.static import static
     return {str(b): static(f'ajedrez/tactica/r{b:02d}.json') for b in range(4, 28)}
+
+
+def _maestros_urls():
+    """Base de partidas de maestros (static/ajedrez/maestros): árbol de aperturas, nombres, posiciones y lotes de partidas."""
+    from django.templatetags.static import static
+    carpeta = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', 'ajedrez', 'maestros')
+    try:
+        archivos = sorted(os.listdir(carpeta))
+    except OSError:
+        return None
+    urls = {}
+    for f in archivos:
+        nombre, ext = os.path.splitext(f)
+        if ext in ('.json', '.bin'):
+            urls[nombre] = static(f'ajedrez/maestros/{f}')
+    return urls if {'arbol', 'nombres', 'estructuras'} <= set(urls) else None
 
 
 ESTILOS_PIEZAS = ('madera', 'caricatura', 'plano', 'marmol', 'animales', 'merida', 'chessnut')
@@ -212,7 +253,19 @@ def _estilo(v):
     v = v if isinstance(v, dict) else {}
     e = {'casillas': v.get('casillas') if v.get('casillas') in COLORES_TABLERO else 'verde',
          'piezas': v.get('piezas') if v.get('piezas') in ESTILOS_PIEZAS + ('clasicas',) else 'clasicas',
-         'coords': v.get('coords') is not False, 'destinos': v.get('destinos') is not False}
+         'coords': v.get('coords') is not False, 'destinos': v.get('destinos') is not False,
+         # Sonidos: al mover, jaque y mate, avisos del entrenamiento; tipo de sonido, volumen y silencio total
+         'sonido': v.get('sonido') is not False, 'sonido_jaque': v.get('sonido_jaque') is not False,
+         'sonido_entreno': v.get('sonido_entreno') is not False,
+         'sonido_juego': v.get('sonido_juego') if v.get('sonido_juego') in ('madera', 'suave', 'electronico') else 'madera',
+         'volumen': _entero(v.get('volumen'), 0, 100) if v.get('volumen') not in (None, '') else 70,
+         'silencio': v.get('silencio') is True,
+         # Entrenador con voz (voces del propio equipo): quién habla, qué voz, velocidad y si dice las jugadas
+         'voz': v.get('voz') is True,
+         'entrenador': v.get('entrenador') if v.get('entrenador') in ('ana', 'leo', 'tomas', 'robot') else 'ana',
+         'voz_nombre': _texto(v.get('voz_nombre'), 100),
+         'voz_vel': _entero(v.get('voz_vel'), 60, 160) if v.get('voz_vel') not in (None, '') else 100,
+         'voz_jugadas': v.get('voz_jugadas') is True}
     if e['casillas'] == 'propio':
         if _HEX.match(str(v.get('claro') or '')) and _HEX.match(str(v.get('oscuro') or '')):
             e['claro'], e['oscuro'] = v['claro'], v['oscuro']

@@ -448,6 +448,11 @@
             this.ctx = canvas ? canvas.getContext('2d') : null;
             this.op = Object.assign({urlImagen: id => '', duracionAudio: {}, mostrarMano: true}, opciones || {});
             this.imagenes = {}; this.bocetos = {}; this.manos = {}; this.bancoImg = {}; this.tintes = {}; this.guiones = {};
+            this.creado = Date.now();
+            // Cuando termina de cargar una letra, los «guiones» hechos con la letra de reemplazo ya no sirven: se rehacen.
+            if (typeof document !== 'undefined' && document.fonts && document.fonts.addEventListener) {
+                document.fonts.addEventListener('loadingdone', () => { this.guiones = {}; if (this.op.alCargar) this.op.alCargar(); });
+            }
             this.poner(contenido);
         }
 
@@ -904,6 +909,7 @@
             if (this.porPaginas) this.dibujarDiapositivas(t, ctx, w, h);
             else this.dibujarMundo(t, ctx, w, h);
             ctx.restore();
+            this.avisarHabla(t);
             if (!this.op.mostrarMano) return;
             if (this.manoEn) { this.dibujarMano(ctx, this.manoEn, w, h); this.ultimaMano = {x: this.manoEn.x, y: this.manoEn.y, t, modo: this.manoEn.modo, mano: this.manoEn.mano}; }
             else if (this.natural() && this.ultimaMano && t > this.ultimaMano.t && t - this.ultimaMano.t < 0.45) {
@@ -914,6 +920,28 @@
         }
 
         natural() { return (this.c.movimiento || 'natural') === 'natural'; }
+
+        // Voz del equipo: avisa una vez cuando un personaje con voz empieza a decir su texto.
+        // Si alHablar devuelve false (p. ej. en pausa) no se marca como dicho.
+        avisarHabla(t) {
+            const f = this.op.alHablar;
+            if (!f) return;
+            if (!this.dichos || (this.tHabla != null && t < this.tHabla - 0.05)) this.dichos = new Set();
+            this.tHabla = t;
+            this.pasos.forEach((paso, k) => {
+                if (paso.tipo !== 'escena') return;
+                const s = this.c.escenas[paso.i];
+                if (!s) return;
+                s.elementos.forEach((el, j) => {
+                    const tm = paso.tiempos[j], texto = (el.habla || '').trim();
+                    if (!tm || tm.h0 == null || !el.voz_eq || !texto || t < tm.h0 || t >= tm.h1) return;
+                    const clave = k + ':' + j;
+                    if (this.dichos.has(clave)) return;
+                    if (f(el, texto, tm.h1 - t) !== false) this.dichos.add(clave);
+                });
+            });
+        }
+        reiniciarHabla() { this.dichos = new Set(); }
 
         progresoElemento(paso, j, t) {
             const tm = paso.tiempos[j];
@@ -1189,8 +1217,8 @@
             const fuente = this.fuenteDe(el, tam);
             const clave = [fuente, caja.w, lineas.join('\n'), pos.map(q => Math.round(q[0]) + ',' + Math.round(q[1])).join(';')].join('|');
             if (clave in this.guiones) return this.guiones[clave];
-            if (document.fonts && document.fonts.check && !document.fonts.check(fuente)) {
-                document.fonts.load(fuente).then(() => { if (this.op.alCargar) this.op.alCargar(); }).catch(() => {});
+            if (!this.letraLista(fuente, el)) {
+                document.fonts.load(fuente).then(() => { this.guiones = {}; if (this.op.alCargar) this.op.alCargar(); }).catch(() => {});
                 return null;
             }
             const margen = tam * 0.45, cv = document.createElement('canvas');
@@ -1232,6 +1260,20 @@
                 pasos.push({pts: t, largo, peso}); total += peso;
             });
             return (this.guiones[clave] = {pasos, total, grueso, caja: [x0, y0, W0, H0]});
+        }
+
+        // ¿La letra ya está cargada de verdad? (document.fonts.check dice «sí» cuando la hoja de fuentes aún no llegó,
+        // y entonces el guion saldría con la letra de reemplazo y la tinta no coincidiría con la letra real.)
+        letraLista(fuente, el) {
+            if (!document.fonts || !document.fonts.check) return true;
+            if (!document.fonts.check(fuente)) return false;
+            const nombre = (el.fuente || this.c.tema.fuente || 'Nunito').toLowerCase();
+            const caras = [];
+            document.fonts.forEach(f => { if (f.family.replace(/["']/g, '').toLowerCase() === nombre) caras.push(f); });
+            if (caras.length) return caras.some(f => f.status === 'loaded');
+            // Ninguna cara registrada todavía: se espera un momento a que llegue la hoja de fuentes (sin quedarse
+            // esperando para siempre si la letra no existe).
+            return !FAMILIAS[el.fuente || this.c.tema.fuente] || Date.now() - this.creado > 4000;
         }
 
         // Escribe con el guion hasta el avance p: lo ya trazado se ve; la punta sigue la letra (o vuela entre letras).

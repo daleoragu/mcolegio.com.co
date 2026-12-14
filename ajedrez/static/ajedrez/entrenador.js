@@ -1,5 +1,8 @@
 /* Entrenador de ajedrez de mcolegio. Las reglas las pone chess.js; el tablero y las piezas son propios. */
 import { Chess } from './chess.js';
+import { Sonidos } from './sonidos.js';
+import { Voz, ENTRENADORES, vocesEspanol, jugadaEnPalabras } from './voz.js';
+import { Maestros } from './maestros.js';
 import { Motor, CLASES, clasificar, precision, textoEval, cpBlancas, ganar, nivelMotor, analizarLinea } from './analisis.js';
 
 const $ = (s, r) => (r || document).querySelector(s);
@@ -37,7 +40,7 @@ const COLORES = {verde: ['Verde', '#eef2e3', '#7a9a6b'], caoba: ['Caoba (con vet
     morado: ['Morado', '#efe6f7', '#9a7bb8'], coral: ['Coral', '#fbe7dc', '#d98a6c'], noche: ['Noche', '#9aa5b1', '#3f4b5a']};
 function estiloTablero() {
     const p = JSON.parse($('#aj-progreso-datos').textContent || '{}');
-    return Object.assign({casillas: 'verde', piezas: 'clasicas', coords: true, destinos: true}, (p.juego || {}).estilo || {});
+    return Object.assign({casillas: 'verde', piezas: 'clasicas', coords: true, destinos: true, sonido: true, sonido_jaque: true, sonido_entreno: true, sonido_juego: 'madera', volumen: 70, silencio: false, voz: false, entrenador: 'ana', voz_nombre: '', voz_vel: 100, voz_jugadas: false}, (p.juego || {}).estilo || {});
 }
 let estilo = estiloTablero();
 function htmlPieza(tipo, color) {
@@ -52,6 +55,7 @@ function aplicarColores() {
     r.classList.toggle('tablero-caoba', estilo.casillas === 'caoba');
 }
 aplicarColores();
+Sonidos.configurar(estilo); Voz.configurar(estilo);
 
 // --- Tablero ------------------------------------------------------------------------------------------------------
 class Tablero {
@@ -139,8 +143,8 @@ class Tablero {
         this.alMover({from: m.from, to: m.to, promotion: m.promotion});
         return true;
     }
-    jugar(m) { const r = this.ch.move(m); this.ultima = {from: r.from, to: r.to}; this.pintar(); return r; }
-    error() { this.nodo.classList.remove('error'); void this.nodo.offsetWidth; this.nodo.classList.add('error'); }
+    jugar(m) { const r = this.ch.move(m); this.ultima = {from: r.from, to: r.to}; this.pintar(); Sonidos.jugada(r, this.ch); return r; }
+    error() { Sonidos.tocar('error'); this.nodo.classList.remove('error'); void this.nodo.offsetWidth; this.nodo.classList.add('error'); }
 }
 
 const tablero = new Tablero($('#aj-tablero'));
@@ -150,7 +154,14 @@ function mostrarTablero() {
     const r = $('#aj-tablero').getBoundingClientRect();
     if (r.top < 70 || r.bottom > innerHeight) scrollTo({top: Math.max(0, scrollY + r.top - 80), behavior: 'smooth'});
 }
-const mensaje = (t, tipo) => { const m = $('#aj-mensaje'); m.textContent = t || ''; m.className = 'aj-mensaje' + (tipo ? ' ' + tipo : ''); };
+const mensaje = (t, tipo) => {
+    // Sonido del entrenamiento: «bien», «resuelto» y «error» (un poco después del golpe de la pieza).
+    if (t && (tipo === 'bien' || tipo === 'mal')) { const s = tipo === 'mal' ? 'error' : /Resuelto|Perfecto|Ganó/.test(t) ? 'logro' : 'bien'; setTimeout(() => Sonidos.tocar(s), 110); }
+    // El entrenador con voz lo dice (después de lo que estaba explicando).
+    if (t && (tipo === 'bien' || tipo === 'mal')) Voz.reaccion(tipo === 'mal' ? 'mal' : /Resuelto|Perfecto|Ganó/.test(t) ? 'logro' : 'bien', t);
+    else if (t && t !== mensaje.dicho) Voz.decir(t, {cola: true});
+    mensaje.dicho = t;
+    const m = $('#aj-mensaje'); m.textContent = t || ''; m.className = 'aj-mensaje' + (tipo ? ' ' + tipo : ''); };
 const controles = html => { $('#aj-controles').innerHTML = html || ''; };
 const despues = (ms, fn) => { const id = setTimeout(fn, ms); temporizadores.push(id); };
 let temporizadores = [];
@@ -263,9 +274,10 @@ function verEn(k) {
     const n = idx === 0 ? null : ap.jugadas[idx - 1];
     $('#aj-explicacion').innerHTML = n ? `<span class="jug">${numero(idx - 1)}.${esNegra(idx - 1) ? '..' : ''} ${esc(n[0])}</span> <span class="small text-muted">(${esNegra(idx - 1) ? 'negras' : 'blancas'})</span><div>${esc(n[1])}</div>`
         : '<div class="text-muted">Posición inicial. Avance con → o toque una jugada de la lista.</div>';
+    if (n) Voz.decir(jugadaEnPalabras(n[0]) + '. ' + (n[1] || ''), {espanol: true});
     listaJugadas(idx);
     mensaje(idx === ap.jugadas.length ? '¡Fin de la línea! Ahora pruebe en «Practicar».' : '', idx === ap.jugadas.length ? 'bien' : '');
-    pintarRamas(); pintarEditar();
+    pintarRamas(); pintarEditar(); pintarApMaestros(ch.fen(), ap.jugadas[idx] && ap.jugadas[idx][0]);
     controles(`<button class="btn btn-sm btn-outline-secondary" data-c="ini" title="Al principio"><i class="fas fa-backward-fast"></i></button>
       <button class="btn btn-sm btn-outline-secondary" data-c="ant" title="Devolver una jugada (←)"><i class="fas fa-chevron-left me-1"></i>Devolver</button>
       <button class="btn btn-sm btn-primary" data-c="sig" title="Siguiente jugada (→)">Adelante<i class="fas fa-chevron-right ms-1"></i></button>
@@ -349,7 +361,7 @@ function crearRama(san) {
 }
 
 function empezarPractica() {
-    $('#aj-ap-editar').innerHTML = ''; $('#aj-ap-ramas').innerHTML = '';
+    $('#aj-ap-editar').innerHTML = ''; $('#aj-ap-ramas').innerHTML = ''; $('#aj-ap-maestros').innerHTML = '';
     practica = {errores: 0, fallosAqui: 0, ayudado: false};
     tablero.ch = new Chess(ap.fen || undefined); tablero.ultima = null; tablero.marcas = []; tablero.sel = null; tablero.soloColor = ap.lado;
     idx = 0;
@@ -405,6 +417,7 @@ function intentoPractica(mov) {
         tablero.jugar(mov);
         idx++; practica.fallosAqui = 0;
         $('#aj-explicacion').innerHTML = `<span class="jug">${esc(r.san)}</span> <span class="text-success fw-bold">✓</span><div>${esc(esperada[1])}</div>`;
+        if (esperada[1]) Voz.decir(esperada[1], {espanol: true});
         mensaje('¡Bien!', 'bien');
         listaJugadas(idx, idx);
         turnoRival();
@@ -441,25 +454,40 @@ function terminarPractica() {
 }
 
 // --- Ejercicios -----------------------------------------------------------------------------------------------------
-let ej = null, paso = 0, ejFallos = 0;
+let ej = null, paso = 0, ejFallos = 0, ejPista = false;
+// Mates que se le escaparon en sus partidas: se repasan con fechas (como el repertorio) hasta que salgan solos.
+var MATES_ESC = 'Mates que se me escaparon';
+const tocaMate = e => { const pr = progreso.ejercicios[e.id]; return !pr || !pr.proxima || pr.proxima <= HOY; };
+const matesHoy = () => R.ejercicios.filter(e => e.tema === MATES_ESC && tocaMate(e));
+function repasoMate(acierto) {
+    const pr = progreso.ejercicios[ej.id] = progreso.ejercicios[ej.id] || {resuelto: false, intentos: 0};
+    pr.caja = acierto ? Math.min(5, (pr.caja || 0) + 1) : 1;
+    pr.proxima = sumarDias(HOY, INTERVALOS[pr.caja]);
+    return INTERVALOS[pr.caja] === 1 ? 'mañana' : `en ${INTERVALOS[pr.caja]} días`;
+}
 function listaEjercicios() {
     const grupos = {};
     R.ejercicios.forEach(e => (grupos[e.tema] = grupos[e.tema] || []).push(e));
     const hechos = R.ejercicios.filter(e => (progreso.ejercicios[e.id] || {}).resuelto).length;
     $('#aj-lista-ejercicios').innerHTML = `<div class="small mb-1">Resueltos: <b>${hechos}</b> de ${R.ejercicios.length}</div>` +
         `<div class="progress mb-2" style="height:8px"><div class="progress-bar bg-success" style="width:${100 * hechos / R.ejercicios.length}%"></div></div>` +
-        Object.entries(grupos).map(([g, items]) => `<div class="aj-grupo-tit">${esc(g)}</div>` + items.map(e => {
+        Object.entries(grupos).sort(([a], [b]) => (b === MATES_ESC) - (a === MATES_ESC)).map(([g, items]) => `<div class="aj-grupo-tit">${esc(g)}</div>` +
+            (g === MATES_ESC ? `<div class="small text-muted mb-1">Mates que tuvo en sus partidas y no vio. Vuelven cada vez más espaciados (1, 3, 7, 14 y 30 días) cuando los resuelve a la primera.
+              ${matesHoy().length ? `<button class="btn btn-sm btn-danger ms-1" data-mates-hoy><i class="fas fa-calendar-check me-1"></i>Repasar hoy (${matesHoy().length})</button>` : '<span class="text-success">Hoy no le toca ninguno.</span>'}</div>` : '') + items.map(e => {
             const pr = progreso.ejercicios[e.id] || {};
             const turno = e.fen.split(' ')[1];
-            return `<button class="aj-item" data-ej="${e.id}"><span class="aj-icono">${svgPieza('k', turno)}</span><span><span class="nombre d-block">${esc(e.titulo)}</span><span class="detalle">Juegan las ${turno === 'w' ? 'blancas' : 'negras'}</span></span><span class="estado">${pr.resuelto ? '<i class="fas fa-circle-check text-success fs-5"></i>' : ''}</span></button>`;
+            return `<button class="aj-item" data-ej="${e.id}"><span class="aj-icono">${svgPieza('k', turno)}</span><span><span class="nombre d-block">${esc(e.titulo)}</span><span class="detalle">Juegan las ${turno === 'w' ? 'blancas' : 'negras'}</span></span><span class="estado">${e.tema === MATES_ESC && pr.proxima ? (pr.proxima <= HOY ? '<span class="badge text-bg-danger">Hoy</span>' : `<span class="badge text-bg-light border" title="Próximo repaso">${pr.proxima.slice(5).split('-').reverse().join('/')}</span>`) : ''}${pr.resuelto ? '<i class="fas fa-circle-check text-success fs-5"></i>' : ''}</span></button>`;
         }).join('')).join('');
 }
-$('#aj-lista-ejercicios').addEventListener('click', e => { const b = e.target.closest('[data-ej]'); if (b) abrirEjercicio(b.dataset.ej); });
+$('#aj-lista-ejercicios').addEventListener('click', e => {
+    if (e.target.closest('[data-mates-hoy]')) { const m = matesHoy()[0]; if (m) abrirEjercicio(m.id); return; }
+    const b = e.target.closest('[data-ej]'); if (b) abrirEjercicio(b.dataset.ej);
+});
 $('#aj-volver-ejercicios').addEventListener('click', () => { ej = null; limpiarTiempos(); $('#aj-ejercicio').classList.add('d-none'); $('#aj-lista-ejercicios').classList.remove('d-none'); listaEjercicios(); posicionLibre(); });
 
 function abrirEjercicio(id) {
     limpiarTiempos();
-    ej = R.ejercicios.find(e => e.id === id); paso = 0; ejFallos = 0;
+    ej = R.ejercicios.find(e => e.id === id); paso = 0; ejFallos = 0; ejPista = false;
     $('#aj-lista-ejercicios').classList.add('d-none'); $('#aj-ejercicio').classList.remove('d-none');
     $('#aj-ej-tema').textContent = ej.tema; $('#aj-ej-titulo').textContent = ej.titulo; $('#aj-ej-pista').textContent = '';
     const turno = ej.fen.split(' ')[1];
@@ -493,14 +521,19 @@ function resuelto(otraSolucion) {
     tablero.alMover = null;
     const pr = progreso.ejercicios[ej.id] || {resuelto: false, intentos: 0};
     pr.intentos++; pr.resuelto = true; pr.fecha = HOY;
-    progreso.ejercicios[ej.id] = pr; anotar('e'); guardar();
-    mensaje(ejFallos === 0 ? (otraSolucion ? '¡Resuelto! Esa también sirve.' : '¡Resuelto a la primera!') : '¡Resuelto!', 'bien');
+    progreso.ejercicios[ej.id] = pr;
+    const cuando = ej.tema === MATES_ESC ? repasoMate(ejFallos === 0 && !ejPista) : '';
+    anotar('e'); guardar();
+    const quedan = ej.tema === MATES_ESC ? matesHoy().length : 0;
+    mensaje((ejFallos === 0 ? (otraSolucion ? '¡Resuelto! Esa también sirve.' : '¡Resuelto a la primera!') : '¡Resuelto!') +
+        (cuando ? ` Este mate vuelve ${cuando}.${quedan ? ` Le quedan ${quedan} para hoy: toque «Siguiente».` : ''}` : ''), 'bien');
     mostrarIdea();
 }
 // Los trucos de posición explican la idea al terminar, para recordarla en partidas.
 function mostrarIdea() { if (ej && ej.idea) $('#aj-ej-pista').innerHTML = `<div class="alert alert-info py-2 px-3 mb-0"><b><i class="far fa-lightbulb me-1"></i>La idea:</b> ${esc(ej.idea)}</div>`; }
 $('#aj-pista').addEventListener('click', () => {
     if (!ej) return;
+    ejPista = true;
     $('#aj-ej-pista').textContent = ej.pista;
     const m = new Chess(tablero.ch.fen()).move(ej.sol[paso]);
     tablero.marcas = [m.from]; tablero.pintar();
@@ -508,7 +541,8 @@ $('#aj-pista').addEventListener('click', () => {
 $('#aj-solucion').addEventListener('click', () => {
     if (!ej) return;
     limpiarTiempos(); abrirEjercicio(ej.id); tablero.alMover = null;
-    mensaje('Solución: ' + ej.sol.join(' '), '');
+    if (ej.tema === MATES_ESC) { repasoMate(false); guardar(); }
+    mensaje('Solución: ' + ej.sol.join(' ') + (ej.tema === MATES_ESC ? ' (este mate vuelve mañana)' : ''), '');
     ej.sol.forEach((m, k) => despues(700 * (k + 1), () => tablero.jugar(m)));
     despues(700 * (ej.sol.length + 1), mostrarIdea);
 });
@@ -516,7 +550,8 @@ $('#aj-reintentar').addEventListener('click', () => ej && abrirEjercicio(ej.id))
 $('#aj-siguiente-ej').addEventListener('click', () => {
     if (!ej) return;
     const k = R.ejercicios.findIndex(e => e.id === ej.id);
-    const pendiente = R.ejercicios.slice(k + 1).concat(R.ejercicios.slice(0, k)).find(e => !(progreso.ejercicios[e.id] || {}).resuelto);
+    const pendiente = (ej.tema === MATES_ESC && matesHoy().find(e => e.id !== ej.id)) ||
+        R.ejercicios.slice(k + 1).concat(R.ejercicios.slice(0, k)).find(e => !(progreso.ejercicios[e.id] || {}).resuelto);
     abrirEjercicio((pendiente || R.ejercicios[(k + 1) % R.ejercicios.length]).id);
 });
 
@@ -687,6 +722,8 @@ function planDeHoy() {
     items.push({icono: 'fa-bolt', txt: `Táctica: ${hoy.t || 0} de 15 problemas hoy`, ir: 'tactica', hecho: (hoy.t || 0) >= 15});
     const debil = temasOrdenados()[0];
     if (debil && debil.pct < 65) items.push({icono: 'fa-bullseye', txt: `Su tema más débil: <b>${esc(TEMAS_ES[debil.k])}</b> (${debil.pct} % de aciertos). Haga 10 problemas de ese tema.`, ir: 'tema:' + debil.k});
+    const mates = matesHoy();
+    if (mates.length) items.push({icono: 'fa-chess-king', txt: `Repasar ${mates.length} ${mates.length === 1 ? 'mate' : 'mates'} que se le escaparon en sus partidas`, ir: 'error:' + mates[0].id});
     const errores = R.ejercicios.filter(e => e.tema === 'Mis errores para repasar' && !(progreso.ejercicios[e.id] || {}).resuelto);
     if (errores.length) items.push({icono: 'fa-rotate', txt: `Repasar ${Math.min(3, errores.length)} de sus ${errores.length} errores de partidas`, ir: 'error:' + errores[0].id});
     const sinAnalizar = progreso.propios.filter(p => p.tipo === 'partida' && JUGADAS_ORIGEN_P.includes(p.origen) && p.precision === undefined && p.jugadas.length >= 4).length;
@@ -711,6 +748,83 @@ function aperturasPropias() {
     }
     return Object.values(g).sort((a, b) => b.n - a.n).slice(0, 8);
 }
+// Sus errores y el reloj: con las partidas que traen el tiempo de cada jugada (Chess.com, Lichess) y ya analizadas.
+function relojHtml() {
+    const cats = {rapida: [0, 0], normal: [0, 0], larga: [0, 0], apuro: [0, 0]};
+    let partidas = 0;
+    const conReloj = progreso.propios.filter(p => p.tipo === 'partida' && p.relojes && !p.fen);
+    for (const p of conReloj.filter(p => p.clases)) {
+        partidas++;
+        const base = Math.max(...p.relojes.filter(x => x >= 0));
+        for (let k = 8; k < p.jugadas.length; k++) {
+            if ((k % 2 === 0) !== (p.lado !== 'b')) continue;
+            const tj = tiempoJugada(p.relojes, p.inc, k), l = p.clases[k];
+            if (!tj || !l || l === '.') continue;
+            const c = tj.queda < Math.max(20, base * 0.1) ? 'apuro' : tj.gasto < 5 ? 'rapida' : tj.gasto >= 60 ? 'larga' : 'normal';
+            cats[c][0]++; if (l === 'o' || l === 'g') cats[c][1]++;
+        }
+    }
+    if (!partidas) return conReloj.length ? `<div class="col-12"><div class="aj-caja-prog"><h3 class="h6 fw-bold mb-1"><i class="far fa-clock me-1"></i>Sus errores y el reloj</h3><div class="small text-muted">Tiene ${conReloj.length} partidas con el tiempo de cada jugada. Toque «Analizar mis partidas y sacar mis errores» (en «Subir partidas») para ver aquí si se equivoca más jugando rápido o con poco tiempo.</div></div></div>` : '';
+    const tasa = c => cats[c][0] ? Math.round(100 * cats[c][1] / cats[c][0]) : null;
+    const filas = [['rapida', 'Jugadas rápidas (menos de 5 s)'], ['normal', 'Pensadas (5 a 60 s)'], ['larga', 'Muy pensadas (más de 1 minuto)'], ['apuro', 'Con poco tiempo en el reloj']]
+        .filter(([c]) => cats[c][0]).map(([c, t]) => `<tr><td>${t}</td><td class="text-end">${cats[c][0]}</td><td class="text-end">${cats[c][1]}</td><td class="text-end"><b>${tasa(c)}%</b></td></tr>`).join('');
+    const r = tasa('rapida'), n = tasa('normal'), a = tasa('apuro');
+    const consejos = [];
+    if (r !== null && n !== null && r > n * 1.4 && cats.rapida[0] >= 20) consejos.push(`Cuando juega en menos de 5 segundos se equivoca <b>${(r / Math.max(1, n)).toFixed(1)} veces más</b> que cuando piensa. Antes de mover, haga la revisión de 3 segundos: ¿jaques, capturas y amenazas del rival?`);
+    if (a !== null && cats.apuro[0] >= 10 && a > (n || 0) * 1.3) consejos.push(`Con poco tiempo en el reloj se equivoca el ${a}% de las veces: reparta mejor el tiempo (no gaste minutos en la apertura que ya conoce) o juegue ritmos con incremento (10+5, 15+10).`);
+    if (cats.larga[0] >= 10 && tasa('larga') > (n || 0) * 1.3) consejos.push('Las jugadas en las que piensa más de un minuto también fallan bastante: suelen ser posiciones difíciles; busque primero un plan sencillo.');
+    if (!consejos.length) consejos.push('Su porcentaje de errores no cambia mucho con el tiempo: sus errores vienen más de lo que ve que de la prisa. Siga con la táctica diaria.');
+    return `<div class="col-12"><div class="aj-caja-prog"><h3 class="h6 fw-bold mb-0"><i class="far fa-clock me-1"></i>Sus errores y el reloj</h3><div class="small text-muted mb-2">${partidas} partidas con el tiempo de cada jugada (sin contar las 4 primeras). Errores = errores y errores graves.</div>
+        <div class="table-responsive"><table class="table table-sm small mb-2"><thead><tr><th>Cómo jugó</th><th class="text-end">Jugadas</th><th class="text-end">Errores</th><th class="text-end">% de error</th></tr></thead><tbody>${filas}</tbody></table></div>
+        ${consejos.map(c => `<div class="small mb-1"><i class="far fa-lightbulb text-warning me-1"></i>${c}</div>`).join('')}</div></div>`;
+}
+
+// Sus aperturas frente a los maestros: con qué apertura juega, cómo le va y dónde se sale de la teoría.
+async function pintarProgMaestros() {
+    const caja = $('#aj-prog-maestros');
+    if (!caja) return;
+    const partidas = progreso.propios.filter(p => p.tipo === 'partida' && JUGADAS_ORIGEN_P.includes(p.origen) && !p.fen && p.jugadas.length >= 6);
+    const g = {};
+    try {
+        for (const p of partidas) {
+            const ch = new Chess(), fens = [ch.fen()], sans = [];
+            for (const [san] of p.jugadas.slice(0, 30)) { try { const r = ch.move(san); sans.push(r.san); fens.push(ch.fen()); } catch (e) { break; } }
+            const cam = await Maestros.porCamino(fens, sans);
+            const k = (p.lado === 'b' ? 'b' : 'w') + '|' + (cam.nombre || 'Sin nombre conocido');
+            const x = g[k] = g[k] || {lado: p.lado, nombre: cam.nombre || 'Sin nombre conocido', n: 0, g: 0, t: 0, p: 0, plies: [], salidas: {}};
+            x.n++; if (p.resultado === 'gane') x.g++; else if (p.resultado === 'tablas') x.t++; else if (p.resultado === 'perdi') x.p++;
+            const d = cam.profundidad;
+            if (d >= 0 && cam.jugo) {
+                x.plies.push(d);
+                const suya = (d % 2 === 0) === (p.lado !== 'b');
+                if (suya && !cam.enLibro) {
+                    const clave = numJugada(fens[d]) + ' ' + cam.jugo;
+                    const sal = x.salidas[clave] = x.salidas[clave] || {txt: clave, n: 0, maestros: cam.aqui.jugadas.slice(0, 2).map(j => numJugada(fens[d]) + ' ' + j.san), id: p.id};
+                    sal.n++;
+                }
+            }
+        }
+    } catch (e) { caja.innerHTML = `<span class="text-danger small">${esc(e.message)}</span>`; return; }
+    const filas = Object.values(g).sort((a, b) => b.n - a.n).slice(0, 10);
+    caja.innerHTML = `<h3 class="h6 fw-bold mb-0"><i class="fas fa-crown text-warning me-1"></i>Sus aperturas frente a los maestros</h3>
+        <div class="small text-muted mb-2">Con la base de partidas de maestros: cómo le va en cada apertura, en qué jugada (en promedio) la partida deja de parecerse a las de los maestros y dónde se sale usted. Toque una salida para verla en «Analizar jugadas».</div>
+        <div class="table-responsive"><table class="table table-sm align-middle small mb-0"><thead><tr><th>Apertura</th><th class="text-end">Partidas</th><th>Resultados</th><th class="text-end" title="Jugada media en que la partida sale de la teoría">Sale de la teoría</th><th>Donde usted se sale más · qué juegan los maestros</th></tr></thead><tbody>
+        ${filas.map(x => {
+            const sal = Object.values(x.salidas).sort((a, b) => b.n - a.n)[0];
+            const media = x.plies.length ? Math.round(x.plies.reduce((s, v) => s + v, 0) / x.plies.length) : null;
+            return `<tr><td>${x.lado === 'b' ? '<span class="badge text-bg-dark me-1">N</span>' : '<span class="badge text-bg-light border me-1">B</span>'}${esc(x.nombre)}</td><td class="text-end">${x.n}</td>` +
+                `<td><div class="aj-res-barra" title="${x.g} ganadas, ${x.t} tablas, ${x.p} perdidas">${x.g ? `<span class="g" style="flex:${x.g}">${x.g}</span>` : ''}${x.t ? `<span class="t" style="flex:${x.t}">${x.t}</span>` : ''}${x.p ? `<span class="p" style="flex:${x.p}">${x.p}</span>` : ''}</div></td>` +
+                `<td class="text-end">${media === null ? '—' : 'jugada ' + (Math.floor(media / 2) + 1)}</td>` +
+                `<td>${sal ? `<a href="#" data-prog-partida="${esc(sal.id)}"><b>${esc(sal.txt)}</b></a> (${sal.n} ${sal.n === 1 ? 'vez' : 'veces'})${sal.maestros.length ? ' · maestros: ' + sal.maestros.map(esc).join(', ') : ''}` : '<span class="text-muted">—</span>'}</td></tr>`;
+        }).join('')}
+        </tbody></table></div>`;
+}
+$('#aj-progreso').addEventListener('click', e => {
+    const a = e.target.closest('[data-prog-partida]');
+    if (!a) return;
+    e.preventDefault(); anPedido = a.dataset.progPartida; irA('#aj-p-analizar');
+});
+
 function erroresPorFase() {
     const f = {apertura: 0, medio: 0, final: 0};
     for (const p of progreso.propios.filter(p => p.tema === 'errores')) {
@@ -791,12 +905,15 @@ function panelProgreso() {
         <div class="table-responsive"><table class="table table-sm align-middle small mb-0"><thead><tr><th>Apertura</th><th class="text-end">Partidas</th><th>Resultados</th><th class="text-end">Precisión</th></tr></thead><tbody>
         ${aps.map(x => `<tr><td>${esc(x.k)}</td><td class="text-end">${x.n}</td><td><div class="aj-res-barra" title="${x.g} ganadas, ${x.t} tablas, ${x.p} perdidas">${x.g ? `<span class="g" style="flex:${x.g}">${x.g}</span>` : ''}${x.t ? `<span class="t" style="flex:${x.t}">${x.t}</span>` : ''}${x.p ? `<span class="p" style="flex:${x.p}">${x.p}</span>` : ''}</div></td><td class="text-end">${x.prec.length ? Math.round(x.prec.reduce((s, v) => s + v, 0) / x.prec.length) + ' %' : '—'}</td></tr>`).join('')}
         </tbody></table></div></div></div>` : ''}
+      ${relojHtml()}
+      ${aps.length && Maestros.hay() ? '<div class="col-12"><div class="aj-caja-prog" id="aj-prog-maestros"><i class="fas fa-spinner fa-spin me-1"></i>Comparando sus aperturas con las de los maestros…</div></div>' : ''}
 
       <div class="col-12"><details class="aj-caja-prog"><summary class="h6 fw-bold mb-0">Mis líneas de aperturas · ${sabidas} bien aprendidas de ${lineas.length}</summary>
         <div class="table-responsive mt-2"><table class="table table-sm align-middle small"><thead><tr><th>Línea</th><th>Nivel</th><th>Próximo repaso</th><th>Sin errores</th></tr></thead><tbody>
         ${lineas.map(({a: x, l}) => `<tr><td>${esc(x.repertorio ? x.repertorio + ' · ' + x.nombre : x.nombre)}</td><td>${nivelHtml(x.id)}</td><td>${l && l.proxima ? (l.proxima <= HOY ? '<span class="badge text-bg-warning">Hoy</span>' : l.proxima.split('-').reverse().join('/')) : '<span class="text-muted">—</span>'}</td><td>${l ? `${l.aciertos} de ${l.intentos}` : '—'}</td></tr>`).join('')}
         </tbody></table></div></details></div>
     </div>`;
+    pintarProgMaestros();
 }
 $('#aj-progreso').addEventListener('change', e => {
     const c = e.target.closest('[data-meta]');
@@ -907,7 +1024,7 @@ function mezclarPropios() {
         else if (p.tipo === 'partida') R.aperturas.push({id: p.id, propio: true, nombre: p.grupo ? p.rama || p.titulo : p.titulo, grupo: p.grupo ? 'Mi repertorio · ' + p.grupo : 'Mis partidas',
             repertorio: p.grupo || '', lado: p.lado, nivel: 1, fen: p.fen || '',
             resumen: p.nota || (p.grupo ? `Rama del repertorio «${p.grupo}».` : 'Partida que usted subió.'), plan: p.nota || 'Repásela en «Aprender» y luego juéguela de memoria en «Practicar».', jugadas: p.jugadas});
-        else if (p.tipo === 'ejercicio') R.ejercicios.push({id: p.id, propio: true, tema: p.tema === 'errores' ? 'Mis errores para repasar' : 'Mis ejercicios', titulo: p.titulo, fen: p.fen, sol: p.sol, mate: p.mate,
+        else if (p.tipo === 'ejercicio') R.ejercicios.push({id: p.id, propio: true, tema: p.tema === 'errores' ? (p.mate ? MATES_ESC : 'Mis errores para repasar') : 'Mis ejercicios', titulo: p.titulo, fen: p.fen, sol: p.sol, mate: p.mate,
             pista: p.nota || (p.mate ? 'Busque primero los jaques.' : 'Mire jaques, capturas y amenazas.')});
     }
 }
@@ -1103,7 +1220,7 @@ function guardarLeidos() {
     if (cupo <= 0) { estadoImp(`Ya tiene ${MAX_MIOS} guardados. Quite algunos de «Mis partidas y ejercicios».`, 'danger'); return; }
     const guardados = plano.slice(0, cupo).map(x => ({id: idNuevo(), tipo: x.tipo, titulo: (x.titulo || '').trim().slice(0, 80) || TIPOS[x.tipo][1],
         fen: x.fen || '', lado: x.lado === 'b' ? 'b' : 'w', jugadas: x.jugadas || [], sol: x.sol || [], mate: !!x.mate, nota: (x.nota || '').slice(0, 300),
-        ...Object.fromEntries(['origen', 'fecha', 'rival', 'elo_rival', 'mi_elo', 'resultado', 'ritmo', 'url', 'grupo', 'rama'].filter(k => x[k] !== undefined && x[k] !== '').map(k => [k, x[k]]))}));
+        ...Object.fromEntries(['origen', 'fecha', 'rival', 'elo_rival', 'mi_elo', 'resultado', 'ritmo', 'url', 'grupo', 'rama', 'relojes', 'inc'].filter(k => x[k] !== undefined && x[k] !== '').map(k => [k, x[k]]))}));
     progreso.propios = progreso.propios.concat(guardados);
     guardar(); mezclarPropios(); listaAperturas(); listaEjercicios(); listaMios();
     vistaImp = []; pintarVista(); editorFuera(); $('#aj-imp-texto').value = '';
@@ -1337,9 +1454,16 @@ async function analizarTodo() {
     finally { if (g === gen) analizandoTodo = false; }
 }
 
+// Reloj: cuánto pensó la jugada k (segundos) y cuánto le quedaba. La primera de cada bando no se sabe.
+function tiempoJugada(rel, inc, k) {
+    if (!rel || k < 2 || rel[k] < 0 || rel[k - 2] < 0) return null;
+    return {gasto: Math.max(0, rel[k - 2] - rel[k] + (inc || 0)), queda: rel[k]};
+}
+const fmtSeg = s => s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : `${s} s`;
 function explicar(j) {
     const c = an.clases[j], e0 = an.evals[j], e1 = an.evals[j + 1];
-    const cab = `<span class="jug">${numAn(j)} ${esc(an.sans[j])}</span>`;
+    const tj = an.relojes ? tiempoJugada(an.relojes, an.inc, j) : null;
+    const cab = `<span class="jug">${numAn(j)} ${esc(an.sans[j])}</span>${tj ? ` <span class="small text-muted"><i class="far fa-clock"></i> pensó ${fmtSeg(tj.gasto)} · le quedaban ${fmtSeg(tj.queda)}</span>` : ''}`;
     if (!c) return `${cab} <span class="text-muted small"><i class="fas fa-spinner fa-spin me-1"></i>la computadora la está revisando…</span>`;
     const k = CLASES[c.clase];
     let t = `${cab} <span class="aj-an-clase" style="background:${k.color}">${k.simbolo} ${k.nombre}</span>`;
@@ -1381,6 +1505,7 @@ function resumenAn() {
     return `<table class="table table-sm aj-an-tabla mb-2"><thead><tr><th></th><th>Precisión</th><th title="Imprecisiones">?!</th><th title="Errores">?</th><th title="Errores graves">??</th></tr></thead><tbody>${fila('w', 'Blancas')}${fila('b', 'Negras')}</tbody></table>`;
 }
 
+var anDicho = '';
 function pintarAn(moverTablero = true) {
     const j = an.idx - 1;
     if (moverTablero) {
@@ -1398,31 +1523,39 @@ function pintarAn(moverTablero = true) {
     b.querySelector('.neg').style.width = (100 - w) + '%';
     b.querySelector('span').textContent = fin.isCheckmate() ? 'Jaque mate' : fin.isDraw() || fin.isStalemate() ? 'Tablas' : e ? textoEval(e, turnoB(an.fens[an.idx])) : (an.sans.length || $('#aj-an-vivo').checked ? '…' : '');
     $('#aj-an-resumen').innerHTML = resumenAn();
+    // La voz explica cada jugada una sola vez, cuando ya está revisada.
+    if (j >= 0 && an.clases[j] && Voz.ajustes.activa) { const clave = an.fens[j + 1] + an.clases[j].clase; if (clave !== anDicho) { anDicho = clave; Voz.decir(jugadaEnPalabras(an.sans[j]) + '. ' + explicar(j)); } }
     $('#aj-an-explica').innerHTML = j >= 0 ? explicar(j) : `<div class="text-muted">${an.sans.length ? 'Posición inicial. Avance con → o toque una jugada.' : 'Mueva las piezas de los dos bandos en el tablero; cada jugada queda revisada aquí.'}</div>`;
     $('#aj-an-jugadas').innerHTML = an.sans.map((s, k) => {
         const f = an.fens[k].split(' '), cl = an.clases[k];
         const num = f[1] === 'w' ? `<span class="num">${f[5]}.</span>` : k === 0 ? `<span class="num">${f[5]}…</span>` : '';
         const marca = cl ? `<i style="color:${CLASES[cl.clase].color}">${CLASES[cl.clase].simbolo}</i>` : '';
-        return `${num}<button data-an="${k + 1}" class="${k + 1 === an.idx ? 'actual' : ''} ${cl ? 'c-' + cl.clase : ''}" title="${cl ? CLASES[cl.clase].nombre : ''}">${esc(s)}${marca}</button>`;
+        const tj = an.relojes ? tiempoJugada(an.relojes, an.inc, k) : null;
+        const reloj = tj ? `<span class="aj-an-t${tj.gasto < 5 ? ' rapida' : tj.gasto >= 60 ? ' larga' : ''}">${fmtSeg(tj.gasto)}</span>` : '';
+        return `${num}<button data-an="${k + 1}" class="${k + 1 === an.idx ? 'actual' : ''} ${cl ? 'c-' + cl.clase : ''}" title="${cl ? CLASES[cl.clase].nombre : ''}${tj ? ' · pensó ' + fmtSeg(tj.gasto) : ''}">${esc(s)}${marca}${reloj}</button>`;
     }).join(' ');
     const act = $('#aj-an-jugadas .actual');
     if (act) act.scrollIntoView({block: 'nearest'});
     mensaje('');
+    pintarMaestros();
 }
 
-function irAn(k) { an.idx = Math.max(0, Math.min(an.sans.length, k)); pintarAn(); }
+function irAn(k, forzar) { if (adv && !forzar) return; an.idx = Math.max(0, Math.min(an.sans.length, k)); pintarAn(); }
 function entrarAnalisis() {
     limpiarTiempos(); editorFuera();
+    if (adv && adv.ocupado) { adv.ocupado = false; an.idx = Math.min(an.sans.length, an.idx + (turnoB(an.fens[an.idx]) === (adv.lado === 'w') ? 0 : 1)); }
     if (!an) anNueva();
     tablero.soloColor = null; tablero.alEditar = null;
     tablero.alMover = mov => {
+        if (adv) { intentoAdivina(mov); return; }
         const ch = new Chess(an.fens[an.idx]), r = ch.move(mov);
         if (an.idx < an.sans.length) {                         // jugar otra cosa en medio: la partida sigue desde aquí
             an.sans.length = an.idx; an.ucis.length = an.idx; an.fens.length = an.idx + 1; an.evals.length = an.idx + 1; an.clases.length = an.idx;
             $('#aj-an-partida').value = '';
         }
         an.sans.push(r.san); an.ucis.push(r.from + r.to + (r.promotion || '')); an.fens.push(ch.fen()); an.idx++;
-        pintarAn();
+        an.parecidasHtml = null;
+        pintarAn(); Sonidos.jugada(r, ch);
         if ($('#aj-an-vivo').checked) {
             const g = gen, k = an.idx;
             if (!(motor && motor.listo)) estadoAn('<i class="fas fa-spinner fa-spin me-1"></i>Cargando la computadora (solo la primera vez)…');
@@ -1451,14 +1584,18 @@ function listaPartidasAn() {
     sel.value = R.aperturas.some(a => a.id === actual) || (R.jugadas || []).some(a => a.id === actual) ? actual : '';
 }
 function cargarPartidaAn(id) {
+    if (adv) terminarAdivina(false);
+    maVolver = null;
     const a = R.aperturas.find(x => x.id === id) || (R.jugadas || []).find(x => x.id === id);
     if (!a) { anNueva(); estadoAn(''); pintarAn(); return; }
     anNueva(a.fen || undefined, a.jugadas.map(x => x[0]), a.nombre || a.titulo);
     if (R.jugadas.includes(a)) an.propio = a.id;
+    if (a.relojes) { an.relojes = a.relojes; an.inc = a.inc || 0; }
     tablero.orient = a.lado;
     $('#aj-an-partida').value = id;
     pintarAn();
     analizarTodo();
+    if (an.propio && Maestros.hay() && an.sans.length >= 8) buscarParecidas();
 }
 $('#aj-an-partida').addEventListener('change', e => cargarPartidaAn(e.target.value));
 $('#aj-an-estado').addEventListener('click', e => { if (e.target.closest('[data-ir-errores]')) { e.preventDefault(); irA('#aj-p-ejercicios'); } });
@@ -1467,10 +1604,10 @@ $('#aj-an-jugadas').addEventListener('click', e => { const b = e.target.closest(
 $('#aj-ap-analizar').addEventListener('click', () => { if (!ap) return; anPedido = ap.id; irA('#aj-p-analizar'); });
 $('#aj-controles').addEventListener('click', async e => {
     const b = e.target.closest('[data-c^="an-"]');
-    if (!b || !an) return;
+    if (!b || !an || adv) return;
     const c = b.dataset.c;
     if (c === 'an-ini') irAn(0); else if (c === 'an-ant') irAn(an.idx - 1); else if (c === 'an-sig') irAn(an.idx + 1); else if (c === 'an-fin') irAn(an.sans.length);
-    else if (c === 'an-nueva') { anNueva(); $('#aj-an-partida').value = ''; tablero.orient = 'w'; estadoAn(''); pintarAn(); }
+    else if (c === 'an-nueva') { maVolver = null; anNueva(); $('#aj-an-partida').value = ''; tablero.orient = 'w'; estadoAn(''); pintarAn(); }
     else if (c === 'an-mejor') {
         const fen = an.fens[an.idx];
         if (new Chess(fen).isGameOver()) return;
@@ -1489,6 +1626,293 @@ document.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') { e.preventDefault(); irAn(an.idx + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); irAn(an.idx - 1); }
 });
+
+// --- Maestros: qué juegan aquí, partidas parecidas y partidas famosas ----------------------------------------------
+// Todo se busca en el navegador con la base de maestros (maestros.js); las partidas propias no salen del equipo.
+const corto = n => { const m = /^([^,]+),\s*(.+)$/.exec(n || ''); return m ? m[2] + ' ' + m[1] : (n || '?'); };
+const numPly = (p, san) => `${Math.ceil(p / 2)}.${p % 2 === 0 ? '..' : ''}${san ? ' ' + san : ''}`;
+const RES_FRASE = pg => pg.res === '1-0' ? `Ganó ${pg.famosa ? pg.blancas : corto(pg.blancas)} (blancas)` : pg.res === '0-1' ? `Ganó ${pg.famosa ? pg.negras : corto(pg.negras)} (negras)` : 'Terminó en tablas';
+const listaY = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1] : (l[0] || '');
+var maVolver = null, maTimer = null;
+
+function pintarMaestros() {
+    if (!Maestros.hay()) { $('#aj-maestros').classList.add('d-none'); return; }
+    clearTimeout(maTimer); maTimer = setTimeout(pintarMaestrosYa, 60);
+}
+async function pintarMaestrosYa() {
+    if (!an) return;
+    const a = an, fen = an.fens[an.idx], sig = an.sans[an.idx];
+    pintarPartidaMaestro();
+    pintarParecidas();
+    let ex;
+    try { ex = await Maestros.explorar(fen); } catch (e) { $('#aj-ma-explorar').innerHTML = `<span class="text-danger">${esc(e.message)}</span>`; return; }
+    if (an !== a || an.fens[an.idx] !== fen) return;
+    $('#aj-ma-explorar').innerHTML = htmlExplorar(ex, sig, fen);
+}
+function htmlExplorar(ex, sig, fen) {
+    const num = numJugada(fen);
+    const nombre = ex.nombre ? `<div class="fw-semibold mb-1"><i class="fas fa-book me-1 text-muted"></i>${esc(ex.nombre)}</div>` : '';
+    if (!ex.total) return nombre + `<div class="text-muted">Ningún maestro de la base llegó a esta posición.${an && an.maestro ? '' : ' Aquí su partida ya es única; las partidas parecidas (abajo) comparan la posición aunque se haya llegado por otro camino.'}</div>`;
+    const filas = ex.jugadas.slice(0, 6).map(j => {
+        const w = Math.round(100 * j.w / j.n), d = Math.round(100 * j.d / j.n);
+        return `<tr class="${j.san === sig ? 'aj-ma-suya' : ''}"><td><button class="btn btn-link btn-sm p-0 fw-bold" data-ma-jugar="${esc(j.san)}" title="Jugarla en el tablero">${num}${esc(j.san)}</button>` +
+            `${j.mejor ? ' <i class="fas fa-star text-warning" title="La que mejor resultado les da"></i>' : ''}${j.san === sig ? ' <span class="badge text-bg-primary">la de esta partida</span>' : ''}</td>` +
+            `<td class="text-end">${j.n} <span class="text-muted">(${j.pct}%)</span></td><td><div class="aj-ma-barra" title="Blancas ganan ${w}% · tablas ${d}% · negras ganan ${100 - w - d}%"><span class="w" style="width:${w}%"></span><span class="d" style="width:${d}%"></span><span class="b" style="width:${100 - w - d}%"></span></div></td><td class="text-end">${j.puntos}%</td></tr>`;
+    }).join('');
+    const fuera = sig && !ex.jugadas.some(j => j.san === sig);
+    const mejor = ex.jugadas.find(j => j.mejor);
+    return nombre + (fuera ? `<div class="aj-ma-aviso"><i class="fas fa-route me-1"></i>En esta partida se jugó <b>${num}${esc(sig)}</b>, que ningún maestro de la base jugó aquí.${mejor ? ` La opción que mejor les resulta es <b>${num}${esc(mejor.san)}</b> (${mejor.puntos}% de los puntos).` : ''}</div>` : '') +
+        `<table class="table table-sm aj-ma-tabla mb-1"><thead><tr><th>Jugada</th><th class="text-end">Partidas</th><th>Resultados</th><th class="text-end" title="Puntos que sacó el bando que mueve (ganar = 1, tablas = ½)">Puntos</th></tr></thead><tbody>${filas}</tbody></table>` +
+        `<div class="text-muted">${ex.total.toLocaleString('es-CO')} partidas de maestros llegaron aquí. <i class="fas fa-star text-warning"></i> la que mejor resultado les da. Barra: <span class="aj-ma-ley w"></span> blancas ganan, <span class="aj-ma-ley d"></span> tablas, <span class="aj-ma-ley b"></span> negras ganan.</div>`;
+}
+const numJugada = fen => { const f = fen.split(' '); return `${f[5]}.${f[1] === 'b' ? '..' : ''}`; };
+
+function miLado() {
+    const p = an && an.propio && (R.jugadas || []).find(x => x.id === an.propio);
+    return p ? p.lado : tablero.orient;
+}
+
+// Partidas parecidas: por el mismo camino (apertura) y por la posición (peones, reyes y material).
+function pintarParecidas() {
+    const caja = $('#aj-ma-parecidas');
+    if (an.maestro) { caja.innerHTML = '<div class="text-muted">Está viendo una partida de la base. Vuelva a su partida para buscar las parecidas.</div>' + famosasHtml(); return; }
+    if (an.parecidasHtml) { caja.innerHTML = an.parecidasHtml + famosasHtml(); return; }
+    caja.innerHTML = (an.sans.length >= 8 ? `<button class="btn btn-sm btn-outline-primary mb-2" data-ma-buscar><i class="fas fa-magnifying-glass me-1"></i>Buscar partidas de maestros parecidas a esta</button>`
+        : '<div class="text-muted mb-2">Cargue una de sus partidas (arriba) o juegue al menos 8 jugadas para buscar partidas de maestros parecidas.</div>') + famosasHtml();
+}
+var famosasLista = null;
+function famosasHtml() {
+    if (!famosasLista) { Maestros.clasicas().then(l => { famosasLista = l; if (enAnalisis && an) pintarParecidas(); }).catch(() => {}); return ''; }
+    return `<div class="fw-semibold mt-2 mb-1"><i class="fas fa-landmark me-1 text-muted"></i>Partidas famosas comentadas</div><div class="d-flex flex-wrap gap-1">` +
+        famosasLista.map(c => `<button class="btn btn-sm btn-outline-secondary py-0" data-ma-ver="c:${esc(c.id)}" data-ply="0" title="${esc(c.blancas)}${c.negras ? ' – ' + esc(c.negras) : ''}${c.ano ? ', ' + c.ano : ''}">${esc(c.nombre)}</button>`).join('') + '</div>';
+}
+async function partidaMaestro(id) {
+    if (String(id).startsWith('c:')) {
+        const c = (await Maestros.clasicas()).find(x => 'c:' + x.id === id);
+        return c && Object.assign({}, c, {famosa: true, id});
+    }
+    return Maestros.partida(+id);
+}
+function tituloMaestro(pg) {
+    return pg.famosa ? `<b>${esc(pg.nombre)}</b> · ${esc(pg.blancas)}${pg.negras ? ' – ' + esc(pg.negras) : ''}${pg.ano ? ', ' + pg.ano : ''}`
+        : `<b>${esc(corto(pg.blancas))}</b> <span class="text-muted">${pg.tituloB ? pg.tituloB + ' ' : ''}${pg.eloB}</span> – <b>${esc(corto(pg.negras))}</b> <span class="text-muted">${pg.tituloN ? pg.tituloN + ' ' : ''}${pg.eloN}</span> · ${esc(pg.evento)}${pg.ano && !String(pg.evento).includes(pg.ano) ? ' ' + pg.ano : ''}`;
+}
+const siguieron = (pg, ply, n = 4) => pg.sans.slice(ply, ply + n).map((s, k) => (ply + k) % 2 === 0 || k === 0 ? numPly(ply + k + 1, s) : s).join(' ');
+
+async function buscarParecidas() {
+    const a = an, caja = $('#aj-ma-parecidas');
+    caja.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Buscando entre las partidas de maestros…';
+    let cam, pos;
+    try { cam = await Maestros.porCamino(a.fens, a.sans); pos = await Maestros.porPosicion(a.fens, {sin: (cam.tops || []).slice(0, 3)}); }
+    catch (e) { caja.innerHTML = `<span class="text-danger">${esc(e.message)}</span>`; return; }
+    const lado = miLado(), partes = [];
+    // 1) El camino: hasta dónde fue igual y dónde salió de la teoría.
+    if (cam.nombre) partes.push(`<div class="fw-semibold"><i class="fas fa-book me-1 text-muted"></i>${esc(cam.nombre)}</div>`);
+    const d = cam.profundidad;
+    if (d >= 0) {
+        const t = [];
+        if (d > 0) t.push(`Su partida fue igual a partidas de maestros hasta <b>${numAn(d - 1)} ${esc(a.sans[d - 1])}</b>.`);
+        if (cam.jugo && !cam.enLibro) {
+            const top = cam.aqui.jugadas.slice(0, 3).map(j => `<b>${esc(j.san)}</b> (${j.n} partidas, ${j.puntos}% de puntos)`);
+            t.push(`En <b>${numAn(d)} ${esc(cam.jugo)}</b> se salió de la teoría. Los maestros aquí juegan ${listaY(top)}.`);
+            const m = cam.aqui.jugadas.find(j => j.mejor);
+            if (m) t.push(`<i class="fas fa-star text-warning"></i> La que mejor les resulta: <b>${esc(m.san)}</b>.`);
+        } else if (cam.jugo && cam.enLibro) t.push(`Después de <b>${numAn(d)} ${esc(cam.jugo)}</b> (${cam.enLibro.n} ${cam.enLibro.n === 1 ? 'partida' : 'partidas'} de maestros) la posición ya no se repite en la base.`);
+        partes.push(`<div class="mb-1">${t.join(' ')} <button class="btn btn-link btn-sm p-0" data-ma-ir="${d}">Ver esa posición</button></div>`);
+        const mismas = [];
+        for (const id of cam.tops.slice(0, 3)) { const pg = await Maestros.partida(id).catch(() => null); if (pg) mismas.push(pg); }
+        if (mismas.length) partes.push(`<div class="small text-muted mb-1">Partidas de maestros por el mismo camino:</div>` + mismas.map(pg =>
+            `<div class="aj-ma-item">${tituloMaestro(pg)}<div>${RES_FRASE(pg)}. Desde aquí siguieron con ${esc(siguieron(pg, d))}.</div>` +
+            `<button class="btn btn-sm btn-outline-primary py-0 mt-1" data-ma-ver="${pg.id}" data-ply="${d}"><i class="fas fa-eye me-1"></i>Ver la partida</button></div>`).join(''));
+    }
+    // 2) Posiciones parecidas, aunque se haya llegado por otro camino.
+    if (pos.length) {
+        partes.push(`<div class="fw-semibold mt-2"><i class="fas fa-chess-board me-1 text-muted"></i>Posiciones parecidas a la suya</div>`);
+        for (const r of pos) {
+            const pg = await partidaMaestro(r.id).catch(() => null);
+            if (!pg) continue;
+            const que = [r.detalle.peones === 0 ? 'los mismos peones' : r.detalle.peones <= 2 ? 'casi los mismos peones' : 'una estructura de peones parecida'];
+            if (r.detalle.reyes) que.push('los reyes en los mismos lados');
+            if (r.detalle.material) que.push('el mismo material');
+            const suyo = pg.res === '1/2-1/2' ? '' : ((pg.res === '1-0') === (lado === 'w')) ? ' El bando que usted llevaba ganó: mire cómo lo hizo.' : ' Su bando perdió esa partida: vea qué evitar.';
+            partes.push(`<div class="aj-ma-item${pg.famosa ? ' famosa' : ''}">${pg.famosa ? '<span class="badge text-bg-warning me-1">Famosa</span>' : ''}${tituloMaestro(pg)}` +
+                `<div>Después de su <b>${numAn(r.uply - 1)} ${esc(a.sans[r.uply - 1])}</b> su posición se parece en un <b>${r.parecido}%</b> a la de esta partida en la jugada ${numPly(r.ply, pg.sans[r.ply - 1])}: ${listaY(que)}. ${RES_FRASE(pg)}.${suyo}` +
+                `${pg.sans.length > r.ply ? ` Siguieron con ${esc(siguieron(pg, r.ply))}.` : ''}</div>` +
+                `<button class="btn btn-sm btn-outline-secondary py-0 mt-1 me-1" data-ma-ir="${r.uply}">Mi posición</button><button class="btn btn-sm btn-outline-primary py-0 mt-1" data-ma-ver="${r.id}" data-ply="${r.ply}"><i class="fas fa-eye me-1"></i>Ver la partida</button></div>`);
+        }
+    } else partes.push('<div class="text-muted mt-2">No encontré posiciones de maestros parecidas a esta partida (más del 55 %).</div>');
+    a.parecidasHtml = partes.join('');
+    if (an === a && enAnalisis) pintarParecidas();
+}
+
+async function abrirMaestro(id, ply) {
+    const pg = await partidaMaestro(id).catch(() => null);
+    if (!pg) { estadoAn('No se pudo abrir esa partida.', 'danger'); return; }
+    if (!an.maestro) maVolver = {an, sel: $('#aj-an-partida').value, orient: tablero.orient};
+    gen++; if (motor) motor.parar();
+    const vieja = an;
+    anNueva(undefined, pg.sans, pg.famosa ? pg.nombre : `${corto(pg.blancas)} – ${corto(pg.negras)}`);
+    an.maestro = pg;
+    if (vieja && vieja.maestro && maVolver) { /* sigue la misma vuelta */ }
+    $('#aj-an-partida').value = '';
+    estadoAn('');
+    irAn(ply || 0);
+    $('#aj-maestros').scrollIntoView({block: 'nearest'});
+}
+function volverDeMaestro() {
+    if (!maVolver) return;
+    gen++; if (motor) motor.parar();
+    an = maVolver.an; tablero.orient = maVolver.orient; $('#aj-an-partida').value = maVolver.sel; maVolver = null;
+    pintarAn();
+}
+var maNotaDicha = '';
+function pintarPartidaMaestro() {
+    const caja = $('#aj-ma-partida'), pg = an && an.maestro;
+    if (adv) { caja.innerHTML = panelAdivina(); return; }
+    const jugar = `<button class="btn btn-sm btn-warning" data-adv="${pg ? 'esta' : 'azar'}"><i class="fas fa-brain me-1"></i>${pg ? 'Adivinar las jugadas de esta partida' : 'Juego: adivine la jugada del maestro'}</button>`;
+    if (!pg) { caja.innerHTML = `<div class="d-flex flex-wrap align-items-center gap-2 mb-2">${jugar}<span class="small text-muted">Usted lleva al ganador de una partida de maestros y trata de adivinar cada jugada.${(progreso.juego.adivina || [0])[0] ? ` Su mejor resultado: ${progreso.juego.adivina[2]}%.` : ''}</span></div>`; return; }
+    const nota = pg.famosa && pg.notas ? pg.notas[String(an.idx)] : '';
+    const proxima = pg.famosa && pg.notas ? Object.keys(pg.notas).map(Number).sort((x, y) => x - y).find(k => k > an.idx) : null;
+    caja.innerHTML = `<div class="aj-ma-viendo"><div class="d-flex gap-2 align-items-start"><div class="flex-grow-1"><div class="small text-muted">Partida de la base de maestros</div>${tituloMaestro(pg)} · ${RES_FRASE(pg)}.</div>` +
+        (maVolver ? `<button class="btn btn-sm btn-primary text-nowrap" data-ma-volver><i class="fas fa-arrow-left me-1"></i>Volver a mi partida</button>` : '') + `</div>` +
+        `<div class="mt-1">${jugar}</div>` +
+        (pg.idea && an.idx === 0 ? `<div class="mt-1"><b>La idea:</b> ${esc(pg.idea)}</div>` : '') +
+        (nota ? `<div class="aj-ma-nota mt-1"><i class="far fa-comment me-1"></i><b>${numPly(an.idx, pg.sans[an.idx - 1])}</b> ${esc(nota)}</div>` : '') +
+        (!nota && proxima ? `<div class="small text-muted mt-1">Siguiente comentario en la jugada ${numPly(proxima, pg.sans[proxima - 1])} (avance con →).</div>` : '') + `</div>`;
+    if (nota && Voz.ajustes.activa && maNotaDicha !== pg.id + ':' + an.idx) { maNotaDicha = pg.id + ':' + an.idx; Voz.decir(nota, {espanol: true, cola: true}); }
+}
+$('#aj-maestros').addEventListener('click', e => {
+    const t = e.target.closest('[data-ma-jugar],[data-ma-buscar],[data-ma-ver],[data-ma-ir],[data-ma-volver],[data-adv]');
+    if (!t || !an) return;
+    if (t.dataset.adv) { const v = t.dataset.adv; if (v === 'esta') empezarAdivina(an.maestro); else if (v === 'azar') empezarAdivina(null); else if (v === 'fin') terminarAdivina(true); else if (v === 'salir') terminarAdivina(false); return; }
+    if (adv) return;
+    if (t.dataset.maJugar) { try { tablero.alMover(t.dataset.maJugar); } catch (err) { /* jugada que ya no sirve */ } }
+    else if (t.hasAttribute('data-ma-buscar')) buscarParecidas();
+    else if (t.dataset.maVer) abrirMaestro(t.dataset.maVer, +t.dataset.ply || 0);
+    else if (t.dataset.maIr) irAn(+t.dataset.maIr);
+    else if (t.hasAttribute('data-ma-volver')) volverDeMaestro();
+});
+
+
+// --- Adivine la jugada del maestro: usted lleva al ganador; 3 puntos si juega lo mismo, 2 o 1 si su jugada es casi igual de buena.
+var adv = null;
+const valorMov = r => r ? Math.max(-2000, Math.min(2000, -r.cp)) : 0;    // valor para el que acaba de mover
+async function empezarAdivina(pg) {
+    if (!pg) {
+        $('#aj-ma-partida').innerHTML = '<div class="small mb-2"><i class="fas fa-spinner fa-spin me-1"></i>Buscando una partida de maestros…</div>';
+        pg = await Maestros.azar().catch(() => null);
+        if (!pg) { $('#aj-ma-partida').innerHTML = '<div class="small text-danger mb-2">No se pudo abrir la base de maestros.</div>'; return; }
+    }
+    if (!an.maestro && !maVolver) maVolver = {an, sel: $('#aj-an-partida').value, orient: tablero.orient};
+    anNueva(undefined, pg.sans, pg.famosa ? pg.nombre : `${corto(pg.blancas)} – ${corto(pg.negras)}`);
+    an.maestro = pg;
+    const lado = pg.res === '0-1' ? 'b' : 'w';
+    let k = 10; while (k < an.sans.length && turnoB(an.fens[k]) !== (lado === 'w')) k++;
+    if (k >= an.sans.length - 2) k = lado === 'w' ? 0 : 1;
+    adv = {pg, lado, desde: k, puntos: 0, n: 0, iguales: 0, ultimo: '', ocupado: false};
+    raiz.classList.add('aj-adivinando');
+    tablero.orient = lado; $('#aj-an-partida').value = ''; estadoAn('');
+    irAn(k, true);
+    $('#aj-maestros').scrollIntoView({block: 'nearest'});
+}
+function panelAdivina() {
+    const a = adv, pg = a.pg, pct = a.n ? Math.round(100 * a.puntos / (3 * a.n)) : 0;
+    const quien = a.lado === 'w' ? pg.blancas : pg.negras;
+    return `<div class="aj-adv"><div class="d-flex gap-2 align-items-start"><div class="flex-grow-1"><div class="small text-muted">Adivine la jugada del maestro</div>${tituloMaestro(pg)}</div>
+        <button class="btn btn-sm btn-outline-secondary text-nowrap" data-adv="fin" title="Terminar y ver el resultado">Terminar</button></div>
+      <div class="mt-1">Usted lleva las <b>${a.lado === 'w' ? 'blancas' : 'negras'}</b> de <b>${esc(pg.famosa ? quien : corto(quien))}</b>, que ganó esta partida. ${a.ocupado ? '' : '<b>¿Qué jugaría usted aquí?</b> Mueva en el tablero.'}</div>
+      <div class="aj-adv-marcador"><span><b>${a.puntos}</b> puntos de ${3 * a.n}</span><span>${pct}%</span><span>Iguales al maestro: <b>${a.iguales}</b> de ${a.n}</span></div>
+      ${a.ultimo ? `<div class="aj-adv-ultimo">${a.ultimo}</div>` : ''}
+      <div class="small text-muted mt-1">3 puntos si juega lo mismo que el maestro; 2 si la computadora ve su jugada casi igual de buena (menos de 0.3 de diferencia); 1 si pierde menos de 0.8.</div></div>`;
+}
+async function intentoAdivina(mov) {
+    const a = adv;
+    if (a.ocupado || an.idx >= an.sans.length) return;
+    const k = an.idx, fen = an.fens[k], maestro = an.sans[k];
+    let r; try { r = new Chess(fen).move(mov); } catch (e) { return; }
+    a.ocupado = true;
+    tablero.ch = new Chess(fen); tablero.ch.move(r.san); tablero.ultima = {from: r.from, to: r.to}; tablero.pintar();
+    Sonidos.jugada(r, tablero.ch);
+    const num = numAn(k);
+    let pts, txt;
+    if (r.san === maestro) { pts = 3; txt = `<i class="fas fa-star text-warning me-1"></i>¡Igual que el maestro! <b>${num} ${esc(r.san)}</b> · +3`; a.iguales++; }
+    else {
+        $('#aj-ma-partida').innerHTML = panelAdivina() ;
+        estadoAn('<i class="fas fa-spinner fa-spin me-1"></i>La computadora compara su jugada con la del maestro…');
+        const opc = {profundidad: 12, ms: 700};
+        const [ru, rm] = [await motorAn().analizar(tablero.ch.fen(), opc).catch(() => null), await motorAn().analizar(an.fens[k + 1], opc).catch(() => null)];
+        if (adv !== a) return;
+        estadoAn('');
+        const dif = ru && rm ? valorMov(rm) - valorMov(ru) : 999;
+        pts = dif <= 30 ? 2 : dif <= 80 ? 1 : 0;
+        txt = `Usted: <b>${num} ${esc(r.san)}</b> · El maestro: <b>${num} ${esc(maestro)}</b> · ${pts ? '+' + pts : '0 puntos'}` +
+            `<div class="small text-muted">${dif < -30 ? '¡La computadora prefiere la suya!' : pts === 2 ? 'Casi igual de buena.' : pts === 1 ? 'Un poco peor que la del maestro.' : ru && rm ? `La del maestro era mejor por ${(dif / 100).toFixed(1)}.` : ''}</div>`;
+    }
+    a.puntos += pts; a.n++; a.ultimo = txt;
+    if (r.san !== maestro) Voz.decir(`El maestro jugó ${jugadaEnPalabras(maestro)}`, {cola: true});
+    // Se juega la del maestro y después la respuesta del rival.
+    despues(r.san === maestro ? 300 : 1100, () => {
+        if (adv !== a) return;
+        irAn(k + 1, true);
+        if (r.san !== maestro) { tablero.flechas = [[r.from, r.to]]; tablero.pintar(); }
+        if (k + 1 >= an.sans.length) { terminarAdivina(true); return; }
+        despues(900, () => {
+            if (adv !== a) return;
+            irAn(k + 2, true);
+            a.ocupado = false;
+            if (k + 2 >= an.sans.length) { terminarAdivina(true); return; }
+            pintarPartidaMaestro();
+        });
+    });
+}
+function terminarAdivina(conResultado) {
+    const a = adv;
+    if (!a) return;
+    adv = null; raiz.classList.remove('aj-adivinando');
+    if (conResultado && a.n) {
+        const pct = Math.round(100 * a.puntos / (3 * a.n));
+        const x = progreso.juego.adivina = progreso.juego.adivina || [0, 0, 0];
+        x[0]++; x[1] += a.iguales; if (a.n >= 10 && pct > x[2]) x[2] = pct;
+        anotar('a'); guardar();
+        estadoAn(`<i class="fas fa-brain me-1"></i>Terminó: <b>${a.puntos}</b> puntos de ${3 * a.n} (${pct}%), ${a.iguales} jugadas iguales al maestro.` +
+            `${pct >= 70 ? ' ¡Piensa como un maestro!' : pct >= 50 ? ' Muy bien.' : ' Siga practicando: mire qué planes tenía el maestro.'}${a.n < 10 ? ' (Para contar como récord hacen falta 10 jugadas o más.)' : ''}`);
+    }
+    pintarAn();
+}
+
+// En «Aprender» de una apertura: qué juegan los maestros en cada posición de la línea.
+async function pintarApMaestros(fen, sig) {
+    const caja = $('#aj-ap-maestros');
+    if (!Maestros.hay() || modo !== 'ver') { caja.innerHTML = ''; return; }
+    let ex;
+    try { ex = await Maestros.explorar(fen); } catch (e) { caja.innerHTML = ''; return; }
+    if (tablero.ch.fen() !== fen) return;
+    if (!ex.total) { caja.innerHTML = '<div class="aj-ap-ma"><i class="fas fa-crown text-warning me-1"></i><span class="text-muted">Los maestros de la base no llegaron a esta posición.</span></div>'; return; }
+    const num = numJugada(fen), linea = sig && ex.jugadas.find(j => j.san === sig), mejor = ex.jugadas.find(j => j.mejor);
+    let aviso = '';
+    if (sig && !linea) aviso = `La línea sigue con <b>${num}${esc(sig)}</b>, que los maestros de la base no juegan aquí.`;
+    else if (linea && mejor && mejor !== linea && mejor.puntos - linea.puntos >= 8 && mejor.n >= 15) aviso = `Opción mejor según los maestros: <b>${num}${esc(mejor.san)}</b> saca ${mejor.puntos}% de los puntos; la de la línea, ${linea.puntos}%.`;
+    caja.innerHTML = `<div class="aj-ap-ma"><i class="fas fa-crown text-warning me-1"></i><b>Maestros aquí</b> (${ex.total.toLocaleString('es-CO')} partidas)${ex.nombre ? ` · ${esc(ex.nombre)}` : ''}: ` +
+        ex.jugadas.slice(0, 4).map(j => `<span class="${j.san === sig ? 'aj-ma-suya' : ''}">${esc(j.san)} ${j.pct}%${j.mejor ? ' <i class="fas fa-star text-warning"></i>' : ''}</span>`).join(' · ') +
+        (aviso ? `<div class="mt-1 aj-ma-aviso">${aviso}</div>` : '') + '</div>';
+}
+
+// --- Lupa: achicar o agrandar el tablero (en el iPad, para que quepa todo en pantalla completa) ------------------------
+const ZOOMS = [0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3];
+var zoomTab = 1;
+try { const z = parseFloat(localStorage.getItem('aj-zoom')); if (ZOOMS.includes(z)) zoomTab = z; } catch (_) {}
+function ponerZoom(z) {
+    zoomTab = z;
+    raiz.style.setProperty('--aj-zoom', z);
+    $('#aj-zoom-txt').textContent = Math.round(z * 100) + '%';
+    $('#aj-zoom-menos').disabled = z <= ZOOMS[0]; $('#aj-zoom-mas').disabled = z >= ZOOMS[ZOOMS.length - 1];
+    try { localStorage.setItem('aj-zoom', String(z)); } catch (_) {}
+    tablero.pintar();
+}
+$('#aj-zoom-menos').addEventListener('click', () => ponerZoom(ZOOMS[Math.max(0, ZOOMS.indexOf(zoomTab) - 1)]));
+$('#aj-zoom-mas').addEventListener('click', () => ponerZoom(ZOOMS[Math.min(ZOOMS.length - 1, ZOOMS.indexOf(zoomTab) + 1)]));
+$('#aj-zoom-txt').addEventListener('click', () => ponerZoom(1));
+ponerZoom(zoomTab);
 
 // --- Pantalla completa ------------------------------------------------------------------------------------------------
 function ponerCompleta(si) {
@@ -1524,12 +1948,14 @@ const RES_TXT = {gane: 'Ganó', perdi: 'Perdió', tablas: 'Tablas'};
 const RITMO_ES = {bullet: 'bala', blitz: 'blitz', rapid: 'rápida', daily: 'diaria', classical: 'clásica', correspondence: 'por correspondencia', ultraBullet: 'ultrabala'};
 
 // Guarda lo que dejó el análisis de una partida propia: precisión, errores y los ejercicios «Mis errores para repasar».
+const LETRA_CLASE = {mejor: 'm', unica: 'u', excelente: 'e', buena: 'b', imprecision: 'i', error: 'o', grave: 'g'};
 function registrarAnalisis(p, res) {
     const mias = res.clases.map((c, j) => ({c, j})).filter(x => turnoB(res.fens[x.j]) === (p.lado === 'w'));
     if (!mias.length) return 0;
     p.precision = Math.round(mias.reduce((s, x) => s + precision(x.c.perdida), 0) / mias.length * 10) / 10;
     anotar('a');
     p.errores = ['imprecision', 'error', 'grave'].map(k => mias.filter(x => x.c.clase === k).length);
+    p.clases = res.clases.map(c => c ? LETRA_CLASE[c.clase] || '.' : '.').join('');
     let nuevos = 0;
     for (const {c, j} of mias) {
         if (c.clase !== 'error' && c.clase !== 'grave') continue;
@@ -1559,7 +1985,7 @@ var lote = null;
 $('#aj-lote').addEventListener('click', async () => {
     const b = $('#aj-lote'), est = $('#aj-lote-estado');
     if (lote) { lote.sigue = false; return; }
-    const pendientes = progreso.propios.filter(p => p.tipo === 'partida' && JUGADAS_ORIGEN.includes(p.origen) && p.precision === undefined && p.jugadas.length >= 4);
+    const pendientes = progreso.propios.filter(p => p.tipo === 'partida' && JUGADAS_ORIGEN.includes(p.origen) && (p.precision === undefined || (p.relojes && !p.clases)) && p.jugadas.length >= 4);
     if (!pendientes.length) { est.innerHTML = 'Todas sus partidas jugadas ya están analizadas. Traiga más de Chess.com o juegue contra la computadora.'; return; }
     lote = {sigue: true};
     b.innerHTML = '<i class="fas fa-stop me-1"></i>Detener';
@@ -1606,11 +2032,12 @@ async function traerChesscom(u, n) {
         const resultado = yo.result === 'win' ? 'gane' : ['agreed', 'repetition', 'stalemate', 'insufficient', '50move', 'timevsinsufficient'].includes(yo.result) ? 'tablas' : 'perdi';
         return {tipo: 'partida', jugadas: leido.jugadas.map(j => [j[0], '']), fen: leido.fen || '', lado: blancas ? 'w' : 'b', origen: 'chesscom',
             fecha: new Date(g.end_time * 1000).toISOString().slice(0, 10), rival: el.username, elo_rival: el.rating, mi_elo: yo.rating, resultado,
-            ritmo: RITMO_ES[g.time_class] || g.time_class || '', url: g.url};
+            ritmo: RITMO_ES[g.time_class] || g.time_class || '', url: g.url,
+            relojes: leido.relojes, inc: leido.relojes ? +((/\+(\d+)/.exec(g.time_control || '') || [])[1] || 0) : undefined};
     }).filter(Boolean);
 }
 async function traerLichess(u, n) {
-    const r = await fetch(`https://lichess.org/api/games/user/${encodeURIComponent(u)}?max=${n}&moves=true&opening=false&clocks=false&evals=false`, {headers: {Accept: 'application/x-ndjson'}});
+    const r = await fetch(`https://lichess.org/api/games/user/${encodeURIComponent(u)}?max=${n}&moves=true&opening=false&clocks=true&evals=false`, {headers: {Accept: 'application/x-ndjson'}});
     if (r.status === 404) throw new Error('No encontré ese usuario en Lichess. Revise cómo se escribe.');
     if (!r.ok) throw new Error('Lichess no respondió. Intente en un momento.');
     const lineas = (await r.text()).split('\n').filter(Boolean).map(l => { try { return JSON.parse(l); } catch (e) { return null; } }).filter(g => g && g.variant === 'standard' && g.moves);
@@ -1622,7 +2049,9 @@ async function traerLichess(u, n) {
         const resultado = !g.winner ? 'tablas' : (g.winner === 'white') === blancas ? 'gane' : 'perdi';
         return {tipo: 'partida', jugadas: r2.jugadas.map(j => [j[0], '']), fen: g.initialFen || '', lado: blancas ? 'w' : 'b', origen: 'lichess',
             fecha: new Date(g.createdAt).toISOString().slice(0, 10), rival: nombre(el), elo_rival: el.rating, mi_elo: yo.rating, resultado,
-            ritmo: RITMO_ES[g.speed] || g.speed || '', url: 'https://lichess.org/' + g.id};
+            ritmo: RITMO_ES[g.speed] || g.speed || '', url: 'https://lichess.org/' + g.id,
+            relojes: Array.isArray(g.clocks) && g.clocks.length ? r2.jugadas.map((j, k) => g.clocks[k] === undefined ? -1 : Math.round(g.clocks[k] / 100)) : undefined,
+            inc: g.clock ? g.clock.increment || 0 : 0};
     }).filter(Boolean);
 }
 $('#aj-cu-traer').addEventListener('click', async () => {
@@ -1637,7 +2066,12 @@ $('#aj-cu-traer').addEventListener('click', async () => {
             titulo: `vs ${g.rival}${g.elo_rival ? ' (' + g.elo_rival + ')' : ''} · ${g.ritmo}`.slice(0, 80),
             ya: ya.has(g.url)}));
         const nuevos = items.filter(x => !x.ya);
-        if (!nuevos.length) { estadoImp(items.length ? `Sus últimas ${items.length} partidas ya estaban guardadas. Juegue más y vuelva a traerlas.` : 'No encontré partidas públicas en esa cuenta.', items.length ? '' : 'danger'); return; }
+        // A las que ya estaban se les agrega el reloj de cada jugada si no lo tenían (para «Tiempo por jugada»).
+        let conReloj = 0;
+        items.filter(x => x.ya && x.relojes).forEach(x => { const p = progreso.propios.find(y => y.url === x.url); if (p && !p.relojes) { p.relojes = x.relojes; p.inc = x.inc || 0; conReloj++; } });
+        if (conReloj) { guardar(); mezclarPropios(); }
+        if (!nuevos.length) {
+            if (conReloj) { estadoImp(`A ${conReloj} partidas que ya tenía les agregué el reloj de cada jugada. Toque «Analizar mis partidas» para ver en «Mi progreso» cómo le va según el tiempo.`); return; } estadoImp(items.length ? `Sus últimas ${items.length} partidas ya estaban guardadas. Juegue más y vuelva a traerlas.` : 'No encontré partidas públicas en esa cuenta.', items.length ? '' : 'danger'); return; }
         agregarLeidos({items: nuevos, avisos: items.length > nuevos.length ? [`${items.length - nuevos.length} ya estaban guardadas.`] : []}, sitio === 'lichess' ? 'Lichess' : 'Chess.com');
     } catch (e) { estadoImp(esc(e.message === 'Failed to fetch' ? 'No se pudo conectar. Revise el internet e intente otra vez.' : e.message), 'danger'); }
 });
@@ -1729,15 +2163,18 @@ function pintarJuego() {
     $$('#aj-jg-botones button').forEach(b => { b.disabled = p.fin; });
 }
 
-async function empezarPartida(revancha) {
-    const adaptar = revancha ? partida.adaptar : $('#aj-jg-nivel').value === 'auto';
-    const nivel = adaptar ? nivelAdaptado() : revancha ? partida.nivel : +$('#aj-jg-nivel').value;
-    let color = revancha ? (partida.lado === 'w' ? 'b' : 'w') : $('[name=aj-jg-color]:checked').value;
-    const reloj = revancha ? partida.ritmo : $('#aj-jg-reloj').value;
-    if (!revancha) { Object.assign(progreso.juego, {nivel, color, reloj, adaptar}); guardar(); }
+async function empezarPartida(revancha, esp) {
+    // esp: entrenamiento especial (final básico o convertir la ventaja): posición, color y nivel fijos; no cuenta para el ELO.
+    if (!esp && revancha && partida && partida.modo) esp = partida.modo;
+    const adaptar = esp ? false : revancha ? partida.adaptar : $('#aj-jg-nivel').value === 'auto';
+    const nivel = esp ? esp.nivel : adaptar ? nivelAdaptado() : revancha ? partida.nivel : +$('#aj-jg-nivel').value;
+    let color = esp ? esp.lado : revancha ? (partida.lado === 'w' ? 'b' : 'w') : $('[name=aj-jg-color]:checked').value;
+    const reloj = esp ? '' : revancha ? partida.ritmo : $('#aj-jg-reloj').value;
+    if (!revancha && !esp) { Object.assign(progreso.juego, {nivel, color, reloj, adaptar}); guardar(); }
     if (color === 'azar') color = Math.random() < .5 ? 'w' : 'b';
     let fen0;
-    if (!revancha && $('#aj-jg-posicion').checked) {
+    if (esp) fen0 = esp.fen;
+    else if (!revancha && $('#aj-jg-posicion').checked) {
         fen0 = tablero.ch.fen();
         if (new Chess(fen0).isGameOver()) { mensaje('En esa posición la partida ya terminó. Escoja otra o quite «Empezar desde la posición».', 'mal'); return; }
     } else if (revancha) fen0 = partida.fen0;
@@ -1747,7 +2184,10 @@ async function empezarPartida(revancha) {
         reloj: reloj ? {w: min * 60000, b: min * 60000, inc: inc * 1000} : null, marca: null, fin: false, pensando: false, revisando: false};
     limpiarTiempos(); editorFuera();
     $('#aj-jg-config').classList.add('d-none'); $('#aj-jg-partida').classList.remove('d-none');
-    $('#aj-jg-fin').classList.add('d-none'); $('#aj-jg-aviso').innerHTML = '';
+    $('#aj-jg-fin').classList.add('d-none'); $('#aj-jg-aviso').innerHTML = ''; limpiarCoach();
+    partida.libro = partida.fen0 === new Chess().fen(); partida.libroHasta = 0;
+    partida.modo = esp || null;
+    if (esp) notaCoach('libro', `<i class="fas fa-bullseye me-1"></i>${esp.texto}`);
     controles('<button class="btn btn-sm btn-outline-secondary ms-auto" data-c="jg-girar" title="Girar el tablero"><i class="fas fa-retweet"></i></button>');
     mensaje('');
     estadoJuego('<i class="fas fa-spinner fa-spin me-1"></i>Preparando a la computadora…');
@@ -1759,13 +2199,14 @@ async function empezarPartida(revancha) {
     partida.pensando = false;
     clearInterval(tReloj); tReloj = setInterval(() => { if (enJugar) pintarRelojes(); }, 200);
     seguirReloj();
-    if (ch.turn() !== color) turnoComputadora(); else { estadoJuego(`Juega con <b>${color === 'w' ? 'blancas' : 'negras'}</b>. ¡Su turno!`); pintarJuego(); prepararAviso(); }
+    if (ch.turn() !== color) turnoComputadora(); else { estadoJuego(`Juega con <b>${color === 'w' ? 'blancas' : 'negras'}</b>. ¡Su turno!`); pintarJuego(); prepararAviso(); revisarOportunidad(partida); }
 }
 const ajustarRelojTras = (c) => { const p = partida; if (p.reloj) p.reloj[c] += p.reloj.inc; };
 function aplicar(mov) {
     const p = partida, c = p.ch.turn();
     pararReloj();
     const r = p.ch.move(mov);
+    Sonidos.jugada(r, p.ch);
     p.sans.push(r.san); p.ucis.push(r.from + r.to + (r.promotion || '')); p.fens.push(p.ch.fen());
     ajustarRelojTras(c);
     p.marcas = [];
@@ -1784,32 +2225,131 @@ function revisarFin() {
 // Mientras usted piensa, la computadora-analista ya mira su posición (para avisar rápido si se equivoca).
 function prepararAviso() {
     const p = partida;
-    if (!$('#aj-jg-avisos').checked || p.fin) return;
-    const fen = p.ch.fen();
-    if (!p.antes[fen]) p.antes[fen] = motorAn().analizar(fen, OPC_AVISO).catch(() => null);
+    if (!($('#aj-jg-avisos').checked || ayuda('chances') || ayuda('eval')) || p.fin) return;
+    analisisDe(p, p.ch.fen());
 }
+// --- Entrenador al lado: teoría (libro de maestros), oportunidades (mate o ventaja, sin decir cuál) y evaluación --------
+const AYUDAS = [['libro', 'ayuda_libro', true], ['chances', 'ayuda_chances', true], ['eval', 'ayuda_eval', false]];
+AYUDAS.forEach(([id, k, def]) => {
+    const c = $('#aj-jg-' + id);
+    c.checked = typeof progreso.juego[k] === 'boolean' ? progreso.juego[k] : def;
+    c.addEventListener('change', () => { progreso.juego[k] = c.checked; guardar(); });
+});
+const ayuda = id => $('#aj-jg-' + id).checked;
+const analisisDe = (p, fen) => p.antes[fen] || (p.antes[fen] = motorAn().analizar(fen, OPC_AVISO).catch(() => null));
+function notaCoach(slot, html, hablar) {
+    const c = $('#aj-jg-c-' + slot);
+    c.innerHTML = html ? `<div class="aj-jg-nota ${slot}">${html}</div>` : '';
+    if (html && hablar) Voz.decir(c.textContent, {cola: true});
+}
+// Al deshacer: la teoría vuelve a contar si la partida sigue dentro del libro, y la oportunidad se vuelve a mirar.
+function trasDeshacer(p) {
+    p.oport = null; limpiarCoach();
+    if (p.modo) notaCoach('libro', `<i class="fas fa-bullseye me-1"></i>${p.modo.texto}`);
+    p.libro = p.fen0 === new Chess().fen() && p.sans.length <= p.libroHasta;
+    if (p.libroHasta > p.sans.length) p.libroHasta = p.sans.length;
+    if (p.ch.turn() === p.lado) revisarOportunidad(p);
+}
+function limpiarCoach() { ['libro', 'chance', 'eval'].forEach(s => notaCoach(s, '')); }
+
+// Después de cada jugada (suya o de la computadora): ¿sigue la teoría de los maestros?
+async function libroTras(p, fenAntes, san, mia) {
+    if (!ayuda('libro') || !p.libro || !Maestros.hay()) return;
+    let ex;
+    try { ex = await Maestros.explorar(fenAntes); } catch (e) { return; }
+    if (partida !== p || p.fin) return;
+    const j = ex.jugadas.find(x => x.san === san), num = numJugada(fenAntes);
+    if (ex.nombre) p.apertura = ex.nombre;
+    if (j && ex.total) {
+        p.libroHasta = p.sans.length;
+        notaCoach('libro', mia ? `<i class="fas fa-book-open me-1"></i><b>Jugada de libro:</b> ${num}${esc(san)} la juegan el ${j.pct}% de los maestros${j.mejor ? ' (la que mejor les resulta ⭐)' : ''}.${p.apertura ? ` <span class="text-muted">${esc(p.apertura)}</span>` : ''}`
+            : `<i class="fas fa-book-open me-1"></i>La computadora sigue la teoría con ${num}${esc(san)}.${p.apertura ? ` <span class="text-muted">${esc(p.apertura)}</span>` : ''}`, mia && j.pct >= 1);
+        if (mia) Sonidos.tocar('bien');
+        return;
+    }
+    p.libro = false;
+    if (!ex.total) { if (p.libroHasta) notaCoach('libro', `<i class="fas fa-route me-1"></i>La partida ya no sigue a los maestros. ${p.apertura ? `Fue una <b>${esc(p.apertura)}</b>.` : ''} ¡Ahora a pensar!`); return; }
+    const top = ex.jugadas.slice(0, 2).map(x => `<b>${num}${esc(x.san)}</b> (${x.pct}%)`).join(' o ');
+    notaCoach('libro', mia ? `<i class="fas fa-route me-1"></i><b>Salió de la teoría</b> con ${num}${esc(san)}. Los maestros aquí juegan ${top}.`
+        : `<i class="fas fa-route me-1"></i>La computadora salió de la teoría con ${num}${esc(san)} (los maestros juegan ${top}). Busque cómo aprovecharlo.`, mia);
+}
+
+// En su turno: ¿hay mate o la computadora se equivocó? Se avisa sin decir la jugada.
+async function revisarOportunidad(p) {
+    const fen = p.ch.fen(), blancas = p.lado === 'w';
+    if (!ayuda('chances') && !ayuda('eval')) return;
+    const a = await analisisDe(p, fen);
+    if (partida !== p || p.fin || p.ch.fen() !== fen || !a) return;
+    if (ayuda('eval')) {
+        const ev = textoEval(a, blancas), v = a.mate ? (a.mate > 0 ? 9 : -9) : a.cp / 100;
+        notaCoach('eval', `<i class="fas fa-scale-balanced me-1"></i>Evaluación: <b>${ev}</b> · ${v >= 1.5 ? 'usted va ganando' : v >= 0.5 ? 'usted va un poco mejor' : v > -0.5 ? 'la posición está igual' : v > -1.5 ? 'la computadora va un poco mejor' : 'la computadora va ganando'}.`);
+    }
+    if (!ayuda('chances')) return;
+    const previa = p.fens.length >= 2 ? p.antes[p.fens[p.fens.length - 2]] : null;
+    const r0 = previa ? await previa : null;                  // la posición antes de la jugada de la computadora (desde ella)
+    if (partida !== p || p.ch.fen() !== fen) return;
+    p.oport = null;
+    if (a.mate > 0 && a.mate <= 6) {
+        p.oport = {fen, mejor: a.mejor, mate: a.mate};
+        notaCoach('chance', `<i class="fas fa-bolt me-1"></i><b>¡Tiene mate en ${a.mate}!</b> Búsquelo: empiece por los jaques. <button class="btn btn-sm btn-link p-0 ms-1 no-voz" data-coach="mostrar">Mostrar la primera jugada</button>`, true);
+        Sonidos.tocar('logro');
+    } else if (!a.mate && a.cp >= 150 && r0 && !r0.mate && a.cp + r0.cp >= 200) {
+        p.oport = {fen, mejor: a.mejor, cp: a.cp};
+        notaCoach('chance', `<i class="fas fa-bolt me-1"></i><b>¡La computadora se equivocó!</b> Hay una jugada que le da ventaja (${textoEval(a, blancas)}). Búsquela: mire jaques, capturas y piezas sin defensa. <button class="btn btn-sm btn-link p-0 ms-1 no-voz" data-coach="mostrar">Mostrar la jugada</button>`, true);
+        Sonidos.tocar('bien');
+    } else notaCoach('chance', '');
+}
+// Después de su jugada: ¿aprovechó la oportunidad?
+async function revisarAprovecho(p, fenAntes, uci, san) {
+    const o = p.oport;
+    if (!o || o.fen !== fenAntes) return;
+    p.oport = null;
+    if (uci === o.mejor) { notaCoach('chance', `<i class="fas fa-star me-1 text-warning"></i><b>¡La encontró!</b> ${esc(san)} era la jugada.`, true); return; }
+    const d = await analisisDe(p, p.ch.fen());               // desde la computadora
+    if (partida !== p || !d) return;
+    const mejor = movDe(fenAntes, o.mejor);
+    if (o.mate) {
+        if (d.mate !== null && d.mate < 0) notaCoach('chance', `<i class="fas fa-check me-1"></i>Bien: el mate sigue en pie. ${mejor ? `(La más rápida era ${esc(mejor.san)}.)` : ''}`);
+        else if (p.ch.isCheckmate()) notaCoach('chance', '');
+        else notaCoach('chance', `<i class="fas fa-circle-exclamation me-1"></i><b>Se le escapó el mate en ${o.mate}.</b> ${mejor ? `Empezaba con ${esc(mejor.san)}.` : ''} Quedará en «Mis errores» si analiza la partida.`, true);
+    } else if (-d.cp >= o.cp - 120) notaCoach('chance', `<i class="fas fa-check me-1"></i>Bien: mantiene la ventaja. ${mejor && mejor.san !== san ? `(La más fuerte era ${esc(mejor.san)}.)` : ''}`);
+    else notaCoach('chance', `<i class="fas fa-circle-exclamation me-1"></i><b>Se le escapó la ventaja.</b> ${mejor ? `Era ${esc(mejor.san)} (${describir(mejor)}).` : ''}`, true);
+}
+$('#aj-jg-coach').addEventListener('click', e => {
+    const b = e.target.closest('[data-coach="mostrar"]'), p = partida;
+    if (!b || !p || !p.oport || p.ch.fen() !== p.oport.fen) return;
+    p.ayudas++; p.marcas = [p.oport.mejor.slice(0, 2), p.oport.mejor.slice(2, 4)];
+    const m = movDe(p.oport.fen, p.oport.mejor);
+    b.outerHTML = m ? `<b>Es ${esc(m.san)}</b> (${describir(m)}).` : '';
+    pintarJuego();
+});
+
 async function jugadaMia(mov) {
     const p = partida;
     if (!p || p.fin || p.pensando || p.revisando || p.ch.turn() !== p.lado) return;
     const fenAntes = p.ch.fen();
     const r = aplicar(mov);
     pintarJuego();
+    libroTras(p, fenAntes, r.san, true);
+    revisarAprovecho(p, fenAntes, r.from + r.to + (r.promotion || ''), r.san);
     if (revisarFin()) return;
     if ($('#aj-jg-avisos').checked) {
         p.revisando = true; pararReloj(); pintarJuego();
         estadoJuego('<i class="fas fa-spinner fa-spin me-1"></i>Revisando su jugada…');
         try {
             const antes = await (p.antes[fenAntes] || motorAn().analizar(fenAntes, OPC_AVISO));
-            const despues = await motorAn().analizar(p.ch.fen(), OPC_AVISO);
+            const despues = await analisisDe(p, p.ch.fen());
             if (partida !== p || p.fin) return;
             const c = antes && despues ? clasificar(antes.cp, -despues.cp, r.from + r.to + (r.promotion || '') === antes.mejor, new Chess(fenAntes).moves().length) : null;
+            if (c && ['imprecision', 'error', 'grave'].includes(c.clase)) Sonidos.tocar(c.clase);
             if (c && (c.clase === 'grave' || c.clase === 'error')) {
                 const resp = movDe(p.ch.fen(), despues.mejor);
                 const k = CLASES[c.clase];
                 $('#aj-jg-aviso').innerHTML = `<div class="aj-jg-alerta" style="border-color:${k.color}"><div class="fw-bold" style="color:${k.color}">${k.simbolo} ¡Cuidado! ${esc(r.san)} parece ${c.clase === 'grave' ? 'un error grave' : 'un error'}.</div>
                   <div class="small">${despues.mate > 0 ? `El rival tendría mate en ${despues.mate}.` : resp && resp.captured ? `El rival podría responder ${esc(resp.san)} y ganar su ${NOMBRE_PIEZA[resp.captured]}.` : 'El rival tendría una respuesta muy fuerte.'} ¿Quiere pensar otra jugada?</div>
-                  <div class="d-flex gap-2 mt-2"><button class="btn btn-sm btn-warning" data-aviso="otra"><i class="fas fa-rotate-left me-1"></i>Pensar otra jugada</button><button class="btn btn-sm btn-outline-secondary" data-aviso="seguir">Jugarla así</button></div></div>`;
+                  <div class="d-flex gap-2 mt-2 no-voz"><button class="btn btn-sm btn-warning" data-aviso="otra"><i class="fas fa-rotate-left me-1"></i>Pensar otra jugada</button><button class="btn btn-sm btn-outline-secondary" data-aviso="seguir">Jugarla así</button></div></div>`;
                 estadoJuego('');
+                Voz.decir($('#aj-jg-aviso').innerHTML);
                 return;                                                // espera la decisión
             }
         } catch (e) { /* si el analista falla, se sigue jugando */ }
@@ -1823,7 +2363,7 @@ $('#aj-jg-aviso').addEventListener('click', e => {
     $('#aj-jg-aviso').innerHTML = '';
     p.revisando = false;
     if (b.dataset.aviso === 'otra') {
-        p.ch.undo(); p.sans.pop(); p.ucis.pop(); p.fens.pop(); p.ayudas++;
+        p.ch.undo(); p.sans.pop(); p.ucis.pop(); p.fens.pop(); p.ayudas++; trasDeshacer(p);
         seguirReloj(); estadoJuego('Piense otra jugada: mire qué puede hacer el rival después.'); pintarJuego();
     } else { seguirReloj(); turnoComputadora(); }
 });
@@ -1831,6 +2371,7 @@ async function turnoComputadora() {
     const p = partida;
     if (!p || p.fin) return;
     p.pensando = true; pintarJuego();
+    if (ayuda('chances')) analisisDe(p, p.ch.fen());
     estadoJuego('<i class="fas fa-spinner fa-spin me-1"></i>La computadora está pensando…');
     const nm = nivelMotor(p.nivel), inicio = Date.now();
     const busq = Object.assign({}, nm.busqueda);
@@ -1843,18 +2384,25 @@ async function turnoComputadora() {
     const espera = Math.max(0, 450 - (Date.now() - inicio));
     await new Promise(ok => setTimeout(ok, espera));
     if (partida !== p || p.fin || !mov) return;
-    aplicar(mov);
+    const fenCompu = p.ch.fen();
+    const rCompu = aplicar(mov);
+    Voz.jugada(rCompu.san);
+    libroTras(p, fenCompu, rCompu.san, false);
     p.pensando = false;
     if (revisarFin()) { pintarJuego(); return; }
     estadoJuego('Su turno.' + (p.ch.inCheck() ? ' <b class="text-danger">¡Está en jaque!</b>' : ''));
-    pintarJuego(); prepararAviso();
+    if (p.modo && metaCumplida(p)) { pintarJuego(); return; }
+    pintarJuego(); prepararAviso(); revisarOportunidad(p);
 }
 function terminar(resultado, motivo) {
     const p = partida;
     if (p.fin) return;
     pararReloj(); p.fin = true; p.pensando = false; p.revisando = false;
     clearInterval(tReloj);
+    setTimeout(() => Sonidos.tocar({gane: 'logro', perdi: 'derrota', tablas: 'tablas'}[resultado]), p.ch.isCheckmate() ? 1100 : 150);
+    Voz.decir(motivo, {cola: true});
     $('#aj-jg-aviso').innerHTML = '';
+    if (p.modo) { terminarEspecial(p, resultado, motivo); return; }
     progreso.juego.historial.push([HOY, p.nivel, resultado]); anotar('j');
     const eloAntes = progreso.juego.elo;
     if (p.sans.length >= 4 || resultado === 'gane') {       // una partida abandonada al empezar no cuenta
@@ -1906,7 +2454,7 @@ $('#aj-jg-botones').addEventListener('click', async e => {
         const n = p.ch.turn() === p.lado ? 2 : 1;
         if (p.sans.length < n) return;
         for (let k = 0; k < n; k++) { p.ch.undo(); p.sans.pop(); p.ucis.pop(); p.fens.pop(); }
-        p.ayudas++; estadoJuego('Jugada deshecha. Su turno.'); pintarJuego(); prepararAviso();
+        p.ayudas++; trasDeshacer(p); estadoJuego('Jugada deshecha. Su turno.'); pintarJuego(); prepararAviso();
     }
     if (c === 'pista' && p.ch.turn() === p.lado && !p.pensando && !p.revisando) {
         estadoJuego('<i class="fas fa-spinner fa-spin me-1"></i>Buscando una pista…');
@@ -1926,6 +2474,118 @@ $('#aj-jg-botones').addEventListener('click', async e => {
     }
 });
 $('#aj-controles').addEventListener('click', e => { if (e.target.closest('[data-c="jg-girar"]') && partida) { partida.orient = (partida.orient || partida.lado) === 'w' ? 'b' : 'w'; pintarJuego(); } });
+
+// --- Entrenamientos contra la computadora: finales básicos y convertir la ventaja -----------------------------------
+// Las posiciones de los finales se revisaron con Stockfish (gana o tablas con la defensa correcta).
+const FINALES = [
+    {id: 'dama', t: 'Rey y dama contra rey', fen: '8/8/8/4k3/8/8/8/3QK3 w - - 0 1', lado: 'w', meta: 'ganar', ideal: 8,
+     idea: 'Encierre al rey con la dama a salto de caballo, acérquele su rey y dé mate en la orilla. Cuidado con el ahogado.'},
+    {id: 'dos_torres', t: 'Mate de la escalera (dos torres)', fen: '8/8/8/4k3/8/8/8/R3K2R w - - 0 1', lado: 'w', meta: 'ganar', ideal: 5,
+     idea: 'Una torre corta una fila y la otra da jaque en la siguiente: el rey baja escalón por escalón hasta la orilla.'},
+    {id: 'torre', t: 'Rey y torre contra rey', fen: '8/8/8/4k3/8/8/8/R3K3 w - - 0 1', lado: 'w', meta: 'ganar', ideal: 20,
+     idea: 'La torre corta al rey en una caja que se achica; su rey se pone en oposición y la torre da el mate en la orilla.'},
+    {id: 'peon_gana', t: 'Rey y peón: ganar con la oposición', fen: '8/8/3k4/8/3K4/3P4/8/8 b - - 0 1', lado: 'w', meta: 'coronar', ideal: 0,
+     idea: 'El rey va delante del peón y gana la oposición (reyes enfrentados con una casilla en medio, y le toca al rival). Corone y gane.'},
+    {id: 'peon_defiende', t: 'Rey contra rey y peón: hacer tablas', fen: '8/8/3k4/8/3K4/3P4/8/8 w - - 0 1', lado: 'b', meta: 'tablas', jugadas: 25, ideal: 0,
+     idea: 'Póngase delante del peón y tome la oposición. Cuando el peón avance, retroceda en línea recta, no a un lado.'},
+    {id: 'cuadrado', t: 'La regla del cuadrado', fen: 'k7/8/8/8/p7/8/8/4K3 w - - 0 1', lado: 'w', meta: 'tablas', jugadas: 15, ideal: 0,
+     idea: 'Imagine el cuadrado del peón hasta la orilla: si su rey entra en él, lo alcanza. Vaya en diagonal.'},
+    {id: 'peon_lejos', t: 'Rey y peón: llevar el peón a coronar', fen: '8/8/1k6/8/8/8/4P3/4K3 w - - 0 1', lado: 'w', meta: 'coronar', ideal: 0,
+     idea: 'Primero el rey delante del peón, después el peón. Con el rey en la sexta fila delante del peón, se gana siempre.'},
+    {id: 'lucena', t: 'Posición de Lucena (hacer el puente)', fen: '1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1', lado: 'w', meta: 'coronar', ideal: 0,
+     idea: 'Corte al rey rival con la torre, lleve la torre a la cuarta fila y saque su rey: la torre «hace el puente» y tapa los jaques.'},
+    {id: 'philidor', t: 'Posición de Philidor (defender con la torre)', fen: '4k3/R7/7r/3KP3/8/8/8/8 b - - 0 1', lado: 'b', meta: 'tablas', jugadas: 25, ideal: 0,
+     idea: 'Mantenga su torre en la sexta fila hasta que el peón avance; entonces vaya atrás y dé jaques desde lejos.'},
+];
+const NIVEL_FINAL = 3200;
+function listaFinales() {
+    const st = progreso.juego.finales || {};
+    $('#aj-jg-especial').innerHTML = `<div class="text-muted mb-1">Usted juega contra la computadora en su máximo nivel. La meta: ganar, coronar el peón o hacer tablas.</div>` +
+        FINALES.map(f => { const x = st[f.id] || [0, 0, 0]; return `<div class="aj-esp-item"><div class="flex-grow-1"><b>${esc(f.t)}</b> <span class="badge text-bg-light border">${f.meta === 'tablas' ? 'defender' : f.meta === 'coronar' ? 'coronar' : 'dar mate'}</span>
+          ${x[1] ? `<span class="text-success ms-1"><i class="fas fa-circle-check"></i> logrado ${x[1]} de ${x[0]}${f.meta === 'ganar' && x[2] ? ` · mejor: ${x[2]} jugadas` : ''}</span>` : x[0] ? `<span class="text-muted ms-1">${x[0]} intento(s)</span>` : ''}
+          <div class="text-muted">${esc(f.idea)}</div></div><button class="btn btn-sm btn-primary" data-final="${f.id}">Jugar</button></div>`; }).join('');
+}
+function empezarFinal(id) {
+    const f = FINALES.find(x => x.id === id);
+    if (!f) return;
+    const meta = f.meta === 'ganar' ? `dé mate${f.ideal ? ` (lo ideal: ${f.ideal} jugadas)` : ''}` : f.meta === 'coronar' ? 'corone el peón (o dé mate)' : `aguante ${f.jugadas} jugadas sin perder (o haga tablas)`;
+    empezarPartida(false, {tipo: 'final', id: f.id, fen: f.fen, lado: f.lado, nivel: NIVEL_FINAL, meta: f.meta, jugadas: f.jugadas || 0, ideal: f.ideal,
+        texto: `<b>${esc(f.t)}.</b> Meta: ${meta}. <span class="text-muted">${esc(f.idea)}</span>`});
+}
+const misJugadas = p => p.sans.filter((s, k) => (new Chess(p.fen0).turn() === p.lado) === (k % 2 === 0)).length;
+// Tras cada jugada de la computadora: ¿se cumplió la meta (coronar sin perder la dama, o aguantar las jugadas)?
+function metaCumplida(p) {
+    const m = p.modo;
+    if (m.meta === 'tablas' && misJugadas(p) >= m.jugadas) { terminar('tablas', `¡Aguantó ${m.jugadas} jugadas! Defensa lograda.`); return true; }
+    if (m.meta === 'coronar') {
+        const reina = p.ch.board().flat().some(x => x && x.color === p.lado && x.type === 'q');
+        const coronada = p.sans.some((s, k) => /=Q/.test(s) && (new Chess(p.fen0).turn() === p.lado) === (k % 2 === 0));
+        if (coronada && reina) { terminar('gane', '¡Coronó y no perdió la dama! Final ganado.'); return true; }
+    }
+    return false;
+}
+function terminarEspecial(p, resultado, motivo) {
+    const m = p.modo, logrado = m.meta === 'tablas' ? resultado !== 'perdi' : resultado === 'gane';
+    const n = misJugadas(p);
+    if (m.tipo === 'final') {
+        const st = progreso.juego.finales = progreso.juego.finales || {};
+        const x = st[m.id] = st[m.id] || [0, 0, 0];
+        x[0]++; if (logrado) { x[1]++; if (m.meta === 'ganar' && (!x[2] || n < x[2])) x[2] = n; }
+    } else {
+        const x = progreso.juego.ventaja = progreso.juego.ventaja || [0, 0, 0];
+        x[0]++; if (logrado) x[1]++;
+    }
+    anotar('j'); guardar();
+    const extra = logrado && m.meta === 'ganar' && m.ideal ? ` Lo hizo en ${n} jugadas (lo ideal: ${m.ideal}).` : '';
+    $('#aj-jg-fin').innerHTML = `<div class="aj-jg-resultado ${logrado ? 'gane' : 'perdi'}">${logrado ? '<i class="fas fa-trophy me-1"></i>¡Logrado!' : '<i class="far fa-face-frown me-1"></i>Esta vez no'}</div>
+      <div class="small mb-2">${esc(motivo)}${extra}${!logrado && m.tipo === 'ventaja' ? ' Una ventaja se gana cambiando piezas cuando va arriba, quitando las amenazas del rival y avanzando con calma.' : ''}</div>
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-sm btn-primary" data-fin="revancha"><i class="fas fa-rotate me-1"></i>Intentar otra vez</button>
+        <button class="btn btn-sm btn-outline-secondary" data-fin="config"><i class="fas fa-list me-1"></i>${m.tipo === 'final' ? 'Otros finales' : 'Otras posiciones'}</button>
+      </div>`;
+    $('#aj-jg-fin').classList.remove('d-none');
+    estadoJuego('');
+    pintarJuego();
+}
+
+// Convertir la ventaja: posiciones de sus partidas en las que iba ganando (+2.5 o más) y luego se equivocó.
+var ventajasCache = null;
+async function listaVentajas() {
+    const caja = $('#aj-jg-especial');
+    const st = progreso.juego.ventaja || [0, 0, 0];
+    if (ventajasCache) { pintarVentajas(); return; }
+    const cand = progreso.propios.filter(x => x.tipo === 'ejercicio' && x.tema === 'errores' && !x.mate).slice(-60).reverse();
+    if (!cand.length) { caja.innerHTML = 'Primero traiga sus partidas (Chess.com o Lichess) y toque «Analizar mis partidas y sacar mis errores»: de ahí salen las posiciones en las que iba ganando.'; return; }
+    ventajasCache = [];
+    for (const [i, e] of cand.entries()) {
+        caja.innerHTML = `<i class="fas fa-spinner fa-spin me-1"></i>Buscando en sus errores las posiciones en las que iba ganando… ${i + 1} de ${cand.length}`;
+        const r = await motorAn().analizar(e.fen, {profundidad: 10, ms: 300}).catch(() => null);
+        if (r && !r.mate && r.cp >= 250 && r.cp <= 900) ventajasCache.push({e, cp: r.cp});
+        if (ventajasCache.length >= 15) break;
+        if (!$('#aj-jg-especial').isConnected) return;
+    }
+    pintarVentajas();
+    function pintarVentajas() {
+        caja.innerHTML = ventajasCache.length ? `<div class="text-muted mb-1">Posiciones de sus partidas en las que iba ganando y después dejó escapar la ventaja. Ahora juéguelas hasta el final contra la computadora (nivel 1800). ${st[0] ? `Ganadas: <b>${st[1]} de ${st[0]}</b>.` : ''}</div>` +
+            ventajasCache.map((v, k) => `<div class="aj-esp-item"><div class="flex-grow-1"><b>${esc(v.e.titulo)}</b> <span class="badge text-bg-success">+${(v.cp / 100).toFixed(1)}</span><div class="text-muted">${esc(v.e.nota || '')}</div></div><button class="btn btn-sm btn-success" data-ventaja="${k}">Jugar</button></div>`).join('')
+            : 'En sus errores guardados no encontré posiciones con una ventaja clara (+2.5 o más). Analice más partidas y vuelva.';
+    }
+}
+function empezarVentaja(k) {
+    const v = ventajasCache && ventajasCache[k];
+    if (!v) return;
+    const lado = v.e.fen.split(' ')[1];
+    empezarPartida(false, {tipo: 'ventaja', fen: v.e.fen, lado, nivel: 1800, meta: 'ganar', ideal: 0,
+        texto: `<b>Convertir la ventaja</b> (+${(v.cp / 100).toFixed(1)}). Esta posición es de su partida ${esc(v.e.titulo)}: ahí se equivocó. Ahora gánela. <span class="text-muted">Consejo: primero quite las amenazas del rival, después cambie piezas.</span>`});
+}
+$('#aj-jg-config').addEventListener('click', e => {
+    const b = e.target.closest('[data-esp],[data-final],[data-ventaja]');
+    if (!b) return;
+    if (b.dataset.esp === 'finales') listaFinales();
+    else if (b.dataset.esp === 'ventaja') listaVentajas();
+    else if (b.dataset.final) empezarFinal(b.dataset.final);
+    else if (b.dataset.ventaja !== undefined) empezarVentaja(+b.dataset.ventaja);
+});
 
 function entrarJugar() {
     enJugar = true;
@@ -2108,6 +2768,8 @@ function terminarTac(acierto, jugo) {
     anotar('t'); anotarDia(); guardar(); cabezaTactica();
     const temas = tac.temas.filter(x => TEMAS_ES[x] && !TEMAS_GENERALES.has(x)).map(x => TEMAS_ES[x]);
     const dtxt = puntua ? ` <span class="${delta >= 0 ? 'text-success' : 'text-danger'} fw-bold">${delta >= 0 ? '+' : ''}${delta}</span>` : ' <span class="text-muted small">(sin puntaje)</span>';
+    setTimeout(() => Sonidos.tocar(acierto ? 'logro' : 'error'), 120);
+    Voz.reaccion(acierto ? 'logro' : 'mal', acierto ? '' : 'Mire la solución para aprender el truco.');
     txt = acierto ? `<div class="fw-bold text-success"><i class="fas fa-circle-check me-1"></i>¡Resuelto!${dtxt}</div>`
         : `<div class="fw-bold text-danger"><i class="fas fa-circle-xmark me-1"></i>${jugo ? esc(jugo) + ' no es la jugada.' : 'No resuelto.'}${dtxt}</div><div class="small">Quedó en «Repasar fallados». Mire la solución para aprender el truco.</div>`;
     $('#aj-tac-info').innerHTML = txt + `<div class="small text-muted mt-1">Dificultad ${tac.dif}${temas.length ? ' · ' + temas.join(', ') : ''} · <a href="https://lichess.org/training/${encodeURIComponent(tac.id)}" target="_blank" rel="noopener noreferrer">ver en Lichess</a></div>`;
@@ -2229,11 +2891,34 @@ function pintarEstilo() {
         <label><input type="checkbox" class="form-check-input me-1" data-est="coords" ${estilo.coords ? 'checked' : ''}>Mostrar letras y números</label>
         <label><input type="checkbox" class="form-check-input me-1" data-est="destinos" ${estilo.destinos ? 'checked' : ''}>Marcar a dónde puede ir la pieza</label>
       </div>
+      <div class="small fw-semibold mt-2"><i class="fas fa-volume-high me-1"></i>Sonidos</div>
+      <div class="d-flex flex-wrap gap-3 small aj-est-sonidos">
+        <label><input type="checkbox" class="form-check-input me-1" data-est="sonido" ${estilo.sonido ? 'checked' : ''}>Al mover y capturar</label>
+        <label><input type="checkbox" class="form-check-input me-1" data-est="sonido_jaque" ${estilo.sonido_jaque ? 'checked' : ''}>Jaque y jaque mate</label>
+        <label><input type="checkbox" class="form-check-input me-1" data-est="sonido_entreno" ${estilo.sonido_entreno ? 'checked' : ''}>Entrenamiento (bien, imprecisión, error, resuelto)</label>
+      </div>
+      <div class="d-flex flex-wrap align-items-center gap-2 mt-1 small">
+        <span>Tipo:</span>${[['madera', 'Madera'], ['suave', 'Suave'], ['electronico', 'Electrónico']].map(([k, n]) => `<button type="button" class="aj-est-op py-1 ${estilo.sonido_juego === k ? 'activo' : ''}" data-sonido-juego="${k}">${n}</button>`).join('')}
+        <label class="d-flex align-items-center gap-1 ms-2">Volumen <input type="range" min="0" max="100" step="5" value="${estilo.volumen}" data-est-volumen style="width:110px"></label>
+      </div>
+      <div class="d-flex flex-wrap gap-1 mt-1">${[['mover', 'Mover'], ['captura', 'Captura'], ['jaque', 'Jaque'], ['mate', 'Mate'], ['bien', 'Bien'], ['imprecision', 'Imprecisión'], ['error', 'Error'], ['logro', 'Resuelto']].map(([k, n]) => `<button type="button" class="btn btn-sm btn-outline-secondary py-0" data-probar="${k}"><i class="fas fa-play me-1"></i>${n}</button>`).join('')}</div>
+      <div class="small fw-semibold mt-3"><i class="fas fa-user-tie me-1"></i>Entrenador con voz</div>
+      ${Voz.disponible() ? `<label class="small"><input type="checkbox" class="form-check-input me-1" data-est="voz" ${estilo.voz ? 'checked' : ''}>Que el entrenador lea en voz alta las explicaciones y los avisos</label>
+      <div class="aj-est-opciones mt-1">${Object.entries(ENTRENADORES).map(([k, e]) => `<button type="button" class="aj-est-op aj-entrenador ${estilo.entrenador === k ? 'activo' : ''}" data-entrenador="${k}"><b>${e.nombre}</b><span>${e.desc}</span></button>`).join('')}</div>
+      <div class="d-flex flex-wrap align-items-center gap-2 mt-1 small">
+        <label class="d-flex align-items-center gap-1">Voz <select class="form-select form-select-sm py-0" data-voz-nombre style="max-width:260px"><option value="">Automática (la mejor en español)</option>${vocesEspanol().map(v => `<option value="${esc(v.name)}" ${estilo.voz_nombre === v.name ? 'selected' : ''}>${esc(v.name)} · ${esc(v.lang)}</option>`).join('')}</select></label>
+        <label class="d-flex align-items-center gap-1">Velocidad <input type="range" min="60" max="160" step="10" value="${estilo.voz_vel}" data-voz-vel style="width:100px"></label>
+        <label><input type="checkbox" class="form-check-input me-1" data-est="voz_jugadas" ${estilo.voz_jugadas ? 'checked' : ''}>Decir las jugadas de la computadora</label>
+        <button type="button" class="btn btn-sm btn-outline-primary py-0" data-voz-probar><i class="fas fa-play me-1"></i>Escuchar</button>
+      </div>
+      <div class="text-muted" style="font-size:.75rem">Usa las voces instaladas en este equipo o celular. ${vocesEspanol().length ? `Hay ${vocesEspanol().length} voces en español.` : 'Si la lista sale vacía, espere un momento o instale voces en español en la configuración del equipo.'} En Microsoft Edge salen voces «naturales» muy buenas.</div>`
+        : '<div class="small text-muted">Este navegador no puede leer en voz alta.</div>'}
       <div class="aj-creditos">Piezas Staunton (Mérida): Armando Hernández Marroquín, licencia GPL. Chessnut: Alexis Luengas, licencia Apache 2.0. Ambas vía Lichess.</div>`;
 }
 function guardarEstilo() {
     progreso.juego = progreso.juego || {};
     progreso.juego.estilo = Object.assign({}, estilo);
+    Sonidos.configurar(estilo); Voz.configurar(estilo); pintarBotonSonido(); pintarBotonVoz();
     aplicarColores(); tablero.pintar(); pintarEstilo(); guardar();
 }
 // El tablero queda fijo debajo de la barra superior del sitio: se mide su altura real (cambia según la cuenta y la pantalla).
@@ -2268,7 +2953,41 @@ $('#aj-estilo-btn').addEventListener('click', () => {
     $('#aj-estilo-btn').setAttribute('aria-expanded', String(abrir));
     if (abrir) p.scrollIntoView({block: 'nearest', behavior: 'smooth'});
 });
+// Botón rápido para silenciar todo (al lado de «Tablero y piezas»).
+$('#aj-estilo-btn').insertAdjacentHTML('afterend', '<button class="btn btn-sm btn-outline-secondary" id="aj-sonido-btn" type="button"></button>');
+function pintarBotonSonido() {
+    const b = $('#aj-sonido-btn'); if (!b) return;
+    b.innerHTML = `<i class="fas ${estilo.silencio ? 'fa-volume-xmark' : 'fa-volume-high'}"></i>`;
+    b.title = estilo.silencio ? 'Sonidos apagados: toque para activarlos' : 'Sonidos activos: toque para silenciar';
+    b.setAttribute('aria-label', b.title); b.classList.toggle('apagado', !!estilo.silencio);
+}
+pintarBotonSonido();
+// Botón del entrenador con voz (al lado del parlante).
+$('#aj-sonido-btn').insertAdjacentHTML('afterend', '<button class="btn btn-sm btn-outline-secondary" id="aj-voz-btn" type="button"></button>');
+function pintarBotonVoz() {
+    const b = $('#aj-voz-btn'); if (!b) return;
+    if (!Voz.disponible()) { b.hidden = true; return; }
+    const e = ENTRENADORES[estilo.entrenador] || ENTRENADORES.ana;
+    b.innerHTML = `<i class="fas ${estilo.voz ? 'fa-comment-dots' : 'fa-comment-slash'} me-1"></i><span>${estilo.voz ? e.nombre : 'Voz'}</span>`;
+    b.title = estilo.voz ? `${e.nombre} le explica en voz alta: toque para callarlo` : 'Entrenador con voz: toque para que le explique en voz alta';
+    b.classList.toggle('activo', !!estilo.voz);
+}
+function saludoEntrenador(forzar) {
+    const e = ENTRENADORES[estilo.entrenador] || ENTRENADORES.ana;
+    Voz.decir(`Hola, soy ${e.nombre}. Le voy a explicar las jugadas. Por ejemplo: caballo f3 desarrolla una pieza y controla el centro.`, {forzar});
+}
+pintarBotonVoz();
+$('#aj-voz-btn').addEventListener('click', () => { estilo.voz = !estilo.voz; guardarEstilo(); if (estilo.voz) saludoEntrenador(); else Voz.callar(); });
+if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', () => { if (!$('#aj-estilo').classList.contains('d-none')) pintarEstilo(); });
+$('#aj-sonido-btn').addEventListener('click', () => { estilo.silencio = !estilo.silencio; guardarEstilo(); if (!estilo.silencio) Sonidos.tocar('mover'); });
 $('#aj-estilo').addEventListener('click', e => {
+    const pr = e.target.closest('[data-probar]');
+    if (pr) return Sonidos.tocar(pr.dataset.probar, {forzar: true});
+    const en = e.target.closest('[data-entrenador]');
+    if (en) { estilo.entrenador = en.dataset.entrenador; estilo.voz = true; guardarEstilo(); return saludoEntrenador(); }
+    if (e.target.closest('[data-voz-probar]')) return saludoEntrenador(true);
+    const sj = e.target.closest('[data-sonido-juego]');
+    if (sj) { estilo.sonido_juego = sj.dataset.sonidoJuego; guardarEstilo(); return Sonidos.tocar('captura', {forzar: true}); }
     const b = e.target.closest('[data-casillas],[data-piezas],[data-est="cerrar"]');
     if (!b) return;
     if (b.dataset.est === 'cerrar') { $('#aj-estilo').classList.add('d-none'); $('#aj-estilo-btn').setAttribute('aria-expanded', 'false'); return; }
@@ -2285,6 +3004,9 @@ $('#aj-estilo').addEventListener('input', e => {
 });
 $('#aj-estilo').addEventListener('change', e => {
     if (e.target.closest('[data-propio]')) return guardarEstilo();
+    if (e.target.matches('[data-voz-nombre]')) { estilo.voz_nombre = e.target.value; guardarEstilo(); return saludoEntrenador(true); }
+    if (e.target.matches('[data-voz-vel]')) { estilo.voz_vel = +e.target.value; guardarEstilo(); return saludoEntrenador(true); }
+    if (e.target.matches('[data-est-volumen]')) { estilo.volumen = +e.target.value; guardarEstilo(); return Sonidos.tocar('mover', {forzar: true}); }
     const c = e.target.closest('[data-est]');
     if (c) { estilo[c.dataset.est] = c.checked; guardarEstilo(); }
 });
