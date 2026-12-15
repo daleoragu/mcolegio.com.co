@@ -1,25 +1,26 @@
-Mejoras mcolegio 0181 - Ajedrez: 6 entrenamientos nuevos y lupa del tablero
-=========================================================================
+Mejoras mcolegio 0183 - Ajedrez más «pro»: 6 mejoras
+====================================================
 
 Copie estas carpetas sobre el proyecto (mismas rutas) y despliegue.
 No hay migraciones. Después ejecute: python manage.py collectstatic
 
 Archivos:
-  ajedrez/views.py                        (guarda relojes, calificaciones, ayudas, finales, ventaja, adivina y repaso de mates)
-  ajedrez/templates/ajedrez/inicio.html   (interruptores del entrenador, botones de entrenamientos, lupa)
   ajedrez/static/ajedrez/entrenador.js
   ajedrez/static/ajedrez/entrenador.css
-  ajedrez/static/ajedrez/lector.js        (lee los relojes [%clk] de los PGN)
-  ajedrez/static/ajedrez/maestros.js      (partida de maestros al azar)
+  ajedrez/static/ajedrez/posicion.js
+  ajedrez/templates/ajedrez/inicio.html
+  ajedrez/views.py      (guarda jugadas brillantes, motivo de cada error y logros vistos)
 
 Qué trae:
- 1. Jugar: entrenador al lado (jugada de libro / salió de la teoría, aviso de mate o ventaja sin decir cuál, evaluación opcional).
- 2. Jugar: «Convertir la ventaja» con posiciones de sus propias partidas en las que iba ganando.
- 3. Ejercicios: «Mates que se me escaparon» con repaso espaciado (1, 3, 7, 14 y 30 días) y botón «Repasar hoy».
- 4. Analizar y Mi progreso: tiempo que pensó cada jugada y tarjeta «Sus errores y el reloj».
- 5. Analizar: juego «Adivine la jugada del maestro» (3, 2, 1 o 0 puntos por jugada).
- 6. Jugar: finales básicos (dama, dos torres, torre, rey y peón, regla del cuadrado, Lucena y Philidor).
- +  Lupa (- 100% +) arriba del tablero para achicarlo o agrandarlo; sirve en pantalla completa del iPad.
-
-Para tener el tiempo por jugada en sus partidas ya guardadas: vuelva a tocar «Traer» (Chess.com o Lichess)
-y después «Analizar mis partidas».
+ 1. Analizar: gráfica de la partida (tóquela para ir a esa jugada), los 3 momentos clave
+    y «Repaso guiado»: en cada momento usted piensa primero, después el entrenador explica (con voz).
+ 2. Botón «Mapa» arriba del tablero: quién controla cada casilla (azul blancas, naranja negras),
+    piezas sin defensa (brillo rojo) y puestos fuertes (borde dorado). Sirve en todas las pestañas.
+ 3. Jugadas brillantes (!!) con animación y sonido, en Analizar y al jugar contra la computadora.
+    Botón «Tarjeta»: descarga una imagen de la partida. Mi progreso: logros y mejor partida del mes.
+ 4. Todos sus errores (no solo los mates) vuelven con repaso espaciado y botón «Repasar hoy».
+    El plan del día incluye su punto débil según los motivos de sus errores.
+ 5. Mi progreso: «Su estilo de juego», comparado con partidas de maestros, y
+    «¿A qué maestros se parece mi juego?».
+ 6. Jugar: «Contra lo que me juegan mis rivales»: la computadora repite las aperturas de sus
+    rivales de Chess.com o Lichess (sobre todo las de las partidas que perdió).
