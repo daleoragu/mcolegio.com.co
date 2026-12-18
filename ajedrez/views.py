@@ -123,7 +123,7 @@ def _juego(v):
         salida['partidas_elo'] = _entero(v.get('partidas_elo'), 0, 100000)
     if cuenta.get('sitio') in ('chesscom', 'lichess') and _USUARIO.match(str(cuenta.get('usuario') or '')):
         salida['cuenta'] = {'sitio': cuenta['sitio'], 'usuario': cuenta['usuario']}
-    for k in ('ayuda_libro', 'ayuda_chances', 'ayuda_eval'):   # el entrenador al lado mientras juega
+    for k in ('ayuda_avisos', 'ayuda_libro', 'ayuda_chances', 'ayuda_eval'):   # el entrenador al lado mientras juega
         if isinstance(v.get(k), bool):
             salida[k] = v[k]
     finales = {}
@@ -273,7 +273,9 @@ def _estilo(v):
          'entrenador': v.get('entrenador') if v.get('entrenador') in ('ana', 'leo', 'tomas', 'robot') else 'ana',
          'voz_nombre': _texto(v.get('voz_nombre'), 100),
          'voz_vel': _entero(v.get('voz_vel'), 60, 160) if v.get('voz_vel') not in (None, '') else 100,
-         'voz_jugadas': v.get('voz_jugadas') is True}
+         'voz_jugadas': v.get('voz_jugadas') is True,
+         # Ayudas visuales: resaltar la última jugada y celebrar las brillantes
+         'ultima': v.get('ultima') is not False, 'celebrar': v.get('celebrar') is not False}
     if e['casillas'] == 'propio':
         if _HEX.match(str(v.get('claro') or '')) and _HEX.match(str(v.get('oscuro') or '')):
             e['claro'], e['oscuro'] = v['claro'], v['oscuro']

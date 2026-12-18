@@ -95,7 +95,10 @@ class Limpiar(SimpleTestCase):
         est = limpiar({'juego': {'estilo': {'casillas': 'propio', 'claro': '#ffeecc', 'oscuro': 'red', 'piezas': 'animales', 'coords': False}}})['juego']['estilo']
         self.assertEqual(est, {'casillas': 'verde', 'piezas': 'animales', 'coords': False, 'destinos': True, 'sonido': True,
                                'sonido_jaque': True, 'sonido_entreno': True, 'sonido_juego': 'madera', 'volumen': 70, 'silencio': False,
-                               'voz': False, 'entrenador': 'ana', 'voz_nombre': '', 'voz_vel': 100, 'voz_jugadas': False})
+                               'voz': False, 'entrenador': 'ana', 'voz_nombre': '', 'voz_vel': 100, 'voz_jugadas': False,
+                               'ultima': True, 'celebrar': True})
+        vis = limpiar({'juego': {'estilo': {'ultima': False, 'celebrar': 'no'}, 'ayuda_avisos': False}})['juego']
+        self.assertEqual((vis['estilo']['ultima'], vis['estilo']['celebrar'], vis['ayuda_avisos']), (False, True, False))
         vz = limpiar({'juego': {'estilo': {'voz': True, 'entrenador': 'hacker', 'voz_nombre': '<b>Sabina</b>' * 30, 'voz_vel': 999}}})['juego']['estilo']
         self.assertEqual((vz['voz'], vz['entrenador'], vz['voz_vel'], len(vz['voz_nombre']) <= 100), (True, 'ana', 160, True))
         son = limpiar({'juego': {'estilo': {'sonido': False, 'sonido_juego': 'electronico', 'volumen': '250', 'silencio': 'si'}}})['juego']['estilo']

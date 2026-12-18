@@ -41,7 +41,7 @@ const COLORES = {verde: ['Verde', '#eef2e3', '#7a9a6b'], caoba: ['Caoba (con vet
     morado: ['Morado', '#efe6f7', '#9a7bb8'], coral: ['Coral', '#fbe7dc', '#d98a6c'], noche: ['Noche', '#9aa5b1', '#3f4b5a']};
 function estiloTablero() {
     const p = JSON.parse($('#aj-progreso-datos').textContent || '{}');
-    return Object.assign({casillas: 'verde', piezas: 'clasicas', coords: true, destinos: true, sonido: true, sonido_jaque: true, sonido_entreno: true, sonido_juego: 'madera', volumen: 70, silencio: false, voz: false, entrenador: 'ana', voz_nombre: '', voz_vel: 100, voz_jugadas: false}, (p.juego || {}).estilo || {});
+    return Object.assign({casillas: 'verde', piezas: 'clasicas', coords: true, destinos: true, sonido: true, sonido_jaque: true, sonido_entreno: true, sonido_juego: 'madera', volumen: 70, silencio: false, voz: false, entrenador: 'ana', voz_nombre: '', voz_vel: 100, voz_jugadas: false, ultima: true, celebrar: true}, (p.juego || {}).estilo || {});
 }
 let estilo = estiloTablero();
 function htmlPieza(tipo, color) {
@@ -83,7 +83,7 @@ class Tablero {
         this.nodo.innerHTML = this.casillas().map(({sq, i, j, oscura}) => {
             const p = ch.get(sq), cl = ['aj-casilla'];
             if (oscura) cl.push('os');
-            if (this.ultima && (this.ultima.from === sq || this.ultima.to === sq)) cl.push('ultima');
+            if (estilo.ultima && this.ultima && (this.ultima.from === sq || this.ultima.to === sq)) cl.push('ultima');
             if (this.sel === sq) cl.push('sel');
             if (this.marcas.includes(sq)) cl.push('pista');
             if (estilo.destinos && destinos.has(sq)) cl.push('destino', p ? 'ocupada' : '');
@@ -2183,6 +2183,7 @@ function brilloAn(j) {
     return brillos.get(k);
 }
 function celebrar() {
+    if (!estilo.celebrar) return;
     const t = $('#aj-tablero');
     Sonidos.tocar('logro');
     t.classList.remove('aj-brilla'); void t.offsetWidth; t.classList.add('aj-brilla');
@@ -2379,6 +2380,7 @@ function ponerMapa(si) {
     $('#aj-mapa-ley').classList.toggle('d-none', !si);
     try { localStorage.setItem('aj-mapa', si ? '1' : '0'); } catch (_) {}
     tablero.pintar();
+    if (opcAbierto()) pintarEstilo();
 }
 $('#aj-mapa').addEventListener('click', () => ponerMapa(!verMapa));
 ponerMapa(verMapa);
@@ -2411,6 +2413,7 @@ function ponerZoom(z) {
     $('#aj-zoom-menos').disabled = z <= ZOOMS[0]; $('#aj-zoom-mas').disabled = z >= ZOOMS[ZOOMS.length - 1];
     try { localStorage.setItem('aj-zoom', String(z)); } catch (_) {}
     tablero.pintar();
+    if (opcAbierto()) pintarEstilo();
 }
 $('#aj-zoom-menos').addEventListener('click', () => ponerZoom(ZOOMS[Math.max(0, ZOOMS.indexOf(zoomTab) - 1)]));
 $('#aj-zoom-mas').addEventListener('click', () => ponerZoom(ZOOMS[Math.min(ZOOMS.length - 1, ZOOMS.indexOf(zoomTab) + 1)]));
@@ -2742,7 +2745,7 @@ function prepararAviso() {
     analisisDe(p, p.ch.fen());
 }
 // --- Entrenador al lado: teoría (libro de maestros), oportunidades (mate o ventaja, sin decir cuál) y evaluación --------
-const AYUDAS = [['libro', 'ayuda_libro', true], ['chances', 'ayuda_chances', true], ['eval', 'ayuda_eval', false]];
+const AYUDAS = [['avisos', 'ayuda_avisos', true], ['libro', 'ayuda_libro', true], ['chances', 'ayuda_chances', true], ['eval', 'ayuda_eval', false]];
 AYUDAS.forEach(([id, k, def]) => {
     const c = $('#aj-jg-' + id);
     c.checked = typeof progreso.juego[k] === 'boolean' ? progreso.juego[k] : def;
@@ -3396,22 +3399,46 @@ function salirTactica() { enTactica = false; if (rush && !rush.fin) finRush(); }
 
 var anPedidoFen = null;
 
-// --- Panel «Estilo del tablero» -------------------------------------------------------------------------------------
+// --- Menú «Opciones»: tablero, ayudas visuales, sonidos y voz (panel lateral con pestañas) -------------------------------
+var opcTab = 'tablero';
+const OPC_TABS = [['tablero', 'fa-chess-board', 'Tablero'], ['ayudas', 'fa-eye', 'Ayudas visuales'], ['sonidos', 'fa-volume-high', 'Sonidos'], ['voz', 'fa-user-tie', 'Voz']];
+function opcAbierto() { return !$('#aj-estilo').classList.contains('d-none'); }
+// Interruptores que viven en otras pestañas (Jugar, Analizar, Táctica): el menú los muestra y los cambia allá.
+const ESPEJOS = {
+    jugar: [['aj-jg-avisos', 'Avisarme si cometo un error grave'], ['aj-jg-libro', 'Decirme si voy por la teoría'], ['aj-jg-chances', 'Avisarme cuando tenga mate o una jugada ganadora'], ['aj-jg-eval', 'Mostrar quién va ganando']],
+    otros: [['aj-an-vivo', 'Analizar: revisar cada jugada apenas la hago'], ['aj-tac-auto', 'Táctica: pasar solo al siguiente al acertar']]};
 function pintarEstilo() {
     const muestra = (c, o) => `<span class="aj-muestra" style="--c:${c};--o:${o}"></span>`;
     const pz = (j, t, c) => j === 'clasicas' ? svgPieza(t, c) : `<img src="${(PIEZAS_URLS[j] || {})[c + t] || ''}" alt="">`;
-    $('#aj-estilo').innerHTML = `<div class="d-flex align-items-center mb-1"><b class="me-auto"><i class="fas fa-palette me-1"></i>Estilo del tablero</b>
-        <button class="btn-close" type="button" data-est="cerrar" aria-label="Cerrar"></button></div>
-      <div class="small fw-semibold mt-1">Casillas</div>
+    const sw = (attr, si, txt, ayuda) => `<label class="aj-opc-sw"><input type="checkbox" class="form-check-input" ${attr} ${si ? 'checked' : ''}><span>${txt}${ayuda ? `<small>${ayuda}</small>` : ''}</span></label>`;
+    const espejo = ([id, txt]) => { const c = document.getElementById(id); return c ? sw(`data-espejo="${id}"`, c.checked, txt) : ''; };
+    const zi = ZOOMS.indexOf(zoomTab);
+    let cuerpo = '';
+    if (opcTab === 'tablero') cuerpo = `<div class="aj-opc-tit">Casillas</div>
       <div class="aj-est-opciones">${Object.entries(COLORES).map(([k, [n, c, o]]) => `<button type="button" class="aj-est-op ${estilo.casillas === k ? 'activo' : ''}" data-casillas="${k}">${muestra(c, o)}<span>${n}</span></button>`).join('')}
         <label class="aj-est-op ${estilo.casillas === 'propio' ? 'activo' : ''}" title="Escoja sus colores"><span class="d-flex gap-1"><input type="color" data-propio="claro" value="${estilo.claro || '#f5f0e1'}"><input type="color" data-propio="oscuro" value="${estilo.oscuro || '#6b8e5a'}"></span><span>Mis colores</span></label></div>
-      <div class="small fw-semibold mt-2">Piezas</div>
+      <div class="aj-opc-tit">Piezas</div>
       <div class="aj-est-opciones">${JUEGOS_PIEZAS.map(([k, n]) => `<button type="button" class="aj-est-op pz ${estilo.piezas === k ? 'activo' : ''}" data-piezas="${k}"><span class="aj-est-pz">${pz(k, 'k', 'w')}${pz(k, 'n', 'b')}</span><span>${n}</span></button>`).join('')}</div>
-      <div class="d-flex flex-wrap gap-3 mt-2 small">
-        <label><input type="checkbox" class="form-check-input me-1" data-est="coords" ${estilo.coords ? 'checked' : ''}>Mostrar letras y números</label>
-        <label><input type="checkbox" class="form-check-input me-1" data-est="destinos" ${estilo.destinos ? 'checked' : ''}>Marcar a dónde puede ir la pieza</label>
-      </div>
-      <div class="small fw-semibold mt-2"><i class="fas fa-volume-high me-1"></i>Sonidos</div>
+      <div class="aj-opc-tit">Tamaño del tablero</div>
+      <div class="d-flex align-items-center gap-2"><button type="button" class="btn btn-sm btn-outline-secondary" data-opc-zoom="-1" ${zi <= 0 ? 'disabled' : ''} aria-label="Achicar"><i class="fas fa-magnifying-glass-minus"></i></button>
+        <b style="min-width:3.2em;text-align:center">${Math.round(zoomTab * 100)}%</b>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-opc-zoom="1" ${zi >= ZOOMS.length - 1 ? 'disabled' : ''} aria-label="Agrandar"><i class="fas fa-magnifying-glass-plus"></i></button>
+        <button type="button" class="btn btn-sm btn-link" data-opc-zoom="0">Normal</button></div>
+      <div class="aj-opc-tit">En el tablero</div>
+      ${sw('data-est="coords"', estilo.coords, 'Mostrar letras y números')}
+      ${sw('data-est="ultima"', estilo.ultima, 'Resaltar la última jugada')}
+      <div class="aj-creditos">Piezas Staunton (Mérida): Armando Hernández Marroquín, licencia GPL. Chessnut: Alexis Luengas, licencia Apache 2.0. Ambas vía Lichess.</div>`;
+    else if (opcTab === 'ayudas') cuerpo = `<div class="aj-opc-tit">Sobre el tablero</div>
+      ${sw('data-est="destinos"', estilo.destinos, 'Marcar a dónde puede ir la pieza', 'Puntos en las casillas a las que puede ir la pieza que toca.')}
+      ${sw('data-opc-mapa', verMapa, 'Mapa de la posición', 'Quién controla cada casilla, piezas sin defensa y puestos fuertes.')}
+      ${sw('data-est="celebrar"', estilo.celebrar, 'Celebrar las jugadas brillantes', 'El tablero brilla y suena cuando hace una jugada brillante.')}
+      ${sw('data-opc-pos', posAbierto, 'Mostrar abierto el balance de la posición', 'Material, centro, movilidad, rey y peones, en Analizar.')}
+      <div class="aj-opc-tit">Mientras juega con la computadora</div>
+      ${ESPEJOS.jugar.map(espejo).join('')}
+      <div class="aj-opc-tit">Analizar y táctica</div>
+      ${ESPEJOS.otros.map(espejo).join('')}`;
+    else if (opcTab === 'sonidos') cuerpo = `${sw('data-est="silencio"', estilo.silencio, 'Silenciar todo', 'Apaga todos los sonidos de una vez.')}
+      <div class="aj-opc-tit">Cuándo sonar</div>
       <div class="d-flex flex-wrap gap-3 small aj-est-sonidos">
         <label><input type="checkbox" class="form-check-input me-1" data-est="sonido" ${estilo.sonido ? 'checked' : ''}>Al mover y capturar</label>
         <label><input type="checkbox" class="form-check-input me-1" data-est="sonido_jaque" ${estilo.sonido_jaque ? 'checked' : ''}>Jaque y jaque mate</label>
@@ -3421,9 +3448,8 @@ function pintarEstilo() {
         <span>Tipo:</span>${[['madera', 'Madera'], ['suave', 'Suave'], ['electronico', 'Electrónico']].map(([k, n]) => `<button type="button" class="aj-est-op py-1 ${estilo.sonido_juego === k ? 'activo' : ''}" data-sonido-juego="${k}">${n}</button>`).join('')}
         <label class="d-flex align-items-center gap-1 ms-2">Volumen <input type="range" min="0" max="100" step="5" value="${estilo.volumen}" data-est-volumen style="width:110px"></label>
       </div>
-      <div class="d-flex flex-wrap gap-1 mt-1">${[['mover', 'Mover'], ['captura', 'Captura'], ['jaque', 'Jaque'], ['mate', 'Mate'], ['bien', 'Bien'], ['imprecision', 'Imprecisión'], ['error', 'Error'], ['logro', 'Resuelto']].map(([k, n]) => `<button type="button" class="btn btn-sm btn-outline-secondary py-0" data-probar="${k}"><i class="fas fa-play me-1"></i>${n}</button>`).join('')}</div>
-      <div class="small fw-semibold mt-3"><i class="fas fa-user-tie me-1"></i>Entrenador con voz</div>
-      ${Voz.disponible() ? `<label class="small"><input type="checkbox" class="form-check-input me-1" data-est="voz" ${estilo.voz ? 'checked' : ''}>Que el entrenador lea en voz alta las explicaciones y los avisos</label>
+      <div class="d-flex flex-wrap gap-1 mt-1">${[['mover', 'Mover'], ['captura', 'Captura'], ['jaque', 'Jaque'], ['mate', 'Mate'], ['bien', 'Bien'], ['imprecision', 'Imprecisión'], ['error', 'Error'], ['logro', 'Resuelto']].map(([k, n]) => `<button type="button" class="btn btn-sm btn-outline-secondary py-0" data-probar="${k}"><i class="fas fa-play me-1"></i>${n}</button>`).join('')}</div>`;
+    else cuerpo = `${Voz.disponible() ? `<label class="small"><input type="checkbox" class="form-check-input me-1" data-est="voz" ${estilo.voz ? 'checked' : ''}>Que el entrenador lea en voz alta las explicaciones y los avisos</label>
       <div class="aj-est-opciones mt-1">${Object.entries(ENTRENADORES).map(([k, e]) => `<button type="button" class="aj-est-op aj-entrenador ${estilo.entrenador === k ? 'activo' : ''}" data-entrenador="${k}"><b>${e.nombre}</b><span>${e.desc}</span></button>`).join('')}</div>
       <div class="d-flex flex-wrap align-items-center gap-2 mt-1 small">
         <label class="d-flex align-items-center gap-1">Voz <select class="form-select form-select-sm py-0" data-voz-nombre style="max-width:260px"><option value="">Automática (la mejor en español)</option>${vocesEspanol().map(v => `<option value="${esc(v.name)}" ${estilo.voz_nombre === v.name ? 'selected' : ''}>${esc(v.name)} · ${esc(v.lang)}</option>`).join('')}</select></label>
@@ -3432,8 +3458,11 @@ function pintarEstilo() {
         <button type="button" class="btn btn-sm btn-outline-primary py-0" data-voz-probar><i class="fas fa-play me-1"></i>Escuchar</button>
       </div>
       <div class="text-muted" style="font-size:.75rem">Usa las voces instaladas en este equipo o celular. ${vocesEspanol().length ? `Hay ${vocesEspanol().length} voces en español.` : 'Si la lista sale vacía, espere un momento o instale voces en español en la configuración del equipo.'} En Microsoft Edge salen voces «naturales» muy buenas.</div>`
-        : '<div class="small text-muted">Este navegador no puede leer en voz alta.</div>'}
-      <div class="aj-creditos">Piezas Staunton (Mérida): Armando Hernández Marroquín, licencia GPL. Chessnut: Alexis Luengas, licencia Apache 2.0. Ambas vía Lichess.</div>`;
+        : '<div class="small text-muted">Este navegador no puede leer en voz alta.</div>'}`;
+    $('#aj-estilo').innerHTML = `<div class="aj-opc-cab"><b class="me-auto"><i class="fas fa-sliders me-1"></i>Opciones</b>
+        <button class="btn-close" type="button" data-est="cerrar" aria-label="Cerrar"></button></div>
+      <div class="aj-opc-tabs" role="tablist">${OPC_TABS.map(([k, i, n]) => `<button type="button" role="tab" aria-selected="${opcTab === k}" class="${opcTab === k ? 'activo' : ''}" data-opc-tab="${k}"><i class="fas ${i}"></i><span>${n}</span></button>`).join('')}</div>
+      <div class="aj-opc-cuerpo">${cuerpo}</div>`;
 }
 function guardarEstilo() {
     progreso.juego = progreso.juego || {};
@@ -3453,11 +3482,8 @@ function medirCabecera() {
 }
 medirCabecera(); addEventListener('resize', medirCabecera); setTimeout(medirCabecera, 800);
 // Acceso a «Tablero y piezas» también desde las pestañas (siempre visible arriba).
-document.querySelector('.aj-pestanas').insertAdjacentHTML('beforeend', '<li class="nav-item"><button class="nav-link aj-pestana-estilo" type="button" id="aj-estilo-pestana" title="Colores del tablero y estilo de las piezas"><i class="fas fa-palette me-1"></i>Estilo</button></li>');
-$('#aj-estilo-pestana').addEventListener('click', () => {
-    if ($('#aj-estilo').classList.contains('d-none')) $('#aj-estilo-btn').click();
-    $('#aj-estilo').scrollIntoView({behavior: 'smooth', block: 'center'});
-});
+document.querySelector('.aj-pestanas').insertAdjacentHTML('beforeend', '<li class="nav-item"><button class="nav-link aj-pestana-estilo" type="button" id="aj-estilo-pestana" title="Opciones: tablero y piezas, ayudas visuales, sonidos y voz"><i class="fas fa-sliders me-1"></i>Opciones</button></li>');
+$('#aj-estilo-pestana').addEventListener('click', () => abrirOpciones(true));
 // Al lado de «Estilo»: subir de una vez un entrenamiento completo (.zip con capítulos) o ejercicios (.pgn / .txt).
 document.querySelector('.aj-pestanas').insertAdjacentHTML('beforeend', '<li class="nav-item"><button class="nav-link aj-pestana-subir" type="button" id="aj-subir-pestana" title="Suba un plan de entrenamiento (.zip) o un archivo de ejercicios (.pgn, .txt); queda solo para usted"><i class="fas fa-cloud-arrow-up me-1"></i>Subir entrenamiento o ejercicios</button></li>');
 $('#aj-subir-pestana').addEventListener('click', () => {
@@ -3466,12 +3492,27 @@ $('#aj-subir-pestana').addEventListener('click', () => {
     $('#aj-imp-archivo').click();
     setTimeout(() => $('#aj-imp-estado').scrollIntoView({behavior: 'smooth', block: 'center'}), 200);
 });
-$('#aj-estilo-btn').addEventListener('click', () => {
-    const p = $('#aj-estilo'), abrir = p.classList.contains('d-none');
-    if (abrir) pintarEstilo();
-    p.classList.toggle('d-none', !abrir);
+function abrirOpciones(abrir, tab) {
+    if (tab) opcTab = tab;
+    if (abrir) {
+        // Encima de todo: en la página va al final del <body> (la barra del sitio no lo tapa); en pantalla completa, dentro de ella.
+        const casa = document.fullscreenElement || document.webkitFullscreenElement || (raiz.classList.contains('completa') ? raiz : document.body);
+        if ($('#aj-estilo').parentNode !== casa) casa.append($('#aj-opc-fondo'), $('#aj-estilo'));
+        pintarEstilo();
+    }
+    $('#aj-estilo').classList.toggle('d-none', !abrir);
+    $('#aj-opc-fondo').classList.toggle('d-none', !abrir);
     $('#aj-estilo-btn').setAttribute('aria-expanded', String(abrir));
-    if (abrir) p.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+    if (abrir) { const b = $('#aj-estilo .aj-opc-tabs .activo'); if (b) b.focus(); }
+}
+$('#aj-estilo-btn').addEventListener('click', () => abrirOpciones(!opcAbierto()));
+$('#aj-opc-fondo').addEventListener('click', () => abrirOpciones(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && opcAbierto()) { e.stopPropagation(); abrirOpciones(false); } }, true);
+// «Revisar cada jugada» (Analizar) y «Seguir solo al acertar» (Táctica) se recuerdan en este equipo.
+['aj-an-vivo', 'aj-tac-auto'].forEach(id => {
+    const c = $('#' + id);
+    try { const v = localStorage.getItem(id); if (v !== null) c.checked = v === '1'; } catch (_) {}
+    c.addEventListener('change', () => { try { localStorage.setItem(id, c.checked ? '1' : '0'); } catch (_) {} });
 });
 // Botón rápido para silenciar todo (al lado de «Tablero y piezas»).
 $('#aj-estilo-btn').insertAdjacentHTML('afterend', '<button class="btn btn-sm btn-outline-secondary" id="aj-sonido-btn" type="button"></button>');
@@ -3498,9 +3539,13 @@ function saludoEntrenador(forzar) {
 }
 pintarBotonVoz();
 $('#aj-voz-btn').addEventListener('click', () => { estilo.voz = !estilo.voz; guardarEstilo(); if (estilo.voz) saludoEntrenador(); else Voz.callar(); });
-if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', () => { if (!$('#aj-estilo').classList.contains('d-none')) pintarEstilo(); });
+if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', () => { if (opcAbierto() && opcTab === 'voz') pintarEstilo(); });
 $('#aj-sonido-btn').addEventListener('click', () => { estilo.silencio = !estilo.silencio; guardarEstilo(); if (!estilo.silencio) Sonidos.tocar('mover'); });
 $('#aj-estilo').addEventListener('click', e => {
+    const tb = e.target.closest('[data-opc-tab]');
+    if (tb) { opcTab = tb.dataset.opcTab; pintarEstilo(); const n = $(`#aj-estilo [data-opc-tab="${opcTab}"]`); if (n) n.focus(); return; }
+    const zb = e.target.closest('[data-opc-zoom]');
+    if (zb) { const d = +zb.dataset.opcZoom, i = ZOOMS.indexOf(zoomTab); return ponerZoom(d === 0 ? 1 : ZOOMS[Math.max(0, Math.min(ZOOMS.length - 1, i + d))]); }
     const pr = e.target.closest('[data-probar]');
     if (pr) return Sonidos.tocar(pr.dataset.probar, {forzar: true});
     const en = e.target.closest('[data-entrenador]');
@@ -3510,7 +3555,7 @@ $('#aj-estilo').addEventListener('click', e => {
     if (sj) { estilo.sonido_juego = sj.dataset.sonidoJuego; guardarEstilo(); return Sonidos.tocar('captura', {forzar: true}); }
     const b = e.target.closest('[data-casillas],[data-piezas],[data-est="cerrar"]');
     if (!b) return;
-    if (b.dataset.est === 'cerrar') { $('#aj-estilo').classList.add('d-none'); $('#aj-estilo-btn').setAttribute('aria-expanded', 'false'); return; }
+    if (b.dataset.est === 'cerrar') return abrirOpciones(false);
     if (b.dataset.casillas) estilo.casillas = b.dataset.casillas;
     if (b.dataset.piezas) estilo.piezas = b.dataset.piezas;
     guardarEstilo();
@@ -3523,6 +3568,15 @@ $('#aj-estilo').addEventListener('input', e => {
     aplicarColores();
 });
 $('#aj-estilo').addEventListener('change', e => {
+    const es = e.target.closest('[data-espejo]');
+    if (es) { const c = document.getElementById(es.dataset.espejo); if (c) { c.checked = es.checked; c.dispatchEvent(new Event('change', {bubbles: true})); } return; }
+    if (e.target.matches('[data-opc-mapa]')) return ponerMapa(e.target.checked);
+    if (e.target.matches('[data-opc-pos]')) {
+        posAbierto = e.target.checked;
+        try { localStorage.setItem('aj-pos', posAbierto ? '1' : '0'); } catch (_) {}
+        document.querySelectorAll('details.aj-pos').forEach(d => { d.open = posAbierto; });
+        return;
+    }
     if (e.target.closest('[data-propio]')) return guardarEstilo();
     if (e.target.matches('[data-voz-nombre]')) { estilo.voz_nombre = e.target.value; guardarEstilo(); return saludoEntrenador(true); }
     if (e.target.matches('[data-voz-vel]')) { estilo.voz_vel = +e.target.value; guardarEstilo(); return saludoEntrenador(true); }

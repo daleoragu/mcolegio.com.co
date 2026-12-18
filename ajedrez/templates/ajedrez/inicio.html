@@ -24,7 +24,7 @@
   <div class="aj-cuerpo">
     <div class="aj-tablero-caja">
       <div class="aj-barra-tablero">
-        <button class="btn btn-sm btn-outline-secondary" id="aj-estilo-btn" type="button" title="Colores del tablero y estilo de las piezas" aria-expanded="false" aria-controls="aj-estilo"><i class="fas fa-palette me-1"></i><span>Tablero y piezas</span></button>
+        <button class="btn btn-sm btn-outline-secondary" id="aj-estilo-btn" type="button" title="Opciones: tablero y piezas, ayudas visuales, sonidos y voz" aria-expanded="false" aria-controls="aj-estilo"><i class="fas fa-sliders me-1"></i><span>Opciones</span></button>
         <button class="btn btn-sm btn-outline-secondary" id="aj-mapa" type="button" aria-pressed="false" title="Mapa: quién controla cada casilla, piezas sin defensa y puestos fuertes"><i class="fas fa-layer-group me-1"></i><span>Mapa</span></button>
         <span class="aj-lupa" role="group" aria-label="Tamaño del tablero"><button type="button" id="aj-zoom-menos" title="Achicar el tablero"><i class="fas fa-magnifying-glass-minus"></i></button><span id="aj-zoom-txt" title="Tamaño normal" role="button">100%</span><button type="button" id="aj-zoom-mas" title="Agrandar el tablero"><i class="fas fa-magnifying-glass-plus"></i></button></span>
         <button class="btn btn-sm btn-outline-secondary" id="aj-completa" type="button" title="Pantalla completa (Esc para salir)"><i class="fas fa-expand me-1"></i><span>Pantalla completa</span></button>
@@ -35,7 +35,8 @@
         <div class="aj-mensaje" id="aj-mensaje" role="status" aria-live="polite"></div>
         <div class="aj-controles" id="aj-controles"></div>
       </div>
-      <div class="aj-estilo d-none" id="aj-estilo"></div>
+      <div class="aj-opc-fondo d-none" id="aj-opc-fondo"></div>
+      <div class="aj-estilo d-none" id="aj-estilo" role="dialog" aria-label="Opciones"></div>
     </div>
 
     <div class="tab-content aj-lado">
