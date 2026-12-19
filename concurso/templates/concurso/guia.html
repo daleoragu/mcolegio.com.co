@@ -19,7 +19,8 @@
       {% else %}<span class="apagado" title="Este tema todavía no tiene video"><i class="fas fa-circle-play"></i><span>Video (pronto)</span></span>{% endif %}
       {% if n_preg %}<a href="{% url 'concurso:inicio' %}?reto={{ g.seccion }}&tema={{ g.tema|urlencode }}&ruta={{ ruta }}"><i class="fas fa-bullseye"></i><span>Reto</span></a>{% endif %}
     </nav>{% endif %}
-    {% if mismo_tema %}<details class="cd-mismo-tema"><summary><i class="fas fa-layer-group me-1"></i>Otras guías de este tema ({{ mismo_tema|length }})</summary>
+    {% if normas_guia %}<div class="cd-normas-guia-caja mb-3"><div class="cd-lecciones-tit"><i class="fas fa-scale-balanced me-1"></i>Normas de esta guía</div><div class="cd-normas-guia">{% for n in normas_guia %}<a class="cd-mini" href="{% if n.tiene_presentacion %}{% url 'concurso:norma_presentacion' n.slug %}{% else %}{% url 'concurso:norma' n.slug %}{% endif %}" title="{{ n.nombre }}"><i class="fas {% if n.tiene_presentacion %}fa-person-chalkboard{% else %}fa-scroll{% endif %}"></i><span>{{ n.titulo }}</span></a>{% endfor %}</div></div>{% endif %}
+  {% if mismo_tema %}<details class="cd-mismo-tema"><summary><i class="fas fa-layer-group me-1"></i>Otras guías de este tema ({{ mismo_tema|length }})</summary>
       <ul>{% for x in mismo_tema %}<li><a href="{% url 'concurso:guia' x.pk %}?ruta={{ ruta }}">{{ x.titulo }}</a>{% if x.resumen %} <small class="text-muted">· {{ x.resumen }}</small>{% endif %}</li>{% endfor %}</ul>
     </details>{% endif %}
     {% if video_cfg %}<section id="cd-ver" class="cd-video-caja">

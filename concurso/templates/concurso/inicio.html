@@ -55,6 +55,7 @@
 {{ progreso|json_script:"cd-progreso" }}
 {{ rutas|json_script:"cd-rutas-datos" }}
 {{ guias|json_script:"cd-guias" }}
+{{ normas_unidad|json_script:"cd-normas-unidad" }}
 <script src="{% static 'concurso/tiempo.js' %}" data-url="{% url 'concurso:tiempo' %}" data-csrf="{{ csrf_token }}"></script>
 <script src="{% static 'concurso/concurso.js' %}"></script>
 {% endblock %}

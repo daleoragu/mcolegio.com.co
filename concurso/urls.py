@@ -23,4 +23,8 @@ urlpatterns = [
     path('documentos/<int:pk>/archivo/', views.documento_archivo, name='documento_archivo'),
     path('documentos/nuevo/', views.documento_editar, name='documento_nuevo'),
     path('documentos/<int:pk>/editar/', views.documento_editar, name='documento_editar'),
+    path('normas/', views.normas, name='normas'),
+    path('normas/<slug:slug>/', views.norma, name='norma'),
+    path('normas/<slug:slug>/presentacion/', views.norma_presentacion, name='norma_presentacion'),
+    path('normas/<slug:slug>/copiar/', views.norma_copiar, name='norma_copiar'),
 ]

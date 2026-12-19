@@ -10,4 +10,5 @@
   <a href="{% url 'concurso:inicio' %}" class="{% if pestana == 'practicar' %}activa{% endif %}"><i class="fas fa-pen-to-square"></i>Practicar</a>
   <a href="{% url 'concurso:guias' %}{% if ruta %}?ruta={{ ruta }}{% endif %}" class="{% if pestana == 'guias' %}activa{% endif %}"><i class="fas fa-book-open"></i>Guías de estudio</a>
   <a href="{% url 'concurso:documentos' %}{% if ruta %}?ruta={{ ruta }}{% endif %}" class="{% if pestana == 'documentos' %}activa{% endif %}"><i class="fas fa-folder-open"></i>Documentos</a>
+  <a href="{% url 'concurso:normas' %}{% if ruta %}?ruta={{ ruta }}{% endif %}" class="{% if pestana == 'normas' %}activa{% endif %}"><i class="fas fa-scale-balanced"></i>Normas</a>
 </nav>

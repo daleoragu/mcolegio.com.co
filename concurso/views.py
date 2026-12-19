@@ -103,8 +103,14 @@ def inicio(request):
         k = f'{g.seccion}|{g.tema}'
         if k not in guias or (g.video and not guias[k]['v']):
             guias[k] = {'u': reverse('concurso:guia', args=[g.pk]), 'v': bool(g.video), 'id': g.pk}
+    # Lecciones de normas de cada unidad: presentación y texto oficial.
+    from . import normas as N
+    normas_unidad = {c: [{'t': N.NORMAS[sl][0], 'n': N.NORMAS[sl][1],
+                          'p': reverse('concurso:norma_presentacion', args=[sl]),
+                          'x': reverse('concurso:norma', args=[sl])} for sl in lista]
+                     for c, lista in N.por_componente().items()}
     return render(request, 'concurso/inicio.html', {
-        'base': _base(request), 'rutas': rutas, 'progreso': limpiar(progreso.datos if progreso else {}),
+        'base': _base(request), 'rutas': rutas, 'normas_unidad': normas_unidad, 'progreso': limpiar(progreso.datos if progreso else {}),
         'hoy': datetime.date.today().isoformat(), 'es_admin': request.user.is_superuser, 'guias': guias,
         'catalogo': CATALOGO, 'pestana': 'practicar',
     })
@@ -281,6 +287,11 @@ def guias(request):
     })
 
 
+def _normas_guia(g):
+    from . import normas as N
+    return [N.info(s) for s in N.menciones(f'{g.titulo}\n{g.resumen}\n{g.contenido}')]
+
+
 @login_required
 def guia(request, pk):
     if not puede_entrar(request.user):
@@ -297,7 +308,7 @@ def guia(request, pk):
     return render(request, 'concurso/guia.html', {
         'base': _base(request), 'g': g, 'html': a_html(g.contenido), 'seccion': SECCIONES_GUIA.get(g.seccion, ''),
         'anterior': hermanas[i - 1] if i > 0 else None, 'siguiente': hermanas[i + 1] if i + 1 < len(hermanas) else None,
-        'n_preg': n_preg, 'ruta': ruta, 'mismo_tema': mismo_tema, 'es_admin': request.user.is_superuser, 'pestana': 'guias',
+        'n_preg': n_preg, 'ruta': ruta, 'mismo_tema': mismo_tema, 'normas_guia': _normas_guia(g), 'es_admin': request.user.is_superuser, 'pestana': 'guias',
         'video_cfg': {'id': g.pk, 'yt': g.video_youtube(), 'drive': g.video_drive(),
                       'src': '' if (g.video_youtube() or g.video_drive()) else g.video,
                       'preguntas': g.preguntas_video()} if g.video else None,
@@ -419,3 +430,80 @@ def documento_editar(request, pk=None):
         'base': _base(request), 'd': d, 'rutas': RUTAS, 'categorias': CATEGORIAS_DOC, 'error': error,
         'mis_rutas': d.rutas.split(), 'pestana': 'documentos',
     })
+
+
+# --- Normas: texto oficial completo y presentación por norma ----------------------------------------------------------
+def _norma_o_404(slug):
+    from . import normas as N
+    if not N.existe(slug):
+        raise Http404
+    return N
+
+
+@login_required
+def normas(request):
+    if not puede_entrar(request.user):
+        raise Http404
+    from . import normas as N
+    ruta = _ruta_pedida(request)
+    por_comp = N.por_componente()
+    unidades = [{'id': c, 'nombre': COMPONENTES[c], 'normas': [N.info(s) for s in por_comp.get(c, [])]}
+                for c in RUTAS[ruta]['componentes'] if por_comp.get(c)]
+    compilado = [N.info(s) for s, v in N.NORMAS.items() if v[2] == 'compilado']
+    return render(request, 'concurso/normas.html', {
+        'base': _base(request), 'ruta': ruta, 'rutas': RUTAS, 'unidades': unidades, 'compilado': compilado,
+        'es_admin': request.user.is_superuser, 'pestana': 'normas',
+    })
+
+
+@login_required
+def norma(request, slug):
+    if not puede_entrar(request.user):
+        raise Http404
+    N = _norma_o_404(slug)
+    datos = N.texto(slug)
+    bl = N.bloques(slug)
+    indice = [b for b in bl if b['tipo'] == 'a']
+    return render(request, 'concurso/norma.html', {
+        'base': _base(request), 'n': N.info(slug), 'bloques': bl, 'indice': indice, 'datos': datos,
+        'ruta': _ruta_pedida(request), 'rutas': RUTAS, 'pestana': 'normas', 'es_admin': request.user.is_superuser,
+    })
+
+
+@login_required
+def norma_presentacion(request, slug):
+    if not puede_entrar(request.user):
+        raise Http404
+    N = _norma_o_404(slug)
+    diapos = N.presentacion(slug)
+    if diapos is None:
+        raise Http404
+    return render(request, 'concurso/norma_presentacion.html', {
+        'n': N.info(slug), 'diapos': diapos, 'url_texto': reverse('concurso:norma', args=[slug]),
+    })
+
+
+@require_POST
+@login_required
+def norma_copiar(request, slug):
+    """Copia la presentación de la norma a «Mis presentaciones» para volverla pizarra animada, video, etc."""
+    if not puede_entrar(request.user):
+        raise Http404
+    N = _norma_o_404(slug)
+    diapos = N.presentacion(slug)
+    if diapos is None:
+        raise Http404
+    from materiales.views import Acceso
+    from materiales.models import Presentacion
+    from .normas_a_presentacion import contenido
+    a = Acceso(request)
+    if not a.ok:
+        messages.error(request, '«Mis presentaciones» es para docentes con cuenta de colegio o de Mi Salón.')
+        return redirect('concurso:norma_presentacion', slug=slug)
+    estilo = request.POST.get('estilo')
+    estilo = estilo if estilo in ('diapositivas', 'pizarra', 'lienzo') else 'pizarra'
+    info = N.info(slug)
+    p = Presentacion.objects.create(propietario=request.user, colegio=a.colegio, titulo=info['titulo'][:120],
+                                    estilo=estilo, contenido=contenido(diapos, estilo))
+    messages.success(request, f'Se copió «{info["titulo"]}» a Mis presentaciones. Ajústela, agregue personajes y voz.')
+    return redirect('materiales:presentacion_editor', pk=p.pk)

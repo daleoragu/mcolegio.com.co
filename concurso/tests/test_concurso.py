@@ -264,3 +264,63 @@ class PlanesDeEstudio(TestCase):
         temas = set(Pregunta.objects.values_list('componente', 'tema'))
         for g in guias:
             self.assertIn((g['seccion'], g['tema']), temas, g['clave'])
+
+
+class Normas(TestCase):
+    """Texto oficial de las normas y una presentación por norma (con citas tomadas del texto oficial)."""
+
+    def setUp(self):
+        self.doc = User.objects.create_user('profe3', password='x')
+        self.client.force_login(self.doc)
+
+    def test_cada_norma_tiene_su_texto_y_las_citas_existen(self):
+        from concurso import normas as N
+        for slug in N.NORMAS:
+            d = N.texto(slug)
+            self.assertTrue(d['url'].startswith('https://www.funcionpublica.gov.co/'), slug)
+            self.assertTrue(any(b[0] == 'a' for b in d['b']), slug)
+            self.assertFalse(any(b[1].startswith('(Ver') for b in d['b']), slug)
+        for slug, diapos in N.PRESENTACIONES.items():
+            self.assertIn(slug, N.COMPONENTES_NORMA)
+            for x in diapos:
+                if x.get('art'):
+                    self.assertTrue(N.articulo(slug, x['art']), f'{slug} art. {x["art"]}')
+                    if x.get('cita'):
+                        self.assertTrue(N.cita(slug, x['art'], x['cita']), f'{slug} art. {x["art"]}: {x["cita"][:40]}')
+                if x.get('q'):
+                    self.assertIn(x['r'], range(len(x['o'])))
+        self.assertIn('Los derechos de los niños prevalecen', N.cita('constitucion-1991', '44',
+                      'Los derechos de los niños prevalecen sobre los derechos de los demás.'))
+
+    def test_paginas(self):
+        r = self.client.get('/concurso/normas/?ruta=coordinador')
+        self.assertContains(r, 'Ley 1620 de 2013')
+        self.assertContains(r, 'Convivencia escolar')
+        r = self.client.get('/concurso/normas/ley-115-1994/')
+        self.assertContains(r, 'id="art-94"')
+        self.assertContains(r, 'Personero de los estudiantes')
+        r = self.client.get('/concurso/normas/decreto-1290-2009/presentacion/')
+        self.assertContains(r, 'Promoci\\u00f3n anticipada')
+        self.assertEqual(self.client.get('/concurso/normas/inventada/').status_code, 404)
+        self.assertEqual(self.client.get('/concurso/normas/d1075-pei/presentacion/').status_code, 404)
+
+    def test_el_panel_trae_las_lecciones_de_normas(self):
+        r = self.client.get('/concurso/')
+        self.assertContains(r, 'cd-normas-unidad')
+        self.assertContains(r, '/concurso/normas/ley-1620-2013/presentacion/')
+
+    def test_menciones_en_guias(self):
+        from concurso.normas import menciones
+        self.assertEqual(menciones('Ver la Ley 115 de 1994, el Decreto 1290 de 2009 y la Ley 9999 de 2000.'),
+                         ['ley-115-1994', 'decreto-1290-2009'])
+
+    def test_copiar_a_mis_presentaciones_genera_contenido_valido(self):
+        from concurso import normas as N
+        from concurso.normas_a_presentacion import contenido
+        for estilo in ('pizarra', 'diapositivas', 'lienzo'):
+            c = contenido(N.presentacion('ley-1620-2013'), estilo)
+            self.assertEqual(c['estilo'], estilo)
+            self.assertGreaterEqual(len(c['escenas']), 8)
+        # Sin acceso a Mis presentaciones (no es docente de colegio ni tiene Mi Salón): avisa y no crea nada.
+        r = self.client.post('/concurso/normas/ley-1620-2013/copiar/', {'estilo': 'pizarra'})
+        self.assertRedirects(r, '/concurso/normas/ley-1620-2013/presentacion/', fetch_redirect_response=False)

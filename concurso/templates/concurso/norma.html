@@ -1,0 +1,35 @@
+{% extends base %}
+{% load static %}
+{% block page_title %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'concurso/concurso.css' %}">
+<div class="cd">
+  {% include 'concurso/includes/_cabeza.html' %}
+  <div class="cd-norma-cab">
+    <a class="btn btn-sm btn-light" href="{% url 'concurso:normas' %}?ruta={{ ruta }}"><i class="fas fa-arrow-left me-1"></i>Normas</a>
+    <div class="flex-grow-1">
+      <h2 class="h4 fw-bold mb-0">{{ n.titulo }}</h2>
+      <div class="text-muted small">{{ n.nombre }}</div>
+    </div>
+    {% if n.tiene_presentacion %}<a class="btn btn-sm btn-primary" href="{% url 'concurso:norma_presentacion' n.slug %}"><i class="fas fa-person-chalkboard me-1"></i>Presentación</a>{% endif %}
+  </div>
+  <div class="cd-fuente">
+    <i class="fas fa-scroll me-1"></i>Texto oficial tomado del <a href="{{ datos.url }}" target="_blank" rel="noopener noreferrer">{{ datos.fuente }}</a> el {{ datos.consultado }}.
+    {% if datos.parcial %}<b>Incluye solo la parte que se estudia para el concurso.</b>{% endif %}
+    Se dejaron las notas de vigencia del portal («Modificado por…», «EXEQUIBLE…»).
+    {% if n.compilado %}<br><i class="fas fa-circle-info me-1"></i>Hoy este decreto está compilado en el Decreto 1075 de 2015: <a href="{% url 'concurso:norma' n.compilado %}?ruta={{ ruta }}">ver el texto compilado vigente</a>.{% endif %}
+  </div>
+  <div class="cd-norma-cuerpo">
+    <aside class="cd-norma-indice">
+      <input type="search" class="form-control form-control-sm mb-2" id="cd-buscar-norma" placeholder="Buscar en la norma…" aria-label="Buscar en la norma">
+      <div class="small text-muted mb-1" id="cd-buscar-res"></div>
+      <nav>{% for a in indice %}<a href="#{{ a.ancla }}">Art. {{ a.num }}</a>{% endfor %}</nav>
+    </aside>
+    <article class="cd-norma-texto" id="cd-norma-texto">
+      {% for b in bloques %}{% if b.tipo == 't' %}<p class="tit">{{ b.texto|linebreaksbr }}</p>{% elif b.tipo == 'a' %}<p class="art" id="{{ b.ancla }}">{{ b.texto|linebreaksbr }}</p>{% else %}<p>{{ b.texto|linebreaksbr }}</p>{% endif %}
+      {% endfor %}
+    </article>
+  </div>
+</div>
+<script src="{% static 'concurso/norma.js' %}"></script>
+{% endblock %}

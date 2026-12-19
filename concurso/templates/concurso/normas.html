@@ -1,0 +1,40 @@
+{% extends base %}
+{% load static %}
+{% block page_title %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'concurso/concurso.css' %}">
+<div class="cd">
+  {% include 'concurso/includes/_cabeza.html' %}
+  {% include 'concurso/includes/_rutas_enlaces.html' %}
+  <p class="small text-muted mb-3">Las normas están ordenadas por las unidades de la prueba escrita de este módulo. Cada una tiene su <b>presentación</b> con las ideas clave y el <b>texto oficial completo</b>, tal como lo publica Función Pública.</p>
+  {% for u in unidades %}
+  <section class="cd-seccion">
+    <h2 class="h6 fw-bold mb-2"><span class="cd-unidad-n">Unidad</span> {{ u.nombre }}</h2>
+    <div class="cd-normas">
+      {% for n in u.normas %}
+      <div class="cd-norma">
+        <div class="cd-norma-txt"><b>{{ n.titulo }}</b><small>{{ n.nombre }}</small></div>
+        <div class="cd-tema-acc">
+          {% if n.tiene_presentacion %}<a class="cd-mini" href="{% url 'concurso:norma_presentacion' n.slug %}"><i class="fas fa-person-chalkboard"></i><span>Presentación</span></a>{% endif %}
+          <a class="cd-mini" href="{% url 'concurso:norma' n.slug %}?ruta={{ ruta }}"><i class="fas fa-scroll"></i><span>Texto oficial</span></a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+  <section class="cd-seccion">
+    <h2 class="h6 fw-bold mb-1"><i class="fas fa-book me-1"></i>Decreto 1075 de 2015: la compilación vigente</h2>
+    <p class="small text-muted mb-2">Muchos decretos (1290, 1421, 1965, 1286, 4791, 1850…) hoy están compilados en el Decreto Único Reglamentario del Sector Educación. Estas son sus partes más preguntadas.</p>
+    <div class="cd-normas">
+      {% for n in compilado %}
+      <div class="cd-norma">
+        <div class="cd-norma-txt"><b>{{ n.titulo }}</b><small>{{ n.nombre }}</small></div>
+        <div class="cd-tema-acc"><a class="cd-mini" href="{% url 'concurso:norma' n.slug %}?ruta={{ ruta }}"><i class="fas fa-scroll"></i><span>Texto oficial</span></a></div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  <p class="cd-aviso"><i class="fas fa-circle-info me-1"></i>Los textos se tomaron del Gestor Normativo de Función Pública el 19 de diciembre de 2026. Las presentaciones son una ayuda para estudiar; lo que vale es el texto oficial.</p>
+</div>
+{% endblock %}
