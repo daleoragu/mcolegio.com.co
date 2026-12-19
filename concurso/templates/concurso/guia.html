@@ -13,10 +13,23 @@
     </div>
     <h2 class="h3 fw-bold">{{ g.titulo }}</h2>
     {% if g.resumen %}<p class="lead fs-6 text-muted">{{ g.resumen }}</p>{% endif %}
+    {% if g.tema %}<nav class="cd-trio" aria-label="Partes del tema">
+      <a href="#cd-leer" class="activa"><i class="fas fa-book-open"></i><span>Guía</span></a>
+      {% if video_cfg %}<a href="#cd-ver"><i class="fas fa-circle-play"></i><span>Video{% if video_cfg.preguntas %} · {{ video_cfg.preguntas|length }} pausas{% endif %}</span></a>
+      {% else %}<span class="apagado" title="Este tema todavía no tiene video"><i class="fas fa-circle-play"></i><span>Video (pronto)</span></span>{% endif %}
+      {% if n_preg %}<a href="{% url 'concurso:inicio' %}?reto={{ g.seccion }}&tema={{ g.tema|urlencode }}&ruta={{ ruta }}"><i class="fas fa-bullseye"></i><span>Reto</span></a>{% endif %}
+    </nav>{% endif %}
+    {% if video_cfg %}<section id="cd-ver" class="cd-video-caja">
+      <div class="cd-video-marco"><div id="cd-video"></div><div id="cd-video-capa" class="cd-video-capa" hidden></div></div>
+      <div id="cd-video-marcas" class="cd-video-marcas"></div>
+      <div id="cd-video-fin" class="cd-fb bien mt-2" hidden><b><i class="fas fa-circle-check me-1"></i>Terminó el video.</b> <span data-res></span>
+        {% if n_preg %}<a class="ms-1 fw-semibold" href="{% url 'concurso:inicio' %}?reto={{ g.seccion }}&tema={{ g.tema|urlencode }}&ruta={{ ruta }}">Haga el reto del tema</a>{% endif %}</div>
+    </section>{{ video_cfg|json_script:"cd-video-config" }}{% endif %}
+    <div id="cd-leer"></div>
     <div class="cd-texto">{{ html }}</div>
     {% if n_preg %}<div class="cd-practicar-tema">
-      <span><i class="fas fa-pen-to-square me-1"></i>Hay {{ n_preg }} pregunta{{ n_preg|pluralize }} de «{{ g.tema }}» para practicar.</span>
-      <a class="btn btn-primary btn-sm" href="{% url 'concurso:inicio' %}?practicar={{ g.seccion }}&tema={{ g.tema|urlencode }}">Practicar este tema</a>
+      <span><i class="fas fa-bullseye me-1"></i>Reto: {{ n_preg|stringformat:"d" }} pregunta{{ n_preg|pluralize }} de «{{ g.tema }}» (se toman hasta 5). Súbalo a <b>Dominado</b>.</span>
+      <a class="btn btn-primary btn-sm" href="{% url 'concurso:inicio' %}?reto={{ g.seccion }}&tema={{ g.tema|urlencode }}&ruta={{ ruta }}"><i class="fas fa-bullseye me-1"></i>Hacer el reto del tema</a>
     </div>{% endif %}
     <div class="cd-pasos">
       {% if anterior %}<a href="{% url 'concurso:guia' anterior.pk %}?ruta={{ ruta }}"><i class="fas fa-chevron-left me-1"></i>{{ anterior.titulo }}</a>{% else %}<span></span>{% endif %}
@@ -24,4 +37,6 @@
     </div>
   </article>
 </div>
+<script src="{% static 'concurso/tiempo.js' %}" data-url="{% url 'concurso:tiempo' %}" data-csrf="{{ csrf_token }}"></script>
+{% if video_cfg %}<script src="{% static 'concurso/video.js' %}"></script>{% endif %}
 {% endblock %}

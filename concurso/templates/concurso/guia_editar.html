@@ -23,6 +23,13 @@
     <label class="form-label small fw-semibold">Contenido</label>
     <textarea name="contenido" rows="18" class="form-control font-monospace small" required>{{ g.contenido }}</textarea>
     <p class="small text-muted mt-1 mb-2">Formato: <code>## Subtítulo</code>, <code>- lista</code>, <code>1. lista numerada</code>, <code>&gt; recuadro destacado</code>, <code>**negrita**</code>. Línea en blanco = párrafo nuevo.</p>
+    <hr>
+    <label class="form-label small fw-semibold"><i class="fas fa-circle-play me-1 text-danger"></i>Video del tema <span class="text-muted fw-normal">(enlace de YouTube o de un archivo .mp4 con https)</span></label>
+    <input type="url" name="video" value="{{ g.video }}" maxlength="200" placeholder="https://drive.google.com/file/d/.../view  o  https://www.youtube.com/watch?v=..." class="form-control form-control-sm mb-1">
+    <p class="small text-muted mb-2"><i class="fab fa-google-drive me-1"></i>Desde su Google Drive: clic derecho en el video → <b>Compartir</b> → «Cualquier persona con el enlace» (Lector) → <b>Copiar enlace</b> y péguelo aquí. Con Drive las preguntas aparecen debajo del video con su minuto (Drive no deja pausarlo solo); con YouTube (oculto) o .mp4 el video se pausa automáticamente.</p>
+    <label class="form-label small fw-semibold">Preguntas dentro del video <span class="text-muted fw-normal">(el video se pausa en ese momento)</span></label>
+    <textarea name="video_preguntas" rows="5" class="form-control font-monospace small" placeholder="1:30 | Un estudiante dice que 0,25 > 0,3. ¿Qué hace usted? | Le repite la regla | Lo representa en una cuadrícula de 100 | Le pone mala nota | Sigue con el tema | B | Representar ayuda a construir el significado.">{{ g.video_preguntas }}</textarea>
+    <p class="small text-muted mt-1 mb-2">Una pregunta por línea: <code>minuto:segundo | pregunta o situación | A | B | C | D | letra correcta | explicación</code>.{% if g.pk and g.preguntas_video %} Se leyeron {{ g.preguntas_video|length }} pregunta(s).{% endif %}</p>
     <label class="form-check small"><input class="form-check-input" type="checkbox" name="activa" value="1" {% if g.activa or not g.pk %}checked{% endif %}> Visible para los docentes</label>
     <div class="d-flex flex-wrap gap-2 mt-3">
       <button class="btn btn-primary" name="accion" value="guardar">Guardar</button>

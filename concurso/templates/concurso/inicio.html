@@ -7,11 +7,31 @@
   {% csrf_token %}
   {% include 'concurso/includes/_cabeza.html' %}
 
-  <div class="cd-rutas" id="cd-rutas" role="tablist" aria-label="Ruta de estudio">
-    {% for r in rutas %}<button type="button" class="cd-ruta" data-ruta="{{ r.id }}" role="tab"><i class="fas {{ r.icono }}"></i><span><b>{{ r.nombre }}</b><small>{{ r.n }} preguntas</small></span></button>{% endfor %}
+  <div class="cd-grupos" role="tablist" aria-label="Tipo de curso">
+    {% for g in catalogo %}<button type="button" class="cd-grupo{% if forloop.first %} activa{% endif %}" data-grupo="{{ g.id }}" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"><i class="fas {{ g.icono }}"></i>{{ g.nombre }}</button>{% endfor %}
   </div>
+  {% for g in catalogo %}<div class="cd-grupo-cuerpo" data-grupo-cuerpo="{{ g.id }}"{% if not forloop.first %} hidden{% endif %}>
+    {% for c in g.cursos %}<div class="cd-curso">
+      <div class="cd-curso-cab"><i class="fas {{ c.icono }}"></i><div><b>{{ c.nombre }}</b><small>{{ c.descripcion }} · elija su módulo</small></div></div>
+      <div class="cd-rutas" id="cd-rutas" role="tablist" aria-label="Módulo de estudio">
+        {% for r in rutas %}{% if r.id in c.modulos %}<button type="button" class="cd-ruta" data-ruta="{{ r.id }}" role="tab"><i class="fas {{ r.icono }}"></i><span><b>{{ r.nombre }}</b><small>{{ r.n }} preguntas</small></span><span class="cd-ruta-pct" data-ruta-pct="{{ r.id }}"></span></button>{% endif %}{% endfor %}
+      </div>
+    </div>{% empty %}<div class="cd-vacio"><i class="fas fa-seedling d-block"></i><b>{{ g.pronto }}</b><div class="small text-muted mt-1">Usarán la misma barra de dominio, las metas diarias y el contador de tiempo.</div></div>{% endfor %}
+  </div>{% endfor %}
 
   <div id="cd-panel">
+    <section class="cd-hoy" id="cd-hoy" aria-label="Mi estudio de hoy"></section>
+
+    <section class="cd-dominio" aria-label="Dominio del módulo">
+      <div class="d-flex flex-wrap align-items-baseline gap-2 mb-1">
+        <h2 class="h6 fw-bold mb-0 flex-grow-1" id="cd-dom-titulo">Dominio del módulo</h2>
+        <span class="cd-dom-pct" id="cd-dom-pct"></span>
+      </div>
+      <div class="cd-segmentos" id="cd-segmentos"></div>
+      <div class="cd-leyenda" id="cd-leyenda"></div>
+      <div id="cd-practicar-ya"></div>
+    </section>
+
     <div class="cd-tarjetas" id="cd-tarjetas"></div>
     <div class="cd-acciones">
       <button class="btn btn-primary" data-accion="mixta"><i class="fas fa-shuffle me-1"></i>Práctica rápida (10)</button>
@@ -22,7 +42,8 @@
         <button class="btn btn-success" data-accion="simulacro"><i class="fas fa-stopwatch me-1"></i>Simulacro</button>
       </div>
     </div>
-    <h2 class="h6 fw-bold mt-3 mb-2">Practicar por componente</h2>
+    <h2 class="h6 fw-bold mt-3 mb-1">Unidades del módulo</h2>
+    <p class="small text-muted mb-2">Cada tema tiene su <b>guía</b>, su <b>video</b> y un <b>reto</b> de 5 preguntas. Con los retos sube de nivel: Intentado → Familiar (70%) → Competente (80%) → Dominado (90% dos veces seguidas).</p>
     <div class="cd-comps" id="cd-comps"></div>
     <h2 class="h6 fw-bold mt-3 mb-2">Mis simulacros</h2>
     <div id="cd-historial" class="small"></div>
@@ -34,5 +55,6 @@
 {{ progreso|json_script:"cd-progreso" }}
 {{ rutas|json_script:"cd-rutas-datos" }}
 {{ guias|json_script:"cd-guias" }}
+<script src="{% static 'concurso/tiempo.js' %}" data-url="{% url 'concurso:tiempo' %}" data-csrf="{{ csrf_token }}"></script>
 <script src="{% static 'concurso/concurso.js' %}"></script>
 {% endblock %}

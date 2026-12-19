@@ -41,7 +41,7 @@ class Acceso(TestCase):
         d = self.client.get('/concurso/preguntas/matematicas/').json()['preguntas']
         comps = {q['c'] for q in d}
         self.assertEqual(comps, {'basicas', 'lectura', 'pedagogica', 'disciplinar'})
-        self.assertEqual(self.client.get('/concurso/preguntas/rector/').status_code, 404)
+        self.assertEqual(self.client.get('/concurso/preguntas/inventada/').status_code, 404)
 
     def test_sin_sesion_va_al_login(self):
         self.assertEqual(self.client.get('/concurso/').status_code, 302)
@@ -153,7 +153,7 @@ class GuiasYDocumentos(TestCase):
         g = Guia.objects.get(clave='mat04')
         r = self.client.get(f'/concurso/guias/{g.pk}/')
         self.assertContains(r, 'Teorema de Pitágoras')
-        self.assertContains(r, 'Practicar este tema')
+        self.assertContains(r, 'Hacer el reto del tema')
         self.assertEqual(self.client.get(f'/concurso/guias/{g.pk}/editar/').status_code, 404)
         # el inicio lleva el mapa de guías para enlazarlas desde las preguntas
         self.assertContains(self.client.get('/concurso/'), 'disciplinar|Geometr')
@@ -183,3 +183,60 @@ class GuiasYDocumentos(TestCase):
         self.assertEqual(a.status_code, 200)
         self.assertEqual(b''.join(a.streaming_content), b'%PDF-1.4 prueba')
         d.archivo.delete(save=False)
+
+
+class CursosTipoKhan(TestCase):
+    def setUp(self):
+        self.doc = User.objects.create_user('profe3', password='x')
+        self.client.force_login(self.doc)
+
+    def test_catalogo_y_modulo_rector(self):
+        r = self.client.get('/concurso/')
+        self.assertContains(r, 'Concursos')
+        self.assertContains(r, 'Muy pronto')
+        self.assertContains(r, 'Directivo docente: rector')
+        self.assertContains(r, 'concurso/tiempo.js')
+        self.assertTrue(Pregunta.objects.filter(rutas__contains='rector').exists())
+        datos = self.client.get('/concurso/preguntas/rector/').json()['preguntas']
+        self.assertTrue(datos)
+
+    def test_limpiar_dominio_tiempo_y_meta(self):
+        d = limpiar({'t': {'basicas|Porcentajes': {'h': [50, 300, 'x', 85], 'f': '2026-12-01'}, 'malo': {'h': [1]}},
+                     'seg': {'2026-12-01': 999999, 'ayer': 5}, 'meta': 1000, 'v': {'7': 1, 'x': 1}})
+        self.assertEqual(d['t'], {'basicas|Porcentajes': {'h': [50, 100, 85], 'f': '2026-12-01'}})
+        self.assertEqual(d['seg'], {'2026-12-01': 86400})
+        self.assertEqual(d['meta'], 240)
+        self.assertEqual(d['v'], {'7': 1})
+        self.assertEqual(limpiar({})['meta'], 20)
+
+    def test_tiempo_suma_y_guardar_no_lo_pisa(self):
+        from concurso.models import Guia
+        g = Guia.objects.filter(activa=True).first()
+        r = self.client.post('/concurso/tiempo/', json.dumps({'seg': 500, 'video': str(g.pk)}), content_type='application/json')
+        self.assertEqual(r.json()['hoy'], 120)
+        self.client.post('/concurso/tiempo/', json.dumps({'seg': 30}), content_type='application/json')
+        # una pestaña vieja que guarda su progreso no borra el tiempo ni los videos vistos
+        self.client.post('/concurso/guardar/', json.dumps({'p': {}, 'seg': {}, 'v': {}}), content_type='application/json')
+        d = ProgresoConcurso.objects.get(usuario=self.doc).datos
+        self.assertEqual(sum(d['seg'].values()), 150)
+        self.assertEqual(d['v'], {str(g.pk): 1})
+
+    def test_video_con_preguntas_youtube_y_drive(self):
+        from concurso.models import Guia
+        g = Guia.objects.get(clave='mat04')
+        g.video_preguntas = ('1:30 | ¿Qué hace usted? | A1 | B1 | C1 | D1 | b | Porque sí.\n'
+                             'línea mala\n0:20 | Otra | a | b | c | d | A |')
+        g.video = 'https://youtu.be/abcdefghijk'
+        g.save()
+        p = g.preguntas_video()
+        self.assertEqual([x['t'] for x in p], [20, 90])
+        self.assertEqual(p[1]['k'], 1)
+        self.assertEqual(g.video_youtube(), 'abcdefghijk')
+        g.video = 'https://drive.google.com/file/d/1AbCdEfGhIjKlMnOp_-q/view?usp=sharing'
+        g.save()
+        self.assertEqual(g.video_drive(), '1AbCdEfGhIjKlMnOp_-q')
+        self.assertEqual(g.video_youtube(), '')
+        r = self.client.get(f'/concurso/guias/{g.pk}/')
+        self.assertContains(r, 'cd-video-config')
+        self.assertContains(r, '1AbCdEfGhIjKlMnOp_-q')
+        self.assertContains(r, 'concurso/video.js')

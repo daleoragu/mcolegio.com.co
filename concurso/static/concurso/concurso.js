@@ -9,7 +9,7 @@
     const HOY = raiz.dataset.hoy;
     const RUTAS = JSON.parse(document.getElementById('cd-rutas-datos').textContent);
     const GUIAS = JSON.parse((document.getElementById('cd-guias') || {}).textContent || '{}');
-    const guiaDe = q => q && q.t ? GUIAS[q.c + '|' + q.t] : null;
+    const guiaDe = q => q && q.t && GUIAS[q.c + '|' + q.t] ? GUIAS[q.c + '|' + q.t].u : null;
     const prog = JSON.parse(document.getElementById('cd-progreso').textContent || '{}');
     prog.p = prog.p || {}; prog.sim = prog.sim || []; prog.dias = prog.dias || {};
     const DIAS_CAJA = [0, 1, 3, 7, 15, 30];   // repaso espaciado: días hasta volver a ver la pregunta según su caja
@@ -35,6 +35,89 @@
     }
     const mezclar = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
+    // --- Dominio por tema (como Khan Academy) ------------------------------------------------------------------------
+    // Cada reto del tema deja su porcentaje en prog.t["comp|tema"].h (últimos 6). El nivel sale de los dos últimos.
+    const NIVELES = [
+        {id: 'n0', nombre: 'Sin empezar', icono: 'fa-circle'},
+        {id: 'n1', nombre: 'Intentado', icono: 'fa-circle-half-stroke'},
+        {id: 'n2', nombre: 'Familiar', icono: 'fa-star-half-stroke'},
+        {id: 'n3', nombre: 'Competente', icono: 'fa-star'},
+        {id: 'n4', nombre: 'Dominado', icono: 'fa-crown'},
+    ];
+    const PUNTOS = [0, 0, 50, 80, 100];
+    prog.t = prog.t || {}; prog.seg = prog.seg || {}; prog.v = prog.v || {};
+    prog.meta = prog.meta || 20;
+    function nivel(k) {
+        const h = (prog.t[k] || {}).h || [];
+        if (!h.length) return 0;
+        const u = h[h.length - 1], a = h[h.length - 2];
+        if (u >= 90 && a >= 80) return 4;
+        return u >= 80 ? 3 : u >= 70 ? 2 : 1;
+    }
+    function anotarTema(k, pct) {
+        const t = prog.t[k] = prog.t[k] || {h: [], f: ''};
+        t.h = t.h.concat([Math.round(pct)]).slice(-6); t.f = HOY;
+    }
+    const temasDe = r => { const l = []; for (const c of r.componentes) for (const t of c.temas || []) l.push({c: c.id, t, k: c.id + '|' + t}); return l; };
+    function dominio(r) {
+        const ts = temasDe(r), cuenta = [0, 0, 0, 0, 0];
+        let pts = 0;
+        for (const x of ts) { const n = nivel(x.k); cuenta[n]++; pts += PUNTOS[n]; }
+        return {ts, cuenta, pct: ts.length ? Math.round(pts / ts.length) : 0};
+    }
+
+    // --- Tiempo de estudio, meta diaria y racha ------------------------------------------------------------------------
+    const CONSEJOS = [
+        'Estudie poco pero todos los días: 20 minutos diarios rinden más que 3 horas el domingo.',
+        'Primero la guía, después el video y al final el reto. Si falla, vuelva a la guía antes de repetir.',
+        'Lea la pregunta completa antes de mirar las opciones: muchas veces la clave está en el contexto.',
+        'En las preguntas de situación, busque la respuesta que dialoga, documenta y sigue el debido proceso.',
+        'Descarte primero las opciones extremas («siempre», «nunca», «sancionar de inmediato»).',
+        'Haga un simulacro con tiempo cada semana: así entrena el ritmo de la prueba real.',
+        'Repase las preguntas falladas el día que toca: el repaso espaciado fija lo aprendido.',
+        'La prueba de aptitudes es eliminatoria: no deje para el final lectura crítica ni razonamiento cuantitativo.',
+        'Explique en voz alta lo que acaba de estudiar, como si se lo enseñara a un colega.',
+        'Duerma bien la semana de la prueba: el cansancio baja más puntos que un tema sin estudiar.',
+        'Anote en una libreta los errores que más repite y léala antes de cada simulacro.',
+        'Estudie con alguien: comparar por qué eligieron una opción ayuda a entender la lógica de la prueba.',
+        'Revise la convocatoria y el calendario de la CNSC en la pestaña Documentos para no perder fechas.',
+        'Cuando llegue a «Dominado», no se detenga: un reto de repaso cada semana mantiene el nivel.',
+    ];
+    let consejo = Math.floor(new Date(HOY + 'T12:00:00').getTime() / 86400000) % CONSEJOS.length;
+    const segHoy = () => (prog.seg[HOY] || 0) + (window.CDTiempo ? window.CDTiempo.sesion() : 0);
+    const minDia = f => Math.floor((f === HOY ? segHoy() : prog.seg[f] || 0) / 60);
+    function racha() {
+        const estudio = f => prog.dias[f] || (f === HOY ? segHoy() : prog.seg[f] || 0) >= 300;
+        let n = 0, f = HOY;
+        if (!estudio(f)) f = sumarDias(f, -1);
+        while (estudio(f)) { n++; f = sumarDias(f, -1); }
+        return n;
+    }
+    function pintarHoy() {
+        const caja = $('#cd-hoy'); if (!caja) return;
+        const meta = prog.meta, min = minDia(HOY), fr = Math.min(1, min / meta), R = 34, C = 2 * Math.PI * R;
+        const dias = []; for (let i = 6; i >= 0; i--) dias.push(sumarDias(HOY, -i));
+        const maxMin = Math.max(meta, ...dias.map(minDia));
+        const nombres = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
+        const semana = dias.reduce((s, f) => s + minDia(f), 0), r = racha();
+        caja.innerHTML = `<div class="cd-anillo ${fr >= 1 ? 'listo' : ''}" title="${min} de ${meta} minutos hoy">
+              <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="${R}" class="fondo"/><circle cx="40" cy="40" r="${R}" class="avance" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - fr)}"/></svg>
+              <div class="cd-anillo-txt"><b>${min}</b><small>de ${meta} min</small></div></div>
+            <div class="cd-hoy-info">
+              <div class="fw-bold">${fr >= 1 ? '<i class="fas fa-circle-check text-success me-1"></i>¡Cumplió la meta de hoy!' : 'Mi estudio de hoy'}</div>
+              <div class="small text-muted">Meta diaria
+                <select class="form-select form-select-sm d-inline-block w-auto py-0 ms-1" id="cd-meta" aria-label="Meta diaria en minutos">
+                  ${[10, 15, 20, 30, 45, 60, 90, 120].map(m => `<option value="${m}" ${m === meta ? 'selected' : ''}>${m} min</option>`).join('')}</select></div>
+              <div class="cd-hoy-datos"><span><i class="fas fa-fire"></i><b>${r}</b> ${r === 1 ? 'día' : 'días'} de racha</span><span><i class="fas fa-clock"></i><b>${semana}</b> min esta semana</span></div>
+            </div>
+            <div class="cd-semana" aria-label="Minutos de estudio de los últimos 7 días">${dias.map(f => {
+                const m = minDia(f), h = Math.round(m / maxMin * 100);
+                return `<div class="${f === HOY ? 'hoy' : ''} ${m >= meta ? 'meta' : ''}" title="${f.split('-').reverse().join('/')}: ${m} min"><span style="height:${Math.max(h, m ? 6 : 2)}%"></span><small>${nombres[new Date(f + 'T12:00:00').getDay()]}</small></div>`;
+            }).join('')}<i class="cd-semana-meta" style="bottom:calc(${Math.round(meta / maxMin * 100)}% * .78 + 16px)"></i></div>
+            <div class="cd-consejo"><i class="fas fa-lightbulb"></i><span>${esc(CONSEJOS[consejo])}</span>
+              <button class="btn btn-link btn-sm p-0" data-accion="consejo" title="Otro consejo" aria-label="Otro consejo"><i class="fas fa-rotate"></i></button></div>`;
+    }
+
     // --- Panel de inicio ---------------------------------------------------------------------------------------------
     function estad(qs) {
         const porComp = {};
@@ -48,47 +131,67 @@
         }
         return {porComp, vistas, pct: intentos ? Math.round(bien / intentos * 100) : null, repasar};
     }
-    function racha() {
-        let n = 0, f = HOY;
-        if (!prog.dias[f]) f = sumarDias(f, -1);
-        while (prog.dias[f]) { n++; f = sumarDias(f, -1); }
-        return n;
+    const insignia = (n, chica) => `<span class="cd-nivel ${NIVELES[n].id}${chica ? ' chica' : ''}" title="${NIVELES[n].nombre}"><i class="fas ${NIVELES[n].icono}"></i>${chica ? '' : NIVELES[n].nombre}</span>`;
+    function filaTema(x, qs) {
+        const n = nivel(x.k), g = GUIAS[x.k], nq = qs.filter(q => q.c === x.c && q.t === x.t).length;
+        const h = (prog.t[x.k] || {}).h || [];
+        return `<div class="cd-tema-fila">
+            ${insignia(n, true)}
+            <div class="cd-tema-nombre"><b>${esc(x.t)}</b><small>${NIVELES[n].nombre}${h.length ? ` · último reto ${h[h.length - 1]}%` : ''}</small></div>
+            <div class="cd-tema-acc">
+              ${g ? `<a href="${g.u}" class="cd-mini" title="Guía de ${esc(x.t)}"><i class="fas fa-book-open"></i><span>Guía</span></a>` : '<span class="cd-mini apagado" title="Guía en preparación"><i class="fas fa-book-open"></i><span>Guía</span></span>'}
+              ${g && g.v ? `<a href="${g.u}#cd-ver" class="cd-mini ${prog.v[g.id] ? 'visto' : ''}" title="${prog.v[g.id] ? 'Video visto' : 'Ver el video'}"><i class="fas ${prog.v[g.id] ? 'fa-circle-check' : 'fa-circle-play'}"></i><span>Video</span></a>` : '<span class="cd-mini apagado" title="Video en preparación"><i class="fas fa-circle-play"></i><span>Video</span></span>'}
+              <button class="cd-mini reto" data-accion="reto" data-comp="${x.c}" data-tema="${esc(x.t)}" ${nq ? '' : 'disabled'} title="Reto de ${Math.min(5, nq)} preguntas"><i class="fas fa-bolt"></i><span>Reto</span></button>
+            </div></div>`;
     }
     async function pintarPanel() {
         raiz.querySelectorAll('.cd-ruta').forEach(b => { b.classList.toggle('activa', b.dataset.ruta === ruta); b.setAttribute('aria-selected', b.dataset.ruta === ruta); });
+        RUTAS.forEach(x => { const e = raiz.querySelector(`[data-ruta-pct="${x.id}"]`); if (e) e.textContent = dominio(x).pct + '%'; });
+        pintarHoy();
         $('#cd-comps').innerHTML = '<div class="text-muted small"><i class="fas fa-spinner fa-spin me-1"></i>Cargando preguntas…</div>';
-        const qs = await cargar(ruta), e = estad(qs), r = rutaAct();
+        const qs = await cargar(ruta), e = estad(qs), r = rutaAct(), D = dominio(r);
         const sims = prog.sim.filter(s => s.r === ruta), ult = sims[sims.length - 1];
+        // Barra de dominio: un segmento por tema, del color de su nivel.
+        $('#cd-dom-titulo').textContent = 'Dominio del módulo: ' + r.nombre;
+        $('#cd-dom-pct').innerHTML = `<b>${D.pct}%</b> de dominio`;
+        $('#cd-segmentos').innerHTML = D.ts.map(x => `<span class="${NIVELES[nivel(x.k)].id}" title="${esc(x.t)} · ${NIVELES[nivel(x.k)].nombre}"></span>`).join('');
+        $('#cd-leyenda').innerHTML = NIVELES.slice().reverse().map((nv, i) => { const n = 4 - i; return `<span><i class="cd-punto ${nv.id}"></i>${nv.nombre} <b>${D.cuenta[n]}</b></span>`; }).join('');
+        // Temas a practicar: los intentados más bajos primero, luego los que no ha empezado.
+        const orden = D.ts.map(x => ({x, n: nivel(x.k), h: ((prog.t[x.k] || {}).h || []).slice(-1)[0] || 0}))
+            .filter(o => o.n < 4).sort((a, b) => (a.n === 0) - (b.n === 0) || a.n - b.n || a.h - b.h).slice(0, 4);
+        $('#cd-practicar-ya').innerHTML = orden.length ? `<div class="cd-ya"><b class="small"><i class="fas fa-bullseye me-1"></i>Temas a practicar</b>
+            <div class="cd-ya-lista">${orden.map(o => `<button data-accion="reto" data-comp="${o.x.c}" data-tema="${esc(o.x.t)}">${insignia(o.n, true)}<span>${esc(o.x.t)}</span><i class="fas fa-bolt"></i></button>`).join('')}</div></div>`
+            : (D.ts.length ? '<div class="cd-fb bien mt-2"><i class="fas fa-crown me-1"></i><b>¡Dominó todos los temas del módulo!</b> Haga un simulacro para mantenerse.</div>' : '');
         $('#cd-tarjetas').innerHTML = [
+            [D.cuenta[4] + '<small> / ' + D.ts.length + '</small>', 'temas dominados'],
             [e.vistas + '<small> / ' + qs.length + '</small>', 'preguntas practicadas'],
             [e.pct === null ? '—' : e.pct + '<small>%</small>', 'de aciertos al practicar'],
             [ult ? Math.round(ult.a / ult.n * 100) + '<small>%</small>' : '—', 'en el último simulacro'],
-            [racha() + '<small> días</small>', 'seguidos estudiando'],
         ].map(([c, t]) => `<div class="cd-tarjeta"><div class="cifra">${c}</div><div class="txt">${t}</div></div>`).join('');
         $('#cd-btn-repaso').innerHTML = `<i class="fas fa-rotate me-1"></i>Repasar falladas${e.repasar ? ` <span class="badge text-bg-light">${e.repasar}</span>` : ''}`;
         $('#cd-btn-repaso').disabled = !e.repasar;
-        $('#cd-comps').innerHTML = r.componentes.map(c => {
-            const x = e.porComp[c.id] || {total: 0, vistas: 0, a: 0, i: 0};
-            const pct = x.i ? Math.round(x.a / x.i * 100) : null;
-            const nivel = pct === null ? '' : pct >= 80 ? 'bien' : pct >= 60 ? 'medio' : 'bajo';
-            const temas = [...new Set(qs.filter(q => q.c === c.id && q.t).map(q => q.t))];
-            return `<div class="cd-comp ${nivel}">
-                <div class="d-flex align-items-start gap-2"><div class="flex-grow-1"><b>${esc(c.nombre)}</b>
-                  <div class="small text-muted">${x.total} preguntas · practicadas ${x.vistas}${pct === null ? '' : ` · ${pct}% de aciertos`}</div></div>
-                  <button class="btn btn-sm btn-outline-primary" data-accion="comp" data-comp="${c.id}" ${x.total ? '' : 'disabled'}>Practicar</button></div>
-                <div class="cd-barra"><span style="width:${x.total ? Math.round(x.vistas / x.total * 100) : 0}%"></span></div>
-                ${temas.length ? `<div class="cd-temas">${temas.map(t => `<button data-accion="tema" data-comp="${c.id}" data-tema="${esc(t)}">${esc(t)}</button>${GUIAS[c.id + '|' + t] ? `<a class="cd-tema-guia" href="${GUIAS[c.id + '|' + t]}" title="Guía de ${esc(t)}" aria-label="Guía de ${esc(t)}"><i class="fas fa-book-open"></i></a>` : ''}`).join('')}</div>` : ''}
+        $('#cd-comps').innerHTML = r.componentes.map((c, i) => {
+            const x = e.porComp[c.id] || {total: 0};
+            const ts = (c.temas || []).map(t => ({c: c.id, t, k: c.id + '|' + t}));
+            const pts = ts.reduce((s, y) => s + PUNTOS[nivel(y.k)], 0), pct = ts.length ? Math.round(pts / ts.length) : 0;
+            return `<div class="cd-unidad">
+                <div class="cd-unidad-cab"><span class="cd-unidad-n">Unidad ${i + 1}</span>
+                  <div class="flex-grow-1"><b>${esc(c.nombre)}</b><div class="small text-muted">${ts.length} temas · ${x.total} preguntas · ${pct}% de dominio</div></div>
+                  <button class="btn btn-sm btn-outline-primary" data-accion="comp" data-comp="${c.id}" ${x.total ? '' : 'disabled'} title="10 preguntas de toda la unidad"><i class="fas fa-flag-checkered me-1"></i>Prueba de la unidad</button></div>
+                <div class="cd-segmentos chico">${ts.map(y => `<span class="${NIVELES[nivel(y.k)].id}"></span>`).join('')}</div>
+                ${ts.map(y => filaTema(y, qs)).join('')}
               </div>`;
         }).join('');
         $('#cd-historial').innerHTML = sims.length ? `<table class="table table-sm cd-hist"><thead><tr><th>Fecha</th><th>Resultado</th><th>Tiempo</th><th>Por componente</th></tr></thead><tbody>${sims.slice(-8).reverse().map(s =>
             `<tr><td>${s.f.split('-').reverse().join('/')}</td><td><b>${s.a}/${s.n}</b> (${Math.round(s.a / s.n * 100)}%)</td><td>${Math.round(s.s / 60)} min</td><td>${Object.entries(s.comp).map(([c, [a, n]]) => `<span class="cd-chip" title="${esc(nombreComp(c))}">${esc(nombreComp(c).replace('Competencias básicas: ', ''))} ${Math.round(a / n * 100)}%</span>`).join(' ')}</td></tr>`).join('')}</tbody></table>`
-            : '<div class="text-muted">Todavía no ha hecho simulacros en esta ruta.</div>';
+            : '<div class="text-muted">Todavía no ha hecho simulacros en este módulo.</div>';
     }
 
     // --- Prueba (práctica, repaso o simulacro) -----------------------------------------------------------------------
     function empezar(modo, qs, opc = {}) {
         if (!qs.length) return;
         prueba = {modo, idx: 0, inicio: Date.now(), hasta: opc.seg ? Date.now() + opc.seg * 1000 * qs.length : 0, titulo: opc.titulo || '',
+            reto: opc.reto || '', dominio: opc.dominio || (opc.reto ? 'reto' : modo === 'simulacro' ? 'sim' : ''),
             items: qs.map(q => ({q, orden: mezclar([0, 1, 2, 3]), resp: null}))};
         $('#cd-panel').classList.add('d-none'); $('#cd-prueba').classList.remove('d-none');
         if (prueba.hasta) prueba.reloj = setInterval(() => { if (Date.now() >= prueba.hasta) terminar(); else pintarReloj(); }, 1000);
@@ -158,6 +261,16 @@
         }
         const seg = Math.round((Date.now() - P.inicio) / 1000);
         if (sim) { prog.sim.push({f: HOY, r: ruta, n: P.items.length, a: bien, s: seg, comp}); prog.sim = prog.sim.slice(-60); }
+        // Dominio: el reto cuenta para su tema; la prueba de la unidad y el simulacro, para cada tema con 2 o más preguntas.
+        const cambios = [];
+        if (P.dominio) {
+            const porT = {};
+            for (const it of P.items) if (it.q.t) { const k = it.q.c + '|' + it.q.t, x = porT[k] = porT[k] || [0, 0, it.q.t]; x[1]++; if (it.resp === it.q.k) x[0]++; }
+            for (const [k, [a, n, t]] of Object.entries(porT)) {
+                if (P.dominio === 'reto' ? k !== P.reto : n < 2) continue;
+                const antes = nivel(k); anotarTema(k, a / n * 100); cambios.push({t, antes, despues: nivel(k)});
+            }
+        }
         guardar();
         const pct = Math.round(bien / P.items.length * 100);
         const malas = P.items.filter(x => x.resp !== x.q.k);
@@ -166,9 +279,12 @@
         $('#cd-prueba').innerHTML = `<div class="cd-resultado">
             <div class="cd-res-cifra ${pct >= 80 ? 'bien' : pct >= 60 ? 'medio' : 'bajo'}">${pct}%</div>
             <div class="fw-bold">${bien} de ${P.items.length} correctas${sim ? ` · ${Math.round(seg / 60)} min` : ''}</div>
-            ${debil && debil[1][0] / debil[1][1] < 0.8 ? `<div class="small mt-1">Para reforzar: <b>${esc(nombreComp(debil[0]))}</b> (${Math.round(debil[1][0] / debil[1][1] * 100)}%).</div>` : ''}
+            ${cambios.length ? `<div class="cd-cambios">${cambios.map(c => `<div class="${c.despues > c.antes ? 'sube' : c.despues < c.antes ? 'baja' : ''}"><span>${esc(c.t)}</span>${insignia(c.antes, true)}<i class="fas fa-arrow-right"></i>${insignia(c.despues)}${c.despues > c.antes && c.despues >= 2 ? '<b class="ms-1">¡Subió de nivel!</b>' : ''}</div>`).join('')}</div>` : ''}
+            ${P.dominio === 'reto' && cambios.length && cambios[0].despues < 4 ? `<div class="small text-muted mt-1">${cambios[0].despues >= 3 ? 'Para «Dominado» necesita 90% o más en el próximo reto.' : 'Repase la guía del tema y vuelva a intentarlo: cada reto trae preguntas en otro orden.'}</div>` : ''}
+            ${debil && !P.reto && debil[1][0] / debil[1][1] < 0.8 ? `<div class="small mt-1">Para reforzar: <b>${esc(nombreComp(debil[0]))}</b> (${Math.round(debil[1][0] / debil[1][1] * 100)}%).</div>` : ''}
             <table class="table table-sm mt-2 cd-res-tabla"><tbody>${Object.entries(comp).map(([c, [a, n]]) => `<tr><td>${esc(nombreComp(c))}</td><td class="text-end"><b>${a}/${n}</b></td><td style="width:40%"><div class="cd-barra"><span style="width:${Math.round(a / n * 100)}%"></span></div></td></tr>`).join('')}</tbody></table>
-            <div class="d-flex flex-wrap gap-2 justify-content-center"><button class="btn btn-primary" data-accion="volver"><i class="fas fa-house me-1"></i>Volver al inicio</button>
+            <div class="d-flex flex-wrap gap-2 justify-content-center mt-2"><button class="btn btn-primary" data-accion="volver"><i class="fas fa-house me-1"></i>Volver al inicio</button>
+              ${P.reto ? `${guiaDe(P.items[0].q) ? `<a class="btn btn-outline-primary" href="${guiaDe(P.items[0].q)}"><i class="fas fa-book-open me-1"></i>Ver la guía</a>` : ''}<button class="btn btn-outline-success" data-accion="reto" data-comp="${esc(P.items[0].q.c)}" data-tema="${esc(P.items[0].q.t)}"><i class="fas fa-bolt me-1"></i>Otro reto</button>` : ''}
               ${malas.length ? `<button class="btn btn-warning" data-accion="rehacer"><i class="fas fa-rotate me-1"></i>Practicar las ${malas.length} que fallé</button>` : ''}</div>
           </div>
           ${malas.length ? `<h3 class="h6 fw-bold mt-3">Revise las que falló</h3>${malas.map(it => `<div class="cd-revisa">
@@ -186,6 +302,13 @@
     }
 
     raiz.addEventListener('click', async e => {
+        const gr = e.target.closest('[data-grupo]');
+        if (gr) {
+            raiz.querySelectorAll('[data-grupo]').forEach(x => { x.classList.toggle('activa', x === gr); x.setAttribute('aria-selected', x === gr); });
+            raiz.querySelectorAll('[data-grupo-cuerpo]').forEach(x => { x.hidden = x.dataset.grupoCuerpo !== gr.dataset.grupo; });
+            $('#cd-panel').classList.toggle('d-none', !raiz.querySelector(`[data-grupo-cuerpo="${gr.dataset.grupo}"] .cd-ruta`));
+            return;
+        }
         const r = e.target.closest('[data-ruta]');
         if (r) { ruta = r.dataset.ruta; prog.ruta = ruta; guardar(); return pintarPanel(); }
         const op = e.target.closest('[data-op]');
@@ -194,11 +317,16 @@
         if (ir && prueba && prueba.items) { prueba.idx = +ir.dataset.ir; return pintarPrueba(); }
         const b = e.target.closest('[data-accion]');
         if (!b) return;
+        if (b.dataset.accion === 'consejo') { consejo = (consejo + 1) % CONSEJOS.length; return pintarHoy(); }
         const a = b.dataset.accion, qs = banco[ruta] || await cargar(ruta);
         // Se prefieren las que aún no ha visto o que falló; luego las demás.
         const priorizar = l => mezclar(l).sort((x, y) => { const sx = prog.p[x.id], sy = prog.p[y.id]; return (sx ? sx.a / sx.i + 1 : 0) - (sy ? sy.a / sy.i + 1 : 0); });
         if (a === 'mixta') empezar('practica', priorizar(qs).slice(0, 10), {titulo: 'Práctica rápida'});
-        else if (a === 'comp') empezar('practica', priorizar(qs.filter(q => q.c === b.dataset.comp)).slice(0, 10), {titulo: nombreComp(b.dataset.comp)});
+        else if (a === 'reto') {
+            const comp = b.dataset.comp, tema = b.dataset.tema;
+            empezar('practica', priorizar(qs.filter(q => q.c === comp && q.t === tema)).slice(0, 5), {titulo: 'Reto · ' + tema, reto: comp + '|' + tema});
+        }
+        else if (a === 'comp') empezar('practica', priorizar(qs.filter(q => q.c === b.dataset.comp)).slice(0, 10), {titulo: 'Prueba de la unidad · ' + nombreComp(b.dataset.comp), dominio: 'unidad'});
         else if (a === 'tema') empezar('practica', priorizar(qs.filter(q => q.c === b.dataset.comp && q.t === b.dataset.tema)).slice(0, 10), {titulo: b.dataset.tema});
         else if (a === 'repaso') empezar('practica', mezclar(qs.filter(q => { const s = prog.p[q.id]; return s && s.c < 5 && s.n && s.n <= HOY && s.a < s.i; })).slice(0, 20), {titulo: 'Repaso de falladas'});
         else if (a === 'simulacro') {
@@ -221,17 +349,29 @@
         if (n >= 0) { const b = raiz.querySelectorAll('.cd-op')[n]; if (b && !b.disabled) b.click(); }
         else if (e.key === 'Enter' || e.key === 'ArrowRight') { const b = raiz.querySelector('[data-accion="sig"]:not([disabled]),.cd-nav [data-accion="terminar"]:not([disabled])'); if (b) b.click(); }
     });
-    // Desde una guía: ?practicar=<componente>&tema=<tema> abre la práctica de ese tema.
+    raiz.addEventListener('change', e => {
+        if (e.target.id === 'cd-meta') { prog.meta = +e.target.value || 20; guardar(); pintarHoy(); }
+    });
+    // El anillo de hoy se actualiza solo mientras estudia.
+    let ultimoMin = -1;
+    if (window.CDTiempo) window.CDTiempo.alCambiar(() => { const m = minDia(HOY); if (m !== ultimoMin && !prueba) { ultimoMin = m; pintarHoy(); } });
+
+    // Desde una guía: ?reto=<componente>&tema=<tema>&ruta=<ruta> abre el reto del tema (?practicar= hace 10 preguntas).
     const pedido = new URLSearchParams(location.search);
-    if (pedido.get('practicar')) {
+    const pr = pedido.get('ruta');
+    if (pr && RUTAS.some(x => x.id === pr)) { ruta = pr; prog.ruta = ruta; }
+    const comp = pedido.get('reto') || pedido.get('practicar');
+    if (comp) {
         (async () => {
-            const comp = pedido.get('practicar'), tema = pedido.get('tema') || '';
-            let r = RUTAS.find(x => x.id === ruta && x.componentes.some(c => c.id === comp)) || RUTAS.find(x => x.componentes.some(c => c.id === comp));
+            const tema = pedido.get('tema') || '', esReto = !!pedido.get('reto');
+            const r = RUTAS.find(x => x.id === ruta && x.componentes.some(c => c.id === comp)) || RUTAS.find(x => x.componentes.some(c => c.id === comp));
             if (r && r.id !== ruta) { ruta = r.id; prog.ruta = ruta; }
             await pintarPanel();
             const qs = await cargar(ruta), sel = qs.filter(q => q.c === comp && (!tema || q.t === tema));
             history.replaceState(null, '', location.pathname);
-            if (sel.length) empezar('practica', mezclar(sel).slice(0, 10), {titulo: tema || nombreComp(comp)});
+            if (!sel.length) return;
+            if (esReto && tema) empezar('practica', mezclar(sel).slice(0, 5), {titulo: 'Reto · ' + tema, reto: comp + '|' + tema});
+            else empezar('practica', mezclar(sel).slice(0, 10), {titulo: tema || nombreComp(comp)});
         })();
     } else pintarPanel();
 })();

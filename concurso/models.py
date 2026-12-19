@@ -8,7 +8,20 @@ RUTAS = {
                     'componentes': ['basicas', 'lectura', 'pedagogica', 'disciplinar']},
     'coordinador': {'nombre': 'Directivo docente: coordinador', 'icono': 'fa-user-tie',
                     'componentes': ['basicas', 'lectura', 'gestion', 'convivencia']},
+    'rector': {'nombre': 'Directivo docente: rector', 'icono': 'fa-school',
+               'componentes': ['basicas', 'lectura', 'gestion', 'convivencia']},
 }
+
+# Catálogo de cursos, como en Khan Academy: grupos -> cursos -> módulos (cada módulo es una ruta de RUTAS).
+# «Colegio» queda listo para ir agregando grados y áreas.
+CATALOGO = [
+    {'id': 'concursos', 'nombre': 'Concursos', 'icono': 'fa-award', 'cursos': [
+        {'id': 'docente', 'nombre': 'Concurso docente', 'icono': 'fa-chalkboard-user',
+         'descripcion': 'Docentes y directivos docentes (CNSC)', 'modulos': ['matematicas', 'coordinador', 'rector']},
+    ]},
+    {'id': 'colegio', 'nombre': 'Colegio', 'icono': 'fa-school', 'cursos': [],
+     'pronto': 'Muy pronto: cursos por grado y por área (matemáticas, lenguaje, ciencias…).'},
+]
 COMPONENTES = {
     'basicas': 'Competencias básicas: razonamiento cuantitativo',
     'lectura': 'Competencias básicas: lectura crítica',
@@ -99,12 +112,48 @@ class Guia(models.Model):
     titulo = models.CharField(max_length=160)
     resumen = models.CharField(max_length=300, blank=True)
     contenido = models.TextField(help_text='Texto con ## títulos, - listas y **negrita**.')
+    video = models.URLField(blank=True, help_text='Enlace de YouTube, de Google Drive (compartido con el enlace) o de un archivo .mp4.')
+    video_preguntas = models.TextField(blank=True, help_text='Una por línea: 1:30 | pregunta | A | B | C | D | correcta | explicación')
     orden = models.PositiveSmallIntegerField(default=50)
     activa = models.BooleanField(default=True)
     actualizada = models.DateTimeField(auto_now=True)
 
     class Meta:
         ordering = ['seccion', 'orden', 'titulo']
+
+    def preguntas_video(self):
+        """Las pausas del video: [{t: segundos, e, o: [A..D], k: índice correcto, ex}] ordenadas por tiempo."""
+        salida = []
+        for linea in (self.video_preguntas or '').splitlines():
+            partes = [x.strip() for x in linea.split('|')]
+            if len(partes) < 7:
+                continue
+            try:
+                trozos = [int(x) for x in partes[0].split(':')]
+            except ValueError:
+                continue
+            seg = 0
+            for x in trozos:
+                seg = seg * 60 + x
+            k = partes[6].upper()[:1]
+            if k not in 'ABCD' or not partes[1] or not all(partes[2:6]):
+                continue
+            salida.append({'t': seg, 'e': partes[1][:600], 'o': [x[:300] for x in partes[2:6]], 'k': 'ABCD'.index(k),
+                           'ex': (partes[7] if len(partes) > 7 else '')[:800]})
+        return sorted(salida, key=lambda x: x['t'])[:40]
+
+    def video_youtube(self):
+        import re
+        m = re.search(r'(?:youtube\.com/(?:watch\?v=|embed/|shorts/)|youtu\.be/)([\w-]{11})', self.video or '')
+        return m.group(1) if m else ''
+
+    def video_drive(self):
+        """Id de un archivo de Google Drive (compartido con «cualquier persona con el enlace»), o ''."""
+        import re
+        if 'drive.google.com' not in (self.video or ''):
+            return ''
+        m = re.search(r'/file/d/([\w-]{10,})|[?&]id=([\w-]{10,})', self.video)
+        return (m.group(1) or m.group(2)) if m else ''
 
     def __str__(self):
         return self.titulo

@@ -290,6 +290,11 @@ q('c05', [C], CV, 'Prevención', '¿Qué acción corresponde a la promoción y p
    'Instalar más cámaras', 'Reunir a los estudiantes solo cuando hay problemas'], 1,
   'La prevención actúa antes del conflicto: fortalecer habilidades socioemocionales y formas pacíficas de resolver diferencias.', 1)
 
+# Lo de directivos (gestión, convivencia) y las competencias básicas sirven también para el rector.
+for p in P:
+    if 'coordinador' in p['rutas'] and 'rector' not in p['rutas']:
+        p['rutas'] = p['rutas'] + ['rector']
+
 if __name__ == '__main__':
     claves = [p['clave'] for p in P]
     assert len(claves) == len(set(claves))

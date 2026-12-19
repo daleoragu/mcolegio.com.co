@@ -15,7 +15,7 @@ from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from . import banco as banco_mod
-from .models import (CATEGORIAS_DOC, COMPONENTES, EXT_DOC, MAX_DOC, RUTAS, SECCIONES_GUIA, Documento, Guia,
+from .models import (CATALOGO, CATEGORIAS_DOC, COMPONENTES, EXT_DOC, MAX_DOC, RUTAS, SECCIONES_GUIA, Documento, Guia,
                      Pregunta, ProgresoConcurso)
 from .texto import a_html
 
@@ -63,6 +63,19 @@ def limpiar(d):
     for f, n in sorted((d.get('dias') or {}).items())[-400:]:
         if isinstance(f, str) and _FECHA.match(f):
             salida['dias'][f] = _entero(n, 0, 5000)
+    # Dominio por tema (como Khan Academy): últimos resultados de los retos del tema, en porcentaje.
+    salida['t'] = {}
+    for k, v in list((d.get('t') or {}).items())[:600]:
+        if not isinstance(k, str) or '|' not in k or len(k) > 120 or not isinstance(v, dict):
+            continue
+        h = [_entero(x, 0, 100) for x in (v.get('h') or [])[-6:] if isinstance(x, (int, float))]
+        f = v.get('f') if isinstance(v.get('f'), str) and _FECHA.match(v.get('f')) else ''
+        salida['t'][k] = {'h': h, 'f': f}
+    # Tiempo de estudio por día (segundos), meta diaria (minutos) y videos terminados.
+    salida['seg'] = {f: _entero(n, 0, 86400) for f, n in sorted((d.get('seg') or {}).items())[-400:]
+                     if isinstance(f, str) and _FECHA.match(f)}
+    salida['meta'] = _entero(d.get('meta') or 20, 5, 240)
+    salida['v'] = {str(k): 1 for k in list((d.get('v') or {}).keys())[:2000] if str(k).isdigit()}
     return salida
 
 
@@ -71,16 +84,26 @@ def inicio(request):
     if not puede_entrar(request.user):
         raise Http404
     progreso = ProgresoConcurso.objects.filter(usuario=request.user).first()
-    cuenta = {r: Pregunta.objects.filter(activa=True, rutas__contains=r).count() for r in RUTAS}
-    rutas = [{'id': k, 'nombre': v['nombre'], 'icono': v['icono'], 'n': cuenta[k],
-              'componentes': [{'id': c, 'nombre': COMPONENTES[c]} for c in v['componentes']]} for k, v in RUTAS.items()]
-    # Mapa «componente|tema» -> enlace a la guía, para ofrecer la explicación desde cada pregunta.
-    guias = {f'{g.seccion}|{g.tema}': reverse('concurso:guia', args=[g.pk])
-             for g in Guia.objects.filter(activa=True).exclude(tema='')}
+    activas = Pregunta.objects.filter(activa=True)
+    # Temas de cada componente por ruta (para la barra de dominio y las unidades), en orden alfabético.
+    pares = {}
+    for rutas_txt, comp, tema in activas.values_list('rutas', 'componente', 'tema'):
+        for r in rutas_txt.split():
+            if r in RUTAS and tema:
+                pares.setdefault(r, {}).setdefault(comp, set()).add(tema)
+    rutas = []
+    for k, v in RUTAS.items():
+        comps = [{'id': c, 'nombre': COMPONENTES[c], 'temas': sorted(pares.get(k, {}).get(c, []))} for c in v['componentes']]
+        rutas.append({'id': k, 'nombre': v['nombre'], 'icono': v['icono'], 'componentes': comps,
+                      'n': sum(1 for p in activas.values_list('rutas', flat=True) if k in p.split())})
+    # Mapa «componente|tema» -> guía (enlace y si tiene video), para Guía · Video · Reto de cada tema.
+    guias = {}
+    for g in Guia.objects.filter(activa=True).exclude(tema=''):
+        guias[f'{g.seccion}|{g.tema}'] = {'u': reverse('concurso:guia', args=[g.pk]), 'v': bool(g.video), 'id': g.pk}
     return render(request, 'concurso/inicio.html', {
         'base': _base(request), 'rutas': rutas, 'progreso': limpiar(progreso.datos if progreso else {}),
         'hoy': datetime.date.today().isoformat(), 'es_admin': request.user.is_superuser, 'guias': guias,
-        'pestana': 'practicar',
+        'catalogo': CATALOGO, 'pestana': 'practicar',
     })
 
 
@@ -104,9 +127,39 @@ def guardar(request):
     except ValueError:
         return JsonResponse({'ok': False, 'error': 'Los datos no llegaron bien.'}, status=400)
     progreso, _ = ProgresoConcurso.objects.get_or_create(usuario=request.user)
-    progreso.datos = limpiar(datos)
+    nuevos = limpiar(datos)
+    # El tiempo de estudio y los videos vistos los lleva solo el servidor (vista «tiempo»), para que una pestaña
+    # vieja no borre lo que sumó otra.
+    viejos = limpiar(progreso.datos)
+    nuevos['seg'], nuevos['v'] = viejos['seg'], viejos['v']
+    progreso.datos = nuevos
     progreso.save()
     return JsonResponse({'ok': True})
+
+
+@require_POST
+@login_required
+def tiempo(request):
+    """Suma segundos de estudio de hoy (máximo 120 por llamada) y marca videos terminados."""
+    if not puede_entrar(request.user):
+        raise Http404
+    try:
+        datos = json.loads(request.body or b'{}')
+    except ValueError:
+        return JsonResponse({'ok': False}, status=400)
+    progreso, _ = ProgresoConcurso.objects.get_or_create(usuario=request.user)
+    d = limpiar(progreso.datos)
+    hoy = datetime.date.today().isoformat()
+    seg = _entero(datos.get('seg'), 0, 120) if isinstance(datos, dict) else 0
+    if seg:
+        d['seg'][hoy] = min(86400, d['seg'].get(hoy, 0) + seg)
+        d['dias'].setdefault(hoy, 0)
+    video = str(datos.get('video', '')) if isinstance(datos, dict) else ''
+    if video.isdigit() and Guia.objects.filter(pk=int(video), activa=True).exists():
+        d['v'][video] = 1
+    progreso.datos = d
+    progreso.save()
+    return JsonResponse({'ok': True, 'hoy': d['seg'].get(hoy, 0), 'meta': d['meta']})
 
 
 # --- Banco de preguntas (solo el administrador de la plataforma) -------------------------------------------------
@@ -241,6 +294,9 @@ def guia(request, pk):
         'base': _base(request), 'g': g, 'html': a_html(g.contenido), 'seccion': SECCIONES_GUIA.get(g.seccion, ''),
         'anterior': hermanas[i - 1] if i > 0 else None, 'siguiente': hermanas[i + 1] if i + 1 < len(hermanas) else None,
         'n_preg': n_preg, 'ruta': ruta, 'es_admin': request.user.is_superuser, 'pestana': 'guias',
+        'video_cfg': {'id': g.pk, 'yt': g.video_youtube(), 'drive': g.video_drive(),
+                      'src': '' if (g.video_youtube() or g.video_drive()) else g.video,
+                      'preguntas': g.preguntas_video()} if g.video else None,
     })
 
 
@@ -258,6 +314,9 @@ def guia_editar(request, pk=None):
         g.resumen = request.POST.get('resumen', '').strip()[:300]
         g.tema = request.POST.get('tema', '').strip()[:80]
         g.contenido = request.POST.get('contenido', '').strip()
+        video = request.POST.get('video', '').strip()[:200]
+        g.video = video if video.startswith('https://') else ''
+        g.video_preguntas = request.POST.get('video_preguntas', '').strip()[:20000]
         sec = request.POST.get('seccion')
         g.seccion = sec if sec in SECCIONES_GUIA else g.seccion
         g.rutas = ' '.join(r for r in request.POST.getlist('rutas') if r in RUTAS)

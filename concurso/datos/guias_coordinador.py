@@ -1,10 +1,10 @@
 """Guías de gestión escolar y convivencia (directivo docente: coordinador)."""
 
-R = ['coordinador']
+R = ['coordinador', 'rector']
 
 GUIAS = [
     {
-        'clave': 'coo00', 'seccion': 'general', 'rutas': R,
+        'clave': 'coo00', 'seccion': 'general', 'rutas': ['coordinador'],
         'titulo': 'El rol del coordinador',
         'resumen': 'Qué hace un coordinador y desde qué mirada se responden las preguntas de directivos.',
         'contenido': """
@@ -26,6 +26,34 @@ En las preguntas de situación para directivos, la respuesta correcta suele ser 
 - **se basa en datos y hace seguimiento**.
 
 > Desconfíe de las opciones que proponen sancionar de inmediato, ignorar el problema o pasárselo a otro sin acompañar.
+""",
+    },
+    {
+        'clave': 'rec00', 'seccion': 'general', 'rutas': ['rector'],
+        'titulo': 'El rol del rector',
+        'resumen': 'Funciones del rector y la mirada con la que se responden las preguntas de directivos.',
+        'contenido': """
+El rector es el **directivo docente** que dirige la institución. Es su **representante legal** ante las autoridades y la comunidad y quien ejecuta las decisiones del gobierno escolar.
+
+## Funciones que más se preguntan
+La **Ley 715 de 2001** (artículo 10) y la Ley 115 de 1994 le asignan, entre otras:
+- Dirigir la preparación del **PEI** con la comunidad educativa y velar por su cumplimiento.
+- Presidir el **consejo directivo** y el **consejo académico**, y coordinar los distintos órganos del gobierno escolar.
+- Formular **planes anuales de acción y de mejoramiento** de calidad y dirigir su ejecución.
+- Dirigir el trabajo de los equipos docentes, **evaluar anualmente su desempeño** y distribuir asignaciones académicas.
+- Administrar el personal y los recursos, incluido el **Fondo de Servicios Educativos**, del que es ordenador del gasto.
+- Imponer las sanciones disciplinarias que le correspondan según la ley.
+- **Rendir cuentas** a la comunidad educativa.
+- Presidir el **comité escolar de convivencia** (Ley 1620 de 2013).
+
+## La mirada con la que se responde
+- Decisiones **participativas**, a través del gobierno escolar y no de forma unilateral.
+- **Planeación estratégica**: diagnóstico, metas, plan de mejoramiento y seguimiento.
+- **Uso transparente de los recursos** y rendición de cuentas.
+- **Liderazgo pedagógico**: el aprendizaje de los estudiantes en el centro.
+- Respeto de los **derechos** y del **debido proceso**.
+
+> Las guías de gestión escolar y convivencia sirven igual para coordinador y rector; lo que cambia es el alcance de las decisiones.
 """,
     },
     {

@@ -611,7 +611,8 @@
   "clave": "b01",
   "rutas": [
    "matematicas",
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "basicas",
   "tema": "Porcentajes",
@@ -631,7 +632,8 @@
   "clave": "b02",
   "rutas": [
    "matematicas",
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "basicas",
   "tema": "Promedios",
@@ -651,7 +653,8 @@
   "clave": "b03",
   "rutas": [
    "matematicas",
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "basicas",
   "tema": "Razones",
@@ -671,7 +674,8 @@
   "clave": "b04",
   "rutas": [
    "matematicas",
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "basicas",
   "tema": "Problemas",
@@ -691,7 +695,8 @@
   "clave": "b05",
   "rutas": [
    "matematicas",
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "basicas",
   "tema": "Lógica",
@@ -711,7 +716,8 @@
   "clave": "b06",
   "rutas": [
    "matematicas",
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "basicas",
   "tema": "Proporcionalidad",
@@ -731,7 +737,8 @@
   "clave": "b07",
   "rutas": [
    "matematicas",
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "basicas",
   "tema": "Porcentajes",
@@ -751,7 +758,8 @@
   "clave": "b08",
   "rutas": [
    "matematicas",
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "basicas",
   "tema": "Secuencias",
@@ -771,7 +779,8 @@
   "clave": "l01",
   "rutas": [
    "matematicas",
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "lectura",
   "tema": "Idea principal",
@@ -791,7 +800,8 @@
   "clave": "l02",
   "rutas": [
    "matematicas",
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "lectura",
   "tema": "Función de un enunciado",
@@ -811,7 +821,8 @@
   "clave": "l03",
   "rutas": [
    "matematicas",
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "lectura",
   "tema": "Tesis",
@@ -831,7 +842,8 @@
   "clave": "l04",
   "rutas": [
    "matematicas",
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "lectura",
   "tema": "Evaluar argumentos",
@@ -1040,7 +1052,8 @@
  {
   "clave": "g01",
   "rutas": [
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "gestion",
   "tema": "Gestión académica",
@@ -1059,7 +1072,8 @@
  {
   "clave": "g02",
   "rutas": [
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "gestion",
   "tema": "Mejoramiento institucional",
@@ -1078,7 +1092,8 @@
  {
   "clave": "g03",
   "rutas": [
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "gestion",
   "tema": "Talento humano",
@@ -1097,7 +1112,8 @@
  {
   "clave": "g04",
   "rutas": [
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "gestion",
   "tema": "Gestión académica",
@@ -1116,7 +1132,8 @@
  {
   "clave": "g05",
   "rutas": [
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "gestion",
   "tema": "Gestión comunitaria",
@@ -1135,7 +1152,8 @@
  {
   "clave": "g06",
   "rutas": [
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "gestion",
   "tema": "Permanencia",
@@ -1154,7 +1172,8 @@
  {
   "clave": "g07",
   "rutas": [
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "gestion",
   "tema": "Gobierno escolar",
@@ -1173,7 +1192,8 @@
  {
   "clave": "g08",
   "rutas": [
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "gestion",
   "tema": "Liderazgo pedagógico",
@@ -1192,7 +1212,8 @@
  {
   "clave": "c01",
   "rutas": [
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "convivencia",
   "tema": "Acoso escolar",
@@ -1211,7 +1232,8 @@
  {
   "clave": "c02",
   "rutas": [
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "convivencia",
   "tema": "Manual de convivencia",
@@ -1230,7 +1252,8 @@
  {
   "clave": "c03",
   "rutas": [
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "convivencia",
   "tema": "Enfoque restaurativo",
@@ -1249,7 +1272,8 @@
  {
   "clave": "c04",
   "rutas": [
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "convivencia",
   "tema": "Debido proceso",
@@ -1268,7 +1292,8 @@
  {
   "clave": "c05",
   "rutas": [
-   "coordinador"
+   "coordinador",
+   "rector"
   ],
   "componente": "convivencia",
   "tema": "Prevención",

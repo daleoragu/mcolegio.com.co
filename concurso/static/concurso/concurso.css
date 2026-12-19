@@ -93,3 +93,106 @@ a.cd-ruta{text-decoration:none;color:inherit}
 .cd-vacio>i{font-size:2rem;color:#94a3b8;margin-bottom:8px}
 @media (max-width:576px){.cd-lectura{padding:14px}.cd-doc-cuerpo{padding-left:14px}.cd-pestanas a{padding:8px 10px;font-size:.85rem}}
 .cd-cabeza>.flex-grow-1{flex:1 1 260px;min-width:0}
+
+/* Catálogo de cursos (grupos -> curso -> módulos) */
+.cd-grupos{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.cd-grupo{border:1px solid var(--bs-border-color);background:var(--bs-body-bg);border-radius:99px;padding:5px 14px;font-weight:600;font-size:.88rem;color:#475569;display:flex;align-items:center;gap:6px}
+.cd-grupo.activa{background:#1e3a8a;border-color:#1e3a8a;color:#fff}
+.cd-curso{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:10px 12px 2px;margin-bottom:14px}
+.cd-curso-cab{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.cd-curso-cab>i{font-size:1.3rem;color:#7c3aed;width:26px;text-align:center}
+.cd-curso-cab b{display:block;line-height:1.2}.cd-curso-cab small{color:#64748b;font-size:.78rem}
+.cd-curso .cd-rutas{margin-bottom:10px}
+.cd-ruta{position:relative}
+.cd-ruta-pct{margin-left:auto;font-weight:800;color:#1e3a8a;font-size:.95rem}
+.cd-grupo-cuerpo>.cd-vacio{margin-bottom:14px}
+
+/* Mi estudio de hoy: anillo de la meta, racha, semana y consejo */
+.cd-hoy{display:grid;grid-template-columns:auto 1fr auto;gap:10px 16px;align-items:center;background:var(--bs-body-bg);border:1px solid var(--bs-border-color);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.cd-anillo{position:relative;width:84px;height:84px}
+.cd-anillo svg{width:100%;height:100%;transform:rotate(-90deg)}
+.cd-anillo circle{fill:none;stroke-width:8}
+.cd-anillo .fondo{stroke:#e2e8f0}
+.cd-anillo .avance{stroke:#7c3aed;stroke-linecap:round;transition:stroke-dashoffset .6s}
+.cd-anillo.listo .avance{stroke:#16a34a}
+.cd-anillo-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.cd-anillo-txt b{font-size:1.4rem}.cd-anillo-txt small{font-size:.66rem;color:#64748b}
+.cd-hoy-datos{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px;font-size:.84rem}
+.cd-hoy-datos i{color:#f97316;margin-right:4px}.cd-hoy-datos span+span i{color:#7c3aed}
+.cd-semana{position:relative;display:flex;align-items:flex-end;gap:5px;height:78px;padding-bottom:16px}
+.cd-semana>div{position:relative;width:16px;height:100%;display:flex;align-items:flex-end}
+.cd-semana>div span{display:block;width:100%;background:#c4b5fd;border-radius:4px 4px 2px 2px}
+.cd-semana>div.meta span{background:#16a34a}
+.cd-semana>div.hoy span{outline:2px solid #7c3aed;outline-offset:1px}
+.cd-semana small{position:absolute;bottom:-16px;left:0;right:0;text-align:center;font-size:.62rem;color:#64748b}
+.cd-semana-meta{position:absolute;left:-2px;right:-2px;border-top:1px dashed #16a34a;pointer-events:none}
+.cd-consejo{grid-column:1/-1;display:flex;gap:8px;align-items:flex-start;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:7px 10px;font-size:.85rem}
+.cd-consejo>i{color:#ca8a04;margin-top:3px}.cd-consejo span{flex:1}
+@media (max-width:600px){.cd-hoy{grid-template-columns:auto 1fr}.cd-semana{grid-column:1/-1;justify-content:center}}
+
+/* Dominio: barra segmentada por tema y niveles */
+.cd-dominio{background:var(--bs-body-bg);border:1px solid var(--bs-border-color);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.cd-dom-pct{font-size:.9rem;color:#475569}.cd-dom-pct b{font-size:1.25rem;color:#1e3a8a}
+.cd-segmentos{display:flex;gap:2px;height:16px;border-radius:6px;overflow:hidden}
+.cd-segmentos span{flex:1;min-width:3px}
+.cd-segmentos.chico{height:6px;margin:6px 0 4px;border-radius:99px}
+.n0{--c:#e2e8f0}.n1{--c:#fdba74}.n2{--c:#93c5fd}.n3{--c:#3b82f6}.n4{--c:#7c3aed}
+.cd-segmentos span,.cd-punto{background:var(--c)}
+.cd-leyenda{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:#475569;margin-top:6px}
+.cd-punto{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.cd-nivel{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:1px 8px;font-size:.74rem;font-weight:700;background:var(--c);color:#0f172a;white-space:nowrap}
+.cd-nivel.n3,.cd-nivel.n4{color:#fff}
+.cd-nivel.chica{width:24px;height:24px;padding:0;justify-content:center;flex:none;font-size:.72rem}
+.cd-nivel.n0{color:#94a3b8}
+.cd-ya{margin-top:10px}
+.cd-ya-lista{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.cd-ya-lista button{display:flex;align-items:center;gap:6px;border:1px solid #e2e8f0;background:#fff;border-radius:99px;padding:3px 10px 3px 3px;font-size:.82rem}
+.cd-ya-lista button:hover{border-color:#7c3aed}
+.cd-ya-lista button>i{color:#f59e0b}
+
+/* Unidades con temas: Guía · Video · Reto */
+.cd-unidad{border:1px solid var(--bs-border-color);border-radius:12px;padding:10px 12px;background:var(--bs-body-bg)}
+.cd-unidad-cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cd-unidad-n{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#7c3aed;background:#f5f3ff;border-radius:6px;padding:2px 6px}
+.cd-tema-fila{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #f1f5f9}
+.cd-tema-nombre{flex:1;min-width:0;line-height:1.2}
+.cd-tema-nombre b{display:block;font-size:.88rem;font-weight:600}
+.cd-tema-nombre small{font-size:.72rem;color:#64748b}
+.cd-tema-acc{display:flex;gap:4px;flex:none}
+.cd-mini{display:inline-flex;align-items:center;gap:4px;border:1px solid #e2e8f0;background:#fff;border-radius:8px;padding:3px 8px;font-size:.75rem;color:#334155;text-decoration:none}
+.cd-mini:hover{border-color:#1e3a8a;color:#1e3a8a}
+.cd-mini.apagado{opacity:.45;cursor:default}
+.cd-mini.visto i{color:#16a34a}
+.cd-mini.reto{border-color:#fcd34d;background:#fffbeb;color:#92400e;font-weight:600}
+.cd-mini.reto:disabled{opacity:.45}
+@media (max-width:480px){.cd-mini span{display:none}.cd-mini{padding:5px 8px}}
+.cd-cambios{display:flex;flex-direction:column;gap:6px;max-width:520px;margin:10px auto 0;text-align:left}
+.cd-cambios>div{display:flex;align-items:center;gap:8px;background:#f8fafc;border-radius:10px;padding:6px 10px;font-size:.86rem}
+.cd-cambios>div>span:first-child{flex:1}
+.cd-cambios>div.sube{background:#f5f3ff;border:1px solid #ddd6fe}
+.cd-cambios>div.sube b{color:#7c3aed}
+.cd-cambios .fa-arrow-right{color:#94a3b8;font-size:.75rem}
+
+/* Guía: Guía · Video · Reto, y video con preguntas */
+.cd-trio{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.cd-trio>a,.cd-trio>span{display:flex;align-items:center;gap:6px;border:1px solid #e2e8f0;background:#fff;border-radius:99px;padding:5px 12px;font-size:.85rem;font-weight:600;color:#1e3a8a;text-decoration:none}
+.cd-trio>a:hover{border-color:#1e3a8a}
+.cd-trio>.apagado{color:#94a3b8;font-weight:500}
+.cd-video-caja{margin:0 auto 16px;max-width:860px}
+.cd-video-marco{position:relative;aspect-ratio:16/9;background:#0f172a;border-radius:12px;overflow:hidden}
+.cd-video-marco>#cd-video,.cd-video-marco iframe,.cd-video-marco video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cd-video-mp4{width:100%;border-radius:12px;background:#0f172a}
+.cd-video-capa{position:absolute;inset:0;background:rgba(15,23,42,.78);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}
+.cd-video-capa.abajo{position:static;background:none;padding:0;margin-top:10px}
+.cd-vq{background:#fff;border-radius:12px;padding:14px;max-width:640px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.cd-video-capa.abajo .cd-vq{max-width:none;box-shadow:none;border:1px solid #e2e8f0}
+.cd-vq .cd-ops{gap:6px}.cd-vq .cd-op{padding:7px 10px;font-size:.9rem}
+.cd-video-marcas{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:.78rem}
+.cd-video-marcas span{display:inline-flex;align-items:center;gap:4px;background:#f1f5f9;border-radius:99px;padding:1px 8px;color:#475569}
+.cd-video-marcas span.hecha{background:#dcfce7;color:#166534}
+@media (max-width:600px){.cd-video-capa:not(.abajo){padding:6px;align-items:flex-start}.cd-video-capa:not(.abajo) .cd-vq{padding:10px;font-size:.85rem}}
+.cd-comps:has(.cd-unidad){grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}
+.cd-tema-nombre b{overflow-wrap:anywhere}
+.cd-video-capa{justify-content:center;align-items:flex-start}
+.cd-video-capa .cd-vq{margin:auto}
+@media (min-width:700px){.cd-video-capa:not(.abajo) .cd-ops{display:grid;grid-template-columns:1fr 1fr}}
