@@ -98,8 +98,11 @@ def inicio(request):
                       'n': sum(1 for p in activas.values_list('rutas', flat=True) if k in p.split())})
     # Mapa «componente|tema» -> guía (enlace y si tiene video), para Guía · Video · Reto de cada tema.
     guias = {}
-    for g in Guia.objects.filter(activa=True).exclude(tema=''):
-        guias[f'{g.seccion}|{g.tema}'] = {'u': reverse('concurso:guia', args=[g.pk]), 'v': bool(g.video), 'id': g.pk}
+    # Un tema puede tener varias guías (la explicación y las fichas de repaso): va la que tenga video, si no la primera.
+    for g in Guia.objects.filter(activa=True).exclude(tema='').order_by('orden', 'pk'):
+        k = f'{g.seccion}|{g.tema}'
+        if k not in guias or (g.video and not guias[k]['v']):
+            guias[k] = {'u': reverse('concurso:guia', args=[g.pk]), 'v': bool(g.video), 'id': g.pk}
     return render(request, 'concurso/inicio.html', {
         'base': _base(request), 'rutas': rutas, 'progreso': limpiar(progreso.datos if progreso else {}),
         'hoy': datetime.date.today().isoformat(), 'es_admin': request.user.is_superuser, 'guias': guias,
@@ -286,14 +289,15 @@ def guia(request, pk):
     ruta = _ruta_pedida(request)
     if ruta not in g.lista_rutas():
         ruta = g.lista_rutas()[0]
-    hermanas = [x for x in Guia.objects.filter(activa=True, seccion=g.seccion).only('id', 'titulo', 'rutas')
+    hermanas = [x for x in Guia.objects.filter(activa=True, seccion=g.seccion).only('id', 'titulo', 'rutas', 'tema', 'resumen')
                 if ruta in x.lista_rutas()]
+    mismo_tema = [x for x in hermanas if g.tema and x.tema == g.tema and x.pk != g.pk]
     i = next((k for k, x in enumerate(hermanas) if x.pk == g.pk), 0)
     n_preg = Pregunta.objects.filter(activa=True, componente=g.seccion, tema=g.tema).count() if g.tema else 0
     return render(request, 'concurso/guia.html', {
         'base': _base(request), 'g': g, 'html': a_html(g.contenido), 'seccion': SECCIONES_GUIA.get(g.seccion, ''),
         'anterior': hermanas[i - 1] if i > 0 else None, 'siguiente': hermanas[i + 1] if i + 1 < len(hermanas) else None,
-        'n_preg': n_preg, 'ruta': ruta, 'es_admin': request.user.is_superuser, 'pestana': 'guias',
+        'n_preg': n_preg, 'ruta': ruta, 'mismo_tema': mismo_tema, 'es_admin': request.user.is_superuser, 'pestana': 'guias',
         'video_cfg': {'id': g.pk, 'yt': g.video_youtube(), 'drive': g.video_drive(),
                       'src': '' if (g.video_youtube() or g.video_drive()) else g.video,
                       'preguntas': g.preguntas_video()} if g.video else None,

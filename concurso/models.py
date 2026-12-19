@@ -5,11 +5,11 @@ from django.db import models
 # basta con sumarla aquí y cargar sus preguntas en el banco.
 RUTAS = {
     'matematicas': {'nombre': 'Docente de matemáticas', 'icono': 'fa-square-root-variable',
-                    'componentes': ['basicas', 'lectura', 'pedagogica', 'disciplinar']},
+                    'componentes': ['basicas', 'lectura', 'pedagogica', 'disciplinar', 'normativa', 'situacional']},
     'coordinador': {'nombre': 'Directivo docente: coordinador', 'icono': 'fa-user-tie',
-                    'componentes': ['basicas', 'lectura', 'gestion', 'convivencia']},
+                    'componentes': ['basicas', 'lectura', 'gestion', 'convivencia', 'normativa', 'situacional']},
     'rector': {'nombre': 'Directivo docente: rector', 'icono': 'fa-school',
-               'componentes': ['basicas', 'lectura', 'gestion', 'convivencia']},
+               'componentes': ['basicas', 'lectura', 'gestion', 'convivencia', 'normativa', 'situacional']},
 }
 
 # Catálogo de cursos, como en Khan Academy: grupos -> cursos -> módulos (cada módulo es una ruta de RUTAS).
@@ -29,6 +29,8 @@ COMPONENTES = {
     'disciplinar': 'Saberes de matemáticas',
     'gestion': 'Gestión escolar',
     'convivencia': 'Convivencia escolar',
+    'normativa': 'Normatividad educativa',
+    'situacional': 'Juicio situacional',
 }
 
 

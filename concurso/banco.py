@@ -12,12 +12,12 @@ COLUMNAS = ['Rutas', 'Componente', 'Tema', 'Contexto', 'Enunciado', 'A', 'B', 'C
 GUIAS_BASE = BASE.parent / 'guias_base.json'
 
 
-def cargar_guias(modelo=None, actualizar=False, solo=None):
+def cargar_guias(modelo=None, actualizar=False, solo=None, archivo=None):
     """Agrega las guías base que falten (por su clave). Con actualizar=True también reescribe las guías base que ya
     existen con el texto del archivo (se pierden los cambios hechos a mano en esas guías)."""
     if modelo is None:
         from .models import Guia as modelo
-    datos = json.loads(GUIAS_BASE.read_text(encoding='utf-8'))
+    datos = json.loads((archivo or GUIAS_BASE).read_text(encoding='utf-8'))
     existentes = {g.clave: g for g in modelo.objects.exclude(clave=None)}
     nuevas = 0
     for i, g in enumerate(datos):
@@ -35,6 +35,9 @@ def cargar_guias(modelo=None, actualizar=False, solo=None):
 
 
 DOCS_BASE = BASE.parent / 'documentos_base.json'
+# Preguntas y fichas de los planes de estudio diarios (matemáticas y coordinador), con su explicación por opción.
+ESTUDIO_PREGUNTAS = BASE.parent / 'preguntas_estudio.json'
+ESTUDIO_GUIAS = BASE.parent / 'guias_estudio.json'
 
 
 def cargar_documentos(modelo=None):
@@ -54,9 +57,9 @@ def cargar_documentos(modelo=None):
     return n
 
 
-def cargar_base(modelo=Pregunta):
+def cargar_base(modelo=Pregunta, archivo=None):
     """Agrega las preguntas base que falten (por su clave). No toca las que ya existen ni las editadas."""
-    datos = json.loads(BASE.read_text(encoding='utf-8'))
+    datos = json.loads((archivo or BASE).read_text(encoding='utf-8'))
     existentes = set(modelo.objects.exclude(clave=None).values_list('clave', flat=True))
     nuevas = []
     for p in datos:

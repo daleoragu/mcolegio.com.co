@@ -1,0 +1,977 @@
+[
+{
+"clave": "em-2026-10-26",
+"rutas": [
+"matematicas"
+],
+"seccion": "disciplinar",
+"tema": "Didáctica del pensamiento numérico",
+"titulo": "Pensamiento numérico",
+"resumen": "Fichas de repaso · Didáctica de la matemática",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Cuáles son los cinco pensamientos de los Lineamientos?** Numérico, espacial, métrico, aleatorio y variacional\n- **¿Qué tres aspectos del pensamiento numérico proponen los Lineamientos para el aula?** Comprensión de los números y la numeración; comprensión del concepto de las operaciones; cálculos y aplicaciones\n- **¿Sentido numérico y pensamiento numérico son lo mismo?** No. Los Lineamientos presentan el pensamiento numérico como un concepto más general que el sentido numérico\n- **¿Cómo agrupan los Estándares 2006 los grados?** 1.°–3.°, 4.°–5.°, 6.°–7.°, 8.°–9.° y 10.°–11.°\n- **¿Cuáles son los cinco procesos generales?** Resolver problemas, modelar, comunicar, razonar, y formular, comparar y ejercitar procedimientos\n- **¿Qué son los DBA?** Aprendizajes estructurantes por grado y área, coherentes con Lineamientos y Estándares (Matemáticas V.2, 2016)\n- **¿Qué revela el error 1/2 + 1/3 = 2/5?** Que el estudiante trata numerador y denominador como naturales independientes\n- **¿Qué revela decir que 0,25 > 0,3?** Que no comprende el valor posicional decimal\n- **¿Qué recurso ayuda a ordenar fracciones y decimales?** La recta numérica, junto con tiras de fracciones o regletas\n- **¿Para qué sirve pedir una estimación antes de calcular?** Para que el estudiante juzgue si su resultado es razonable y detecte sus propios errores",
+"orden": 100
+},
+{
+"clave": "em-2026-10-27",
+"rutas": [
+"matematicas"
+],
+"seccion": "disciplinar",
+"tema": "Proporcionalidad y porcentajes",
+"titulo": "Proporcionalidad, razones y porcentajes",
+"resumen": "Fichas de repaso · Conocimiento disciplinar",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué caracteriza a dos magnitudes directamente proporcionales?** El cociente y/x es constante (y = kx): si una se duplica, la otra también.\n- **¿Qué caracteriza a dos magnitudes inversamente proporcionales?** El producto x · y es constante: si una se duplica, la otra se reduce a la mitad.\n- **Propiedad fundamental de las proporciones** Si a/b = c/d, entonces a · d = b · c.\n- **¿Cómo es la gráfica de una proporcionalidad directa?** Una recta que pasa por el origen, con pendiente k.\n- **¿Por qué y = 500x + 4.000 no es proporcionalidad directa?** No pasa por el origen y el cociente y/x no es constante: es una función afín.\n- **Descuento del 20 % y luego aumento del 20 %** 0,8 × 1,2 = 0,96: el precio final queda 4 % por debajo del inicial.\n- **Precio con IVA del 19 % = 119.000. ¿Precio sin IVA?** 119.000 / 1,19 = 100.000.\n- **¿En qué consiste el error aditivo?** Conservar la diferencia en vez de la razón: \"si 4 cuestan 10.000, 6 cuestan 12.000\".\n- **Estrategia para pasar del razonamiento aditivo al multiplicativo** Tablas de razón y doble recta numérica, hallando primero el valor unitario.\n- **Estándar de 6.° a 7.° sobre proporcionalidad** \"Justifico el uso de representaciones y procedimientos en situaciones de proporcionalidad directa e inversa\".",
+"orden": 101
+},
+{
+"clave": "em-2026-10-28",
+"rutas": [
+"matematicas"
+],
+"seccion": "pedagogica",
+"tema": "Evaluación",
+"titulo": "Decreto 1290 de 2009 y el SIEE",
+"resumen": "Fichas de repaso · Evaluación",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué reglamenta el Decreto 1290 de 2009?** La evaluación del aprendizaje y la promoción de estudiantes en básica y media.\n- **¿Cuáles son los tres ámbitos de evaluación?** Internacional, nacional e institucional (art. 1).\n- **¿Cuántos propósitos tiene la evaluación institucional?** Cinco (art. 3); solo uno es determinar la promoción.\n- **¿Cuáles son los niveles de la escala nacional?** Superior, Alto, Básico y Bajo (art. 5).\n- **¿Qué significa Desempeño Básico?** Superar los desempeños necesarios en áreas obligatorias y fundamentales.\n- **¿Quién define los criterios de promoción?** Cada establecimiento, en su SIEE (art. 6).\n- **¿Qué se garantiza al estudiante no promovido?** El cupo para continuar su proceso formativo (art. 6).\n- **¿Cuándo se decide la promoción anticipada?** Durante el primer período: el consejo académico la recomienda al directivo, con consentimiento de los padres (art. 7).\n- **¿Qué órgano aprueba el SIEE?** El consejo directivo, con acta, y luego se incorpora al PEI (art. 8).\n- **¿Cuándo debe conocer el estudiante el SIEE?** Desde el inicio del año escolar (art. 12).",
+"orden": 102
+},
+{
+"clave": "em-2026-10-29",
+"rutas": [
+"matematicas"
+],
+"seccion": "normativa",
+"tema": "Inclusión (Decreto 1421)",
+"titulo": "Decreto 1421 de 2017, PIAR y DUA en la clase de matemáticas",
+"resumen": "Fichas de repaso · Normatividad y referentes",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué reglamenta el Decreto 1421 de 2017?** La atención educativa a la población con discapacidad en el marco de la educación inclusiva.\n- **¿Qué es el DUA?** Diseñar entornos y currículos que todos puedan usar en la mayor medida posible, sin adaptaciones especializadas.\n- **¿Qué son los ajustes razonables?** Acciones, apoyos o modificaciones para un estudiante concreto, tras una valoración pedagógica.\n- **¿Se necesita diagnóstico médico para hacer ajustes razonables?** No. El decreto dice que no dependen de un diagnóstico médico.\n- **¿Quién lidera el diseño del PIAR?** El o los docentes de aula con el docente de apoyo, la familia y el estudiante.\n- **¿Cuándo se elabora el PIAR?** En el primer trimestre del año escolar; hasta 30 días si el estudiante ingresa tarde.\n- **¿Cada cuánto se actualiza el PIAR?** Cada año.\n- **¿Qué documento formaliza los compromisos del PIAR?** El acta de acuerdo, firmada por familia, docentes y directivo.\n- **¿Quién elabora el informe anual de competencias?** El docente de aula en coordinación con el docente de apoyo.\n- **¿Cómo se hace el seguimiento evaluativo del PIAR?** Según el Sistema Institucional de Evaluación (SIEE) del establecimiento.",
+"orden": 103
+},
+{
+"clave": "em-2026-10-30",
+"rutas": [
+"matematicas"
+],
+"seccion": "lectura",
+"tema": "Lectura de textos educativos",
+"titulo": "Lectura crítica de textos pedagógicos y juicio situacional",
+"resumen": "Fichas de repaso · Lectura crítica",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Cuáles son las tres competencias de lectura crítica del ICFES?** Entender contenidos locales, comprender cómo se articulan las partes y reflexionar y evaluar el contenido.\n- **¿Qué es la tesis de un texto?** La idea principal que el autor defiende y que los argumentos sostienen.\n- **¿Qué es un supuesto implícito?** Una idea no escrita que debe ser cierta para que el argumento funcione.\n- **Ejemplos de textos discontinuos** Tablas, gráficos, infografías y cómics.\n- **¿Por qué una subida del promedio no prueba que una estrategia funcionó?** Porque correlación no es causalidad: faltan grupo de comparación y control de otras variables.\n- **Aprobación pasa de 40 % a 50 %: ¿cuánto aumentó?** 10 puntos porcentuales, que equivalen a un aumento relativo del 25 %.\n- **Trampas comunes en opciones de lectura crítica** Generalizar de más, confundir causa y correlación, traer información externa o no responder la pregunta.\n- **Primer criterio en un caso de juicio situacional** Proteger los derechos y el interés superior del estudiante (Ley 1098 de 2006).\n- **¿Qué ley crea el Sistema Nacional de Convivencia Escolar?** La Ley 1620 de 2013, reglamentada por el Decreto 1965 de 2013.\n- **¿Qué es una situación tipo III?** Agresión escolar que constituye presunto delito; se activa la ruta y se informa a las autoridades competentes.",
+"orden": 104
+},
+{
+"clave": "em-2026-11-02",
+"rutas": [
+"matematicas"
+],
+"seccion": "disciplinar",
+"tema": "Didáctica del pensamiento espacial",
+"titulo": "Didáctica del pensamiento espacial y sistemas geométricos",
+"resumen": "Fichas de repaso · Didáctica de la matemática",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Cómo definen los Lineamientos (1998) el pensamiento espacial?** Conjunto de procesos cognitivos con los que se construyen y manipulan representaciones mentales de los objetos del espacio, sus relaciones y transformaciones.\n- **¿Qué es la geometría activa?** La alternativa que proponen los Estándares para refinar el pensamiento espacial: hacer, moverse, dibujar, construir.\n- **¿Cuáles son los tres aspectos de un sistema geométrico?** Elementos, operaciones o transformaciones, y relaciones.\n- **¿Cuáles son los cinco niveles de Van Hiele?** Visualización, análisis, deducción informal (clasificación), deducción formal y rigor.\n- **¿Cuáles son las cinco fases de aprendizaje de Van Hiele?** Información, orientación dirigida, explicitación, orientación libre e integración.\n- **Un estudiante dice que un cuadrado girado 45° \"ya es un rombo y no un cuadrado\". ¿Qué error es?** Figura prototipo: asocia la figura a una posición fija (nivel 1 de Van Hiele).\n- **¿Qué nivel de Van Hiele muestra quien acepta que todo cuadrado es rectángulo?** Nivel 3, deducción informal: relaciona propiedades y acepta inclusiones de clases.\n- **¿Para qué sirve arrastrar vértices en GeoGebra?** Para distinguir las propiedades de la clase (se conservan) de las del dibujo particular (cambian).\n- **¿Cuánto suman los ángulos interiores de un hexágono?** (6 - 2) x 180° = 720°.\n- **¿Qué dice la relación de Euler para poliedros convexos?** Caras + vértices - aristas = 2. En el cubo: 6 + 8 - 12 = 2.",
+"orden": 105
+},
+{
+"clave": "em-2026-11-03",
+"rutas": [
+"matematicas"
+],
+"seccion": "disciplinar",
+"tema": "Geometría",
+"titulo": "Semejanza, teorema de Tales y teorema de Pitágoras",
+"resumen": "Fichas de repaso · Conocimiento disciplinar",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué dos condiciones definen la semejanza de triángulos?** Ángulos correspondientes iguales y lados correspondientes proporcionales.\n- **¿Cuáles son los tres criterios de semejanza?** AA, LAL (dos lados proporcionales y el ángulo comprendido igual) y LLL.\n- **Si la razón de semejanza es k, ¿en cuánto se multiplica el área?** Por k al cuadrado. El volumen, por k al cubo.\n- **¿Qué afirma el teorema de Tales?** Paralelas que cortan dos transversales determinan segmentos proporcionales en ellas.\n- **¿Qué es la hipotenusa?** El lado opuesto al ángulo recto; siempre es el lado mayor.\n- **¿Cómo se halla un cateto con Pitágoras?** b = raíz de (c al cuadrado - a al cuadrado): se resta, no se suma.\n- **¿Lados 6, 8 y 11 forman qué triángulo?** Obtusángulo: 36 + 64 = 100, menor que 121.\n- **Altura sobre la hipotenusa con proyecciones 4 y 9, ¿cuánto mide?** 6, porque h al cuadrado = 4 x 9 = 36.\n- **¿Qué DBA de grado 8.º recoge estos teoremas?** El DBA 7: argumenta propiedades de figuras a partir de teoremas y las aplica en situaciones reales.\n- **¿Error típico al plantear una proporción de Tales?** Emparejar segmentos no correspondientes o invertir antecedente y consecuente.",
+"orden": 106
+},
+{
+"clave": "em-2026-11-04",
+"rutas": [
+"matematicas"
+],
+"seccion": "pedagogica",
+"tema": "Evaluación",
+"titulo": "Evaluación formativa y retroalimentación en matemáticas",
+"resumen": "Fichas de repaso · Evaluación",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué es la evaluación formativa?** La que recoge evidencias durante el proceso y las usa para reorientar la enseñanza y el aprendizaje antes del resultado final.\n- **¿Cuántos propósitos fija el artículo 3 del Decreto 1290?** Cinco; solo uno es determinar la promoción.\n- **¿Qué numeral del artículo 4 del Decreto 1290 trata la autoevaluación?** El numeral 5: procesos de autoevaluación de los estudiantes.\n- **¿Qué exige el numeral 4 del artículo 4 del Decreto 1290?** Acciones de seguimiento para mejorar los desempeños durante el año escolar.\n- **¿Cuándo debe el estudiante conocer criterios e instrumentos de evaluación?** Desde el inicio del año escolar (artículo 12, numeral 2).\n- **Según el Documento 11 del MEN, la evaluación de aula nunca debe ser...** Sancionatoria.\n- **¿Qué es triangular la información?** Contrastar evidencias de diferentes técnicas e instrumentos antes de emitir un juicio.\n- **¿Qué es una pregunta bisagra?** Pregunta diagnóstica cuyos distractores reflejan errores típicos; sirve para decidir si avanzar o reorientar.\n- **Rasgos de una retroalimentación efectiva** Específica, oportuna, centrada en la tarea y con un siguiente paso claro.\n- **Error típico en 2/3 + 1/4** Sumar numeradores y denominadores (3/7); el resultado correcto es 11/12.",
+"orden": 107
+},
+{
+"clave": "em-2026-11-06",
+"rutas": [
+"matematicas"
+],
+"seccion": "disciplinar",
+"tema": "Didáctica del pensamiento espacial",
+"titulo": "Lectura crítica sobre Van Hiele y juicio situacional con padres de familia",
+"resumen": "Fichas de repaso · Didáctica de la matemática",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué describe el modelo de Van Hiele?** Niveles de razonamiento geométrico y fases de instrucción para avanzar entre ellos.\n- **¿Cuáles son los niveles de Van Hiele?** Visualización, análisis, deducción informal (ordenamiento), deducción formal y rigor.\n- **¿El paso de nivel de Van Hiele depende de la edad?** No. Depende de la enseñanza y la experiencia; los niveles son secuenciales.\n- **\"Un cuadrado no es rectángulo porque se ve distinto\": ¿qué nivel muestra?** Visualización: reconoce figuras por su aspecto, no por sus propiedades.\n- **¿Cuáles son las fases de instrucción de Van Hiele?** Información, orientación dirigida, explicitación, orientación libre e integración.\n- **En lectura crítica, ¿qué es un supuesto?** Una idea que el autor da por cierta sin decirla y de la que depende su conclusión.\n- **¿Qué artículo del Decreto 1290 fija los derechos de los padres?** Art. 14: conocer el SIEE, acompañar la evaluación, recibir informes y respuestas oportunas.\n- **¿Qué artículo del Decreto 1290 fija los deberes de los padres?** Art. 15: participar en el gobierno escolar, hacer seguimiento y analizar los informes.\n- **¿Dónde se define la periodicidad de los informes?** En el SIEE de cada institución (Decreto 1290, art. 4, numeral 8).\n- **Una nota pasa de 2,5 a 3,5: ¿cambio relativo y absoluto?** Relativo: 40 %. Absoluto: 1,0 punto en la escala.",
+"orden": 108
+},
+{
+"clave": "em-2026-11-09",
+"rutas": [
+"matematicas"
+],
+"seccion": "disciplinar",
+"tema": "Didáctica del pensamiento métrico",
+"titulo": "Didáctica del pensamiento métrico y sistemas de medidas",
+"resumen": "Fichas de repaso · Didáctica de la matemática",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué es medir?** Comparar una magnitud con otra de su misma clase tomada como unidad y asignar un número.\n- **¿Qué debe tener toda medida?** Un número y una unidad.\n- **¿Cuántos aspectos del pensamiento métrico destacan los Lineamientos de 1998?** Ocho, desde la construcción de cada magnitud hasta el trasfondo social de la medición.\n- **¿Qué es conservar una magnitud?** Entender que no cambia al cambiar la forma o posición del objeto, por ejemplo el área al recortar y reacomodar.\n- **¿Qué significa 'capturar lo continuo con lo discreto'?** Usar unidades contables para cuantificar una magnitud continua, como cubrir una superficie con baldosas.\n- **¿Cuál es el primer paso de la secuencia didáctica de la medida?** La comparación directa entre objetos, sin unidades.\n- **¿Para qué sirven las unidades antropométricas en clase?** Para generar la necesidad de una unidad común y estandarizada.\n- **¿Cuántos cm² tiene 1 m²?** 10 000 cm², porque la razón lineal 100 se eleva al cuadrado.\n- **¿A cuántos cm³ equivale 1 litro?** 1 000 cm³, que es 1 dm³.\n- **¿Qué actividad ataca la confusión entre perímetro y área?** Construir rectángulos de igual perímetro y comparar sus áreas.",
+"orden": 109
+},
+{
+"clave": "em-2026-11-10",
+"rutas": [
+"matematicas"
+],
+"seccion": "disciplinar",
+"tema": "Medición: área y volumen",
+"titulo": "Perímetro, área y volumen: fórmulas, unidades y conversiones",
+"resumen": "Fichas de repaso · Conocimiento disciplinar",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿En qué unidades se expresa el área?** En unidades cuadradas (cm², m², km²).\n- **¿Cuántos cm² tiene 1 m²?** 10 000 cm² (100 × 100).\n- **¿Cuántos cm³ tiene 1 m³?** 1 000 000 cm³ (100 × 100 × 100).\n- **¿A qué capacidad equivale 1 dm³?** A 1 litro.\n- **Si las longitudes se multiplican por k, ¿qué pasa con el área y el volumen?** El área se multiplica por k² y el volumen por k³.\n- **¿Qué relación hay entre el volumen de un cono y el de un cilindro de igual base y altura?** El cono tiene 1/3 del volumen del cilindro.\n- **¿Dos figuras con igual perímetro tienen igual área?** No: 1 × 9 y 5 × 5 tienen perímetro 20 y áreas 9 y 25.\n- **¿Qué es la conservación del área?** Entender que el área no cambia al cortar y reacomodar una figura sin superponer ni dejar huecos.\n- **¿Qué piden los Estándares 2006 en 8.° y 9.° sobre área y volumen?** Generalizar procedimientos de cálculo para el área de regiones planas y el volumen de sólidos.\n- **¿Qué secuencia didáctica se recomienda antes de la fórmula?** Comparar, medir con unidades no convencionales, luego estandarizadas, y al final formalizar.",
+"orden": 110
+},
+{
+"clave": "em-2026-11-11",
+"rutas": [
+"matematicas"
+],
+"seccion": "pedagogica",
+"tema": "Resultados",
+"titulo": "Lectura de resultados Saber de matemáticas y su uso pedagógico",
+"resumen": "Fichas de repaso · Evaluación",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué tres competencias evalúa Saber 3.°, 5.°, 7.° y 9.° en matemáticas?** Planteamiento y resolución de problemas; comunicación, representación y modelación; razonamiento y argumentación.\n- **¿Qué tres componentes evalúa Saber 3.° a 9.°?** Numérico-variacional, espacial-métrico y aleatorio.\n- **¿Qué tres competencias evalúa Saber 11.° en matemáticas?** Interpretación y representación, formulación y ejecución, y argumentación.\n- **¿Cómo se clasifican los contenidos en Saber 11.°?** Genéricos y no genéricos, en estadística, geometría, y álgebra y cálculo.\n- **¿Cuáles son los niveles de desempeño en 3.°, 5.° y 9.°?** Insuficiente, mínimo, satisfactorio y avanzado.\n- **¿Qué nivel esperan los Estándares para todos los estudiantes?** Al menos satisfactorio.\n- **Rangos de los niveles de Saber 11.° matemáticas** 1: 0-35; 2: 36-50; 3: 51-70; 4: 71-100.\n- **¿Qué significa que los niveles sean inclusivos?** Quien está en un nivel también hace lo de los niveles anteriores.\n- **¿Por qué no basta el promedio?** Oculta la distribución: puede haber muchos estudiantes en el nivel más bajo.\n- **¿Dónde se usan los resultados en el colegio?** En el análisis del área y el consejo académico, para ajustar el plan de área, el plan de mejoramiento y el SIEE.",
+"orden": 111
+},
+{
+"clave": "em-2026-11-12",
+"rutas": [
+"matematicas"
+],
+"seccion": "normativa",
+"tema": "Constitución y Ley 115",
+"titulo": "Constitución (arts. 67 y 68) y Ley 115 de 1994",
+"resumen": "Fichas de repaso · Normatividad y referentes",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Cómo define el art. 67 de la Constitución a la educación?** Un derecho de la persona y un servicio público con función social.\n- **¿Quiénes son responsables de la educación según el art. 67?** El Estado, la sociedad y la familia.\n- **¿Entre qué edades es obligatoria la educación?** Entre los 5 y los 15 años.\n- **¿Qué comprende como mínimo la educación obligatoria?** Un año de preescolar y nueve de educación básica.\n- **¿Qué precisó la Sentencia C-376 de 2010?** Que los cobros académicos del art. 183 de la Ley 115 no aplican en básica primaria, que es gratuita.\n- **¿Qué idoneidad exige el art. 68 a quien enseña?** Reconocida idoneidad ética y pedagógica.\n- **¿Qué dice el art. 68 sobre personas con limitaciones o capacidades excepcionales?** Su educación es obligación especial del Estado.\n- **¿Qué numeral del art. 23 de la Ley 115 es Matemáticas y cuánto pesan las áreas obligatorias?** El numeral 8; las áreas obligatorias son mínimo el 80 % del plan de estudios.\n- **¿Quién diseña los lineamientos curriculares y quién el plan de estudios?** El MEN los lineamientos (art. 78); cada colegio su plan de estudios según el PEI (arts. 78 y 79).\n- **¿Qué permite la autonomía escolar del art. 77?** Organizar las áreas, introducir optativas, adaptarlas a la región y adoptar métodos, dentro de la ley y el PEI.",
+"orden": 112
+},
+{
+"clave": "em-2026-11-13",
+"rutas": [
+"matematicas"
+],
+"seccion": "lectura",
+"tema": "Lectura de textos educativos",
+"titulo": "Lectura crítica sobre la enseñanza de la medida y juicio situacional ante conflictos en el aula",
+"resumen": "Fichas de repaso · Lectura crítica",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué es la tesis de un texto?** La idea principal que el autor defiende.\n- **¿Qué es un supuesto oculto?** Una idea que el texto da por cierta sin decirla ni probarla.\n- **¿Qué es un salto argumentativo?** Pasar de una premisa a una conclusión que no se sigue de ella.\n- **¿Cómo reconocer una opción trampa en lectura crítica?** Agrega información que el texto no dice o solo repite la tesis.\n- **Aspectos del pensamiento métrico en los Lineamientos (1998)** Magnitud, conservación, estimación, rango, unidades y patrones, unidad vs. patrón, asignación numérica, contexto social.\n- **¿Cuándo debe llegar la fórmula del área?** Después de construir la magnitud y medir con unidades.\n- **¿Qué es una situación Tipo I?** Conflicto manejado inadecuadamente o esporádico, sin daño al cuerpo o a la salud (Decreto 1965, art. 40).\n- **Primer paso del protocolo Tipo I** Reunir de inmediato a las partes y mediar de forma pedagógica (art. 42).\n- **¿Qué vuelve Tipo II una agresión?** Que sea repetida o sistemática, o cause daño al cuerpo o a la salud sin incapacidad.\n- **Responsabilidad del docente según Ley 1620, art. 19** Identificar, reportar y hacer seguimiento a casos de acoso y violencia escolar.",
+"orden": 113
+},
+{
+"clave": "em-2026-11-16",
+"rutas": [
+"matematicas"
+],
+"seccion": "disciplinar",
+"tema": "Didáctica del pensamiento aleatorio",
+"titulo": "Didáctica del pensamiento aleatorio y sistemas de datos",
+"resumen": "Fichas de repaso · Didáctica de la matemática",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Cómo llaman los Estándares (2006) a este eje?** Pensamiento aleatorio y sistemas de datos.\n- **¿Qué tipo de situaciones enfatiza?** Las no deterministas: las regidas por el azar y la incertidumbre.\n- **¿Cuáles son las fases del ciclo de investigación estadística?** Pregunta, recolección, organización y representación, análisis, conclusión.\n- **¿Qué es \"leer más allá de los datos\" (Curcio)?** Predecir o inferir lo que el gráfico no muestra directamente.\n- **¿Qué añadieron Friel, Curcio y Bright (2001)?** Leer detrás de los datos: valorar críticamente cómo se obtuvieron.\n- **¿Cuándo vale la regla de Laplace?** Solo si todos los resultados posibles son equiprobables.\n- **¿Qué es el sesgo de equiprobabilidad?** Creer que todos los resultados son igual de probables aunque no lo sean (Lecoutre).\n- **¿Qué es la falacia del jugador?** Creer que tras una racha es más probable el resultado contrario.\n- **¿Qué enfoque usa simulaciones repetidas?** El frecuencial: la frecuencia relativa se estabiliza con muchas repeticiones.\n- **¿Media o mediana con un dato atípico?** La mediana, porque el atípico arrastra la media.",
+"orden": 114
+},
+{
+"clave": "em-2026-11-17",
+"rutas": [
+"matematicas"
+],
+"seccion": "disciplinar",
+"tema": "Probabilidad",
+"titulo": "Estadística y probabilidad: dispersión, conteo y probabilidad condicional",
+"resumen": "Fichas de repaso · Conocimiento disciplinar",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué mide la desviación estándar?** Cuánto se alejan los datos de la media, en las mismas unidades de los datos.\n- **¿Por qué el rango es poco robusto?** Solo usa el máximo y el mínimo, así que un atípico lo altera.\n- **Varianza poblacional de 4, 6, 8, 10, 12** 8 (desviación estándar ≈ 2,83).\n- **¿Para qué sirve el coeficiente de variación?** Para comparar la dispersión de conjuntos con medias o unidades distintas.\n- **Permutación vs. combinación** En la permutación importa el orden; en la combinación no.\n- **C(5, 2)** 10\n- **P(5, 2)** 20\n- **Fórmula de P(A | B)** P(A ∩ B) / P(B), con P(B) > 0.\n- **¿Excluyentes = independientes?** No. Si P(A) y P(B) son positivas y son excluyentes, P(A ∩ B) = 0 ≠ P(A)P(B).\n- **Estándar de 10.°–11.° sobre probabilidad condicional** \"Interpreto conceptos de probabilidad condicional e independencia de eventos.\"",
+"orden": 115
+},
+{
+"clave": "em-2026-11-18",
+"rutas": [
+"matematicas"
+],
+"seccion": "pedagogica",
+"tema": "Modelos pedagógicos",
+"titulo": "Modelos pedagógicos en la clase de matemáticas",
+"resumen": "Fichas de repaso · Competencias pedagógicas",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué es un modelo pedagógico?** La forma en que la institución relaciona qué se enseña, cómo, cómo se aprende y cómo se evalúa; se define en el PEI.\n- **¿Cuáles son los tres aspectos de los Lineamientos de Matemáticas (1998)?** Conocimientos básicos, procesos generales y contexto.\n- **¿Cuáles son los cinco procesos de los Estándares (2006)?** Formular y resolver problemas, modelar, comunicar, razonar, y formular, comparar y ejercitar procedimientos.\n- **¿Qué caracteriza al modelo tradicional?** El docente transmite reglas y el estudiante memoriza y repite.\n- **¿Qué aporta Ausubel?** El aprendizaje significativo: lo nuevo se ancla en los saberes previos del estudiante.\n- **¿Qué es la zona de desarrollo próximo (Vygotsky)?** La distancia entre lo que el estudiante hace solo y lo que logra con ayuda de otro más experto.\n- **¿Qué es la devolución en Brousseau?** El momento en que el estudiante asume el problema como propio.\n- **¿Cuáles son las situaciones de Brousseau tras la devolución?** Acción, formulación, validación e institucionalización.\n- **¿Cuáles son los cuatro pasos de Pólya?** Comprender el problema, concebir un plan, ejecutarlo y examinar la solución.\n- **¿Qué error docente se confunde con constructivismo?** El activismo: usar material concreto sin una pregunta matemática que lo guíe.",
+"orden": 116
+},
+{
+"clave": "em-2026-11-19",
+"rutas": [
+"matematicas"
+],
+"seccion": "normativa",
+"tema": "Estatutos docentes",
+"titulo": "Decreto 1278 de 2002 para el docente de aula",
+"resumen": "Fichas de repaso · Normatividad y referentes",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué expide el Decreto 1278 de 2002?** El Estatuto de Profesionalización Docente (19 de junio de 2002).\n- **¿Cuánto dura el período de prueba?** Hasta el fin del año escolar, si se ejerció el cargo al menos 4 meses (art. 12).\n- **¿Qué puntaje aprueba el período de prueba?** 60 % o más; con menos se retira del servicio (art. 31).\n- **¿Qué debe acreditar un profesional no licenciado al terminar la prueba?** Un posgrado en educación o un programa de pedagogía (art. 12).\n- **¿Cuántos grados y niveles tiene el Escalafón?** 3 grados por formación y 4 niveles salariales (A, B, C, D) en cada uno (art. 20).\n- **¿Qué se exige para el Grado 3?** Licenciado o profesional con maestría o doctorado afín, más concurso y prueba superada (art. 21).\n- **¿Qué tipos de evaluación prevé el decreto?** Período de prueba, ordinaria anual de desempeño y de competencias (art. 27).\n- **¿Quién hace la evaluación anual de desempeño del docente?** El rector o director, al cierre del año escolar, si lleva más de 3 meses (art. 32).\n- **¿Qué pasa con menos de 60 % en desempeño?** Si ocurre dos años consecutivos, exclusión del Escalafón y retiro (art. 36).\n- **¿Qué puntaje de competencias hace candidato a ascenso?** Más de 80 %, por estricto orden de puntaje y según presupuesto (art. 36).",
+"orden": 117
+},
+{
+"clave": "em-2026-11-20",
+"rutas": [
+"matematicas"
+],
+"seccion": "lectura",
+"tema": "Lectura de textos educativos",
+"titulo": "Lectura crítica de argumentos con datos y juicio situacional con estudiantes con discapacidad",
+"resumen": "Fichas de repaso · Lectura crítica",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué es un supuesto en un argumento?** Una idea que el texto da por cierta sin decirla y de la que depende la conclusión.\n- **¿Qué es la alfabetización estadística según Gal (2002)?** La capacidad de interpretar, evaluar críticamente y comunicar información estadística; combina conocimientos y disposiciones.\n- **¿Cuáles son las cinco bases de conocimiento de Gal?** Lectoescritura, estadística, matemática, contexto y crítica.\n- **¿Por qué una correlación no prueba una causa?** Puede haber terceras variables, azar o causalidad inversa; hace falta un grupo de comparación.\n- **¿Qué efecto tiene truncar el eje vertical de un gráfico de barras?** Exagera visualmente las diferencias entre las barras.\n- **Variación porcentual de un promedio que pasa de 3,2 a 3,8** 0,6 / 3,2 x 100 % = 18,75 %.\n- **¿Qué es una muestra sesgada?** Una muestra que no representa a la población, como encuestar solo a quienes asisten a una reunión.\n- **Nivel de Curcio que pide predecir valores que el gráfico no muestra** Leer más allá de los datos.\n- **¿Quién lidera el diseño del PIAR y cuándo?** Los docentes de aula con el docente de apoyo, con la familia y el estudiante, durante el primer trimestre del año escolar.\n- **¿Qué son los ajustes razonables (Decreto 1421 de 2017)?** Acciones, apoyos, recursos o modificaciones necesarias según la evaluación del estudiante; se mantienen aunque se aplique el DUA.",
+"orden": 118
+},
+{
+"clave": "em-2026-11-23",
+"rutas": [
+"matematicas"
+],
+"seccion": "disciplinar",
+"tema": "Didáctica del pensamiento variacional",
+"titulo": "Didáctica del pensamiento variacional y sistemas algebraicos y analíticos",
+"resumen": "Fichas de repaso · Didáctica de la matemática",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Cuál es el objeto del pensamiento variacional según Vasco?** La covariación entre cantidades, sobre todo las que cambian en el tiempo.\n- **¿Cuáles son los tres frentes del pensamiento variacional en los Lineamientos (1998)?** Patrones y regularidades, procesos algebraicos y análisis de funciones.\n- **¿En qué grados se trabaja el pensamiento variacional?** De primero a undécimo, no solo en octavo y noveno.\n- **¿Cuáles son los tres momentos de Mason para trabajar patrones?** Ver, decir y registrar.\n- **¿El registro simbólico es punto de partida o de llegada?** De llegada: primero se describe el cambio con palabras.\n- **¿Qué estándar de 6.º a 7.º trata la solución de ecuaciones?** Utilizo métodos informales (ensayo y error, complementación) en la solución de ecuaciones.\n- **¿Cuáles son las cuatro representaciones de una función?** Verbal, tabla, gráfica y expresión algebraica.\n- **Un estudiante responde 12xyz a 2x + 3y + 7z. ¿Qué interpretación de la letra usa?** Letra ignorada: opera los números sin darle significado a las letras.\n- **Un estudiante lee 4p como \"4 profesores\". ¿Qué error comete?** Letra como objeto: la letra debe representar el número de profesores.\n- **¿Cómo trata Vasco la proporcionalidad directa e inversa?** Como casos de covariación positiva y negativa.",
+"orden": 119
+},
+{
+"clave": "em-2026-11-24",
+"rutas": [
+"matematicas"
+],
+"seccion": "disciplinar",
+"tema": "Funciones",
+"titulo": "Funciones lineal, cuadrática y exponencial: modelación con problemas",
+"resumen": "Fichas de repaso · Conocimiento disciplinar",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué es constante en una tabla de una función lineal con pasos iguales en x?** Las primeras diferencias de y.\n- **¿Qué es constante en una tabla de una función cuadrática con pasos de 1 en x?** Las segundas diferencias, que valen 2a.\n- **¿Qué es constante en una tabla de una función exponencial?** El cociente entre valores consecutivos de y.\n- **¿Cómo se calcula la pendiente entre dos puntos?** m = (y2 − y1) / (x2 − x1).\n- **¿Qué representa b en una tarifa f(x) = mx + b?** El cargo fijo o valor inicial.\n- **¿Dónde está la abscisa del vértice de f(x) = ax^2 + bx + c?** En x = −b / (2a).\n- **Si a < 0 en una cuadrática, ¿el vértice es máximo o mínimo?** Máximo: la parábola abre hacia abajo.\n- **¿Cuál es el factor de crecimiento para un aumento del 20 % por periodo?** 1,2.\n- **¿Cuánto vale 2 · 3^2?** 18, no 36: la potencia va antes que el producto.\n- **¿Qué referente del MEN pide modelar la variación con funciones polinómicas en 8.º y 9.º?** Los Estándares Básicos de Competencias (2006), pensamiento variacional.",
+"orden": 120
+},
+{
+"clave": "em-2026-11-25",
+"rutas": [
+"matematicas"
+],
+"seccion": "pedagogica",
+"tema": "Planeación",
+"titulo": "Planeación de clase y secuencias didácticas en matemáticas",
+"resumen": "Fichas de repaso · Competencias pedagógicas",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Cómo se agrupan los grados en los Estándares de 2006?** En conjuntos: 1.°–3.°, 4.°–5.°, 6.°–7.°, 8.°–9.° y 10.°–11.°.\n- **¿Qué es la coherencia vertical?** La progresión de un mismo pensamiento entre conjuntos de grados.\n- **¿Qué es la coherencia horizontal?** La relación entre los distintos pensamientos dentro de un mismo conjunto de grados.\n- **¿Qué partes tiene cada DBA?** Enunciado, evidencias de aprendizaje y ejemplo.\n- **¿Un DBA es un plan de estudios?** No. Es un referente que ayuda a seleccionar y secuenciar aprendizajes.\n- **¿Qué es el diseño hacia atrás?** Planear desde la meta: primero el aprendizaje, luego la evidencia de evaluación y al final las actividades.\n- **¿Qué tres momentos tiene una secuencia didáctica típica?** Inicio o exploración, desarrollo o estructuración, y cierre o transferencia.\n- **¿Cuáles son los cinco procesos generales?** Formular y resolver problemas; modelar; comunicar; razonar; formular, comparar y ejercitar procedimientos.\n- **¿Qué propósito del art. 3 del Decreto 1290 respalda evaluar durante la clase?** Proporcionar información para consolidar o reorientar los procesos educativos.\n- **¿Para qué sirve un ticket de salida?** Para recoger evidencia rápida al cierre y decidir qué retomar en la clase siguiente.",
+"orden": 121
+},
+{
+"clave": "em-2026-11-26",
+"rutas": [
+"matematicas"
+],
+"seccion": "normativa",
+"tema": "Convivencia escolar (Ley 1620)",
+"titulo": "Ley 1620 de 2013 y la Ruta de Atención Integral para el docente de aula",
+"resumen": "Fichas de repaso · Normatividad y referentes",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué sistema crea la Ley 1620 de 2013?** El Sistema Nacional de Convivencia Escolar y Formación para los Derechos Humanos, la Educación para la Sexualidad y la Prevención y Mitigación de la Violencia Escolar.\n- **¿Qué decreto reglamenta la Ley 1620?** El Decreto 1965 de 2013, compilado en el Decreto 1075 de 2015.\n- **¿Qué artículo fija las responsabilidades de los docentes?** El artículo 19 de la Ley 1620.\n- **¿Cuáles son los cuatro componentes de la Ruta de Atención Integral?** Promoción, prevención, atención y seguimiento (art. 30).\n- **¿Qué es una situación Tipo I?** Conflicto mal manejado o situación esporádica que afecta el clima escolar, sin daño al cuerpo o a la salud.\n- **¿Qué es una situación Tipo II?** Agresión, acoso o ciberacoso que no es delito y es repetido o sistemático, o causa daño al cuerpo o a la salud sin incapacidad.\n- **¿Qué es una situación Tipo III?** Agresión que constituye presunto delito contra la libertad, integridad y formación sexual, u otro delito de la ley penal.\n- **En una situación Tipo III, ¿a quién informa de inmediato el presidente del comité?** A la Policía Nacional.\n- **¿Quién preside el comité escolar de convivencia?** El rector del establecimiento educativo.\n- **¿Qué debe hacer el docente si el acoso ocurre por medios electrónicos?** Reportarlo y, además, informar al comité de convivencia para activar el protocolo (art. 19, num. 1).",
+"orden": 122
+},
+{
+"clave": "em-2026-11-27",
+"rutas": [
+"matematicas"
+],
+"seccion": "disciplinar",
+"tema": "Errores y obstáculos",
+"titulo": "Lectura crítica sobre la enseñanza del álgebra y juicio situacional con colegas",
+"resumen": "Fichas de repaso · Didáctica de la matemática",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿En qué pensamiento ubican los referentes del MEN el álgebra escolar?** En el pensamiento variacional y los sistemas algebraicos y analíticos.\n- **¿En qué grados se trabaja el pensamiento variacional?** De 1.° a 11.°, empezando por patrones y regularidades en primaria.\n- **¿Cuál es el propósito principal del pensamiento variacional según Vasco?** La modelación de la covariación entre cantidades.\n- **Según Mason, ¿qué va antes de escribir símbolos?** Ver y decir el patrón; el registro simbólico surge después.\n- **¿Qué es un supuesto oculto en un texto?** Una idea que el autor no dice pero necesita para que su conclusión sea válida.\n- **¿Qué es la falacia de falsa causa?** Concluir que A causó B solo porque B ocurrió después de A.\n- **¿Qué contraejemplo muestra que (a + b)² no es a² + b²?** Con a = 1 y b = 2: (1 + 2)² = 9, pero 1 + 4 = 5.\n- **¿Qué error hay en escribir 2a + 3b = 5ab?** Suma términos no semejantes como si lo fueran.\n- **¿Quiénes integran el Consejo Académico (art. 24, Decreto 1860 de 1994)?** El rector, los directivos docentes y un docente por cada área del plan de estudios.\n- **Un colega enseña un procedimiento erróneo. ¿Primer paso adecuado?** Hablarle en privado, con evidencia y referentes; si persiste, llevarlo al área.",
+"orden": 123
+},
+{
+"clave": "em-2026-11-30",
+"rutas": [
+"matematicas"
+],
+"seccion": "disciplinar",
+"tema": "Procesos generales",
+"titulo": "Los cinco procesos generales de la actividad matemática",
+"resumen": "Fichas de repaso · Didáctica de la matemática",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Cuáles son los cinco procesos generales de los Estándares (2006)?** Formular y resolver problemas; modelar; comunicar; razonar; formular, comparar y ejercitar procedimientos.\n- **¿Qué tres aspectos articulan los Lineamientos (1998)?** Procesos generales, conocimientos básicos y contexto.\n- **¿Qué son los conocimientos básicos?** Los cinco pensamientos con sus sistemas (numérico, espacial, métrico, aleatorio, variacional).\n- **¿Cuándo una tarea es un problema y no un ejercicio?** Cuando el estudiante no sabe de antemano qué procedimiento usar.\n- **¿Cuáles son las cuatro fases de Pólya?** Comprender, planear, ejecutar y revisar.\n- **¿Qué paso de la modelación se omite con más frecuencia?** Volver a la situación real para validar la respuesta.\n- **¿Qué proceso se moviliza al pedir \"¿funciona siempre?\"** Razonar: conjeturar, justificar o buscar un contraejemplo.\n- **¿Qué implica comunicar en matemáticas?** Expresar ideas oral, escrita y gráficamente y pasar entre registros de representación.\n- **¿Cuál es el error de una clase que solo hace ejercicios repetidos?** Se queda en un proceso (ejercitar) y deja por fuera los otros cuatro.\n- **¿Qué tres elementos combina un estándar?** Un proceso (verbo), un conocimiento básico (contenido) y un contexto.",
+"orden": 124
+},
+{
+"clave": "em-2026-12-01",
+"rutas": [
+"matematicas"
+],
+"seccion": "disciplinar",
+"tema": "Funciones",
+"titulo": "Ecuaciones, inecuaciones y sistemas de ecuaciones lineales con problemas",
+"resumen": "Fichas de repaso · Conocimiento disciplinar",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué cambia al multiplicar o dividir una inecuación por un número negativo?** Se invierte el sentido de la desigualdad.\n- **¿Cuándo un sistema 2×2 tiene solución única?** Cuando a1/a2 ≠ b1/b2 (determinante distinto de cero): las rectas se cortan.\n- **¿Cuándo un sistema 2×2 no tiene solución?** Cuando a1/a2 = b1/b2 ≠ c1/c2: las rectas son paralelas.\n- **¿Cuándo tiene infinitas soluciones?** Cuando las tres razones son iguales: las rectas coinciden.\n- **¿Cuáles son los métodos para resolver un sistema 2×2?** Sustitución, igualación, reducción, gráfico y determinantes (Cramer).\n- **Regla de Cramer para x** x = (c1·b2 − c2·b1) / (a1·b2 − a2·b1).\n- **Error de inversión en \"6 estudiantes por cada profesor\"** Escribir 6E = P en vez de E = 6P: la letra se lee como etiqueta, no como cantidad.\n- **Concepción operacional del signo igual** Leer \"=\" como \"da como resultado\" y no como equivalencia; lo trabaja el DBA 3 de grado 8.°.\n- **¿Para qué sirve el modelo de la balanza?** Para dar sentido a las propiedades de la igualdad; su límite son los números negativos.\n- **¿Por qué verificar la solución en el contexto?** Comprueba ambas ecuaciones y que el resultado tenga sentido (enteros, positivos, unidades).",
+"orden": 125
+},
+{
+"clave": "em-2026-12-02",
+"rutas": [
+"matematicas"
+],
+"seccion": "pedagogica",
+"tema": "Evaluación",
+"titulo": "Diseño de instrumentos de evaluación en matemáticas (rúbricas e ítems de selección múltiple)",
+"resumen": "Fichas de repaso · Evaluación",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué orden sigue el diseño centrado en evidencias?** Competencia → afirmación → evidencia observable → tarea o ítem.\n- **¿Qué es una evidencia según el ICFES?** Una acción observable que muestra que el estudiante cumple una afirmación.\n- **¿Qué competencias evalúa matemáticas en Saber 11?** Interpretación y representación; formulación y ejecución; argumentación.\n- **¿Cuál de esas competencias tiene más preguntas?** Formulación y ejecución (cerca del 43 %).\n- **¿Qué artículo del Decreto 1290 fija la escala nacional?** Artículo 5: superior, alto, básico y bajo.\n- **¿Qué derecho del estudiante respalda entregar la rúbrica antes?** Art. 12, num. 2 del Decreto 1290: conocer criterios, procedimientos e instrumentos desde el inicio del año.\n- **¿Rúbrica analítica u holística?** Analítica: valora cada criterio por separado. Holística: una sola valoración global.\n- **¿Qué hace útil a un distractor?** Que represente un error real y frecuente, para diagnosticar quién lo elige.\n- **Distractor típico de 2/3 + 1/4** 3/7: sumar numeradores y denominadores.\n- **¿Qué es una tabla de especificaciones?** Matriz de contenidos por competencias que fija cuántos ítems va en cada cruce.",
+"orden": 126
+},
+{
+"clave": "em-2026-12-03",
+"rutas": [
+"matematicas"
+],
+"seccion": "normativa",
+"tema": "Ley 715 y Decreto 1075",
+"titulo": "Decreto 1075 de 2015 en lo relativo al docente de aula",
+"resumen": "Fichas de repaso · Normatividad y referentes",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué es el Decreto 1075 de 2015?** El Decreto Único Reglamentario del Sector Educación, expedido el 26 de mayo de 2015, que compila los decretos reglamentarios del sector.\n- **¿El 1075 derogó el contenido del Decreto 1290 de 2009?** No. Lo compiló: sus artículos 1 a 4 son hoy los artículos 2.3.3.3.3.1 a 2.3.3.3.3.4 del 1075.\n- **¿Cómo se lee el número 2.4.3.4.1?** Libro 2, Parte 4, Título 3, Capítulo 4, artículo 1.\n- **¿Cuántas horas de asignación académica tiene un docente de secundaria y media?** 22 horas efectivas de 60 minutos a la semana.\n- **¿Y un docente de preescolar o primaria?** Su asignación académica es igual a la jornada escolar de la institución.\n- **¿Cuál es la jornada laboral del docente?** Mínimo 8 horas diarias, al menos 6 dentro de la institución (art. 2.4.3.3.3).\n- **¿Cuál es la intensidad horaria mínima en secundaria y media?** 30 horas semanales y 1.200 anuales (art. 2.4.3.1.2).\n- **¿Y en básica primaria?** 25 horas semanales y 1.000 anuales; preescolar, mínimo 20 horas semanales.\n- **¿Cómo se reparten las 52 semanas del docente?** 40 de trabajo académico con estudiantes, 5 de desarrollo institucional y 7 de vacaciones (art. 2.4.3.4.1).\n- **¿Quién expide el calendario académico de un colegio oficial ?** La entidad territorial certificada, es decir, la Secretaría de Educación del municipio.",
+"orden": 127
+},
+{
+"clave": "em-2026-12-04",
+"rutas": [
+"matematicas"
+],
+"seccion": "lectura",
+"tema": "Lectura de textos educativos",
+"titulo": "Lectura crítica sobre la resolución de problemas y juicio situacional ante conflictos en el aula",
+"resumen": "Fichas de repaso · Lectura crítica",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué lugar dan los Lineamientos de 1998 a la resolución de problemas?** Eje central del currículo; debe permearlo en su totalidad, no ser un tema aparte.\n- **¿Cuáles son las cuatro fases de Pólya?** Comprender el problema, concebir un plan, ejecutarlo y examinar la solución.\n- **¿Diferencia entre ejercicio y problema?** El ejercicio aplica un procedimiento conocido; el problema exige construir un camino nuevo.\n- **¿Qué es la tesis de un texto?** La idea principal que el autor defiende.\n- **¿Qué es un supuesto?** Una idea que el autor da por cierta sin decirla explícitamente.\n- **¿Qué es una generalización apresurada?** Concluir algo para todos los casos a partir de pocas experiencias.\n- **¿Qué norma clasifica las situaciones tipo I, II y III?** El Decreto 1965 de 2013, artículo 40, que reglamenta la Ley 1620 de 2013.\n- **¿Cómo se atiende una situación tipo I?** Reunir a las partes, mediar de forma pedagógica, acordar una solución, dejar constancia y hacer seguimiento.\n- **¿Qué caracteriza una situación tipo II?** Agresión, acoso o ciberacoso que no es delito, repetido o sistemático, o con daño sin incapacidad.\n- **¿Ante quién se pone en conocimiento una situación tipo III?** La Policía Nacional (de Infancia y Adolescencia donde exista), por medio del presidente del comité escolar de convivencia.",
+"orden": 128
+},
+{
+"clave": "em-2026-12-07",
+"rutas": [
+"matematicas"
+],
+"seccion": "disciplinar",
+"tema": "Errores y obstáculos",
+"titulo": "Errores y obstáculos en el aprendizaje de las matemáticas",
+"resumen": "Fichas de repaso · Didáctica de la matemática",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué es un obstáculo según Brousseau?** Un conocimiento que funcionó en un dominio y falla en otro más amplio, y que produce errores recurrentes.\n- **¿En qué se diferencia de un error por descuido?** Los errores por obstáculo son predecibles, resistentes y tienen una fuente común; el descuido es aislado.\n- **¿Cuáles son los tres orígenes de los obstáculos?** Ontogenético, didáctico y epistemológico.\n- **¿Qué es un obstáculo didáctico?** El que nace de la forma de enseñar, de la secuencia elegida o de ejemplos siempre iguales.\n- **Da un ejemplo de obstáculo epistemológico.** El cero o los números negativos: dificultades propias del concepto que también aparecieron en la historia.\n- **¿Por qué \"multiplicar siempre agranda\" es un obstáculo?** Vale en los naturales y falla con factores entre 0 y 1: 0,5 × 8 = 4.\n- **¿Cuántos cm² tiene 1 m²?** 10 000 cm², porque 100 cm × 100 cm.\n- **¿Qué es la falacia del jugador?** Creer que resultados pasados cambian la probabilidad de un evento independiente.\n- **¿Cuál es el primer paso ante un error en el aula?** Pedir al estudiante que explique su razonamiento antes de corregir.\n- **¿Qué propósito del Decreto 1290 (art. 3) respalda el uso formativo del error?** Aportar información para consolidar o reorientar los procesos educativos.",
+"orden": 129
+},
+{
+"clave": "em-2026-12-08",
+"rutas": [
+"matematicas"
+],
+"seccion": "disciplinar",
+"tema": "Geometría analítica",
+"titulo": "Geometría analítica: distancia, punto medio, pendiente y ecuación de la recta",
+"resumen": "Fichas de repaso · Conocimiento disciplinar",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿De qué teorema sale la fórmula de distancia entre dos puntos?** Del teorema de Pitágoras, con catetos Δx y Δy.\n- **¿Cómo se calcula el punto medio de un segmento?** Promediando las coordenadas: ((x1 + x2)/2, (y1 + y2)/2).\n- **¿Qué es la pendiente de una recta?** La razón entre el cambio vertical y el cambio horizontal: m = (y2 − y1)/(x2 − x1).\n- **¿Qué pendiente tiene una recta vertical?** No tiene pendiente definida, porque Δx = 0.\n- **¿Qué pendiente tiene una recta horizontal?** Cero.\n- **¿Cuál es la pendiente de Ax + By + C = 0?** m = −A/B, si B ≠ 0.\n- **¿Cuándo son perpendiculares dos rectas no verticales?** Cuando el producto de sus pendientes es −1.\n- **¿Qué significa b en y = mx + b dentro de una tarifa?** El cargo fijo: el valor de y cuando x = 0.\n- **¿Qué es la mediatriz de un segmento?** La recta perpendicular al segmento que pasa por su punto medio.\n- **¿Qué estándar de 10.° y 11.° se relaciona con este tema?** Identificar la localización de objetos geométricos en sistemas de representación cartesiana.",
+"orden": 130
+},
+{
+"clave": "em-2026-12-09",
+"rutas": [
+"matematicas"
+],
+"seccion": "pedagogica",
+"tema": "Recursos y TIC",
+"titulo": "Material concreto y TIC en la clase de matemáticas",
+"resumen": "Fichas de repaso · Competencias pedagógicas",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué deben lograr la manipulación y la experiencia con objetos según los Lineamientos (1998)?** Conducir a la comprensión, la reflexión y luego a la formalización.\n- **¿Qué pide pensar primero el MEN antes de llevar calculadoras y computadores al aula?** El conocimiento matemático que se quiere construir.\n- **Dos usos de la calculadora en primaria según los Lineamientos** Explorar ideas y modelos numéricos; verificar si un resultado es razonable.\n- **¿Qué tipo de materiales piden usar productivamente los Estándares (2006)?** Manipulativos, representativos y tecnológicos.\n- **¿Qué es el activismo con material concreto?** Manipular sin pasar a la representación ni al símbolo.\n- **Tres momentos de una secuencia con material** Hacer con el objeto, representar (dibujo), escribir en símbolos.\n- **¿Qué material sirve para el valor posicional?** Bloques multibase o ábaco.\n- **¿Qué error corrige el modelo de área de (a + b)²?** Creer que (a + b)² = a² + b²; faltan los dos rectángulos ab.\n- **¿Arrastrar una figura en GeoGebra demuestra una propiedad?** No: genera una conjetura que luego hay que justificar.\n- **¿Qué hacer antes de usar la calculadora?** Estimar el resultado para luego comprobar si es razonable.",
+"orden": 131
+},
+{
+"clave": "em-2026-12-10",
+"rutas": [
+"matematicas"
+],
+"seccion": "normativa",
+"tema": "Infancia y adolescencia (Ley 1098)",
+"titulo": "Ley 1098 de 2006 (Código de Infancia y Adolescencia) para el docente de aula",
+"resumen": "Fichas de repaso · Normatividad y referentes",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿A quién protege la Ley 1098?** A todas las personas menores de 18 años (art. 3).\n- **¿Qué edades tienen el niño y el adolescente?** Niño o niña: 0 a 12 años. Adolescente: 12 a 18 años (art. 3).\n- **¿Qué dice el principio de prevalencia?** Si dos normas chocan, se aplica la más favorable al interés superior del niño (art. 9).\n- **¿Puede el colegio negar la atención alegando que le toca a la familia?** No. La corresponsabilidad no permite negar la atención (art. 10).\n- **¿Qué artículo fija las obligaciones especiales de las instituciones educativas?** El art. 42.\n- **¿Cuál es la obligación ética fundamental del colegio?** Garantizar la dignidad, la vida y la integridad de los estudiantes (art. 43).\n- **¿Qué debe hacer el docente ante señales de maltrato?** Detectarlo y reportarlo a través de la ruta institucional y las autoridades competentes (art. 44).\n- **¿Qué prohíbe el art. 45?** Sanciones que impliquen maltrato físico o psicológico o afecten la dignidad, también en el manual de convivencia.\n- **¿Cómo define la ley el maltrato infantil?** Toda forma de perjuicio, castigo, humillación o abuso físico o psicológico (art. 18).\n- **¿Qué ley adicionó el art. 18A contra el castigo físico?** La Ley 2089 de 2021.",
+"orden": 132
+},
+{
+"clave": "em-2026-12-11",
+"rutas": [
+"matematicas"
+],
+"seccion": "lectura",
+"tema": "Lectura de textos educativos",
+"titulo": "Lectura crítica sobre el error en matemáticas y juicio situacional ante señales de vulneración de derechos",
+"resumen": "Fichas de repaso · Lectura crítica",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Cuáles son las tres competencias de Lectura Crítica del ICFES?** Identificar contenidos locales, comprender cómo se articulan las partes y reflexionar para evaluar el contenido.\n- **¿Qué es un supuesto en un argumento?** Una idea que el autor da por cierta sin decirla y sin la cual la conclusión no se sostiene.\n- **¿Qué es un obstáculo, según Brousseau?** Un conocimiento que funciona en un dominio y produce errores al extenderlo a otro.\n- **Ejemplo de obstáculo con decimales** Creer que multiplicar siempre agranda: 0,5 x 8 = 4, que es menor que 8.\n- **¿Qué falla al concluir una causa a partir de un solo curso?** Falta un grupo de comparación y no se descartan otras causas; tampoco permite generalizar.\n- **¿Qué obliga el art. 44, num. 9, de la Ley 1098?** Informar a las autoridades competentes las situaciones de abuso, maltrato o peores formas de trabajo infantil.\n- **¿Qué obliga el art. 44, num. 2, de la Ley 1098?** Detectar oportunamente y apoyar casos de malnutrición, maltrato, abandono, abuso sexual, violencia intrafamiliar y explotación.\n- **¿Qué deber da al docente el art. 19, num. 1, de la Ley 1620?** Identificar, reportar y hacer seguimiento a casos de acoso, violencia escolar y vulneración de derechos sexuales y reproductivos.\n- **¿Quién informa a la Policía en una situación Tipo III?** El presidente del Comité Escolar de Convivencia, de inmediato (Decreto 1965 de 2013, art. 44).\n- **¿Qué no debe hacer el docente ante un relato de vulneración de derechos?** Prometer secreto, investigar o confrontar por su cuenta, o exponer al estudiante; debe reportar por la ruta.",
+"orden": 133
+},
+{
+"clave": "em-2026-12-14",
+"rutas": [
+"matematicas"
+],
+"seccion": "disciplinar",
+"tema": "Procesos generales",
+"titulo": "Lineamientos, Estándares y DBA: cómo se articulan los referentes del MEN",
+"resumen": "Fichas de repaso · Didáctica de la matemática",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué tres aspectos organizan el currículo según los Lineamientos (1998)?** Procesos generales, conocimientos básicos y contexto.\n- **¿Qué entienden los Lineamientos por contexto?** Los ambientes que rodean al estudiante y dan sentido a las matemáticas que aprende.\n- **¿En qué año se publicaron los Estándares de matemáticas?** 2006.\n- **¿Cómo se agrupan los Estándares?** Por conjuntos de grados: 1.°–3.°, 4.°–5.°, 6.°–7.°, 8.°–9.° y 10.°–11.°, y por pensamientos.\n- **¿Qué es la coherencia vertical?** El avance de un mismo pensamiento entre conjuntos de grados con complejidad creciente.\n- **¿Qué es la coherencia horizontal?** La relación entre estándares de distintos pensamientos en un mismo conjunto de grados.\n- **¿Qué versión de los DBA de matemáticas está vigente y de qué año?** La versión 2, de 2016.\n- **¿Cuáles son las tres partes de un DBA?** Enunciado, evidencias de aprendizaje y ejemplo.\n- **¿Los DBA reemplazan el plan de área?** No. Se articulan con el PEI, el plan de área y el plan de aula.\n- **¿Qué relación hay entre DBA y Estándares?** Los DBA trazan una ruta año a año para alcanzar los Estándares de cada conjunto de grados.",
+"orden": 134
+},
+{
+"clave": "em-2026-12-15",
+"rutas": [
+"matematicas"
+],
+"seccion": "disciplinar",
+"tema": "Trigonometría",
+"titulo": "Trigonometría: razones trigonométricas, ley del seno y ley del coseno con problemas",
+"resumen": "Fichas de repaso · Conocimiento disciplinar",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué es sen θ en un triángulo rectángulo?** Cateto opuesto / hipotenusa.\n- **¿Qué es cos θ en un triángulo rectángulo?** Cateto adyacente / hipotenusa.\n- **¿Qué es tan θ?** Cateto opuesto / cateto adyacente, que equivale a sen θ / cos θ.\n- **¿Por qué las razones no dependen del tamaño del triángulo?** Porque los triángulos rectángulos con el mismo ángulo agudo son semejantes (criterio AA).\n- **¿Cuál es la identidad pitagórica?** sen²θ + cos²θ = 1.\n- **¿Qué dice la ley del seno y con qué datos se usa?** a/sen A = b/sen B = c/sen C. Se usa con AAL, ALA o LLA.\n- **¿Qué dice la ley del coseno y con qué datos se usa?** a² = b² + c² − 2bc·cos A. Se usa con LAL o LLL.\n- **¿Qué es el caso ambiguo?** Con LLA puede haber 0, 1 o 2 triángulos, porque sen B = sen(180° − B).\n- **¿Cuántos grados equivalen a π radianes?** 180°. Un radián mide cerca de 57,3°.\n- **¿Cómo se halla el área con dos lados y el ángulo comprendido?** Área = (1/2)·a·b·sen C.",
+"orden": 135
+},
+{
+"clave": "em-2026-12-16",
+"rutas": [
+"matematicas"
+],
+"seccion": "disciplinar",
+"tema": "Errores y obstáculos",
+"titulo": "Aprendizaje basado en problemas y proyectos en matemáticas y su evaluación",
+"resumen": "Fichas de repaso · Didáctica de la matemática",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué diferencia un problema de un ejercicio?** El ejercicio aplica un procedimiento ya enseñado; el problema exige decidir qué estrategia usar.\n- **¿Cuáles son las cuatro fases de Pólya?** Comprender el problema, concebir un plan, ejecutarlo y examinar la solución.\n- **¿Qué fase de Pólya se omite con más frecuencia?** Examinar la solución: verificar que la respuesta tenga sentido.\n- **¿Qué referente del MEN propone las situaciones problemáticas como contexto de aprendizaje?** Los Lineamientos Curriculares de Matemáticas (1998).\n- **¿En qué proceso de los Estándares (2006) se ubica el ABP?** Formular y resolver problemas, uno de los cinco procesos generales.\n- **¿Qué norma define el proyecto pedagógico?** El Decreto 1860 de 1994, art. 36: actividad del plan de estudios para resolver problemas del entorno.\n- **¿Qué artículo del Decreto 1290 da derecho a una evaluación integral?** El art. 12.\n- **¿Qué instrumento evalúa el proceso en un proyecto?** La rúbrica por criterios (comprensión, estrategia, ejecución, comunicación, verificación), junto con la bitácora.\n- **¿Qué es institucionalizar en una clase con ABP?** El cierre en que el docente formaliza el concepto matemático a partir de las estrategias del grupo.\n- **¿Qué error delata la estrategia de palabras clave?** El estudiante opera por términos sueltos (\"en total\" = sumar) sin comprender la situación.",
+"orden": 136
+},
+{
+"clave": "em-2026-12-17",
+"rutas": [
+"matematicas"
+],
+"seccion": "normativa",
+"tema": "Inclusión (Decreto 1421)",
+"titulo": "Ley 1618 de 2013, ajustes razonables y trastornos específicos del aprendizaje (Ley 2216 de 2022)",
+"resumen": "Fichas de repaso · Normatividad y referentes",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué ley aprueba en Colombia la Convención sobre los derechos de las personas con discapacidad?** La Ley 1346 de 2009.\n- **¿Cómo define la Convención los ajustes razonables?** Modificaciones y adaptaciones necesarias y adecuadas que no impongan una carga desproporcionada o indebida.\n- **¿Negar un ajuste razonable es discriminación?** Sí. La Convención incluye la denegación de ajustes razonables en la discriminación por motivos de discapacidad.\n- **¿Qué tipo de ley es la 1618 de 2013 y cuál es su objeto?** Ley estatutaria; garantizar el ejercicio efectivo de los derechos de las personas con discapacidad.\n- **¿Qué artículo de la Ley 1618 regula el derecho a la educación?** El artículo 11.\n- **Dos obligaciones del colegio según el art. 11, numeral 3, de la Ley 1618** Identificar a los estudiantes y sus barreras; ajustar el plan de mejoramiento según el índice de inclusión.\n- **¿Qué regula la Ley 2216 de 2022?** La educación inclusiva de niños, niñas, adolescentes y jóvenes con trastornos específicos del aprendizaje.\n- **¿Quién diagnostica un trastorno del aprendizaje?** El sector salud. El docente detecta señales de alerta y activa la ruta.\n- **¿Cómo debe ser la atención según el art. 6 de la Ley 2216?** Que favorezca la permanencia en el aula regular; no individualizada ni exclusiva.\n- **¿En qué se diferencian el DUA y el ajuste razonable?** El DUA se diseña para todos desde la planeación; el ajuste responde a un estudiante concreto cuando el diseño común no basta.",
+"orden": 137
+},
+{
+"clave": "em-2026-12-18",
+"rutas": [
+"matematicas"
+],
+"seccion": "lectura",
+"tema": "Lectura de textos educativos",
+"titulo": "Lectura crítica sobre el aprendizaje basado en problemas y juicio situacional ante reclamos por calificaciones",
+"resumen": "Fichas de repaso · Lectura crítica",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué es la tesis de un texto argumentativo?** La idea principal que el autor quiere que el lector acepte.\n- **¿Qué es un supuesto implícito?** Una idea que el argumento necesita para funcionar pero que el autor no escribe.\n- **¿Qué es un falso dilema?** Presentar solo dos opciones excluyentes cuando existen otras o pueden combinarse.\n- **¿Por qué \"ABP o ejercitación\" es un falso dilema según los Estándares (2006)?** Porque ejercitar procedimientos y algoritmos es uno de los cinco procesos generales, junto a resolver problemas.\n- **¿Cuáles son los cinco procesos generales de la actividad matemática?** Formular y resolver problemas; modelar; comunicar; razonar; formular, comparar y ejercitar procedimientos y algoritmos.\n- **¿Qué error se comete al pasar de \"van juntos\" a \"uno causa el otro\"?** Confundir correlación con causalidad.\n- **¿Qué numeral del art. 4 del Decreto 1290 trata las reclamaciones?** El numeral 10: instancias, procedimientos y mecanismos de atención y resolución de reclamaciones.\n- **¿Qué órgano sirve de instancia para decidir reclamaciones según el art. 11, num. 7 del Decreto 1290?** El consejo directivo.\n- **¿Qué derecho del art. 12 se vulnera si el docente no responde un reclamo?** Conocer los resultados y recibir oportunamente respuesta a sus inquietudes (num. 3).\n- **¿Cuál es la primera acción ante un reclamo por nota?** Escuchar y revisar la evidencia con los criterios del SIEE antes de decidir.",
+"orden": 138
+},
+{
+"clave": "ec-2026-10-26",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "normativa",
+"tema": "Constitución y Ley 115",
+"titulo": "Ley 115 de 1994",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Cuántos fines de la educación tiene el art. 5 de la Ley 115?** 13\n- **¿Quiénes integran la comunidad educativa (art. 6)?** Estudiantes, educadores, padres o acudientes, egresados, directivos docentes y administradores escolares\n- **¿En qué participa la comunidad educativa según el art. 6?** En el diseño, la ejecución y la evaluación del PEI\n- **¿Cuáles son los niveles de la educación formal (art. 11)?** Preescolar (mínimo 1 grado obligatorio), básica (9 grados: 5 de primaria y 4 de secundaria) y media (2 grados)\n- **¿Qué porcentaje mínimo del plan de estudios cubren las áreas obligatorias (art. 23)?** 80 %\n- **¿Qué tema añadió la Ley 1503 de 2011 a la enseñanza obligatoria del art. 14?** Seguridad vial\n- **¿Qué tres condiciones exige el parágrafo del art. 73 al PEI?** Que sea concreto, factible y evaluable\n- **¿Qué permite la autonomía escolar del art. 77?** Organizar áreas, crear asignaturas optativas, adaptar áreas a la región y adoptar métodos, según los lineamientos del MEN\n- **¿Qué define el manual de convivencia (art. 87) y cómo se acepta?** Los derechos y obligaciones de los estudiantes; se acepta al firmar la matrícula\n- **¿Qué órganos conforman el gobierno escolar (art. 142)?** Rector, consejo directivo y consejo académico",
+"orden": 139
+},
+{
+"clave": "ec-2026-10-27",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "gestion",
+"tema": "Funciones del coordinador",
+"titulo": "Funciones del Coordinador en el Manual de Funciones (Resolución 3842 de 2022)",
+"resumen": "Fichas de repaso · Funciones del Coordinador",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué norma adopta el Manual de Funciones de directivos docentes vigente?** Resolución 3842 del 28 de marzo de 2022 del MEN.\n- **¿Qué resoluciones derogó?** 09317 de 2016, 15683 de 2016 y 0253 de 2019.\n- **¿En qué numeral está el cargo de Coordinador?** Numeral 1.3 del Anexo Técnico I.\n- **¿Cuál es el propósito del Coordinador?** Liderar, participar y gestionar el trabajo de los docentes, bajo orientación del rector, en lo académico, pedagógico y convivencial.\n- **¿Cuántas funciones esenciales lista el manual para el Coordinador?** 17.\n- **¿En qué dos instancias participa por función expresa?** Comité de Convivencia Escolar y Consejo Académico.\n- **¿Qué temas incluye la inducción a docentes nuevos?** PEI, modelo pedagógico, SIEE, proyectos y Manual de Convivencia.\n- **¿Qué formación se exige?** Licenciado en Educación o profesional no licenciado de cualquier área.\n- **¿Qué experiencia se exige?** 5 años (o 4 años docentes/directivos + 1 en administración de personal, finanzas o planeación educativa).\n- **¿En qué áreas se organizan las competencias funcionales?** Gestión directiva, académica, administrativa y comunitaria.",
+"orden": 140
+},
+{
+"clave": "ec-2026-10-28",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "normativa",
+"tema": "Ley 715 y Decreto 1075",
+"titulo": "Ley 715 de 2001 (competencias, SGP y funciones del rector)",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué es el SGP según el art. 1 de la Ley 715?** Los recursos que la Nación transfiere a las entidades territoriales por mandato de los arts. 356 y 357 de la Constitución.\n- **¿A quién corresponde reglamentar los concursos de la carrera docente?** A la Nación (art. 5.7).\n- **¿Quién distribuye los docentes y la planta de cargos entre las instituciones ?** El municipio certificado, a través de su Secretaría de Educación (art. 7.4).\n- **¿Qué diferencia una institución de un centro educativo?** La institución ofrece mínimo un año de preescolar y nueve de básica, y la media; el centro no ofrece todos esos grados (art. 9).\n- **¿Quién preside el Consejo Directivo y el Consejo Académico?** El rector (art. 10.2).\n- **¿Quién distribuye las asignaciones académicas de docentes y directivos?** El rector (art. 10.9).\n- **¿Quién evalúa anualmente el desempeño del Coordinador?** El rector (art. 10.10).\n- **¿Cada cuánto rinde informe el rector al Consejo Directivo?** Al menos cada seis meses (art. 10.15).\n- **¿Quién administra el Fondo de Servicios Educativos?** El rector (art. 10.16); el FSE es una cuenta contable por establecimiento (art. 12).\n- **¿Cómo se hace un traslado dentro de la misma entidad territorial?** Discrecionalmente y por acto debidamente motivado; entre entidades distintas, con convenio interadministrativo (art. 22).",
+"orden": 141
+},
+{
+"clave": "ec-2026-10-29",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "gestion",
+"tema": "Gestión académica",
+"titulo": "Decreto 1290 de 2009 y el SIEE desde la coordinación",
+"resumen": "Fichas de repaso · Pedagogía, evaluación e inclusión",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿En qué tres ámbitos se evalúa a los estudiantes?** Internacional, nacional e institucional (art. 1).\n- **¿Dónde está compilado hoy el Decreto 1290?** En el Decreto 1075 de 2015, arts. 2.3.3.3.3.1 y siguientes.\n- **¿Cuántos componentes mínimos tiene el SIEE?** Once (art. 4).\n- **¿Cuáles son los niveles de la escala nacional?** Superior, Alto, Básico y Bajo (art. 5).\n- **¿Qué significa desempeño Bajo?** La no superación de los desempeños básicos (art. 5).\n- **¿Quién aprueba el SIEE?** El consejo directivo, con constancia en acta (art. 8).\n- **¿Cómo se modifica el SIEE?** Siguiendo el mismo procedimiento de su adopción (art. 8).\n- **¿Quién recomienda y quién decide la promoción anticipada?** Recomienda el consejo académico, con consentimiento de los padres; decide el consejo directivo (art. 7).\n- **¿Qué numeral permite crear comisiones de evaluación y promoción?** El numeral 5 del art. 11.\n- **¿Qué instancia del gobierno escolar decide reclamaciones de evaluación?** El consejo directivo (art. 11, num. 7), tras agotar el conducto del SIEE.",
+"orden": 142
+},
+{
+"clave": "ec-2026-10-30",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "situacional",
+"tema": "Convivencia y protección de derechos",
+"titulo": "Lectura crítica y juicio situacional: Ley 1620 y situaciones tipo I, II y III",
+"resumen": "Fichas de repaso · Juicio situacional",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué norma reglamenta la Ley 1620 de 2013?** El Decreto 1965 de 2013.\n- **¿Qué artículo del Decreto 1965 clasifica las situaciones?** El artículo 40 (tipos I, II y III).\n- **¿Qué es una situación Tipo I?** Conflicto manejado inadecuadamente o hecho esporádico que afecta el clima escolar, sin daño al cuerpo o a la salud.\n- **¿Qué es una situación Tipo II?** Agresión, acoso o ciberacoso que no es delito, repetido o sistemático, o con daño al cuerpo o la salud sin incapacidad.\n- **¿Qué es una situación Tipo III?** Agresión constitutiva de presunto delito (p. ej., contra la libertad, integridad y formación sexual).\n- **Primer paso del protocolo Tipo I (art. 42)** Reunir de inmediato a las partes y mediar pedagógicamente.\n- **Primer paso en Tipo II con lesión (art. 43)** Garantizar atención inmediata en salud física y mental.\n- **¿Quién pone la Tipo III en conocimiento de la Policía?** El presidente del Comité Escolar de Convivencia (art. 44).\n- **¿Y si no hay Policía de Infancia y Adolescencia?** Se reporta a la Policía de Vigilancia (art. 45).\n- **¿El coordinador integra el Comité Escolar de Convivencia?** Sí, cuando existe el cargo (Ley 1620, art. 12); lo preside el rector.",
+"orden": 143
+},
+{
+"clave": "ec-2026-11-02",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "normativa",
+"tema": "Estatutos docentes",
+"titulo": "Decreto 1278 de 2002 (Estatuto de Profesionalización Docente)",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué regula el Decreto 1278 de 2002?** El ingreso, permanencia, ascenso y retiro de docentes y directivos docentes estatales.\n- **¿A quién se aplica?** A quienes se vinculen a partir de su vigencia (art. 2).\n- **¿Cómo define el art. 6 al coordinador?** Auxilia y colabora con el rector en su cargo, en disciplina de alumnos o en funciones académicas o curriculares no lectivas.\n- **¿Qué requisitos pide el art. 10 al coordinador?** Licenciado en educación o profesional, más 5 años de experiencia profesional.\n- **¿Cuánto dura el periodo de prueba?** Hasta culminar el año escolar, con al menos 4 meses en el cargo (art. 12).\n- **¿Qué puntaje supera el periodo de prueba?** 60 % o más (art. 31).\n- **¿Cómo está organizado el escalafón?** 3 grados por formación y 4 niveles salariales (A–D) en cada uno (arts. 20 y 21).\n- **¿Cuáles son los tipos de evaluación?** Periodo de prueba, desempeño anual y competencias (art. 27).\n- **¿Quién evalúa el desempeño del coordinador?** El rector; al rector lo evalúa su superior jerárquico (art. 32).\n- **¿Qué pasa con menos de 60 % en desempeño dos años seguidos?** Exclusión del escalafón y retiro; el directivo que venía de la docencia estatal regresa a ella (art. 36).",
+"orden": 144
+},
+{
+"clave": "ec-2026-11-03",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "gestion",
+"tema": "Gobierno escolar",
+"titulo": "Gobierno escolar: Consejo Directivo, Consejo Académico y el papel del Coordinador",
+"resumen": "Fichas de repaso · Gestión directiva",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué órganos forman el gobierno escolar?** Rector, Consejo Directivo y Consejo Académico (Ley 115, art. 142).\n- **¿Quién convoca y preside el Consejo Directivo?** El rector (Ley 115, art. 143).\n- **¿Cuántos docentes van al Consejo Directivo y cómo se eligen?** Dos, por mayoría en asamblea de docentes (Decreto 1075, art. 2.3.3.1.5.4).\n- **¿Qué estudiante integra el Consejo Directivo?** Uno del último grado, elegido por el Consejo de Estudiantes.\n- **¿Plazo para integrar el Consejo Directivo?** Primeros 60 días calendario desde el inicio de clases.\n- **¿Quién adopta el manual de convivencia?** El Consejo Directivo (Decreto 1860, art. 23).\n- **¿Quiénes integran el Consejo Académico?** El rector, los directivos docentes y un docente por área del plan de estudios (Decreto 1075, art. 2.3.3.1.5.7).\n- **¿Quién decide los reclamos de estudiantes sobre la evaluación?** El Consejo Académico.\n- **¿Una docente encargada como coordinadora sigue como representante docente en el Consejo Directivo?** No: pierde la calidad de docente (Concepto 23001 de 2017, Función Pública).\n- **¿Plazo para elegir al personero?** Primeros 30 días calendario de actividades académicas (art. 2.3.3.1.5.11).",
+"orden": 145
+},
+{
+"clave": "ec-2026-11-04",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "convivencia",
+"tema": "Ruta de atención (Ley 1620)",
+"titulo": "Ley 1620 de 2013 y Decreto 1965: Sistema Nacional de Convivencia Escolar y Comité Escolar de Convivencia",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué crea la Ley 1620 de 2013?** El Sistema Nacional de Convivencia Escolar y la Ruta de Atención Integral.\n- **¿Cuáles son los tres niveles del Sistema?** Nacional, territorial y escolar (art. 6).\n- **¿Quién preside el Comité Escolar de Convivencia?** El rector (Ley 1620, art. 12).\n- **¿Cuántos integrantes tiene el comité según el art. 12?** Siete, incluido el coordinador cuando exista el cargo.\n- **¿Cada cuánto sesiona como mínimo el comité?** Una vez cada dos meses (Decreto 1965, art. 23).\n- **¿Puede sesionar el comité sin el presidente?** No, aunque haya quórum (Decreto 1965, art. 24).\n- **¿Quién conforma el comité y dónde queda su reglamento?** El consejo directivo; el reglamento hace parte del Manual de Convivencia (Decreto 1965, art. 22).\n- **¿Cuáles son los cuatro componentes de la Ruta?** Promoción, prevención, atención y seguimiento (art. 30).\n- **¿Dónde se reportan los casos para su seguimiento?** En el Sistema de Información Unificado de Convivencia Escolar (art. 28).\n- **¿Qué revisa el colegio cada año con la comunidad?** El PEI, el Manual de Convivencia y el sistema de evaluación (art. 17).",
+"orden": 146
+},
+{
+"clave": "ec-2026-11-06",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "normativa",
+"tema": "Estatutos docentes",
+"titulo": "Lectura crítica y juicio situacional sobre la evaluación docente en el Decreto 1278",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué tipos de evaluación fija el art. 27 del Decreto 1278?** Periodo de prueba, desempeño anual ordinaria y competencias.\n- **¿Cuánto tiempo en el cargo exige el periodo de prueba para evaluarse ese año?** Al menos cuatro meses (arts. 12 y 31).\n- **¿Con qué puntaje se supera el periodo de prueba?** 60 % o más en desempeño y competencias (art. 31).\n- **¿Qué pasa con el directivo escalafonado que no supera el periodo de prueba?** Regresa a la docencia cuando exista vacante (art. 31).\n- **¿Quién es responsable de la evaluación anual de desempeño de los docentes?** El rector o director de la institución (art. 32).\n- **¿A quién se le hace la evaluación anual de desempeño?** A quien haya servido en el establecimiento más de tres meses en el año (art. 32).\n- **¿Qué instrumentos menciona el art. 33?** Observación de clases, superiores y colegas, encuestas a padres y estudiantes, consejo directivo, autoevaluación y evaluación de directivos por docentes.\n- **¿Cuándo se excluye del escalafón a un docente por desempeño?** Con menos de 60 % durante dos años consecutivos (art. 36).\n- **¿La evaluación de competencias es obligatoria?** No: es voluntaria, para ascender o reubicarse; máximo seis años entre una y otra (art. 35).\n- **¿Qué papel da el art. 6 al coordinador?** Auxiliar y colaborar con el rector en lo académico, lo curricular no lectivo y la disciplina de los alumnos.",
+"orden": 147
+},
+{
+"clave": "ec-2026-11-09",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "normativa",
+"tema": "Régimen disciplinario",
+"titulo": "Mapa normativo: qué norma responde a cada situación del colegio",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Entre qué edades es obligatoria la educación y qué mínimo comprende?** De 5 a 15 años; mínimo un año de preescolar y nueve de básica (Constitución, art. 67).\n- **¿Dónde es gratuita la educación según la Constitución?** En las instituciones del Estado (art. 67).\n- **¿Qué artículo dice que los derechos de los niños prevalecen sobre los de los demás?** Constitución, art. 44.\n- **¿Qué exige el art. 68 a quienes enseñan?** Reconocida idoneidad ética y pedagógica.\n- **¿Qué artículo de la Ley 115 desarrolla la participación de la comunidad educativa del art. 68?** El art. 6.\n- **¿Qué artículo de la Ley 715 fija las funciones del rector?** El art. 10.\n- **¿Quién distribuye las asignaciones académicas de los docentes?** El rector (Ley 715, num. 10.9).\n- **¿Quién impone las sanciones del control interno disciplinario?** El rector (Ley 715, num. 10.11).\n- **¿El coordinador integra el comité escolar de convivencia?** Sí, \"cuando exista este cargo\" (Ley 1620, art. 12).\n- **¿Qué artículo de la Ley 1620 define la Ruta de Atención Integral?** El art. 29.",
+"orden": 148
+},
+{
+"clave": "ec-2026-11-10",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "gestion",
+"tema": "Mejoramiento institucional",
+"titulo": "Guía 34 del MEN: áreas de gestión y ruta de mejoramiento",
+"resumen": "Fichas de repaso · Gestión directiva",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Cuáles son las cuatro áreas de gestión de la Guía 34?** Directiva; académica; administrativa y financiera; de la comunidad.\n- **¿Cuáles son las tres etapas de la ruta de mejoramiento?** Autoevaluación institucional, Plan de Mejoramiento Institucional (PMI) y seguimiento y evaluación.\n- **¿A qué área pertenece el clima escolar?** A la gestión directiva.\n- **¿A qué área pertenece el gobierno escolar?** A la gestión directiva.\n- **¿Cuáles son los procesos de la gestión académica?** Diseño pedagógico (curricular), prácticas pedagógicas, gestión de aula y seguimiento académico.\n- **¿A qué área pertenecen participación y convivencia y prevención de riesgos?** A la gestión de la comunidad.\n- **¿A qué área pertenece el talento humano?** A la gestión administrativa y financiera.\n- **¿Cuáles son los cuatro niveles de la escala de valoración?** Existencia, pertinencia, apropiación y mejoramiento continuo.\n- **¿Qué significa el nivel “apropiación”?** Acciones más articuladas y conocidas por la comunidad educativa.\n- **¿Qué debe tener cada acción del PMI?** Objetivo, meta, indicador, responsable, cronograma y recursos.",
+"orden": 149
+},
+{
+"clave": "ec-2026-11-11",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "normativa",
+"tema": "Constitución y Ley 115",
+"titulo": "Constitución Política, artículos 44, 67 y 68",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué artículo dice que los derechos de los niños prevalecen sobre los de los demás?** El art. 44 de la Constitución.\n- **¿Quiénes están obligados a asistir y proteger al niño (art. 44)?** La familia, la sociedad y el Estado.\n- **¿Quién puede exigir que se cumpla el art. 44?** Cualquier persona, ante la autoridad competente.\n- **¿Cómo define el art. 67 a la educación?** Como un derecho de la persona y un servicio público con función social.\n- **¿Entre qué edades es obligatoria la educación?** Entre los 5 y los 15 años (art. 67).\n- **¿Qué comprende como mínimo la educación obligatoria?** Un año de preescolar y nueve de educación básica (art. 67).\n- **¿Es gratuita la educación en los colegios oficiales?** Sí, sin perjuicio de cobrar derechos académicos a quienes puedan pagarlos (art. 67).\n- **¿Qué debe asegurar el Estado a los menores, según el art. 67?** Las condiciones para su acceso y permanencia en el sistema educativo.\n- **¿Qué dice el art. 68 sobre la educación religiosa en colegios del Estado?** Nadie puede ser obligado a recibirla.\n- **¿Qué dos obligaciones especiales del Estado fija el art. 68?** Erradicar el analfabetismo y educar a personas con limitaciones o capacidades excepcionales.",
+"orden": 150
+},
+{
+"clave": "ec-2026-11-12",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "gestion",
+"tema": "Inclusión",
+"titulo": "Decreto 1421 de 2017, educación inclusiva, PIAR y DUA",
+"resumen": "Fichas de repaso · Pedagogía, evaluación e inclusión",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué norma modifica el Decreto 1421 de 2017?** Adiciona una sección al Decreto 1075 de 2015 (artículos 2.3.3.5.x).\n- **¿Cuándo se expidió el Decreto 1421?** El 29 de agosto de 2017.\n- **¿Qué es el DUA?** Diseño de entornos, programas y servicios que todas las personas puedan usar, planeado desde el inicio para todo el grupo.\n- **¿Qué son los ajustes razonables?** Acciones, adaptaciones, estrategias, apoyos, recursos o modificaciones necesarias y adecuadas para un estudiante concreto.\n- **¿Quién lidera el diseño del PIAR?** Los docentes de aula con el docente de apoyo, la familia y el estudiante.\n- **¿En qué plazo se elabora el PIAR?** En el primer trimestre del año escolar; si el ingreso es extemporáneo, máximo 30 días.\n- **¿Cada cuánto se actualiza el PIAR?** Anualmente.\n- **¿Quiénes firman el acta de acuerdo?** El acudiente, el directivo, el docente de apoyo y los docentes a cargo (art. 2.3.3.5.2.3.6).\n- **¿A quién se puede entregar la historia escolar?** A otro establecimiento por traslado o a la familia por retiro; es confidencial.\n- **¿Dónde se reporta al estudiante con discapacidad?** En el SIMAT, al matricularlo, retirarlo o trasladarlo (art. 2.3.3.5.2.3.1, lit. c, num. 2).",
+"orden": 151
+},
+{
+"clave": "ec-2026-11-13",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "normativa",
+"tema": "Ley 715 y Decreto 1075",
+"titulo": "Lectura crítica y juicio situacional con la Ley 115 y la Ley 715 (gobierno escolar y rectoría)",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Quiénes conforman el gobierno escolar de un colegio estatal?** Rector, Consejo Directivo y Consejo Académico (Ley 115, art. 142).\n- **¿Quién preside y convoca el Consejo Directivo?** El rector (Ley 115, art. 143).\n- **¿El coordinador es miembro del Consejo Directivo?** No. El art. 143 de la Ley 115 no lo incluye entre sus integrantes.\n- **¿Quiénes integran el Consejo Académico?** Los directivos docentes y un docente por cada área o grado (Ley 115, art. 145).\n- **¿Qué órgano adopta el reglamento de la institución?** El Consejo Directivo (Ley 115, art. 144).\n- **¿Quién fija los criterios de asignación de cupos?** El Consejo Directivo (Ley 115, art. 144).\n- **¿Quién distribuye las asignaciones académicas?** El rector (Ley 715, art. 10.9).\n- **¿Cada cuánto rinde informe el rector al Consejo Directivo?** Al menos cada seis meses (Ley 715, art. 10.15).\n- **¿Quién administra el Fondo de Servicios Educativos?** El rector (Ley 715, art. 10.16).\n- **En lectura crítica, ¿qué es un supuesto?** Una idea no dicha que el argumento necesita para que la conclusión se sostenga.",
+"orden": 152
+},
+{
+"clave": "ec-2026-11-16",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "normativa",
+"tema": "Ley 715 y Decreto 1075",
+"titulo": "Decreto 1075 de 2015 (Decreto Único Reglamentario del Sector Educación)",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué es el Decreto 1075 de 2015?** El Decreto Único Reglamentario del Sector Educación, expedido el 26 de mayo de 2015.\n- **¿Qué significa cada cifra de un artículo como 2.3.3.1.5.4?** Libro.Parte.Título.Capítulo.Sección.Artículo.\n- **¿De qué tratan los Libros 1 y 2?** Libro 1: estructura del sector educativo. Libro 2: régimen reglamentario del sector.\n- **¿Cuáles son los órganos del gobierno escolar?** Consejo Directivo, Consejo Académico y Rector (art. 2.3.3.1.5.3).\n- **¿Quiénes integran el Consejo Académico?** El rector, los directivos docentes y un docente por cada área del plan de estudios (art. 2.3.3.1.5.7).\n- **¿En qué plazo se elige el personero?** Dentro de los 30 días calendario siguientes al inicio de clases (art. 2.3.3.1.5.11).\n- **¿Dónde quedó compilado el Decreto 1290 de 2009?** En la Sección 2.3.3.3.3; la definición del SIEE está en el art. 2.3.3.3.3.4.\n- **¿Cada cuánto sesiona como mínimo el Comité Escolar de Convivencia?** Una vez cada dos meses (art. 2.3.5.2.3.2).\n- **¿Qué artículo clasifica las situaciones Tipo I, II y III?** El art. 2.3.5.4.2.6 (compila el Decreto 1965 de 2013).\n- **¿Qué parte del 1075 subrogó el Decreto 915 de 2016?** El Capítulo 1, Título 1, Parte 4 del Libro 2: el concurso de ingreso a la carrera docente.",
+"orden": 153
+},
+{
+"clave": "ec-2026-11-17",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "gestion",
+"tema": "PEI y currículo",
+"titulo": "El PEI: componentes, construcción y adopción",
+"resumen": "Fichas de repaso · Gestión directiva",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué artículo de la Ley 115 obliga a tener PEI?** El art. 73.\n- **¿Dónde está hoy compilado el contenido del PEI?** Decreto 1075 de 2015, art. 2.3.3.1.4.1 (antes Decreto 1860, art. 14).\n- **¿Cuántos aspectos mínimos tiene el PEI?** 14.\n- **¿Quién adopta el PEI?** El Consejo Directivo, en consulta con el Consejo Académico.\n- **¿Quién convoca la formulación y deliberación del PEI?** El Consejo Directivo, con participación equitativa de los estamentos.\n- **¿Quién puede pedir modificaciones al PEI?** Cualquier estamento de la comunidad educativa o el rector.\n- **¿Cada cuánto se revisa el plan operativo del PEI?** Por lo menos cada año.\n- **¿Ante quién se registra el PEI?** Ante la secretaría de educación de la entidad territorial (art. 2.3.3.1.4.3).\n- **¿Quién dirige la preparación del PEI?** El rector, con la participación de los distintos actores (Ley 715 de 2001).\n- **¿Qué función del Coordinador toca el PEI en la inducción?** La 15: inducir a docentes nuevos en el PEI, el modelo pedagógico, el SIEE y el Manual de Convivencia.",
+"orden": 154
+},
+{
+"clave": "ec-2026-11-18",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "normativa",
+"tema": "Estatutos docentes",
+"titulo": "Decreto 2277 de 1979 (Estatuto Docente) y sus diferencias con el 1278",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿A quiénes rige hoy el Decreto 2277 de 1979?** A los educadores vinculados antes del Decreto 1278 de 2002.\n- **¿Cuántos grados tiene el escalafón del 2277?** 14 grados (art. 9).\n- **¿En qué grado entra un licenciado en Ciencias de la Educación?** Grado 7, sin requisitos de capacitación ni experiencia (art. 10).\n- **¿Qué exige el grado 14?** Licenciado, posgrado en educación u obra, un curso y 3 años en el grado 13 (art. 10).\n- **¿Cuánto tiempo reconoce cada obra escrita aceptada?** 2 años de servicio, hasta tres obras (art. 42).\n- **¿Qué requisitos tiene el ingreso a la carrera en el 2277?** Estar escalafonado, nombrado en propiedad y posesionado (art. 27).\n- **¿Qué carácter tiene el cargo de coordinador en el 2277?** Carácter docente; se provee con escalafonados (art. 32).\n- **Cite dos causales de mala conducta del art. 46** Castigos físicos o denigrantes a estudiantes; tráfico de calificaciones.\n- **¿Cuántos días de permiso remunerado da el art. 65 y quién lo autoriza?** Hasta 3 días hábiles consecutivos, con justa causa; lo autoriza el rector o director.\n- **¿Qué exige pasarse del 2277 al 1278?** Superar la evaluación del periodo de prueba, renunciar y ser nombrado de nuevo (arts. 65 y 66 del 1278).",
+"orden": 155
+},
+{
+"clave": "ec-2026-11-19",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "gestion",
+"tema": "PEI y currículo",
+"titulo": "Referentes de calidad del MEN (lineamientos, estándares y DBA) en el plan de estudios",
+"resumen": "Fichas de repaso · Pedagogía, evaluación e inclusión",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué artículo de la Ley 115 define el currículo?** El art. 76.\n- **¿Qué incluye el currículo según el art. 76?** Criterios, planes de estudio, programas, metodologías, procesos y los recursos para ejecutar el PEI.\n- **¿Dentro de qué límites opera la autonomía escolar (art. 77)?** La ley, el PEI y los lineamientos del MEN.\n- **¿Quién asesora el diseño curricular de los colegios estatales?** La secretaría de educación de la entidad territorial (parágrafo del art. 77).\n- **¿Qué diseña el MEN según el art. 78?** Lineamientos generales de los procesos curriculares e indicadores de logros por grado.\n- **¿Qué hace el rector ante cambios significativos al currículo?** Los presenta a la secretaría de educación para verificar que cumplan la ley (art. 78).\n- **¿Qué debe fijar el plan de estudios (art. 79)?** Objetivos por niveles, grados y áreas, metodología, distribución del tiempo y criterios de evaluación y administración.\n- **Lineamiento vs. estándar** El lineamiento da el enfoque del área; el estándar precisa lo que se debe saber y saber hacer por grupo de grados.\n- **¿Cuándo y para qué áreas salieron los primeros DBA?** 30 de junio de 2015, matemáticas y lenguaje, de 1.º a 11.º.",
+"orden": 156
+},
+{
+"clave": "ec-2026-11-20",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "normativa",
+"tema": "Estatutos docentes",
+"titulo": "Lectura crítica y juicio situacional con los estatutos docentes (Decretos 2277 y 1278)",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿A quién se aplica el Decreto 1278?** A quienes se vinculen a partir de su vigencia (art. 2).\n- **¿Cuántos grados tiene el escalafón del Decreto 2277?** Catorce, del 1 al 14 (art. 9).\n- **¿Cómo está organizado el escalafón del Decreto 1278?** Tres grados, cada uno con niveles A, B, C y D (art. 20).\n- **¿Qué título exige el Grado 3 del Decreto 1278?** Maestría o doctorado en un área afín (art. 21).\n- **¿Cómo se asciende en el Decreto 2277?** Por tiempo de servicio, títulos docentes y cursos de capacitación (arts. 10 a 13).\n- **¿Hasta cuándo dura el periodo de prueba en el 1278?** Hasta terminar el año escolar en que se hizo el nombramiento (art. 12).\n- **¿Qué calificación supera el periodo de prueba?** 60 % o más, con al menos cuatro meses de servicio en el año (art. 31).\n- **¿Cuáles son los tres tipos de evaluación del 1278?** Periodo de prueba, desempeño anual y competencias (art. 27).\n- **¿Qué resultado en competencias habilita ascenso o reubicación?** Más de 80 % (art. 36).\n- **¿Qué pasa con menos de 60 % en desempeño dos años seguidos?** Exclusión del escalafón (art. 36).",
+"orden": 157
+},
+{
+"clave": "ec-2026-11-23",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "normativa",
+"tema": "Infancia y adolescencia (Ley 1098)",
+"titulo": "Ley 1098 de 2006 (Código de Infancia y Adolescencia) y las obligaciones del colegio",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿A quién protege la Ley 1098 y cómo distingue niño de adolescente?** A todo menor de 18 años; niño de 0 a 12, adolescente de 12 a 18 (art. 3).\n- **¿Qué se presume si hay duda sobre la edad?** La edad inferior (art. 3).\n- **¿Qué es el interés superior?** El mandato de garantizar de forma integral y simultánea todos los derechos de la niñez (art. 8).\n- **¿Qué norma se aplica si dos disposiciones chocan?** La más favorable al interés superior del niño (art. 9, prevalencia).\n- **¿Qué artículo fija las obligaciones especiales de las instituciones educativas?** El art. 42 (12 numerales: acceso, permanencia, dignidad, no discriminación, entre otros).\n- **¿Qué exige el parágrafo 1 del art. 42 al PEI?** Un módulo para fortalecer a padres y cuidadores en crianza.\n- **¿Cuál es la obligación ética fundamental del colegio?** Garantizar el pleno respeto a la dignidad, vida e integridad física y moral en la convivencia escolar (art. 43).\n- **¿Qué dice el art. 44, num. 9?** Reportar a las autoridades competentes el abuso, el maltrato o las peores formas de trabajo infantil detectados.\n- **¿Qué prohíbe el art. 45?** Sanciones que causen daño físico o emocional o afecten la dignidad, también en el manual de convivencia.\n- **¿Qué garantiza el art. 26 en un proceso disciplinario?** El debido proceso y el derecho del estudiante a ser escuchado y a que su opinión se tenga en cuenta.",
+"orden": 158
+},
+{
+"clave": "ec-2026-11-24",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "convivencia",
+"tema": "Manual de convivencia",
+"titulo": "Manual de convivencia: contenidos, construcción y actualización",
+"resumen": "Fichas de repaso · Gestión directiva",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué norma obliga a tener manual de convivencia?** Ley 115 de 1994, art. 87.\n- **¿Cuándo lo aceptan padres y estudiantes?** Al firmar la matrícula (Ley 115, art. 87).\n- **¿Quién adopta el manual?** El Consejo Directivo (Decreto 1075, art. 2.3.3.1.5.6, lit. c).\n- **¿De qué documento hace parte el manual?** Del PEI (Decreto 1075, art. 2.3.3.1.4.1, num. 7).\n- **¿Qué artículo del 1075 lista los 12 aspectos del manual?** El art. 2.3.3.1.4.4.\n- **¿Qué exige la Ley 1620, art. 21?** Incluir en el manual la Ruta de Atención Integral y sus protocolos.\n- **¿Cada cuánto se revisa el manual?** Cada año, junto con el PEI y el SIEE (Ley 1620, art. 17, num. 4).\n- **¿Quién lidera la revisión anual?** El rector, dentro del Plan de Mejoramiento Institucional (Ley 1620, art. 18, num. 3).\n- **¿Qué instancia coordina la construcción y el ajuste del manual?** El Comité Escolar de Convivencia (Decreto 1965, art. 29, par. 2).\n- **¿Cómo se clasifican las situaciones en el manual?** Tipo I, II y III (Decreto 1965, art. 40).",
+"orden": 159
+},
+{
+"clave": "ec-2026-11-25",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "normativa",
+"tema": "Jornada y asignación académica",
+"titulo": "Jornada escolar, jornada laboral y asignación académica",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué norma original regula jornada escolar y laboral?** Decreto 1850 de 2002, compilado en el Decreto 1075 de 2015 (Libro 2, Parte 4, Título 3).\n- **¿Qué decreto de 2025 modificó la jornada?** Decreto 0277 del 12 de marzo de 2025 (arts. 2.4.3.1.2, 2.4.3.2.1 y 2.4.3.3.3 del 1075).\n- **Intensidad mínima semanal en primaria** 25 horas de 60 min (1.000 al año).\n- **Intensidad mínima en secundaria y media académica** 30 horas semanales (1.200 al año); media técnica 37 (1.480).\n- **Asignación académica en secundaria y media** 22 horas semanales; primaria 25; preescolar 20.\n- **¿Qué es el descanso pedagógico?** 5 minutos de cada periodo de 60 minutos, actividad curricular de bienestar sin restar intensidad.\n- **Permanencia diaria del docente de aula** 6 horas continuas en el colegio + 2 autónomas = 8 horas de jornada laboral.\n- **¿Cómo cumple el coordinador su jornada?** 8 horas diarias, distribuidas entre las jornadas y sedes a su cargo.\n- **Distribución del calendario para docentes** 40 semanas lectivas, 5 de desarrollo institucional y 7 de vacaciones.\n- **¿Puede el consejo directivo autorizar reponer clases tras un paro?** No. Modificar el calendario compete al Gobierno Nacional (Decreto 1850, art. 15).",
+"orden": 160
+},
+{
+"clave": "ec-2026-11-26",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "normativa",
+"tema": "Referentes de calidad del MEN",
+"titulo": "Modelo pedagógico, currículo y plan de estudios desde la coordinación",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué artículo de la Ley 115 define el currículo?** El art. 76.\n- **¿Qué incluye el currículo además del plan de estudios?** Criterios, programas, metodologías, procesos y recursos humanos, académicos y físicos para ejecutar el PEI.\n- **¿Qué artículo consagra la autonomía escolar?** El art. 77 de la Ley 115.\n- **¿Quién asesora el diseño del currículo en colegios estatales?** Las secretarías de educación (parágrafo del art. 77).\n- **¿Quién fija los lineamientos generales de los procesos curriculares?** El MEN (art. 78).\n- **Ante un cambio curricular significativo, ¿qué hace el rector?** Lo presenta a la secretaría de educación, que verifica requisitos legales (art. 78).\n- **¿Qué debe establecer el plan de estudios?** Objetivos por nivel, grado y área, metodología, distribución del tiempo y criterios de evaluación y administración (art. 79).\n- **¿Cuántas áreas obligatorias hay y qué porcentaje mínimo ocupan?** Nueve; mínimo el 80 % del plan de estudios (art. 23).\n- **¿Qué órgano organiza el plan de estudios y orienta su ejecución?** El Consejo Académico (Decreto 1075, art. 2.3.3.1.5.7, lit. c).",
+"orden": 161
+},
+{
+"clave": "ec-2026-11-27",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "normativa",
+"tema": "Infancia y adolescencia (Ley 1098)",
+"titulo": "Ley 1098 y debido proceso escolar",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué artículo de la Ley 1098 fija la obligación ética fundamental de los colegios?** El artículo 43: garantizar dignidad, vida e integridad física y moral en la convivencia escolar.\n- **¿Qué tipo de mecanismos deben tener los reglamentos según el art. 43?** Disuasivos, correctivos y reeducativos contra la agresión, la burla y la humillación.\n- **¿Cuántas obligaciones complementarias trae el art. 44 de la Ley 1098?** Diez numerales.\n- **¿Qué numeral del art. 44 obliga a reportar abuso o maltrato?** El numeral 9: reportar a las autoridades competentes abuso, maltrato o peores formas de trabajo infantil.\n- **¿Qué prohíbe el art. 45 de la Ley 1098?** Sanciones con maltrato físico o psicológico o que afecten la dignidad, y su inclusión en el manual de convivencia.\n- **¿Qué artículo constitucional consagra el debido proceso?** El artículo 29, aplicable a toda actuación judicial y administrativa.\n- **¿Qué artículo de la Ley 1620 regula el manual de convivencia?** El artículo 21: derechos, deberes, Ruta de Atención Integral y proceso ante incumplimientos.\n- **¿Qué debe contener como mínimo el manual para sancionar?** Las faltas, las sanciones y el procedimiento previo a imponerlas.\n- **¿Qué ordenó la T-478 de 2015 sobre los manuales?** Que el MEN revisara en un año todos los manuales para que respeten orientación sexual e identidad de género.\n- **¿Qué lugar ocupa la vía penal según la T-478?** Es el último recurso; primero van los procesos pedagógicos y el diálogo.",
+"orden": 162
+},
+{
+"clave": "ec-2026-11-30",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "normativa",
+"tema": "Régimen disciplinario",
+"titulo": "Código General Disciplinario (Ley 1952 de 2019)",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué norma rige lo disciplinario de docentes y directivos oficiales?** El Código General Disciplinario, Ley 1952 de 2019, reformado por la Ley 2094 de 2021.\n- **¿Desde cuándo rige el CGD?** Desde el 29 de marzo de 2022.\n- **¿Cómo se clasifican las faltas?** Gravísimas, graves y leves (arts. 46 y 47).\n- **¿Qué sanción tiene una falta gravísima dolosa?** Destitución e inhabilidad general de 10 a 20 años (art. 48).\n- **¿Qué sanción tiene una falta grave dolosa?** Suspensión de 3 a 18 meses (art. 48).\n- **¿Qué sanción tiene una falta leve culposa?** Amonestación escrita (art. 48).\n- **¿Se sanciona la culpa leve?** No. Solo se sanciona con dolo o culpa grave o gravísima; no hay responsabilidad objetiva.\n- **¿En cuánto prescribe la acción disciplinaria?** En 5 años; en 12 para las faltas del art. 52 (art. 33).\n- **¿Procede la acción por una queja anónima?** No, salvo que cumpla requisitos mínimos de verificación (art. 86).\n- **¿Puede el coordinador sancionar a un docente?** No. Documenta, informa al rector y remite a control disciplinario interno o a la Procuraduría.",
+"orden": 163
+},
+{
+"clave": "ec-2026-12-01",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "gestion",
+"tema": "Liderazgo pedagógico",
+"titulo": "Liderazgo pedagógico y acompañamiento a docentes desde la coordinación",
+"resumen": "Fichas de repaso · Funciones del Coordinador",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué norma contiene el Manual de Funciones del Coordinador?** Resolución 3842 de 2022 del MEN, Anexo Técnico, sección 1.3.\n- **¿Cómo describe el Anexo la labor del Coordinador?** Lidera, participa y gestiona el trabajo de los docentes, bajo las orientaciones del rector.\n- **¿Qué función trata la innovación pedagógica y los planes de mejoramiento docente?** La función 9.\n- **¿Qué función se refiere a orientar reuniones de área, ciclo y equipos pedagógicos?** La función 10.\n- **¿Qué función trata el seguimiento a las asignaciones académicas de los docentes?** La función 14, con retroalimentación.\n- **¿Qué función trata la inducción de docentes nuevos?** La función 15.\n- **¿Quién es responsable de la evaluación anual de desempeño en el Decreto 1278?** El rector o director (art. 32); el Coordinador aporta evidencias.\n- **¿Cuáles son los cuatro pasos del ciclo de acompañamiento?** Acuerdo previo, observación, retroalimentación y seguimiento.\n- **¿Cómo debe ser la retroalimentación al docente?** Pronta, privada, basada en evidencias, empieza por fortalezas y cierra con 1 o 2 compromisos.\n- **¿Qué cambió en la Guía 34 en agosto de 2026?** Pasó de 19 a 15 procesos y de 93 a 45 componentes; autoevaluación, PMI y seguimiento son un proceso continuo.",
+"orden": 164
+},
+{
+"clave": "ec-2026-12-02",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "normativa",
+"tema": "Participación de las familias",
+"titulo": "Participación de las familias (Decreto 1286 de 2005, Ley 2025 de 2020 y Decreto 459 de 2024)",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Cuántas veces al año se reúne, como mínimo, la asamblea general de padres?** Dos veces, convocada por el rector (Decreto 1286, art. 4).\n- **¿Cuándo convoca el rector la elección del consejo de padres?** Durante el primer mes del año escolar (art. 5).\n- **¿Cuántos padres por grado integran el consejo de padres?** De 1 a 3 por grado, según el PEI (art. 5).\n- **¿Cuántas reuniones mínimas al año tiene el consejo de padres?** Tres; no cobra cuotas ni se registra ante autoridad (art. 6).\n- **¿Cuántos representantes de padres hay en el consejo directivo y en qué plazo se eligen?** Dos, dentro de los primeros 30 días del año lectivo (art. 8).\n- **¿Puede un docente del colegio representar a los padres en el consejo directivo?** No; docentes, directivos y administrativos del mismo colegio están inhabilitados (art. 8).\n- **¿Cuándo elige la asociación de padres a uno de los dos representantes?** Cuando agrupa a la mitad más uno de los padres (art. 9, par. 2).\n- **¿Qué mayoría exige una cuota extraordinaria de la asociación?** 3/4 de los asistentes a la asamblea (art. 11).\n- **¿Qué sanción cabe por inasistencia a la escuela para padres?** Solo pedagógica no pecuniaria, prevista en el manual y con derecho de defensa (Ley 2025, art. 4).\n- **¿Cuántos encuentros mínimos de escuela para padres al año?** Tres (Ley 2025, art. 6, par. 1; Decreto 459 de 2024).",
+"orden": 165
+},
+{
+"clave": "ec-2026-12-03",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "gestion",
+"tema": "Gestión académica",
+"titulo": "Evaluación formativa y uso pedagógico de los resultados Saber desde la coordinación",
+"resumen": "Fichas de repaso · Pedagogía, evaluación e inclusión",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Cuáles son los tres ámbitos de evaluación del Decreto 1290?** Internacional, nacional e institucional (art. 1).\n- **¿Quiénes hacen las pruebas censales nacionales?** El MEN y el ICFES (art. 1, num. 2).\n- **¿Cómo define el Decreto 1290 la evaluación institucional?** Proceso permanente y objetivo para valorar el nivel de desempeño de los estudiantes (art. 1, num. 3).\n- **¿Cuántos propósitos tiene la evaluación institucional?** Cinco (art. 3); solo uno es determinar la promoción.\n- **¿Qué propósito liga la evaluación con el PMI?** Aportar información para ajustar e implementar el plan de mejoramiento institucional (art. 3, num. 5).\n- **¿A cuántos estudiantes debe presentar el colegio a las pruebas censales?** A la totalidad de los matriculados en los grados evaluados (art. 11, num. 9).\n- **¿Qué numeral obliga a analizar periódicamente los informes de evaluación?** Art. 11, num. 8: para identificar prácticas que afecten el desempeño y hacer cambios.\n- **¿El acompañamiento para superar debilidades es derecho del estudiante?** Sí (art. 12, num. 4).\n- **¿Qué artículo de la Ley 115 crea el Sistema Nacional de Evaluación?** El artículo 80.\n- **¿Qué deben recibir las instituciones con resultados deficientes según la Ley 115?** Apoyo para mejorar sus procesos (art. 80).",
+"orden": 166
+},
+{
+"clave": "ec-2026-12-04",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "normativa",
+"tema": "Régimen disciplinario",
+"titulo": "Lectura crítica y juicio situacional con el Código General Disciplinario (Ley 1952 de 2019)",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué ley es el Código General Disciplinario vigente?** Ley 1952 de 2019, modificada por la Ley 2094 de 2021.\n- **¿Desde cuándo rige?** Desde el 29 de marzo de 2022.\n- **¿Qué norma consagra el deber de denunciar faltas y delitos?** Ley 1952, art. 38, numeral 25.\n- **¿Cómo se clasifican las faltas?** Gravísimas, graves y leves (art. 46).\n- **¿Cómo se sabe si una falta es gravísima?** Está señalada taxativamente en la ley (art. 47).\n- **¿Sanción para falta gravísima dolosa?** Destitución e inhabilidad general de 10 a 20 años (art. 48).\n- **¿Sanción para falta grave culposa?** Suspensión e inhabilidad especial de 1 a 12 meses (art. 48).\n- **¿Sanción para falta leve culposa?** Amonestación escrita (art. 48).\n- **¿En cuánto prescribe la acción disciplinaria por regla general?** 5 años (art. 33); 12 años para las faltas del art. 52.\n- **¿Puede el coordinador sancionar a un docente?** No. Informa a la autoridad competente; la potestad es de control disciplinario y la Procuraduría.",
+"orden": 167
+},
+{
+"clave": "ec-2026-12-07",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "normativa",
+"tema": "Derecho de petición",
+"titulo": "Derecho de petición (Ley 1755 de 2015) en el colegio",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué artículo de la Constitución consagra el derecho de petición?** El artículo 23.\n- **¿Qué ley regula hoy el derecho de petición?** La Ley 1755 de 2015, que sustituyó los arts. 13 a 33 del CPACA.\n- **Plazo general para responder una petición** 15 días siguientes a la recepción (art. 14).\n- **Plazo para peticiones de documentos e información** 10 días (art. 14, num. 1).\n- **Plazo para consultas a la autoridad** 30 días (art. 14, num. 2).\n- **¿Qué hacer si no se alcanza a responder a tiempo?** Informar antes del vencimiento, explicar el motivo y fijar un plazo que no exceda el doble del inicial.\n- **¿Una queja verbal en coordinación es petición?** Sí; puede presentarse verbalmente dejando constancia (art. 15).\n- **¿Qué hacer con una petición que no es de su competencia?** Informar al interesado y remitirla al competente en 5 días (art. 21).\n- **¿Qué pasa si el peticionario no completa la información pedida en un mes?** Se entiende que desistió (desistimiento tácito, art. 17).\n- **¿Qué consecuencia tiene no responder en término?** Es falta disciplinaria del servidor (art. 31).",
+"orden": 168
+},
+{
+"clave": "ec-2026-12-08",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "gestion",
+"tema": "Gestión académica",
+"titulo": "Evaluación anual de desempeño de docentes 1278 y el apoyo del coordinador",
+"resumen": "Fichas de repaso · Funciones del Coordinador",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué tres tipos de evaluación prevé el Decreto 1278?** Periodo de prueba, desempeño anual y competencias (art. 27).\n- **¿Quién es responsable de la evaluación anual de desempeño de los docentes?** El rector o director rural (Decreto 1278, art. 32; Decreto 3782, art. 6).\n- **¿Qué papel le da el Decreto 3782 al coordinador?** El rector puede apoyarse en los coordinadores para evaluar a docentes y coordinadores (art. 6).\n- **¿A quién se evalúa cada año?** A quien superó el periodo de prueba y laboró al menos tres meses en el establecimiento (Decreto 3782, art. 5).\n- **¿Cómo se ponderan las competencias?** Funcionales 70 % y comportamentales 30 % (Decreto 3782, art. 13).\n- **¿Cuántas áreas de gestión se evalúan a un docente y cuántas a un directivo?** Docente: 3 (académica, administrativa, comunitaria). Directivo: 4, se suma la directiva (arts. 15 y 16).\n- **¿Cuál es la escala de calificación?** 1 a 100: sobresaliente 90–100, satisfactorio 60–89, no satisfactorio 1–59 (art. 18).\n- **¿Qué pasa con dos calificaciones no satisfactorias consecutivas?** El docente es excluido del escalafón y retirado; el directivo que venía de la docencia estatal vuelve a ella (Decreto 1278, art. 36).\n- **¿Qué recursos proceden y en qué plazo?** Reposición y apelación, dentro de 15 días hábiles (Decreto 3782, art. 23).\n- **¿En qué norma está compilado hoy el Decreto 3782?** En el Decreto 1075 de 2015, arts. 2.4.1.5.1.1 y siguientes.",
+"orden": 169
+},
+{
+"clave": "ec-2026-12-09",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "normativa",
+"tema": "Estatutos docentes",
+"titulo": "Situaciones administrativas del docente (Decreto 1278)",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Cuáles son las tres situaciones administrativas del Decreto 1278?** Servicio activo; separación temporal del servicio o de sus funciones; retiro del servicio (art. 50).\n- **¿Quién concede el permiso remunerado a un docente?** El rector o director rural; al rector, su superior jerárquico (art. 57).\n- **¿Cuánto dura como máximo el permiso remunerado?** Hasta 3 días hábiles consecutivos en un mes, por causa justificada (art. 57).\n- **¿El permiso genera vacante?** No. Se pide y se concede por escrito y no genera vacante (art. 57).\n- **¿Cuánto dura la comisión de servicios?** Hasta 30 días, prorrogables una sola vez por otros 30 (art. 54).\n- **¿Cuál es el tope de la licencia no remunerada?** 3 meses por año calendario, continua o discontinua; no cuenta como tiempo de servicio (art. 59).\n- **¿Quién puede terminar antes una licencia no remunerada?** Solo el beneficiario, renunciando a ella; el nominador no puede revocarla ni prorrogarla (art. 59).\n- **¿Cuánto dura la comisión para cargo de libre nombramiento y remoción?** Hasta 3 años; ese tiempo no cuenta para ascensos ni reubicaciones (art. 56).\n- **¿Qué artículos del capítulo fueron declarados inexequibles?** El 61 (vacaciones) y el 62 (suspensión en el cargo).\n- **¿Qué es el encargo?** Designar temporalmente a alguien ya vinculado en propiedad para un cargo vacante (art. 14).",
+"orden": 170
+},
+{
+"clave": "ec-2026-12-10",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "normativa",
+"tema": "Servicio social y proyectos obligatorios",
+"titulo": "Proyectos pedagógicos transversales obligatorios (Ley 115, art. 14)",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué artículo de la Ley 115 fija la enseñanza obligatoria?** El artículo 14, modificado por la Ley 1029 de 2006.\n- **¿Cuántos literales tiene hoy el artículo 14?** Seis, de a) a f); el f) (seguridad vial) lo adicionó la Ley 1503 de 2011.\n- **¿Qué literales sí pueden exigir asignatura específica?** Solo a) Constitución e instrucción cívica y b) tiempo libre, educación física y deporte.\n- **¿Cómo se cumple la enseñanza del artículo 14?** Bajo la modalidad de proyectos pedagógicos (Decreto 1860, art. 36; Decreto 1075, art. 2.3.3.1.6.3).\n- **¿Quién fija la intensidad horaria de un proyecto pedagógico?** El plan de estudios del colegio; la norma no da cifra.\n- **¿Qué norma institucionaliza el PRAE?** El Decreto 1743 de 1994, obligatorio desde enero de 1995.\n- **¿En qué se basa un PRAE?** En diagnósticos ambientales locales, regionales o nacionales, incluidos en el PEI.\n- **¿Quién es responsable del PRAE?** Toda la comunidad educativa, a través de los órganos del gobierno escolar.\n- **¿Qué dos proyectos pedagógicos regula la Ley 1620, art. 20?** Educación para la sexualidad y educación para el ejercicio de los derechos humanos.\n- **¿Dónde se ubica la Cátedra de la Paz y cuántas temáticas mínimas?** En Sociales, Naturales y Educación Ambiental, o Ética y Valores; mínimo 2 de 12 temáticas.",
+"orden": 171
+},
+{
+"clave": "ec-2026-12-11",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "situacional",
+"tema": "Peticiones y respuestas",
+"titulo": "Lectura crítica y juicio situacional con el derecho de petición (Ley 1755 de 2015)",
+"resumen": "Fichas de repaso · Juicio situacional",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué ley regula el derecho de petición?** Ley 1755 de 2015, que sustituye el Título II del CPACA.\n- **Plazo general para resolver una petición** 15 días siguientes a la recepción (art. 14).\n- **Plazo para petición de documentos o información** 10 días (art. 14, num. 1).\n- **Plazo para una consulta** 30 días (art. 14, num. 2).\n- **Si no se puede responder a tiempo, ¿qué se hace?** Informar antes del vencimiento, con motivo y nueva fecha; máximo el doble del plazo inicial (parágrafo art. 14).\n- **Petición incompleta: ¿cuándo se requiere y cuánto tiene el peticionario?** Requerir dentro de 10 días; el peticionario tiene hasta 1 mes para completar (art. 17).\n- **Petición oscura** Se devuelve para corregir o aclarar dentro de los 10 días siguientes (art. 19).\n- **Riesgo inminente para la vida o integridad** Medidas de urgencia de inmediato (art. 20).\n- **Petición escrita dirigida a quien no es competente** Informar y remitir a la autoridad competente dentro de 5 días (art. 21).\n- **Más de 10 personas piden lo mismo** Puede darse una respuesta única (art. 22).",
+"orden": 172
+},
+{
+"clave": "ec-2026-12-14",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "normativa",
+"tema": "Servicio social y proyectos obligatorios",
+"titulo": "Servicio social estudiantil obligatorio y estudios constitucionales",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué artículo de la Ley 115 crea el servicio social obligatorio?** El art. 97: lo prestan los estudiantes de media durante los dos grados de estudio.\n- **¿Qué norma del MEN lo reglamenta en detalle?** La Resolución 4210 de 1996.\n- **¿Cuántas horas mínimas exige?** 80 horas de un proyecto pedagógico (Res. 4210, art. 6).\n- **¿En qué grados se presta?** 10.° y 11.° (educación media).\n- **¿Las 80 horas se cuentan dentro del horario de clases?** No: son adicionales a la intensidad académica, cultural y deportiva (art. 6).\n- **¿Es requisito de grado?** Sí: es condición indispensable para el título de bachiller (art. 7).\n- **¿En qué documentos institucionales debe estar?** En el currículo y el PEI; sus reglas, en el Manual de Convivencia (art. 2).\n- **¿Puede prestarse con entidades externas?** Sí, mediante convenios con entidades gubernamentales o no gubernamentales (art. 5).\n- **¿Qué exige la Ley 107 de 1994?** 50 horas de Estudios Constitucionales para obtener el título de bachiller (art. 1).\n- **¿Las horas constitucionales reemplazan el servicio social?** No: son dos requisitos de grado distintos y se cumplen por separado.",
+"orden": 173
+},
+{
+"clave": "ec-2026-12-15",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "gestion",
+"tema": "Mejoramiento institucional",
+"titulo": "Autoevaluación institucional y PMI (Guía 34 actualizada 2026)",
+"resumen": "Fichas de repaso · Gestión directiva",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Cómo se llama la Guía 34 actualizada en 2026?** Ruta de Mejoramiento Institucional para una Educación de Calidad.\n- **¿Cuáles son las cuatro áreas de gestión?** Directiva y estratégica, académica y pedagógica, administrativa y financiera, y de la comunidad.\n- **¿Cuáles son las tres etapas de la ruta?** Autoevaluación institucional, formulación del PMI y seguimiento.\n- **¿Cuál es la escala de valoración de cada componente?** Existencia, pertinencia, apropiación y mejoramiento continuo.\n- **¿Cuántos componentes tiene la guía actualizada?** 45 (antes 93).\n- **¿Con qué periodicidad se formula el PMI en la versión 2026?** Anual (deja atrás el enfoque trienal).\n- **¿En qué norma se apoya la autoevaluación anual?** Ley 115 de 1994, artículo 84.\n- **¿Qué pasa si la evaluación institucional sale negativa (art. 84)?** Se formula un plan remedial asesorado y supervisado por la Secretaría de Educación.\n- **Regla de oro de las acciones del PMI** Cada acción debe corresponder a un indicador, con responsable y plazo.\n- **¿Qué tres pasos tiene el seguimiento?** Ruta participativa de seguimiento, comunicación de resultados y retroalimentación para el nuevo ciclo.",
+"orden": 174
+},
+{
+"clave": "ec-2026-12-16",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "normativa",
+"tema": "Fondos de servicios y gratuidad",
+"titulo": "Fondos de Servicios Educativos y gratuidad educativa",
+"resumen": "Fichas de repaso · Normatividad",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué es el Fondo de Servicios Educativos?** Una cuenta contable de cada establecimiento estatal para gastos distintos de personal (Ley 715, arts. 11 y 12).\n- **¿Quién es el ordenador del gasto del FSE?** El rector o director rural, sin que eso implique representación legal (Decreto 4791, art. 4).\n- **¿Quién aprueba el presupuesto del FSE y cómo?** El Consejo Directivo, mediante acuerdo, antes de iniciar la vigencia (Decreto 4791, art. 5).\n- **¿Desde qué cuantía rige el estatuto de contratación estatal?** Contratos de más de 20 SMMLV (Ley 715, art. 13).\n- **¿Quién reglamenta la contratación de menos de 20 SMMLV?** El Consejo Directivo, mediante acuerdo.\n- **¿Puede un docente o directivo docente ser tesorero del FSE?** No. La tesorería o pagaduría no puede ejercerla personal docente ni directivo docente (Decreto 4791, art. 15).\n- **¿Qué condición debe cumplir todo gasto del FSE?** Estar relacionado con el PEI y no superar el flujo de caja.\n- **¿Qué es la gratuidad educativa?** La exención del pago de derechos académicos y servicios complementarios (Decreto 4807, art. 2).\n- **¿Qué grados cubre la gratuidad?** De transición a undécimo en instituciones estatales; no cubre ciclos de adultos ni grados 12 y 13.\n- **Cita dos gastos prohibidos con recursos de gratuidad.** Cursos preparatorios del ICFES y gastos suntuarios (también capacitación de funcionarios y alimentación salvo jornada extendida).",
+"orden": 175
+},
+{
+"clave": "ec-2026-12-17",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "gestion",
+"tema": "Gestión académica",
+"titulo": "Promoción escolar, promoción anticipada y comisiones de evaluación (Decreto 1290)",
+"resumen": "Fichas de repaso · Pedagogía, evaluación e inclusión",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Quién define los criterios de promoción escolar?** Cada establecimiento, en su SIEE (Decreto 1290, art. 6).\n- **¿Qué pasa con el cupo del estudiante no promovido?** El colegio debe garantizarle el cupo en todos los casos (art. 6).\n- **¿Quién fija el porcentaje de asistencia que incide en la promoción?** El establecimiento; la norma no fija un porcentaje (art. 6).\n- **¿En qué momento procede la promoción anticipada?** Durante el primer periodo del año escolar (art. 7).\n- **¿Quién recomienda y quién decide la promoción anticipada?** Recomienda el Consejo Académico; decide el Consejo Directivo (art. 7).\n- **¿Qué requisito previo exige la promoción anticipada respecto a la familia?** El consentimiento previo de los padres (art. 7).\n- **¿Qué norma obliga a crear comisiones de evaluación y promoción?** Decreto 1290, art. 11, numeral 5 (\"comisiones u otras instancias\").\n- **¿Cuáles son los cuatro niveles de la escala nacional?** Superior, Alto, Básico y Bajo (art. 5).\n- **¿Qué tope de reprobación eliminó el Decreto 1290?** El máximo de 5 % del Decreto 230 de 2002.\n- **¿Qué instancia debe estar siempre en la ruta de reclamaciones?** El Consejo Directivo.",
+"orden": 176
+},
+{
+"clave": "ec-2026-12-18",
+"rutas": [
+"coordinador",
+"rector"
+],
+"seccion": "lectura",
+"tema": "Lectura de textos educativos",
+"titulo": "Lectura crítica y juicio situacional con los Fondos de Servicios Educativos y la gratuidad",
+"resumen": "Fichas de repaso · Lectura crítica",
+"contenido": "> Repaso con fichas: lea la pregunta, intente responder de memoria y luego mire la respuesta. Después haga el reto del tema.\n\n## Fichas para aprender\n\n- **¿Qué cuatro preguntas le haces a un texto normativo?** ¿Quién actúa?, ¿qué verbo usa?, ¿con qué condición?, ¿hay excepción expresa?\n- **¿Qué palabra del art. 11 del Decreto 4791 cierra la lista de gastos permitidos?** «Sólo»: los recursos sólo pueden usarse en esos conceptos y con estricta relación con el PEI.\n- **¿Basta con que un gasto sea «pedagógico» para pagarlo con el FSE?** No. Debe estar en la lista del art. 11 y relacionarse estrictamente con el PEI.\n- **¿Qué cobros puede hacer un colegio estatal por derechos académicos o servicios complementarios?** Ninguno, de transición a undécimo (Decreto 4807, art. 2).\n- **¿Quién vela por que no haya cobros en ningún momento del año?** El rector (Decreto 4807, art. 11, num. 1.a).\n- **¿Cuál es la excepción a la prohibición de financiar alimentación con el FSE?** La alimentación de las jornadas extendidas y complementarias.\n- **¿Puede el coordinador recaudar o manejar dinero del FSE si el rector se lo pide?** No. La tesorería no puede ejercerla personal docente o directivo docente (Decreto 4791, art. 15).\n- **¿Quién reglamenta la contratación de menos de 20 SMMLV?** El Consejo Directivo, respetando igualdad, moralidad, imparcialidad y publicidad (Ley 715, art. 13).\n- **¿Puede el Consejo Directivo aprobar un preicfes pagado con el FSE?** No. Está prohibido (art. 13 del Decreto 4791, adicionado por el art. 10 del Decreto 4807).\n- **¿Qué distractores típicos aparecen en los casos de juicio situacional?** La opción omisiva («no es mi función») y la que se excede (el coordinador aprueba o recauda).",
+"orden": 177
+}
+]

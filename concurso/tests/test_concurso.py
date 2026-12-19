@@ -40,7 +40,7 @@ class Acceso(TestCase):
         self.assertNotContains(r, 'Banco de preguntas</a>')
         d = self.client.get('/concurso/preguntas/matematicas/').json()['preguntas']
         comps = {q['c'] for q in d}
-        self.assertEqual(comps, {'basicas', 'lectura', 'pedagogica', 'disciplinar'})
+        self.assertEqual(comps, {'basicas', 'lectura', 'pedagogica', 'disciplinar', 'normativa', 'situacional'})
         self.assertEqual(self.client.get('/concurso/preguntas/inventada/').status_code, 404)
 
     def test_sin_sesion_va_al_login(self):
@@ -129,7 +129,7 @@ class GuiasYDocumentos(TestCase):
         temas = {(g['seccion'], g['tema']) for g in datos}
         for p in json.loads(BASE.read_text(encoding='utf-8')):
             self.assertIn((p['componente'], p['tema']), temas, p['clave'])
-        self.assertEqual(Guia.objects.count(), len(datos))
+        self.assertEqual(Guia.objects.filter(clave__in=[g['clave'] for g in datos]).count(), len(datos))
         self.assertEqual(cargar_guias(), 0)
 
     def test_texto_seguro(self):
@@ -240,3 +240,27 @@ class CursosTipoKhan(TestCase):
         self.assertContains(r, 'cd-video-config')
         self.assertContains(r, '1AbCdEfGhIjKlMnOp_-q')
         self.assertContains(r, 'concurso/video.js')
+
+
+class PlanesDeEstudio(TestCase):
+    """Preguntas y fichas traídas de los planes de estudio diarios (matemáticas y coordinador)."""
+    def test_bien_formadas_y_cargadas(self):
+        from concurso.banco import ESTUDIO_GUIAS, ESTUDIO_PREGUNTAS, cargar_base, cargar_guias
+        from concurso.models import COMPONENTES, Guia
+        datos = json.loads(ESTUDIO_PREGUNTAS.read_text(encoding='utf-8'))
+        self.assertGreaterEqual(len(datos), 600)
+        for p in datos:
+            self.assertEqual(len(p['opciones']), 4, p['clave'])
+            self.assertIn(p['componente'], COMPONENTES, p['clave'])
+            for r in p['rutas']:
+                self.assertIn(p['componente'], RUTAS[r]['componentes'], p['clave'])
+            self.assertNotIn('Ibagu', json.dumps(p, ensure_ascii=False))
+        self.assertEqual(Pregunta.objects.filter(clave__startswith='e').count(), len(datos))
+        self.assertEqual(cargar_base(archivo=ESTUDIO_PREGUNTAS), 0)
+        guias = json.loads(ESTUDIO_GUIAS.read_text(encoding='utf-8'))
+        self.assertEqual(Guia.objects.filter(clave__in=[g['clave'] for g in guias]).count(), len(guias))
+        self.assertEqual(cargar_guias(archivo=ESTUDIO_GUIAS), 0)
+        # cada tema de una guía de repaso tiene preguntas para su reto
+        temas = set(Pregunta.objects.values_list('componente', 'tema'))
+        for g in guias:
+            self.assertIn((g['seccion'], g['tema']), temas, g['clave'])
