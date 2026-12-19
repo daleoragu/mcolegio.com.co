@@ -12,6 +12,10 @@ def _escena(k, titulo, elementos, notas=''):
             'elementos': elementos}
 
 
+def _ref(d):
+    return d.get('ref') or f'Art. {d.get("art", "")}'
+
+
 def contenido(diapos, estilo):
     pizarra = estilo == 'pizarra'
     efecto = 'dibujar' if pizarra else 'aparecer'
@@ -31,7 +35,7 @@ def contenido(diapos, estilo):
             alto_p = 360 if d.get('cita') else 640
             els.append(P._t(1, 110, 210, 1380, alto_p, puntos, 40, efecto=efecto, dur=2.4))
             if d.get('cita'):
-                els.append(P._t(2, 110, 600, 1380, 250, f'«{d["cita"]}»  (Art. {d["art"]})'[:P.MAX_TEXTO], 30,
+                els.append(P._t(2, 110, 600, 1380, 250, f'«{d["cita"]}»  ({_ref(d)})'[:P.MAX_TEXTO], 30,
                                 cursiva=True, fondo='#eff6ff', color='#1e3a8a', efecto=efecto, dur=2.0))
             escenas.append(_escena(k, d['t'], els))
         else:
@@ -44,7 +48,7 @@ def contenido(diapos, estilo):
             escenas.append(_escena(len(diapos) + k, 'Respuesta', [
                 P._t(0, 90, 60, 1420, 120, f'Respuesta: {LETRAS[d["r"]]}', 80, fuente=ft, negrita=True, efecto=efecto),
                 P._t(1, 110, 220, 1380, 300, d.get('e', ''), 42, efecto=efecto, dur=2.2),
-            ] + ([P._t(2, 110, 560, 1380, 280, f'«{d["cita"]}»  (Art. {d["art"]})'[:P.MAX_TEXTO], 30, cursiva=True,
+            ] + ([P._t(2, 110, 560, 1380, 280, f'«{d["cita"]}»  ({_ref(d)})'[:P.MAX_TEXTO], 30, cursiva=True,
                        fondo='#eff6ff', color='#1e3a8a', efecto=efecto)] if d.get('cita') else [])))
     if estilo == 'pizarra':
         for k, esc in enumerate(escenas):

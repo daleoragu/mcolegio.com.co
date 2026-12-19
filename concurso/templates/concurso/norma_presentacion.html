@@ -74,7 +74,7 @@
   <div class="np-arriba">
     <a class="np-btn" href="{% url 'concurso:normas' %}" title="Volver a las normas"><i class="fas fa-arrow-left"></i><span>Normas</span></a>
     <span class="tit">{{ n.titulo }}</span>
-    <a class="np-btn" href="{{ url_texto }}" title="Leer el texto oficial completo"><i class="fas fa-scroll"></i><span>Texto oficial</span></a>
+    <a class="np-btn" href="{{ url_texto }}"{% if externo %} target="_blank" rel="noopener"{% endif %} title="{{ texto_label }}"><i class="fas {% if externo %}fa-file-pdf{% else %}fa-scroll{% endif %}"></i><span>{{ texto_label }}</span></a>
     <button class="np-btn" type="button" id="np-copiar" title="Copiar a Mis presentaciones"><i class="fas fa-wand-magic-sparkles"></i><span>Llevar a Mis presentaciones</span></button>
     <button class="np-btn np-voz" type="button" id="np-voz" title="Narrar en voz alta"><i class="fas fa-volume-high"></i><span>Narrar</span></button>
     <button class="np-btn" type="button" id="np-pantalla" title="Pantalla completa"><i class="fas fa-expand"></i></button>
@@ -89,7 +89,7 @@
   </div>
 </div>
 <dialog id="np-dialogo">
-  <form method="post" action="{% url 'concurso:norma_copiar' n.slug %}">{% csrf_token %}
+  <form method="post" action="{{ url_copiar }}">{% csrf_token %}
     <h2>Llevar a Mis presentaciones</h2>
     <p>Se crea una copia suya para editar: puede agregar personajes que hablan, grabar su voz y descargarla como video.</p>
     <label><input type="radio" name="estilo" value="pizarra" checked> Pizarra animada (una mano dibuja)</label>
@@ -100,6 +100,7 @@
 </dialog>
 {{ diapos|json_script:"np-datos" }}
 <script id="np-url" type="application/json">"{{ url_texto|escapejs }}"</script>
+<script id="np-que" type="application/json">"{{ que|default:'la norma'|escapejs }}"</script>
 <script src="{% static 'concurso/norma_presentacion.js' %}"></script>
 </body>
 </html>

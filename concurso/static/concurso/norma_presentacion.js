@@ -3,6 +3,8 @@
 (function () {
     const D = JSON.parse(document.getElementById('np-datos').textContent);
     const url = JSON.parse(document.getElementById('np-url').textContent);
+    const queEl = document.getElementById('np-que'), que = queEl ? JSON.parse(queEl.textContent) : 'la norma';
+    const externo = /^https?:/.test(url), leer = externo ? 'Abrir el documento oficial' : 'Leer el texto oficial';
     const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
     const sin = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     const L = 'ABCD', escena = document.getElementById('np-escena');
@@ -28,11 +30,12 @@
 
     function citaHtml(d, conCloze) {
         if (!d.cita) return '';
-        const ref = `<b>Así lo dice la norma · <a href="${url}${ancla(d.art)}" target="_blank" rel="noopener">Art. ${esc(d.art)}</a></b>`;
+        const ref = d.ref ? `<b>Así lo dice ${esc(que)} · <a href="${esc(d.href)}" target="_blank" rel="noopener">${esc(d.ref)}</a></b>`
+            : `<b>Así lo dice ${esc(que)} · <a href="${url}${ancla(d.art)}" target="_blank" rel="noopener">Art. ${esc(d.art)}</a></b>`;
         if (conCloze && d.cloze && !puntaje.hechas[k]) {
             const i = d.cita.indexOf(d.cloze.w);
             return `<div class="np-cita" id="np-cita">${ref}«${esc(d.cita.slice(0, i))}<span class="np-hueco">?</span>${esc(d.cita.slice(i + d.cloze.w.length))}»
-                <div class="np-cloze"><span><i class="fas fa-puzzle-piece me-1"></i>Complete la norma:</span>${d.cloze.ops.map(o => `<button type="button" data-w="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`;
+                <div class="np-cloze"><span><i class="fas fa-puzzle-piece me-1"></i>Complete la cita:</span>${d.cloze.ops.map(o => `<button type="button" data-w="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`;
         }
         return `<div class="np-cita">${ref}«${esc(d.cita)}»</div>`;
     }
@@ -59,9 +62,9 @@
             h = `<div class="np-diapo np-final"><h1 style="justify-content:center"><i class="fas fa-flag-checkered"></i>¡Terminó!</h1>
                 <div class="grande">${puntaje.bien} / ${puntaje.total}</div>
                 <div style="font-size:1.8rem;color:#f59e0b">${'<i class="fas fa-star"></i>'.repeat(estrellas)}${'<i class="far fa-star"></i>'.repeat(3 - estrellas)}</div>
-                <p class="mb-0">${pct >= 90 ? 'Domina esta norma.' : pct >= 60 ? 'Va bien: repase las ideas donde dudó.' : 'Vuelva a verla y lea el texto oficial de los artículos citados.'}</p>
+                <p class="mb-0">${pct >= 90 ? 'Domina este tema.' : pct >= 60 ? 'Va bien: repase las ideas donde dudó.' : (externo ? 'Vuelva a verla y lea en el documento oficial las páginas citadas.' : 'Vuelva a verla y lea el texto oficial de los artículos citados.')}</p>
                 <div class="acc"><button type="button" id="np-repetir" class="sec"><i class="fas fa-rotate-left"></i> Repetir</button>
-                <a href="${url}"><i class="fas fa-scroll"></i> Leer el texto oficial</a></div></div>`;
+                <a href="${url}"${externo ? ' target="_blank" rel="noopener"' : ''}><i class="fas ${externo ? 'fa-file-pdf' : 'fa-scroll'}"></i> ${leer}</a></div></div>`;
         }
         escena.innerHTML = h;
         enlazar(d);
@@ -148,8 +151,8 @@
             decir(d.p[paso - 1], () => k === mia && narrarPaso());
         } else if (d.cita && paso === (d.p || []).length) {
             paso++; pintar();
-            if (d.cloze) decir('Complete la norma: ¿qué palabra falta?');
-            else decir('Así lo dice la norma: ' + d.cita, () => setTimeout(() => voz && k === mia && ir(k + 1), 900));
+            if (d.cloze) decir('Complete la cita: ¿qué palabra falta?');
+            else decir('Así lo dice ' + que + ': ' + d.cita, () => setTimeout(() => voz && k === mia && ir(k + 1), 900));
         } else setTimeout(() => voz && k === mia && ir(k + 1), 900);
     }
     const bVoz = document.getElementById('np-voz');

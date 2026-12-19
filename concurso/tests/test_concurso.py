@@ -324,3 +324,46 @@ class Normas(TestCase):
         # Sin acceso a Mis presentaciones (no es docente de colegio ni tiene Mi Salón): avisa y no crea nada.
         r = self.client.post('/concurso/normas/ley-1620-2013/copiar/', {'estilo': 'pizarra'})
         self.assertRedirects(r, '/concurso/normas/ley-1620-2013/presentacion/', fetch_redirect_response=False)
+
+
+class ReferentesMEN(TestCase):
+    """Documentos del MEN: solo enlace oficial + presentación propia con citas breves (no se copia el documento)."""
+
+    def setUp(self):
+        self.doc = User.objects.create_user('profe4', password='x')
+        self.client.force_login(self.doc)
+
+    def test_datos(self):
+        from concurso import referentes as R
+        for slug, r in R.REFERENTES.items():
+            self.assertTrue(r['pdf'].startswith(('https://www.mineducacion.gov.co/', 'https://www.colombiaaprende.edu.co/')), slug)
+            self.assertIn(slug, R.PRESENTACIONES)
+            for x in R.PRESENTACIONES[slug]:
+                if x.get('cita'):
+                    self.assertLessEqual(len(x['cita']), 300, 'las citas deben ser breves')
+                    self.assertTrue(x.get('pag'), f'{slug}: cita sin página')
+                if x.get('q'):
+                    self.assertIn(x['r'], range(len(x['o'])))
+        d = R.presentacion('dba-matematicas')
+        self.assertEqual(d[0]['tipo'], 'portada')
+        self.assertTrue(any(x.get('href', '').endswith('#page=6') for x in d))
+
+    def test_paginas_y_panel(self):
+        r = self.client.get('/concurso/normas/?ruta=matematicas')
+        self.assertContains(r, 'Referentes de calidad del MEN')
+        self.assertContains(r, '/concurso/men/dba-matematicas/presentacion/')
+        r = self.client.get('/concurso/men/lineamientos-matematicas/presentacion/')
+        self.assertContains(r, 'Documento oficial (PDF)')
+        self.assertContains(r, 'articles-339975_matematicas.pdf')
+        self.assertEqual(self.client.get('/concurso/men/inventado/presentacion/').status_code, 404)
+        r = self.client.get('/concurso/')
+        self.assertContains(r, 'cd-men-unidad')
+        self.assertContains(r, '/concurso/men/guia-34/presentacion/')
+
+    def test_copiar(self):
+        from concurso import referentes as R
+        from concurso.normas_a_presentacion import contenido
+        c = contenido(R.presentacion('guia-34'), 'diapositivas')
+        self.assertIn('pág. 45', str(c))
+        r = self.client.post('/concurso/men/guia-34/copiar/', {'estilo': 'pizarra'})
+        self.assertRedirects(r, '/concurso/men/guia-34/presentacion/', fetch_redirect_response=False)

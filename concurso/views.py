@@ -109,8 +109,12 @@ def inicio(request):
                           'p': reverse('concurso:norma_presentacion', args=[sl]),
                           'x': reverse('concurso:norma', args=[sl])} for sl in lista]
                      for c, lista in N.por_componente().items()}
+    from . import referentes as R
+    men_unidad = {c: [{'t': R.REFERENTES[sl]['titulo'], 'n': R.REFERENTES[sl]['nombre'],
+                       'p': reverse('concurso:referente_presentacion', args=[sl]), 'x': R.REFERENTES[sl]['pdf']}
+                      for sl in lista] for c, lista in R.por_componente().items()}
     return render(request, 'concurso/inicio.html', {
-        'base': _base(request), 'rutas': rutas, 'normas_unidad': normas_unidad, 'progreso': limpiar(progreso.datos if progreso else {}),
+        'base': _base(request), 'rutas': rutas, 'normas_unidad': normas_unidad, 'men_unidad': men_unidad, 'progreso': limpiar(progreso.datos if progreso else {}),
         'hoy': datetime.date.today().isoformat(), 'es_admin': request.user.is_superuser, 'guias': guias,
         'catalogo': CATALOGO, 'pestana': 'practicar',
     })
@@ -450,8 +454,14 @@ def normas(request):
     unidades = [{'id': c, 'nombre': COMPONENTES[c], 'normas': [N.info(s) for s in por_comp.get(c, [])]}
                 for c in RUTAS[ruta]['componentes'] if por_comp.get(c)]
     compilado = [N.info(s) for s, v in N.NORMAS.items() if v[2] == 'compilado']
+    from . import referentes as R
+    por_comp_men = R.por_componente()
+    vistos = []
+    for c in RUTAS[ruta]['componentes']:
+        vistos += [s for s in por_comp_men.get(c, []) if s not in vistos]
     return render(request, 'concurso/normas.html', {
         'base': _base(request), 'ruta': ruta, 'rutas': RUTAS, 'unidades': unidades, 'compilado': compilado,
+        'referentes': [R.info(s) for s in vistos], 'otros_men': R.OTROS,
         'es_admin': request.user.is_superuser, 'pestana': 'normas',
     })
 
@@ -480,6 +490,7 @@ def norma_presentacion(request, slug):
         raise Http404
     return render(request, 'concurso/norma_presentacion.html', {
         'n': N.info(slug), 'diapos': diapos, 'url_texto': reverse('concurso:norma', args=[slug]),
+        'texto_label': 'Texto oficial', 'que': 'la norma', 'url_copiar': reverse('concurso:norma_copiar', args=[slug]),
     })
 
 
@@ -493,17 +504,51 @@ def norma_copiar(request, slug):
     diapos = N.presentacion(slug)
     if diapos is None:
         raise Http404
+    return _copiar_presentacion(request, N.info(slug)['titulo'], diapos,
+                                reverse('concurso:norma_presentacion', args=[slug]))
+
+
+def _copiar_presentacion(request, titulo, diapos, volver):
     from materiales.views import Acceso
     from materiales.models import Presentacion
     from .normas_a_presentacion import contenido
     a = Acceso(request)
     if not a.ok:
         messages.error(request, '«Mis presentaciones» es para docentes con cuenta de colegio o de Mi Salón.')
-        return redirect('concurso:norma_presentacion', slug=slug)
+        return redirect(volver)
     estilo = request.POST.get('estilo')
     estilo = estilo if estilo in ('diapositivas', 'pizarra', 'lienzo') else 'pizarra'
-    info = N.info(slug)
-    p = Presentacion.objects.create(propietario=request.user, colegio=a.colegio, titulo=info['titulo'][:120],
+    p = Presentacion.objects.create(propietario=request.user, colegio=a.colegio, titulo=titulo[:120],
                                     estilo=estilo, contenido=contenido(diapos, estilo))
-    messages.success(request, f'Se copió «{info["titulo"]}» a Mis presentaciones. Ajústela, agregue personajes y voz.')
+    messages.success(request, f'Se copió «{titulo}» a Mis presentaciones. Ajústela, agregue personajes y voz.')
     return redirect('materiales:presentacion_editor', pk=p.pk)
+
+
+def _referente_o_404(slug):
+    from . import referentes as R
+    if not R.existe(slug) or R.presentacion(slug) is None:
+        raise Http404
+    return R
+
+
+@login_required
+def referente_presentacion(request, slug):
+    """Presentación propia de un documento del MEN (Estándares, Lineamientos, DBA…) con citas breves y el PDF oficial."""
+    if not puede_entrar(request.user):
+        raise Http404
+    R = _referente_o_404(slug)
+    return render(request, 'concurso/norma_presentacion.html', {
+        'n': R.info(slug), 'diapos': R.presentacion(slug), 'url_texto': R.REFERENTES[slug]['pdf'],
+        'texto_label': 'Documento oficial (PDF)', 'que': 'el documento', 'externo': True,
+        'url_copiar': reverse('concurso:referente_copiar', args=[slug]),
+    })
+
+
+@require_POST
+@login_required
+def referente_copiar(request, slug):
+    if not puede_entrar(request.user):
+        raise Http404
+    R = _referente_o_404(slug)
+    return _copiar_presentacion(request, R.REFERENTES[slug]['titulo'], R.presentacion(slug),
+                                reverse('concurso:referente_presentacion', args=[slug]))

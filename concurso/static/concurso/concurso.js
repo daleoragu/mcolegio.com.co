@@ -10,6 +10,7 @@
     const RUTAS = JSON.parse(document.getElementById('cd-rutas-datos').textContent);
     const GUIAS = JSON.parse((document.getElementById('cd-guias') || {}).textContent || '{}');
     const NORMAS_U = JSON.parse((document.getElementById('cd-normas-unidad') || {}).textContent || '{}');
+    const MEN_U = JSON.parse((document.getElementById('cd-men-unidad') || {}).textContent || '{}');
     const guiaDe = q => q && q.t && GUIAS[q.c + '|' + q.t] ? GUIAS[q.c + '|' + q.t].u : null;
     const prog = JSON.parse(document.getElementById('cd-progreso').textContent || '{}');
     prog.p = prog.p || {}; prog.sim = prog.sim || []; prog.dias = prog.dias || {};
@@ -145,6 +146,18 @@
               <button class="cd-mini reto" data-accion="reto" data-comp="${x.c}" data-tema="${esc(x.t)}" ${nq ? '' : 'disabled'} title="Reto de ${Math.min(5, nq)} preguntas"><i class="fas fa-bolt"></i><span>Reto</span></button>
             </div></div>`;
     }
+    function filasMen(comp) {
+        const ns = MEN_U[comp] || [];
+        if (!ns.length) return '';
+        return `<details class="cd-lecciones men"><summary class="cd-lecciones-tit"><i class="fas fa-book-open me-1"></i>Referentes del MEN (${ns.length})</summary>` +
+            ns.map(n => `<div class="cd-tema-fila norma">
+            <span class="cd-nivel chica" title="Documento del MEN"><i class="fas fa-book-open"></i></span>
+            <div class="cd-tema-nombre"><b>${esc(n.t)}</b><small>${esc(n.n)}</small></div>
+            <div class="cd-tema-acc">
+              <a href="${n.p}" class="cd-mini" title="Presentación de ${esc(n.t)}"><i class="fas fa-person-chalkboard"></i><span>Presentación</span></a>
+              <a href="${esc(n.x)}" class="cd-mini" target="_blank" rel="noopener" title="Documento oficial (PDF)"><i class="fas fa-file-pdf"></i><span>PDF</span></a>
+            </div></div>`).join('') + '</details>';
+    }
     function filasNormas(comp) {
         const ns = NORMAS_U[comp] || [];
         if (!ns.length) return '';
@@ -194,6 +207,7 @@
                 <div class="cd-segmentos chico">${ts.map(y => `<span class="${NIVELES[nivel(y.k)].id}"></span>`).join('')}</div>
                 ${ts.map(y => filaTema(y, qs)).join('')}
                 ${filasNormas(c.id)}
+                ${filasMen(c.id)}
               </div>`;
         }).join('');
         $('#cd-historial').innerHTML = sims.length ? `<table class="table table-sm cd-hist"><thead><tr><th>Fecha</th><th>Resultado</th><th>Tiempo</th><th>Por componente</th></tr></thead><tbody>${sims.slice(-8).reverse().map(s =>
