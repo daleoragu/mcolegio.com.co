@@ -1,0 +1,44 @@
+{% extends base %}
+{% load static %}
+{% block page_title %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'concurso/concurso.css' %}">
+<div class="cd" id="cd" data-preguntas="{% url 'concurso:preguntas' 'RUTA' %}" data-guardar="{% url 'concurso:guardar' %}" data-hoy="{{ hoy }}">
+  {% csrf_token %}
+  <div class="cd-cabeza">
+    <div class="cd-sello"><i class="fas fa-award"></i></div>
+    <div class="flex-grow-1">
+      <h1 class="h3 fw-bold mb-0">Concurso docente</h1>
+      <p class="mb-0 small text-muted">Un beneficio de mcolegio para prepararse para el concurso de méritos: practique por componentes, haga simulacros con tiempo y repase lo que falló.</p>
+    </div>
+    {% if es_admin %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'concurso:banco' %}"><i class="fas fa-database me-1"></i>Banco de preguntas</a>{% endif %}
+  </div>
+
+  <div class="cd-rutas" id="cd-rutas" role="tablist" aria-label="Ruta de estudio">
+    {% for r in rutas %}<button type="button" class="cd-ruta" data-ruta="{{ r.id }}" role="tab"><i class="fas {{ r.icono }}"></i><span><b>{{ r.nombre }}</b><small>{{ r.n }} preguntas</small></span></button>{% endfor %}
+  </div>
+
+  <div id="cd-panel">
+    <div class="cd-tarjetas" id="cd-tarjetas"></div>
+    <div class="cd-acciones">
+      <button class="btn btn-primary" data-accion="mixta"><i class="fas fa-shuffle me-1"></i>Práctica rápida (10)</button>
+      <button class="btn btn-warning" data-accion="repaso" id="cd-btn-repaso"><i class="fas fa-rotate me-1"></i>Repasar falladas</button>
+      <div class="cd-sim">
+        <select class="form-select form-select-sm" id="cd-sim-n" aria-label="Número de preguntas del simulacro"><option value="20">20 preguntas</option><option value="40" selected>40 preguntas</option><option value="60">60 preguntas</option><option value="0">Todas</option></select>
+        <select class="form-select form-select-sm" id="cd-sim-t" aria-label="Tiempo por pregunta"><option value="90">1,5 min por pregunta</option><option value="120" selected>2 min por pregunta</option><option value="180">3 min por pregunta</option><option value="0">Sin tiempo</option></select>
+        <button class="btn btn-success" data-accion="simulacro"><i class="fas fa-stopwatch me-1"></i>Simulacro</button>
+      </div>
+    </div>
+    <h2 class="h6 fw-bold mt-3 mb-2">Practicar por componente</h2>
+    <div class="cd-comps" id="cd-comps"></div>
+    <h2 class="h6 fw-bold mt-3 mb-2">Mis simulacros</h2>
+    <div id="cd-historial" class="small"></div>
+    <p class="cd-aviso"><i class="fas fa-circle-info me-1"></i>Son preguntas de práctica escritas para mcolegio: no son preguntas oficiales de la CNSC ni del ICFES. Revise siempre la convocatoria vigente para conocer las pruebas, los componentes y los temas de su cargo.</p>
+  </div>
+
+  <div id="cd-prueba" class="d-none"></div>
+</div>
+{{ progreso|json_script:"cd-progreso" }}
+{{ rutas|json_script:"cd-rutas-datos" }}
+<script src="{% static 'concurso/concurso.js' %}"></script>
+{% endblock %}

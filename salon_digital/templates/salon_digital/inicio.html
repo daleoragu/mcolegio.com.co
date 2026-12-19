@@ -139,6 +139,18 @@
         </div>
       </a>
     </div>
+    {% url 'concurso:inicio' as url_concurso %}{% if url_concurso %}<div class="col-12">
+      <a class="ini-esp eva" href="{{ url_concurso }}" style="background:linear-gradient(135deg,#eef2ff 0%,#fef3c7 100%)">
+        <span class="ic" style="background:linear-gradient(135deg,#1e3a8a,#7c3aed)"><i class="fas fa-award"></i></span>
+        <div>
+          <h2>Concurso docente <span class="badge text-bg-warning align-middle" style="font-size:.7rem">Beneficio</span></h2>
+          <span class="ini-chip azul">Docente de matemáticas</span>
+          <span class="ini-chip azul">Coordinador</span>
+          <span class="ini-chip azul">Simulacros con tiempo</span>
+          <span class="ini-chip azul">Repaso de falladas</span>
+        </div>
+      </a>
+    </div>{% endif %}
   </div>
 
   <div class="row g-3">

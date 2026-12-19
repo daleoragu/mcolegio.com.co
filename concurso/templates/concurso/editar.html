@@ -1,0 +1,45 @@
+{% extends base %}
+{% block page_title %}{% endblock %}
+{% block content %}
+<div class="container-fluid px-0" style="max-width:900px">
+  <div class="d-flex align-items-center gap-2 mb-3">
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'concurso:banco' %}"><i class="fas fa-arrow-left me-1"></i>Banco</a>
+    <h1 class="h4 fw-bold mb-0">{% if p.pk %}Editar pregunta{% else %}Nueva pregunta{% endif %}</h1>
+  </div>
+  {% if error %}<div class="alert alert-danger py-2 small">{{ error }}</div>{% endif %}
+  <form method="post" class="card"><div class="card-body">{% csrf_token %}
+    <div class="row g-2 mb-2">
+      <div class="col-md-5"><label class="form-label small fw-semibold">Rutas</label><div>
+        {% for k, r in rutas.items %}<label class="form-check form-check-inline small"><input class="form-check-input" type="checkbox" name="rutas" value="{{ k }}" {% if k in mis_rutas %}checked{% endif %}> {{ r.nombre }}</label>{% endfor %}</div></div>
+      <div class="col-md-4"><label class="form-label small fw-semibold">Componente</label>
+        <select name="componente" class="form-select form-select-sm">{% for k, n in componentes.items %}<option value="{{ k }}" {% if k == p.componente %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></div>
+      <div class="col-md-3"><label class="form-label small fw-semibold">Tema</label><input name="tema" value="{{ p.tema }}" maxlength="80" class="form-control form-control-sm"></div>
+    </div>
+    <label class="form-label small fw-semibold">Contexto <span class="text-muted fw-normal">(opcional: texto o situación común)</span></label>
+    <textarea name="contexto" rows="3" class="form-control form-control-sm mb-2">{{ p.contexto }}</textarea>
+    <label class="form-label small fw-semibold">Enunciado</label>
+    <textarea name="enunciado" rows="3" class="form-control mb-2" required>{{ p.enunciado }}</textarea>
+    <div class="row g-2">
+      <div class="col-md-6"><label class="form-label small fw-semibold">A</label><textarea name="opcion_a" rows="2" class="form-control form-control-sm" required>{{ p.opcion_a }}</textarea></div>
+      <div class="col-md-6"><label class="form-label small fw-semibold">B</label><textarea name="opcion_b" rows="2" class="form-control form-control-sm" required>{{ p.opcion_b }}</textarea></div>
+      <div class="col-md-6"><label class="form-label small fw-semibold">C</label><textarea name="opcion_c" rows="2" class="form-control form-control-sm" required>{{ p.opcion_c }}</textarea></div>
+      <div class="col-md-6"><label class="form-label small fw-semibold">D</label><textarea name="opcion_d" rows="2" class="form-control form-control-sm" required>{{ p.opcion_d }}</textarea></div>
+    </div>
+    <div class="row g-2 mt-1">
+      <div class="col-md-3"><label class="form-label small fw-semibold">Respuesta correcta</label>
+        <select name="correcta" class="form-select form-select-sm">{% for l in 'ABCD' %}<option {% if l == p.correcta %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+      <div class="col-md-3"><label class="form-label small fw-semibold">Dificultad</label>
+        <select name="dificultad" class="form-select form-select-sm"><option value="1" {% if p.dificultad == 1 %}selected{% endif %}>Fácil</option><option value="2" {% if p.dificultad == 2 %}selected{% endif %}>Media</option><option value="3" {% if p.dificultad == 3 %}selected{% endif %}>Difícil</option></select></div>
+      <div class="col-md-3 d-flex align-items-end"><label class="form-check small"><input class="form-check-input" type="checkbox" name="activa" value="1" {% if p.activa or not p.pk %}checked{% endif %}> Activa (sale al practicar)</label></div>
+    </div>
+    <label class="form-label small fw-semibold mt-2">Explicación <span class="text-muted fw-normal">(por qué esa es la respuesta)</span></label>
+    <textarea name="explicacion" rows="3" class="form-control form-control-sm">{{ p.explicacion }}</textarea>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <button class="btn btn-primary" name="accion" value="guardar">Guardar</button>
+      <button class="btn btn-outline-primary" name="accion" value="otra">Guardar y agregar otra</button>
+      {% if p.pk %}<button class="btn btn-outline-danger ms-auto" name="accion" value="borrar" formnovalidate onclick="return confirm('¿Borrar esta pregunta?')">Borrar</button>{% endif %}
+    </div>
+    <p class="small text-muted mt-2 mb-0">Escriba preguntas propias: no copie preguntas de pruebas oficiales ni de libros con derechos de autor.</p>
+  </div></form>
+</div>
+{% endblock %}

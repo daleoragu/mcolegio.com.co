@@ -119,6 +119,7 @@
                         {% if 'salon' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'aula' %}active{% endif %}" href="{% url 'aula:inicio' %}"><i class="fas fa-chalkboard-user fa-fw me-2 text-muted"></i>Mi Salón Virtual</a>{% endif %}
                         {% if 'salon' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'materiales' %}active{% endif %}" href="{% url 'materiales:lista' %}"><i class="fas fa-book-open-reader fa-fw me-2 text-muted"></i>Mis materiales</a>{% endif %}
                         {% url 'ajedrez:inicio' as url_ajedrez %}{% if url_ajedrez %}<a class="dropdown-item {% if request.resolver_match.app_name == 'ajedrez' %}active{% endif %}" href="{{ url_ajedrez }}"><i class="fas fa-chess-knight fa-fw me-2 text-muted"></i>Entrenador de ajedrez</a>{% endif %}
+                        {% url 'concurso:inicio' as url_concurso %}{% if url_concurso %}<a class="dropdown-item {% if request.resolver_match.app_name == 'concurso' %}active{% endif %}" href="{{ url_concurso }}"><i class="fas fa-award fa-fw me-2 text-muted"></i>Concurso docente</a>{% endif %}
                         {% if 'portal' in mods %}<a class="dropdown-item {% if 'configuracion-portal' in request.path %}active{% endif %}" href="{% url 'notas:configuracion_portal' %}"><i class="fas fa-newspaper fa-fw me-2 text-muted"></i>Gestionar Portal</a>{% endif %}
                     </div>
                 </section>

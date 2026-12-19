@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     'votaciones',      # <--- Elecciones escolares (gobierno escolar)
     'aula',            # <--- Aula virtual (mcolegio por asignación y Salón Digital por grupo)
     'ajedrez',         # <--- Entrenador de ajedrez (aperturas, defensas y ejercicios)
+    'concurso',        # <--- Concurso docente (práctica y simulacros para el concurso de méritos)
 ]
 
 # YouTube exige saber desde qué sitio se reproduce un video insertado (si no, muestra «Error 153»).

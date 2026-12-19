@@ -1,0 +1,105 @@
+"""Banco de preguntas del concurso: carga de las preguntas base, plantilla de Excel e importación."""
+import io
+import json
+from pathlib import Path
+
+from .models import COMPONENTES, RUTAS, Pregunta
+
+BASE = Path(__file__).resolve().parent / 'datos' / 'preguntas_base.json'
+COLUMNAS = ['Rutas', 'Componente', 'Tema', 'Contexto', 'Enunciado', 'A', 'B', 'C', 'D', 'Correcta', 'Explicación', 'Dificultad']
+
+
+def cargar_base(modelo=Pregunta):
+    """Agrega las preguntas base que falten (por su clave). No toca las que ya existen ni las editadas."""
+    datos = json.loads(BASE.read_text(encoding='utf-8'))
+    existentes = set(modelo.objects.exclude(clave=None).values_list('clave', flat=True))
+    nuevas = []
+    for p in datos:
+        if p['clave'] in existentes:
+            continue
+        o = p['opciones']
+        nuevas.append(modelo(clave=p['clave'], rutas=' '.join(p['rutas']), componente=p['componente'], tema=p['tema'],
+                             contexto=p.get('contexto', ''), enunciado=p['enunciado'], opcion_a=o[0], opcion_b=o[1],
+                             opcion_c=o[2], opcion_d=o[3], correcta='ABCD'[p['correcta']],
+                             explicacion=p.get('explicacion', ''), dificultad=p.get('dificultad', 2)))
+    modelo.objects.bulk_create(nuevas)
+    return len(nuevas)
+
+
+def _codigo(valor, opciones):
+    """Acepta el código ('gestion') o el nombre ('Gestión escolar'), sin importar mayúsculas."""
+    v = str(valor or '').strip().lower()
+    for k, nombre in opciones.items():
+        if v in (k, nombre.lower()):
+            return k
+    return None
+
+
+def plantilla_excel():
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Font, PatternFill
+    wb = Workbook()
+    ws = wb.active
+    ws.title = 'Preguntas'
+    ws.append(COLUMNAS)
+    ws.append(['matematicas', 'disciplinar', 'Geometría', '', '¿Cuánto suman los ángulos interiores de un triángulo?',
+               '90°', '180°', '270°', '360°', 'B', 'En todo triángulo los ángulos interiores suman 180°.', 1])
+    for c in ws[1]:
+        c.font = Font(bold=True, color='FFFFFF')
+        c.fill = PatternFill('solid', fgColor='1E3A8A')
+        c.alignment = Alignment(wrap_text=True, vertical='center')
+    for col, ancho in zip('ABCDEFGHIJKL', [22, 16, 18, 40, 50, 24, 24, 24, 24, 10, 50, 10]):
+        ws.column_dimensions[col].width = ancho
+    ayuda = wb.create_sheet('Instrucciones')
+    filas = [['Cómo llenar la plantilla'], [''],
+             ['Rutas', 'Una o varias, separadas por espacio: ' + ', '.join(RUTAS)],
+             ['Componente', 'Uno de: ' + ', '.join(f'{k} ({v})' for k, v in COMPONENTES.items())],
+             ['Tema', 'Opcional, por ejemplo «Funciones» o «Evaluación».'],
+             ['Contexto', 'Opcional: un texto o situación que va antes del enunciado.'],
+             ['A, B, C, D', 'Las cuatro opciones de respuesta.'],
+             ['Correcta', 'La letra de la opción correcta: A, B, C o D.'],
+             ['Explicación', 'Por qué esa es la respuesta (se muestra al practicar).'],
+             ['Dificultad', '1 fácil, 2 media, 3 difícil.'], [''],
+             ['Escriba preguntas propias. No copie preguntas de pruebas oficiales ni de libros con derechos de autor.']]
+    for f in filas:
+        ayuda.append(f)
+    ayuda['A1'].font = Font(bold=True, size=13)
+    ayuda.column_dimensions['A'].width = 16
+    ayuda.column_dimensions['B'].width = 110
+    salida = io.BytesIO()
+    wb.save(salida)
+    return salida.getvalue()
+
+
+def importar_excel(archivo):
+    """Crea las preguntas de cada fila válida. Devuelve (creadas, errores) con el número de fila de cada error."""
+    from openpyxl import load_workbook
+    wb = load_workbook(archivo, read_only=True, data_only=True)
+    ws = wb['Preguntas'] if 'Preguntas' in wb.sheetnames else wb.worksheets[0]
+    creadas, errores = 0, []
+    for n, fila in enumerate(ws.iter_rows(min_row=2, values_only=True), start=2):
+        if n > 2001:
+            errores.append('Se leen máximo 2000 filas por archivo.')
+            break
+        v = [('' if x is None else str(x).strip()) for x in (list(fila) + [None] * 12)[:12]]
+        if not any(v):
+            continue
+        rutas = [r for r in v[0].lower().replace(',', ' ').split() if r in RUTAS]
+        comp = _codigo(v[1], COMPONENTES)
+        correcta = v[9].upper()[:1]
+        falta = [nombre for nombre, ok in (('Rutas', rutas), ('Componente', comp), ('Enunciado', v[4]),
+                                            ('A', v[5]), ('B', v[6]), ('C', v[7]), ('D', v[8]),
+                                            ('Correcta', correcta in ('A', 'B', 'C', 'D'))) if not ok]
+        if falta:
+            errores.append(f'Fila {n}: revise {", ".join(falta)}.')
+            continue
+        try:
+            dif = min(3, max(1, int(float(v[11] or 2))))
+        except ValueError:
+            dif = 2
+        Pregunta.objects.create(rutas=' '.join(dict.fromkeys(rutas)), componente=comp, tema=v[2][:80], contexto=v[3][:4000],
+                                enunciado=v[4][:4000], opcion_a=v[5][:1000], opcion_b=v[6][:1000], opcion_c=v[7][:1000],
+                                opcion_d=v[8][:1000], correcta=correcta, explicacion=v[10][:4000], dificultad=dif)
+        creadas += 1
+    wb.close()
+    return creadas, errores
