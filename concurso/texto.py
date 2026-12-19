@@ -6,7 +6,7 @@ Formato sencillo (se escapa todo el HTML primero, así que nada de lo escrito pu
   - elemento           -> lista
   1. elemento          -> lista numerada
   > texto              -> recuadro destacado
-  **negrita**, *cursiva*
+  **negrita**, *cursiva*, [texto](https://enlace)
   Línea en blanco      -> párrafo nuevo
 """
 import re
@@ -16,11 +16,16 @@ from django.utils.safestring import mark_safe
 
 _NEGRITA = re.compile(r'\*\*(.+?)\*\*')
 _CURSIVA = re.compile(r'(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?![*\w])')
+_ENLACE = re.compile(r'\[([^\]]{1,200})\]\((https?://[^\s)<>]{1,500})\)')   # se aplica sobre texto ya escapado
 _NUM = re.compile(r'^\d{1,2}[.)]\s+')
 
 
+def _enlace(m):
+    return f'<a href="{m.group(2)}" target="_blank" rel="noopener noreferrer">{m.group(1)}</a>'
+
+
 def _linea(t):
-    t = escape(t)
+    t = _ENLACE.sub(_enlace, escape(t))
     t = _NEGRITA.sub(r'<strong>\1</strong>', t)
     return _CURSIVA.sub(r'<em>\1</em>', t)
 

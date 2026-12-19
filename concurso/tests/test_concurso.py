@@ -161,7 +161,7 @@ class GuiasYDocumentos(TestCase):
     def test_documentos_admin_sube_y_docente_abre(self):
         from concurso.models import Documento
         self.client.force_login(self.doc)
-        self.assertContains(self.client.get('/concurso/documentos/'), 'Todavía no hay documentos')
+        self.assertContains(self.client.get('/concurso/documentos/'), 'Anexo Técnico')
         self.assertEqual(self.client.get('/concurso/documentos/nuevo/').status_code, 404)
         self.client.force_login(self.jefe)
         malo = self.client.post('/concurso/documentos/nuevo/', {'titulo': 'X', 'categoria': 'convocatoria',
@@ -172,7 +172,7 @@ class GuiasYDocumentos(TestCase):
             'explicacion': '## Qué es\nLas reglas del concurso.', 'enlace': 'javascript:alert(1)',
             'archivo': self.Subir('acuerdo.pdf', b'%PDF-1.4 prueba', content_type='application/pdf')})
         self.assertEqual(r.status_code, 302)
-        d = Documento.objects.get()
+        d = Documento.objects.get(titulo='Acuerdo de prueba')
         self.assertEqual(d.enlace, '')
         self.client.force_login(self.doc)
         r = self.client.get('/concurso/documentos/?ruta=matematicas')

@@ -14,24 +14,33 @@ El concurso de méritos es la forma de entrar a la carrera docente en los colegi
 ## Quién lo organiza
 - La **Comisión Nacional del Servicio Civil (CNSC)** adelanta el proceso: publica la convocatoria, contrata la aplicación de las pruebas, resuelve reclamaciones y conforma las listas de elegibles.
 - Las **secretarías de educación certificadas** reportan las vacantes de su territorio y, al final, hacen los nombramientos.
+- Normalmente el **ICFES** (o una universidad contratada) diseña y aplica las pruebas escritas.
 - El marco general para quienes entran hoy es el **Estatuto de Profesionalización Docente (Decreto Ley 1278 de 2002)** y las normas recogidas en el **Decreto 1075 de 2015** (Decreto Único Reglamentario del Sector Educación).
 
-## Las etapas de un proceso típico
-1. **Convocatoria.** Se publica el acuerdo que fija las reglas: cargos, vacantes, requisitos, pruebas, pesos y fechas.
-2. **Inscripción.** Se hace en línea, en la plataforma que indique la CNSC, eligiendo un cargo y una entidad territorial.
-3. **Verificación de requisitos mínimos.** Se revisa que el título y los documentos cumplan lo que pide el cargo.
-4. **Pruebas escritas.** Normalmente hay una prueba de aptitudes y competencias básicas y una prueba de conocimientos pedagógicos y disciplinares (o de gestión, para directivos). Suele haber también una prueba psicotécnica.
-5. **Valoración de antecedentes.** Se puntúan formación y experiencia adicionales a las mínimas.
-6. **Entrevista** (cuando la convocatoria la incluye).
-7. **Lista de elegibles**, audiencias de escogencia de vacante y nombramiento en periodo de prueba.
+## Las etapas (así quedaron en el proceso 2026)
+1. **Convocatoria.** Un acuerdo por cada entidad territorial certificada, más el **Anexo Técnico** común. Fijan cargos, vacantes, pruebas, pesos y reglas.
+2. **Inscripción** en **SIMO**, eligiendo un solo empleo y la ciudad donde presentará la prueba.
+3. **Pruebas escritas**, el mismo día: aptitudes y competencias básicas (eliminatoria) y psicotécnica.
+4. **Verificación de requisitos mínimos**, solo para quienes aprueban la prueba eliminatoria.
+5. **Valoración de antecedentes** (formación y experiencia adicionales) y **entrevista**.
+6. **Lista de elegibles**, audiencia de escogencia de vacante y nombramiento en **periodo de prueba**.
 
-> Los nombres exactos de las pruebas, cuáles son eliminatorias, el puntaje mínimo y el peso de cada etapa **cambian de una convocatoria a otra**. Búsquelos siempre en el acuerdo de su proceso, en la pestaña «Documentos».
+## Cuánto pesa cada prueba (proceso 2026)
+- **Aptitudes y competencias básicas: 55 %.** Es eliminatoria: hay que sacar al menos **60/100 (docentes)** o **70/100 (directivos docentes)**.
+- **Psicotécnica:** 5 % docentes, 10 % directivos.
+- **Valoración de antecedentes:** 30 % docentes, 25 % directivos.
+- **Entrevista:** 10 %.
 
-## Qué se evalúa en las pruebas escritas
-- **Aptitudes y competencias básicas:** razonamiento cuantitativo y lectura crítica. Mide cómo razona, no cuánto memoriza.
-- **Componente pedagógico:** cómo planea, enseña, evalúa e incluye; relación con familias y convivencia en el aula.
-- **Componente disciplinar** (docentes de área): los saberes de su área y su didáctica. Para matemáticas: números, álgebra, funciones, geometría, estadística, probabilidad, cálculo y su enseñanza.
-- **Componente de gestión** (directivos): gestión directiva, académica, administrativa y de la comunidad; convivencia escolar y liderazgo.
+> Estas cifras salen de los acuerdos y el Anexo Técnico de 2026. Si estudia para otra convocatoria, revise su acuerdo: pueden cambiar. Los detalles y enlaces oficiales están en la pestaña «Documentos».
+
+## Qué evalúa la prueba escrita
+Según el Anexo Técnico de 2026, la prueba de aptitudes y competencias básicas tiene cuatro componentes:
+- **Lectura crítica.**
+- **Razonamiento cuantitativo.**
+- **Competencias blandas:** liderazgo, ética, trabajo en equipo y ciudadanía.
+- **Conocimientos disciplinares** del cargo y **competencias pedagógicas** para evaluar, formar y enseñar. Para matemáticas: números, álgebra, funciones, geometría, estadística, probabilidad, cálculo y su didáctica. Para directivos: gestión escolar, convivencia y liderazgo.
+
+La **psicotécnica** mira actitudes, motivaciones e intereses frente a las funciones del cargo.
 
 ## Cómo le ayuda este módulo
 - Las **guías** explican cada tema con un ejemplo resuelto y los errores comunes.

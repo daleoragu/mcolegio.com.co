@@ -115,6 +115,8 @@ class Guia(models.Model):
 
 class Documento(models.Model):
     """Un documento de la convocatoria (o una norma) con la explicación en palabras sencillas."""
+    clave = models.CharField(max_length=20, unique=True, null=True, blank=True,
+                             help_text='Solo para los documentos que trae la plataforma.')
     titulo = models.CharField(max_length=200)
     categoria = models.CharField(max_length=20, choices=list(CATEGORIAS_DOC.items()), default='convocatoria')
     rutas = models.CharField(max_length=200, blank=True, help_text='Vacío = todas las rutas.')

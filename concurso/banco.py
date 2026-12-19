@@ -12,7 +12,7 @@ COLUMNAS = ['Rutas', 'Componente', 'Tema', 'Contexto', 'Enunciado', 'A', 'B', 'C
 GUIAS_BASE = BASE.parent / 'guias_base.json'
 
 
-def cargar_guias(modelo=None, actualizar=False):
+def cargar_guias(modelo=None, actualizar=False, solo=None):
     """Agrega las guías base que falten (por su clave). Con actualizar=True también reescribe las guías base que ya
     existen con el texto del archivo (se pierden los cambios hechos a mano en esas guías)."""
     if modelo is None:
@@ -23,6 +23,8 @@ def cargar_guias(modelo=None, actualizar=False):
     for i, g in enumerate(datos):
         campos = dict(rutas=' '.join(g.get('rutas', [])), seccion=g['seccion'], tema=g.get('tema', ''),
                       titulo=g['titulo'], resumen=g.get('resumen', ''), contenido=g['contenido'], orden=g.get('orden', i))
+        if solo and g['clave'] not in solo:
+            continue
         if g['clave'] in existentes:
             if actualizar:
                 modelo.objects.filter(pk=existentes[g['clave']].pk).update(**campos)
@@ -30,6 +32,26 @@ def cargar_guias(modelo=None, actualizar=False):
         modelo.objects.create(clave=g['clave'], **campos)
         nuevas += 1
     return nuevas
+
+
+DOCS_BASE = BASE.parent / 'documentos_base.json'
+
+
+def cargar_documentos(modelo=None):
+    """Agrega los documentos base (enlaces oficiales con su explicación) que falten, por su clave."""
+    import datetime
+    if modelo is None:
+        from .models import Documento as modelo
+    existentes = set(modelo.objects.exclude(clave=None).values_list('clave', flat=True))
+    n = 0
+    for d in json.loads(DOCS_BASE.read_text(encoding='utf-8')):
+        if d['clave'] in existentes:
+            continue
+        modelo.objects.create(clave=d['clave'], titulo=d['titulo'], categoria=d['categoria'], rutas=' '.join(d.get('rutas', [])),
+                              explicacion=d['explicacion'], enlace=d.get('enlace', ''), orden=d.get('orden', 50),
+                              fecha=datetime.date.fromisoformat(d['fecha']) if d.get('fecha') else None)
+        n += 1
+    return n
 
 
 def cargar_base(modelo=Pregunta):
