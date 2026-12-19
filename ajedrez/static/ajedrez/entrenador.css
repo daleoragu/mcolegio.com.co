@@ -350,3 +350,30 @@ body.aj-sin-scroll{overflow:hidden}
 .aj-logro.si{border-color:#facc15;background:#fefce8}
 .aj-estilo-fila{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #e2e8f0;font-size:.85rem}
 @media (prefers-reduced-motion:reduce){.aj-tablero.aj-brilla{animation:none}.aj-toast{transition:none}}
+
+/* Revisión de la partida */
+.aj-rev{border:1px solid var(--bs-border-color);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:#1f2937;color:#f1f5f9}
+.aj-rev summary{font-weight:700;cursor:pointer;margin-bottom:6px}
+.aj-rev-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:6px 10px;align-items:center;text-align:center}
+.aj-rev-grid .aj-rev-et{text-align:left;font-weight:600;font-size:.9rem}
+.aj-rev-jug{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.85rem}
+.aj-rev-pz{width:40px;height:40px;border-radius:10px;background:#475569;display:flex;align-items:center;justify-content:center}
+.aj-rev-jug.yo .aj-rev-pz{background:#16a34a}
+.aj-rev-pz svg{width:32px;height:32px}
+.aj-rev-prec{font-size:1.6rem;font-weight:800;border-radius:10px;padding:4px 0;background:#374151}
+.aj-rev-prec.yo{background:#f8fafc;color:#111827}
+.aj-rev-prec small{font-size:.9rem;font-weight:600}
+.aj-rev-nivel{font-weight:700;font-size:1.05rem}
+.aj-rev-tabla{width:100%;margin-top:8px;border-top:1px solid #374151}
+.aj-rev-tabla th{font-weight:600;font-size:.88rem;padding:4px 0;width:40%}
+.aj-rev-tabla td{text-align:center;font-weight:800;font-size:1.1rem;padding:3px 0}
+.aj-rev-tabla.fases td{font-size:.85rem;font-weight:600}
+.aj-rev-sim{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:50%;color:#fff;font-size:.8rem;font-weight:800;padding:0 4px}
+.aj-rev-sub{font-weight:700;margin-top:10px;font-size:.92rem}
+.aj-rev-ico{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;color:#fff;font-size:.8rem;margin-right:4px}
+.aj-rev-ico.bien{background:#16a34a}.aj-rev-ico.ok{background:#65a30d}.aj-rev-ico.reg{background:#eab308;color:#111}.aj-rev-ico.mal{background:#dc2626}.aj-rev-ico.nada{background:#475569}
+.aj-rev-coach{background:#111827;border-radius:10px;padding:8px 10px;font-size:.88rem;margin:8px 0}
+.aj-rev-botones{display:flex;flex-wrap:wrap;gap:6px}
+.aj-rev-botones .btn-success{flex:1 1 100%;font-weight:700;font-size:1.05rem}
+.aj-rev-botones .btn-outline-secondary{color:#e2e8f0;border-color:#475569}
+.aj-rev .text-muted{color:#94a3b8!important}

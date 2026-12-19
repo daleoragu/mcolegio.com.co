@@ -1777,20 +1777,131 @@ var posAbierto = true;
 try { posAbierto = localStorage.getItem('aj-pos') !== '0'; } catch (_) {}
 document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('aj-pos')) { posAbierto = e.target.open; try { localStorage.setItem('aj-pos', posAbierto ? '1' : '0'); } catch (_) {} } }, true);
 
-function resumenAn() {
-    const n = an.sans.length;
-    if (!n || an.clases.filter(Boolean).length < n) return '';
-    const lados = {w: [], b: []};
-    an.clases.forEach((c, j) => lados[turnoB(an.fens[j]) ? 'w' : 'b'].push(c));
-    const fila = (l, nombre) => {
-        const cs = lados[l];
-        if (!cs.length) return '';
-        const prec = Math.round(cs.reduce((s, c) => s + precision(c.perdida), 0) / cs.length);
-        const cuenta = k => cs.filter(c => c.clase === k).length;
-        return `<tr><th>${nombre}</th><td><b>${prec}%</b></td><td style="color:${CLASES.imprecision.color}">${cuenta('imprecision')}</td><td style="color:${CLASES.error.color}">${cuenta('error')}</td><td style="color:${CLASES.grave.color}">${cuenta('grave')}</td></tr>`;
-    };
-    return `<table class="table table-sm aj-an-tabla mb-2"><thead><tr><th></th><th>Precisión</th><th title="Imprecisiones">?!</th><th title="Errores">?</th><th title="Errores graves">??</th></tr></thead><tbody>${fila('w', 'Blancas')}${fila('b', 'Negras')}</tbody></table>`;
+// --- Revisión de la partida: precisión, jugadas por tipo, nivel estimado, fases, táctica y tiempo -------------------------
+// Tipos del resumen (además de los de cada jugada): teoría (libro de maestros), brillante, aprovechó un error y omisión.
+const TIPOS_REV = [
+    ['brillante', '!!', 'Brillante', '#0891b2', 'Entregó material y era lo mejor.'],
+    ['aprovecho', '!', 'Aprovechó el error', '#2563eb', 'El rival se equivocó y usted encontró la mejor jugada.'],
+    ['mejor', '★', 'La mejor', '#15803d', 'La misma que escoge la computadora (o la única posible).'],
+    ['excelente', '👍', 'Excelente', '#16a34a', 'Casi tan buena como la mejor.'],
+    ['buena', '✓', 'Buena', '#65a30d', 'Pierde muy poco.'],
+    ['libro', '📖', 'Teoría', '#a16207', 'Jugada de libro: la juegan los maestros.'],
+    ['imprecision', '?!', 'Imprecisión', '#ca8a04', 'Pierde un poco.'],
+    ['omision', '✗', 'Omisión', '#e11d48', 'El rival se equivocó y usted no lo aprovechó.'],
+    ['error', '?', 'Error', '#ea580c', 'Pierde bastante.'],
+    ['grave', '??', 'Error grave', '#dc2626', 'Cambia el resultado de la partida.'],
+];
+const VALOR_PZ = {n: 3, b: 3, r: 5, q: 9};
+function faseDe(fen) {
+    const tabla = fen.split(' ')[0];
+    let mat = 0, damas = 0;
+    for (const ch of tabla) { const t = ch.toLowerCase(); if (VALOR_PZ[t]) { mat += VALOR_PZ[t]; if (t === 'q') damas++; } }
+    if (mat <= 13 || (!damas && mat <= 20)) return 'final';
+    return +fen.split(' ')[5] <= 12 ? 'apertura' : 'medio';
 }
+const cpTope = e => e.mate !== null && e.mate !== undefined ? (e.mate > 0 ? 1000 : -1000) : Math.max(-1000, Math.min(1000, e.cp));
+// Nivel aproximado de juego en la partida, a partir de la pérdida media en centipeones (solo orientativo).
+const nivelDe = acpl => Math.max(400, Math.min(2900, Math.round(3100 * Math.exp(-0.0105 * acpl) / 50) * 50));
+function datosRevision() {
+    const n = an.sans.length;
+    if (n < 6 || an.clases.filter(Boolean).length < n) return null;
+    const libroN = an.libro && an.libro.n > 0 ? an.libro.n : 0;
+    const L = {w: null, b: null};
+    for (const l of ['w', 'b']) L[l] = {cuenta: Object.fromEntries(TIPOS_REV.map(t => [t[0], 0])), prec: [], perd: [], fases: {apertura: [], medio: [], final: []}, ops: 0, aprov: 0, tiempos: [], rapidasMal: 0, apuroMal: 0};
+    for (let j = 0; j < n; j++) {
+        const c = an.clases[j], e0 = an.evals[j], e1 = an.evals[j + 1], l = turnoB(an.fens[j]) ? 'w' : 'b', d = L[l];
+        const prev = j > 0 ? an.clases[j - 1] : null;
+        const tuvo = prev && ['error', 'grave'].includes(prev.clase) && ganar(e0.cp) >= 65;   // el rival le regaló algo
+        const malo = ['imprecision', 'error', 'grave'].includes(c.clase);
+        let tipo = c.clase === 'unica' ? 'mejor' : c.clase;
+        if (j < libroN && !malo) tipo = 'libro';
+        else if (brilloAn(j)) tipo = 'brillante';
+        else if (tuvo && c.clase === 'mejor') tipo = 'aprovecho';
+        else if (tuvo && malo) tipo = 'omision';
+        d.cuenta[tipo]++;
+        const pr = precision(c.perdida);
+        d.prec.push(pr); d.fases[faseDe(an.fens[j])].push(pr);
+        d.perd.push(Math.max(0, cpTope(e0) + cpTope(e1)));
+        if (tuvo || e0.mate > 0) { d.ops++; if (!malo && c.perdida < 5) d.aprov++; }
+        const tj = an.relojes ? tiempoJugada(an.relojes, an.inc, j) : null;
+        if (tj) { d.tiempos.push(tj.gasto); if (malo && c.clase !== 'imprecision') { if (tj.gasto < 5) d.rapidasMal++; if (tj.queda < 30) d.apuroMal++; } }
+    }
+    const media = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+    for (const l of ['w', 'b']) {
+        const d = L[l];
+        d.precision = Math.round(media(d.prec) * 10) / 10;
+        d.nivel = d.perd.length >= 8 ? nivelDe(media(d.perd)) : null;
+        d.fasePrec = Object.fromEntries(Object.entries(d.fases).map(([k, v]) => [k, v.length >= 3 ? Math.round(media(v)) : null]));
+        d.tiempoMedio = d.tiempos.length ? Math.round(media(d.tiempos)) : null;
+    }
+    return L;
+}
+function iconoFase(v) {
+    if (v === null) return '<span class="aj-rev-ico nada" title="Sin jugadas suficientes en esta fase">–</span>';
+    const [c, i, t] = v >= 85 ? ['bien', 'fa-check', 'Muy bien'] : v >= 70 ? ['ok', 'fa-thumbs-up', 'Bien'] : v >= 55 ? ['reg', 'fa-exclamation', 'Regular'] : ['mal', 'fa-xmark', 'Floja'];
+    return `<span class="aj-rev-ico ${c}" title="${t}"><i class="fas ${i}"></i></span><small>${v}%</small>`;
+}
+// El comentario del entrenador al final de la revisión (para quien jugó, o para las blancas si no es suya).
+function comentarioRevision(L, l) {
+    const d = L[l], f = Object.entries(d.fasePrec).filter(([, v]) => v !== null);
+    const NOM = {apertura: 'la apertura', medio: 'el medio juego', final: 'el final'};
+    const t = [];
+    if (f.length >= 2) {
+        f.sort((a, b) => b[1] - a[1]);
+        t.push(`Su mejor fase fue <b>${NOM[f[0][0]]}</b> (${f[0][1]}%)` + (f[f.length - 1][1] < f[0][1] - 8 ? ` y la más floja, <b>${NOM[f[f.length - 1][0]]}</b> (${f[f.length - 1][1]}%).` : '.'));
+    }
+    if (d.ops) t.push(d.aprov === d.ops ? `Aprovechó ${d.ops === 1 ? 'la oportunidad táctica que tuvo' : `las ${d.ops} oportunidades tácticas que tuvo`}. ¡Muy bien!` : `Tuvo ${d.ops} oportunidad${d.ops > 1 ? 'es' : ''} táctica${d.ops > 1 ? 's' : ''} (un error del rival o un mate) y aprovechó ${d.aprov}.`);
+    if (d.cuenta.grave) t.push(`Ojo con ${d.cuenta.grave === 1 ? 'el error grave' : `los ${d.cuenta.grave} errores graves`}: antes de mover, mire qué puede capturar o amenazar el rival.`);
+    else if (!d.cuenta.error && !d.cuenta.omision) t.push('Sin errores ni omisiones: partida muy limpia.');
+    if (d.rapidasMal >= 2) t.push(`${d.rapidasMal} de sus errores fueron jugadas hechas en menos de 5 segundos: piense un poco más en los momentos tensos.`);
+    else if (d.apuroMal >= 2) t.push(`${d.apuroMal} errores llegaron con menos de 30 segundos en el reloj: administre mejor el tiempo al principio.`);
+    return t.join(' ');
+}
+function resumenAn() {
+    const L = datosRevision();
+    if (!L) return '';
+    if (an.libro === undefined && Maestros.hay()) {   // jugadas de teoría: se buscan una vez y se repinta
+        an.libro = {n: 0}; const g = gen;
+        Maestros.porCamino(an.fens, an.sans).then(r => { if (g !== gen) return; an.libro = {n: r.profundidad < 0 ? 0 : r.profundidad + (r.enLibro ? 1 : 0), nombre: r.nombre}; if (enAnalisis) $('#aj-an-resumen').innerHTML = resumenAn(); }).catch(() => {});
+    }
+    const p = an.propio && progreso.propios.find(x => x.id === an.propio);
+    const mio = p ? p.lado : null;
+    const nombre = l => mio ? (l === mio ? 'Usted' : 'Rival') : (l === 'w' ? 'Blancas' : 'Negras');
+    const lados = mio === 'b' ? ['b', 'w'] : ['w', 'b'];
+    const cab = lados.map(l => `<div class="aj-rev-jug ${l === mio ? 'yo' : ''}"><span class="aj-rev-pz">${svgPieza('k', l)}</span><b>${nombre(l)}</b></div>`).join('');
+    const prec = lados.map(l => `<div class="aj-rev-prec ${l === mio ? 'yo' : ''}">${L[l].precision}<small>%</small></div>`).join('');
+    const filas = TIPOS_REV.filter(([k]) => k !== 'libro' || L.w.cuenta.libro + L.b.cuenta.libro).map(([k, sim, nom, col, ayuda]) => `<tr title="${ayuda}">
+        <th>${nom}</th><td style="color:${col}">${L[lados[0]].cuenta[k]}</td><td><span class="aj-rev-sim" style="background:${col}">${sim}</span></td><td style="color:${col}">${L[lados[1]].cuenta[k]}</td></tr>`).join('');
+    const fila = (t, f) => `<tr><th>${t}</th><td>${f(L[lados[0]])}</td><td></td><td>${f(L[lados[1]])}</td></tr>`;
+    const fases = fila('Apertura', d => iconoFase(d.fasePrec.apertura)) + fila('Medio juego', d => iconoFase(d.fasePrec.medio)) + fila('Final', d => iconoFase(d.fasePrec.final)) +
+        fila('Táctica', d => d.ops ? `${iconoFase(Math.round(d.aprov / d.ops * 100)).replace(/<small>.*<\/small>/, '')}<small>${d.aprov} de ${d.ops}</small>` : '<span class="aj-rev-ico nada" title="No tuvo oportunidades tácticas">–</span>') +
+        (L.w.tiempoMedio !== null ? fila('Tiempo por jugada', d => d.tiempoMedio !== null ? `<small>${fmtSeg(d.tiempoMedio)}</small>` : '–') : '');
+    const quien = mio || 'w';
+    const libroTxt = an.libro && an.libro.n ? `<div class="small text-muted mb-1"><i class="fas fa-book-open me-1"></i>${an.libro.nombre ? esc(an.libro.nombre) + ': ' : ''}siguió la teoría de los maestros ${Math.ceil(an.libro.n / 2)} jugada${an.libro.n > 2 ? 's' : ''}.</div>` : '';
+    return `<details class="aj-rev" open><summary><i class="fas fa-clipboard-check me-1"></i>Revisión de la partida</summary>
+      <div class="aj-rev-grid"><div></div>${cab}<div class="aj-rev-et">Precisión</div>${prec}
+        <div class="aj-rev-et" title="Aproximado, según cuánto se alejó de la computadora en promedio. Es orientativo.">Nivel de juego <i class="far fa-circle-question"></i></div>${lados.map(l => `<div class="aj-rev-nivel">${L[l].nivel ? '≈ ' + L[l].nivel : '—'}</div>`).join('')}</div>
+      <table class="aj-rev-tabla"><tbody>${filas}</tbody></table>
+      <div class="aj-rev-sub">Por fases <small class="text-muted fw-normal">(precisión en cada parte de la partida, de los dos jugadores)</small></div>
+      <table class="aj-rev-tabla fases"><tbody>${fases}</tbody></table>
+      ${libroTxt}
+      <div class="aj-rev-coach"><i class="fas fa-user-tie me-1"></i>${comentarioRevision(L, quien) || 'Revise las jugadas marcadas para ver qué era mejor.'}</div>
+      <div class="aj-rev-botones">
+        <button class="btn btn-success" data-rev="guia"><i class="fas fa-chalkboard-user me-1"></i>Empezar repaso guiado</button>
+        <button class="btn btn-outline-secondary btn-sm" data-rev="ver"><i class="fas fa-forward-step me-1"></i>Ver jugada por jugada</button>
+        <button class="btn btn-outline-secondary btn-sm" data-rev="tarjeta"><i class="fas fa-share-nodes me-1"></i>Compartir (tarjeta)</button>
+        <button class="btn btn-outline-secondary btn-sm" data-rev="nueva"><i class="fas fa-plus me-1"></i>Nueva partida</button>
+      </div></details>`;
+}
+$('#aj-an-resumen').addEventListener('click', e => {
+    const b = e.target.closest('[data-rev]');
+    if (!b || !an || adv || guia) return;
+    const a = b.dataset.rev;
+    if (a === 'guia') empezarGuia();
+    else if (a === 'ver') { b.closest('details').open = false; irAn(1); }
+    else if (a === 'tarjeta') tarjetaPartida();
+    else if (a === 'nueva') { const t = document.querySelector('[data-bs-target="#aj-p-jugar"]'); if (t) (window.bootstrap && bootstrap.Tab ? bootstrap.Tab.getOrCreateInstance(t).show() : t.click()); }
+});
 
 var anDicho = '';
 function pintarAn(moverTablero = true) {
@@ -2214,7 +2325,9 @@ function graficaHtml() {
     const linea = pts.map(([k, w]) => `${X(k)},${Y(w)}`).join(' ');
     const puntos = an.clases.map((c, j) => {
         if (!c || !wDe.has(j + 1)) return '';
-        const b = brilloAn(j), col = b ? '#0891b2' : ['error', 'grave'].includes(c.clase) ? CLASES[c.clase].color : '';
+        const prev = j > 0 ? an.clases[j - 1] : null, e0 = an.evals[j];
+        const tuvo = prev && e0 && ['error', 'grave'].includes(prev.clase) && ganar(e0.cp) >= 65;
+        const b = brilloAn(j), col = b ? '#0891b2' : tuvo && c.clase === 'mejor' ? '#2563eb' : tuvo && ['imprecision', 'error', 'grave'].includes(c.clase) ? '#e11d48' : ['error', 'grave'].includes(c.clase) ? CLASES[c.clase].color : '';
         return col ? `<line x1="${X(j + 1)}" x2="${X(j + 1)}" y1="${Y(wDe.get(j + 1))}" y2="${(+Y(wDe.get(j + 1)) + 0.01).toFixed(2)}" stroke="${col}" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>` : '';
     }).join('');
     const mom = momentosClave();
