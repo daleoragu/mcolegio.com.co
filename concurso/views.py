@@ -11,10 +11,13 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from . import banco as banco_mod
-from .models import COMPONENTES, RUTAS, Pregunta, ProgresoConcurso
+from .models import (CATEGORIAS_DOC, COMPONENTES, EXT_DOC, MAX_DOC, RUTAS, SECCIONES_GUIA, Documento, Guia,
+                     Pregunta, ProgresoConcurso)
+from .texto import a_html
 
 MAX_CUERPO = 400_000
 _FECHA = re.compile(r'^\d{4}-\d{2}-\d{2}$')
@@ -71,9 +74,13 @@ def inicio(request):
     cuenta = {r: Pregunta.objects.filter(activa=True, rutas__contains=r).count() for r in RUTAS}
     rutas = [{'id': k, 'nombre': v['nombre'], 'icono': v['icono'], 'n': cuenta[k],
               'componentes': [{'id': c, 'nombre': COMPONENTES[c]} for c in v['componentes']]} for k, v in RUTAS.items()]
+    # Mapa «componente|tema» -> enlace a la guía, para ofrecer la explicación desde cada pregunta.
+    guias = {f'{g.seccion}|{g.tema}': reverse('concurso:guia', args=[g.pk])
+             for g in Guia.objects.filter(activa=True).exclude(tema='')}
     return render(request, 'concurso/inicio.html', {
         'base': _base(request), 'rutas': rutas, 'progreso': limpiar(progreso.datos if progreso else {}),
-        'hoy': datetime.date.today().isoformat(), 'es_admin': request.user.is_superuser,
+        'hoy': datetime.date.today().isoformat(), 'es_admin': request.user.is_superuser, 'guias': guias,
+        'pestana': 'practicar',
     })
 
 
@@ -192,3 +199,160 @@ def cargar_base_vista(request):
     n = banco_mod.cargar_base()
     messages.success(request, f'{n} pregunta(s) base agregadas.' if n else 'Ya estaban todas las preguntas base.')
     return redirect('concurso:banco')
+
+
+# --- Guías de estudio ---------------------------------------------------------------------------------------------
+def _ruta_pedida(request):
+    r = request.GET.get('ruta', '')
+    if r in RUTAS:
+        return r
+    progreso = ProgresoConcurso.objects.filter(usuario=request.user).first()
+    r = (progreso.datos or {}).get('ruta') if progreso else None
+    return r if r in RUTAS else next(iter(RUTAS))
+
+
+@login_required
+def guias(request):
+    if not puede_entrar(request.user):
+        raise Http404
+    ruta = _ruta_pedida(request)
+    secciones = ['general'] + RUTAS[ruta]['componentes']
+    todas = [g for g in Guia.objects.filter(activa=True, seccion__in=secciones) if ruta in g.lista_rutas()]
+    grupos = [{'id': s, 'nombre': SECCIONES_GUIA[s], 'guias': [g for g in todas if g.seccion == s]} for s in secciones]
+    return render(request, 'concurso/guias.html', {
+        'base': _base(request), 'ruta': ruta, 'rutas': RUTAS, 'grupos': [g for g in grupos if g['guias']],
+        'es_admin': request.user.is_superuser, 'pestana': 'guias',
+    })
+
+
+@login_required
+def guia(request, pk):
+    if not puede_entrar(request.user):
+        raise Http404
+    g = get_object_or_404(Guia, pk=pk, activa=True)
+    ruta = _ruta_pedida(request)
+    if ruta not in g.lista_rutas():
+        ruta = g.lista_rutas()[0]
+    hermanas = [x for x in Guia.objects.filter(activa=True, seccion=g.seccion).only('id', 'titulo', 'rutas')
+                if ruta in x.lista_rutas()]
+    i = next((k for k, x in enumerate(hermanas) if x.pk == g.pk), 0)
+    n_preg = Pregunta.objects.filter(activa=True, componente=g.seccion, tema=g.tema).count() if g.tema else 0
+    return render(request, 'concurso/guia.html', {
+        'base': _base(request), 'g': g, 'html': a_html(g.contenido), 'seccion': SECCIONES_GUIA.get(g.seccion, ''),
+        'anterior': hermanas[i - 1] if i > 0 else None, 'siguiente': hermanas[i + 1] if i + 1 < len(hermanas) else None,
+        'n_preg': n_preg, 'ruta': ruta, 'es_admin': request.user.is_superuser, 'pestana': 'guias',
+    })
+
+
+@login_required
+def guia_editar(request, pk=None):
+    _solo_admin(request)
+    g = get_object_or_404(Guia, pk=pk) if pk else Guia(seccion='general')
+    error = ''
+    if request.method == 'POST':
+        if request.POST.get('accion') == 'borrar' and g.pk:
+            g.delete()
+            messages.success(request, 'Guía borrada.')
+            return redirect('concurso:guias')
+        g.titulo = request.POST.get('titulo', '').strip()[:160]
+        g.resumen = request.POST.get('resumen', '').strip()[:300]
+        g.tema = request.POST.get('tema', '').strip()[:80]
+        g.contenido = request.POST.get('contenido', '').strip()
+        sec = request.POST.get('seccion')
+        g.seccion = sec if sec in SECCIONES_GUIA else g.seccion
+        g.rutas = ' '.join(r for r in request.POST.getlist('rutas') if r in RUTAS)
+        g.orden = _entero(request.POST.get('orden'), 0, 999)
+        g.activa = request.POST.get('activa') == '1'
+        if not g.titulo or not g.contenido:
+            error = 'La guía necesita título y contenido.'
+        else:
+            g.save()
+            messages.success(request, 'Guía guardada.')
+            return redirect('concurso:guia', g.pk)
+    return render(request, 'concurso/guia_editar.html', {
+        'base': _base(request), 'g': g, 'rutas': RUTAS, 'secciones': SECCIONES_GUIA, 'error': error,
+        'mis_rutas': g.rutas.split(), 'pestana': 'guias',
+    })
+
+
+# --- Documentos de la convocatoria ---------------------------------------------------------------------------------
+@login_required
+def documentos(request):
+    if not puede_entrar(request.user):
+        raise Http404
+    ruta = _ruta_pedida(request)
+    docs = [d for d in Documento.objects.filter(activo=True) if ruta in d.lista_rutas()]
+    for d in docs:
+        d.html = a_html(d.explicacion)
+    grupos = [{'id': k, 'nombre': v, 'docs': [d for d in docs if d.categoria == k]} for k, v in CATEGORIAS_DOC.items()]
+    return render(request, 'concurso/documentos.html', {
+        'base': _base(request), 'ruta': ruta, 'rutas': RUTAS, 'grupos': [g for g in grupos if g['docs']],
+        'es_admin': request.user.is_superuser, 'pestana': 'documentos',
+    })
+
+
+@login_required
+def documento_archivo(request, pk):
+    if not puede_entrar(request.user):
+        raise Http404
+    d = get_object_or_404(Documento, pk=pk, activo=True)
+    if not d.archivo:
+        raise Http404
+    try:
+        url = d.archivo.url
+    except Exception:
+        raise Http404
+    if url.startswith('http'):
+        return redirect(url)   # enlace firmado del Space privado, vence en unas horas
+    from django.http import FileResponse
+    return FileResponse(d.archivo.open('rb'), as_attachment=False, filename=d.nombre_archivo or 'documento')
+
+
+@login_required
+def documento_editar(request, pk=None):
+    _solo_admin(request)
+    d = get_object_or_404(Documento, pk=pk) if pk else Documento()
+    error = ''
+    if request.method == 'POST':
+        if request.POST.get('accion') == 'borrar' and d.pk:
+            if d.archivo:
+                d.archivo.delete(save=False)
+            d.delete()
+            messages.success(request, 'Documento borrado.')
+            return redirect('concurso:documentos')
+        d.titulo = request.POST.get('titulo', '').strip()[:200]
+        cat = request.POST.get('categoria')
+        d.categoria = cat if cat in CATEGORIAS_DOC else d.categoria
+        d.rutas = ' '.join(r for r in request.POST.getlist('rutas') if r in RUTAS)
+        d.explicacion = request.POST.get('explicacion', '').strip()
+        enlace = request.POST.get('enlace', '').strip()[:200]
+        d.enlace = enlace if enlace.startswith('https://') or enlace.startswith('http://') else ''
+        try:
+            d.fecha = datetime.date.fromisoformat(request.POST.get('fecha', '')) if request.POST.get('fecha') else None
+        except ValueError:
+            d.fecha = None
+        d.orden = _entero(request.POST.get('orden'), 0, 999)
+        d.activo = request.POST.get('activo') == '1'
+        archivo = request.FILES.get('archivo')
+        if not d.titulo:
+            error = 'El documento necesita un título.'
+        elif archivo and (not archivo.name.lower().endswith(EXT_DOC) or archivo.size > MAX_DOC):
+            error = 'El archivo debe ser PDF, Word, Excel o PowerPoint (.pdf, .docx, .xlsx, .pptx) de máximo 20 MB.'
+        elif not archivo and not d.archivo and not d.enlace:
+            error = 'Suba el archivo o escriba el enlace a la fuente oficial.'
+        else:
+            if archivo:
+                if d.archivo:
+                    d.archivo.delete(save=False)
+                d.nombre_archivo = archivo.name[-200:]
+                d.archivo = archivo
+            elif request.POST.get('quitar_archivo') == '1' and d.archivo and d.enlace:
+                d.archivo.delete(save=False)
+                d.nombre_archivo = ''
+            d.save()
+            messages.success(request, 'Documento guardado.')
+            return redirect('concurso:documentos')
+    return render(request, 'concurso/documento_editar.html', {
+        'base': _base(request), 'd': d, 'rutas': RUTAS, 'categorias': CATEGORIAS_DOC, 'error': error,
+        'mis_rutas': d.rutas.split(), 'pestana': 'documentos',
+    })

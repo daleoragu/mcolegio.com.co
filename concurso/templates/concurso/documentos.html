@@ -1,0 +1,40 @@
+{% extends base %}
+{% load static %}
+{% block page_title %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'concurso/concurso.css' %}">
+<div class="cd">
+  {% include 'concurso/includes/_cabeza.html' %}
+  {% include 'concurso/includes/_rutas_enlaces.html' %}
+  {% if es_admin %}<div class="text-end mb-2"><a class="btn btn-sm btn-outline-primary" href="{% url 'concurso:documento_nuevo' %}"><i class="fas fa-upload me-1"></i>Agregar documento</a></div>{% endif %}
+  {% for gr in grupos %}
+  <section class="cd-seccion">
+    <h2 class="h6 fw-bold mb-2">{{ gr.nombre }}</h2>
+    {% for d in gr.docs %}
+    <details class="cd-doc" {% if forloop.parentloop.first and forloop.first %}open{% endif %}>
+      <summary>
+        <i class="fas {% if d.nombre_archivo|lower|slice:'-4:' == '.pdf' %}fa-file-pdf{% elif d.archivo %}fa-file-lines{% else %}fa-link{% endif %} cd-doc-icono"></i>
+        <span class="flex-grow-1"><b>{{ d.titulo }}</b>{% if d.fecha %}<small>{{ d.fecha|date:"j \d\e F \d\e Y" }}</small>{% endif %}</span>
+        <i class="fas fa-chevron-down cd-doc-flecha"></i>
+      </summary>
+      <div class="cd-doc-cuerpo">
+        {% if d.html %}<div class="cd-texto">{{ d.html }}</div>{% else %}<p class="text-muted small mb-2">Sin explicación todavía.</p>{% endif %}
+        <div class="d-flex flex-wrap gap-2">
+          {% if d.archivo %}<a class="btn btn-sm btn-primary" href="{% url 'concurso:documento_archivo' d.pk %}" target="_blank" rel="noopener"><i class="fas fa-file-arrow-down me-1"></i>Abrir el documento</a>{% endif %}
+          {% if d.enlace %}<a class="btn btn-sm btn-outline-primary" href="{{ d.enlace }}" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square me-1"></i>Ver en la fuente oficial</a>{% endif %}
+          {% if es_admin %}<a class="btn btn-sm btn-outline-secondary ms-auto" href="{% url 'concurso:documento_editar' d.pk %}"><i class="fas fa-pen me-1"></i>Editar</a>{% endif %}
+        </div>
+      </div>
+    </details>
+    {% endfor %}
+  </section>
+  {% empty %}
+  <div class="cd-vacio">
+    <i class="fas fa-folder-open"></i>
+    <p class="mb-1 fw-semibold">Todavía no hay documentos para esta ruta.</p>
+    <p class="small text-muted mb-0">Aquí aparecerán el acuerdo de convocatoria, las guías de orientación y las normas, cada uno con su explicación en palabras sencillas.</p>
+  </div>
+  {% endfor %}
+  <p class="cd-aviso"><i class="fas fa-circle-info me-1"></i>Las explicaciones son una ayuda para estudiar. Lo que vale es el texto oficial: ante cualquier duda, consulte el documento y el sitio de la CNSC.</p>
+</div>
+{% endblock %}

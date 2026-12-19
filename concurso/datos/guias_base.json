@@ -1,0 +1,524 @@
+[
+ {
+  "clave": "gen01",
+  "rutas": [],
+  "seccion": "general",
+  "tema": "",
+  "titulo": "El concurso docente en pocas palabras",
+  "resumen": "Quién lo hace, para qué sirve y cuáles son las etapas de un proceso de selección.",
+  "contenido": "El concurso de méritos es la forma de entrar a la carrera docente en los colegios oficiales de Colombia. Quien lo gana queda en una **lista de elegibles** y, cuando le asignan una vacante, empieza un **periodo de prueba**. Si lo aprueba, queda inscrito en el escalafón con derechos de carrera.\n\n## Quién lo organiza\n- La **Comisión Nacional del Servicio Civil (CNSC)** adelanta el proceso: publica la convocatoria, contrata la aplicación de las pruebas, resuelve reclamaciones y conforma las listas de elegibles.\n- Las **secretarías de educación certificadas** reportan las vacantes de su territorio y, al final, hacen los nombramientos.\n- El marco general para quienes entran hoy es el **Estatuto de Profesionalización Docente (Decreto Ley 1278 de 2002)** y las normas recogidas en el **Decreto 1075 de 2015** (Decreto Único Reglamentario del Sector Educación).\n\n## Las etapas de un proceso típico\n1. **Convocatoria.** Se publica el acuerdo que fija las reglas: cargos, vacantes, requisitos, pruebas, pesos y fechas.\n2. **Inscripción.** Se hace en línea, en la plataforma que indique la CNSC, eligiendo un cargo y una entidad territorial.\n3. **Verificación de requisitos mínimos.** Se revisa que el título y los documentos cumplan lo que pide el cargo.\n4. **Pruebas escritas.** Normalmente hay una prueba de aptitudes y competencias básicas y una prueba de conocimientos pedagógicos y disciplinares (o de gestión, para directivos). Suele haber también una prueba psicotécnica.\n5. **Valoración de antecedentes.** Se puntúan formación y experiencia adicionales a las mínimas.\n6. **Entrevista** (cuando la convocatoria la incluye).\n7. **Lista de elegibles**, audiencias de escogencia de vacante y nombramiento en periodo de prueba.\n\n> Los nombres exactos de las pruebas, cuáles son eliminatorias, el puntaje mínimo y el peso de cada etapa **cambian de una convocatoria a otra**. Búsquelos siempre en el acuerdo de su proceso, en la pestaña «Documentos».\n\n## Qué se evalúa en las pruebas escritas\n- **Aptitudes y competencias básicas:** razonamiento cuantitativo y lectura crítica. Mide cómo razona, no cuánto memoriza.\n- **Componente pedagógico:** cómo planea, enseña, evalúa e incluye; relación con familias y convivencia en el aula.\n- **Componente disciplinar** (docentes de área): los saberes de su área y su didáctica. Para matemáticas: números, álgebra, funciones, geometría, estadística, probabilidad, cálculo y su enseñanza.\n- **Componente de gestión** (directivos): gestión directiva, académica, administrativa y de la comunidad; convivencia escolar y liderazgo.\n\n## Cómo le ayuda este módulo\n- Las **guías** explican cada tema con un ejemplo resuelto y los errores comunes.\n- La **práctica** le da la explicación de cada respuesta apenas contesta.\n- Los **simulacros** con tiempo le acostumbran al ritmo de la prueba.\n- El **repaso** le trae de vuelta, con días de por medio, las preguntas que falló.\n",
+  "orden": 10
+ },
+ {
+  "clave": "gen02",
+  "rutas": [],
+  "seccion": "general",
+  "tema": "",
+  "titulo": "Cómo leer el acuerdo de convocatoria",
+  "resumen": "Lista de lo que debe buscar en el acuerdo y sus anexos antes de inscribirse y antes de la prueba.",
+  "contenido": "El acuerdo de convocatoria es **la norma del concurso**: obliga a la CNSC, a las entidades y a los aspirantes. Leerlo con calma evita errores que no tienen arreglo, como inscribirse en un cargo sin cumplir el requisito.\n\n## Lo que debe buscar, en este orden\n1. **Cargos y vacantes.** Qué cargos se ofertan (docente de área, docente de primaria, orientador, coordinador, rector…) y cuántas vacantes hay en cada entidad territorial.\n2. **Requisitos mínimos.** Qué títulos sirven para cada cargo. Muchas convocatorias traen un anexo o una tabla con los títulos válidos por área.\n3. **Fechas.** Inscripción, pago de los derechos de participación, publicación de admitidos, citación a prueba, resultados y plazos de reclamación.\n4. **Pruebas y pesos.** Qué pruebas hay, cuál es eliminatoria, cuál es el puntaje mínimo aprobatorio y cuánto pesa cada una en el resultado final.\n5. **Valoración de antecedentes.** Qué formación y qué experiencia suman puntos y cómo se acreditan.\n6. **Reclamaciones.** Por qué medio se reclama y cuántos días hay. Los plazos son cortos y no se amplían.\n7. **Causales de exclusión.** Qué hace que lo saquen del proceso (por ejemplo, documentos falsos o suplantación).\n\n## Un método rápido\n- Imprima o guarde el acuerdo y subraye **fechas** en un color y **requisitos** en otro.\n- Haga una tabla con tres columnas: *qué dice*, *qué tengo*, *qué me falta*.\n- Revise también las **modificaciones**: a veces la CNSC expide acuerdos o avisos que cambian fechas o corrigen anexos.\n- Guarde copia de todo lo que suba a la plataforma y de cada constancia.\n\n> La guía de orientación de la prueba (cuando se publica) explica qué se evalúa en cada componente y trae ejemplos de preguntas. Es el mejor mapa para estudiar: compárela con las guías de este módulo.\n",
+  "orden": 11
+ },
+ {
+  "clave": "gen03",
+  "rutas": [],
+  "seccion": "general",
+  "tema": "",
+  "titulo": "Cómo responder preguntas de selección múltiple",
+  "resumen": "Estrategias para leer el enunciado, descartar opciones y administrar el tiempo.",
+  "contenido": "Las pruebas del concurso usan preguntas de **selección múltiple con única respuesta**: un enunciado (a veces con un texto o una situación) y cuatro opciones, de las cuales solo una es correcta.\n\n## Antes de mirar las opciones\n- Lea **la pregunta primero** y después el contexto: así sabe qué buscar.\n- Subraye mentalmente las palabras que cambian todo: *no*, *excepto*, *más adecuada*, *principalmente*, *siempre*.\n- Intente responder con sus palabras antes de leer las opciones.\n\n## Al leer las opciones\n- **Descarte** las que son falsas o no responden lo que se pregunta. Con dos descartadas, su probabilidad pasa de 25 % a 50 %.\n- Desconfíe de los **absolutos** (*nunca*, *siempre*, *todos*) en preguntas pedagógicas: la buena práctica rara vez es absoluta.\n- En preguntas de situación (qué haría usted), la correcta suele ser la que **respeta los derechos**, **sigue el debido proceso** y **busca el aprendizaje**, no la que castiga o ignora.\n- Si dos opciones parecen correctas, busque la que responde **exactamente** lo preguntado, no la que dice algo cierto pero de otra cosa.\n\n## En preguntas de matemáticas\n- Estime antes de calcular: descarta resultados absurdos.\n- Verifique con la opción: reemplace el valor en la ecuación.\n- Ojo con las unidades y con los porcentajes de porcentajes.\n\n## El tiempo\n- Calcule el tiempo por pregunta dividiendo la duración de la sesión entre el número de preguntas. En los simulacros de este módulo puede elegir 1,5, 2 o 3 minutos.\n- No se quede pegado: marque la pregunta difícil y vuelva al final.\n- Responda todas: en estas pruebas una respuesta en blanco no suma.\n",
+  "orden": 12
+ },
+ {
+  "clave": "gen04",
+  "rutas": [],
+  "seccion": "general",
+  "tema": "",
+  "titulo": "Plan de estudio de ocho semanas",
+  "resumen": "Una forma ordenada de usar las guías, la práctica, el repaso y los simulacros.",
+  "contenido": "Estudiar un poco todos los días rinde más que una jornada larga el fin de semana. Este plan supone unos **40 minutos diarios**, cinco días a la semana. Ajústelo a su fecha de prueba.\n\n## Semanas 1 y 2: diagnóstico y base\n- Haga un **simulacro de 20 preguntas sin tiempo** para ver dónde está.\n- Lea las guías de *Cómo es el concurso* y de **competencias básicas** (razonamiento cuantitativo y lectura crítica).\n- Practique 10 preguntas al día por componente.\n\n## Semanas 3 a 5: los componentes de su cargo\n- **Docente de matemáticas:** una guía disciplinar por día (álgebra, funciones, geometría, trigonometría, estadística, probabilidad, cálculo, números, didáctica) y dos guías pedagógicas por semana.\n- **Coordinador:** una guía de gestión o de convivencia por día, con lectura de las normas en la pestaña «Documentos».\n- Al final de cada guía use **«Practicar este tema»**.\n- Use **«Repasar falladas»** cada día antes de empezar lo nuevo.\n\n## Semanas 6 y 7: ritmo de prueba\n- Dos **simulacros de 40 preguntas con 2 minutos por pregunta** por semana.\n- Después de cada simulacro, revise **todas** las que falló y lea la guía del tema.\n- Practique el componente que el resultado marque como «para reforzar».\n\n## Semana 8: afinar y descansar\n- Un simulacro completo con todas las preguntas.\n- Solo repaso de falladas y relectura de los recuadros destacados de las guías.\n- Revise la citación: lugar, hora, documento de identidad y lo que se puede llevar.\n- Duerma bien la noche anterior: rinde más que estudiar hasta tarde.\n\n> Su meta no es memorizar las preguntas del banco, sino entender **por qué** cada respuesta es la correcta. En la prueba real las preguntas serán otras.\n",
+  "orden": 13
+ },
+ {
+  "clave": "coo00",
+  "rutas": [
+   "coordinador"
+  ],
+  "seccion": "general",
+  "tema": "",
+  "titulo": "El rol del coordinador",
+  "resumen": "Qué hace un coordinador y desde qué mirada se responden las preguntas de directivos.",
+  "contenido": "El coordinador es un **directivo docente**: apoya al rector en la dirección del colegio y lidera procesos académicos, de convivencia o ambos, según la organización de cada institución.\n\n## Sus tareas más frecuentes\n- Acompañar a los docentes en la planeación, la evaluación y el mejoramiento de sus prácticas.\n- Hacer seguimiento al desempeño y a la asistencia de los estudiantes.\n- Liderar la convivencia: aplicar el manual, activar la ruta de atención y participar en el comité escolar de convivencia.\n- Organizar horarios, turnos y la distribución de espacios y tiempos.\n- Mantener la comunicación con familias y con la comunidad.\n\n## La mirada con la que se responde\nEn las preguntas de situación para directivos, la respuesta correcta suele ser la que:\n- **se apoya en lo institucional** (PEI, manual de convivencia, SIEE, plan de mejoramiento) y en la norma;\n- **involucra a los actores correctos** (docentes, familias, comités) en vez de resolver solo;\n- **busca causas y soluciones sostenibles**, no apagar el incendio del día;\n- **protege los derechos de los estudiantes** y respeta el **debido proceso**;\n- **se basa en datos y hace seguimiento**.\n\n> Desconfíe de las opciones que proponen sancionar de inmediato, ignorar el problema o pasárselo a otro sin acompañar.\n",
+  "orden": 14
+ },
+ {
+  "clave": "bas01",
+  "rutas": [],
+  "seccion": "basicas",
+  "tema": "Porcentajes",
+  "titulo": "Porcentajes: aumentos, descuentos y porcentajes sucesivos",
+  "resumen": "Calcular el p % de una cantidad, el porcentaje de cambio y los descuentos encadenados.",
+  "contenido": "## Lo esencial\n- El **p %** de N es N · p/100. El 15 % de 80 es 80 · 0,15 = 12.\n- **Aumentar** un p %: multiplicar por (1 + p/100). **Descontar** un p %: multiplicar por (1 − p/100).\n- **Porcentaje de cambio** = (valor nuevo − valor inicial) / valor inicial × 100.\n\n## Porcentajes sucesivos\nLos porcentajes encadenados **se multiplican, no se suman**.\n\n> **Ejemplo resuelto.** Un artículo sube 20 % y luego baja 20 %. ¿Queda igual? 1,20 · 0,80 = 0,96. Queda en el 96 % del precio inicial: **bajó 4 %**.\n\n## Hallar el valor inicial\nSi después de un descuento del 25 % se pagan $60 000, el precio era 60 000 / 0,75 = **$80 000** (no 60 000 + 25 %).\n\n## Trampas frecuentes\n- Sumar dos descuentos (10 % + 20 % no es 30 %: es 1 − 0,9·0,8 = 28 %).\n- Calcular el porcentaje de cambio sobre el valor final en lugar del inicial.\n- Confundir «puntos porcentuales» (de 40 % a 50 % son 10 puntos) con porcentaje de cambio (un 25 % más).\n",
+  "orden": 15
+ },
+ {
+  "clave": "bas02",
+  "rutas": [],
+  "seccion": "basicas",
+  "tema": "Razones",
+  "titulo": "Razones: comparar cantidades",
+  "resumen": "Qué es una razón, cómo se simplifica y cómo se reparte una cantidad en una razón dada.",
+  "contenido": "Una **razón** a : b compara dos cantidades por cociente. «Hay 3 niñas por cada 2 niños» es la razón 3 : 2.\n\n## Repartir en una razón\nPara repartir N en la razón a : b, se divide N en (a + b) partes iguales.\n\n> **Ejemplo resuelto.** Se reparten 450 libros entre dos sedes en razón 4 : 5. Partes: 4 + 5 = 9; cada parte = 450/9 = 50. Sede A: 4·50 = **200**; sede B: 5·50 = **250**.\n\n## Razón parte-parte y parte-todo\nSi niñas : niños = 3 : 2, entonces las niñas son 3/5 del curso (parte-todo), no 3/2.\n\n## Escalas\nUna escala 1 : 50 000 significa que 1 cm en el mapa son 50 000 cm = 500 m en la realidad.\n\n## Trampas frecuentes\n- Confundir la razón parte-parte con la fracción del total.\n- Invertir el orden: 3 : 2 no es lo mismo que 2 : 3.\n",
+  "orden": 16
+ },
+ {
+  "clave": "bas03",
+  "rutas": [],
+  "seccion": "basicas",
+  "tema": "Proporcionalidad",
+  "titulo": "Proporcionalidad directa e inversa",
+  "resumen": "Cómo reconocer cada tipo y resolver con regla de tres sin equivocarse.",
+  "contenido": "## Directa\nSi una magnitud se duplica y la otra también, son **directamente proporcionales**: su **cociente** es constante (y = kx). Ejemplo: cantidad de cuadernos y precio total.\n\n## Inversa\nSi una se duplica y la otra se reduce a la mitad, son **inversamente proporcionales**: su **producto** es constante (x · y = k). Ejemplo: número de trabajadores y días para terminar una obra.\n\n> **Ejemplo resuelto.** 6 docentes califican unas pruebas en 10 horas. ¿Cuánto tardan 4 docentes al mismo ritmo? Menos docentes → más tiempo: es inversa. 6 · 10 = 4 · t → t = **15 horas**.\n\n## Antes de la regla de tres, pregúntese\n*«Si una aumenta, ¿la otra aumenta o disminuye?»* La respuesta le dice si multiplica en cruz (directa) o en línea (inversa).\n\n## Regla de tres compuesta\nAnalice cada magnitud frente a la incógnita por separado, manteniendo fijas las demás.\n\n## Trampas frecuentes\n- Aplicar regla de tres directa a todo.\n- Suponer proporcionalidad donde no la hay: la edad y la estatura no son proporcionales.\n",
+  "orden": 17
+ },
+ {
+  "clave": "bas04",
+  "rutas": [],
+  "seccion": "basicas",
+  "tema": "Promedios",
+  "titulo": "Promedios simples y ponderados",
+  "resumen": "Cómo calcular un promedio, qué pasa al agregar un dato y cómo funcionan los pesos.",
+  "contenido": "## Promedio simple\nSuma de los datos entre la cantidad de datos. Si conoce el promedio y la cantidad, conoce la **suma**: suma = promedio × cantidad. Esta idea resuelve casi todos los problemas.\n\n> **Ejemplo resuelto.** El promedio de 4 notas es 3,5. ¿Qué nota necesita en la quinta para quedar con 3,8? Suma actual = 14. Suma necesaria = 3,8 · 5 = 19. Necesita **5,0**.\n\n## Promedio ponderado\nCada dato pesa distinto: Σ(dato × peso) / Σ(pesos).\nSi una evaluación vale 60 % y la otra 40 %, con notas 3,0 y 4,5: 3,0·0,6 + 4,5·0,4 = 1,8 + 1,8 = **3,6**.\n\n## Promedio de grupos\nEl promedio de dos grupos **no** es el promedio de sus promedios, salvo que tengan el mismo tamaño. Hay que ponderar por el número de personas.\n\n## Trampas frecuentes\n- Promediar promedios de grupos de distinto tamaño.\n- Olvidar que los pesos deben sumar 100 %.\n",
+  "orden": 18
+ },
+ {
+  "clave": "bas05",
+  "rutas": [],
+  "seccion": "basicas",
+  "tema": "Secuencias",
+  "titulo": "Secuencias y patrones",
+  "resumen": "Progresiones aritméticas y geométricas y cómo descubrir la regla de una sucesión.",
+  "contenido": "## Cómo atacar una secuencia\n1. Mire las **diferencias** entre términos seguidos. Si son iguales, es aritmética.\n2. Si no, mire los **cocientes**. Si son iguales, es geométrica.\n3. Si no, mire las diferencias de las diferencias, o si alternan dos patrones.\n\n## Progresión aritmética\nSe suma siempre d: aₙ = a₁ + (n − 1)·d. Suma de los n primeros términos: n·(a₁ + aₙ)/2.\n\n## Progresión geométrica\nSe multiplica siempre por r: aₙ = a₁ · rⁿ⁻¹.\n\n> **Ejemplo resuelto.** 3, 7, 11, 15… ¿Cuál es el término 20? d = 4. a₂₀ = 3 + 19·4 = **79**.\n\n## Patrones figurales\nCuente cuántos elementos tiene cada figura y busque la regla numérica; dibujar la figura siguiente ayuda a comprobarla.\n\n## Trampas frecuentes\n- Usar n en lugar de (n − 1) en la fórmula del término general.\n- Quedarse con la primera regla que funciona para dos términos sin comprobar el tercero.\n",
+  "orden": 19
+ },
+ {
+  "clave": "bas06",
+  "rutas": [],
+  "seccion": "basicas",
+  "tema": "Lógica",
+  "titulo": "Razonamiento lógico",
+  "resumen": "Conectivos, condicionales, negaciones y deducciones a partir de premisas.",
+  "contenido": "## El condicional «si P, entonces Q»\n- Solo es falso cuando P es verdadero y Q es falso.\n- **Contrarrecíproco** (equivalente): «si no Q, entonces no P».\n- **No** equivale a su recíproco («si Q, entonces P») ni a su inverso («si no P, entonces no Q»).\n\n> **Ejemplo.** «Si llueve, el patio se moja.» El patio está seco → se concluye que **no llovió**. Pero si el patio está mojado, no se puede concluir que llovió (pudieron lavarlo).\n\n## Negaciones\n- La negación de «todos los estudiantes aprobaron» es «**al menos uno** no aprobó» (no «ninguno aprobó»).\n- La negación de «P y Q» es «no P **o** no Q»; la de «P o Q» es «no P **y** no Q».\n\n## Problemas de ordenar o asignar\nHaga una tabla con las personas y las opciones, y marque con ✗ lo que cada pista descarta. Empiece por las pistas más restrictivas.\n\n## Trampas frecuentes\n- Concluir el recíproco (afirmar el consecuente).\n- Negar «todos» con «ninguno».\n",
+  "orden": 20
+ },
+ {
+  "clave": "bas07",
+  "rutas": [],
+  "seccion": "basicas",
+  "tema": "Problemas",
+  "titulo": "Resolver problemas en cuatro pasos",
+  "resumen": "Un método para no perderse en problemas con texto largo y varios datos.",
+  "contenido": "## Los cuatro pasos\n1. **Entender.** ¿Qué me preguntan? ¿Qué datos tengo? ¿Sobra o falta alguno? Subraye la pregunta.\n2. **Planear.** ¿Se parece a un problema que ya resolví? ¿Sirve una tabla, un dibujo o una ecuación?\n3. **Ejecutar.** Haga las cuentas con cuidado y con unidades.\n4. **Revisar.** ¿La respuesta tiene sentido? ¿Responde exactamente lo que se preguntó?\n\n> **Ejemplo resuelto.** Un colegio compra 3 paquetes de hojas y 2 de marcadores por $54 000. Un paquete de marcadores cuesta $6000 más que uno de hojas. ¿Cuánto cuesta el de hojas? Sea h: 3h + 2(h + 6000) = 54 000 → 5h = 42 000 → h = **$8400**. Revisión: 3·8400 + 2·14 400 = 25 200 + 28 800 = 54 000 ✓.\n\n## Estrategias útiles\n- **Probar con las opciones**: reemplace cada una y vea cuál cumple.\n- **Casos simples**: pruebe con números pequeños para descubrir la regla.\n- **Trabajar hacia atrás** cuando conoce el resultado final.\n\n## Trampas frecuentes\n- Responder un dato intermedio (el precio de los marcadores en vez del de las hojas).\n- Mezclar unidades (minutos y horas).\n",
+  "orden": 21
+ },
+ {
+  "clave": "lec01",
+  "rutas": [],
+  "seccion": "lectura",
+  "tema": "Idea principal",
+  "titulo": "Encontrar la idea principal",
+  "resumen": "Cómo distinguir la idea que organiza el texto de los ejemplos y los detalles.",
+  "contenido": "La **idea principal** es la que el texto entero desarrolla; si se quita, lo demás pierde sentido. Los ejemplos, datos y anécdotas están para sostenerla.\n\n## Cómo encontrarla\n- Pregúntese: *¿de qué habla el texto?* (el tema) y *¿qué dice de eso?* (la idea).\n- Mire el primer y el último párrafo: suelen plantearla y retomarla.\n- Resuma cada párrafo en una frase y busque qué tienen en común.\n\n## Cómo descartar opciones\n- **Demasiado específica:** habla solo de un ejemplo o de un párrafo.\n- **Demasiado general:** podría ser la idea de muchos textos distintos.\n- **Dice algo que el texto no dice**, aunque sea cierto en la vida real.\n\n> **Ejemplo.** Un texto cuenta tres experiencias de colegios que bajaron la deserción con tutorías entre estudiantes. La idea principal no es «un colegio de Boyacá hizo tutorías» (detalle) ni «la educación es importante» (muy general), sino «las tutorías entre pares pueden ayudar a reducir la deserción».\n\n## Trampas frecuentes\n- Elegir la opción con la frase más llamativa del texto.\n- Confundir el tema (una palabra) con la idea (una afirmación).\n",
+  "orden": 22
+ },
+ {
+  "clave": "lec02",
+  "rutas": [],
+  "seccion": "lectura",
+  "tema": "Tesis",
+  "titulo": "Identificar la tesis de un texto argumentativo",
+  "resumen": "La postura del autor y cómo diferenciarla de los argumentos y de las posturas que critica.",
+  "contenido": "En un texto argumentativo, la **tesis** es la **postura que el autor defiende**. Los **argumentos** son las razones que da para sostenerla.\n\n## Señales que ayudan\n- Expresiones como *considero que*, *es necesario*, *en realidad*, *lo que proponemos*, *por tanto*.\n- Muchas veces el autor presenta primero una opinión ajena («se suele decir que…») y luego la contradice con su tesis («pero…»).\n\n> **Ejemplo.** «Muchos creen que prohibir el celular en clase acaba con la distracción. Sin embargo, la distracción nace de clases sin desafío. Un aula con tareas retadoras compite mejor que cualquier prohibición.» La tesis **no** es prohibir el celular: es que **la clave está en el diseño de clases retadoras**.\n\n## Cómo comprobar\nPregúntese: *¿todo lo demás del texto sirve para convencerme de esto?* Si la respuesta es sí, encontró la tesis.\n\n## Trampas frecuentes\n- Tomar como tesis la opinión que el autor cita para refutarla.\n- Confundir un argumento con la tesis.\n",
+  "orden": 23
+ },
+ {
+  "clave": "lec03",
+  "rutas": [],
+  "seccion": "lectura",
+  "tema": "Función de un enunciado",
+  "titulo": "Reconocer la función de un enunciado",
+  "resumen": "Para qué está una frase en el texto: ejemplificar, concluir, contrastar, definir…",
+  "contenido": "Además de qué dice una frase, las pruebas preguntan **para qué está** en el texto.\n\n## Funciones frecuentes\n- **Plantear** el problema o el tema.\n- **Ejemplificar:** *por ejemplo*, *como ocurre en*, *es el caso de*.\n- **Contrastar u objetar:** *sin embargo*, *pero*, *en cambio*, *no obstante*.\n- **Explicar una causa:** *porque*, *ya que*, *debido a*.\n- **Concluir:** *por tanto*, *en consecuencia*, *así*.\n- **Definir** o **aclarar** un término.\n- **Concesión:** reconocer algo de la postura contraria antes de rebatirla (*si bien…*, *aunque…*).\n\n> **Ejemplo.** «Si bien las tareas en casa refuerzan hábitos, su exceso reduce el tiempo de juego y descanso.» La primera parte es una **concesión**: el autor admite una ventaja antes de presentar su objeción.\n\n## Cómo responder\nLea la frase anterior y la siguiente: la función se ve en cómo se relaciona con ellas, no en la frase sola.\n\n## Trampas frecuentes\n- Responder qué dice la frase en vez de qué hace en el texto.\n- Ignorar los conectores, que son la pista principal.\n",
+  "orden": 24
+ },
+ {
+  "clave": "lec04",
+  "rutas": [],
+  "seccion": "lectura",
+  "tema": "Evaluar argumentos",
+  "titulo": "Evaluar argumentos y detectar falacias",
+  "resumen": "Qué hace fuerte o débil un argumento y cuáles son las falacias más comunes.",
+  "contenido": "## Un argumento es fuerte si…\n- Sus premisas son **verdaderas o razonables**.\n- Las premisas **sí llevan** a la conclusión (hay conexión lógica).\n- Se apoya en **evidencia suficiente y pertinente**, no en un solo caso.\n\n## Falacias frecuentes\n- **Generalización apresurada:** «Dos estudiantes copiaron; los jóvenes de hoy no tienen valores».\n- **Ataque a la persona (ad hominem):** descalificar al que habla en vez de su argumento.\n- **Falsa causa:** suponer que, porque B vino después de A, A causó B.\n- **Falso dilema:** presentar solo dos opciones cuando hay más.\n- **Apelación a la autoridad irrelevante** o a la mayoría («todos lo hacen»).\n- **Hombre de paja:** deformar la postura contraria para rebatirla con facilidad.\n\n> **Ejemplo.** «Desde que el colegio instaló cámaras, subieron los resultados de las pruebas; las cámaras mejoran el aprendizaje.» Es una **falsa causa**: pudieron influir muchos otros factores.\n\n## Preguntas típicas\n- *¿Qué debilita el argumento?* Busque la opción que rompe la conexión entre premisas y conclusión.\n- *¿Qué lo fortalece?* La que agrega evidencia o descarta otras explicaciones.\n",
+  "orden": 25
+ },
+ {
+  "clave": "mat01",
+  "rutas": [
+   "matematicas"
+  ],
+  "seccion": "disciplinar",
+  "tema": "Números",
+  "titulo": "Números: conjuntos, divisibilidad y operaciones",
+  "resumen": "Naturales, enteros, racionales e irracionales; MCD y MCM; potencias y raíces.",
+  "contenido": "## Los conjuntos numéricos\n- **Naturales (ℕ):** 0, 1, 2, 3… sirven para contar.\n- **Enteros (ℤ):** agregan los negativos. Restar siempre es posible.\n- **Racionales (ℚ):** se escriben como a/b con b ≠ 0. Su expresión decimal es finita o periódica (1/3 = 0,333…).\n- **Irracionales:** decimales infinitos no periódicos: √2, π, e.\n- **Reales (ℝ):** racionales e irracionales juntos; llenan la recta numérica.\n\n## Divisibilidad\n- Un número es **primo** si tiene exactamente dos divisores: 1 y él mismo. El 1 **no** es primo.\n- **MCD** (máximo común divisor): primos comunes con el menor exponente. Sirve para *repartir en partes iguales lo más grandes posible*.\n- **MCM** (mínimo común múltiplo): primos comunes y no comunes con el mayor exponente. Sirve para *encontrar cuándo vuelven a coincidir* dos ciclos.\n- Siempre se cumple: MCD(a, b) · MCM(a, b) = a · b.\n\n> **Ejemplo resuelto.** Dos buses salen juntos; uno pasa cada 12 minutos y otro cada 18. ¿Cuándo vuelven a coincidir? 12 = 2²·3 y 18 = 2·3². MCM = 2²·3² = 36. Coinciden a los **36 minutos**.\n\n## Potencias y raíces\n- aᵐ · aⁿ = aᵐ⁺ⁿ ; aᵐ / aⁿ = aᵐ⁻ⁿ ; (aᵐ)ⁿ = aᵐⁿ ; a⁰ = 1 (a ≠ 0) ; a⁻ⁿ = 1/aⁿ.\n- a^(1/n) = ⁿ√a. Por ejemplo, 8^(2/3) = (∛8)² = 4.\n- √(a·b) = √a·√b, pero **√(a + b) ≠ √a + √b**.\n\n## Errores comunes\n- Creer que todo decimal infinito es irracional (0,1666… es 1/6).\n- Confundir cuándo usar MCD y cuándo MCM: *repartir* → MCD; *coincidir* → MCM.\n- Escribir (−3)² = −9. En realidad (−3)² = 9 y −3² = −9.\n",
+  "orden": 26
+ },
+ {
+  "clave": "mat02",
+  "rutas": [
+   "matematicas"
+  ],
+  "seccion": "disciplinar",
+  "tema": "Álgebra",
+  "titulo": "Álgebra: expresiones, ecuaciones y sistemas",
+  "resumen": "Productos notables, factorización, ecuaciones lineales y cuadráticas, sistemas 2×2.",
+  "contenido": "## Productos notables y factorización\n- (a + b)² = a² + 2ab + b²\n- (a − b)² = a² − 2ab + b²\n- (a + b)(a − b) = a² − b² (diferencia de cuadrados)\n- Factorizar es hacer el camino de vuelta: x² − 9 = (x + 3)(x − 3); x² + 5x + 6 = (x + 2)(x + 3).\n\n## Ecuaciones lineales\nSe despeja haciendo la misma operación a ambos lados. Siempre verifique reemplazando.\n\n## Ecuaciones cuadráticas ax² + bx + c = 0\n- Fórmula general: **x = (−b ± √(b² − 4ac)) / 2a**.\n- El **discriminante** Δ = b² − 4ac dice cuántas soluciones reales hay: Δ > 0 dos, Δ = 0 una, Δ < 0 ninguna.\n- Suma de raíces = −b/a; producto = c/a.\n\n> **Ejemplo resuelto.** x² − 5x + 6 = 0. Buscamos dos números que sumen 5 y multipliquen 6: 2 y 3. Entonces (x − 2)(x − 3) = 0, y **x = 2 o x = 3**. Verificación: 4 − 10 + 6 = 0 ✓.\n\n## Sistemas de dos ecuaciones\n- **Sustitución:** despeje una variable y reemplácela en la otra ecuación.\n- **Reducción:** multiplique para que una variable se cancele al sumar.\n- Interpretación gráfica: dos rectas que se cortan (una solución), paralelas (ninguna) o la misma recta (infinitas).\n\n## Errores comunes\n- (a + b)² = a² + b² ✗ (falta 2ab).\n- Dividir ambos lados por x y perder la solución x = 0.\n- Olvidar el ± al sacar raíz cuadrada: x² = 16 da x = 4 **o** x = −4.\n",
+  "orden": 27
+ },
+ {
+  "clave": "mat03",
+  "rutas": [
+   "matematicas"
+  ],
+  "seccion": "disciplinar",
+  "tema": "Funciones",
+  "titulo": "Funciones: lineal, cuadrática, exponencial y logarítmica",
+  "resumen": "Dominio y rango, pendiente, vértice, crecimiento exponencial y logaritmos.",
+  "contenido": "Una **función** asigna a cada valor de entrada x **un único** valor de salida f(x). Prueba de la recta vertical: si una recta vertical corta la gráfica en dos puntos, no es función.\n\n## Función lineal f(x) = mx + b\n- **m** es la pendiente: cuánto cambia y por cada unidad de x. m = (y₂ − y₁)/(x₂ − x₁).\n- **b** es el corte con el eje y.\n- Rectas paralelas tienen igual pendiente; perpendiculares, pendientes que multiplican −1.\n\n## Función cuadrática f(x) = ax² + bx + c\n- Su gráfica es una parábola; abre hacia arriba si a > 0.\n- **Vértice:** x = −b/(2a). Ahí está el máximo o el mínimo: muy útil en problemas de optimización.\n\n> **Ejemplo resuelto.** Con 40 m de malla se cerca un terreno rectangular. ¿Qué medidas dan el área máxima? Si un lado es x, el otro es 20 − x. A(x) = x(20 − x) = −x² + 20x. Vértice: x = −20/(2·(−1)) = 10. El terreno de mayor área es un **cuadrado de 10 m × 10 m** (100 m²).\n\n## Exponencial y logarítmica\n- f(x) = a·bˣ: crece si b > 1 y decrece si 0 < b < 1. Modela poblaciones, intereses y desintegración.\n- El logaritmo es la inversa: log_b(y) = x significa bˣ = y.\n- Propiedades: log(ab) = log a + log b ; log(a/b) = log a − log b ; log(aⁿ) = n·log a.\n\n## Dominio y rango\n- Raíz cuadrada: lo de adentro ≥ 0. Fracción: denominador ≠ 0. Logaritmo: argumento > 0.\n\n## Errores comunes\n- Confundir crecimiento lineal (suma lo mismo) con exponencial (multiplica por lo mismo).\n- Leer la pendiente al revés: es Δy/Δx, no Δx/Δy.\n",
+  "orden": 28
+ },
+ {
+  "clave": "mat04",
+  "rutas": [
+   "matematicas"
+  ],
+  "seccion": "disciplinar",
+  "tema": "Geometría",
+  "titulo": "Geometría: ángulos, triángulos, áreas y volúmenes",
+  "resumen": "Teorema de Pitágoras, semejanza, fórmulas de áreas y volúmenes y transformaciones.",
+  "contenido": "## Ángulos y triángulos\n- Los ángulos internos de un triángulo suman **180°**; los de un polígono de n lados, **(n − 2)·180°**.\n- **Teorema de Pitágoras** (triángulo rectángulo): a² + b² = c², donde c es la hipotenusa. Tríos útiles: 3-4-5, 5-12-13, 8-15-17.\n- **Semejanza:** si dos triángulos tienen los mismos ángulos, sus lados son proporcionales. Si la razón de semejanza es k, las áreas están en razón k² y los volúmenes en k³.\n\n## Áreas\n- Rectángulo b·h ; triángulo b·h/2 ; trapecio (B + b)·h/2 ; círculo πr² ; longitud de la circunferencia 2πr.\n\n## Volúmenes\n- Prisma y cilindro: área de la base × altura (cilindro: πr²h).\n- Pirámide y cono: un tercio de base × altura (cono: πr²h/3).\n- Esfera: 4πr³/3.\n\n> **Ejemplo resuelto.** Un tanque cilíndrico mide 2 m de diámetro y 3 m de altura. ¿Cuántos litros caben? r = 1 m. V = π·1²·3 ≈ 9,42 m³. Como 1 m³ = 1000 L, caben unos **9420 litros**.\n\n## Transformaciones en el plano\n- Traslación, rotación y reflexión conservan forma y tamaño (isometrías).\n- La homotecia cambia el tamaño y conserva la forma.\n\n## Errores comunes\n- Usar el diámetro en lugar del radio.\n- Pensar que si el lado se duplica el área también se duplica (se multiplica por 4).\n- Mezclar unidades: cm con m, o cm² con cm³.\n",
+  "orden": 29
+ },
+ {
+  "clave": "mat05",
+  "rutas": [
+   "matematicas"
+  ],
+  "seccion": "disciplinar",
+  "tema": "Trigonometría",
+  "titulo": "Trigonometría: razones, identidades y ley de senos",
+  "resumen": "Seno, coseno y tangente en el triángulo rectángulo y en cualquier triángulo.",
+  "contenido": "## Razones en el triángulo rectángulo\nPara un ángulo agudo θ:\n- **sen θ** = cateto opuesto / hipotenusa\n- **cos θ** = cateto adyacente / hipotenusa\n- **tan θ** = cateto opuesto / cateto adyacente\n\nRegla para recordar: *SOH-CAH-TOA*.\n\n## Valores que conviene saber\n- sen 30° = 1/2 ; cos 30° = √3/2 ; tan 30° = √3/3\n- sen 45° = cos 45° = √2/2 ; tan 45° = 1\n- sen 60° = √3/2 ; cos 60° = 1/2 ; tan 60° = √3\n\n## Identidad fundamental\n**sen²θ + cos²θ = 1**, para cualquier ángulo. Sale directo de Pitágoras.\n\n> **Ejemplo resuelto.** Una escalera de 6 m se apoya en una pared formando 60° con el piso. ¿A qué altura llega? altura = 6 · sen 60° = 6 · √3/2 = 3√3 ≈ **5,2 m**.\n\n## Cualquier triángulo\n- **Ley de senos:** a/sen A = b/sen B = c/sen C. Útil si conoce dos ángulos y un lado.\n- **Ley de cosenos:** c² = a² + b² − 2ab·cos C. Útil si conoce dos lados y el ángulo entre ellos (es un Pitágoras generalizado).\n\n## Radianes\n- 180° = π rad. Para pasar de grados a radianes multiplique por π/180.\n\n## Errores comunes\n- Tomar como opuesto el cateto que es adyacente al ángulo.\n- Calcular con la calculadora en radianes cuando el problema está en grados.\n",
+  "orden": 30
+ },
+ {
+  "clave": "mat06",
+  "rutas": [
+   "matematicas"
+  ],
+  "seccion": "disciplinar",
+  "tema": "Estadística",
+  "titulo": "Estadística: medidas de tendencia central y dispersión",
+  "resumen": "Media, mediana, moda, rango, desviación estándar y lectura de gráficas.",
+  "contenido": "## Medidas de tendencia central\n- **Media:** suma de los datos dividida entre cuántos son. Sensible a valores extremos.\n- **Mediana:** el dato del medio cuando se ordenan. Si hay un número par de datos, el promedio de los dos centrales. **No** la mueven los extremos.\n- **Moda:** el dato que más se repite. Puede haber varias o ninguna.\n\n> **Ejemplo resuelto.** Salarios (millones): 2, 2, 3, 3, 3, 4, 15. Media = 32/7 ≈ 4,6. Mediana = 3. Moda = 3. La media queda arriba por el 15: para describir el salario típico es mejor la **mediana**.\n\n## Medidas de dispersión\n- **Rango:** máximo menos mínimo.\n- **Varianza:** promedio de los cuadrados de las distancias a la media.\n- **Desviación estándar:** raíz de la varianza; está en las mismas unidades de los datos. Si todos los datos son iguales, vale 0.\n\n## Media ponderada\nCuando cada dato pesa distinto: suma de (dato × peso) dividida entre la suma de los pesos. Así se calcula una nota con porcentajes.\n\n## Gráficas\n- **Barras:** comparar categorías. **Histograma:** distribución de datos continuos por intervalos.\n- **Circular:** partes de un todo (los porcentajes suman 100).\n- **Línea:** cambios en el tiempo.\n- **Diagrama de caja:** mediana, cuartiles y datos atípicos de un vistazo.\n\n## Errores comunes\n- Olvidar ordenar los datos antes de buscar la mediana.\n- Promediar porcentajes de grupos de distinto tamaño sin ponderar.\n- Leer un eje que no empieza en cero como si empezara.\n",
+  "orden": 31
+ },
+ {
+  "clave": "mat07",
+  "rutas": [
+   "matematicas"
+  ],
+  "seccion": "disciplinar",
+  "tema": "Probabilidad",
+  "titulo": "Probabilidad: conteo, eventos y probabilidad condicional",
+  "resumen": "Regla de Laplace, principio multiplicativo, permutaciones, combinaciones y eventos independientes.",
+  "contenido": "## Regla de Laplace\nSi todos los resultados son igual de probables: **P(A) = casos favorables / casos posibles**. Siempre 0 ≤ P ≤ 1, y P(no A) = 1 − P(A).\n\n## Técnicas de conteo\n- **Principio multiplicativo:** si algo se hace en m formas y otra cosa en n, las dos juntas se hacen en m·n formas.\n- **Permutaciones** (importa el orden): nPr = n!/(n − r)!\n- **Combinaciones** (no importa el orden): nCr = n!/(r!(n − r)!)\n\n> **Ejemplo resuelto.** De 8 docentes se elige un comité de 3. ¿Cuántos comités hay? El orden no importa: 8C3 = 8·7·6/(3·2·1) = **56**. Si en cambio se eligen presidente, secretario y tesorero, sí importa: 8P3 = 8·7·6 = 336.\n\n## Unión e intersección\n- P(A o B) = P(A) + P(B) − P(A y B). Si son excluyentes, P(A y B) = 0.\n- Si A y B son **independientes**: P(A y B) = P(A)·P(B).\n\n## Probabilidad condicional\nP(A | B) = P(A y B) / P(B): la probabilidad de A sabiendo que ocurrió B. Las tablas de doble entrada facilitan mucho estos cálculos.\n\n## Errores comunes\n- La *falacia del jugador*: creer que, tras cinco caras, es más probable sello. Cada lanzamiento es independiente.\n- Sumar probabilidades de eventos que no son excluyentes sin restar la intersección.\n- Usar permutaciones cuando el orden no importa.\n",
+  "orden": 32
+ },
+ {
+  "clave": "mat08",
+  "rutas": [
+   "matematicas"
+  ],
+  "seccion": "disciplinar",
+  "tema": "Cálculo",
+  "titulo": "Cálculo: límites, derivadas e integrales",
+  "resumen": "Idea de límite, reglas de derivación, razón de cambio, optimización y área bajo la curva.",
+  "contenido": "## Límites\nEl límite describe a qué valor se acerca f(x) cuando x se acerca a un número. Si al reemplazar sale 0/0, factorice y simplifique.\n\n> **Ejemplo.** lím (x² − 4)/(x − 2) cuando x → 2. Factorizando: (x + 2)(x − 2)/(x − 2) = x + 2 → **4**.\n\n## Derivadas\nLa derivada f′(x) es la **razón de cambio instantánea** y la **pendiente de la recta tangente**.\n- (xⁿ)′ = n·xⁿ⁻¹ ; (constante)′ = 0 ; (k·f)′ = k·f′\n- Producto: (fg)′ = f′g + fg′ ; cociente: (f/g)′ = (f′g − fg′)/g²\n- Cadena: (f(g(x)))′ = f′(g(x))·g′(x)\n- (eˣ)′ = eˣ ; (ln x)′ = 1/x ; (sen x)′ = cos x ; (cos x)′ = −sen x\n\n## Usos\n- f′ > 0: la función crece; f′ < 0: decrece; f′ = 0: posible máximo o mínimo.\n- Si s(t) es la posición, s′(t) es la velocidad y s″(t) la aceleración.\n\n> **Ejemplo resuelto.** s(t) = 5t² (metros, segundos). Velocidad: s′(t) = 10t. A los 3 s la velocidad es **30 m/s**.\n\n## Integrales\n- La integral indefinida es la antiderivada: ∫xⁿ dx = xⁿ⁺¹/(n + 1) + C (n ≠ −1).\n- La integral definida de a a b da el **área con signo bajo la curva**: ∫ₐᵇ f(x) dx = F(b) − F(a) (teorema fundamental del cálculo).\n\n## Errores comunes\n- Derivar un producto multiplicando las derivadas.\n- Olvidar la constante C en la integral indefinida.\n- Concluir que hay un máximo solo porque f′ = 0, sin revisar el signo antes y después.\n",
+  "orden": 33
+ },
+ {
+  "clave": "mat09",
+  "rutas": [
+   "matematicas"
+  ],
+  "seccion": "disciplinar",
+  "tema": "Didáctica de las matemáticas",
+  "titulo": "Didáctica de las matemáticas",
+  "resumen": "Pensamientos y procesos de los estándares, situaciones problema, errores como oportunidad y representaciones.",
+  "contenido": "La didáctica responde a **cómo se aprende y se enseña** cada contenido. En las pruebas aparece en preguntas de situación: un estudiante comete un error, un grupo no entiende, hay que diseñar una actividad.\n\n## El referente colombiano\nLos **Estándares Básicos de Competencias en Matemáticas** (MEN, 2006) organizan el área en cinco **pensamientos**:\n- numérico y sistemas numéricos;\n- espacial y sistemas geométricos;\n- métrico y sistemas de medidas;\n- aleatorio y sistemas de datos;\n- variacional y sistemas algebraicos y analíticos.\n\nY en cinco **procesos generales**: formular y resolver problemas; modelar; comunicar; razonar; y formular, comparar y ejercitar procedimientos. Los **Derechos Básicos de Aprendizaje (DBA)** detallan aprendizajes por grado.\n\n## Ideas clave para responder\n- **De lo concreto a lo abstracto:** material manipulable y representaciones gráficas antes de los símbolos.\n- **Varias representaciones:** una fracción puede ser un área, un punto en la recta, un decimal y una razón. Pasar de una a otra muestra comprensión.\n- **Situación problema:** partir de un contexto con sentido para que el concepto aparezca como herramienta.\n- **El error es información:** revela cómo está pensando el estudiante. La mejor respuesta suele ser indagar su razonamiento y proponer una situación que le muestre la contradicción, no solo repetir el procedimiento.\n- **Comunicar y argumentar:** pedir que expliquen *por qué* funciona un procedimiento.\n\n> **Ejemplo.** Un estudiante dice que 0,25 > 0,3 «porque 25 es mayor que 3». Una intervención adecuada: representar ambos números en una cuadrícula de 100 o en la recta numérica y comparar, en lugar de solo dictar la regla de igualar cifras decimales.\n\n## Errores comunes en las respuestas\n- Elegir la opción que propone *más ejercicios iguales* cuando el problema es conceptual.\n- Escoger la que adelanta la fórmula sin construir el significado.\n",
+  "orden": 34
+ },
+ {
+  "clave": "ped01",
+  "rutas": [
+   "matematicas"
+  ],
+  "seccion": "pedagogica",
+  "tema": "Aprendizaje",
+  "titulo": "Cómo se aprende: enfoques y aprendizaje significativo",
+  "resumen": "Conductismo, constructivismo, aprendizaje significativo y sociocultural, y qué implican en el aula.",
+  "contenido": "## Enfoques que conviene distinguir\n- **Conductismo:** el aprendizaje es un cambio de conducta por estímulos, refuerzos y práctica. Útil para automatizar procedimientos, pero limitado para comprender.\n- **Constructivismo (Piaget):** el estudiante construye el conocimiento a partir de lo que ya sabe, enfrentando situaciones que desequilibran sus ideas.\n- **Aprendizaje significativo (Ausubel):** se aprende cuando lo nuevo se conecta de forma sustancial con lo que el estudiante ya sabe. Por eso se indagan los **saberes previos**.\n- **Enfoque sociocultural (Vygotsky):** se aprende con otros. La **zona de desarrollo próximo** es la distancia entre lo que el estudiante hace solo y lo que logra con ayuda; ahí debe estar la enseñanza, con un **andamiaje** que se retira poco a poco.\n\n## Qué suele ser la respuesta correcta\n- Partir de saberes previos y de situaciones reales.\n- Proponer retos alcanzables con apoyo.\n- Que el estudiante **haga, explique y reflexione**, no solo que escuche.\n\n> **Ejemplo.** Antes de enseñar porcentajes, la docente pregunta dónde los han visto (descuentos, la batería del celular) y parte de esos ejemplos. Está activando saberes previos para un aprendizaje significativo.\n",
+  "orden": 35
+ },
+ {
+  "clave": "ped02",
+  "rutas": [
+   "matematicas"
+  ],
+  "seccion": "pedagogica",
+  "tema": "Planeación",
+  "titulo": "Planear la clase y la unidad",
+  "resumen": "Del objetivo de aprendizaje a la evidencia y las actividades; diseño inverso y secuencia didáctica.",
+  "contenido": "## El orden que funciona\n1. **¿Qué deben aprender?** Parta de los estándares, los DBA y el plan de área. Escriba el objetivo en términos de lo que el estudiante será capaz de hacer.\n2. **¿Cómo sabré que lo aprendieron?** Defina la evidencia (una tarea, un problema, una explicación) **antes** de las actividades. Esto se conoce como **diseño inverso**.\n3. **¿Qué actividades los llevan ahí?** Organice una **secuencia didáctica**: inicio (motivación y saberes previos), desarrollo (construcción y práctica) y cierre (síntesis y evaluación).\n\n## Señales de una buena planeación\n- Coherencia entre objetivo, actividades y evaluación.\n- Tiempo para que los estudiantes piensen y hablen, no solo para que el docente explique.\n- Previsión de **ajustes** para quienes avanzan más rápido y para quienes necesitan apoyo.\n- Recursos concretos y realistas para el contexto del colegio.\n\n> **Ejemplo de objetivo bien escrito:** «Resolver problemas de proporcionalidad inversa en situaciones del entorno, justificando el procedimiento.» Mal escrito: «Ver el tema de proporcionalidad».\n\n## Respuestas que suelen ser incorrectas\n- Planear a partir del libro de texto sin considerar al grupo.\n- Dejar la evaluación para decidirla al final.\n",
+  "orden": 36
+ },
+ {
+  "clave": "ped03",
+  "rutas": [
+   "matematicas"
+  ],
+  "seccion": "pedagogica",
+  "tema": "Evaluación",
+  "titulo": "Evaluación formativa y el Decreto 1290",
+  "resumen": "Para qué se evalúa, tipos de evaluación, retroalimentación y el sistema institucional de evaluación.",
+  "contenido": "## Para qué se evalúa\nLa evaluación sirve para **mejorar el aprendizaje**, no solo para calificar.\n- **Diagnóstica:** al inicio, para saber de dónde parte el grupo.\n- **Formativa:** durante el proceso, para ajustar la enseñanza y orientar al estudiante.\n- **Sumativa:** al final, para valorar lo logrado.\n\n## Retroalimentación que funciona\n- Es **oportuna**, **específica** y dice **cómo mejorar** («revisa el signo al despejar»), no solo «bien» o «mal».\n- Se da sobre el trabajo, no sobre la persona.\n- Incluye **autoevaluación** y **coevaluación** con criterios claros (por ejemplo, una rúbrica).\n\n## El marco normativo\nEl **Decreto 1290 de 2009** (hoy recogido en el Decreto 1075 de 2015) regula la evaluación del aprendizaje en básica y media:\n- Cada colegio define su **Sistema Institucional de Evaluación de los Estudiantes (SIEE)**, aprobado por el consejo directivo y socializado con la comunidad.\n- La **escala nacional** tiene cuatro desempeños: **Superior, Alto, Básico y Bajo**. Cada colegio establece su equivalencia numérica.\n- El SIEE debe prever estrategias de apoyo para resolver situaciones pedagógicas pendientes y los criterios de promoción, incluida la **promoción anticipada**.\n\n> **Ejemplo.** Tras un quiz, el docente ve que la mitad del curso confunde área y perímetro. Lo formativo no es pasar al siguiente tema con la nota puesta, sino **ajustar la clase** y retomar el concepto con otra estrategia.\n",
+  "orden": 37
+ },
+ {
+  "clave": "ped04",
+  "rutas": [
+   "matematicas"
+  ],
+  "seccion": "pedagogica",
+  "tema": "Inclusión",
+  "titulo": "Educación inclusiva: DUA y PIAR",
+  "resumen": "Diseño Universal para el Aprendizaje, ajustes razonables y el Plan Individual de Ajustes Razonables.",
+  "contenido": "La educación inclusiva parte de que **todos los estudiantes aprenden en el aula regular** y de que es la escuela la que se ajusta a ellos.\n\n## Diseño Universal para el Aprendizaje (DUA)\nPlanear desde el inicio pensando en la diversidad, con:\n- **varias formas de presentar** la información (visual, oral, manipulativa);\n- **varias formas de expresar** lo aprendido (escrito, oral, gráfico, con un modelo);\n- **varias formas de motivar** y comprometer.\n\n## El marco en Colombia\nEl **Decreto 1421 de 2017** reglamenta la atención educativa a la población con discapacidad. Allí aparece el **PIAR (Plan Individual de Ajustes Razonables)**: se elabora con el estudiante, la familia y los docentes, a partir de una valoración pedagógica, y registra los apoyos y ajustes que necesita en cada área.\n\n## Ajustes razonables\nSon cambios en la forma de enseñar o evaluar que **no bajan la meta de aprendizaje**: más tiempo, letra ampliada, apoyos visuales, uso de calculadora, evaluación oral.\n\n> **Ejemplo.** Una estudiante con baja visión presenta la prueba con letra ampliada y más tiempo. Es un ajuste razonable; no es un privilegio ni rebaja lo que debe aprender.\n\n## Respuestas que suelen ser incorrectas\n- Remitir al estudiante a otro colegio o a un aula aparte.\n- Esperar un diagnóstico médico para empezar a ajustar.\n- Bajar la exigencia en vez de cambiar los apoyos.\n",
+  "orden": 38
+ },
+ {
+  "clave": "ped05",
+  "rutas": [
+   "matematicas"
+  ],
+  "seccion": "pedagogica",
+  "tema": "Motivación",
+  "titulo": "Motivación en el aula",
+  "resumen": "Motivación intrínseca y extrínseca, sentido de la tarea, autonomía y expectativas.",
+  "contenido": "## Dos tipos de motivación\n- **Intrínseca:** el estudiante aprende porque la tarea le interesa o le reta. Es la más duradera.\n- **Extrínseca:** aprende por una recompensa o para evitar un castigo. Sirve en momentos puntuales, pero en exceso puede apagar la intrínseca.\n\n## Qué la favorece\n- **Sentido:** que el estudiante sepa para qué sirve lo que aprende.\n- **Reto adecuado:** ni tan fácil que aburra, ni tan difícil que frustre.\n- **Autonomía:** dar opciones sobre cómo trabajar o presentar.\n- **Sentirse capaz:** reconocer el esfuerzo y el progreso; mostrar que la habilidad se desarrolla con práctica (mentalidad de crecimiento).\n- **Expectativas altas** para todos: lo que el docente espera influye en lo que el estudiante logra.\n\n> **Ejemplo.** En vez de «resuelvan los 20 ejercicios de la página 40», la docente propone calcular cuánto ahorrarían las familias del curso si cambiaran los bombillos del salón. Le da sentido y reto a la misma matemática.\n\n## Respuestas que suelen ser incorrectas\n- Usar la nota como única forma de motivar.\n- Elogiar la inteligencia («eres muy inteligente») en lugar del esfuerzo y la estrategia.\n",
+  "orden": 39
+ },
+ {
+  "clave": "ped06",
+  "rutas": [
+   "matematicas"
+  ],
+  "seccion": "pedagogica",
+  "tema": "Trabajo cooperativo",
+  "titulo": "Aprendizaje cooperativo",
+  "resumen": "La diferencia entre trabajo en grupo y trabajo cooperativo, y cómo organizarlo.",
+  "contenido": "Poner a los estudiantes juntos no basta: con frecuencia uno trabaja y los demás miran. El **aprendizaje cooperativo** tiene condiciones:\n\n## Elementos esenciales\n- **Interdependencia positiva:** el grupo solo logra la meta si todos aportan (cada uno tiene una parte o un rol necesario).\n- **Responsabilidad individual:** cada estudiante responde por lo aprendido, no solo el grupo.\n- **Interacción cara a cara:** se explican, discuten y ayudan.\n- **Habilidades sociales:** escuchar, turnarse, resolver desacuerdos; se enseñan.\n- **Reflexión del grupo:** al final revisan qué funcionó y qué mejorar.\n\n## Estrategias conocidas\n- **Rompecabezas:** cada integrante se vuelve experto en una parte y la enseña a los demás.\n- **Roles rotativos:** coordinador, secretario, portavoz, encargado del tiempo.\n- **Piensa, comparte en pareja y luego con el grupo.**\n\n> **Ejemplo.** Para estudiar los cuatro tipos de cuadriláteros, cada integrante investiga uno y lo explica; luego la evaluación es individual. Hay interdependencia y responsabilidad individual.\n\n## Respuestas que suelen ser incorrectas\n- Calificar solo el producto del grupo, con la misma nota para todos, sin evidencia individual.\n",
+  "orden": 40
+ },
+ {
+  "clave": "ped07",
+  "rutas": [
+   "matematicas"
+  ],
+  "seccion": "pedagogica",
+  "tema": "Convivencia en el aula",
+  "titulo": "Convivencia y manejo del aula",
+  "resumen": "Acuerdos, prevención, manejo de conflictos y cuándo activar la ruta de convivencia.",
+  "contenido": "## Prevenir antes que sancionar\n- Construir **acuerdos de aula** con los estudiantes al inicio del año y revisarlos.\n- Clases bien planeadas y con ritmo reducen la indisciplina.\n- Relación cercana y respetuosa: conocer a los estudiantes por su nombre y su historia.\n\n## Ante un conflicto\n- Escuchar a todas las partes y mantener la calma.\n- Ayudar a que los estudiantes **nombren lo que pasó**, cómo se sintieron y qué pueden hacer para reparar.\n- Separar a la persona de la conducta: se corrige la acción, no se humilla.\n\n## Cuándo no basta con el aula\nSi hay agresión repetida, acoso, ciberacoso, daño físico o un posible delito, el docente **no resuelve solo**: activa la **ruta de atención integral para la convivencia escolar** definida en la Ley 1620 de 2013 y en el manual de convivencia del colegio (informar al coordinador o al comité escolar de convivencia, según el caso).\n\n> **Ejemplo.** Dos estudiantes discuten por un balón y se empujan una vez. Es un conflicto que el docente puede manejar en el aula con diálogo y un acuerdo de reparación, dejando registro. Si uno de ellos viene siendo agredido por el otro de forma repetida, es una situación que debe reportarse.\n\n## Respuestas que suelen ser incorrectas\n- Sacar al estudiante del salón como primera medida.\n- Ignorar una situación de acoso porque «son cosas de niños».\n",
+  "orden": 41
+ },
+ {
+  "clave": "ped08",
+  "rutas": [
+   "matematicas"
+  ],
+  "seccion": "pedagogica",
+  "tema": "Familias",
+  "titulo": "Trabajo con las familias",
+  "resumen": "Corresponsabilidad, comunicación efectiva y cómo abordar situaciones difíciles.",
+  "contenido": "La familia es **corresponsable** de la educación de sus hijos. El colegio necesita a la familia, y la familia necesita información clara del colegio.\n\n## Comunicación que funciona\n- **Oportuna:** no esperar al informe del periodo para avisar que algo va mal.\n- **Con evidencias concretas:** trabajos, registros, fechas.\n- **Escuchando:** la familia puede conocer causas que el docente no ve (problemas de salud, cambios en casa).\n- **Con acuerdos y seguimiento:** qué hará el colegio, qué hará la familia, cuándo se revisa.\n- Empezar por las **fortalezas** del estudiante antes de lo que debe mejorar.\n\n## Situaciones difíciles\n- Si la familia está molesta, escuchar sin interrumpir, reconocer su preocupación y volver a los hechos.\n- Si hay indicios de vulneración de derechos (maltrato, abandono), el colegio debe activar la ruta y reportar a las autoridades competentes; no es algo que se resuelva solo con la familia.\n\n> **Ejemplo.** Un estudiante baja mucho su rendimiento. Lo adecuado es citar a la familia, mostrar evidencias, escuchar posibles causas y acordar compromisos con seguimiento, no esperar al cierre del periodo.\n\n## Respuestas que suelen ser incorrectas\n- Comunicarse con la familia solo para quejarse.\n- Pedir a la familia que «enseñe en casa» lo que no se logró en clase.\n",
+  "orden": 42
+ },
+ {
+  "clave": "ped09",
+  "rutas": [
+   "matematicas"
+  ],
+  "seccion": "pedagogica",
+  "tema": "Resultados",
+  "titulo": "Usar los resultados para mejorar",
+  "resumen": "Cómo leer resultados de pruebas internas y externas y convertirlos en decisiones pedagógicas.",
+  "contenido": "Los resultados de una prueba no son un juicio sobre el docente ni sobre los estudiantes: son **información para decidir**.\n\n## Pruebas externas\nLas **pruebas Saber** del ICFES (en distintos grados) dan resultados por competencia y por niveles de desempeño. Sirven para ver tendencias del colegio, no para etiquetar estudiantes.\n\n## Cómo analizarlos\n1. Mirar **qué competencias o aprendizajes** tienen más dificultades, no solo el puntaje global.\n2. Comparar con años anteriores y con colegios de contexto similar.\n3. Buscar **causas pedagógicas**: ¿se enseña ese aprendizaje? ¿cómo? ¿cuánto tiempo?\n4. Definir **acciones concretas** en el plan de área y en las clases, con responsables y fechas.\n5. Hacer **seguimiento**.\n\n> **Ejemplo.** Los resultados muestran que los estudiantes fallan en interpretar gráficas. El equipo de matemáticas acuerda incluir lectura de gráficas reales (de noticias, del recibo de servicios) en todos los grados. Es una decisión pedagógica basada en datos.\n\n## Respuestas que suelen ser incorrectas\n- Entrenar a los estudiantes solo para contestar la prueba.\n- Archivar los resultados sin analizarlos en equipo.\n",
+  "orden": 43
+ },
+ {
+  "clave": "ges01",
+  "rutas": [
+   "coordinador"
+  ],
+  "seccion": "gestion",
+  "tema": "Mejoramiento institucional",
+  "titulo": "Las cuatro áreas de gestión y el plan de mejoramiento",
+  "resumen": "La Guía 34 del MEN: gestión directiva, académica, administrativa y financiera, y de la comunidad.",
+  "contenido": "La **Guía 34 del Ministerio de Educación** (*Guía para el mejoramiento institucional*, 2008) organiza el funcionamiento de un colegio en **cuatro áreas de gestión**:\n\n- **Directiva:** direccionamiento estratégico (misión, visión, PEI), gobierno escolar, cultura institucional, clima escolar y relaciones con el entorno.\n- **Académica:** diseño pedagógico (plan de estudios, enfoque metodológico, evaluación), prácticas pedagógicas, gestión de aula y seguimiento académico.\n- **Administrativa y financiera:** matrícula y archivo, infraestructura y recursos, servicios complementarios, talento humano y presupuesto.\n- **De la comunidad:** inclusión, proyección a la comunidad, participación y convivencia, prevención de riesgos.\n\n## La ruta del mejoramiento\n1. **Autoevaluación institucional:** el colegio valora cada proceso con evidencias.\n2. **Plan de mejoramiento:** metas, acciones, responsables, recursos y plazos para lo priorizado.\n3. **Seguimiento y evaluación:** revisar periódicamente si las acciones funcionan y ajustar.\n\n> **Ejemplo.** La autoevaluación muestra que no hay seguimiento a los estudiantes que reprueban. El plan de mejoramiento incluye comisiones de evaluación por periodo con planes de apoyo y revisión de resultados al siguiente periodo.\n\n## Preguntas típicas\n- *¿A qué área de gestión corresponde…?* Ubique el proceso en la lista de arriba.\n- *¿Cuál es el primer paso?* Casi siempre, el **diagnóstico o autoevaluación** con evidencias.\n",
+  "orden": 44
+ },
+ {
+  "clave": "ges02",
+  "rutas": [
+   "coordinador"
+  ],
+  "seccion": "gestion",
+  "tema": "Gobierno escolar",
+  "titulo": "Gobierno escolar y participación",
+  "resumen": "Rector, consejo directivo y consejo académico; personero, consejo de estudiantes y consejo de padres.",
+  "contenido": "La **Ley 115 de 1994** (Ley General de Educación) ordena que cada establecimiento tenga un **gobierno escolar**, reglamentado en el Decreto 1860 de 1994 (hoy en el Decreto 1075 de 2015).\n\n## Órganos del gobierno escolar\n- **Rector:** representante legal del establecimiento y ejecutor de las decisiones del gobierno escolar.\n- **Consejo directivo:** instancia de participación de la comunidad y de orientación académica y administrativa. Lo integran el rector, dos representantes de los docentes, dos de los padres de familia, un representante de los estudiantes (del último grado que ofrezca el colegio), uno de los exalumnos y uno del sector productivo.\n- **Consejo académico:** instancia de orientación pedagógica. Lo integran el rector, los directivos docentes y un docente por cada área del plan de estudios.\n\n## Otras instancias de participación\n- **Personero de los estudiantes:** estudiante del último grado, elegido por los estudiantes, que promueve sus derechos y deberes.\n- **Consejo de estudiantes:** un vocero por grado.\n- **Consejo de padres de familia** y **asociación de padres**.\n\n> **Ejemplo.** Aprobar el SIEE o adoptar el manual de convivencia es función del **consejo directivo**. Organizar el plan de estudios y conformar las comisiones de evaluación es tarea del **consejo académico**.\n\n## Trampas frecuentes\n- Confundir las funciones del consejo directivo (decisión y participación) con las del académico (orientación pedagógica).\n- Pensar que el personero lo nombra el rector.\n",
+  "orden": 45
+ },
+ {
+  "clave": "ges03",
+  "rutas": [
+   "coordinador"
+  ],
+  "seccion": "gestion",
+  "tema": "Gestión académica",
+  "titulo": "Gestión académica: currículo, seguimiento y acompañamiento",
+  "resumen": "Plan de estudios, seguimiento a los resultados y acompañamiento a la práctica docente.",
+  "contenido": "La gestión académica es el **corazón del colegio**: busca que los estudiantes aprendan lo que necesitan.\n\n## Sus procesos\n- **Diseño pedagógico:** plan de estudios coherente con el PEI, los estándares y los DBA; enfoque metodológico; criterios de evaluación (SIEE).\n- **Prácticas pedagógicas:** qué pasa realmente en las clases; uso de recursos y tiempos.\n- **Gestión de aula:** relación pedagógica, planeación de clases, estilo de evaluación.\n- **Seguimiento académico:** resultados por periodo, asistencia, apoyo a quienes tienen dificultades, uso de resultados de pruebas externas.\n\n## Acompañar a los docentes\n- Observación de clases con un propósito formativo, acordada y con retroalimentación respetuosa.\n- Comunidades de aprendizaje entre docentes para analizar resultados y compartir estrategias.\n- Formación situada a partir de necesidades reales.\n\n> **Ejemplo.** En un grado la reprobación de matemáticas se duplicó. El coordinador reúne a los docentes del área, revisan juntos los resultados y las evaluaciones, observan clases con acuerdo previo y definen un plan con estrategias de apoyo y seguimiento mensual.\n\n## Respuestas que suelen ser incorrectas\n- Exigir más tareas o bajar la exigencia sin analizar causas.\n- Usar la observación de clase como un mecanismo de castigo.\n",
+  "orden": 46
+ },
+ {
+  "clave": "ges04",
+  "rutas": [
+   "coordinador"
+  ],
+  "seccion": "gestion",
+  "tema": "Liderazgo pedagógico",
+  "titulo": "Liderazgo pedagógico",
+  "resumen": "Un liderazgo centrado en el aprendizaje, distribuido y basado en el acompañamiento.",
+  "contenido": "El **liderazgo pedagógico** pone el aprendizaje de los estudiantes en el centro de las decisiones del directivo.\n\n## Rasgos\n- **Visión compartida:** metas de aprendizaje claras que la comunidad conoce y apoya.\n- **Liderazgo distribuido:** delega y forma líderes entre los docentes (jefes de área, coordinadores de proyectos).\n- **Acompañamiento a la enseñanza:** está en las aulas, observa, retroalimenta y aprende con los docentes.\n- **Decisiones basadas en evidencia:** usa datos de aprendizaje, asistencia y convivencia.\n- **Clima de confianza:** el error se ve como oportunidad de mejora y se cuida a las personas.\n\n## Estilos que conviene distinguir\n- **Autoritario:** decide solo e impone; genera cumplimiento, no compromiso.\n- **Laissez-faire (dejar hacer):** no orienta ni acompaña.\n- **Transformacional:** inspira, desarrolla a las personas y promueve el cambio. Es el que mejor se asocia con el liderazgo pedagógico.\n\n> **Ejemplo.** Ante una propuesta de cambiar la forma de evaluar, el coordinador abre un espacio para que los docentes la analicen, pilotea con un área y revisa resultados antes de extenderla. Es un liderazgo participativo y basado en evidencia.\n",
+  "orden": 47
+ },
+ {
+  "clave": "ges05",
+  "rutas": [
+   "coordinador"
+  ],
+  "seccion": "gestion",
+  "tema": "Talento humano",
+  "titulo": "Gestión del talento humano",
+  "resumen": "Inducción, formación, evaluación de desempeño, bienestar y manejo de situaciones con el personal.",
+  "contenido": "## Procesos principales\n- **Inducción:** que quien llega conozca el PEI, el manual de convivencia, el SIEE y las rutas del colegio.\n- **Formación y capacitación** a partir de necesidades detectadas (resultados, evaluación de desempeño, nuevos retos).\n- **Evaluación de desempeño:** para los docentes y directivos regidos por el Decreto Ley 1278 de 2002 hay evaluación del periodo de prueba y evaluación anual de desempeño. Es una herramienta de **mejora**, con evidencias y retroalimentación.\n- **Bienestar y clima laboral:** reconocimiento, espacios de encuentro y cuidado de la salud mental.\n\n## Manejo de situaciones con docentes\n- Primero, **diálogo directo y privado**, con hechos concretos.\n- Acuerdos de mejora por escrito y seguimiento.\n- Solo si la situación lo amerita y persiste, se acude a los procedimientos formales que establece la norma.\n\n> **Ejemplo.** Un docente llega tarde con frecuencia. Lo adecuado es conversar en privado, conocer las causas, acordar un compromiso por escrito y hacer seguimiento; no exponerlo en una reunión general.\n\n## Respuestas que suelen ser incorrectas\n- Llamar la atención en público.\n- Iniciar un proceso formal sin diálogo previo ni evidencias.\n",
+  "orden": 48
+ },
+ {
+  "clave": "ges06",
+  "rutas": [
+   "coordinador"
+  ],
+  "seccion": "gestion",
+  "tema": "Gestión comunitaria",
+  "titulo": "Gestión de la comunidad",
+  "resumen": "Relación con familias, proyección a la comunidad, alianzas y prevención de riesgos.",
+  "contenido": "La gestión de la comunidad conecta al colegio con su entorno.\n\n## Procesos\n- **Inclusión:** atención a la diversidad y a poblaciones vulnerables (víctimas del conflicto, migrantes, estudiantes con discapacidad, comunidades étnicas).\n- **Proyección a la comunidad:** escuela de familias, uso de la planta física por la comunidad, servicio social estudiantil.\n- **Participación y convivencia:** instancias de participación y acciones para la convivencia.\n- **Prevención de riesgos:** riesgos físicos (plan escolar de gestión del riesgo) y psicosociales (consumo de sustancias, violencia, embarazo adolescente).\n\n## Alianzas\nCon el ICBF, la comisaría de familia, el sector salud, la Policía de Infancia y Adolescencia, bibliotecas, cajas de compensación, universidades y empresas del entorno. Cada una aporta según su competencia.\n\n> **Ejemplo.** En el barrio aumentó el consumo de sustancias entre adolescentes. El colegio articula con el sector salud un programa de prevención, involucra a la escuela de familias y fortalece proyectos de uso del tiempo libre.\n\n## Respuestas que suelen ser incorrectas\n- Ver a la comunidad solo como fuente de problemas.\n- Actuar solo, sin articular con las entidades competentes.\n",
+  "orden": 49
+ },
+ {
+  "clave": "ges07",
+  "rutas": [
+   "coordinador"
+  ],
+  "seccion": "gestion",
+  "tema": "Permanencia",
+  "titulo": "Permanencia escolar y prevención de la deserción",
+  "resumen": "Alertas tempranas, causas de la deserción y estrategias para que los estudiantes sigan estudiando.",
+  "contenido": "## Causas frecuentes de la deserción\n- Del estudiante: bajo rendimiento, extraedad, desmotivación, embarazo, trabajo infantil.\n- De la familia: cambios de domicilio, dificultades económicas, poco valor dado al estudio.\n- Del colegio: clima escolar negativo, prácticas pedagógicas poco pertinentes, acoso.\n- Del contexto: distancia, transporte, violencia, desastres.\n\n## Alertas tempranas\nAusencias repetidas, bajas notas en varias áreas, cambios bruscos de conducta, repitencia. El MEN dispone del **SIMPADE** (Sistema de Información para el Monitoreo, la Prevención y el Análisis de la Deserción Escolar) para registrar y analizar estos riesgos.\n\n## Estrategias\n- Seguimiento cercano a la asistencia y contacto inmediato con la familia ante las ausencias.\n- Planes de apoyo académico y tutorías.\n- Estrategias de acceso y bienestar: alimentación escolar, transporte, útiles.\n- Modelos educativos flexibles para estudiantes en extraedad.\n- Un clima escolar acogedor.\n\n> **Ejemplo.** Un estudiante de grado 8 falta tres días seguidos. Lo adecuado es contactar a la familia de inmediato, indagar la causa y activar apoyos, no esperar a que acumule fallas para reportarlo.\n",
+  "orden": 50
+ },
+ {
+  "clave": "con01",
+  "rutas": [
+   "coordinador"
+  ],
+  "seccion": "convivencia",
+  "tema": "Prevención",
+  "titulo": "Ley 1620: sistema y ruta de atención para la convivencia escolar",
+  "resumen": "Comités de convivencia, componentes de la ruta de atención integral y tipos de situaciones.",
+  "contenido": "La **Ley 1620 de 2013** creó el **Sistema Nacional de Convivencia Escolar** y su reglamentación (Decreto 1965 de 2013, hoy en el Decreto 1075 de 2015) define cómo debe actuar cada colegio.\n\n## El comité escolar de convivencia\nCada colegio lo conforma. Lo preside el **rector** y participan, entre otros, el personero estudiantil, el docente con función de orientación, el coordinador, el presidente del consejo de padres, el presidente del consejo de estudiantes y un docente que lidere procesos de convivencia.\n\n## Los cuatro componentes de la ruta de atención integral\n1. **Promoción:** desarrollar competencias ciudadanas y un buen clima escolar.\n2. **Prevención:** intervenir a tiempo sobre factores de riesgo.\n3. **Atención:** actuar ante los casos de forma oportuna, según el tipo de situación.\n4. **Seguimiento:** verificar que las acciones se cumplan y funcionen.\n\n## Tipos de situaciones\n- **Tipo I:** conflictos manejados de forma inadecuada y situaciones esporádicas que afectan la convivencia, **sin** daño al cuerpo o a la salud. Se manejan en el colegio con mediación y acuerdos.\n- **Tipo II:** agresión escolar, acoso escolar o ciberacoso que **no** constituyen delito y que se presentan de forma repetida o sistemática, o que causan daño al cuerpo o a la salud sin generar incapacidad. Requieren atención, informar a las familias y reporte al comité.\n- **Tipo III:** agresiones que constituyen **presuntos delitos** (por ejemplo, contra la libertad, integridad y formación sexuales). Se remiten de inmediato a la Policía y a las autoridades competentes, y se reportan al sistema.\n\n> **Clave:** la promoción y la prevención son tan parte de la ruta como la atención. Una opción que solo habla de sancionar casos no describe la ruta completa.\n",
+  "orden": 51
+ },
+ {
+  "clave": "con02",
+  "rutas": [
+   "coordinador"
+  ],
+  "seccion": "convivencia",
+  "tema": "Acoso escolar",
+  "titulo": "Acoso escolar y ciberacoso",
+  "resumen": "Cómo reconocerlos, cómo diferenciarlos de un conflicto y cómo actuar.",
+  "contenido": "## Qué es el acoso escolar\nEs una conducta negativa, **intencional**, **repetida en el tiempo** y en una relación de **desequilibrio de poder**, de uno o varios estudiantes hacia otro. Puede ser física, verbal, relacional (aislar, difamar) o por medios digitales (**ciberacoso**).\n\n## Acoso no es lo mismo que conflicto\n- Un **conflicto** es un desacuerdo entre partes en condiciones parecidas; puede ser ocasional.\n- En el **acoso** hay una víctima que no logra defenderse y la agresión se repite.\n\n## Cómo actuar\n1. **Proteger** a quien es víctima y creerle.\n2. **Escuchar** por separado a los involucrados y a los testigos; documentar.\n3. **Informar a las familias** de los estudiantes involucrados.\n4. Aplicar el protocolo del manual de convivencia para una **situación tipo II** (o tipo III si hay un presunto delito) y reportar al comité escolar de convivencia.\n5. Acciones **restaurativas** y pedagógicas, y **seguimiento**.\n6. Trabajar con el grupo: los espectadores sostienen o frenan el acoso.\n\n> **Ejemplo.** Un estudiante recibe burlas a diario en un grupo de chat del curso. Es ciberacoso: se protege al estudiante, se informa a las familias, se activa el protocolo y se trabaja con el grupo sobre el papel de los espectadores.\n\n## Respuestas que suelen ser incorrectas\n- Hacer que víctima y agresor «se den la mano» de inmediato, como si fuera un conflicto entre iguales.\n- Cambiar de salón a la víctima como única medida.\n",
+  "orden": 52
+ },
+ {
+  "clave": "con03",
+  "rutas": [
+   "coordinador"
+  ],
+  "seccion": "convivencia",
+  "tema": "Debido proceso",
+  "titulo": "Debido proceso en el colegio",
+  "resumen": "Por qué aplica, qué pasos garantiza y qué hace inválida una sanción.",
+  "contenido": "El **debido proceso** es un derecho fundamental (artículo 29 de la Constitución) y aplica también a las actuaciones disciplinarias en los colegios. La Corte Constitucional lo ha reiterado en muchas sentencias sobre manuales de convivencia.\n\n## Garantías mínimas\n- Que la falta y la sanción estén **previamente establecidas** en el manual de convivencia.\n- **Comunicar** formalmente al estudiante (y a su familia) los hechos que se le atribuyen.\n- Darle la oportunidad de **presentar sus descargos** y sus pruebas.\n- Decidir de forma **motivada** y **proporcional** a la falta, teniendo en cuenta circunstancias atenuantes y agravantes.\n- Permitir **recursos** contra la decisión, según lo que establezca el manual.\n- Considerar la **edad** y el **carácter formativo** de la medida.\n\n> **Ejemplo.** Un coordinador suspende a un estudiante el mismo día, sin escucharlo y sin que la conducta esté descrita en el manual. Esa sanción vulnera el debido proceso, aunque la conducta haya sido grave.\n\n## Recuerde\nEl manual de convivencia no puede ir en contra de la Constitución ni de la ley: no puede, por ejemplo, sancionar a una estudiante por estar embarazada ni discriminar por la apariencia o la orientación sexual.\n",
+  "orden": 53
+ },
+ {
+  "clave": "con04",
+  "rutas": [
+   "coordinador"
+  ],
+  "seccion": "convivencia",
+  "tema": "Enfoque restaurativo",
+  "titulo": "Prácticas restaurativas",
+  "resumen": "Reparar el daño y restablecer las relaciones, en lugar de solo castigar.",
+  "contenido": "El **enfoque restaurativo** pregunta **qué daño se causó, a quién y cómo se repara**, en lugar de solo qué norma se violó y qué castigo corresponde.\n\n## Preguntas restaurativas\n- ¿Qué pasó?\n- ¿Qué estabas pensando en ese momento?\n- ¿A quién afectó lo que hiciste y de qué manera?\n- ¿Qué necesitas hacer para reparar el daño?\n\n## Prácticas\n- **Círculos** de diálogo para prevenir y para resolver.\n- **Mediación escolar**, incluida la mediación entre pares.\n- **Acuerdos de reparación** concretos, verificables y con seguimiento.\n\n## Cuándo no aplica tal cual\nLa mediación supone condiciones parecidas entre las partes. En casos de acoso (desequilibrio de poder) o de presuntos delitos, **no se pone a la víctima a negociar** con el agresor: primero se protege y se aplica el protocolo.\n\n> **Ejemplo.** Un estudiante rayó la cartelera que preparó otro curso. En lugar de solo anotarlo en el observador, se reúne con ese curso, escucha cómo se sintieron y acuerda ayudar a rehacerla.\n",
+  "orden": 54
+ },
+ {
+  "clave": "con05",
+  "rutas": [
+   "coordinador"
+  ],
+  "seccion": "convivencia",
+  "tema": "Manual de convivencia",
+  "titulo": "El manual de convivencia",
+  "resumen": "Qué contiene, cómo se construye y qué límites tiene.",
+  "contenido": "El **manual de convivencia** hace parte del PEI. Define los derechos y deberes de los miembros de la comunidad, las normas de convivencia y los procedimientos para manejar las situaciones.\n\n## Qué debe incluir\n- Derechos y deberes de estudiantes, docentes y familias.\n- Las **situaciones tipo I, II y III** y los **protocolos** de atención de cada una (según la Ley 1620 y su reglamentación).\n- Los procedimientos, con garantía del **debido proceso**, y las medidas pedagógicas.\n- Los mecanismos de participación y las instancias de conciliación.\n\n## Cómo se construye\nDe forma **participativa**: estudiantes, familias, docentes y directivos aportan, y lo **adopta el consejo directivo**. Debe revisarse y actualizarse periódicamente, y darse a conocer a toda la comunidad.\n\n## Sus límites\nEstá por debajo de la Constitución y la ley. No puede imponer sanciones que vulneren derechos fundamentales (libre desarrollo de la personalidad, igualdad, educación) ni sanciones desproporcionadas.\n\n> **Ejemplo.** Una norma del manual que prohíbe matricular a estudiantes con tatuajes sería contraria a derechos fundamentales y no podría aplicarse.\n",
+  "orden": 55
+ }
+]

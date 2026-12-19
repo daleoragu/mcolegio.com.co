@@ -113,3 +113,73 @@ class Banco(TestCase):
         self.assertContains(r, 'Fila 4')
         p = Pregunta.objects.get(enunciado='¿Otra?')
         self.assertEqual((p.componente, p.correcta, p.rutas), ('lectura', 'D', 'coordinador matematicas'))
+
+
+class GuiasYDocumentos(TestCase):
+    def setUp(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        self.Subir = SimpleUploadedFile
+        self.doc = User.objects.create_user('profe2', password='x')
+        self.jefe = User.objects.create_superuser('jefe2', password='x')
+
+    def test_guias_base_cubren_todos_los_temas(self):
+        from concurso.banco import GUIAS_BASE, cargar_guias
+        from concurso.models import Guia
+        datos = json.loads(GUIAS_BASE.read_text(encoding='utf-8'))
+        temas = {(g['seccion'], g['tema']) for g in datos}
+        for p in json.loads(BASE.read_text(encoding='utf-8')):
+            self.assertIn((p['componente'], p['tema']), temas, p['clave'])
+        self.assertEqual(Guia.objects.count(), len(datos))
+        self.assertEqual(cargar_guias(), 0)
+
+    def test_texto_seguro(self):
+        from concurso.texto import a_html
+        h = a_html('## Hola\n<script>alert(1)</script> **fuerte**\n\n- uno\n- dos\n\n> nota')
+        self.assertNotIn('<script>', h)
+        self.assertIn('&lt;script&gt;', h)
+        self.assertIn('<h3>Hola</h3>', h)
+        self.assertIn('<strong>fuerte</strong>', h)
+        self.assertIn('<ul><li>uno</li><li>dos</li></ul>', h)
+        self.assertIn('cd-destacado', h)
+
+    def test_docente_ve_guias_de_su_ruta(self):
+        from concurso.models import Guia
+        self.client.force_login(self.doc)
+        r = self.client.get('/concurso/guias/?ruta=coordinador')
+        self.assertContains(r, 'El rol del coordinador')
+        self.assertNotContains(r, 'Didáctica de las matemáticas')
+        r = self.client.get('/concurso/guias/?ruta=matematicas')
+        self.assertContains(r, 'Didáctica de las matemáticas')
+        g = Guia.objects.get(clave='mat04')
+        r = self.client.get(f'/concurso/guias/{g.pk}/')
+        self.assertContains(r, 'Teorema de Pitágoras')
+        self.assertContains(r, 'Practicar este tema')
+        self.assertEqual(self.client.get(f'/concurso/guias/{g.pk}/editar/').status_code, 404)
+        # el inicio lleva el mapa de guías para enlazarlas desde las preguntas
+        self.assertContains(self.client.get('/concurso/'), 'disciplinar|Geometr')
+
+    def test_documentos_admin_sube_y_docente_abre(self):
+        from concurso.models import Documento
+        self.client.force_login(self.doc)
+        self.assertContains(self.client.get('/concurso/documentos/'), 'Todavía no hay documentos')
+        self.assertEqual(self.client.get('/concurso/documentos/nuevo/').status_code, 404)
+        self.client.force_login(self.jefe)
+        malo = self.client.post('/concurso/documentos/nuevo/', {'titulo': 'X', 'categoria': 'convocatoria',
+                                'archivo': self.Subir('x.svg', b'<svg/>')})
+        self.assertContains(malo, 'debe ser PDF')
+        r = self.client.post('/concurso/documentos/nuevo/', {
+            'titulo': 'Acuerdo de prueba', 'categoria': 'convocatoria', 'rutas': ['matematicas'], 'activo': '1',
+            'explicacion': '## Qué es\nLas reglas del concurso.', 'enlace': 'javascript:alert(1)',
+            'archivo': self.Subir('acuerdo.pdf', b'%PDF-1.4 prueba', content_type='application/pdf')})
+        self.assertEqual(r.status_code, 302)
+        d = Documento.objects.get()
+        self.assertEqual(d.enlace, '')
+        self.client.force_login(self.doc)
+        r = self.client.get('/concurso/documentos/?ruta=matematicas')
+        self.assertContains(r, 'Acuerdo de prueba')
+        self.assertContains(r, '<h3>Qué es</h3>')
+        self.assertNotContains(self.client.get('/concurso/documentos/?ruta=coordinador'), 'Acuerdo de prueba')
+        a = self.client.get(f'/concurso/documentos/{d.pk}/archivo/')
+        self.assertEqual(a.status_code, 200)
+        self.assertEqual(b''.join(a.streaming_content), b'%PDF-1.4 prueba')
+        d.archivo.delete(save=False)

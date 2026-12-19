@@ -1,0 +1,33 @@
+{% extends base %}
+{% block page_title %}{% endblock %}
+{% block content %}
+<div class="container-fluid px-0" style="max-width:900px">
+  <div class="d-flex align-items-center gap-2 mb-3">
+    <a class="btn btn-sm btn-outline-secondary" href="{% if g.pk %}{% url 'concurso:guia' g.pk %}{% else %}{% url 'concurso:guias' %}{% endif %}"><i class="fas fa-arrow-left me-1"></i>Volver</a>
+    <h1 class="h4 fw-bold mb-0">{% if g.pk %}Editar guía{% else %}Nueva guía{% endif %}</h1>
+  </div>
+  {% if error %}<div class="alert alert-danger py-2 small">{{ error }}</div>{% endif %}
+  <form method="post" class="card"><div class="card-body">{% csrf_token %}
+    <label class="form-label small fw-semibold">Título</label>
+    <input name="titulo" value="{{ g.titulo }}" maxlength="160" class="form-control mb-2" required>
+    <label class="form-label small fw-semibold">Resumen <span class="text-muted fw-normal">(una o dos líneas)</span></label>
+    <input name="resumen" value="{{ g.resumen }}" maxlength="300" class="form-control form-control-sm mb-2">
+    <div class="row g-2 mb-2">
+      <div class="col-md-4"><label class="form-label small fw-semibold">Sección</label>
+        <select name="seccion" class="form-select form-select-sm">{% for k, n in secciones.items %}<option value="{{ k }}" {% if k == g.seccion %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></div>
+      <div class="col-md-3"><label class="form-label small fw-semibold">Tema <span class="text-muted fw-normal">(igual al de las preguntas)</span></label><input name="tema" value="{{ g.tema }}" maxlength="80" class="form-control form-control-sm"></div>
+      <div class="col-md-2"><label class="form-label small fw-semibold">Orden</label><input type="number" name="orden" value="{{ g.orden }}" min="0" max="999" class="form-control form-control-sm"></div>
+      <div class="col-md-3"><label class="form-label small fw-semibold">Rutas <span class="text-muted fw-normal">(ninguna = todas)</span></label><div>
+        {% for k, r in rutas.items %}<label class="form-check small"><input class="form-check-input" type="checkbox" name="rutas" value="{{ k }}" {% if k in mis_rutas %}checked{% endif %}> {{ r.nombre }}</label>{% endfor %}</div></div>
+    </div>
+    <label class="form-label small fw-semibold">Contenido</label>
+    <textarea name="contenido" rows="18" class="form-control font-monospace small" required>{{ g.contenido }}</textarea>
+    <p class="small text-muted mt-1 mb-2">Formato: <code>## Subtítulo</code>, <code>- lista</code>, <code>1. lista numerada</code>, <code>&gt; recuadro destacado</code>, <code>**negrita**</code>. Línea en blanco = párrafo nuevo.</p>
+    <label class="form-check small"><input class="form-check-input" type="checkbox" name="activa" value="1" {% if g.activa or not g.pk %}checked{% endif %}> Visible para los docentes</label>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <button class="btn btn-primary" name="accion" value="guardar">Guardar</button>
+      {% if g.pk %}<button class="btn btn-outline-danger ms-auto" name="accion" value="borrar" formnovalidate onclick="return confirm('¿Borrar esta guía?')">Borrar</button>{% endif %}
+    </div>
+  </div></form>
+</div>
+{% endblock %}

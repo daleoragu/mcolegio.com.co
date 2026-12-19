@@ -1,0 +1,27 @@
+{% extends base %}
+{% load static %}
+{% block page_title %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'concurso/concurso.css' %}">
+<div class="cd">
+  {% include 'concurso/includes/_cabeza.html' %}
+  <article class="cd-lectura">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      <a class="btn btn-sm btn-outline-secondary" href="{% url 'concurso:guias' %}?ruta={{ ruta }}"><i class="fas fa-arrow-left me-1"></i>Guías</a>
+      <span class="cd-etq mb-0">{{ seccion }}{% if g.tema %} · {{ g.tema }}{% endif %}</span>
+      {% if es_admin %}<a class="btn btn-sm btn-outline-primary ms-auto" href="{% url 'concurso:guia_editar' g.pk %}"><i class="fas fa-pen me-1"></i>Editar</a>{% endif %}
+    </div>
+    <h2 class="h3 fw-bold">{{ g.titulo }}</h2>
+    {% if g.resumen %}<p class="lead fs-6 text-muted">{{ g.resumen }}</p>{% endif %}
+    <div class="cd-texto">{{ html }}</div>
+    {% if n_preg %}<div class="cd-practicar-tema">
+      <span><i class="fas fa-pen-to-square me-1"></i>Hay {{ n_preg }} pregunta{{ n_preg|pluralize }} de «{{ g.tema }}» para practicar.</span>
+      <a class="btn btn-primary btn-sm" href="{% url 'concurso:inicio' %}?practicar={{ g.seccion }}&tema={{ g.tema|urlencode }}">Practicar este tema</a>
+    </div>{% endif %}
+    <div class="cd-pasos">
+      {% if anterior %}<a href="{% url 'concurso:guia' anterior.pk %}?ruta={{ ruta }}"><i class="fas fa-chevron-left me-1"></i>{{ anterior.titulo }}</a>{% else %}<span></span>{% endif %}
+      {% if siguiente %}<a href="{% url 'concurso:guia' siguiente.pk %}?ruta={{ ruta }}" class="text-end">{{ siguiente.titulo }}<i class="fas fa-chevron-right ms-1"></i></a>{% endif %}
+    </div>
+  </article>
+</div>
+{% endblock %}

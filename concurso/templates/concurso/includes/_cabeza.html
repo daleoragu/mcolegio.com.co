@@ -1,0 +1,13 @@
+<div class="cd-cabeza">
+  <div class="cd-sello"><i class="fas fa-award"></i></div>
+  <div class="flex-grow-1">
+    <h1 class="h3 fw-bold mb-0">Concurso docente</h1>
+    <p class="mb-0 small text-muted">Un beneficio de mcolegio para prepararse para el concurso de méritos: estudie con las guías, conozca los documentos, practique y haga simulacros con tiempo.</p>
+  </div>
+  {% if es_admin %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'concurso:banco' %}"><i class="fas fa-database me-1"></i>Banco de preguntas</a>{% endif %}
+</div>
+<nav class="cd-pestanas" aria-label="Secciones del concurso docente">
+  <a href="{% url 'concurso:inicio' %}" class="{% if pestana == 'practicar' %}activa{% endif %}"><i class="fas fa-pen-to-square"></i>Practicar</a>
+  <a href="{% url 'concurso:guias' %}{% if ruta %}?ruta={{ ruta }}{% endif %}" class="{% if pestana == 'guias' %}activa{% endif %}"><i class="fas fa-book-open"></i>Guías de estudio</a>
+  <a href="{% url 'concurso:documentos' %}{% if ruta %}?ruta={{ ruta }}{% endif %}" class="{% if pestana == 'documentos' %}activa{% endif %}"><i class="fas fa-folder-open"></i>Documentos</a>
+</nav>

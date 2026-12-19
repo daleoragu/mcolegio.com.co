@@ -9,6 +9,29 @@ BASE = Path(__file__).resolve().parent / 'datos' / 'preguntas_base.json'
 COLUMNAS = ['Rutas', 'Componente', 'Tema', 'Contexto', 'Enunciado', 'A', 'B', 'C', 'D', 'Correcta', 'Explicación', 'Dificultad']
 
 
+GUIAS_BASE = BASE.parent / 'guias_base.json'
+
+
+def cargar_guias(modelo=None, actualizar=False):
+    """Agrega las guías base que falten (por su clave). Con actualizar=True también reescribe las guías base que ya
+    existen con el texto del archivo (se pierden los cambios hechos a mano en esas guías)."""
+    if modelo is None:
+        from .models import Guia as modelo
+    datos = json.loads(GUIAS_BASE.read_text(encoding='utf-8'))
+    existentes = {g.clave: g for g in modelo.objects.exclude(clave=None)}
+    nuevas = 0
+    for i, g in enumerate(datos):
+        campos = dict(rutas=' '.join(g.get('rutas', [])), seccion=g['seccion'], tema=g.get('tema', ''),
+                      titulo=g['titulo'], resumen=g.get('resumen', ''), contenido=g['contenido'], orden=g.get('orden', i))
+        if g['clave'] in existentes:
+            if actualizar:
+                modelo.objects.filter(pk=existentes[g['clave']].pk).update(**campos)
+            continue
+        modelo.objects.create(clave=g['clave'], **campos)
+        nuevas += 1
+    return nuevas
+
+
 def cargar_base(modelo=Pregunta):
     """Agrega las preguntas base que falten (por su clave). No toca las que ya existen ni las editadas."""
     datos = json.loads(BASE.read_text(encoding='utf-8'))

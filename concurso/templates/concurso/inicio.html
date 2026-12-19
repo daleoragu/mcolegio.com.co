@@ -5,14 +5,7 @@
 <link rel="stylesheet" href="{% static 'concurso/concurso.css' %}">
 <div class="cd" id="cd" data-preguntas="{% url 'concurso:preguntas' 'RUTA' %}" data-guardar="{% url 'concurso:guardar' %}" data-hoy="{{ hoy }}">
   {% csrf_token %}
-  <div class="cd-cabeza">
-    <div class="cd-sello"><i class="fas fa-award"></i></div>
-    <div class="flex-grow-1">
-      <h1 class="h3 fw-bold mb-0">Concurso docente</h1>
-      <p class="mb-0 small text-muted">Un beneficio de mcolegio para prepararse para el concurso de méritos: practique por componentes, haga simulacros con tiempo y repase lo que falló.</p>
-    </div>
-    {% if es_admin %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'concurso:banco' %}"><i class="fas fa-database me-1"></i>Banco de preguntas</a>{% endif %}
-  </div>
+  {% include 'concurso/includes/_cabeza.html' %}
 
   <div class="cd-rutas" id="cd-rutas" role="tablist" aria-label="Ruta de estudio">
     {% for r in rutas %}<button type="button" class="cd-ruta" data-ruta="{{ r.id }}" role="tab"><i class="fas {{ r.icono }}"></i><span><b>{{ r.nombre }}</b><small>{{ r.n }} preguntas</small></span></button>{% endfor %}
@@ -40,5 +33,6 @@
 </div>
 {{ progreso|json_script:"cd-progreso" }}
 {{ rutas|json_script:"cd-rutas-datos" }}
+{{ guias|json_script:"cd-guias" }}
 <script src="{% static 'concurso/concurso.js' %}"></script>
 {% endblock %}

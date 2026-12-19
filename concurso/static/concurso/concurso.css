@@ -55,3 +55,41 @@
 .cd-res-tabla{max-width:560px;margin:0 auto;text-align:left}
 .cd-revisa{border:1px solid var(--bs-border-color);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:var(--bs-body-bg)}
 @media (max-width:600px){.cd-sim{margin-left:0}.cd-acciones .btn{flex:1 1 auto}}
+
+/* Pestañas, guías y documentos */
+.cd-pestanas{display:flex;gap:4px;border-bottom:2px solid #e2e8f0;margin-bottom:14px;overflow-x:auto}
+.cd-pestanas a{display:flex;align-items:center;gap:6px;padding:8px 14px;color:#475569;text-decoration:none;font-weight:600;font-size:.92rem;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.cd-pestanas a:hover{color:#1e3a8a}
+.cd-pestanas a.activa{color:#1e3a8a;border-bottom-color:#1e3a8a}
+a.cd-ruta{text-decoration:none;color:inherit}
+.cd-tema-guia{display:inline-flex;align-items:center;color:#4f46e5;font-size:.7rem;margin:0 4px 0 -2px;text-decoration:none}
+.cd-fb-guia{display:inline-block;margin-top:6px;font-weight:600;font-size:.85rem}
+.cd-seccion{margin-bottom:18px}
+.cd-guias{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cd-guia-tarjeta{display:flex;flex-direction:column;gap:3px;background:#fff;border:1px solid #e2e8f0;border-left:4px solid #4f46e5;border-radius:10px;padding:10px 12px;color:#0f172a;text-decoration:none;transition:box-shadow .15s,transform .15s}
+.cd-guia-tarjeta:hover{box-shadow:0 4px 14px rgba(15,23,42,.08);transform:translateY(-1px);color:#0f172a}
+.cd-guia-tarjeta span{font-size:.82rem;color:#475569}
+.cd-guia-tarjeta small{font-size:.72rem;color:#4f46e5}
+.cd-lectura{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px 22px;max-width:860px;margin:0 auto}
+.cd-texto{font-size:.98rem;line-height:1.65;color:#1e293b}
+.cd-texto h3{font-size:1.12rem;font-weight:700;margin:1.2em 0 .45em;color:#1e3a8a}
+.cd-texto h4{font-size:1rem;font-weight:700;margin:1em 0 .35em}
+.cd-texto ul,.cd-texto ol{padding-left:1.3em;margin-bottom:.8em}
+.cd-texto li{margin-bottom:.2em}
+.cd-destacado{background:#eef2ff;border-left:4px solid #4f46e5;border-radius:8px;padding:10px 14px;margin:.8em 0}
+.cd-practicar-tema{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px 14px;margin-top:16px;font-size:.9rem}
+.cd-pasos{display:flex;justify-content:space-between;gap:10px;margin-top:18px;padding-top:12px;border-top:1px solid #e2e8f0;font-size:.86rem}
+.cd-pasos a{text-decoration:none;max-width:48%}
+.cd-doc{background:#fff;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px}
+.cd-doc summary{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;list-style:none}
+.cd-doc summary::-webkit-details-marker{display:none}
+.cd-doc summary b{display:block}
+.cd-doc summary small{color:#64748b;font-size:.75rem}
+.cd-doc-icono{font-size:1.3rem;color:#dc2626;width:24px;text-align:center}
+.cd-doc-flecha{color:#94a3b8;transition:transform .2s}
+.cd-doc[open] .cd-doc-flecha{transform:rotate(180deg)}
+.cd-doc-cuerpo{padding:0 14px 14px 48px}
+.cd-vacio{text-align:center;padding:30px 16px;background:#fff;border:1px dashed #cbd5e1;border-radius:12px}
+.cd-vacio>i{font-size:2rem;color:#94a3b8;margin-bottom:8px}
+@media (max-width:576px){.cd-lectura{padding:14px}.cd-doc-cuerpo{padding-left:14px}.cd-pestanas a{padding:8px 10px;font-size:.85rem}}
+.cd-cabeza>.flex-grow-1{flex:1 1 260px;min-width:0}

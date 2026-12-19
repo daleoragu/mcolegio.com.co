@@ -8,6 +8,8 @@
     const texto = t => esc(t).replace(/\n/g, '<br>');
     const HOY = raiz.dataset.hoy;
     const RUTAS = JSON.parse(document.getElementById('cd-rutas-datos').textContent);
+    const GUIAS = JSON.parse((document.getElementById('cd-guias') || {}).textContent || '{}');
+    const guiaDe = q => q && q.t ? GUIAS[q.c + '|' + q.t] : null;
     const prog = JSON.parse(document.getElementById('cd-progreso').textContent || '{}');
     prog.p = prog.p || {}; prog.sim = prog.sim || []; prog.dias = prog.dias || {};
     const DIAS_CAJA = [0, 1, 3, 7, 15, 30];   // repaso espaciado: días hasta volver a ver la pregunta según su caja
@@ -75,7 +77,7 @@
                   <div class="small text-muted">${x.total} preguntas · practicadas ${x.vistas}${pct === null ? '' : ` · ${pct}% de aciertos`}</div></div>
                   <button class="btn btn-sm btn-outline-primary" data-accion="comp" data-comp="${c.id}" ${x.total ? '' : 'disabled'}>Practicar</button></div>
                 <div class="cd-barra"><span style="width:${x.total ? Math.round(x.vistas / x.total * 100) : 0}%"></span></div>
-                ${temas.length ? `<div class="cd-temas">${temas.map(t => `<button data-accion="tema" data-comp="${c.id}" data-tema="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
+                ${temas.length ? `<div class="cd-temas">${temas.map(t => `<button data-accion="tema" data-comp="${c.id}" data-tema="${esc(t)}">${esc(t)}</button>${GUIAS[c.id + '|' + t] ? `<a class="cd-tema-guia" href="${GUIAS[c.id + '|' + t]}" title="Guía de ${esc(t)}" aria-label="Guía de ${esc(t)}"><i class="fas fa-book-open"></i></a>` : ''}`).join('')}</div>` : ''}
               </div>`;
         }).join('');
         $('#cd-historial').innerHTML = sims.length ? `<table class="table table-sm cd-hist"><thead><tr><th>Fecha</th><th>Resultado</th><th>Tiempo</th><th>Por componente</th></tr></thead><tbody>${sims.slice(-8).reverse().map(s =>
@@ -104,7 +106,7 @@
             return `<button class="cd-op ${cl}" data-op="${o}" ${!sim && resp ? 'disabled' : ''}><span class="l">${letras[i]}</span><span>${texto(q.o[o])}</span></button>`;
         }).join('');
         const respondidas = P.items.filter(x => x.resp !== null).length;
-        const fb = !sim && resp ? `<div class="cd-fb ${it.resp === q.k ? 'bien' : 'mal'}"><b>${it.resp === q.k ? '<i class="fas fa-check me-1"></i>¡Correcto!' : `<i class="fas fa-xmark me-1"></i>La respuesta es la ${letras[it.orden.indexOf(q.k)]}.`}</b>${q.ex ? `<div class="mt-1">${texto(q.ex)}</div>` : ''}</div>` : '';
+        const fb = !sim && resp ? `<div class="cd-fb ${it.resp === q.k ? 'bien' : 'mal'}"><b>${it.resp === q.k ? '<i class="fas fa-check me-1"></i>¡Correcto!' : `<i class="fas fa-xmark me-1"></i>La respuesta es la ${letras[it.orden.indexOf(q.k)]}.`}</b>${q.ex ? `<div class="mt-1">${texto(q.ex)}</div>` : ''}${guiaDe(q) ? `<a class="cd-fb-guia" href="${guiaDe(q)}" target="_blank" rel="noopener"><i class="fas fa-book-open me-1"></i>Estudiar la guía de ${esc(q.t)}</a>` : ''}</div>` : '';
         $('#cd-prueba').innerHTML = `<div class="cd-barra-prueba">
             <button class="btn btn-sm btn-outline-secondary" data-accion="salir"><i class="fas fa-arrow-left me-1"></i>Salir</button>
             <span class="flex-grow-1 small fw-semibold">${esc(P.titulo)} · Pregunta ${P.idx + 1} de ${P.items.length}</span>
@@ -172,7 +174,7 @@
           ${malas.length ? `<h3 class="h6 fw-bold mt-3">Revise las que falló</h3>${malas.map(it => `<div class="cd-revisa">
               ${it.q.x ? `<div class="cd-contexto small">${texto(it.q.x)}</div>` : ''}<div class="fw-semibold">${texto(it.q.e)}</div>
               <div class="small mt-1">${it.resp === null ? '<span class="text-muted">Sin responder.</span>' : `<span class="text-danger"><i class="fas fa-xmark me-1"></i>Usted: ${texto(it.q.o[it.resp])}</span>`}<br><span class="text-success"><i class="fas fa-check me-1"></i>Correcta: ${texto(it.q.o[it.q.k])}</span></div>
-              ${it.q.ex ? `<div class="small text-muted mt-1">${texto(it.q.ex)}</div>` : ''}</div>`).join('')}` : ''}`;
+              ${it.q.ex ? `<div class="small text-muted mt-1">${texto(it.q.ex)}</div>` : ''}${guiaDe(it.q) ? `<a class="small" href="${guiaDe(it.q)}" target="_blank" rel="noopener"><i class="fas fa-book-open me-1"></i>Guía: ${esc(it.q.t)}</a>` : ''}</div>`).join('')}` : ''}`;
         prueba = {modo: 'fin', malas: malas.map(x => x.q)};
     }
     function salir() {
@@ -219,5 +221,17 @@
         if (n >= 0) { const b = raiz.querySelectorAll('.cd-op')[n]; if (b && !b.disabled) b.click(); }
         else if (e.key === 'Enter' || e.key === 'ArrowRight') { const b = raiz.querySelector('[data-accion="sig"]:not([disabled]),.cd-nav [data-accion="terminar"]:not([disabled])'); if (b) b.click(); }
     });
-    pintarPanel();
+    // Desde una guía: ?practicar=<componente>&tema=<tema> abre la práctica de ese tema.
+    const pedido = new URLSearchParams(location.search);
+    if (pedido.get('practicar')) {
+        (async () => {
+            const comp = pedido.get('practicar'), tema = pedido.get('tema') || '';
+            let r = RUTAS.find(x => x.id === ruta && x.componentes.some(c => c.id === comp)) || RUTAS.find(x => x.componentes.some(c => c.id === comp));
+            if (r && r.id !== ruta) { ruta = r.id; prog.ruta = ruta; }
+            await pintarPanel();
+            const qs = await cargar(ruta), sel = qs.filter(q => q.c === comp && (!tema || q.t === tema));
+            history.replaceState(null, '', location.pathname);
+            if (sel.length) empezar('practica', mezclar(sel).slice(0, 10), {titulo: tema || nombreComp(comp)});
+        })();
+    } else pintarPanel();
 })();

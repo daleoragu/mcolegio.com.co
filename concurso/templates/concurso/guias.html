@@ -1,0 +1,25 @@
+{% extends base %}
+{% load static %}
+{% block page_title %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'concurso/concurso.css' %}">
+<div class="cd">
+  {% include 'concurso/includes/_cabeza.html' %}
+  {% include 'concurso/includes/_rutas_enlaces.html' %}
+  {% if es_admin %}<div class="text-end mb-2"><a class="btn btn-sm btn-outline-primary" href="{% url 'concurso:guia_nueva' %}"><i class="fas fa-plus me-1"></i>Nueva guía</a></div>{% endif %}
+  {% for gr in grupos %}
+  <section class="cd-seccion">
+    <h2 class="h6 fw-bold mb-2">{% if gr.id == 'general' %}<i class="fas fa-compass me-1 text-primary"></i>{% endif %}{{ gr.nombre }}</h2>
+    <div class="cd-guias">
+      {% for g in gr.guias %}<a class="cd-guia-tarjeta" href="{% url 'concurso:guia' g.pk %}?ruta={{ ruta }}">
+        <b>{{ g.titulo }}</b>{% if g.resumen %}<span>{{ g.resumen }}</span>{% endif %}
+        {% if g.tema %}<small><i class="fas fa-tag me-1"></i>{{ g.tema }}</small>{% endif %}
+      </a>{% endfor %}
+    </div>
+  </section>
+  {% empty %}
+  <p class="text-muted">Todavía no hay guías para esta ruta.</p>
+  {% endfor %}
+  <p class="cd-aviso"><i class="fas fa-circle-info me-1"></i>Las guías son material de estudio escrito para mcolegio. Lo que manda en su proceso es el acuerdo de convocatoria y las guías de orientación publicadas por la CNSC: revíselos en la pestaña «Documentos».</p>
+</div>
+{% endblock %}

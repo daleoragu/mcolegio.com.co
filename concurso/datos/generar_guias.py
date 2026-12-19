@@ -1,0 +1,20 @@
+"""Genera guias_base.json a partir de los módulos guias_*.py. Uso: python concurso/datos/generar_guias.py"""
+import json
+import sys
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI))
+import guias_basicas, guias_coordinador, guias_general, guias_matematicas, guias_pedagogica  # noqa: E402
+
+todas = guias_general.GUIAS + guias_coordinador.GUIAS[:1] + guias_basicas.GUIAS + guias_matematicas.GUIAS + \
+    guias_pedagogica.GUIAS + guias_coordinador.GUIAS[1:]
+salida = []
+for i, g in enumerate(todas):
+    salida.append({'clave': g['clave'], 'rutas': g.get('rutas', []), 'seccion': g['seccion'], 'tema': g.get('tema', ''),
+                   'titulo': g['titulo'], 'resumen': g.get('resumen', ''), 'contenido': g['contenido'].strip() + '\n',
+                   'orden': g.get('orden', 10 + i)})
+claves = [g['clave'] for g in salida]
+assert len(claves) == len(set(claves)), 'claves repetidas'
+(AQUI / 'guias_base.json').write_text(json.dumps(salida, ensure_ascii=False, indent=1), encoding='utf-8')
+print(len(salida), 'guías')

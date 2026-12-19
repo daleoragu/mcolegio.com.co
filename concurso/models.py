@@ -62,3 +62,76 @@ class ProgresoConcurso(models.Model):
 
     def __str__(self):
         return f'Concurso de {self.usuario}'
+
+
+# --- Guías de estudio y documentos --------------------------------------------------------------------------------
+SECCIONES_GUIA = {'general': 'Cómo es el concurso', **COMPONENTES}
+
+CATEGORIAS_DOC = {
+    'convocatoria': 'Acuerdo de convocatoria y sus anexos',
+    'guia': 'Guías de orientación de las pruebas',
+    'ejes': 'Ejes temáticos y contenidos',
+    'normativa': 'Normas que conviene conocer',
+    'resultados': 'Resultados, reclamaciones y listas',
+    'otro': 'Otros documentos',
+}
+EXT_DOC = ('.pdf', '.docx', '.xlsx', '.pptx')
+MAX_DOC = 20 * 1024 * 1024
+
+
+def _privado():
+    from aula.almacen import privado
+    return privado()
+
+
+def _ruta_doc(instancia, nombre):
+    from aula.almacen import _ruta
+    return _ruta('concurso/documentos', nombre)
+
+
+class Guia(models.Model):
+    """Una explicación de estudio: qué es el tema, lo que se suele preguntar, un ejemplo resuelto y errores comunes."""
+    clave = models.CharField(max_length=20, unique=True, null=True, blank=True,
+                             help_text='Solo para las guías que trae la plataforma.')
+    rutas = models.CharField(max_length=200, blank=True, help_text='Vacío = todas las rutas.')
+    seccion = models.CharField(max_length=30, choices=list(SECCIONES_GUIA.items()))
+    tema = models.CharField(max_length=80, blank=True, help_text='Igual al tema de las preguntas, para enlazarlas.')
+    titulo = models.CharField(max_length=160)
+    resumen = models.CharField(max_length=300, blank=True)
+    contenido = models.TextField(help_text='Texto con ## títulos, - listas y **negrita**.')
+    orden = models.PositiveSmallIntegerField(default=50)
+    activa = models.BooleanField(default=True)
+    actualizada = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['seccion', 'orden', 'titulo']
+
+    def __str__(self):
+        return self.titulo
+
+    def lista_rutas(self):
+        return [r for r in self.rutas.split() if r in RUTAS] or list(RUTAS)
+
+
+class Documento(models.Model):
+    """Un documento de la convocatoria (o una norma) con la explicación en palabras sencillas."""
+    titulo = models.CharField(max_length=200)
+    categoria = models.CharField(max_length=20, choices=list(CATEGORIAS_DOC.items()), default='convocatoria')
+    rutas = models.CharField(max_length=200, blank=True, help_text='Vacío = todas las rutas.')
+    explicacion = models.TextField(blank=True, help_text='Qué es, para qué sirve y qué mirar. Admite ## títulos, - listas y **negrita**.')
+    enlace = models.URLField(blank=True, help_text='Enlace a la fuente oficial.')
+    archivo = models.FileField(upload_to=_ruta_doc, storage=_privado, blank=True)
+    nombre_archivo = models.CharField(max_length=200, blank=True)
+    fecha = models.DateField(null=True, blank=True, help_text='Fecha del documento (opcional).')
+    orden = models.PositiveSmallIntegerField(default=50)
+    activo = models.BooleanField(default=True)
+    creado = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['categoria', 'orden', '-fecha', 'titulo']
+
+    def __str__(self):
+        return self.titulo
+
+    def lista_rutas(self):
+        return [r for r in self.rutas.split() if r in RUTAS] or list(RUTAS)
