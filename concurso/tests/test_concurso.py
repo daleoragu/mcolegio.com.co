@@ -367,3 +367,55 @@ class ReferentesMEN(TestCase):
         self.assertIn('pág. 45', str(c))
         r = self.client.post('/concurso/men/guia-34/copiar/', {'estilo': 'pizarra'})
         self.assertRedirects(r, '/concurso/men/guia-34/presentacion/', fetch_redirect_response=False)
+
+
+class PaginaDeUnidad(TestCase):
+    """Página de cada unidad con sus lecciones en orden y el avance de cada paso."""
+
+    def setUp(self):
+        self.doc = User.objects.create_user('profe5', password='x')
+        self.client.force_login(self.doc)
+
+    def test_mapa_de_lecciones(self):
+        from concurso import lecciones as L
+        for tema, claves in L.TEMA_LECCIONES.items():
+            for c in claves:
+                self.assertTrue(L.existe(c), f'{tema}: {c}')
+        d = L.para_inicio()
+        self.assertIn('n:ley-1620-2013', d['tema']['Convivencia escolar (Ley 1620)'])
+        self.assertTrue(d['fichas']['m:guia-34']['pdf'])
+        self.assertIn('m:dba-matematicas', d['unidad']['disciplinar'])
+
+    def test_pagina(self):
+        r = self.client.get('/concurso/unidad/matematicas/normativa/')
+        self.assertContains(r, 'data-unidad-ini="normativa"')
+        self.assertContains(r, 'data-ruta-ini="matematicas"')
+        self.assertContains(r, 'cd-lecciones')
+        self.assertEqual(self.client.get('/concurso/unidad/matematicas/gestion/').status_code, 404)
+        self.assertEqual(self.client.get('/concurso/unidad/inventada/normativa/').status_code, 404)
+
+    def test_avance_de_lecciones(self):
+        from concurso.models import Guia
+        g = Guia.objects.create(titulo='Guía', seccion='normativa', tema='Derecho de petición', contenido='x', rutas='matematicas')
+        enviar = lambda d: self.client.post('/concurso/tiempo/', json.dumps(d), content_type='application/json')
+        enviar({'guia': str(g.pk)})
+        enviar({'texto': 'ley-1755-2015'})
+        enviar({'texto': 'inventada'})
+        enviar({'pres': 'n:ley-1755-2015', 'pct': 60})
+        enviar({'pres': 'n:ley-1755-2015', 'pct': 40})
+        enviar({'pres': 'm:guia-34', 'pct': 0})
+        enviar({'pres': 'x:otra', 'pct': 90})
+        d = ProgresoConcurso.objects.get(usuario=self.doc).datos
+        self.assertEqual(d['g'], {str(g.pk): 1})
+        self.assertEqual(d['x'], {'ley-1755-2015': 1})
+        self.assertEqual(d['pr'], {'n:ley-1755-2015': 60, 'm:guia-34': 0})
+        # Una pestaña vieja que guarda el progreso no borra lo que marcó el servidor; la prueba de la unidad sí se guarda.
+        self.client.post('/concurso/guardar/', json.dumps({'p': {}, 'u': {'normativa': [70, 85], 'inventado': [1]}}),
+                         content_type='application/json')
+        d = ProgresoConcurso.objects.get(usuario=self.doc).datos
+        self.assertEqual(d['pr'], {'n:ley-1755-2015': 60, 'm:guia-34': 0})
+        self.assertEqual(d['g'], {str(g.pk): 1})
+        self.assertEqual(d['u'], {'normativa': [70, 85]})
+        # La guía enlaza de vuelta a su unidad.
+        r = self.client.get(f'/concurso/guias/{g.pk}/?ruta=matematicas')
+        self.assertContains(r, '/concurso/unidad/matematicas/normativa/')

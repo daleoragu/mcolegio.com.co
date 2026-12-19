@@ -76,11 +76,33 @@ def limpiar(d):
                      if isinstance(f, str) and _FECHA.match(f)}
     salida['meta'] = _entero(d.get('meta') or 20, 5, 240)
     salida['v'] = {str(k): 1 for k in list((d.get('v') or {}).keys())[:2000] if str(k).isdigit()}
+    # Avance de las lecciones (página de unidad): guías leídas, textos oficiales leídos, mejor puntaje de cada
+    # presentación y los últimos resultados de la prueba de cada unidad.
+    from . import lecciones as L
+    from . import normas as N
+    salida['g'] = {str(k): 1 for k in list((d.get('g') or {}).keys())[:3000] if str(k).isdigit()}
+    salida['x'] = {k: 1 for k in list((d.get('x') or {}).keys())[:500] if isinstance(k, str) and N.existe(k)}
+    salida['pr'] = {k: _entero(v, 0, 100) for k, v in list((d.get('pr') or {}).items())[:500]
+                    if isinstance(k, str) and len(k) < 80 and L.existe(k)}
+    salida['u'] = {c: [_entero(x, 0, 100) for x in v[-6:] if isinstance(x, (int, float))]
+                   for c, v in list((d.get('u') or {}).items())[:40] if c in COMPONENTES and isinstance(v, list)}
     return salida
 
 
 @login_required
 def inicio(request):
+    return _inicio(request)
+
+
+@login_required
+def unidad(request, ruta, comp):
+    """Página de una unidad (componente de la prueba) con sus lecciones en orden, como en Khan Academy."""
+    if ruta not in RUTAS or comp not in RUTAS[ruta]['componentes']:
+        raise Http404
+    return _inicio(request, ruta, comp)
+
+
+def _inicio(request, ruta_ini='', unidad_ini=''):
     if not puede_entrar(request.user):
         raise Http404
     progreso = ProgresoConcurso.objects.filter(usuario=request.user).first()
@@ -110,11 +132,13 @@ def inicio(request):
                           'x': reverse('concurso:norma', args=[sl])} for sl in lista]
                      for c, lista in N.por_componente().items()}
     from . import referentes as R
+    from . import lecciones as L
     men_unidad = {c: [{'t': R.REFERENTES[sl]['titulo'], 'n': R.REFERENTES[sl]['nombre'],
                        'p': reverse('concurso:referente_presentacion', args=[sl]), 'x': R.REFERENTES[sl]['pdf']}
                       for sl in lista] for c, lista in R.por_componente().items()}
     return render(request, 'concurso/inicio.html', {
         'base': _base(request), 'rutas': rutas, 'normas_unidad': normas_unidad, 'men_unidad': men_unidad, 'progreso': limpiar(progreso.datos if progreso else {}),
+        'lecciones': L.para_inicio(), 'ruta_ini': ruta_ini, 'unidad_ini': unidad_ini,
         'hoy': datetime.date.today().isoformat(), 'es_admin': request.user.is_superuser, 'guias': guias,
         'catalogo': CATALOGO, 'pestana': 'practicar',
     })
@@ -141,10 +165,11 @@ def guardar(request):
         return JsonResponse({'ok': False, 'error': 'Los datos no llegaron bien.'}, status=400)
     progreso, _ = ProgresoConcurso.objects.get_or_create(usuario=request.user)
     nuevos = limpiar(datos)
-    # El tiempo de estudio y los videos vistos los lleva solo el servidor (vista «tiempo»), para que una pestaña
-    # vieja no borre lo que sumó otra.
+    # El tiempo de estudio, los videos vistos, las guías y textos leídos y los puntajes de las presentaciones los lleva
+    # solo el servidor (vista «tiempo»), para que una pestaña vieja no borre lo que sumó otra.
     viejos = limpiar(progreso.datos)
-    nuevos['seg'], nuevos['v'] = viejos['seg'], viejos['v']
+    for k in ('seg', 'v', 'g', 'x', 'pr'):
+        nuevos[k] = viejos[k]
     progreso.datos = nuevos
     progreso.save()
     return JsonResponse({'ok': True})
@@ -153,7 +178,8 @@ def guardar(request):
 @require_POST
 @login_required
 def tiempo(request):
-    """Suma segundos de estudio de hoy (máximo 120 por llamada) y marca videos terminados."""
+    """Suma segundos de estudio de hoy (máximo 120 por llamada) y marca lo terminado: videos, guías y textos
+    leídos, y el puntaje de las presentaciones."""
     if not puede_entrar(request.user):
         raise Http404
     try:
@@ -167,9 +193,21 @@ def tiempo(request):
     if seg:
         d['seg'][hoy] = min(86400, d['seg'].get(hoy, 0) + seg)
         d['dias'].setdefault(hoy, 0)
-    video = str(datos.get('video', '')) if isinstance(datos, dict) else ''
+    datos = datos if isinstance(datos, dict) else {}
+    video = str(datos.get('video', ''))
     if video.isdigit() and Guia.objects.filter(pk=int(video), activa=True).exists():
         d['v'][video] = 1
+    guia_leida = str(datos.get('guia', ''))
+    if guia_leida.isdigit() and Guia.objects.filter(pk=int(guia_leida), activa=True).exists():
+        d['g'][guia_leida] = 1
+    from . import lecciones as L
+    from . import normas as N
+    texto_leido = str(datos.get('texto', ''))
+    if N.existe(texto_leido):
+        d['x'][texto_leido] = 1
+    pres = str(datos.get('pres', ''))
+    if L.existe(pres):
+        d['pr'][pres] = max(d['pr'].get(pres, 0), _entero(datos.get('pct'), 0, 100))
     progreso.datos = d
     progreso.save()
     return JsonResponse({'ok': True, 'hoy': d['seg'].get(hoy, 0), 'meta': d['meta']})
@@ -312,7 +350,9 @@ def guia(request, pk):
     return render(request, 'concurso/guia.html', {
         'base': _base(request), 'g': g, 'html': a_html(g.contenido), 'seccion': SECCIONES_GUIA.get(g.seccion, ''),
         'anterior': hermanas[i - 1] if i > 0 else None, 'siguiente': hermanas[i + 1] if i + 1 < len(hermanas) else None,
-        'n_preg': n_preg, 'ruta': ruta, 'mismo_tema': mismo_tema, 'normas_guia': _normas_guia(g), 'es_admin': request.user.is_superuser, 'pestana': 'guias',
+        'n_preg': n_preg, 'ruta': ruta, 'mismo_tema': mismo_tema,
+        'unidad_url': reverse('concurso:unidad', args=[ruta, g.seccion]) if g.seccion in RUTAS[ruta]['componentes'] else '',
+        'unidad_nombre': COMPONENTES.get(g.seccion, ''), 'normas_guia': _normas_guia(g), 'es_admin': request.user.is_superuser, 'pestana': 'guias',
         'video_cfg': {'id': g.pk, 'yt': g.video_youtube(), 'drive': g.video_drive(),
                       'src': '' if (g.video_youtube() or g.video_drive()) else g.video,
                       'preguntas': g.preguntas_video()} if g.video else None,
@@ -491,6 +531,7 @@ def norma_presentacion(request, slug):
     return render(request, 'concurso/norma_presentacion.html', {
         'n': N.info(slug), 'diapos': diapos, 'url_texto': reverse('concurso:norma', args=[slug]),
         'texto_label': 'Texto oficial', 'que': 'la norma', 'url_copiar': reverse('concurso:norma_copiar', args=[slug]),
+        'clave': f'n:{slug}',
     })
 
 
@@ -540,7 +581,7 @@ def referente_presentacion(request, slug):
     return render(request, 'concurso/norma_presentacion.html', {
         'n': R.info(slug), 'diapos': R.presentacion(slug), 'url_texto': R.REFERENTES[slug]['pdf'],
         'texto_label': 'Documento oficial (PDF)', 'que': 'el documento', 'externo': True,
-        'url_copiar': reverse('concurso:referente_copiar', args=[slug]),
+        'url_copiar': reverse('concurso:referente_copiar', args=[slug]), 'clave': f'm:{slug}',
     })
 
 

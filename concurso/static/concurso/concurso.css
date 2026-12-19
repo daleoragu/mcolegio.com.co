@@ -232,3 +232,50 @@ a.cd-ruta{text-decoration:none;color:inherit}
   .cd-norma-texto{padding:14px;font-size:.93rem}
   .cd-norma{flex-wrap:wrap}
 }
+
+/* Página de la unidad (como Khan Academy) */
+.cd.en-unidad .cd-grupos,.cd.en-unidad .cd-grupo-cuerpo{display:none!important}
+.cd-unidad-link{color:inherit;text-decoration:none}
+.cd-unidad-link:hover{color:#4f46e5}
+.cd-unidad-link i{font-size:.75em;color:#4f46e5}
+.cd-u-migas{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.86rem;margin-bottom:10px}
+.cd-u-migas a{color:#1e3a8a;text-decoration:none;font-weight:700}
+.cd-u-cab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px 24px;align-items:center;background:linear-gradient(135deg,#eef2ff,#f5f3ff);border:1px solid #e0e7ff;border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.cd-u-cab h2{font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:800;margin:6px 0 2px;color:#1e1b4b}
+.cd-u-acc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cd-u-acc .btn-primary{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cd-u-pasos-barra{height:6px;border-radius:99px;background:#e2e8f0;margin:6px 0 4px;overflow:hidden}
+.cd-u-pasos-barra span{display:block;height:100%;background:#16a34a;border-radius:99px}
+@media (max-width:760px){.cd-u-cab{grid-template-columns:1fr}}
+.cd-u-cuerpo{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
+.cd-u-indice{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;border:1px solid var(--bs-border-color);border-radius:12px;padding:6px;background:var(--bs-body-bg)}
+.cd-u-indice a{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:8px;color:inherit;text-decoration:none;font-size:.82rem;line-height:1.2}
+.cd-u-indice a:hover{background:#f1f5f9}
+.cd-u-indice a small{margin-left:auto;color:#64748b;font-size:.72rem;white-space:nowrap}
+@media (max-width:991px){.cd-u-cuerpo{grid-template-columns:1fr}.cd-u-indice{display:none}}
+.cd-lec{border:1px solid var(--bs-border-color);border-radius:14px;padding:12px 14px;background:var(--bs-body-bg);margin-bottom:12px;scroll-margin-top:90px}
+.cd-lec.extra{background:#fafaf9}
+.cd-lec.prueba{background:linear-gradient(135deg,#fffbeb,#fff7ed);border-color:#fde68a}
+.cd-lec-cab{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cd-lec-cab .tit{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.cd-lec-cab .tit small{color:#64748b;font-size:.75rem}
+.cd-lec-n{font-size:.66rem;font-weight:800;text-transform:uppercase;color:#64748b;letter-spacing:.05em}
+.cd-lec-cuenta{font-size:.75rem;font-weight:700;color:#64748b;background:#f1f5f9;border-radius:99px;padding:2px 9px}
+.cd-lec-cuenta.lista{background:#dcfce7;color:#166534}
+.cd-pasos-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px}
+.cd-pasos-l li>a,.cd-pasos-l li>button,.cd-pasos-l li>span{display:flex;gap:8px;align-items:flex-start;width:100%;height:100%;text-align:left;border:1px solid #e2e8f0;background:#fff;border-radius:12px;padding:8px 10px;color:inherit;text-decoration:none;font:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.cd-pasos-l li>a:hover,.cd-pasos-l li>button:hover{border-color:#6366f1;box-shadow:0 2px 10px rgba(99,102,241,.18)}
+.cd-paso-ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#eef2ff;color:#4f46e5;font-size:.85rem}
+.cd-paso-txt{min-width:0;display:flex;flex-direction:column;line-height:1.2;gap:1px}
+.cd-paso-txt b{font-size:.85rem}
+.cd-paso-txt small{font-size:.72rem;color:#64748b}
+.cd-paso-txt small.sub{color:#334155;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cd-pasos-l li.reto .cd-paso-ic{background:#fef3c7;color:#b45309}
+.cd-pasos-l li.hecho .cd-paso-ic{background:#16a34a;color:#fff}
+.cd-pasos-l li.hecho>a,.cd-pasos-l li.hecho>button{background:#f0fdf4;border-color:#bbf7d0}
+.cd-pasos-l li.nd>span{opacity:.5;cursor:default;border-style:dashed}
+.cd-pasos-l li.sig>a,.cd-pasos-l li.sig>button{border:2px solid #4f46e5;box-shadow:0 0 0 3px rgba(79,70,229,.12)}
+.cd-u-hist{font-size:.85rem}
+.cd-chip.bien{background:#dcfce7;color:#166534}.cd-chip.medio{background:#dbeafe;color:#1e40af}.cd-chip.bajo{background:#fee2e2;color:#991b1b}
+.cd-u-sigant{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:4px}
+@media (max-width:480px){.cd-pasos-l{grid-template-columns:1fr 1fr}.cd-paso-ic{width:26px;height:26px}}

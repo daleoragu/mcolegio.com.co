@@ -58,6 +58,9 @@
                 <div class="np-opc">${d.o.map((o, i) => `<button type="button" data-i="${i}"><b>${L[i]}.</b><span>${esc(o)}</span></button>`).join('')}</div><div class="np-fb" id="np-fb"></div></div>`;
         } else {
             const pct = puntaje.total ? Math.round(puntaje.bien / puntaje.total * 100) : 0;
+            // Deja el puntaje en el avance del concurso (la página de la unidad marca la presentación como hecha).
+            const cl = document.getElementById('np-clave');
+            if (cl && window.CDTiempo && !puntaje.enviado) { puntaje.enviado = true; window.CDTiempo.enviar({pres: JSON.parse(cl.textContent), pct}); }
             const estrellas = pct >= 90 ? 3 : pct >= 60 ? 2 : pct > 0 ? 1 : 0;
             h = `<div class="np-diapo np-final"><h1 style="justify-content:center"><i class="fas fa-flag-checkered"></i>¡Terminó!</h1>
                 <div class="grande">${puntaje.bien} / ${puntaje.total}</div>
@@ -101,7 +104,7 @@
             if (voz) decir((bien ? 'Correcto: ' : 'La palabra era: ') + d.cloze.w, () => setTimeout(() => voz && avanzar(), 1200));
         }));
         const rep = document.getElementById('np-repetir');
-        if (rep) rep.addEventListener('click', e => { e.stopPropagation(); puntaje.bien = 0; puntaje.hechas = {}; ir(0); });
+        if (rep) rep.addEventListener('click', e => { e.stopPropagation(); puntaje.bien = 0; puntaje.hechas = {}; puntaje.enviado = false; ir(0); });
         escena.querySelectorAll('a').forEach(a => a.addEventListener('click', e => e.stopPropagation()));
     }
 

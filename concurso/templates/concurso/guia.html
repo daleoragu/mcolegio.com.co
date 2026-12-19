@@ -7,7 +7,8 @@
   {% include 'concurso/includes/_cabeza.html' %}
   <article class="cd-lectura">
     <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-      <a class="btn btn-sm btn-outline-secondary" href="{% url 'concurso:guias' %}?ruta={{ ruta }}"><i class="fas fa-arrow-left me-1"></i>Guías</a>
+      {% if unidad_url and g.tema %}<a class="btn btn-sm btn-outline-secondary" href="{{ unidad_url }}" title="Volver a la unidad"><i class="fas fa-arrow-left me-1"></i>Unidad: {{ unidad_nombre }}</a>
+      {% else %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'concurso:guias' %}?ruta={{ ruta }}"><i class="fas fa-arrow-left me-1"></i>Guías</a>{% endif %}
       <span class="cd-etq mb-0">{{ seccion }}{% if g.tema %} · {{ g.tema }}{% endif %}</span>
       {% if es_admin %}<a class="btn btn-sm btn-outline-primary ms-auto" href="{% url 'concurso:guia_editar' g.pk %}"><i class="fas fa-pen me-1"></i>Editar</a>{% endif %}
     </div>
@@ -41,6 +42,6 @@
     </div>
   </article>
 </div>
-<script src="{% static 'concurso/tiempo.js' %}" data-url="{% url 'concurso:tiempo' %}" data-csrf="{{ csrf_token }}"></script>
+<script src="{% static 'concurso/tiempo.js' %}" data-url="{% url 'concurso:tiempo' %}" data-csrf="{{ csrf_token }}" data-marca='{"guia": {{ g.pk }}}' data-marca-seg="45"></script>
 {% if video_cfg %}<script src="{% static 'concurso/video.js' %}"></script>{% endif %}
 {% endblock %}

@@ -11,10 +11,15 @@
     ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart'].forEach(ev =>
         window.addEventListener(ev, () => { ultimo = Date.now(); }, {passive: true}));
     const activo = () => !document.hidden && (viendoVideo || Date.now() - ultimo < 60000);
+    // data-marca='{"guia": 12}' y data-marca-seg="45": tras esos segundos de lectura activa marca la lección como hecha.
+    let marca = null;
+    try { marca = yo.dataset.marca ? JSON.parse(yo.dataset.marca) : null; } catch (e) { marca = null; }
+    const marcaSeg = +(yo.dataset.marcaSeg || 45);
     setInterval(() => {
         if (!activo()) return;
         pendiente++; total++;
         oyentes.forEach(f => f(total));
+        if (marca && total >= marcaSeg) { const m = marca; marca = null; enviar(m); }
     }, 1000);
     function enviar(extra, alSalir) {
         const seg = Math.min(120, pendiente);

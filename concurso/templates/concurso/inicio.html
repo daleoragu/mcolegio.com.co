@@ -3,7 +3,7 @@
 {% block page_title %}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'concurso/concurso.css' %}">
-<div class="cd" id="cd" data-preguntas="{% url 'concurso:preguntas' 'RUTA' %}" data-guardar="{% url 'concurso:guardar' %}" data-hoy="{{ hoy }}">
+<div class="cd" id="cd" data-preguntas="{% url 'concurso:preguntas' 'RUTA' %}" data-guardar="{% url 'concurso:guardar' %}" data-hoy="{{ hoy }}" data-url-inicio="{% url 'concurso:inicio' %}" data-url-unidad="{% url 'concurso:unidad' 'RUTA' 'COMP' %}" data-ruta-ini="{{ ruta_ini }}" data-unidad-ini="{{ unidad_ini }}">
   {% csrf_token %}
   {% include 'concurso/includes/_cabeza.html' %}
 
@@ -43,13 +43,14 @@
       </div>
     </div>
     <h2 class="h6 fw-bold mt-3 mb-1">Unidades del módulo</h2>
-    <p class="small text-muted mb-2">Cada tema tiene su <b>guía</b>, su <b>video</b> y un <b>reto</b> de 5 preguntas. Con los retos sube de nivel: Intentado → Familiar (70%) → Competente (80%) → Dominado (90% dos veces seguidas).</p>
+    <p class="small text-muted mb-2">Abra cada unidad para ver sus lecciones en orden: <b>guía → video → presentación → texto oficial → reto</b>. Con los retos sube de nivel: Intentado → Familiar (70%) → Competente (80%) → Dominado (90% dos veces seguidas).</p>
     <div class="cd-comps" id="cd-comps"></div>
     <h2 class="h6 fw-bold mt-3 mb-2">Mis simulacros</h2>
     <div id="cd-historial" class="small"></div>
     <p class="cd-aviso"><i class="fas fa-circle-info me-1"></i>Son preguntas de práctica escritas para mcolegio: no son preguntas oficiales de la CNSC ni del ICFES. Revise siempre la convocatoria vigente para conocer las pruebas, los componentes y los temas de su cargo.</p>
   </div>
 
+  <div id="cd-unidad" class="cd-u d-none"></div>
   <div id="cd-prueba" class="d-none"></div>
 </div>
 {{ progreso|json_script:"cd-progreso" }}
@@ -57,6 +58,7 @@
 {{ guias|json_script:"cd-guias" }}
 {{ normas_unidad|json_script:"cd-normas-unidad" }}
 {{ men_unidad|json_script:"cd-men-unidad" }}
+{{ lecciones|json_script:"cd-lecciones" }}
 <script src="{% static 'concurso/tiempo.js' %}" data-url="{% url 'concurso:tiempo' %}" data-csrf="{{ csrf_token }}"></script>
 <script src="{% static 'concurso/concurso.js' %}"></script>
 {% endblock %}

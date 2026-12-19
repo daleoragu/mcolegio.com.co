@@ -32,4 +32,5 @@
   </div>
 </div>
 <script src="{% static 'concurso/norma.js' %}"></script>
+<script src="{% static 'concurso/tiempo.js' %}" data-url="{% url 'concurso:tiempo' %}" data-csrf="{{ csrf_token }}" data-marca='{"texto": "{{ n.slug }}"}' data-marca-seg="60"></script>
 {% endblock %}

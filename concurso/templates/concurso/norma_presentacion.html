@@ -101,6 +101,8 @@
 {{ diapos|json_script:"np-datos" }}
 <script id="np-url" type="application/json">"{{ url_texto|escapejs }}"</script>
 <script id="np-que" type="application/json">"{{ que|default:'la norma'|escapejs }}"</script>
+{% if clave %}<script id="np-clave" type="application/json">"{{ clave|escapejs }}"</script>{% endif %}
+<script src="{% static 'concurso/tiempo.js' %}" data-url="{% url 'concurso:tiempo' %}" data-csrf="{{ csrf_token }}"></script>
 <script src="{% static 'concurso/norma_presentacion.js' %}"></script>
 </body>
 </html>
