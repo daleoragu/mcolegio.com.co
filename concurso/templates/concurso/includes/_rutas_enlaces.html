@@ -1,0 +1,3 @@
+<div class="cd-rutas">
+  {% for k, r in rutas.items %}<a class="cd-ruta {% if k == ruta %}activa{% endif %}" href="?ruta={{ k }}"><i class="fas {{ r.icono }}"></i><span><b>{{ r.nombre }}</b></span></a>{% endfor %}
+</div>

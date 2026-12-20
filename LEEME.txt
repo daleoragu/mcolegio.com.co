@@ -1,26 +1,37 @@
-Mejoras mcolegio 0183 - Ajedrez más «pro»: 6 mejoras
-====================================================
+MEJORAS MCOLEGIO 0194 - Concurso docente: pistas, por qué de cada opción, nivel experto y banco ampliado
+==========================================================================================================
 
-Copie estas carpetas sobre el proyecto (mismas rutas) y despliegue.
-No hay migraciones. Después ejecute: python manage.py collectstatic
+QUÉ TRAE
+1. Pistas tipo Khan en la práctica: botón «Pedir una pista» (hasta 3). Las pistas
+   automáticas descartan opciones incorrectas y las tachan. Un acierto con pista
+   cuenta menos para el dominio y vuelve a repaso al día siguiente.
+2. Después de responder, la retroalimentación explica la opción elegida, por qué
+   la correcta sí lo es y, en un desplegable, por qué no las otras, con la fuente.
+3. Nivel de complejidad por ruta (Básico, Intermedio, Avanzado, Experto): sube solo
+   según las preguntas respondidas y el porcentaje de aciertos, o se elige a mano.
+   En Experto aparecen preguntas cuyas opciones se parecen y cambian por un verbo
+   o un detalle clave (adoptar / aprobar / proponer / recomendar, etc.).
+4. Banco ampliado, lote 1: 105 preguntas nuevas (60 de nivel experto) con pistas y
+   explicación por opción: gobierno escolar y participación, Decreto 1290,
+   convivencia (Ley 1620 y Decreto 1965), razonamiento cuantitativo y lectura
+   crítica con textos propios. Cada dato normativo se verificó contra el texto de
+   la norma. Ahora hay unas 430 preguntas por ruta; siguen más lotes hasta ~1000.
+5. Banco de preguntas (superusuario): el editor y la plantilla Excel traen los
+   campos nuevos (Pista 1-3 y Por qué A-D) y la dificultad 4 «Experto».
+6. Las 605 preguntas de los planes de estudio ya tenían «Por qué no las otras»
+   dentro de la explicación: la migración 0011 lo pasa a la explicación por opción.
 
-Archivos:
-  ajedrez/static/ajedrez/entrenador.js
-  ajedrez/static/ajedrez/entrenador.css
-  ajedrez/static/ajedrez/posicion.js
-  ajedrez/templates/ajedrez/inicio.html
-  ajedrez/views.py      (guarda jugadas brillantes, motivo de cada error y logros vistos)
+CÓMO INSTALAR
+1. Copie las carpetas de este zip sobre el proyecto (reemplazan archivos de la app
+   concurso; no toca config/).
+2. Ejecute:  python manage.py migrate
+   (aplica 0011 y 0012: campos nuevos, separación del «por qué» y carga del banco).
+3. Ejecute:  python manage.py collectstatic --noinput
+4. Reinicie el servidor (o redespliegue en DigitalOcean).
 
-Qué trae:
- 1. Analizar: gráfica de la partida (tóquela para ir a esa jugada), los 3 momentos clave
-    y «Repaso guiado»: en cada momento usted piensa primero, después el entrenador explica (con voz).
- 2. Botón «Mapa» arriba del tablero: quién controla cada casilla (azul blancas, naranja negras),
-    piezas sin defensa (brillo rojo) y puestos fuertes (borde dorado). Sirve en todas las pestañas.
- 3. Jugadas brillantes (!!) con animación y sonido, en Analizar y al jugar contra la computadora.
-    Botón «Tarjeta»: descarga una imagen de la partida. Mi progreso: logros y mejor partida del mes.
- 4. Todos sus errores (no solo los mates) vuelven con repaso espaciado y botón «Repasar hoy».
-    El plan del día incluye su punto débil según los motivos de sus errores.
- 5. Mi progreso: «Su estilo de juego», comparado con partidas de maestros, y
-    «¿A qué maestros se parece mi juego?».
- 6. Jugar: «Contra lo que me juegan mis rivales»: la computadora repite las aperturas de sus
-    rivales de Chess.com o Lichess (sobre todo las de las partidas que perdió).
+ARCHIVOS
+concurso/models.py, banco.py, views.py
+concurso/datos/preguntas_ampliacion.json (nuevo)
+concurso/migrations/0011_pistas_por_que_experto.py y 0012_banco_ampliado_lote1.py (nuevos)
+concurso/static/concurso/concurso.js y concurso.css
+concurso/templates/concurso/inicio.html y editar.html

@@ -41,7 +41,7 @@ const COLORES = {verde: ['Verde', '#eef2e3', '#7a9a6b'], caoba: ['Caoba (con vet
     morado: ['Morado', '#efe6f7', '#9a7bb8'], coral: ['Coral', '#fbe7dc', '#d98a6c'], noche: ['Noche', '#9aa5b1', '#3f4b5a']};
 function estiloTablero() {
     const p = JSON.parse($('#aj-progreso-datos').textContent || '{}');
-    return Object.assign({casillas: 'verde', piezas: 'clasicas', coords: true, destinos: true, sonido: true, sonido_jaque: true, sonido_entreno: true, sonido_juego: 'madera', volumen: 70, silencio: false, voz: false, entrenador: 'ana', voz_nombre: '', voz_vel: 100, voz_jugadas: false}, (p.juego || {}).estilo || {});
+    return Object.assign({casillas: 'verde', piezas: 'clasicas', coords: true, destinos: true, sonido: true, sonido_jaque: true, sonido_entreno: true, sonido_juego: 'madera', volumen: 70, silencio: false, voz: false, entrenador: 'ana', voz_nombre: '', voz_vel: 100, voz_jugadas: false, ultima: true, celebrar: true}, (p.juego || {}).estilo || {});
 }
 let estilo = estiloTablero();
 function htmlPieza(tipo, color) {
@@ -83,7 +83,7 @@ class Tablero {
         this.nodo.innerHTML = this.casillas().map(({sq, i, j, oscura}) => {
             const p = ch.get(sq), cl = ['aj-casilla'];
             if (oscura) cl.push('os');
-            if (this.ultima && (this.ultima.from === sq || this.ultima.to === sq)) cl.push('ultima');
+            if (estilo.ultima && this.ultima && (this.ultima.from === sq || this.ultima.to === sq)) cl.push('ultima');
             if (this.sel === sq) cl.push('sel');
             if (this.marcas.includes(sq)) cl.push('pista');
             if (estilo.destinos && destinos.has(sq)) cl.push('destino', p ? 'ocupada' : '');
@@ -1777,20 +1777,131 @@ var posAbierto = true;
 try { posAbierto = localStorage.getItem('aj-pos') !== '0'; } catch (_) {}
 document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('aj-pos')) { posAbierto = e.target.open; try { localStorage.setItem('aj-pos', posAbierto ? '1' : '0'); } catch (_) {} } }, true);
 
-function resumenAn() {
-    const n = an.sans.length;
-    if (!n || an.clases.filter(Boolean).length < n) return '';
-    const lados = {w: [], b: []};
-    an.clases.forEach((c, j) => lados[turnoB(an.fens[j]) ? 'w' : 'b'].push(c));
-    const fila = (l, nombre) => {
-        const cs = lados[l];
-        if (!cs.length) return '';
-        const prec = Math.round(cs.reduce((s, c) => s + precision(c.perdida), 0) / cs.length);
-        const cuenta = k => cs.filter(c => c.clase === k).length;
-        return `<tr><th>${nombre}</th><td><b>${prec}%</b></td><td style="color:${CLASES.imprecision.color}">${cuenta('imprecision')}</td><td style="color:${CLASES.error.color}">${cuenta('error')}</td><td style="color:${CLASES.grave.color}">${cuenta('grave')}</td></tr>`;
-    };
-    return `<table class="table table-sm aj-an-tabla mb-2"><thead><tr><th></th><th>Precisión</th><th title="Imprecisiones">?!</th><th title="Errores">?</th><th title="Errores graves">??</th></tr></thead><tbody>${fila('w', 'Blancas')}${fila('b', 'Negras')}</tbody></table>`;
+// --- Revisión de la partida: precisión, jugadas por tipo, nivel estimado, fases, táctica y tiempo -------------------------
+// Tipos del resumen (además de los de cada jugada): teoría (libro de maestros), brillante, aprovechó un error y omisión.
+const TIPOS_REV = [
+    ['brillante', '!!', 'Brillante', '#0891b2', 'Entregó material y era lo mejor.'],
+    ['aprovecho', '!', 'Aprovechó el error', '#2563eb', 'El rival se equivocó y usted encontró la mejor jugada.'],
+    ['mejor', '★', 'La mejor', '#15803d', 'La misma que escoge la computadora (o la única posible).'],
+    ['excelente', '👍', 'Excelente', '#16a34a', 'Casi tan buena como la mejor.'],
+    ['buena', '✓', 'Buena', '#65a30d', 'Pierde muy poco.'],
+    ['libro', '📖', 'Teoría', '#a16207', 'Jugada de libro: la juegan los maestros.'],
+    ['imprecision', '?!', 'Imprecisión', '#ca8a04', 'Pierde un poco.'],
+    ['omision', '✗', 'Omisión', '#e11d48', 'El rival se equivocó y usted no lo aprovechó.'],
+    ['error', '?', 'Error', '#ea580c', 'Pierde bastante.'],
+    ['grave', '??', 'Error grave', '#dc2626', 'Cambia el resultado de la partida.'],
+];
+const VALOR_PZ = {n: 3, b: 3, r: 5, q: 9};
+function faseDe(fen) {
+    const tabla = fen.split(' ')[0];
+    let mat = 0, damas = 0;
+    for (const ch of tabla) { const t = ch.toLowerCase(); if (VALOR_PZ[t]) { mat += VALOR_PZ[t]; if (t === 'q') damas++; } }
+    if (mat <= 13 || (!damas && mat <= 20)) return 'final';
+    return +fen.split(' ')[5] <= 12 ? 'apertura' : 'medio';
 }
+const cpTope = e => e.mate !== null && e.mate !== undefined ? (e.mate > 0 ? 1000 : -1000) : Math.max(-1000, Math.min(1000, e.cp));
+// Nivel aproximado de juego en la partida, a partir de la pérdida media en centipeones (solo orientativo).
+const nivelDe = acpl => Math.max(400, Math.min(2900, Math.round(3100 * Math.exp(-0.0105 * acpl) / 50) * 50));
+function datosRevision() {
+    const n = an.sans.length;
+    if (n < 6 || an.clases.filter(Boolean).length < n) return null;
+    const libroN = an.libro && an.libro.n > 0 ? an.libro.n : 0;
+    const L = {w: null, b: null};
+    for (const l of ['w', 'b']) L[l] = {cuenta: Object.fromEntries(TIPOS_REV.map(t => [t[0], 0])), prec: [], perd: [], fases: {apertura: [], medio: [], final: []}, ops: 0, aprov: 0, tiempos: [], rapidasMal: 0, apuroMal: 0};
+    for (let j = 0; j < n; j++) {
+        const c = an.clases[j], e0 = an.evals[j], e1 = an.evals[j + 1], l = turnoB(an.fens[j]) ? 'w' : 'b', d = L[l];
+        const prev = j > 0 ? an.clases[j - 1] : null;
+        const tuvo = prev && ['error', 'grave'].includes(prev.clase) && ganar(e0.cp) >= 65;   // el rival le regaló algo
+        const malo = ['imprecision', 'error', 'grave'].includes(c.clase);
+        let tipo = c.clase === 'unica' ? 'mejor' : c.clase;
+        if (j < libroN && !malo) tipo = 'libro';
+        else if (brilloAn(j)) tipo = 'brillante';
+        else if (tuvo && c.clase === 'mejor') tipo = 'aprovecho';
+        else if (tuvo && malo) tipo = 'omision';
+        d.cuenta[tipo]++;
+        const pr = precision(c.perdida);
+        d.prec.push(pr); d.fases[faseDe(an.fens[j])].push(pr);
+        d.perd.push(Math.max(0, cpTope(e0) + cpTope(e1)));
+        if (tuvo || e0.mate > 0) { d.ops++; if (!malo && c.perdida < 5) d.aprov++; }
+        const tj = an.relojes ? tiempoJugada(an.relojes, an.inc, j) : null;
+        if (tj) { d.tiempos.push(tj.gasto); if (malo && c.clase !== 'imprecision') { if (tj.gasto < 5) d.rapidasMal++; if (tj.queda < 30) d.apuroMal++; } }
+    }
+    const media = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+    for (const l of ['w', 'b']) {
+        const d = L[l];
+        d.precision = Math.round(media(d.prec) * 10) / 10;
+        d.nivel = d.perd.length >= 8 ? nivelDe(media(d.perd)) : null;
+        d.fasePrec = Object.fromEntries(Object.entries(d.fases).map(([k, v]) => [k, v.length >= 3 ? Math.round(media(v)) : null]));
+        d.tiempoMedio = d.tiempos.length ? Math.round(media(d.tiempos)) : null;
+    }
+    return L;
+}
+function iconoFase(v) {
+    if (v === null) return '<span class="aj-rev-ico nada" title="Sin jugadas suficientes en esta fase">–</span>';
+    const [c, i, t] = v >= 85 ? ['bien', 'fa-check', 'Muy bien'] : v >= 70 ? ['ok', 'fa-thumbs-up', 'Bien'] : v >= 55 ? ['reg', 'fa-exclamation', 'Regular'] : ['mal', 'fa-xmark', 'Floja'];
+    return `<span class="aj-rev-ico ${c}" title="${t}"><i class="fas ${i}"></i></span><small>${v}%</small>`;
+}
+// El comentario del entrenador al final de la revisión (para quien jugó, o para las blancas si no es suya).
+function comentarioRevision(L, l) {
+    const d = L[l], f = Object.entries(d.fasePrec).filter(([, v]) => v !== null);
+    const NOM = {apertura: 'la apertura', medio: 'el medio juego', final: 'el final'};
+    const t = [];
+    if (f.length >= 2) {
+        f.sort((a, b) => b[1] - a[1]);
+        t.push(`Su mejor fase fue <b>${NOM[f[0][0]]}</b> (${f[0][1]}%)` + (f[f.length - 1][1] < f[0][1] - 8 ? ` y la más floja, <b>${NOM[f[f.length - 1][0]]}</b> (${f[f.length - 1][1]}%).` : '.'));
+    }
+    if (d.ops) t.push(d.aprov === d.ops ? `Aprovechó ${d.ops === 1 ? 'la oportunidad táctica que tuvo' : `las ${d.ops} oportunidades tácticas que tuvo`}. ¡Muy bien!` : `Tuvo ${d.ops} oportunidad${d.ops > 1 ? 'es' : ''} táctica${d.ops > 1 ? 's' : ''} (un error del rival o un mate) y aprovechó ${d.aprov}.`);
+    if (d.cuenta.grave) t.push(`Ojo con ${d.cuenta.grave === 1 ? 'el error grave' : `los ${d.cuenta.grave} errores graves`}: antes de mover, mire qué puede capturar o amenazar el rival.`);
+    else if (!d.cuenta.error && !d.cuenta.omision) t.push('Sin errores ni omisiones: partida muy limpia.');
+    if (d.rapidasMal >= 2) t.push(`${d.rapidasMal} de sus errores fueron jugadas hechas en menos de 5 segundos: piense un poco más en los momentos tensos.`);
+    else if (d.apuroMal >= 2) t.push(`${d.apuroMal} errores llegaron con menos de 30 segundos en el reloj: administre mejor el tiempo al principio.`);
+    return t.join(' ');
+}
+function resumenAn() {
+    const L = datosRevision();
+    if (!L) return '';
+    if (an.libro === undefined && Maestros.hay()) {   // jugadas de teoría: se buscan una vez y se repinta
+        an.libro = {n: 0}; const g = gen;
+        Maestros.porCamino(an.fens, an.sans).then(r => { if (g !== gen) return; an.libro = {n: r.profundidad < 0 ? 0 : r.profundidad + (r.enLibro ? 1 : 0), nombre: r.nombre}; if (enAnalisis) $('#aj-an-resumen').innerHTML = resumenAn(); }).catch(() => {});
+    }
+    const p = an.propio && progreso.propios.find(x => x.id === an.propio);
+    const mio = p ? p.lado : null;
+    const nombre = l => mio ? (l === mio ? 'Usted' : 'Rival') : (l === 'w' ? 'Blancas' : 'Negras');
+    const lados = mio === 'b' ? ['b', 'w'] : ['w', 'b'];
+    const cab = lados.map(l => `<div class="aj-rev-jug ${l === mio ? 'yo' : ''}"><span class="aj-rev-pz">${svgPieza('k', l)}</span><b>${nombre(l)}</b></div>`).join('');
+    const prec = lados.map(l => `<div class="aj-rev-prec ${l === mio ? 'yo' : ''}">${L[l].precision}<small>%</small></div>`).join('');
+    const filas = TIPOS_REV.filter(([k]) => k !== 'libro' || L.w.cuenta.libro + L.b.cuenta.libro).map(([k, sim, nom, col, ayuda]) => `<tr title="${ayuda}">
+        <th>${nom}</th><td style="color:${col}">${L[lados[0]].cuenta[k]}</td><td><span class="aj-rev-sim" style="background:${col}">${sim}</span></td><td style="color:${col}">${L[lados[1]].cuenta[k]}</td></tr>`).join('');
+    const fila = (t, f) => `<tr><th>${t}</th><td>${f(L[lados[0]])}</td><td></td><td>${f(L[lados[1]])}</td></tr>`;
+    const fases = fila('Apertura', d => iconoFase(d.fasePrec.apertura)) + fila('Medio juego', d => iconoFase(d.fasePrec.medio)) + fila('Final', d => iconoFase(d.fasePrec.final)) +
+        fila('Táctica', d => d.ops ? `${iconoFase(Math.round(d.aprov / d.ops * 100)).replace(/<small>.*<\/small>/, '')}<small>${d.aprov} de ${d.ops}</small>` : '<span class="aj-rev-ico nada" title="No tuvo oportunidades tácticas">–</span>') +
+        (L.w.tiempoMedio !== null ? fila('Tiempo por jugada', d => d.tiempoMedio !== null ? `<small>${fmtSeg(d.tiempoMedio)}</small>` : '–') : '');
+    const quien = mio || 'w';
+    const libroTxt = an.libro && an.libro.n ? `<div class="small text-muted mb-1"><i class="fas fa-book-open me-1"></i>${an.libro.nombre ? esc(an.libro.nombre) + ': ' : ''}siguió la teoría de los maestros ${Math.ceil(an.libro.n / 2)} jugada${an.libro.n > 2 ? 's' : ''}.</div>` : '';
+    return `<details class="aj-rev" open><summary><i class="fas fa-clipboard-check me-1"></i>Revisión de la partida</summary>
+      <div class="aj-rev-grid"><div></div>${cab}<div class="aj-rev-et">Precisión</div>${prec}
+        <div class="aj-rev-et" title="Aproximado, según cuánto se alejó de la computadora en promedio. Es orientativo.">Nivel de juego <i class="far fa-circle-question"></i></div>${lados.map(l => `<div class="aj-rev-nivel">${L[l].nivel ? '≈ ' + L[l].nivel : '—'}</div>`).join('')}</div>
+      <table class="aj-rev-tabla"><tbody>${filas}</tbody></table>
+      <div class="aj-rev-sub">Por fases <small class="text-muted fw-normal">(precisión en cada parte de la partida, de los dos jugadores)</small></div>
+      <table class="aj-rev-tabla fases"><tbody>${fases}</tbody></table>
+      ${libroTxt}
+      <div class="aj-rev-coach"><i class="fas fa-user-tie me-1"></i>${comentarioRevision(L, quien) || 'Revise las jugadas marcadas para ver qué era mejor.'}</div>
+      <div class="aj-rev-botones">
+        <button class="btn btn-success" data-rev="guia"><i class="fas fa-chalkboard-user me-1"></i>Empezar repaso guiado</button>
+        <button class="btn btn-outline-secondary btn-sm" data-rev="ver"><i class="fas fa-forward-step me-1"></i>Ver jugada por jugada</button>
+        <button class="btn btn-outline-secondary btn-sm" data-rev="tarjeta"><i class="fas fa-share-nodes me-1"></i>Compartir (tarjeta)</button>
+        <button class="btn btn-outline-secondary btn-sm" data-rev="nueva"><i class="fas fa-plus me-1"></i>Nueva partida</button>
+      </div></details>`;
+}
+$('#aj-an-resumen').addEventListener('click', e => {
+    const b = e.target.closest('[data-rev]');
+    if (!b || !an || adv || guia) return;
+    const a = b.dataset.rev;
+    if (a === 'guia') empezarGuia();
+    else if (a === 'ver') { b.closest('details').open = false; irAn(1); }
+    else if (a === 'tarjeta') tarjetaPartida();
+    else if (a === 'nueva') { const t = document.querySelector('[data-bs-target="#aj-p-jugar"]'); if (t) (window.bootstrap && bootstrap.Tab ? bootstrap.Tab.getOrCreateInstance(t).show() : t.click()); }
+});
 
 var anDicho = '';
 function pintarAn(moverTablero = true) {
@@ -2183,6 +2294,7 @@ function brilloAn(j) {
     return brillos.get(k);
 }
 function celebrar() {
+    if (!estilo.celebrar) return;
     const t = $('#aj-tablero');
     Sonidos.tocar('logro');
     t.classList.remove('aj-brilla'); void t.offsetWidth; t.classList.add('aj-brilla');
@@ -2213,7 +2325,9 @@ function graficaHtml() {
     const linea = pts.map(([k, w]) => `${X(k)},${Y(w)}`).join(' ');
     const puntos = an.clases.map((c, j) => {
         if (!c || !wDe.has(j + 1)) return '';
-        const b = brilloAn(j), col = b ? '#0891b2' : ['error', 'grave'].includes(c.clase) ? CLASES[c.clase].color : '';
+        const prev = j > 0 ? an.clases[j - 1] : null, e0 = an.evals[j];
+        const tuvo = prev && e0 && ['error', 'grave'].includes(prev.clase) && ganar(e0.cp) >= 65;
+        const b = brilloAn(j), col = b ? '#0891b2' : tuvo && c.clase === 'mejor' ? '#2563eb' : tuvo && ['imprecision', 'error', 'grave'].includes(c.clase) ? '#e11d48' : ['error', 'grave'].includes(c.clase) ? CLASES[c.clase].color : '';
         return col ? `<line x1="${X(j + 1)}" x2="${X(j + 1)}" y1="${Y(wDe.get(j + 1))}" y2="${(+Y(wDe.get(j + 1)) + 0.01).toFixed(2)}" stroke="${col}" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>` : '';
     }).join('');
     const mom = momentosClave();
@@ -2379,6 +2493,7 @@ function ponerMapa(si) {
     $('#aj-mapa-ley').classList.toggle('d-none', !si);
     try { localStorage.setItem('aj-mapa', si ? '1' : '0'); } catch (_) {}
     tablero.pintar();
+    if (opcAbierto()) pintarEstilo();
 }
 $('#aj-mapa').addEventListener('click', () => ponerMapa(!verMapa));
 ponerMapa(verMapa);
@@ -2411,6 +2526,7 @@ function ponerZoom(z) {
     $('#aj-zoom-menos').disabled = z <= ZOOMS[0]; $('#aj-zoom-mas').disabled = z >= ZOOMS[ZOOMS.length - 1];
     try { localStorage.setItem('aj-zoom', String(z)); } catch (_) {}
     tablero.pintar();
+    if (opcAbierto()) pintarEstilo();
 }
 $('#aj-zoom-menos').addEventListener('click', () => ponerZoom(ZOOMS[Math.max(0, ZOOMS.indexOf(zoomTab) - 1)]));
 $('#aj-zoom-mas').addEventListener('click', () => ponerZoom(ZOOMS[Math.min(ZOOMS.length - 1, ZOOMS.indexOf(zoomTab) + 1)]));
@@ -2742,7 +2858,7 @@ function prepararAviso() {
     analisisDe(p, p.ch.fen());
 }
 // --- Entrenador al lado: teoría (libro de maestros), oportunidades (mate o ventaja, sin decir cuál) y evaluación --------
-const AYUDAS = [['libro', 'ayuda_libro', true], ['chances', 'ayuda_chances', true], ['eval', 'ayuda_eval', false]];
+const AYUDAS = [['avisos', 'ayuda_avisos', true], ['libro', 'ayuda_libro', true], ['chances', 'ayuda_chances', true], ['eval', 'ayuda_eval', false]];
 AYUDAS.forEach(([id, k, def]) => {
     const c = $('#aj-jg-' + id);
     c.checked = typeof progreso.juego[k] === 'boolean' ? progreso.juego[k] : def;
@@ -3396,22 +3512,46 @@ function salirTactica() { enTactica = false; if (rush && !rush.fin) finRush(); }
 
 var anPedidoFen = null;
 
-// --- Panel «Estilo del tablero» -------------------------------------------------------------------------------------
+// --- Menú «Opciones»: tablero, ayudas visuales, sonidos y voz (panel lateral con pestañas) -------------------------------
+var opcTab = 'tablero';
+const OPC_TABS = [['tablero', 'fa-chess-board', 'Tablero'], ['ayudas', 'fa-eye', 'Ayudas visuales'], ['sonidos', 'fa-volume-high', 'Sonidos'], ['voz', 'fa-user-tie', 'Voz']];
+function opcAbierto() { return !$('#aj-estilo').classList.contains('d-none'); }
+// Interruptores que viven en otras pestañas (Jugar, Analizar, Táctica): el menú los muestra y los cambia allá.
+const ESPEJOS = {
+    jugar: [['aj-jg-avisos', 'Avisarme si cometo un error grave'], ['aj-jg-libro', 'Decirme si voy por la teoría'], ['aj-jg-chances', 'Avisarme cuando tenga mate o una jugada ganadora'], ['aj-jg-eval', 'Mostrar quién va ganando']],
+    otros: [['aj-an-vivo', 'Analizar: revisar cada jugada apenas la hago'], ['aj-tac-auto', 'Táctica: pasar solo al siguiente al acertar']]};
 function pintarEstilo() {
     const muestra = (c, o) => `<span class="aj-muestra" style="--c:${c};--o:${o}"></span>`;
     const pz = (j, t, c) => j === 'clasicas' ? svgPieza(t, c) : `<img src="${(PIEZAS_URLS[j] || {})[c + t] || ''}" alt="">`;
-    $('#aj-estilo').innerHTML = `<div class="d-flex align-items-center mb-1"><b class="me-auto"><i class="fas fa-palette me-1"></i>Estilo del tablero</b>
-        <button class="btn-close" type="button" data-est="cerrar" aria-label="Cerrar"></button></div>
-      <div class="small fw-semibold mt-1">Casillas</div>
+    const sw = (attr, si, txt, ayuda) => `<label class="aj-opc-sw"><input type="checkbox" class="form-check-input" ${attr} ${si ? 'checked' : ''}><span>${txt}${ayuda ? `<small>${ayuda}</small>` : ''}</span></label>`;
+    const espejo = ([id, txt]) => { const c = document.getElementById(id); return c ? sw(`data-espejo="${id}"`, c.checked, txt) : ''; };
+    const zi = ZOOMS.indexOf(zoomTab);
+    let cuerpo = '';
+    if (opcTab === 'tablero') cuerpo = `<div class="aj-opc-tit">Casillas</div>
       <div class="aj-est-opciones">${Object.entries(COLORES).map(([k, [n, c, o]]) => `<button type="button" class="aj-est-op ${estilo.casillas === k ? 'activo' : ''}" data-casillas="${k}">${muestra(c, o)}<span>${n}</span></button>`).join('')}
         <label class="aj-est-op ${estilo.casillas === 'propio' ? 'activo' : ''}" title="Escoja sus colores"><span class="d-flex gap-1"><input type="color" data-propio="claro" value="${estilo.claro || '#f5f0e1'}"><input type="color" data-propio="oscuro" value="${estilo.oscuro || '#6b8e5a'}"></span><span>Mis colores</span></label></div>
-      <div class="small fw-semibold mt-2">Piezas</div>
+      <div class="aj-opc-tit">Piezas</div>
       <div class="aj-est-opciones">${JUEGOS_PIEZAS.map(([k, n]) => `<button type="button" class="aj-est-op pz ${estilo.piezas === k ? 'activo' : ''}" data-piezas="${k}"><span class="aj-est-pz">${pz(k, 'k', 'w')}${pz(k, 'n', 'b')}</span><span>${n}</span></button>`).join('')}</div>
-      <div class="d-flex flex-wrap gap-3 mt-2 small">
-        <label><input type="checkbox" class="form-check-input me-1" data-est="coords" ${estilo.coords ? 'checked' : ''}>Mostrar letras y números</label>
-        <label><input type="checkbox" class="form-check-input me-1" data-est="destinos" ${estilo.destinos ? 'checked' : ''}>Marcar a dónde puede ir la pieza</label>
-      </div>
-      <div class="small fw-semibold mt-2"><i class="fas fa-volume-high me-1"></i>Sonidos</div>
+      <div class="aj-opc-tit">Tamaño del tablero</div>
+      <div class="d-flex align-items-center gap-2"><button type="button" class="btn btn-sm btn-outline-secondary" data-opc-zoom="-1" ${zi <= 0 ? 'disabled' : ''} aria-label="Achicar"><i class="fas fa-magnifying-glass-minus"></i></button>
+        <b style="min-width:3.2em;text-align:center">${Math.round(zoomTab * 100)}%</b>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-opc-zoom="1" ${zi >= ZOOMS.length - 1 ? 'disabled' : ''} aria-label="Agrandar"><i class="fas fa-magnifying-glass-plus"></i></button>
+        <button type="button" class="btn btn-sm btn-link" data-opc-zoom="0">Normal</button></div>
+      <div class="aj-opc-tit">En el tablero</div>
+      ${sw('data-est="coords"', estilo.coords, 'Mostrar letras y números')}
+      ${sw('data-est="ultima"', estilo.ultima, 'Resaltar la última jugada')}
+      <div class="aj-creditos">Piezas Staunton (Mérida): Armando Hernández Marroquín, licencia GPL. Chessnut: Alexis Luengas, licencia Apache 2.0. Ambas vía Lichess.</div>`;
+    else if (opcTab === 'ayudas') cuerpo = `<div class="aj-opc-tit">Sobre el tablero</div>
+      ${sw('data-est="destinos"', estilo.destinos, 'Marcar a dónde puede ir la pieza', 'Puntos en las casillas a las que puede ir la pieza que toca.')}
+      ${sw('data-opc-mapa', verMapa, 'Mapa de la posición', 'Quién controla cada casilla, piezas sin defensa y puestos fuertes.')}
+      ${sw('data-est="celebrar"', estilo.celebrar, 'Celebrar las jugadas brillantes', 'El tablero brilla y suena cuando hace una jugada brillante.')}
+      ${sw('data-opc-pos', posAbierto, 'Mostrar abierto el balance de la posición', 'Material, centro, movilidad, rey y peones, en Analizar.')}
+      <div class="aj-opc-tit">Mientras juega con la computadora</div>
+      ${ESPEJOS.jugar.map(espejo).join('')}
+      <div class="aj-opc-tit">Analizar y táctica</div>
+      ${ESPEJOS.otros.map(espejo).join('')}`;
+    else if (opcTab === 'sonidos') cuerpo = `${sw('data-est="silencio"', estilo.silencio, 'Silenciar todo', 'Apaga todos los sonidos de una vez.')}
+      <div class="aj-opc-tit">Cuándo sonar</div>
       <div class="d-flex flex-wrap gap-3 small aj-est-sonidos">
         <label><input type="checkbox" class="form-check-input me-1" data-est="sonido" ${estilo.sonido ? 'checked' : ''}>Al mover y capturar</label>
         <label><input type="checkbox" class="form-check-input me-1" data-est="sonido_jaque" ${estilo.sonido_jaque ? 'checked' : ''}>Jaque y jaque mate</label>
@@ -3421,9 +3561,8 @@ function pintarEstilo() {
         <span>Tipo:</span>${[['madera', 'Madera'], ['suave', 'Suave'], ['electronico', 'Electrónico']].map(([k, n]) => `<button type="button" class="aj-est-op py-1 ${estilo.sonido_juego === k ? 'activo' : ''}" data-sonido-juego="${k}">${n}</button>`).join('')}
         <label class="d-flex align-items-center gap-1 ms-2">Volumen <input type="range" min="0" max="100" step="5" value="${estilo.volumen}" data-est-volumen style="width:110px"></label>
       </div>
-      <div class="d-flex flex-wrap gap-1 mt-1">${[['mover', 'Mover'], ['captura', 'Captura'], ['jaque', 'Jaque'], ['mate', 'Mate'], ['bien', 'Bien'], ['imprecision', 'Imprecisión'], ['error', 'Error'], ['logro', 'Resuelto']].map(([k, n]) => `<button type="button" class="btn btn-sm btn-outline-secondary py-0" data-probar="${k}"><i class="fas fa-play me-1"></i>${n}</button>`).join('')}</div>
-      <div class="small fw-semibold mt-3"><i class="fas fa-user-tie me-1"></i>Entrenador con voz</div>
-      ${Voz.disponible() ? `<label class="small"><input type="checkbox" class="form-check-input me-1" data-est="voz" ${estilo.voz ? 'checked' : ''}>Que el entrenador lea en voz alta las explicaciones y los avisos</label>
+      <div class="d-flex flex-wrap gap-1 mt-1">${[['mover', 'Mover'], ['captura', 'Captura'], ['jaque', 'Jaque'], ['mate', 'Mate'], ['bien', 'Bien'], ['imprecision', 'Imprecisión'], ['error', 'Error'], ['logro', 'Resuelto']].map(([k, n]) => `<button type="button" class="btn btn-sm btn-outline-secondary py-0" data-probar="${k}"><i class="fas fa-play me-1"></i>${n}</button>`).join('')}</div>`;
+    else cuerpo = `${Voz.disponible() ? `<label class="small"><input type="checkbox" class="form-check-input me-1" data-est="voz" ${estilo.voz ? 'checked' : ''}>Que el entrenador lea en voz alta las explicaciones y los avisos</label>
       <div class="aj-est-opciones mt-1">${Object.entries(ENTRENADORES).map(([k, e]) => `<button type="button" class="aj-est-op aj-entrenador ${estilo.entrenador === k ? 'activo' : ''}" data-entrenador="${k}"><b>${e.nombre}</b><span>${e.desc}</span></button>`).join('')}</div>
       <div class="d-flex flex-wrap align-items-center gap-2 mt-1 small">
         <label class="d-flex align-items-center gap-1">Voz <select class="form-select form-select-sm py-0" data-voz-nombre style="max-width:260px"><option value="">Automática (la mejor en español)</option>${vocesEspanol().map(v => `<option value="${esc(v.name)}" ${estilo.voz_nombre === v.name ? 'selected' : ''}>${esc(v.name)} · ${esc(v.lang)}</option>`).join('')}</select></label>
@@ -3432,8 +3571,11 @@ function pintarEstilo() {
         <button type="button" class="btn btn-sm btn-outline-primary py-0" data-voz-probar><i class="fas fa-play me-1"></i>Escuchar</button>
       </div>
       <div class="text-muted" style="font-size:.75rem">Usa las voces instaladas en este equipo o celular. ${vocesEspanol().length ? `Hay ${vocesEspanol().length} voces en español.` : 'Si la lista sale vacía, espere un momento o instale voces en español en la configuración del equipo.'} En Microsoft Edge salen voces «naturales» muy buenas.</div>`
-        : '<div class="small text-muted">Este navegador no puede leer en voz alta.</div>'}
-      <div class="aj-creditos">Piezas Staunton (Mérida): Armando Hernández Marroquín, licencia GPL. Chessnut: Alexis Luengas, licencia Apache 2.0. Ambas vía Lichess.</div>`;
+        : '<div class="small text-muted">Este navegador no puede leer en voz alta.</div>'}`;
+    $('#aj-estilo').innerHTML = `<div class="aj-opc-cab"><b class="me-auto"><i class="fas fa-sliders me-1"></i>Opciones</b>
+        <button class="btn-close" type="button" data-est="cerrar" aria-label="Cerrar"></button></div>
+      <div class="aj-opc-tabs" role="tablist">${OPC_TABS.map(([k, i, n]) => `<button type="button" role="tab" aria-selected="${opcTab === k}" class="${opcTab === k ? 'activo' : ''}" data-opc-tab="${k}"><i class="fas ${i}"></i><span>${n}</span></button>`).join('')}</div>
+      <div class="aj-opc-cuerpo">${cuerpo}</div>`;
 }
 function guardarEstilo() {
     progreso.juego = progreso.juego || {};
@@ -3453,11 +3595,8 @@ function medirCabecera() {
 }
 medirCabecera(); addEventListener('resize', medirCabecera); setTimeout(medirCabecera, 800);
 // Acceso a «Tablero y piezas» también desde las pestañas (siempre visible arriba).
-document.querySelector('.aj-pestanas').insertAdjacentHTML('beforeend', '<li class="nav-item"><button class="nav-link aj-pestana-estilo" type="button" id="aj-estilo-pestana" title="Colores del tablero y estilo de las piezas"><i class="fas fa-palette me-1"></i>Estilo</button></li>');
-$('#aj-estilo-pestana').addEventListener('click', () => {
-    if ($('#aj-estilo').classList.contains('d-none')) $('#aj-estilo-btn').click();
-    $('#aj-estilo').scrollIntoView({behavior: 'smooth', block: 'center'});
-});
+document.querySelector('.aj-pestanas').insertAdjacentHTML('beforeend', '<li class="nav-item"><button class="nav-link aj-pestana-estilo" type="button" id="aj-estilo-pestana" title="Opciones: tablero y piezas, ayudas visuales, sonidos y voz"><i class="fas fa-sliders me-1"></i>Opciones</button></li>');
+$('#aj-estilo-pestana').addEventListener('click', () => abrirOpciones(true));
 // Al lado de «Estilo»: subir de una vez un entrenamiento completo (.zip con capítulos) o ejercicios (.pgn / .txt).
 document.querySelector('.aj-pestanas').insertAdjacentHTML('beforeend', '<li class="nav-item"><button class="nav-link aj-pestana-subir" type="button" id="aj-subir-pestana" title="Suba un plan de entrenamiento (.zip) o un archivo de ejercicios (.pgn, .txt); queda solo para usted"><i class="fas fa-cloud-arrow-up me-1"></i>Subir entrenamiento o ejercicios</button></li>');
 $('#aj-subir-pestana').addEventListener('click', () => {
@@ -3466,12 +3605,27 @@ $('#aj-subir-pestana').addEventListener('click', () => {
     $('#aj-imp-archivo').click();
     setTimeout(() => $('#aj-imp-estado').scrollIntoView({behavior: 'smooth', block: 'center'}), 200);
 });
-$('#aj-estilo-btn').addEventListener('click', () => {
-    const p = $('#aj-estilo'), abrir = p.classList.contains('d-none');
-    if (abrir) pintarEstilo();
-    p.classList.toggle('d-none', !abrir);
+function abrirOpciones(abrir, tab) {
+    if (tab) opcTab = tab;
+    if (abrir) {
+        // Encima de todo: en la página va al final del <body> (la barra del sitio no lo tapa); en pantalla completa, dentro de ella.
+        const casa = document.fullscreenElement || document.webkitFullscreenElement || (raiz.classList.contains('completa') ? raiz : document.body);
+        if ($('#aj-estilo').parentNode !== casa) casa.append($('#aj-opc-fondo'), $('#aj-estilo'));
+        pintarEstilo();
+    }
+    $('#aj-estilo').classList.toggle('d-none', !abrir);
+    $('#aj-opc-fondo').classList.toggle('d-none', !abrir);
     $('#aj-estilo-btn').setAttribute('aria-expanded', String(abrir));
-    if (abrir) p.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+    if (abrir) { const b = $('#aj-estilo .aj-opc-tabs .activo'); if (b) b.focus(); }
+}
+$('#aj-estilo-btn').addEventListener('click', () => abrirOpciones(!opcAbierto()));
+$('#aj-opc-fondo').addEventListener('click', () => abrirOpciones(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && opcAbierto()) { e.stopPropagation(); abrirOpciones(false); } }, true);
+// «Revisar cada jugada» (Analizar) y «Seguir solo al acertar» (Táctica) se recuerdan en este equipo.
+['aj-an-vivo', 'aj-tac-auto'].forEach(id => {
+    const c = $('#' + id);
+    try { const v = localStorage.getItem(id); if (v !== null) c.checked = v === '1'; } catch (_) {}
+    c.addEventListener('change', () => { try { localStorage.setItem(id, c.checked ? '1' : '0'); } catch (_) {} });
 });
 // Botón rápido para silenciar todo (al lado de «Tablero y piezas»).
 $('#aj-estilo-btn').insertAdjacentHTML('afterend', '<button class="btn btn-sm btn-outline-secondary" id="aj-sonido-btn" type="button"></button>');
@@ -3498,9 +3652,13 @@ function saludoEntrenador(forzar) {
 }
 pintarBotonVoz();
 $('#aj-voz-btn').addEventListener('click', () => { estilo.voz = !estilo.voz; guardarEstilo(); if (estilo.voz) saludoEntrenador(); else Voz.callar(); });
-if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', () => { if (!$('#aj-estilo').classList.contains('d-none')) pintarEstilo(); });
+if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', () => { if (opcAbierto() && opcTab === 'voz') pintarEstilo(); });
 $('#aj-sonido-btn').addEventListener('click', () => { estilo.silencio = !estilo.silencio; guardarEstilo(); if (!estilo.silencio) Sonidos.tocar('mover'); });
 $('#aj-estilo').addEventListener('click', e => {
+    const tb = e.target.closest('[data-opc-tab]');
+    if (tb) { opcTab = tb.dataset.opcTab; pintarEstilo(); const n = $(`#aj-estilo [data-opc-tab="${opcTab}"]`); if (n) n.focus(); return; }
+    const zb = e.target.closest('[data-opc-zoom]');
+    if (zb) { const d = +zb.dataset.opcZoom, i = ZOOMS.indexOf(zoomTab); return ponerZoom(d === 0 ? 1 : ZOOMS[Math.max(0, Math.min(ZOOMS.length - 1, i + d))]); }
     const pr = e.target.closest('[data-probar]');
     if (pr) return Sonidos.tocar(pr.dataset.probar, {forzar: true});
     const en = e.target.closest('[data-entrenador]');
@@ -3510,7 +3668,7 @@ $('#aj-estilo').addEventListener('click', e => {
     if (sj) { estilo.sonido_juego = sj.dataset.sonidoJuego; guardarEstilo(); return Sonidos.tocar('captura', {forzar: true}); }
     const b = e.target.closest('[data-casillas],[data-piezas],[data-est="cerrar"]');
     if (!b) return;
-    if (b.dataset.est === 'cerrar') { $('#aj-estilo').classList.add('d-none'); $('#aj-estilo-btn').setAttribute('aria-expanded', 'false'); return; }
+    if (b.dataset.est === 'cerrar') return abrirOpciones(false);
     if (b.dataset.casillas) estilo.casillas = b.dataset.casillas;
     if (b.dataset.piezas) estilo.piezas = b.dataset.piezas;
     guardarEstilo();
@@ -3523,6 +3681,15 @@ $('#aj-estilo').addEventListener('input', e => {
     aplicarColores();
 });
 $('#aj-estilo').addEventListener('change', e => {
+    const es = e.target.closest('[data-espejo]');
+    if (es) { const c = document.getElementById(es.dataset.espejo); if (c) { c.checked = es.checked; c.dispatchEvent(new Event('change', {bubbles: true})); } return; }
+    if (e.target.matches('[data-opc-mapa]')) return ponerMapa(e.target.checked);
+    if (e.target.matches('[data-opc-pos]')) {
+        posAbierto = e.target.checked;
+        try { localStorage.setItem('aj-pos', posAbierto ? '1' : '0'); } catch (_) {}
+        document.querySelectorAll('details.aj-pos').forEach(d => { d.open = posAbierto; });
+        return;
+    }
     if (e.target.closest('[data-propio]')) return guardarEstilo();
     if (e.target.matches('[data-voz-nombre]')) { estilo.voz_nombre = e.target.value; guardarEstilo(); return saludoEntrenador(true); }
     if (e.target.matches('[data-voz-vel]')) { estilo.voz_vel = +e.target.value; guardarEstilo(); return saludoEntrenador(true); }

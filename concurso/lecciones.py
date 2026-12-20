@@ -1,0 +1,96 @@
+"""Lecciones de cada tema para la página de unidad (como Khan Academy): Guía → Video → Presentación → Texto oficial → Reto.
+
+Cada tema del banco puede llevar presentaciones de normas («n:<slug>») o de documentos del MEN («m:<slug>»).
+Lo que no queda en ningún tema de la unidad aparece al final como «Más lecciones de la unidad».
+"""
+from django.urls import reverse
+
+from . import normas as N
+from . import referentes as R
+
+# Tema (como está en el banco de preguntas) -> lecciones. Si el tema no está aquí, no lleva presentaciones propias.
+TEMA_LECCIONES = {
+    # Conocimientos normativos
+    'Constitución y Ley 115': ['n:constitucion-1991', 'n:ley-115-1994'],
+    'Convivencia escolar (Ley 1620)': ['n:ley-1620-2013', 'n:decreto-1965-2013'],
+    'Derecho de petición': ['n:ley-1755-2015'],
+    'Estatutos docentes': ['n:decreto-1278-2002', 'n:decreto-2277-1979'],
+    'Evaluación y promoción (Decreto 1290)': ['n:decreto-1290-2009'],
+    'Fondos de servicios y gratuidad': ['n:decreto-4791-2008', 'n:decreto-4807-2011'],
+    'Inclusión (Decreto 1421)': ['n:decreto-1421-2017', 'n:ley-1618-2013', 'n:ley-2216-2022'],
+    'Infancia y adolescencia (Ley 1098)': ['n:ley-1098-2006'],
+    'Jornada y asignación académica': ['n:decreto-1850-2002'],
+    'Ley 715 y Decreto 1075': ['n:ley-715-2001'],
+    'PEI y gobierno escolar': ['n:decreto-1860-1994'],
+    'Participación de las familias': ['n:decreto-1286-2005', 'n:ley-2025-2020'],
+    'Referentes de calidad del MEN': ['m:estandares-basicos', 'm:dba-matematicas', 'm:lineamientos-matematicas'],
+    'Régimen disciplinario': ['n:ley-1952-2019'],
+    'Servicio social y proyectos obligatorios': ['n:ley-115-1994'],
+    # Conocimientos disciplinares (matemáticas)
+    'Procesos generales': ['m:estandares-matematicas', 'm:lineamientos-matematicas'],
+    'Didáctica de las matemáticas': ['m:lineamientos-matematicas'],
+    'Didáctica del pensamiento numérico': ['m:estandares-matematicas'],
+    'Didáctica del pensamiento espacial': ['m:estandares-matematicas'],
+    'Didáctica del pensamiento métrico': ['m:estandares-matematicas'],
+    'Didáctica del pensamiento aleatorio': ['m:estandares-matematicas'],
+    'Didáctica del pensamiento variacional': ['m:estandares-matematicas'],
+    # Pedagogía
+    'Evaluación': ['n:decreto-1290-2009'],
+    'Inclusión': ['n:decreto-1421-2017'],
+    'Planeación': ['m:dba-matematicas', 'm:estandares-basicos'],
+    'Convivencia en el aula': ['m:competencias-ciudadanas', 'n:ley-1620-2013'],
+    'Familias': ['n:ley-2025-2020'],
+    'Resultados': ['m:guia-34'],
+    # Gestión
+    'Mejoramiento institucional': ['m:guia-34'],
+    'Gestión académica': ['m:guia-34', 'n:decreto-1290-2009'],
+    'Gestión comunitaria': ['m:guia-34', 'n:ley-2025-2020'],
+    'Liderazgo pedagógico': ['m:guia-34'],
+    'Gobierno escolar': ['n:decreto-1860-1994', 'n:ley-115-1994'],
+    'PEI y currículo': ['n:ley-115-1994', 'n:decreto-1860-1994'],
+    'Talento humano': ['n:decreto-1278-2002'],
+    # Convivencia
+    'Acoso escolar': ['n:ley-1620-2013'],
+    'Ruta de atención (Ley 1620)': ['n:ley-1620-2013', 'n:decreto-1965-2013'],
+    'Manual de convivencia': ['n:decreto-1965-2013'],
+    'Prevención': ['n:decreto-1965-2013'],
+    'Enfoque restaurativo': ['m:competencias-ciudadanas'],
+    # Juicio situacional
+    'Convivencia y protección de derechos': ['n:ley-1098-2006', 'n:ley-1620-2013'],
+    'Evaluación y reclamos': ['n:decreto-1290-2009'],
+    'Inclusión en situaciones reales': ['n:decreto-1421-2017'],
+    'Peticiones y respuestas': ['n:ley-1755-2015'],
+    'Recursos y gratuidad': ['n:decreto-4791-2008'],
+    'Diálogo con las familias': ['n:ley-2025-2020'],
+}
+
+
+def existe(clave):
+    tipo, _, slug = clave.partition(':')
+    if tipo == 'n':
+        return N.existe(slug)
+    return tipo == 'm' and R.existe(slug)
+
+
+def ficha(clave):
+    """Lo que necesita la página: título, nombre, enlace a la presentación (p) y al texto oficial o PDF (x)."""
+    tipo, _, slug = clave.partition(':')
+    if tipo == 'n':
+        t, n, _g, _c = N.NORMAS[slug]
+        return {'t': t, 'n': n, 'p': reverse('concurso:norma_presentacion', args=[slug]) if slug in N.PRESENTACIONES else '',
+                'x': reverse('concurso:norma', args=[slug]), 'pdf': False, 's': slug}
+    r = R.REFERENTES[slug]
+    return {'t': r['titulo'], 'n': r['nombre'], 'p': reverse('concurso:referente_presentacion', args=[slug]),
+            'x': r['pdf'], 'pdf': True, 's': slug}
+
+
+def para_inicio():
+    """{'tema': {tema: [claves]}, 'unidad': {componente: [claves]}, 'fichas': {clave: ficha}} para concurso.js."""
+    tema = {t: [c for c in cs if existe(c)] for t, cs in TEMA_LECCIONES.items()}
+    unidad = {}
+    for c, slugs in N.por_componente().items():
+        unidad.setdefault(c, []).extend(f'n:{s}' for s in slugs)
+    for c, slugs in R.por_componente().items():
+        unidad.setdefault(c, []).extend(f'm:{s}' for s in slugs)
+    claves = {c for cs in tema.values() for c in cs} | {c for cs in unidad.values() for c in cs}
+    return {'tema': tema, 'unidad': unidad, 'fichas': {c: ficha(c) for c in sorted(claves)}}

@@ -1,0 +1,38 @@
+{% extends base %}
+{% block page_title %}{% endblock %}
+{% block content %}
+<div class="container-fluid px-0" style="max-width:1100px">
+  <div class="d-flex align-items-center flex-wrap gap-2 mb-3">
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'concurso:inicio' %}"><i class="fas fa-arrow-left me-1"></i>Concurso docente</a>
+    <h1 class="h4 fw-bold mb-0 me-auto">Banco de preguntas del concurso</h1>
+    <a class="btn btn-sm btn-primary" href="{% url 'concurso:nueva' %}"><i class="fas fa-plus me-1"></i>Nueva pregunta</a>
+  </div>
+  {% for m in messages %}<div class="alert alert-{% if m.tags == 'error' %}danger{% else %}{{ m.tags }}{% endif %} py-2 small">{{ m }}</div>{% endfor %}
+  <div class="card mb-3"><div class="card-body py-2">
+    <div class="d-flex flex-wrap gap-2 align-items-center">
+      <form method="post" action="{% url 'concurso:importar' %}" enctype="multipart/form-data" class="d-flex flex-wrap gap-2 align-items-center">{% csrf_token %}
+        <span class="small fw-semibold"><i class="fas fa-file-excel text-success me-1"></i>Subir varias desde Excel:</span>
+        <input type="file" name="archivo" accept=".xlsx" class="form-control form-control-sm" style="max-width:260px" required>
+        <button class="btn btn-sm btn-success">Subir</button>
+      </form>
+      <a class="btn btn-sm btn-outline-success" href="{% url 'concurso:plantilla' %}"><i class="fas fa-download me-1"></i>Plantilla</a>
+      <form method="post" action="{% url 'concurso:cargar_base' %}" class="ms-auto">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary" title="Agrega las preguntas que trae la plataforma y que falten">Agregar preguntas base</button></form>
+    </div>
+  </div></div>
+  <form class="d-flex flex-wrap gap-2 mb-2" method="get">
+    <select name="ruta" class="form-select form-select-sm w-auto"><option value="">Todas las rutas</option>{% for k, r in rutas.items %}<option value="{{ k }}" {% if k == f_ruta %}selected{% endif %}>{{ r.nombre }}</option>{% endfor %}</select>
+    <select name="componente" class="form-select form-select-sm w-auto"><option value="">Todos los componentes</option>{% for k, n in componentes.items %}<option value="{{ k }}" {% if k == f_comp %}selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+    <input name="q" value="{{ f_q }}" class="form-control form-control-sm w-auto" placeholder="Buscar en el enunciado">
+    <button class="btn btn-sm btn-outline-primary">Filtrar</button>
+    <span class="small text-muted align-self-center ms-auto">{{ total }} pregunta{{ total|pluralize }}</span>
+  </form>
+  <div class="table-responsive"><table class="table table-sm table-hover align-middle small">
+    <thead><tr><th>Enunciado</th><th>Componente</th><th>Tema</th><th>Rutas</th><th></th></tr></thead>
+    <tbody>{% for p in preguntas %}<tr class="{% if not p.activa %}text-muted{% endif %}">
+      <td>{{ p.enunciado|truncatechars:110 }}{% if not p.activa %} <span class="badge text-bg-secondary">inactiva</span>{% endif %}</td>
+      <td>{{ p.get_componente_display }}</td><td>{{ p.tema }}</td><td>{{ p.rutas }}</td>
+      <td class="text-end"><a class="btn btn-sm btn-outline-secondary py-0" href="{% url 'concurso:editar' p.pk %}">Editar</a></td></tr>
+    {% empty %}<tr><td colspan="5" class="text-muted">No hay preguntas con ese filtro.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>
+{% endblock %}

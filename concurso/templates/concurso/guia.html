@@ -1,0 +1,47 @@
+{% extends base %}
+{% load static %}
+{% block page_title %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'concurso/concurso.css' %}">
+<div class="cd">
+  {% include 'concurso/includes/_cabeza.html' %}
+  <article class="cd-lectura">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      {% if unidad_url and g.tema %}<a class="btn btn-sm btn-outline-secondary" href="{{ unidad_url }}" title="Volver a la unidad"><i class="fas fa-arrow-left me-1"></i>Unidad: {{ unidad_nombre }}</a>
+      {% else %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'concurso:guias' %}?ruta={{ ruta }}"><i class="fas fa-arrow-left me-1"></i>Guías</a>{% endif %}
+      <span class="cd-etq mb-0">{{ seccion }}{% if g.tema %} · {{ g.tema }}{% endif %}</span>
+      {% if es_admin %}<a class="btn btn-sm btn-outline-primary ms-auto" href="{% url 'concurso:guia_editar' g.pk %}"><i class="fas fa-pen me-1"></i>Editar</a>{% endif %}
+    </div>
+    <h2 class="h3 fw-bold">{{ g.titulo }}</h2>
+    {% if g.resumen %}<p class="lead fs-6 text-muted">{{ g.resumen }}</p>{% endif %}
+    {% if g.tema %}<nav class="cd-trio" aria-label="Partes del tema">
+      <a href="#cd-leer" class="activa"><i class="fas fa-book-open"></i><span>Guía</span></a>
+      {% if video_cfg %}<a href="#cd-ver"><i class="fas fa-circle-play"></i><span>Video{% if video_cfg.preguntas %} · {{ video_cfg.preguntas|length }} pausas{% endif %}</span></a>
+      {% else %}<span class="apagado" title="Este tema todavía no tiene video"><i class="fas fa-circle-play"></i><span>Video (pronto)</span></span>{% endif %}
+      {% if n_preg %}<a href="{% url 'concurso:inicio' %}?reto={{ g.seccion }}&tema={{ g.tema|urlencode }}&ruta={{ ruta }}"><i class="fas fa-bullseye"></i><span>Reto</span></a>{% endif %}
+    </nav>{% endif %}
+    {% if normas_guia %}<div class="cd-normas-guia-caja mb-3"><div class="cd-lecciones-tit"><i class="fas fa-scale-balanced me-1"></i>Normas de esta guía</div><div class="cd-normas-guia">{% for n in normas_guia %}<a class="cd-mini" href="{% if n.tiene_presentacion %}{% url 'concurso:norma_presentacion' n.slug %}{% else %}{% url 'concurso:norma' n.slug %}{% endif %}" title="{{ n.nombre }}"><i class="fas {% if n.tiene_presentacion %}fa-person-chalkboard{% else %}fa-scroll{% endif %}"></i><span>{{ n.titulo }}</span></a>{% endfor %}</div></div>{% endif %}
+  {% if mismo_tema %}<details class="cd-mismo-tema"><summary><i class="fas fa-layer-group me-1"></i>Otras guías de este tema ({{ mismo_tema|length }})</summary>
+      <ul>{% for x in mismo_tema %}<li><a href="{% url 'concurso:guia' x.pk %}?ruta={{ ruta }}">{{ x.titulo }}</a>{% if x.resumen %} <small class="text-muted">· {{ x.resumen }}</small>{% endif %}</li>{% endfor %}</ul>
+    </details>{% endif %}
+    {% if video_cfg %}<section id="cd-ver" class="cd-video-caja">
+      <div class="cd-video-marco"><div id="cd-video"></div><div id="cd-video-capa" class="cd-video-capa" hidden></div></div>
+      <div id="cd-video-marcas" class="cd-video-marcas"></div>
+      <div id="cd-video-fin" class="cd-fb bien mt-2" hidden><b><i class="fas fa-circle-check me-1"></i>Terminó el video.</b> <span data-res></span>
+        {% if n_preg %}<a class="ms-1 fw-semibold" href="{% url 'concurso:inicio' %}?reto={{ g.seccion }}&tema={{ g.tema|urlencode }}&ruta={{ ruta }}">Haga el reto del tema</a>{% endif %}</div>
+    </section>{{ video_cfg|json_script:"cd-video-config" }}{% endif %}
+    <div id="cd-leer"></div>
+    <div class="cd-texto">{{ html }}</div>
+    {% if n_preg %}<div class="cd-practicar-tema">
+      <span><i class="fas fa-bullseye me-1"></i>Reto: {{ n_preg|stringformat:"d" }} pregunta{{ n_preg|pluralize }} de «{{ g.tema }}» (se toman hasta 5). Súbalo a <b>Dominado</b>.</span>
+      <a class="btn btn-primary btn-sm" href="{% url 'concurso:inicio' %}?reto={{ g.seccion }}&tema={{ g.tema|urlencode }}&ruta={{ ruta }}"><i class="fas fa-bullseye me-1"></i>Hacer el reto del tema</a>
+    </div>{% endif %}
+    <div class="cd-pasos">
+      {% if anterior %}<a href="{% url 'concurso:guia' anterior.pk %}?ruta={{ ruta }}"><i class="fas fa-chevron-left me-1"></i>{{ anterior.titulo }}</a>{% else %}<span></span>{% endif %}
+      {% if siguiente %}<a href="{% url 'concurso:guia' siguiente.pk %}?ruta={{ ruta }}" class="text-end">{{ siguiente.titulo }}<i class="fas fa-chevron-right ms-1"></i></a>{% endif %}
+    </div>
+  </article>
+</div>
+<script src="{% static 'concurso/tiempo.js' %}" data-url="{% url 'concurso:tiempo' %}" data-csrf="{{ csrf_token }}" data-marca='{"guia": {{ g.pk }}}' data-marca-seg="45"></script>
+{% if video_cfg %}<script src="{% static 'concurso/video.js' %}"></script>{% endif %}
+{% endblock %}

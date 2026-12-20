@@ -1,0 +1,37 @@
+{% extends base %}
+{% block page_title %}{% endblock %}
+{% block content %}
+<div class="container-fluid px-0" style="max-width:900px">
+  <div class="d-flex align-items-center gap-2 mb-3">
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'concurso:documentos' %}"><i class="fas fa-arrow-left me-1"></i>Documentos</a>
+    <h1 class="h4 fw-bold mb-0">{% if d.pk %}Editar documento{% else %}Agregar documento{% endif %}</h1>
+  </div>
+  {% if error %}<div class="alert alert-danger py-2 small">{{ error }}</div>{% endif %}
+  <form method="post" enctype="multipart/form-data" class="card"><div class="card-body">{% csrf_token %}
+    <label class="form-label small fw-semibold">Título</label>
+    <input name="titulo" value="{{ d.titulo }}" maxlength="200" class="form-control mb-2" required>
+    <div class="row g-2 mb-2">
+      <div class="col-md-5"><label class="form-label small fw-semibold">Categoría</label>
+        <select name="categoria" class="form-select form-select-sm">{% for k, n in categorias.items %}<option value="{{ k }}" {% if k == d.categoria %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></div>
+      <div class="col-md-3"><label class="form-label small fw-semibold">Fecha del documento</label><input type="date" name="fecha" value="{{ d.fecha|date:'Y-m-d' }}" class="form-control form-control-sm"></div>
+      <div class="col-md-1"><label class="form-label small fw-semibold">Orden</label><input type="number" name="orden" value="{{ d.orden }}" min="0" max="999" class="form-control form-control-sm"></div>
+      <div class="col-md-3"><label class="form-label small fw-semibold">Rutas <span class="text-muted fw-normal">(ninguna = todas)</span></label><div>
+        {% for k, r in rutas.items %}<label class="form-check small"><input class="form-check-input" type="checkbox" name="rutas" value="{{ k }}" {% if k in mis_rutas %}checked{% endif %}> {{ r.nombre }}</label>{% endfor %}</div></div>
+    </div>
+    <label class="form-label small fw-semibold">Archivo <span class="text-muted fw-normal">(PDF, Word, Excel o PowerPoint; máximo 20 MB)</span></label>
+    {% if d.archivo %}<div class="small mb-1"><i class="fas fa-paperclip me-1"></i>{{ d.nombre_archivo }} — suba otro para reemplazarlo{% if d.enlace %} · <label class="form-check-inline"><input type="checkbox" name="quitar_archivo" value="1"> quitar archivo</label>{% endif %}</div>{% endif %}
+    <input type="file" name="archivo" accept=".pdf,.docx,.xlsx,.pptx" class="form-control form-control-sm mb-2">
+    <label class="form-label small fw-semibold">Enlace a la fuente oficial</label>
+    <input type="url" name="enlace" value="{{ d.enlace }}" maxlength="200" placeholder="https://www.cnsc.gov.co/..." class="form-control form-control-sm mb-2">
+    <label class="form-label small fw-semibold">Explicación <span class="text-muted fw-normal">(qué es, para qué sirve, qué mirar)</span></label>
+    <textarea name="explicacion" rows="12" class="form-control small">{{ d.explicacion }}</textarea>
+    <p class="small text-muted mt-1 mb-2">Formato: <code>## Subtítulo</code>, <code>- lista</code>, <code>&gt; recuadro destacado</code>, <code>**negrita**</code>.</p>
+    <label class="form-check small"><input class="form-check-input" type="checkbox" name="activo" value="1" {% if d.activo or not d.pk %}checked{% endif %}> Visible para los docentes</label>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <button class="btn btn-primary" name="accion" value="guardar">Guardar</button>
+      {% if d.pk %}<button class="btn btn-outline-danger ms-auto" name="accion" value="borrar" formnovalidate onclick="return confirm('¿Borrar este documento?')">Borrar</button>{% endif %}
+    </div>
+    <p class="small text-muted mt-2 mb-0">Suba solo documentos públicos de la convocatoria o normas. No suba pruebas, cuadernillos ni preguntas reservadas.</p>
+  </div></form>
+</div>
+{% endblock %}

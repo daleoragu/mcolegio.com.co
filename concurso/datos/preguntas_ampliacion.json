@@ -1,0 +1,3226 @@
+[
+ {
+  "clave": "am-ge-001",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "PEI y gobierno escolar",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1860 de 1994 (art. 23), frente al manual de convivencia y al reglamento de la institución, al Consejo Directivo le corresponde:",
+  "opciones": [
+   "Recomendar el manual de convivencia y el reglamento de la institución.",
+   "Adoptar el manual de convivencia y el reglamento de la institución.",
+   "Proponer el manual de convivencia y el reglamento de la institución.",
+   "Divulgar el manual de convivencia y el reglamento de la institución."
+  ],
+  "correcta": 1,
+  "explicacion": "El Consejo Directivo es la instancia directiva del gobierno escolar; por eso su verbo frente al manual y al reglamento es adoptar.\n\nFuente: Decreto 1860 de 1994, art. 23, lit. c; Ley 115 de 1994, art. 144, lit. c",
+  "dificultad": 4,
+  "por_que": [
+   "Recomendar es propio de instancias que asesoran a quien decide (por ejemplo, el consejo académico recomienda la promoción anticipada, Decreto 1290, art. 7). El Consejo Directivo adopta.",
+   "Es el verbo literal del art. 23, lit. c: «Adoptar el manual de convivencia y el reglamento de la institución». Adoptar es darle validez como norma institucional.",
+   "Proponer es sugerir o iniciar. Las propuestas de mejora del manual las presenta, por ejemplo, el consejo de padres (Decreto 1286 de 2005, art. 7, lit. g). El Consejo Directivo no propone: decide.",
+   "Divulgar es dar a conocer. Es una tarea posterior a la adopción y no es la función que fija el lit. c."
+  ],
+  "pistas": [
+   "Piense en qué instancia del gobierno escolar tiene la última palabra sobre las normas internas.",
+   "El verbo correcto significa «darle validez institucional», no sugerir ni difundir."
+  ]
+ },
+ {
+  "clave": "am-ge-002",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "PEI y gobierno escolar",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1860 de 1994 (art. 24), frente al plan de estudios, al Consejo Académico le corresponde:",
+  "opciones": [
+   "Evaluar el plan de estudios y sancionar su incumplimiento.",
+   "Aprobar el plan de estudios y someterlo a la consideración de la secretaría de educación.",
+   "Organizar el plan de estudios y orientar su ejecución.",
+   "Adoptar el plan de estudios y vigilar su ejecución."
+  ],
+  "correcta": 2,
+  "explicacion": "El Consejo Académico organiza el plan de estudios y orienta su ejecución; también estudia el currículo y propicia su continuo mejoramiento.\n\nFuente: Decreto 1860 de 1994, art. 24, lit. b y c; Ley 115 de 1994, art. 145",
+  "dificultad": 4,
+  "por_que": [
+   "El Consejo Académico participa en la evaluación institucional anual (lit. d), pero no impone sanciones.",
+   "Someter el plan de estudios a la secretaría de educación aparece entre las funciones del Consejo Directivo (art. 23, lit. g), que participa en su planeación y evaluación; no es la función del Consejo Académico.",
+   "Es el art. 24, lit. c: organizar el plan de estudios y orientar su ejecución. El Consejo Académico es la instancia superior de orientación pedagógica.",
+   "Adoptar es el verbo del Consejo Directivo frente al PEI y al manual. El Consejo Académico no adopta: organiza y orienta."
+  ],
+  "pistas": [
+   "El Consejo Académico es la instancia superior para participar en la orientación pedagógica (art. 20).",
+   "Busque dos verbos de trabajo pedagógico: uno sobre la estructura del plan y otro sobre su puesta en marcha."
+  ]
+ },
+ {
+  "clave": "am-ge-003",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Evaluación y promoción (Decreto 1290)",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1290 de 2009 (art. 11, num. 7), el establecimiento educativo sirve de instancia para decidir sobre las reclamaciones de estudiantes o padres en relación con la evaluación o la promoción a través de:",
+  "opciones": [
+   "La comisión de evaluación y promoción, que es obligatoria en todos los colegios.",
+   "El consejo de padres de familia.",
+   "El consejo directivo.",
+   "La secretaría de educación, en primera instancia."
+  ],
+  "correcta": 2,
+  "explicacion": "El SIEE debe fijar las instancias, procedimientos y mecanismos de reclamación, y el colegio, a través del consejo directivo, sirve de instancia para decidir.\n\nFuente: Decreto 1290 de 2009, arts. 4 (num. 10) y 11 (num. 7)",
+  "dificultad": 3,
+  "por_que": [
+   "El art. 11, num. 5, dice que el colegio puede crear comisiones de seguimiento «si lo considera pertinente»: no son obligatorias ni son la instancia que fija el num. 7.",
+   "El consejo de padres elige al padre que participa en la comisión de evaluación y promoción (Decreto 1286 de 2005, art. 7, lit. i), pero no decide reclamaciones.",
+   "Es el texto del num. 7: «A través de consejo directivo servir de instancia para decidir sobre reclamaciones…». Las instancias previas y el procedimiento los define el SIEE (art. 4, num. 10).",
+   "La secretaría no es la primera instancia: el reclamo se tramita dentro del colegio según el SIEE."
+  ],
+  "pistas": [
+   "Las instancias de reclamación las define el SIEE (art. 4, num. 10), pero hay un órgano del gobierno escolar que decide.",
+   "Las comisiones de seguimiento son opcionales: «si lo considera pertinente»."
+  ]
+ },
+ {
+  "clave": "am-ge-004",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Evaluación y promoción (Decreto 1290)",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1290 de 2009 (art. 7), en la promoción anticipada de un estudiante con rendimiento superior durante el primer período, ¿qué papel cumple cada instancia?",
+  "opciones": [
+   "Los padres solicitan, el director de grupo recomienda y el rector decide mediante resolución.",
+   "El consejo académico decide, previo concepto del consejo directivo, y lo consigna en el registro escolar.",
+   "El consejo académico recomienda, previo consentimiento de los padres, y el consejo directivo decide y lo consigna en su acta.",
+   "El consejo directivo recomienda, previo consentimiento de los padres, y el consejo académico decide y lo consigna en su acta."
+  ],
+  "correcta": 2,
+  "explicacion": "Durante el primer período, el consejo académico, previo consentimiento de los padres, recomienda ante el consejo directivo la promoción anticipada; la decisión se consigna en el acta del consejo directivo.\n\nFuente: Decreto 1290 de 2009, art. 7",
+  "dificultad": 4,
+  "por_que": [
+   "La norma no menciona al director de grupo ni una resolución rectoral. Los actores son el consejo académico, los padres (consentimiento) y el consejo directivo.",
+   "Invierte el papel del consejo académico: no decide, recomienda.",
+   "Es el art. 7: el consejo académico, previo consentimiento de los padres, «recomendará ante el consejo directivo»; la decisión se consigna en el acta del consejo directivo y, si es positiva, en el registro escolar.",
+   "Invierte los papeles: recomendar es del consejo académico; decidir y consignarlo en acta, del consejo directivo."
+  ],
+  "pistas": [
+   "Una instancia recomienda y otra decide: ¿cuál es la de orientación pedagógica y cuál la directiva?",
+   "La decisión queda en el acta del órgano que decide y, si es positiva, en el registro escolar."
+  ]
+ },
+ {
+  "clave": "am-ge-005",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Evaluación y promoción (Decreto 1290)",
+  "contexto": "",
+  "enunciado": "Un colegio construye su sistema institucional de evaluación (SIEE). Según el Decreto 1290 de 2009 (art. 8), ¿cuál de estas secuencias respeta el procedimiento mínimo?",
+  "opciones": [
+   "Definir, socializar con la comunidad, aprobar en consejo directivo con acta e incorporar al PEI.",
+   "Socializar, incorporar al PEI, aprobar en consejo académico y divulgar.",
+   "Definir, aprobar en consejo académico, enviar a la secretaría de educación y divulgar.",
+   "Definir, aprobar en consejo directivo, socializar con la comunidad e incorporar al PEI."
+  ],
+  "correcta": 0,
+  "explicacion": "El art. 8 fija: 1) definir; 2) socializar; 3) aprobar en sesión del consejo directivo y consignarlo en acta; 4) incorporar al PEI; 5 a 7) divulgar el sistema y los mecanismos de reclamación e informar a quienes ingresen. Para modificarlo se sigue el mismo procedimiento.\n\nFuente: Decreto 1290 de 2009, art. 8",
+  "dificultad": 3,
+  "por_que": [
+   "Son los numerales 1 a 4 del art. 8, en su orden. Después vienen la divulgación del sistema y de los mecanismos de reclamación.",
+   "Empieza sin definir el sistema y lo incorpora al PEI antes de aprobarlo; además, el art. 8 fija la aprobación en sesión del consejo directivo.",
+   "El art. 8 no exige enviarlo a la secretaría, y la aprobación con acta es en el consejo directivo (num. 3).",
+   "Invierte dos pasos: la socialización con la comunidad (num. 2) va antes de la aprobación en el consejo directivo (num. 3)."
+  ],
+  "pistas": [
+   "Antes de aprobar algo que afecta a toda la comunidad, primero hay que darlo a conocer y discutirlo.",
+   "La aprobación queda consignada en el acta del órgano directivo del gobierno escolar."
+  ]
+ },
+ {
+  "clave": "am-ge-006",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Participación de las familias",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1286 de 2005 (art. 5), el consejo de padres de familia está integrado por:",
+  "opciones": [
+   "Exactamente un padre de familia por cada grupo o curso del establecimiento.",
+   "Los dos representantes de los padres ante el consejo directivo y los voceros de cada grado.",
+   "Todos los padres afiliados a la asociación de padres de familia.",
+   "Mínimo uno y máximo tres padres de familia por cada uno de los grados que ofrezca el establecimiento, según el PEI."
+  ],
+  "correcta": 3,
+  "explicacion": "El consejo de padres es un órgano de participación integrado por mínimo uno y máximo tres padres por cada grado. Su conformación es obligatoria y debe registrarse en el manual de convivencia.\n\nFuente: Decreto 1286 de 2005, art. 5",
+  "dificultad": 3,
+  "por_que": [
+   "La unidad de representación es el grado, no el grupo, y el número va de uno a tres.",
+   "Los representantes ante el consejo directivo los elige el consejo de padres (art. 8); no lo conforman por derecho propio.",
+   "La asociación de padres es una entidad privada distinta (art. 9); el consejo de padres no exige afiliación ni cuotas (art. 6).",
+   "Es el texto del art. 5. La cifra exacta dentro del rango la define el PEI."
+  ],
+  "pistas": [
+   "La norma habla de un rango, no de un número fijo.",
+   "La unidad de representación no es el curso ni la asociación."
+  ]
+ },
+ {
+  "clave": "am-ge-007",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Participación de las familias",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1286 de 2005 (art. 5), durante el primer mes del año escolar, para que los padres elijan a sus representantes en el consejo de padres:",
+  "opciones": [
+   "La junta directiva de la asociación de padres convoca a los padres de familia.",
+   "El consejo directivo convoca a los padres de familia.",
+   "El presidente saliente del consejo de padres convoca a los padres de familia.",
+   "El rector o director convoca a los padres de familia."
+  ],
+  "correcta": 3,
+  "explicacion": "En el primer mes del año escolar, el rector o director convoca a los padres para que elijan a sus representantes en el consejo de padres. La elección se hace en reunión por grados, por mayoría.\n\nFuente: Decreto 1286 de 2005, arts. 5 y 18",
+  "dificultad": 4,
+  "por_que": [
+   "Así lo decía el art. 31 del Decreto 1860 de 1994, derogado por el art. 18 del Decreto 1286 de 2005. Hoy convoca el rector o director.",
+   "El consejo directivo convoca las asambleas de estudiantes que eligen voceros (Decreto 1860, art. 29), no esta elección.",
+   "El consejo de padres puede reunirse por derecho propio (art. 6), pero la elección de sus integrantes la convoca el rector.",
+   "Es el texto del art. 5: «el Rector o Director del establecimiento educativo convocará a los padres de familia para que elijan a sus representantes»."
+  ],
+  "pistas": [
+   "Ojo con las normas derogadas: el Decreto 1286 de 2005 cambió quién hace esta convocatoria.",
+   "Es quien representa al establecimiento y ejecuta las decisiones del gobierno escolar."
+  ]
+ },
+ {
+  "clave": "am-ge-008",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Participación de las familias",
+  "contexto": "",
+  "enunciado": "A la reunión del grado séptimo para elegir a los representantes en el consejo de padres llegó el 30 % de los padres. Según el Decreto 1286 de 2005 (art. 5), ¿qué procede?",
+  "opciones": [
+   "Aplazar la elección, porque sin el 50 % de los padres no hay quórum.",
+   "Elegir por mayoría con los padres presentes, una vez transcurrida la primera hora de iniciada la reunión.",
+   "Pedir al rector que designe directamente a los representantes del grado.",
+   "Elegir por unanimidad de los presentes, porque no se alcanzó el 50 %."
+  ],
+  "correcta": 1,
+  "explicacion": "La elección se hace por mayoría, con la presencia de al menos el 50 % de los padres o con los presentes después de transcurrida la primera hora.\n\nFuente: Decreto 1286 de 2005, art. 5",
+  "dificultad": 3,
+  "por_que": [
+   "El art. 5 prevé que, sin el 50 %, se elija con los padres presentes después de la primera hora; no ordena aplazar.",
+   "Es la regla del art. 5: por mayoría, con al menos el 50 % de los padres «o de los padres presentes después de transcurrida la primera hora de iniciada la reunión».",
+   "La norma no autoriza al rector a designar: la elección es de los padres.",
+   "La regla es la mayoría, no la unanimidad."
+  ],
+  "pistas": [
+   "La norma prevé qué hacer si no llega la mitad de los padres.",
+   "La clave es el tiempo transcurrido desde el inicio de la reunión."
+  ]
+ },
+ {
+  "clave": "am-ge-009",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Participación de las familias",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1286 de 2005 (art. 7), frente al manual de convivencia, al consejo de padres de familia le corresponde:",
+  "opciones": [
+   "Hacer seguimiento al cumplimiento del manual de convivencia en el marco de la Constitución y la ley.",
+   "Adoptar las modificaciones del manual de convivencia en el marco de la Constitución y la ley.",
+   "Aprobar las modificaciones del manual de convivencia en el marco de la Constitución y la ley.",
+   "Presentar propuestas de mejoramiento del manual de convivencia en el marco de la Constitución y la ley."
+  ],
+  "correcta": 3,
+  "explicacion": "El consejo de padres propone mejoras al manual; el consejo directivo lo adopta y el comité escolar de convivencia hace seguimiento a su cumplimiento.\n\nFuente: Decreto 1286 de 2005, art. 7, lit. g; Decreto 1860 de 1994, art. 23; Ley 1620 de 2013, art. 13",
+  "dificultad": 4,
+  "por_que": [
+   "Hacer seguimiento al cumplimiento del manual es función del comité escolar de convivencia (Ley 1620 de 2013, art. 13, num. 7).",
+   "Adoptar el manual es función del consejo directivo (Decreto 1860 de 1994, art. 23, lit. c).",
+   "Aprobar implica decidir. El consejo de padres no decide sobre el manual: propone.",
+   "Es el art. 7, lit. g: «Presentar propuestas de mejoramiento del manual de convivencia en el marco de la Constitución y la ley»."
+  ],
+  "pistas": [
+   "El consejo de padres es un órgano de participación, no de decisión sobre normas internas.",
+   "Compare con el verbo del consejo directivo frente al manual: el de los padres va antes en el proceso."
+  ]
+ },
+ {
+  "clave": "am-ge-010",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Participación de las familias",
+  "contexto": "",
+  "enunciado": "En un colegio, la asociación de padres tiene afiliados a más de la mitad de los padres de familia. Según el Decreto 1286 de 2005 (art. 9, par. 2), ¿cómo se eligen los dos representantes de los padres ante el consejo directivo?",
+  "opciones": [
+   "El consejo de padres elige a los dos, como en cualquier otro caso.",
+   "La asamblea general de padres elige a los dos en votación secreta.",
+   "La asamblea de la asociación elige a uno y el consejo de padres elige al otro.",
+   "La asamblea de la asociación elige a los dos, por tener la mayoría de los padres."
+  ],
+  "correcta": 2,
+  "explicacion": "Por regla general, el consejo de padres elige a los dos representantes. Si los afiliados a la asociación alcanzan la mitad más uno de los padres, la asamblea de la asociación elige a uno y el consejo de padres al otro.\n\nFuente: Decreto 1286 de 2005, arts. 7 (lit. k) y 9 (par. 2)",
+  "dificultad": 3,
+  "por_que": [
+   "Esa es la regla general (art. 7, lit. k), pero el par. 2 del art. 9 establece la excepción para este caso.",
+   "La asamblea general de padres (todos los padres, afiliados o no) no es la que elige a estos representantes.",
+   "Es el par. 2 del art. 9: si los afiliados alcanzan la mitad más uno, la asamblea de la asociación elige a uno y el consejo de padres «elegirá solamente a un padre».",
+   "La mayoría de afiliados le da a la asociación uno de los dos cupos, no ambos."
+  ],
+  "pistas": [
+   "Hay una regla general (art. 7, lit. k) y una excepción ligada al número de afiliados.",
+   "En la excepción, los cupos se reparten."
+  ]
+ },
+ {
+  "clave": "am-ge-011",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Participación de las familias",
+  "contexto": "",
+  "enunciado": "Una docente del colegio tiene a su hijo matriculado allí y quiere postularse como representante de los padres ante el consejo directivo. Según el Decreto 1286 de 2005 (art. 8):",
+  "opciones": [
+   "No puede, porque quien labora en el establecimiento no puede ser representante de los padres en su consejo directivo.",
+   "Puede, siempre que no sea al mismo tiempo representante de los docentes.",
+   "Puede, si la asociación de padres la avala por escrito.",
+   "Puede postularse, porque es madre de un estudiante del establecimiento."
+  ],
+  "correcta": 0,
+  "explicacion": "Los representantes de los padres deben ser padres de alumnos del establecimiento, pero no pueden serlo quienes laboran en él. Además, solo pueden ser reelegidos por un período adicional.\n\nFuente: Decreto 1286 de 2005, art. 8",
+  "dificultad": 2,
+  "por_que": [
+   "Es el art. 8: «Los docentes, directivos o administrativos del establecimiento educativo no podrán ser representantes de los padres de familia en el consejo directivo del mismo establecimiento en que laboran».",
+   "La prohibición no depende de otras representaciones: aplica por laborar en el establecimiento.",
+   "Ningún aval levanta la prohibición expresa del art. 8.",
+   "Ser madre de un estudiante es requisito, pero la misma norma prohíbe que lo sea quien trabaja en el establecimiento."
+  ],
+  "pistas": [
+   "El art. 8 tiene un requisito y una prohibición.",
+   "Piense en el conflicto de intereses de quien trabaja en el colegio."
+  ]
+ },
+ {
+  "clave": "am-ge-012",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "PEI y gobierno escolar",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1860 de 1994 (arts. 28 y 29), ¿qué afirmación distingue correctamente al personero de los estudiantes del representante de los estudiantes ante el consejo directivo?",
+  "opciones": [
+   "A ambos los eligen todos los estudiantes, y un mismo alumno puede ejercer los dos cargos.",
+   "A ambos los elige el consejo de estudiantes entre los alumnos del último grado.",
+   "Al personero lo eligen todos los estudiantes por mayoría simple y voto secreto; al representante lo elige el consejo de estudiantes.",
+   "Al personero lo elige el consejo de estudiantes; al representante lo eligen todos los estudiantes por mayoría simple y voto secreto."
+  ],
+  "correcta": 2,
+  "explicacion": "El personero lo eligen todos los estudiantes dentro de los 30 días calendario siguientes al inicio de clases; el representante ante el consejo directivo lo elige el consejo de estudiantes. Los dos cargos son incompatibles.\n\nFuente: Decreto 1860 de 1994, arts. 28 y 29",
+  "dificultad": 4,
+  "por_que": [
+   "Los cargos son incompatibles (art. 28, último inciso) y no los elige el mismo cuerpo.",
+   "Al personero no lo elige el consejo de estudiantes, sino todos los estudiantes matriculados.",
+   "Art. 28: el rector convoca a todos los estudiantes matriculados para elegir al personero por mayoría simple y voto secreto. Art. 29, lit. b: el consejo de estudiantes elige al representante.",
+   "Invierte quién elige a cada uno."
+  ],
+  "pistas": [
+   "Un cargo se elige por voto de todos los matriculados; el otro, por un órgano colegiado de estudiantes.",
+   "El último inciso del art. 28 dice algo sobre ejercer ambos cargos a la vez."
+  ]
+ },
+ {
+  "clave": "am-ge-013",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "PEI y gobierno escolar",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1860 de 1994 (art. 28), frente a las quejas y reclamos que presentan los educandos sobre lesiones a sus derechos, el personero de los estudiantes:",
+  "opciones": [
+   "Las recibe y las resuelve en primera instancia, con apelación ante el rector.",
+   "Las recibe y las evalúa, y presenta ante el rector las solicitudes necesarias para proteger los derechos.",
+   "Las recibe y las tramita ante el comité escolar de convivencia, que las decide.",
+   "Las recibe y las remite al consejo de estudiantes, que las decide por votación."
+  ],
+  "correcta": 1,
+  "explicacion": "El personero recibe y evalúa las quejas, presenta solicitudes ante el rector y, cuando lo considere necesario, apela ante el consejo directivo las decisiones del rector.\n\nFuente: Decreto 1860 de 1994, art. 28; Ley 115 de 1994, art. 94",
+  "dificultad": 4,
+  "por_que": [
+   "El personero no resuelve: recibe, evalúa y presenta solicitudes. Las decisiones son del rector y se apelan ante el consejo directivo (lit. c y d).",
+   "Son los lit. b y c del art. 28: recibir y evaluar las quejas y presentar ante el rector las solicitudes que considere necesarias.",
+   "La norma no ordena remitir al comité de convivencia: el personero acude al rector y, si es necesario, apela ante el consejo directivo.",
+   "El consejo de estudiantes no decide quejas: se organiza, elige al representante y lo asesora (art. 29)."
+  ],
+  "pistas": [
+   "El personero promueve derechos; no es una autoridad que decide.",
+   "Si el rector no atiende sus solicitudes, el personero puede apelar ante otra instancia."
+  ]
+ },
+ {
+  "clave": "am-ge-014",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "PEI y gobierno escolar",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1860 de 1994 (art. 29), ¿cómo eligen su vocero ante el consejo de estudiantes los alumnos de preescolar y de los tres primeros grados de primaria?",
+  "opciones": [
+   "No eligen vocero: los representa el personero de los estudiantes.",
+   "En asamblea conjunta eligen un vocero único entre los estudiantes de quinto grado.",
+   "Cada grado elige su propio vocero entre sus alumnos.",
+   "En asamblea conjunta eligen un vocero único entre los estudiantes que cursan tercer grado."
+  ],
+  "correcta": 3,
+  "explicacion": "El consejo directivo convoca en las cuatro primeras semanas asambleas por grado para elegir voceros; preescolar y los tres primeros grados se reúnen en asamblea conjunta y eligen un vocero de tercer grado.\n\nFuente: Decreto 1860 de 1994, art. 29",
+  "dificultad": 3,
+  "por_que": [
+   "Todos participan. El personero es otra figura (art. 28) y no reemplaza a los voceros.",
+   "El vocero sale de tercer grado, el mayor de los grados de esa asamblea.",
+   "Esa es la regla para los demás grados; para preescolar y los tres primeros grados la norma ordena una asamblea conjunta.",
+   "Es el art. 29: se convoca a una asamblea conjunta «para elegir un vocero único entre los estudiantes que cursan el tercer grado»."
+  ],
+  "pistas": [
+   "Para los más pequeños la norma agrupa varios grados en una sola asamblea.",
+   "El vocero sale del mayor de esos grados."
+  ]
+ },
+ {
+  "clave": "am-ge-015",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "PEI y gobierno escolar",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1860 de 1994 (art. 21, par. 2), ¿en qué plazo debe quedar integrado el consejo directivo y entrar en ejercicio de sus funciones?",
+  "opciones": [
+   "Antes de terminar el primer período académico.",
+   "Dentro de los primeros 30 días calendario siguientes al inicio de clases.",
+   "Dentro de los primeros 60 días calendario siguientes al inicio de clases del período lectivo anual.",
+   "Dentro de las cuatro primeras semanas del calendario académico."
+  ],
+  "correcta": 2,
+  "explicacion": "El consejo directivo debe quedar integrado y en funciones dentro de los primeros sesenta días calendario siguientes al inicio de clases.\n\nFuente: Decreto 1860 de 1994, art. 21, par. 2",
+  "dificultad": 3,
+  "por_que": [
+   "La norma fija un plazo en días calendario, no por períodos académicos.",
+   "Treinta días calendario es el plazo para elegir al personero (art. 28) y a los representantes de los padres ante el consejo directivo (Decreto 1286, art. 8).",
+   "Es el par. 2 del art. 21: dentro de los primeros sesenta días calendario; el rector convoca con anticipación a los estamentos.",
+   "Las cuatro primeras semanas son para las asambleas que eligen a los voceros estudiantiles (art. 29)."
+  ],
+  "pistas": [
+   "Los plazos para elegir personero y voceros son más cortos que este.",
+   "Es el doble del plazo para elegir al personero."
+  ]
+ },
+ {
+  "clave": "am-ge-016",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Gobierno escolar",
+  "contexto": "",
+  "enunciado": "Según la Ley 715 de 2001 (art. 10.1), frente al Proyecto Educativo Institucional, al rector le corresponde:",
+  "opciones": [
+   "Elaborar personalmente el PEI y presentarlo luego a la comunidad educativa.",
+   "Adoptar el PEI con la participación de los distintos actores de la comunidad educativa.",
+   "Dirigir la preparación del PEI con la participación de los distintos actores de la comunidad educativa.",
+   "Aprobar el PEI con la participación de los distintos actores de la comunidad educativa."
+  ],
+  "correcta": 2,
+  "explicacion": "El rector dirige la preparación del PEI con participación de la comunidad; el consejo directivo, en consulta con el académico, lo revisa, lo adopta y lo divulga.\n\nFuente: Ley 715 de 2001, art. 10.1; Decreto 1860 de 1994, art. 15",
+  "dificultad": 4,
+  "por_que": [
+   "El rector no lo elabora solo: dirige su preparación con participación de la comunidad.",
+   "Adoptar el PEI es función del consejo directivo, en consulta con el consejo académico (Decreto 1860 de 1994, art. 15, num. 2).",
+   "Es el art. 10.1: «Dirigir la preparación del Proyecto Educativo Institucional con la participación de los distintos actores de la comunidad educativa».",
+   "La aprobación (adopción) corresponde al consejo directivo; el rector dirige la preparación."
+  ],
+  "pistas": [
+   "El rector lidera el proceso, pero no es quien le da validez final.",
+   "El verbo indica conducir a otros en la construcción del documento."
+  ]
+ },
+ {
+  "clave": "am-ge-017",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Gobierno escolar",
+  "contexto": "",
+  "enunciado": "Según la Ley 715 de 2001 (art. 10.4), frente a los planes anuales de acción y de mejoramiento de calidad, al rector le corresponde:",
+  "opciones": [
+   "Recomendarlos al consejo directivo y vigilar su ejecución.",
+   "Recibirlos del consejo académico y presentarlos a la secretaría de educación.",
+   "Formularlos y dirigir su ejecución.",
+   "Aprobarlos y delegar su ejecución en el consejo académico."
+  ],
+  "correcta": 2,
+  "explicacion": "La Ley 715 asigna al rector formular los planes anuales de acción y de mejoramiento y dirigir su ejecución; además debe rendir informe al consejo directivo al menos cada seis meses (10.15).\n\nFuente: Ley 715 de 2001, art. 10.4 y 10.15",
+  "dificultad": 4,
+  "por_que": [
+   "Recomendar es propio de instancias asesoras; el rector formula los planes y conduce su ejecución.",
+   "La ley no asigna la formulación al consejo académico.",
+   "Es el art. 10.4: «Formular planes anuales de acción y de mejoramiento de calidad, y dirigir su ejecución».",
+   "La norma no habla de aprobar ni de delegar: el rector formula y dirige."
+  ],
+  "pistas": [
+   "El rector diseña estos planes y también conduce su puesta en marcha.",
+   "Busque dos verbos de liderazgo directo, sin intermediarios."
+  ]
+ },
+ {
+  "clave": "am-ge-018",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Gobierno escolar",
+  "contexto": "",
+  "enunciado": "Según la Ley 715 de 2001 (art. 10), ¿qué pareja de obligaciones del rector tiene la periodicidad correcta?",
+  "opciones": [
+   "Rendir informe al consejo directivo cada mes y publicar una vez al año los horarios y la carga docente.",
+   "Rendir informe al consejo directivo una vez al año y publicar cada período los horarios y la carga docente.",
+   "Rendir informe al consejo académico cada seis meses y publicar cada mes los horarios y la carga docente.",
+   "Rendir informe al consejo directivo al menos cada seis meses y publicar una vez al semestre los horarios y la carga docente."
+  ],
+  "correcta": 3,
+  "explicacion": "El rector rinde informe al consejo directivo al menos cada seis meses y publica una vez al semestre, en lugares públicos y por escrito a los padres, los docentes de cada asignatura, los horarios y la carga docente.\n\nFuente: Ley 715 de 2001, art. 10.15 y 10.17",
+  "dificultad": 3,
+  "por_que": [
+   "Una vez por mes es la convocatoria ordinaria del consejo directivo (Decreto 1860, art. 21). El informe es al menos cada seis meses y la publicación, semestral.",
+   "Ni el informe es anual ni la publicación es por período: ambas obligaciones son semestrales.",
+   "El informe se rinde al consejo directivo, no al académico.",
+   "Son los numerales 10.15 (informe al consejo directivo al menos cada seis meses) y 10.17 (publicar una vez al semestre y comunicar por escrito a los padres)."
+  ],
+  "pistas": [
+   "Las dos obligaciones tienen la misma periodicidad.",
+   "Una de ellas también exige comunicar por escrito a los padres de familia."
+  ]
+ },
+ {
+  "clave": "am-ge-019",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Talento humano",
+  "contexto": "",
+  "enunciado": "Según la Ley 715 de 2001 (art. 10.12), frente a la capacitación de los docentes, al rector le corresponde:",
+  "opciones": [
+   "Aprobar el plan de capacitación de los docentes que serán apoyados.",
+   "Financiar con el Fondo de Servicios Educativos la capacitación de los docentes que elija.",
+   "Proponer a los docentes que serán apoyados para recibir capacitación.",
+   "Seleccionar a los docentes que serán apoyados para recibir capacitación."
+  ],
+  "correcta": 2,
+  "explicacion": "El rector propone a los docentes que serán apoyados para capacitarse y presenta el plan anual de actualización, que aprueba el consejo directivo.\n\nFuente: Ley 715 de 2001, art. 10.12; Ley 115 de 1994, art. 144, lit. f",
+  "dificultad": 4,
+  "por_que": [
+   "Aprobar el plan anual de actualización del personal es función del consejo directivo, a partir de la propuesta del rector (Ley 115, art. 144, lit. f).",
+   "La norma no autoriza al rector a financiar a su elección; su función es proponer.",
+   "Es el art. 10.12: «Proponer a los docentes que serán apoyados para recibir capacitación».",
+   "El verbo de la ley es proponer, no seleccionar: la decisión no queda solo en el rector."
+  ],
+  "pistas": [
+   "En esta función el rector inicia el proceso, pero no tiene la última palabra.",
+   "Recuerde quién aprueba el plan anual de actualización del personal (Ley 115, art. 144)."
+  ]
+ },
+ {
+  "clave": "am-ge-020",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Talento humano",
+  "contexto": "",
+  "enunciado": "Según la Ley 715 de 2001 (art. 10.8), frente a la selección del personal docente, el rector:",
+  "opciones": [
+   "Define los perfiles y realiza la selección definitiva.",
+   "Participa en la definición de perfiles para la selección del personal docente y en su selección definitiva.",
+   "Recomienda los perfiles a la secretaría de educación, sin intervenir en la selección.",
+   "Aprueba los perfiles que defina el consejo directivo y nombra al personal seleccionado."
+  ],
+  "correcta": 1,
+  "explicacion": "El rector participa en la definición de perfiles y en la selección definitiva del personal docente; no decide solo.\n\nFuente: Ley 715 de 2001, art. 10.8",
+  "dificultad": 4,
+  "por_que": [
+   "La ley dice «participar»: el rector no define ni selecciona solo.",
+   "Es el art. 10.8: «Participar en la definición de perfiles para la selección del personal docente, y en su selección definitiva».",
+   "La norma sí le da participación en la selección definitiva.",
+   "El consejo directivo no define perfiles y el rector no nombra a los docentes oficiales: el nombramiento corresponde a la entidad territorial."
+  ],
+  "pistas": [
+   "El verbo de la norma indica que el rector no actúa solo.",
+   "La función abarca dos momentos: los perfiles y la selección."
+  ]
+ },
+ {
+  "clave": "am-ge-021",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Talento humano",
+  "contexto": "",
+  "enunciado": "Un rector verifica que un docente incumplió reiteradamente su jornada. Según la Ley 715 de 2001 (art. 10.6), además de controlar el cumplimiento de las funciones del personal, el rector debe:",
+  "opciones": [
+   "Trasladar al docente a otra sede de la institución como medida correctiva.",
+   "Informar al consejo de padres para que decida la medida.",
+   "Reportar las novedades e irregularidades del personal a la secretaría de educación o a quien haga sus veces.",
+   "Descontar directamente de la nómina el tiempo no laborado."
+  ],
+  "correcta": 2,
+  "explicacion": "El rector controla el cumplimiento de funciones del personal y reporta las novedades e irregularidades a la secretaría de educación.\n\nFuente: Ley 715 de 2001, art. 10.6",
+  "dificultad": 2,
+  "por_que": [
+   "El traslado no es una medida correctiva ni es la obligación que fija el 10.6.",
+   "El consejo de padres no decide sobre situaciones del personal docente.",
+   "Es el art. 10.6: realizar el control y «reportar las novedades e irregularidades del personal a la secretaría de educación… o quien haga sus veces».",
+   "El rector no maneja la nómina: reporta la novedad a la entidad territorial."
+  ],
+  "pistas": [
+   "El rector controla, pero la planta de personal depende de la entidad territorial.",
+   "El verbo es comunicar formalmente a una autoridad externa al colegio."
+  ]
+ },
+ {
+  "clave": "am-ge-022",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "PEI y gobierno escolar",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1860 de 1994 (art. 24), el Consejo Académico está integrado por:",
+  "opciones": [
+   "El rector, quien lo preside, dos representantes de los docentes y el personero de los estudiantes.",
+   "El coordinador académico, quien lo preside, y los jefes de área.",
+   "El rector, los directivos docentes, un representante de los padres y uno de los estudiantes.",
+   "El rector, quien lo preside, los directivos docentes y un docente por cada área definida en el plan de estudios."
+  ],
+  "correcta": 3,
+  "explicacion": "El Consejo Académico lo integran el rector, quien lo preside, los directivos docentes y un docente por cada área definida en el plan de estudios.\n\nFuente: Decreto 1860 de 1994, art. 24; Ley 115 de 1994, art. 145",
+  "dificultad": 2,
+  "por_que": [
+   "Dos representantes de los docentes integran el consejo directivo (art. 21), no el académico; el personero no hace parte.",
+   "Lo preside el rector (Ley 715, art. 10.2).",
+   "Padres y estudiantes tienen representación en el consejo directivo, no en el académico.",
+   "Es el texto del art. 24 (y, con matices, del art. 145 de la Ley 115)."
+  ],
+  "pistas": [
+   "Es un órgano de orientación pedagógica: sus miembros son educadores.",
+   "Su composición depende de cómo está organizado el plan de estudios."
+  ]
+ },
+ {
+  "clave": "am-ge-023",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "PEI y gobierno escolar",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1860 de 1994 (art. 15, num. 3), cuando un estamento de la comunidad quiere modificar el PEI:",
+  "opciones": [
+   "Solicita la modificación a la secretaría de educación, que la aprueba previa visita al colegio.",
+   "Solicita la modificación al rector, que la somete a discusión de los demás estamentos; luego el consejo directivo decide, previa consulta con el consejo académico.",
+   "Solicita la modificación al consejo académico, que la decide previa consulta con el consejo directivo.",
+   "Solicita la modificación al consejo directivo, que la decide sin consultar a otros órganos."
+  ],
+  "correcta": 1,
+  "explicacion": "Las modificaciones al PEI se solicitan al rector, se discuten con los estamentos y las decide el consejo directivo, previa consulta con el consejo académico.\n\nFuente: Decreto 1860 de 1994, art. 15, num. 3",
+  "dificultad": 4,
+  "por_que": [
+   "El PEI es autónomo (art. 15); la secretaría asesora a quien lo solicite, pero no aprueba modificaciones.",
+   "Es el num. 3 del art. 15: la solicitud va al rector, se discute con los estamentos y el consejo directivo decide previa consulta con el consejo académico.",
+   "Invierte los papeles: decide el consejo directivo y consulta al académico.",
+   "La solicitud se presenta al rector y la decisión exige consulta previa al consejo académico."
+  ],
+  "pistas": [
+   "La solicitud entra por quien representa al establecimiento.",
+   "Decide el órgano directivo, pero consulta al órgano pedagógico."
+  ]
+ },
+ {
+  "clave": "am-ge-024",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "PEI y currículo",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1860 de 1994 (art. 15, num. 5), luego de adoptado el PEI, el rector debe presentar al consejo directivo el plan operativo:",
+  "opciones": [
+   "Dentro de los tres meses siguientes, con metas, estrategias, recursos y cronograma, y revisarlo por lo menos cada año.",
+   "Dentro del mes siguiente, para que lo apruebe la secretaría de educación.",
+   "Dentro de los seis meses siguientes, junto con el informe semestral de gestión.",
+   "Al final del año lectivo, como parte de la evaluación institucional."
+  ],
+  "correcta": 0,
+  "explicacion": "El plan operativo contiene metas, estrategias, recursos y cronograma; el rector lo presenta dentro de los tres meses siguientes a la adopción del PEI y se revisa por lo menos cada año.\n\nFuente: Decreto 1860 de 1994, art. 15, num. 5",
+  "dificultad": 3,
+  "por_que": [
+   "Es el num. 5 del art. 15: dentro de los tres meses siguientes; se revisa periódicamente y por lo menos cada año.",
+   "El plazo es de tres meses y el plan se presenta al consejo directivo, no a la secretaría.",
+   "El plazo es de tres meses; el informe semestral al consejo directivo es otra obligación (Ley 715, art. 10.15).",
+   "El plan operativo es un punto de referencia para la evaluación institucional, pero se presenta a los tres meses de adoptado el PEI."
+  ],
+  "pistas": [
+   "El plazo se cuenta en meses desde la adopción del PEI.",
+   "Es un punto de referencia para la evaluación institucional y se revisa periódicamente."
+  ]
+ },
+ {
+  "clave": "am-ge-025",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Gobierno escolar",
+  "contexto": "",
+  "enunciado": "Según la Ley 115 de 1994 (art. 144, lit. d), frente a los cupos disponibles, al consejo directivo le corresponde:",
+  "opciones": [
+   "Aprobar la lista de estudiantes admitidos que presente el rector.",
+   "Recomendar a la secretaría de educación la asignación de los cupos.",
+   "Asignar los cupos disponibles a los estudiantes nuevos.",
+   "Fijar los criterios para la asignación de los cupos disponibles."
+  ],
+  "correcta": 3,
+  "explicacion": "El consejo directivo fija los criterios para asignar los cupos disponibles; la asignación concreta se hace aplicando esos criterios.\n\nFuente: Ley 115 de 1994, art. 144, lit. d; Decreto 1860 de 1994, art. 23, lit. d",
+  "dificultad": 4,
+  "por_que": [
+   "La norma no le asigna aprobar listas, sino fijar criterios.",
+   "Recomendar no es el verbo de la norma.",
+   "El consejo directivo no asigna cupo por cupo: fija los criterios con los que se asignan.",
+   "Es el lit. d: «Fijar los criterios para la asignación de cupos disponibles» (también Decreto 1860, art. 23, lit. d)."
+  ],
+  "pistas": [
+   "El órgano directivo establece reglas generales, no decide caso por caso.",
+   "Su función es previa a la asignación misma."
+  ]
+ },
+ {
+  "clave": "am-ge-026",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Gobierno escolar",
+  "contexto": "",
+  "enunciado": "Frente a los recursos de la institución, ¿qué distribución de funciones es correcta según la Ley 715 de 2001 (art. 10.16) y la Ley 115 de 1994 (art. 144, lit. n)?",
+  "opciones": [
+   "El consejo académico aprueba el presupuesto de ingresos y gastos; el rector lo ejecuta.",
+   "El rector administra el Fondo de Servicios Educativos y aprueba su presupuesto, que luego informa al consejo directivo.",
+   "El rector administra el Fondo de Servicios Educativos; el consejo directivo aprueba el presupuesto de ingresos y gastos de los recursos propios.",
+   "El consejo directivo administra el Fondo de Servicios Educativos; el rector aprueba el presupuesto de ingresos y gastos."
+  ],
+  "correcta": 2,
+  "explicacion": "El rector administra el Fondo de Servicios Educativos y el consejo directivo aprueba el presupuesto de ingresos y gastos de los recursos propios.\n\nFuente: Ley 715 de 2001, art. 10.16; Ley 115 de 1994, art. 144, lit. n",
+  "dificultad": 4,
+  "por_que": [
+   "El consejo académico se ocupa de lo pedagógico; el presupuesto lo aprueba el consejo directivo.",
+   "Quien administra no aprueba su propio presupuesto: esa aprobación es del consejo directivo.",
+   "Ley 715, art. 10.16: el rector administra el Fondo. Ley 115, art. 144, lit. n: el consejo directivo aprueba el presupuesto de ingresos y gastos de los recursos propios.",
+   "Invierte los papeles: el rector administra y el consejo directivo aprueba."
+  ],
+  "pistas": [
+   "Uno ejecuta y otro aprueba: no pueden ser la misma instancia.",
+   "El consejo académico se ocupa de lo pedagógico, no del presupuesto."
+  ]
+ },
+ {
+  "clave": "am-ge-027",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "PEI y gobierno escolar",
+  "contexto": "",
+  "enunciado": "Un conflicto entre un docente y un estudiante no se resolvió con los procedimientos del manual de convivencia. Según el Decreto 1860 de 1994 (art. 23, lit. b), el consejo directivo:",
+  "opciones": [
+   "Sirve de instancia para resolverlo, después de agotados los procedimientos del manual.",
+   "Sirve de instancia para resolverlo, antes de aplicar los procedimientos del manual.",
+   "Sirve de instancia para investigar disciplinariamente al docente y sancionarlo.",
+   "Sirve de instancia para remitirlo de inmediato a la secretaría de educación."
+  ],
+  "correcta": 0,
+  "explicacion": "El consejo directivo es instancia para resolver los conflictos entre docentes o administrativos y alumnos, una vez agotados los procedimientos del manual de convivencia.\n\nFuente: Decreto 1860 de 1994, art. 23, lit. b; Ley 115 de 1994, art. 144, lit. b",
+  "dificultad": 4,
+  "por_que": [
+   "Es el lit. b: servir de instancia para resolver los conflictos entre docentes y administrativos con los alumnos «después de haber agotado los procedimientos previstos en el reglamento o manual de convivencia».",
+   "El lit. b exige agotar primero los procedimientos del manual.",
+   "El consejo directivo no adelanta procesos disciplinarios contra docentes; eso se rige por el Código General Disciplinario (Ley 1952 de 2019).",
+   "La norma le asigna resolver, no remitir."
+  ],
+  "pistas": [
+   "La norma fija un orden: primero el manual.",
+   "El consejo directivo resuelve conflictos; no es la autoridad disciplinaria de los docentes."
+  ]
+ },
+ {
+  "clave": "am-ge-028",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "PEI y gobierno escolar",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1860 de 1994 (art. 21), ¿con qué periodicidad convoca el rector ordinariamente al consejo directivo?",
+  "opciones": [
+   "Una vez por período académico.",
+   "Una vez por mes, y extraordinariamente cuando lo considere conveniente.",
+   "Una vez cada dos meses, y extraordinariamente cuando lo pida cualquier integrante.",
+   "Tres veces al año, como mínimo."
+  ],
+  "correcta": 1,
+  "explicacion": "El rector preside el consejo directivo y lo convoca ordinariamente una vez por mes y extraordinariamente cuando lo considere conveniente.\n\nFuente: Decreto 1860 de 1994, art. 21",
+  "dificultad": 3,
+  "por_que": [
+   "La norma fija una periodicidad mensual, no por períodos académicos.",
+   "Es el art. 21, num. 1: el rector lo preside y lo convoca «ordinariamente una vez por mes y extraordinariamente cuando lo considere conveniente».",
+   "Cada dos meses es la periodicidad mínima del comité escolar de convivencia (Decreto 1965 de 2013, art. 23).",
+   "Tres veces al año es el mínimo de reuniones del consejo de padres (Decreto 1286 de 2005, art. 6)."
+  ],
+  "pistas": [
+   "Es la periodicidad más frecuente entre los órganos del colegio.",
+   "Compare: comité de convivencia, cada dos meses; consejo de padres, tres veces al año."
+  ]
+ },
+ {
+  "clave": "am-ge-029",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Participación de las familias",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1286 de 2005 (art. 6), ¿qué afirmación sobre el consejo de padres es correcta?",
+  "opciones": [
+   "Se reúne una vez por mes y lo preside el presidente de la asociación de padres.",
+   "Se reúne como mínimo tres veces al año y sus sesiones las preside un padre de familia elegido por ellos mismos.",
+   "Se reúne como mínimo tres veces al año y sus sesiones las preside el rector.",
+   "Debe registrarse ante la secretaría de educación y puede fijar una cuota de afiliación voluntaria."
+  ],
+  "correcta": 1,
+  "explicacion": "El consejo de padres no requiere registro ni admite cuotas; se reúne mínimo tres veces al año y sus sesiones las preside un padre elegido por ellos.\n\nFuente: Decreto 1286 de 2005, art. 6",
+  "dificultad": 3,
+  "por_que": [
+   "El mínimo es tres veces al año y la presidencia es de un padre elegido por el consejo.",
+   "Es el art. 6: mínimo tres veces al año, por convocatoria del rector o por derecho propio; preside un padre elegido por ellos.",
+   "El rector puede convocarlo, pero no lo preside.",
+   "No requiere registro ante ninguna autoridad y no se pueden establecer cuotas de ninguna especie."
+  ],
+  "pistas": [
+   "El rector convoca, pero ¿quién dirige las sesiones?",
+   "Para pertenecer a este consejo no se puede exigir dinero."
+  ]
+ },
+ {
+  "clave": "am-ge-030",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Participación de las familias",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1286 de 2005 (art. 7, lit. b), frente a las pruebas de competencias y de Estado del Icfes, al consejo de padres le corresponde:",
+  "opciones": [
+   "Autorizar que el establecimiento participe con todos sus estudiantes.",
+   "Solicitar que el establecimiento participe con sus estudiantes de mejor desempeño.",
+   "Decidir cuáles estudiantes del establecimiento participan.",
+   "Exigir que el establecimiento participe con todos sus estudiantes."
+  ],
+  "correcta": 3,
+  "explicacion": "El consejo de padres exige que el colegio participe con todos sus estudiantes y contribuye con el rector en el análisis y uso de los resultados.\n\nFuente: Decreto 1286 de 2005, art. 7, lit. a y b; Decreto 1290 de 2009, art. 11, num. 9",
+  "dificultad": 4,
+  "por_que": [
+   "La participación no depende de una autorización de los padres; el colegio debe presentar a todos los matriculados en los grados evaluados (Decreto 1290, art. 11, num. 9).",
+   "Presentar solo a los mejores contraría la norma: deben participar todos.",
+   "Nadie escoge: participan todos los estudiantes de los grados evaluados.",
+   "Es el lit. b: «Exigir que el establecimiento con todos sus estudiantes participe en las pruebas de competencias y de Estado»."
+  ],
+  "pistas": [
+   "El verbo es fuerte: el consejo de padres puede reclamar el cumplimiento.",
+   "El Decreto 1290 obliga a presentar a la totalidad de los matriculados en los grados evaluados."
+  ]
+ },
+ {
+  "clave": "am-cv-001",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Ruta de atención (Ley 1620)",
+  "contexto": "",
+  "enunciado": "Ante una situación tipo III, según el Decreto 1965 de 2013 (art. 44, num. 3), el presidente del comité escolar de convivencia:",
+  "opciones": [
+   "De manera inmediata y por el medio más expedito, pide al ICBF que decida si la situación debe denunciarse.",
+   "Una vez el comité sesione y apruebe el reporte en acta, pone la situación en conocimiento de la Policía Nacional.",
+   "De manera inmediata, busca una conciliación con las familias y luego decide si informa a la Policía Nacional.",
+   "De manera inmediata y por el medio más expedito, pone la situación en conocimiento de la Policía Nacional."
+  ],
+  "correcta": 3,
+  "explicacion": "En el tipo III, el presidente del comité informa de inmediato a la Policía Nacional; luego cita al comité, que adopta medidas de protección y reporta el caso en el sistema de información.\n\nFuente: Decreto 1965 de 2013, art. 44",
+  "dificultad": 4,
+  "por_que": [
+   "El num. 3 no condiciona el reporte a lo que decida otra entidad: ordena informar directamente a la Policía Nacional.",
+   "No se espera al comité. El reporte es inmediato; la citación del comité viene después («No obstante lo dispuesto en el numeral anterior, se citará…», num. 4).",
+   "Un presunto delito no se concilia ni queda a discreción de nadie: se informa de inmediato a la Policía.",
+   "Es el num. 3 del art. 44: «de manera inmediata y por el medio más expedito, pondrá la situación en conocimiento de la Policía Nacional»."
+  ],
+  "pistas": [
+   "En una situación tipo III hay un presunto delito: ¿se puede esperar una reunión?",
+   "La autoridad que nombra el num. 3 es de carácter policial."
+  ]
+ },
+ {
+  "clave": "am-cv-002",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Ruta de atención (Ley 1620)",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1965 de 2013 (art. 43, num. 4), en una situación tipo II, frente a los padres, madres o acudientes, el colegio debe:",
+  "opciones": [
+   "Informar de manera inmediata a los de todos los estudiantes involucrados, y dejar constancia.",
+   "Informar de manera inmediata solo a los de la víctima, para proteger la intimidad del agresor.",
+   "Citar dentro de los cinco días hábiles siguientes a los de todos los estudiantes involucrados.",
+   "Informar a los de todos los estudiantes involucrados cuando el comité haya decidido las consecuencias."
+  ],
+  "correcta": 0,
+  "explicacion": "En el tipo II se informa de inmediato a los acudientes de todos los estudiantes involucrados; luego se generan espacios para que las partes expongan lo ocurrido, preservando la intimidad.\n\nFuente: Decreto 1965 de 2013, art. 43, num. 4 y 5",
+  "dificultad": 4,
+  "por_que": [
+   "Es el num. 4 del art. 43: «Informar de manera inmediata a los padres, madres o acudientes de todos los estudiantes involucrados, actuación de la cual se dejará constancia».",
+   "La norma incluye a las familias de todos los involucrados. La intimidad se protege con reserva y confidencialidad (num. 5), no excluyendo a una familia.",
+   "La norma dice «de manera inmediata»; no fija un plazo de cinco días.",
+   "Informar no espera la decisión del comité: es inmediato."
+  ],
+  "pistas": [
+   "Fíjese en cuándo y a quiénes: la norma usa dos expresiones clave.",
+   "La reserva y la confidencialidad no excluyen a ninguna familia."
+  ]
+ },
+ {
+  "clave": "am-cv-003",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Ruta de atención (Ley 1620)",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1965 de 2013 (art. 42, num. 1), el primer paso del protocolo para una situación tipo I es:",
+  "opciones": [
+   "Informar inmediatamente a la Policía de Infancia y Adolescencia y a los acudientes.",
+   "Reunir inmediatamente a las partes y mediar de manera pedagógica para que expongan sus puntos de vista y busquen la reparación.",
+   "Reunir inmediatamente a las partes y sancionar según el manual a quien inició el conflicto.",
+   "Remitir inmediatamente a las partes al comité escolar de convivencia para que las escuche en sesión."
+  ],
+  "correcta": 1,
+  "explicacion": "El protocolo tipo I tiene tres pasos: reunir a las partes y mediar pedagógicamente, fijar la solución de manera imparcial (con constancia) y hacer seguimiento.\n\nFuente: Decreto 1965 de 2013, art. 42",
+  "dificultad": 4,
+  "por_que": [
+   "Informar a la Policía es propio del tipo III (art. 44).",
+   "Es el num. 1 del art. 42: reunir inmediatamente a las partes y «mediar de manera pedagógica» para que busquen la reparación, el restablecimiento de los derechos y la reconciliación.",
+   "El protocolo tipo I es pedagógico: busca reparación y reconciliación; no empieza por sancionar.",
+   "El tipo I se atiende de inmediato con las partes; no hace falta que el comité sesione para iniciar."
+  ],
+  "pistas": [
+   "El tipo I es un conflicto esporádico, sin daño al cuerpo ni a la salud.",
+   "El verbo central del primer paso es pedagógico y busca el diálogo entre las partes."
+  ]
+ },
+ {
+  "clave": "am-cv-004",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Ruta de atención (Ley 1620)",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1965 de 2013 (art. 42, par.), ¿en qué situaciones pueden participar los estudiantes capacitados como mediadores o conciliadores escolares?",
+  "opciones": [
+   "En las situaciones tipo II, cuando haya daño al cuerpo sin incapacidad.",
+   "En las situaciones tipo III, como apoyo a la Policía.",
+   "En todas las situaciones, siempre que el comité lo autorice en acta.",
+   "En las situaciones tipo I, en los términos fijados en el manual de convivencia."
+  ],
+  "correcta": 3,
+  "explicacion": "Los estudiantes capacitados como mediadores o conciliadores pueden participar en el manejo de las situaciones tipo I, según el manual de convivencia.\n\nFuente: Decreto 1965 de 2013, art. 42, par.",
+  "dificultad": 3,
+  "por_que": [
+   "El tipo II exige remisiones, protección e informes que no se delegan en estudiantes mediadores.",
+   "El tipo III implica presuntos delitos: lo atienden el comité y las autoridades, no estudiantes.",
+   "La norma no lo extiende a todas las situaciones; lo limita al protocolo tipo I.",
+   "El parágrafo está en el artículo del protocolo tipo I: los estudiantes capacitados «podrán participar en el manejo de estos casos en los términos fijados en el Manual de Convivencia»."
+  ],
+  "pistas": [
+   "La mediación entre pares es propia de los conflictos de menor gravedad.",
+   "El parágrafo pertenece al protocolo de las situaciones más leves."
+  ]
+ },
+ {
+  "clave": "am-cv-005",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Ruta de atención (Ley 1620)",
+  "contexto": "",
+  "enunciado": "Según la Ley 1620 de 2013 (art. 30), el componente de seguimiento de la Ruta de Atención Integral se centra en:",
+  "opciones": [
+   "Un proceso continuo de formación que incida sobre las causas de la violencia escolar.",
+   "Asistir de manera inmediata, pertinente, ética e integral a quienes se vean afectados.",
+   "El reporte oportuno al Sistema de Información Unificado de Convivencia Escolar del estado de cada caso.",
+   "El desarrollo de competencias y el ejercicio de los derechos humanos, sexuales y reproductivos."
+  ],
+  "correcta": 2,
+  "explicacion": "La ruta tiene cuatro componentes: promoción (competencias y derechos), prevención (formación sobre las causas), atención (asistencia inmediata según protocolo) y seguimiento (reporte al sistema de información).\n\nFuente: Ley 1620 de 2013, art. 30",
+  "dificultad": 3,
+  "por_que": [
+   "Ese es el componente de prevención: incide sobre las causas y los factores precipitantes.",
+   "Ese es el componente de atención.",
+   "Es el último inciso del art. 30: el seguimiento «se centrará en el reporte oportuno de la información al Sistema de Información Unificado de Convivencia Escolar».",
+   "Ese es el componente de promoción."
+  ],
+  "pistas": [
+   "Cada componente tiene un foco distinto; este mira los casos ya atendidos.",
+   "Tiene que ver con un sistema de información."
+  ]
+ },
+ {
+  "clave": "am-cv-006",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Ruta de atención (Ley 1620)",
+  "contexto": "",
+  "enunciado": "Dos estudiantes discuten por un balón en el descanso y se empujan una sola vez, sin que ninguno resulte lastimado. Según el Decreto 1965 de 2013 (arts. 39 y 40), la situación es:",
+  "opciones": [
+   "Tipo I, porque es un conflicto manejado inadecuadamente, esporádico y sin daño al cuerpo o a la salud.",
+   "Tipo II, porque hubo agresión física, aunque no se presentó de manera repetida.",
+   "Tipo II, porque el empujón causó daño al cuerpo sin generar incapacidad.",
+   "Tipo III, porque toda agresión física es un presunto delito."
+  ],
+  "correcta": 0,
+  "explicacion": "Para clasificar, pregunte: ¿hay presunto delito? (tipo III). Si no, ¿es repetido o sistemático, o causó daño sin incapacidad? (tipo II). Si no, es tipo I.\n\nFuente: Decreto 1965 de 2013, arts. 39 y 40",
+  "dificultad": 4,
+  "por_que": [
+   "El art. 39 define los conflictos manejados inadecuadamente como altercados, enfrentamientos o riñas sin afectación al cuerpo; el art. 40 los ubica en el tipo I.",
+   "Para ser tipo II la agresión debe ser repetida o sistemática, o causar daño al cuerpo o a la salud; aquí no ocurre ninguna de las dos.",
+   "El enunciado dice que nadie resultó lastimado: no hubo daño al cuerpo.",
+   "El tipo III exige una conducta constitutiva de presunto delito; un empujón aislado sin lesión no lo es."
+  ],
+  "pistas": [
+   "Revise si hubo repetición y si hubo daño al cuerpo o a la salud.",
+   "El art. 39 define «conflictos manejados inadecuadamente»."
+  ]
+ },
+ {
+  "clave": "am-cv-007",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Acoso escolar",
+  "contexto": "",
+  "enunciado": "Desde hace dos meses, un grupo de estudiantes excluye deliberadamente a una compañera de los trabajos y difunde rumores sobre ella. Según el Decreto 1965 de 2013 (arts. 39 y 40), la situación es:",
+  "opciones": [
+   "Tipo III, porque difundir rumores es siempre un delito.",
+   "Tipo II, porque es agresión relacional que se presenta de manera repetida o sistemática.",
+   "Tipo I, porque no hay daño al cuerpo ni a la salud.",
+   "Tipo I, porque la agresión relacional no está definida en el Decreto 1965."
+  ],
+  "correcta": 1,
+  "explicacion": "La agresión relacional repetida o sistemática, sin características de delito, es una situación tipo II.\n\nFuente: Decreto 1965 de 2013, arts. 39 y 40",
+  "dificultad": 4,
+  "por_que": [
+   "No hay elementos de presunto delito; el tipo III exige una conducta punible.",
+   "La agresión relacional (excluir de grupos, difundir rumores) está en el art. 39, num. 3, lit. d; al ser repetida o sistemática, es tipo II (art. 40, num. 2, lit. a).",
+   "La falta de daño físico no basta: la repetición o sistematicidad la convierte en tipo II.",
+   "El art. 39, num. 3, lit. d, define la agresión relacional e incluye excluir y difundir rumores."
+  ],
+  "pistas": [
+   "Excluir y difundir rumores es una forma de agresión definida en el art. 39.",
+   "Fíjese en la duración: dos meses."
+  ]
+ },
+ {
+  "clave": "am-cv-008",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Ruta de atención (Ley 1620)",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1965 de 2013 (art. 23), el comité escolar de convivencia sesiona:",
+  "opciones": [
+   "Como mínimo tres veces al año; las sesiones extraordinarias las convoca el consejo directivo.",
+   "Solo cuando se presenta una situación tipo II o tipo III.",
+   "Como mínimo una vez cada dos meses; las sesiones extraordinarias las convoca su presidente cuando las circunstancias lo exijan o a solicitud de cualquier integrante.",
+   "Como mínimo una vez por mes; las sesiones extraordinarias las convoca el personero."
+  ],
+  "correcta": 2,
+  "explicacion": "El comité escolar de convivencia sesiona como mínimo una vez cada dos meses; las extraordinarias las convoca su presidente.\n\nFuente: Decreto 1965 de 2013, art. 23",
+  "dificultad": 3,
+  "por_que": [
+   "Tres veces al año es el mínimo del consejo de padres (Decreto 1286, art. 6).",
+   "El comité tiene sesiones periódicas obligatorias, no solo cuando hay casos.",
+   "Es el art. 23 del Decreto 1965.",
+   "Una vez por mes es la convocatoria ordinaria del consejo directivo (Decreto 1860, art. 21); el comité de convivencia sesiona mínimo cada dos meses."
+  ],
+  "pistas": [
+   "Tiene sesiones periódicas obligatorias, más espaciadas que las del consejo directivo.",
+   "Las extraordinarias las convoca quien preside el comité."
+  ]
+ },
+ {
+  "clave": "am-cv-009",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Ruta de atención (Ley 1620)",
+  "contexto": "",
+  "enunciado": "En un centro educativo rural no hay los integrantes para conformar el comité escolar de convivencia completo. Según el Decreto 1965 de 2013 (art. 22, par. 2), ¿cómo se integra?",
+  "opciones": [
+   "Como mínimo por el director, un padre de familia y el personero; lo preside el padre de familia.",
+   "No se integra: lo reemplaza el comité municipal de convivencia escolar.",
+   "Como mínimo por el representante de los docentes, el presidente del consejo de padres y el representante de los estudiantes; lo preside el presidente del consejo de padres.",
+   "Como mínimo por el representante de los docentes, el presidente del consejo de padres y el representante de los estudiantes; lo preside el docente."
+  ],
+  "correcta": 3,
+  "explicacion": "En los centros educativos sin integrantes suficientes, el comité lo conforman como mínimo el representante de los docentes, el presidente del consejo de padres y el representante de los estudiantes, y lo preside el docente.\n\nFuente: Decreto 1965 de 2013, art. 22, par. 2",
+  "dificultad": 4,
+  "por_que": [
+   "La norma no menciona al personero en este caso y la presidencia es del docente.",
+   "El comité es obligatorio en todas las instituciones y centros educativos (art. 22).",
+   "La integración es correcta, pero la presidencia es del docente, no del padre de familia.",
+   "Es el par. 2 del art. 22: el comité mínimo lo integran esas tres personas «En este caso, el docente será quien presida el comité»."
+  ],
+  "pistas": [
+   "La norma prevé un comité mínimo de tres personas.",
+   "La presidencia queda en manos del único educador del comité."
+  ]
+ },
+ {
+  "clave": "am-cv-010",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Ruta de atención (Ley 1620)",
+  "contexto": "",
+  "enunciado": "Según la Ley 1620 de 2013 (art. 13, num. 4), frente a las situaciones conflictivas que afectan la convivencia, el comité escolar de convivencia puede:",
+  "opciones": [
+   "Decidir en única instancia la sanción, por solicitud de cualquier miembro de la comunidad.",
+   "Convocar a un espacio de conciliación, por solicitud de cualquier miembro de la comunidad o de oficio, con el estudiante acompañado por su acudiente o un compañero.",
+   "Imponer una conciliación obligatoria, por solicitud del rector, con el estudiante acompañado por un abogado.",
+   "Convocar a un espacio de conciliación solo por solicitud escrita de los padres, sin la presencia del estudiante."
+  ],
+  "correcta": 1,
+  "explicacion": "El comité puede convocar espacios de conciliación a solicitud de cualquier miembro de la comunidad o de oficio, para evitar perjuicios irremediables.\n\nFuente: Ley 1620 de 2013, art. 13, num. 4",
+  "dificultad": 4,
+  "por_que": [
+   "El num. 4 habla de conciliar, no de sancionar en única instancia.",
+   "Es el num. 4 del art. 13: convocar a conciliación por solicitud de cualquier miembro o de oficio; el estudiante va acompañado por el padre, madre, acudiente o un compañero.",
+   "La conciliación se convoca, no se impone, y la norma no exige abogado.",
+   "Puede pedirla cualquier miembro de la comunidad o convocarse de oficio, y el estudiante participa acompañado."
+  ],
+  "pistas": [
+   "El comité puede actuar a petición de parte o por iniciativa propia.",
+   "El estudiante no va solo: la norma dice quién puede acompañarlo."
+  ]
+ },
+ {
+  "clave": "am-cv-011",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Ruta de atención (Ley 1620)",
+  "contexto": "",
+  "enunciado": "Según la Ley 1620 de 2013 (art. 31), las situaciones de alto riesgo que no pueden resolverse por las vías del manual de convivencia y requieren la intervención de otras entidades son trasladadas:",
+  "opciones": [
+   "Por el rector, de conformidad con las decisiones del comité escolar de convivencia, al ICBF, la comisaría de familia, la personería o la Policía de Infancia y Adolescencia, según corresponda.",
+   "Por el comité escolar de convivencia, de conformidad con las decisiones del rector, a la secretaría de educación.",
+   "Por el docente que conoció el caso, directamente y sin pasar por el comité, a la Fiscalía.",
+   "Por el personero de los estudiantes, de conformidad con las decisiones del consejo directivo, a la Defensoría del Pueblo."
+  ],
+  "correcta": 0,
+  "explicacion": "Agotada la instancia escolar, el rector traslada las situaciones de alto riesgo al ICBF, la comisaría de familia, la personería o la Policía de Infancia y Adolescencia, de acuerdo con lo que decida el comité.\n\nFuente: Ley 1620 de 2013, art. 31",
+  "dificultad": 4,
+  "por_que": [
+   "Es el art. 31: las situaciones «serán trasladadas por el rector de la institución, de conformidad con las decisiones del Comité Escolar de Convivencia» a esas entidades.",
+   "Invierte los papeles: decide el comité y traslada el rector; y las entidades son de protección y policía de infancia, no la secretaría.",
+   "El docente identifica y reporta al comité (art. 19); el traslado lo hace el rector según las decisiones del comité.",
+   "El personero no hace este traslado ni lo decide el consejo directivo."
+  ],
+  "pistas": [
+   "Quien traslada representa al establecimiento; quien decide es el órgano colegiado de convivencia.",
+   "Las entidades nombradas son de protección y de policía de infancia."
+  ]
+ },
+ {
+  "clave": "am-cv-012",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Manual de convivencia",
+  "contexto": "",
+  "enunciado": "Según la Ley 1620 de 2013 (art. 18, num. 3), frente a la revisión anual del PEI, el manual de convivencia y el SIEE, al rector le corresponde:",
+  "opciones": [
+   "Aprobar su revisión y ajuste anual, sin un proceso participativo, en el marco del Plan de Mejoramiento Institucional.",
+   "Delegar su revisión y ajuste anual en el comité escolar de convivencia, en el marco del Plan de Mejoramiento Institucional.",
+   "Liderar su revisión cada cuatro años, en un proceso participativo, en el marco del Plan Decenal de Educación.",
+   "Liderar su revisión y ajuste anual, en un proceso participativo que involucre a los estudiantes y a la comunidad, en el marco del Plan de Mejoramiento Institucional."
+  ],
+  "correcta": 3,
+  "explicacion": "El rector lidera la revisión anual y participativa del PEI, el manual de convivencia y el SIEE, en el marco del Plan de Mejoramiento Institucional.\n\nFuente: Ley 1620 de 2013, art. 18, num. 3",
+  "dificultad": 4,
+  "por_que": [
+   "La norma exige un proceso participativo y el verbo es liderar, no aprobar.",
+   "La responsabilidad es del rector. El comité lidera el ajuste del manual (Decreto 1965, art. 36), pero no se le delega la revisión del PEI y del SIEE.",
+   "La periodicidad es anual y el marco es el Plan de Mejoramiento Institucional.",
+   "Es el num. 3 del art. 18: «Liderar la revisión y ajuste del proyecto educativo institucional, el manual de convivencia, y el sistema institucional de evaluación anualmente, en un proceso participativo…»."
+  ],
+  "pistas": [
+   "La revisión es anual y participativa.",
+   "El verbo es de conducción, no de aprobación."
+  ]
+ },
+ {
+  "clave": "am-cv-013",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Convivencia escolar (Ley 1620)",
+  "contexto": "",
+  "enunciado": "Un docente se entera de que una estudiante recibe mensajes intimidantes de sus compañeros en un grupo de chat. Según la Ley 1620 de 2013 (art. 19, num. 1), el docente debe:",
+  "opciones": [
+   "Reportar la situación al comité de convivencia para que se active el protocolo respectivo.",
+   "Abstenerse de actuar, porque los hechos ocurren fuera del colegio y por medios electrónicos.",
+   "Resolver la situación en su clase con una sanción a los responsables, sin reportarla.",
+   "Pedir a la estudiante que denuncie ante la Policía, sin informar al colegio."
+  ],
+  "correcta": 0,
+  "explicacion": "Los docentes deben identificar, reportar y hacer seguimiento a los casos de acoso, violencia escolar y vulneración de derechos sexuales y reproductivos, también cuando ocurren por medios electrónicos.\n\nFuente: Ley 1620 de 2013, art. 19",
+  "dificultad": 3,
+  "por_que": [
+   "Es el num. 1 del art. 19: «Si la situación de intimidación de la que tienen conocimiento se hace a través de medios electrónicos, igualmente deberá reportar al comité de convivencia para activar el protocolo respectivo».",
+   "La ley contempla expresamente la intimidación por medios electrónicos y obliga a reportarla.",
+   "El docente debe identificar, reportar y hacer seguimiento; no puede resolverlo por su cuenta sin reportarlo.",
+   "Trasladar la carga a la estudiante desconoce la responsabilidad del docente de reportar."
+  ],
+  "pistas": [
+   "La ley contempla expresamente la intimidación por medios electrónicos.",
+   "La responsabilidad del docente tiene tres verbos: identificar, reportar y hacer seguimiento."
+  ]
+ },
+ {
+  "clave": "am-cv-014",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Manual de convivencia",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1965 de 2013 (art. 41, num. 5), las consecuencias aplicables que fijen los protocolos del colegio deben obedecer al principio de:",
+  "opciones": [
+   "Uniformidad, de modo que toda situación del mismo tipo reciba la misma sanción.",
+   "Proporcionalidad entre la situación y las medidas adoptadas.",
+   "Ejemplaridad, para que la sanción disuada a los demás estudiantes.",
+   "Celeridad, para que la sanción se imponga el mismo día de los hechos."
+  ],
+  "correcta": 1,
+  "explicacion": "Las consecuencias deben ser proporcionales a la situación y estar en concordancia con la Constitución, los tratados internacionales, la ley y el manual de convivencia.\n\nFuente: Decreto 1965 de 2013, art. 41, num. 5",
+  "dificultad": 3,
+  "por_que": [
+   "Aplicar la misma sanción sin mirar las circunstancias desconoce la proporcionalidad.",
+   "Es el num. 5 del art. 41: las consecuencias «deben obedecer al principio de proporcionalidad entre la situación y las medidas adoptadas».",
+   "La norma no habla de ejemplaridad; el enfoque es pedagógico y proporcional.",
+   "La atención es oportuna, pero la norma no exige sancionar el mismo día: exige proporcionalidad."
+  ],
+  "pistas": [
+   "La medida debe guardar relación con la gravedad de lo ocurrido.",
+   "Este principio obliga a mirar las circunstancias de cada caso."
+  ]
+ },
+ {
+  "clave": "am-cv-015",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Ruta de atención (Ley 1620)",
+  "contexto": "",
+  "enunciado": "En una situación tipo II se advierte que la estudiante agredida necesita medidas de restablecimiento de derechos. Según el Decreto 1965 de 2013 (art. 43, num. 2), el colegio debe:",
+  "opciones": [
+   "Esperar a que el comité verifique si la solución fue efectiva antes de remitirla.",
+   "Remitir la situación a las autoridades administrativas, en el marco de la Ley 1098 de 2006, y dejar constancia.",
+   "Adoptar directamente las medidas de restablecimiento de derechos, en el marco de la Ley 1098 de 2006.",
+   "Poner la situación en conocimiento de la Policía Nacional por el medio más expedito."
+  ],
+  "correcta": 1,
+  "explicacion": "Cuando se requieren medidas de restablecimiento de derechos, el colegio remite la situación a las autoridades administrativas competentes y deja constancia.\n\nFuente: Decreto 1965 de 2013, art. 43, num. 2",
+  "dificultad": 4,
+  "por_que": [
+   "La remisión no espera el seguimiento; se hace cuando se requieren las medidas.",
+   "Es el num. 2 del art. 43: «remitir la situación a las autoridades administrativas, en el marco de la Ley 1098 de 2006, actuación de la cual se dejará constancia».",
+   "El colegio no restablece derechos: esa es competencia de autoridades administrativas como defensorías y comisarías de familia. Su verbo es remitir.",
+   "Poner en conocimiento de la Policía es propio del tipo III (art. 44, num. 3)."
+  ],
+  "pistas": [
+   "El colegio no es autoridad de restablecimiento de derechos.",
+   "El verbo es enviar el caso a quien sí tiene esa competencia."
+  ]
+ },
+ {
+  "clave": "am-cv-016",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Ruta de atención (Ley 1620)",
+  "contexto": "",
+  "enunciado": "En las situaciones tipo II y tipo III, según el Decreto 1965 de 2013 (arts. 43 y 44), ¿quién reporta la información del caso al Sistema de Información Unificado de Convivencia Escolar?",
+  "opciones": [
+   "El docente que conoció primero la situación.",
+   "El personero de los estudiantes.",
+   "El secretario de educación del municipio.",
+   "El presidente del comité escolar de convivencia."
+  ],
+  "correcta": 3,
+  "explicacion": "En los tipos II y III, el presidente del comité escolar de convivencia reporta el caso al Sistema de Información Unificado de Convivencia Escolar.\n\nFuente: Decreto 1965 de 2013, arts. 43 (num. 9) y 44 (num. 7)",
+  "dificultad": 2,
+  "por_que": [
+   "El docente identifica y reporta al comité, pero el reporte al sistema lo hace el presidente del comité.",
+   "El personero promueve derechos, pero no reporta casos al sistema de información.",
+   "La secretaría no hace el reporte de los casos del colegio.",
+   "Art. 43, num. 9, y art. 44, num. 7: «El Presidente del Comité Escolar de Convivencia reportará la información del caso al aplicativo…»."
+  ],
+  "pistas": [
+   "Es quien preside el comité; en las instituciones educativas suele ser el rector."
+  ]
+ },
+ {
+  "clave": "am-cv-017",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Ruta de atención (Ley 1620)",
+  "contexto": "",
+  "enunciado": "Tras reportar una situación tipo III a la Policía, el presidente cita al comité de convivencia. Según el Decreto 1965 de 2013 (art. 44, num. 5), en esa sesión debe:",
+  "opciones": [
+   "Informar a los participantes todos los detalles del caso y entregarles copia del reporte para su análisis.",
+   "Pedir al comité que decida si el reporte ante la Policía se mantiene o se retira.",
+   "Abstenerse de informar los hechos, porque el caso ya está en manos de la autoridad competente.",
+   "Informar a los participantes de los hechos que motivaron la convocatoria, guardando reserva de la información que pueda atentar contra la intimidad y la confidencialidad de las partes."
+  ],
+  "correcta": 3,
+  "explicacion": "En el tipo III, el comité se informa de los hechos con reserva de la información sensible y del reporte, y adopta de inmediato medidas de protección.\n\nFuente: Decreto 1965 de 2013, art. 44, num. 4 a 6",
+  "dificultad": 4,
+  "por_que": [
+   "La norma exige guardar reserva de lo que afecte la intimidad y del propio reporte.",
+   "El comité no decide sobre el reporte: fue inmediato y obligatorio.",
+   "Sí informa: el num. 5 ordena informar los hechos con reserva, y el num. 6 obliga al comité a adoptar medidas de protección.",
+   "Es el num. 5 del art. 44: informar «guardando reserva de aquella información que pueda atentar contra el derecho a la intimidad y confidencialidad de las partes… así como del reporte realizado»."
+  ],
+  "pistas": [
+   "Informar y proteger la intimidad no son excluyentes.",
+   "Aunque el caso esté en manos de las autoridades, el comité sigue actuando (num. 6)."
+  ]
+ },
+ {
+  "clave": "am-cv-018",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Ruta de atención (Ley 1620)",
+  "contexto": "",
+  "enunciado": "Una situación tipo III ya fue puesta en conocimiento de la Policía. Según el Decreto 1965 de 2013 (art. 44, num. 6), el comité escolar de convivencia:",
+  "opciones": [
+   "Adopta de inmediato las medidas propias del colegio para proteger a la víctima, a quien se atribuye la agresión y a quienes informaron.",
+   "Suspende toda actuación hasta que la autoridad competente se pronuncie.",
+   "Adopta de inmediato medidas para proteger solo a la víctima, porque al presunto agresor lo protege la autoridad.",
+   "Adopta medidas de protección solo si la Policía lo solicita por escrito."
+  ],
+  "correcta": 0,
+  "explicacion": "Aunque el caso esté en manos de las autoridades, el comité adopta de inmediato medidas de protección para todos los involucrados, dentro de sus competencias.\n\nFuente: Decreto 1965 de 2013, art. 44, num. 6",
+  "dificultad": 4,
+  "por_que": [
+   "Es el num. 6 del art. 44: «Pese a que una situación se haya puesto en conocimiento de las autoridades competentes», el comité adopta de manera inmediata medidas para proteger a la víctima, a quien se le atribuye la agresión y a quienes informaron.",
+   "El reporte a la autoridad no suspende la actuación del colegio.",
+   "La protección cubre también a quien se atribuye la agresión y a quienes informaron.",
+   "Las medidas son inmediatas y no dependen de una solicitud de la Policía."
+  ],
+  "pistas": [
+   "El reporte a la autoridad no detiene la actuación del colegio.",
+   "La protección cubre a más de una persona involucrada."
+  ]
+ },
+ {
+  "clave": "am-cv-019",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Convivencia escolar (Ley 1620)",
+  "contexto": "",
+  "enunciado": "Según la Ley 1620 de 2013 (art. 2) y el Decreto 1965 de 2013 (art. 39), ¿qué rasgo distingue el acoso escolar de una agresión escolar aislada?",
+  "opciones": [
+   "En el acoso siempre hay daño físico; en la agresión aislada, nunca.",
+   "El acoso solo puede ocurrir entre estudiantes; la agresión, entre cualquier miembro de la comunidad.",
+   "En el acoso interviene siempre un adulto; en la agresión, solo estudiantes.",
+   "En el acoso hay una conducta intencional, metódica y sistemática, con una relación de poder asimétrica, que se repite o se mantiene en el tiempo."
+  ],
+  "correcta": 3,
+  "explicacion": "El acoso escolar se reconoce por la intención, la sistematicidad, la repetición en el tiempo y la relación de poder asimétrica; puede darse también entre docentes y estudiantes.\n\nFuente: Ley 1620 de 2013, art. 2; Decreto 1965 de 2013, art. 39, num. 3 y 4",
+  "dificultad": 4,
+  "por_que": [
+   "El acoso puede ser psicológico, verbal o por medios electrónicos, sin daño físico; y una agresión aislada puede ser física.",
+   "El art. 39 dice que el acoso «también puede ocurrir por parte de docentes contra estudiantes, o por parte de estudiantes contra docentes».",
+   "La definición no exige la intervención de un adulto.",
+   "El art. 39, num. 4, define el acoso como conducta negativa, intencional, metódica y sistemática, con relación de poder asimétrica, «que se presenta de forma reiterada o a lo largo de un tiempo determinado»."
+  ],
+  "pistas": [
+   "Piense en la repetición y en el desequilibrio de poder.",
+   "El acoso no exige daño físico."
+  ]
+ },
+ {
+  "clave": "am-cv-020",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Convivencia escolar (Ley 1620)",
+  "contexto": "",
+  "enunciado": "Según la Ley 1620 de 2013 (art. 17, num. 4), ¿con qué periodicidad debe el establecimiento revisar y ajustar el PEI, el manual de convivencia y el SIEE?",
+  "opciones": [
+   "Cada dos años, como resultado de la evaluación de la ruta de atención.",
+   "Cada cuatro años, al renovarse el gobierno escolar.",
+   "Solo cuando la secretaría de educación lo ordene.",
+   "Anualmente, en un proceso participativo que involucre a los estudiantes y a la comunidad educativa."
+  ],
+  "correcta": 3,
+  "explicacion": "El establecimiento revisa y ajusta cada año el PEI, el manual de convivencia y el SIEE, con participación de los estudiantes y de la comunidad, a la luz de los enfoques de derechos, de competencias y diferencial.\n\nFuente: Ley 1620 de 2013, art. 17, num. 4",
+  "dificultad": 3,
+  "por_que": [
+   "Cada dos años se actualizan los postulados y protocolos de la ruta a nivel nacional (art. 31, par.); la revisión institucional es anual.",
+   "El gobierno escolar se elige cada año y la revisión de estos documentos también es anual.",
+   "Es una responsabilidad propia del establecimiento, no depende de una orden externa.",
+   "Es el num. 4 del art. 17: revisar y ajustar «anualmente, en un proceso participativo que involucre a los estudiantes y en general a la comunidad educativa»."
+  ],
+  "pistas": [
+   "Es la misma periodicidad con la que el rector lidera esta revisión (art. 18).",
+   "La revisión debe ser participativa."
+  ]
+ },
+ {
+  "clave": "am-cv-021",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Manual de convivencia",
+  "contexto": "",
+  "enunciado": "Según la Ley 1620 de 2013 (art. 21), ¿qué rol concede el manual de convivencia al educador frente a las situaciones que afectan la convivencia escolar?",
+  "opciones": [
+   "El rol de juez y sancionador, además de funciones en la detección temprana de esas situaciones.",
+   "El rol de orientador y mediador, sin funciones de detección, que corresponden al orientador escolar.",
+   "El rol de observador, que reporta al rector sin intervenir en las situaciones.",
+   "El rol de orientador y mediador, además de funciones en la detección temprana de esas situaciones."
+  ],
+  "correcta": 3,
+  "explicacion": "El manual concede al educador el rol de orientador y mediador y funciones de detección temprana; a los estudiantes, un rol activo en la definición de acciones dentro de la ruta.\n\nFuente: Ley 1620 de 2013, art. 21",
+  "dificultad": 4,
+  "por_que": [
+   "La ley no le da al educador un rol de juez; el enfoque es formativo.",
+   "El art. 21 sí le asigna funciones de detección temprana a todo educador.",
+   "El educador no es un observador pasivo: orienta, media y detecta.",
+   "Es el art. 21: «El manual concederá al educador el rol de orientador y mediador… así como funciones en la detección temprana de estas mismas situaciones»."
+  ],
+  "pistas": [
+   "El rol del educador es formativo, no punitivo.",
+   "Además del rol, la norma le asigna funciones de detección."
+  ]
+ },
+ {
+  "clave": "am-cv-022",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Manual de convivencia",
+  "contexto": "",
+  "enunciado": "Según la Ley 1620 de 2013 (art. 21), el manual de convivencia es una herramienta:",
+  "opciones": [
+   "Construida, evaluada y ajustada por la comunidad educativa, con la participación activa de los estudiantes y padres de familia.",
+   "Elaborada por el rector y aprobada por la secretaría de educación.",
+   "Redactada por el comité de convivencia, sin intervención de los estudiantes.",
+   "Expedida por el Ministerio de Educación para todos los colegios del país."
+  ],
+  "correcta": 0,
+  "explicacion": "El manual es de obligatorio cumplimiento, componente esencial del PEI, y debe construirse, evaluarse y ajustarse con la participación activa de estudiantes y padres.\n\nFuente: Ley 1620 de 2013, art. 21",
+  "dificultad": 3,
+  "por_que": [
+   "Es el texto del art. 21: «Es una herramienta construida, evaluada y ajustada por la comunidad educativa, con la participación activa de los estudiantes y padres de familia».",
+   "No lo elabora solo el rector ni lo aprueba la secretaría; lo adopta el consejo directivo (Decreto 1860, art. 23).",
+   "La ley exige la participación activa de los estudiantes.",
+   "El Ministerio reglamenta y da lineamientos, pero cada establecimiento construye su manual."
+  ],
+  "pistas": [
+   "La construcción del manual es colectiva.",
+   "La ley nombra expresamente a dos estamentos cuya participación debe ser activa."
+  ]
+ },
+ {
+  "clave": "am-cv-023",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Convivencia y protección de derechos",
+  "contexto": "",
+  "enunciado": "Durante la clase, un estudiante de 9 años le cuenta a su docente que en casa lo golpean con frecuencia y le muestra moretones. Según la Ley 1098 de 2006 (art. 44, num. 9) y la Ley 1620 de 2013 (art. 19), ¿qué debe hacer el docente?",
+  "opciones": [
+   "Reportar la situación solo si el estudiante acepta por escrito que se informe.",
+   "Reportar la situación a las autoridades competentes por la ruta del colegio, sin esperar a confirmar los hechos con la familia.",
+   "Llamar primero a la familia para confirmar los hechos y, si los niegan, archivar el caso.",
+   "Guardar la confidencia del estudiante y no comentarla con nadie para no perder su confianza."
+  ],
+  "correcta": 1,
+  "explicacion": "Ante señales de maltrato, el docente no investiga ni confronta: reporta por la ruta institucional para que las autoridades competentes actúen.\n\nFuente: Ley 1098 de 2006, art. 44, num. 2 y 9; Ley 1620 de 2013, art. 19",
+  "dificultad": 4,
+  "por_que": [
+   "El reporte no depende del consentimiento escrito del niño.",
+   "La Ley 1098 obliga a los directivos y docentes a reportar a las autoridades competentes las situaciones de maltrato detectadas (art. 44, num. 9), y la Ley 1620 los obliga a identificar y reportar (art. 19). Se reporta por la ruta del colegio.",
+   "Confrontar primero a la familia puede exponer al niño y retrasar su protección; el deber es reportar.",
+   "El deber de reportar prevalece: el niño necesita protección, y el docente puede explicarle con cuidado por qué pide ayuda."
+  ],
+  "pistas": [
+   "Ante un posible maltrato, la prioridad es la protección del niño.",
+   "Confrontar a la familia antes de reportar puede ponerlo en mayor riesgo."
+  ]
+ },
+ {
+  "clave": "am-cv-024",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Infancia y adolescencia (Ley 1098)",
+  "contexto": "",
+  "enunciado": "Según la Ley 1098 de 2006 (art. 45), frente a las sanciones que conlleven maltrato físico o psicológico o afecten la dignidad de los estudiantes:",
+  "opciones": [
+   "Están prohibidas en la educación formal, pero permitidas en la educación no formal.",
+   "Están prohibidas, y también su inclusión bajo cualquier modalidad en los manuales de convivencia.",
+   "Están permitidas en casos graves, si el manual de convivencia las prevé.",
+   "Están permitidas si los padres de familia las autorizan por escrito."
+  ],
+  "correcta": 1,
+  "explicacion": "Está prohibido imponer sanciones crueles, humillantes o degradantes y también incluirlas en el manual de convivencia, en cualquier tipo de educación.\n\nFuente: Ley 1098 de 2006, art. 45",
+  "dificultad": 3,
+  "por_que": [
+   "La prohibición cubre la educación formal, no formal e informal.",
+   "Es el art. 45: los educadores «no podrán imponer sanciones que conlleven maltrato físico o psicológico… Así mismo, queda prohibida su inclusión bajo cualquier modalidad, en los manuales de convivencia escolar».",
+   "Ni la gravedad ni el manual las habilitan: el manual no puede incluirlas.",
+   "La autorización de los padres no hace legal una sanción prohibida."
+  ],
+  "pistas": [
+   "La prohibición alcanza también al contenido del manual.",
+   "La norma cubre todos los tipos de educación."
+  ]
+ },
+ {
+  "clave": "am-cv-025",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Infancia y adolescencia (Ley 1098)",
+  "contexto": "",
+  "enunciado": "Según la Ley 1098 de 2006 (art. 44), frente a las sustancias psicoactivas, los directivos y docentes pondrán en marcha mecanismos para:",
+  "opciones": [
+   "Reportar su consumo a la Fiscalía y retirar del colegio a los estudiantes involucrados.",
+   "Prevenir su tráfico y consumo dentro de las instalaciones y solicitar a las autoridades acciones efectivas contra el tráfico, venta y consumo alrededor del colegio.",
+   "Sancionar su tráfico y consumo dentro de las instalaciones y realizar requisas a los estudiantes alrededor del colegio.",
+   "Prevenir su consumo dentro de las instalaciones y adelantar directamente operativos contra la venta alrededor del colegio."
+  ],
+  "correcta": 1,
+  "explicacion": "Dentro del colegio se previene el tráfico y consumo de sustancias psicoactivas; alrededor, se solicita a las autoridades competentes que actúen.\n\nFuente: Ley 1098 de 2006, art. 44, num. 7",
+  "dificultad": 4,
+  "por_que": [
+   "La ley no ordena retirar a los estudiantes: su enfoque es preventivo y de protección.",
+   "Es el num. 7 del art. 44: «Prevenir el tráfico y consumo… dentro de las instalaciones educativas y solicitar a las autoridades competentes acciones efectivas contra el tráfico, venta y consumo alrededor de las instalaciones».",
+   "La norma usa el verbo prevenir, no sancionar, y no autoriza requisas por fuera del colegio.",
+   "Los operativos alrededor del colegio son de las autoridades; el colegio los solicita."
+  ],
+  "pistas": [
+   "Dentro del colegio el verbo es preventivo; afuera, el colegio pide ayuda.",
+   "Quien actúa alrededor del colegio no es el colegio mismo."
+  ]
+ },
+ {
+  "clave": "am-rq-001",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Porcentajes",
+  "contexto": "",
+  "enunciado": "El precio de un texto escolar sube 20 % y, un mes después, baja 20 %. Respecto al precio inicial, el precio final:",
+  "opciones": [
+   "Es 4 % mayor.",
+   "Es 2 % menor.",
+   "Es 4 % menor.",
+   "Es igual."
+  ],
+  "correcta": 2,
+  "explicacion": "Con base 100: sube a 120; el 20 % de 120 es 24, así que baja a 96. Queda 4 % por debajo del precio inicial.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Tiene el signo invertido: el resultado (0,96) es menor que 1.",
+   "Confunde 0,96 con 0,98; la diferencia con el precio inicial es de 4 puntos sobre 100.",
+   "1,20 × 0,80 = 0,96: el precio final queda 4 % por debajo del inicial.",
+   "Los porcentajes no se compensan: el 20 % de la bajada se calcula sobre un precio mayor que el inicial."
+  ],
+  "pistas": [
+   "Suponga que el precio inicial es 100.",
+   "La bajada del 20 % se aplica sobre el precio ya aumentado, no sobre 100."
+  ]
+ },
+ {
+  "clave": "am-rq-002",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Porcentajes",
+  "contexto": "",
+  "enunciado": "En un colegio, el 40 % de los estudiantes es de primaria y, de ellos, el 25 % usa transporte escolar. ¿Qué porcentaje del total de estudiantes es de primaria y usa transporte?",
+  "opciones": [
+   "25 %",
+   "10 %",
+   "15 %",
+   "65 %"
+  ],
+  "correcta": 1,
+  "explicacion": "Con 100 estudiantes: 40 son de primaria y el 25 % de 40 es 10. Son el 10 % del total.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "El 25 % es solo de los estudiantes de primaria, no del total.",
+   "El 25 % del 40 % es 0,25 × 0,40 = 0,10, es decir, el 10 % del total.",
+   "Resta los porcentajes (40 − 25); un porcentaje de un porcentaje se multiplica.",
+   "Suma los porcentajes (40 + 25), lo que no tiene sentido aquí."
+  ],
+  "pistas": [
+   "Es «el 25 % de una parte»: ¿qué operación corresponde a «de»?",
+   "Pruebe con 100 estudiantes en total."
+  ]
+ },
+ {
+  "clave": "am-rq-003",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Porcentajes",
+  "contexto": "",
+  "enunciado": "La tasa de aprobación de un grado pasó del 40 % al 60 %. ¿Qué afirmación es correcta?",
+  "opciones": [
+   "Aumentó 20 puntos porcentuales, lo que equivale a un aumento del 50 % respecto a la tasa inicial.",
+   "Aumentó 20 %, lo que equivale a 20 puntos porcentuales.",
+   "Aumentó 50 puntos porcentuales, lo que equivale a un aumento del 20 %.",
+   "Aumentó 20 puntos porcentuales, lo que equivale a un aumento del 33 % respecto a la tasa inicial."
+  ],
+  "correcta": 0,
+  "explicacion": "Puntos porcentuales = diferencia directa (60 − 40 = 20). Cambio relativo = diferencia ÷ valor inicial (20 ÷ 40 = 50 %).\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "La diferencia es 60 − 40 = 20 puntos porcentuales; el cambio relativo es 20 ÷ 40 = 0,5, un 50 % más.",
+   "Confunde puntos porcentuales con cambio relativo: 20 puntos sobre una base de 40 son un 50 %.",
+   "Intercambia las dos medidas: son 20 puntos y un aumento relativo del 50 %.",
+   "Calcula el cambio relativo sobre el valor final (20 ÷ 60 ≈ 33 %); se calcula sobre el inicial."
+  ],
+  "pistas": [
+   "Distinga la diferencia entre dos porcentajes del cambio relativo.",
+   "El cambio relativo se calcula sobre el valor inicial."
+  ]
+ },
+ {
+  "clave": "am-rq-004",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Proporcionalidad",
+  "contexto": "",
+  "enunciado": "Si 6 docentes califican 240 exámenes en 4 horas, ¿cuántas horas tardarán 8 docentes en calificar 400 exámenes, trabajando al mismo ritmo?",
+  "opciones": [
+   "Unas 6,7 horas",
+   "Unas 8,9 horas",
+   "3 horas",
+   "5 horas"
+  ],
+  "correcta": 3,
+  "explicacion": "Ritmo: 10 exámenes por docente y hora. Con 8 docentes, 80 por hora; 400 ÷ 80 = 5 horas.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Ajusta por el número de exámenes (4 × 400/240), pero olvida que hay más docentes.",
+   "Trata el número de docentes como directamente proporcional al tiempo; más docentes reducen el tiempo.",
+   "Ajusta por los docentes (4 × 6/8), pero olvida que hay más exámenes.",
+   "Cada docente califica 240 ÷ (6 × 4) = 10 exámenes por hora. Ocho docentes califican 80 por hora: 400 ÷ 80 = 5 horas."
+  ],
+  "pistas": [
+   "Calcule cuántos exámenes califica un docente en una hora.",
+   "Más docentes reducen el tiempo; más exámenes lo aumentan."
+  ]
+ },
+ {
+  "clave": "am-rq-005",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Promedios",
+  "contexto": "",
+  "enunciado": "Un estudiante tiene 3,0; 4,0 y 3,5 en tres evaluaciones de igual peso. ¿Qué nota necesita en la cuarta, también de igual peso, para que su promedio sea 3,8?",
+  "opciones": [
+   "No es posible alcanzar 3,8 en la escala de 1,0 a 5,0.",
+   "4,7",
+   "4,1",
+   "3,8"
+  ],
+  "correcta": 1,
+  "explicacion": "Promedio 3,8 con cuatro notas exige una suma de 15,2. Lleva 10,5, así que necesita 4,7.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Sí es posible: 4,7 está dentro de la escala.",
+   "Necesita una suma de 3,8 × 4 = 15,2; ya tiene 10,5; le faltan 4,7.",
+   "Suma al promedio la diferencia con el promedio actual (3,8 + 0,3); esa compensación no alcanza.",
+   "Sacar 3,8 en la última no sube el promedio hasta 3,8, porque el actual es 3,5."
+  ],
+  "pistas": [
+   "Calcule la suma total que necesita con cuatro notas.",
+   "Reste lo que ya tiene a esa suma."
+  ]
+ },
+ {
+  "clave": "am-rq-006",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Razones",
+  "contexto": "",
+  "enunciado": "En un curso, la razón entre niñas y niños es 3:2. Si hay 35 estudiantes, ¿cuántas niñas hay?",
+  "opciones": [
+   "7",
+   "52",
+   "21",
+   "14"
+  ],
+  "correcta": 2,
+  "explicacion": "La razón 3:2 reparte el total en 5 partes de 7: 21 niñas y 14 niños.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 2,
+  "por_que": [
+   "Ese es el valor de una parte, no el número de niñas.",
+   "Toma la razón como 3/2 del total; el resultado supera los 35 estudiantes.",
+   "3 + 2 = 5 partes; cada parte vale 35 ÷ 5 = 7; las niñas son 3 × 7 = 21.",
+   "Ese es el número de niños (2 × 7)."
+  ],
+  "pistas": [
+   "Sume las partes de la razón.",
+   "Halle cuánto vale una parte."
+  ]
+ },
+ {
+  "clave": "am-rq-007",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Lógica",
+  "contexto": "",
+  "enunciado": "Se sabe que «si un estudiante aprueba todas las áreas, entonces es promovido». ¿Qué afirmación se deduce necesariamente?",
+  "opciones": [
+   "Si un estudiante no aprueba todas las áreas, entonces no es promovido.",
+   "Si un estudiante no es promovido, entonces no aprobó ninguna área.",
+   "Si un estudiante no es promovido, entonces no aprobó todas las áreas.",
+   "Si un estudiante es promovido, entonces aprobó todas las áreas."
+  ],
+  "correcta": 2,
+  "explicacion": "De «si P, entonces Q» solo se deduce «si no Q, entonces no P». La recíproca y la inversa no se deducen; y la negación de «todas» es «al menos una no».\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "Es la inversa: no se sabe qué pasa con quien no aprueba todas.",
+   "Cambia «no aprobó todas» por «no aprobó ninguna»: basta con que falte una.",
+   "Es la contrarrecíproca (si no Q, entonces no P), que siempre equivale a la afirmación original.",
+   "Es la recíproca: alguien podría ser promovido por otra vía sin aprobar todas las áreas."
+  ],
+  "pistas": [
+   "Escriba la afirmación como «si P, entonces Q».",
+   "La única forma siempre equivalente niega ambas partes y las invierte de orden."
+  ]
+ },
+ {
+  "clave": "am-rq-008",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Lógica",
+  "contexto": "",
+  "enunciado": "¿Cuál es la negación de «Todos los docentes del área entregaron la planeación»?",
+  "opciones": [
+   "Ningún docente del área entregó la planeación.",
+   "Algunos docentes del área entregaron la planeación.",
+   "Todos los docentes del área dejaron de entregar la planeación.",
+   "Al menos un docente del área no entregó la planeación."
+  ],
+  "correcta": 3,
+  "explicacion": "La negación de un «todos» es «al menos uno no». «Ninguno» es el contrario, no la negación.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "Es una afirmación más fuerte que la negación: exige que nadie entregara.",
+   "No contradice la original: si todos entregaron, también algunos lo hicieron.",
+   "Equivale a «ninguno entregó», que es más fuerte que la negación.",
+   "Para que «todos entregaron» sea falsa basta con que uno no lo haya hecho."
+  ],
+  "pistas": [
+   "¿Qué basta para que «todos» sea falso?",
+   "La negación de «todos son» es «alguno no es»."
+  ]
+ },
+ {
+  "clave": "am-rq-009",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Lógica",
+  "contexto": "",
+  "enunciado": "«Todos los integrantes del comité son docentes. Algunos docentes son directores de grupo.» ¿Qué se puede concluir con certeza?",
+  "opciones": [
+   "No se puede asegurar que algún integrante del comité sea director de grupo.",
+   "Ningún integrante del comité es director de grupo.",
+   "Todos los directores de grupo son integrantes del comité.",
+   "Algunos integrantes del comité son directores de grupo."
+  ],
+  "correcta": 0,
+  "explicacion": "Con diagramas: el comité está dentro de los docentes, y los directores de grupo son parte de los docentes, pero pueden o no cruzarse con el comité.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Las premisas no relacionan a los directores de grupo con el comité: puede haberlos o no.",
+   "Tampoco se puede asegurar: podría haber directores de grupo en el comité.",
+   "No se deduce: la información va del comité hacia los docentes, no al revés.",
+   "Los docentes que son directores de grupo podrían no estar en el comité."
+  ],
+  "pistas": [
+   "Dibuje los conjuntos: el comité dentro de los docentes.",
+   "El grupo de directores puede quedar dentro o fuera del comité."
+  ]
+ },
+ {
+  "clave": "am-rq-010",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Secuencias",
+  "contexto": "",
+  "enunciado": "¿Qué número sigue en la secuencia 2, 6, 12, 20, 30, …?",
+  "opciones": [
+   "42",
+   "40",
+   "36",
+   "44"
+  ],
+  "correcta": 0,
+  "explicacion": "Diferencias: 4, 6, 8, 10, 12. El siguiente término es 42 = 6 × 7.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Las diferencias son 4, 6, 8, 10; la siguiente es 12: 30 + 12 = 42 (además, cada término es n × (n + 1)).",
+   "Repite la última diferencia (+10); las diferencias crecen de 2 en 2.",
+   "Suma 6, que fue una diferencia anterior.",
+   "Suma 14, saltándose la diferencia 12."
+  ],
+  "pistas": [
+   "Observe las diferencias entre términos consecutivos.",
+   "Las diferencias también forman una secuencia."
+  ]
+ },
+ {
+  "clave": "am-rq-011",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Conteo y probabilidad",
+  "contexto": "",
+  "enunciado": "Se va a elegir un comité de 3 personas entre 6 docentes, sin cargos distintos. ¿Cuántos comités diferentes pueden formarse?",
+  "opciones": [
+   "216",
+   "20",
+   "120",
+   "18"
+  ],
+  "correcta": 1,
+  "explicacion": "Sin cargos, el orden no importa: 120 ordenamientos ÷ 6 formas de ordenar a cada trío = 20 comités.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Calcula 6³, como si una persona pudiera elegirse varias veces.",
+   "Como no hay cargos, el orden no importa: C(6,3) = 6 × 5 × 4 ÷ (3 × 2 × 1) = 20.",
+   "Cuenta los ordenamientos (6 × 5 × 4) como si hubiera cargos distintos.",
+   "Multiplica 6 × 3 sin justificación combinatoria."
+  ],
+  "pistas": [
+   "¿Importa el orden en que se elige a las personas?",
+   "Si no importa, divida los ordenamientos entre las formas de ordenar a 3 personas."
+  ]
+ },
+ {
+  "clave": "am-rq-012",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Conteo y probabilidad",
+  "contexto": "",
+  "enunciado": "Entre 6 docentes se elegirán un presidente, un secretario y un vocal (cargos distintos, una persona por cargo). ¿De cuántas maneras puede hacerse?",
+  "opciones": [
+   "216",
+   "18",
+   "120",
+   "20"
+  ],
+  "correcta": 2,
+  "explicacion": "Presidente: 6 opciones; secretario: 5; vocal: 4. Total: 120. Si no hubiera cargos, serían 20.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "Permite que una misma persona ocupe varios cargos (6³).",
+   "Multiplica 6 × 3 sin justificación combinatoria.",
+   "Con cargos distintos el orden importa: 6 × 5 × 4 = 120.",
+   "Sería la respuesta sin cargos (combinaciones); aquí cada cargo distingue el orden."
+  ],
+  "pistas": [
+   "Compare con elegir un comité sin cargos: ¿qué cambia cuando los cargos son distintos?",
+   "Elija primero al presidente, luego al secretario y luego al vocal."
+  ]
+ },
+ {
+  "clave": "am-rq-013",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Conteo y probabilidad",
+  "contexto": "",
+  "enunciado": "En una bolsa hay 3 fichas rojas y 2 azules. Se sacan dos fichas, una tras otra, sin devolver la primera. ¿Cuál es la probabilidad de que ambas sean rojas?",
+  "opciones": [
+   "3/5",
+   "1/2",
+   "3/10",
+   "9/25"
+  ],
+  "correcta": 2,
+  "explicacion": "Sin reposición: 3/5 × 2/4 = 3/10. Con reposición sería 3/5 × 3/5 = 9/25.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Es solo la probabilidad de que la primera sea roja.",
+   "No corresponde a ningún cálculo correcto del experimento.",
+   "3/5 para la primera y 2/4 para la segunda (queda una roja menos): 3/5 × 2/4 = 6/20 = 3/10.",
+   "Es la probabilidad con reposición (3/5 × 3/5); aquí la primera ficha no se devuelve."
+  ],
+  "pistas": [
+   "Calcule la probabilidad de la primera y luego la de la segunda con lo que queda.",
+   "Sin reposición, para la segunda extracción quedan 4 fichas."
+  ]
+ },
+ {
+  "clave": "am-rq-014",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Conteo y probabilidad",
+  "contexto": "",
+  "enunciado": "En una bolsa hay 3 fichas rojas y 2 azules. Se saca una ficha, se devuelve a la bolsa y se saca otra. ¿Cuál es la probabilidad de que ambas sean rojas?",
+  "opciones": [
+   "3/5",
+   "9/25",
+   "3/10",
+   "6/25"
+  ],
+  "correcta": 1,
+  "explicacion": "Con reposición, cada extracción tiene probabilidad 3/5 de ser roja: 3/5 × 3/5 = 9/25.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "Es solo la probabilidad de que una extracción sea roja.",
+   "Con reposición, las dos extracciones son iguales e independientes: 3/5 × 3/5 = 9/25.",
+   "Es la probabilidad sin reposición; aquí la ficha se devuelve.",
+   "Es la probabilidad de sacar exactamente una roja y una azul en ese orden (3/5 × 2/5)."
+  ],
+  "pistas": [
+   "¿Cambia la bolsa después de la primera extracción?",
+   "Si la bolsa no cambia, la segunda extracción tiene la misma probabilidad que la primera."
+  ]
+ },
+ {
+  "clave": "am-rq-015",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Interpretación de tablas",
+  "contexto": "",
+  "enunciado": "En un simulacro, el grupo 9A (30 estudiantes) obtuvo un promedio de 62 puntos y el grupo 9B (20 estudiantes), un promedio de 72. ¿Cuál es el promedio de todos los estudiantes de noveno?",
+  "opciones": [
+   "66",
+   "67",
+   "65",
+   "68"
+  ],
+  "correcta": 0,
+  "explicacion": "Total de puntos: 1 860 + 1 440 = 3 300, entre 50 estudiantes: 66. El promedio simple (67) ignora el tamaño de los grupos.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Promedio ponderado: (30 × 62 + 20 × 72) ÷ 50 = 3 300 ÷ 50 = 66.",
+   "Es el promedio simple de los dos promedios; no pesa el tamaño de cada grupo.",
+   "Se acerca a 9A, pero el cálculo ponderado da exactamente 66.",
+   "Da más peso al grupo pequeño; el grupo de 30 estudiantes acerca el resultado a 62."
+  ],
+  "pistas": [
+   "Los grupos no tienen el mismo número de estudiantes.",
+   "Calcule el total de puntos de cada grupo."
+  ]
+ },
+ {
+  "clave": "am-rq-016",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Porcentajes",
+  "contexto": "",
+  "enunciado": "La matrícula de un colegio bajó de 800 a 680 estudiantes. ¿En qué porcentaje disminuyó?",
+  "opciones": [
+   "12 %",
+   "85 %",
+   "15 %",
+   "Cerca de 17,6 %"
+  ],
+  "correcta": 2,
+  "explicacion": "Disminución = (800 − 680) ÷ 800 = 15 %. Lo que queda es el 85 %.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "Toma la diferencia de 120 como si fuera 12 %.",
+   "Es el porcentaje que queda (680 ÷ 800), no el que disminuyó.",
+   "La disminución es 120; respecto al valor inicial: 120 ÷ 800 = 0,15, es decir, 15 %.",
+   "Divide entre el valor final (120 ÷ 680); el cambio se calcula sobre el inicial."
+  ],
+  "pistas": [
+   "Calcule primero cuántos estudiantes menos hay.",
+   "El cambio porcentual se calcula sobre el valor inicial."
+  ]
+ },
+ {
+  "clave": "am-rq-017",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Proporcionalidad",
+  "contexto": "",
+  "enunciado": "En un mapa a escala 1:50 000, la distancia entre dos sedes de un colegio es de 3,5 cm. ¿Cuál es la distancia real?",
+  "opciones": [
+   "17,5 km",
+   "0,175 km",
+   "175 km",
+   "1,75 km"
+  ],
+  "correcta": 3,
+  "explicacion": "3,5 × 50 000 = 175 000 cm; al dividir entre 100 000 se obtienen 1,75 km.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Se corre una cifra al convertir: 175 000 cm son 1,75 km.",
+   "Se corre una cifra en el otro sentido: 175 000 cm son 1 750 m.",
+   "Confunde 175 000 cm con 175 km.",
+   "3,5 cm × 50 000 = 175 000 cm = 1 750 m = 1,75 km."
+  ],
+  "pistas": [
+   "Multiplique por la escala y luego convierta las unidades.",
+   "1 km = 100 000 cm."
+  ]
+ },
+ {
+  "clave": "am-rq-018",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Problemas",
+  "contexto": "",
+  "enunciado": "La jornada de un colegio empieza a las 6:30 a. m. y tiene 6 clases de 55 minutos y un descanso de 30 minutos. ¿A qué hora termina?",
+  "opciones": [
+   "12:00 m.",
+   "1:00 p. m.",
+   "12:25 p. m.",
+   "12:30 p. m."
+  ],
+  "correcta": 3,
+  "explicacion": "Clases: 330 minutos; descanso: 30; total: 360 minutos, es decir, 6 horas. La jornada termina a las 12:30 p. m.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Olvida sumar el descanso de 30 minutos.",
+   "Toma las clases como de 60 minutos.",
+   "Error de multiplicación: 6 × 55 = 330, no 325.",
+   "6 × 55 = 330 minutos, más 30 de descanso: 360 minutos = 6 horas. 6:30 + 6 h = 12:30 p. m."
+  ],
+  "pistas": [
+   "Calcule primero la duración total en minutos.",
+   "No olvide el descanso."
+  ]
+ },
+ {
+  "clave": "am-rq-019",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Razones",
+  "contexto": "",
+  "enunciado": "En la sede A hay 1 docente por cada 25 estudiantes y en la sede B, 1 docente por cada 30. Si cada sede tiene 600 estudiantes, ¿cuántos docentes más tiene la sede A que la B?",
+  "opciones": [
+   "5",
+   "20",
+   "24",
+   "4"
+  ],
+  "correcta": 3,
+  "explicacion": "Sede A: 24 docentes; sede B: 20. La sede A tiene 4 docentes más.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "Resta las razones (30 − 25); hay que calcular el número de docentes de cada sede.",
+   "Es el número de docentes de la sede B.",
+   "Es el número de docentes de la sede A.",
+   "Sede A: 600 ÷ 25 = 24 docentes; sede B: 600 ÷ 30 = 20. Diferencia: 4."
+  ],
+  "pistas": [
+   "Calcule cuántos docentes tiene cada sede.",
+   "Luego compare los dos resultados."
+  ]
+ },
+ {
+  "clave": "am-rq-020",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Porcentajes",
+  "contexto": "",
+  "enunciado": "En un ejemplo de nómina, a un salario de $3 200 000 se le descuentan dos conceptos de 4 % cada uno, ambos calculados sobre el salario. ¿Cuánto queda después de los descuentos?",
+  "opciones": [
+   "$2 880 000",
+   "$2 944 000",
+   "$3 072 000",
+   "$2 949 120"
+  ],
+  "correcta": 1,
+  "explicacion": "Dos descuentos sobre la misma base suman 8 %: 3 200 000 × 0,92 = 2 944 000. Si fueran encadenados, quedaría 2 949 120.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "Descuenta 10 % en lugar de 8 %.",
+   "Ambos descuentos se calculan sobre el salario: 8 % de 3 200 000 = 256 000; queda 2 944 000.",
+   "Aplica solo uno de los dos descuentos.",
+   "Calcula el segundo descuento sobre lo que quedó después del primero (0,96 × 0,96); el enunciado dice que ambos se calculan sobre el salario."
+  ],
+  "pistas": [
+   "Fíjese sobre qué valor se calcula cada descuento.",
+   "Si ambos se calculan sobre el salario, los porcentajes se pueden sumar."
+  ]
+ },
+ {
+  "clave": "am-rq-021",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Lógica",
+  "contexto": "",
+  "enunciado": "El reglamento dice: «La salida pedagógica se hace solo si al menos 20 familias firman la autorización». Firmaron 25 familias. ¿Qué se puede concluir?",
+  "opciones": [
+   "Faltan 5 firmas para que la salida se haga.",
+   "No se puede asegurar que la salida se haga.",
+   "La salida se hace con seguridad.",
+   "La salida no se hace."
+  ],
+  "correcta": 1,
+  "explicacion": "«A solo si B» significa que B es necesaria para A: si no hay B, no hay A; pero B no asegura A.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "Hay 25 firmas, más de las 20 exigidas.",
+   "«Solo si» expresa una condición necesaria: sin 20 firmas no hay salida, pero tener las firmas no garantiza que se haga.",
+   "Confunde condición necesaria con suficiente: la regla no dice que 20 firmas basten.",
+   "Las firmas sí se cumplen; la regla no impide la salida."
+  ],
+  "pistas": [
+   "Distinga «si» de «solo si».",
+   "«Solo si» indica algo indispensable, no algo que baste."
+  ]
+ },
+ {
+  "clave": "am-rq-022",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Lógica",
+  "contexto": "",
+  "enunciado": "El reglamento dice: «Si al menos 20 familias firman la autorización, la salida pedagógica se hace». Firmaron 15 familias. ¿Qué se puede concluir?",
+  "opciones": [
+   "La salida no se hace.",
+   "La salida se hace con seguridad.",
+   "La salida queda aplazada hasta completar las firmas.",
+   "No se puede asegurar que la salida no se haga."
+  ],
+  "correcta": 3,
+  "explicacion": "Una condición suficiente («si B, entonces A») no dice nada cuando B no ocurre. Negar el antecedente es un error de razonamiento.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "Es la falacia de negar el antecedente: de «si B, entonces A» y «no B» no se sigue «no A».",
+   "Con 15 firmas la condición no se cumple, así que la regla no garantiza la salida.",
+   "La regla no habla de aplazamientos.",
+   "«Si B, entonces A» dice qué pasa cuando hay 20 firmas, pero no qué pasa cuando no las hay: la salida podría hacerse por otra razón."
+  ],
+  "pistas": [
+   "Compare con la regla «solo si»: aquí la condición basta, pero ¿es indispensable?",
+   "La regla no dice qué pasa cuando hay menos de 20 firmas."
+  ]
+ },
+ {
+  "clave": "am-rq-023",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Interpretación de tablas",
+  "contexto": "",
+  "enunciado": "El porcentaje de estudiantes en nivel satisfactorio fue 40 % en 2022, 45 % en 2023 y 54 % en 2024. ¿Qué afirmación es correcta?",
+  "opciones": [
+   "Entre 2023 y 2024 subió 9 puntos porcentuales, un aumento relativo del 20 % respecto a 2023.",
+   "Entre 2023 y 2024 subió 9 %, igual que 9 puntos porcentuales.",
+   "Entre 2023 y 2024 subió 20 puntos porcentuales.",
+   "Entre 2022 y 2024 subió 14 %, igual que 14 puntos porcentuales."
+  ],
+  "correcta": 0,
+  "explicacion": "Diferencia: 9 puntos. Cambio relativo: 9 ÷ 45 = 20 %. Entre 2022 y 2024: 14 puntos, un 35 % más.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "54 − 45 = 9 puntos; 9 ÷ 45 = 0,20, un 20 % más que en 2023.",
+   "Confunde puntos porcentuales con cambio relativo.",
+   "El 20 % es el aumento relativo; la diferencia es de 9 puntos.",
+   "De 40 a 54 son 14 puntos, pero el aumento relativo es 14 ÷ 40 = 35 %."
+  ],
+  "pistas": [
+   "Calcule la diferencia y luego divídala entre el valor del año anterior.",
+   "Puntos porcentuales y cambio relativo casi nunca coinciden."
+  ]
+ },
+ {
+  "clave": "am-rq-024",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Promedios",
+  "contexto": "",
+  "enunciado": "Las notas de 7 estudiantes son 1,5; 3,0; 3,2; 3,4; 3,6; 3,8 y 4,9. ¿Qué afirmación es correcta?",
+  "opciones": [
+   "La mediana es 3,2.",
+   "La mediana (3,4) es mayor que la media (cerca de 3,34).",
+   "La media es mayor que la mediana.",
+   "La media y la mediana son iguales a 3,4."
+  ],
+  "correcta": 1,
+  "explicacion": "Media ≈ 3,34; mediana = 3,4. Un valor muy bajo (1,5) jala la media hacia abajo, pero no mueve la mediana.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "La mediana es el valor central (el cuarto de siete): 3,4.",
+   "Suma 23,4; media = 23,4 ÷ 7 ≈ 3,34. Con los datos ordenados, el cuarto valor (mediana) es 3,4.",
+   "La nota de 1,5 baja la media más de lo que 4,9 la sube.",
+   "La media no es 3,4: es aproximadamente 3,34."
+  ],
+  "pistas": [
+   "Ordene los datos y ubique el valor central.",
+   "Calcule la media y observe el efecto del 1,5."
+  ]
+ },
+ {
+  "clave": "am-rq-025",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Porcentajes",
+  "contexto": "",
+  "enunciado": "En una prueba de 40 preguntas, Ana acertó el 65 %. ¿Cuántas preguntas falló?",
+  "opciones": [
+   "26",
+   "15",
+   "35",
+   "14"
+  ],
+  "correcta": 3,
+  "explicacion": "Si acertó el 65 %, falló el 35 %: 14 de 40 preguntas.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 2,
+  "por_que": [
+   "Esas son las que acertó (0,65 × 40).",
+   "Error de cálculo: 0,35 × 40 = 14.",
+   "Es el porcentaje que falló, no el número de preguntas.",
+   "Falló el 35 %: 0,35 × 40 = 14."
+  ],
+  "pistas": [
+   "¿Qué porcentaje falló?",
+   "Calcule ese porcentaje de 40."
+  ]
+ },
+ {
+  "clave": "am-rq-026",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Proporcionalidad",
+  "contexto": "",
+  "enunciado": "Con 4 llaves iguales, un tanque se llena en 9 horas. ¿Cuántas llaves iguales se necesitan para llenarlo en 6 horas?",
+  "opciones": [
+   "7",
+   "6",
+   "Cerca de 2,7",
+   "3"
+  ],
+  "correcta": 1,
+  "explicacion": "El producto llaves × horas es constante (36). Para 6 horas se necesitan 36 ÷ 6 = 6 llaves.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "Suma una llave por cada hora menos; la relación es multiplicativa, no aditiva.",
+   "Es proporcionalidad inversa: 4 × 9 = 36 llave-horas; 36 ÷ 6 = 6 llaves.",
+   "Trata la relación como directa (4 × 6/9); menos tiempo exige más llaves.",
+   "No corresponde a la relación inversa entre llaves y tiempo."
+  ],
+  "pistas": [
+   "Si hay más llaves, ¿el tanque tarda más o menos?",
+   "Calcule el trabajo total en «llave-horas»."
+  ]
+ },
+ {
+  "clave": "am-rq-027",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Secuencias",
+  "contexto": "",
+  "enunciado": "En la secuencia 1, 1, 2, 3, 5, 8, … cada término es la suma de los dos anteriores. ¿Cuál es el décimo término?",
+  "opciones": [
+   "89",
+   "50",
+   "55",
+   "34"
+  ],
+  "correcta": 2,
+  "explicacion": "Siguiendo la regla: 13, 21, 34, 55. El décimo término es 55.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Es el undécimo término.",
+   "No sigue la regla de sumar los dos anteriores.",
+   "1, 1, 2, 3, 5, 8, 13, 21, 34, 55: el décimo término es 55.",
+   "Es el noveno término."
+  ],
+  "pistas": [
+   "Escriba los términos uno por uno.",
+   "Cuente bien las posiciones: el primer 1 es el término 1."
+  ]
+ },
+ {
+  "clave": "am-rq-028",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Problemas",
+  "contexto": "",
+  "enunciado": "Un docente reparte 84 hojas y 60 lápices en paquetes iguales, sin que sobre nada y con el mayor número posible de paquetes. ¿Cuántos paquetes arma y qué lleva cada uno?",
+  "opciones": [
+   "12 paquetes, cada uno con 5 hojas y 7 lápices.",
+   "12 paquetes, cada uno con 7 hojas y 5 lápices.",
+   "6 paquetes, cada uno con 14 hojas y 10 lápices.",
+   "420 paquetes, cada uno con una hoja y un lápiz."
+  ],
+  "correcta": 1,
+  "explicacion": "mcd(84, 60) = 12 paquetes; cada uno lleva 7 hojas y 5 lápices.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "El número de paquetes es correcto, pero intercambia hojas y lápices.",
+   "El mayor número de paquetes es el máximo común divisor: mcd(84, 60) = 12; 84 ÷ 12 = 7 hojas y 60 ÷ 12 = 5 lápices.",
+   "Funciona sin que sobre nada, pero no es el mayor número posible de paquetes.",
+   "420 es el mínimo común múltiplo; no tiene sentido aquí y no alcanzan los materiales."
+  ],
+  "pistas": [
+   "Busque el mayor número que divida exactamente a 84 y a 60.",
+   "Luego divida cada cantidad entre ese número."
+  ]
+ },
+ {
+  "clave": "am-rq-029",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Problemas",
+  "contexto": "",
+  "enunciado": "Un estudiante tiene tutoría de matemáticas cada 4 días y de lectura cada 6 días. Hoy tuvo ambas. ¿Dentro de cuántos días vuelven a coincidir?",
+  "opciones": [
+   "10",
+   "2",
+   "12",
+   "24"
+  ],
+  "correcta": 2,
+  "explicacion": "Múltiplos de 4: 4, 8, 12…; de 6: 6, 12… Coinciden por primera vez a los 12 días.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Suma 4 + 6; la coincidencia se busca con múltiplos.",
+   "Es el máximo común divisor, no el mínimo común múltiplo.",
+   "El mínimo común múltiplo de 4 y 6 es 12.",
+   "Es un múltiplo común (4 × 6), pero no el mínimo."
+  ],
+  "pistas": [
+   "Escriba los múltiplos de 4 y los de 6.",
+   "Busque el primero que aparezca en ambas listas."
+  ]
+ },
+ {
+  "clave": "am-rq-030",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Interpretación de tablas",
+  "contexto": "",
+  "enunciado": "En una encuesta a 200 familias, 120 tienen computador, 90 tienen internet y 50 tienen ambos. ¿Cuántas familias no tienen ninguno de los dos?",
+  "opciones": [
+   "Ninguna, porque 120 + 90 supera a 200.",
+   "50",
+   "90",
+   "40"
+  ],
+  "correcta": 3,
+  "explicacion": "Con un diagrama de Venn: 160 familias tienen al menos uno de los dos, así que 40 no tienen ninguno.\n\nFuente: Elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Suma dos veces a las 50 familias que tienen ambos.",
+   "Confunde «ambos» con «ninguno».",
+   "Es el número de familias con internet.",
+   "Tienen al menos uno: 120 + 90 − 50 = 160. No tienen ninguno: 200 − 160 = 40."
+  ],
+  "pistas": [
+   "Hay familias contadas dos veces.",
+   "Reste a las que tienen ambos para no contarlas doble."
+  ]
+ },
+ {
+  "clave": "am-lc-001",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Evaluar argumentos",
+  "contexto": "Durante años, en muchas aulas la evaluación se redujo a un número al final del período. Ese número informaba poco: no decía qué había aprendido el estudiante ni qué debía hacer para mejorar. La evaluación formativa propone otra cosa: recoger evidencias mientras se aprende y usarlas para ajustar la enseñanza. No se trata de eliminar las calificaciones, que siguen siendo necesarias para certificar, sino de que no sean el único momento en que el docente mira el aprendizaje. Algunos críticos advierten que este enfoque exige más tiempo del que tienen los docentes con grupos numerosos. La objeción es seria, pero confunde evaluar más con calificar más: una pregunta bien hecha al final de la clase puede dar más información que un examen extenso.",
+  "enunciado": "¿Qué hace el autor en la última oración frente a la objeción de los críticos?",
+  "opciones": [
+   "La ignora y repite la definición de evaluación formativa.",
+   "La reconoce como seria y la refuerza con el ejemplo de los exámenes extensos.",
+   "La reconoce como seria y la refuta mostrando que se basa en una confusión.",
+   "La acepta por completo y propone abandonar el enfoque con grupos numerosos."
+  ],
+  "correcta": 2,
+  "explicacion": "El autor concede («es seria») y luego refuta («pero confunde…»), con un ejemplo que muestra que evaluar no exige calificar más.\n\nFuente: Texto de elaboración propia (lectura crítica)",
+  "dificultad": 4,
+  "por_que": [
+   "No la ignora: la menciona y le responde.",
+   "El ejemplo del examen extenso no refuerza la objeción, sino que la debilita: una pregunta breve puede informar más.",
+   "«La objeción es seria, pero confunde evaluar más con calificar más»: concede y luego refuta señalando una confusión.",
+   "El autor no abandona el enfoque: muestra que la objeción parte de una confusión."
+  ],
+  "pistas": [
+   "Observe el conector «pero» después de «La objeción es seria».",
+   "El ejemplo final apoya al autor, no a los críticos."
+  ]
+ },
+ {
+  "clave": "am-lc-002",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Lectura de textos educativos",
+  "contexto": "Durante años, en muchas aulas la evaluación se redujo a un número al final del período. Ese número informaba poco: no decía qué había aprendido el estudiante ni qué debía hacer para mejorar. La evaluación formativa propone otra cosa: recoger evidencias mientras se aprende y usarlas para ajustar la enseñanza. No se trata de eliminar las calificaciones, que siguen siendo necesarias para certificar, sino de que no sean el único momento en que el docente mira el aprendizaje. Algunos críticos advierten que este enfoque exige más tiempo del que tienen los docentes con grupos numerosos. La objeción es seria, pero confunde evaluar más con calificar más: una pregunta bien hecha al final de la clase puede dar más información que un examen extenso.",
+  "enunciado": "Según el texto, ¿qué lugar deben tener las calificaciones?",
+  "opciones": [
+   "Siguen siendo necesarias para certificar, pero no deben ser el único momento de mirar el aprendizaje.",
+   "Son la mejor evidencia de lo que aprendió el estudiante.",
+   "Deben reemplazarse por preguntas al final de cada clase.",
+   "Deben eliminarse, porque informan poco sobre el aprendizaje."
+  ],
+  "correcta": 0,
+  "explicacion": "El autor no rechaza las calificaciones: les reconoce la función de certificar y propone que no sean la única forma de mirar el aprendizaje.\n\nFuente: Texto de elaboración propia (lectura crítica)",
+  "dificultad": 4,
+  "por_que": [
+   "Es lo que afirma el texto: «siguen siendo necesarias para certificar», «sino de que no sean el único momento».",
+   "El texto critica que un número al final «informaba poco».",
+   "La pregunta al final de la clase es un ejemplo de evaluación formativa, no un reemplazo de las calificaciones.",
+   "El texto dice expresamente que no se trata de eliminarlas."
+  ],
+  "pistas": [
+   "Busque la oración que empieza con «No se trata de eliminar…».",
+   "El texto distingue dos funciones: certificar y ajustar la enseñanza."
+  ]
+ },
+ {
+  "clave": "am-lc-003",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Tesis",
+  "contexto": "Durante años, en muchas aulas la evaluación se redujo a un número al final del período. Ese número informaba poco: no decía qué había aprendido el estudiante ni qué debía hacer para mejorar. La evaluación formativa propone otra cosa: recoger evidencias mientras se aprende y usarlas para ajustar la enseñanza. No se trata de eliminar las calificaciones, que siguen siendo necesarias para certificar, sino de que no sean el único momento en que el docente mira el aprendizaje. Algunos críticos advierten que este enfoque exige más tiempo del que tienen los docentes con grupos numerosos. La objeción es seria, pero confunde evaluar más con calificar más: una pregunta bien hecha al final de la clase puede dar más información que un examen extenso.",
+  "enunciado": "¿Cuál es la tesis del texto?",
+  "opciones": [
+   "Las calificaciones numéricas deben desaparecer del aula.",
+   "Los grupos numerosos impiden cualquier forma de evaluación formativa.",
+   "Los exámenes extensos son la mejor manera de evaluar.",
+   "La evaluación debe servir para ajustar la enseñanza mientras se aprende, sin limitarse a la calificación final."
+  ],
+  "correcta": 3,
+  "explicacion": "La tesis es que la evaluación debe acompañar el aprendizaje y orientar la enseñanza, no reducirse a un número final.\n\nFuente: Texto de elaboración propia (lectura crítica)",
+  "dificultad": 3,
+  "por_que": [
+   "El autor dice lo contrario: las calificaciones siguen siendo necesarias.",
+   "Es la objeción de los críticos, que el autor refuta.",
+   "El autor sugiere que una pregunta breve puede informar más que un examen extenso.",
+   "Todo el texto defiende recoger evidencias durante el aprendizaje para ajustar la enseñanza."
+  ],
+  "pistas": [
+   "La tesis es la idea que el autor defiende de principio a fin.",
+   "Descarte las ideas que el autor menciona para refutarlas."
+  ]
+ },
+ {
+  "clave": "am-lc-004",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Evaluar argumentos",
+  "contexto": "Durante años, en muchas aulas la evaluación se redujo a un número al final del período. Ese número informaba poco: no decía qué había aprendido el estudiante ni qué debía hacer para mejorar. La evaluación formativa propone otra cosa: recoger evidencias mientras se aprende y usarlas para ajustar la enseñanza. No se trata de eliminar las calificaciones, que siguen siendo necesarias para certificar, sino de que no sean el único momento en que el docente mira el aprendizaje. Algunos críticos advierten que este enfoque exige más tiempo del que tienen los docentes con grupos numerosos. La objeción es seria, pero confunde evaluar más con calificar más: una pregunta bien hecha al final de la clase puede dar más información que un examen extenso.",
+  "enunciado": "Según el autor, ¿qué supuesto equivocado hay detrás de la objeción de los críticos?",
+  "opciones": [
+   "Que la evaluación formativa elimina las notas.",
+   "Que los grupos numerosos aprenden menos.",
+   "Que las preguntas al final de la clase no sirven para evaluar.",
+   "Que evaluar más implica calificar más."
+  ],
+  "correcta": 3,
+  "explicacion": "Los críticos suponen que más evaluación significa más trabajo de calificación; el autor separa evaluar de calificar.\n\nFuente: Texto de elaboración propia (lectura crítica)",
+  "dificultad": 4,
+  "por_que": [
+   "El texto no atribuye ese supuesto a los críticos.",
+   "Los críticos hablan del tiempo del docente, no del aprendizaje de los grupos.",
+   "Esa es la idea que el autor usa para responder, no el supuesto de los críticos.",
+   "El autor lo dice: la objeción «confunde evaluar más con calificar más»."
+  ],
+  "pistas": [
+   "Busque el verbo «confunde» en la última oración.",
+   "El supuesto tiene que ver con el tiempo que exige calificar."
+  ]
+ },
+ {
+  "clave": "am-lc-005",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Evaluar argumentos",
+  "contexto": "Un estudio en un colegio mostró que los estudiantes que hacían más tareas obtenían mejores notas. A partir de ese dato, el consejo académico propuso duplicar las tareas en todos los grados. Sin embargo, el mismo estudio señalaba que esos estudiantes también contaban con más apoyo en casa y más acceso a libros. Antes de decidir, conviene preguntarse si las tareas causan las mejores notas o si ambas cosas dependen de un tercer factor.",
+  "enunciado": "¿Qué debilidad señala el texto en la propuesta del consejo académico?",
+  "opciones": [
+   "Se basa en un estudio con muy pocos estudiantes.",
+   "No tiene en cuenta la opinión de los padres de familia.",
+   "Toma una causa como si fuera una correlación, al suponer que el apoyo en casa produce las tareas.",
+   "Toma una correlación como si fuera una causa, sin descartar otros factores como el apoyo en casa."
+  ],
+  "correcta": 3,
+  "explicacion": "Que dos cosas aparezcan juntas no prueba que una cause la otra: el apoyo en casa podría explicar ambas.\n\nFuente: Texto de elaboración propia (lectura crítica)",
+  "dificultad": 4,
+  "por_que": [
+   "El texto no habla del tamaño del estudio.",
+   "La opinión de los padres no es la objeción del texto.",
+   "Invierte el problema y añade una relación que el texto no plantea.",
+   "El texto advierte que tareas y notas podrían depender de un tercer factor (apoyo en casa, libros)."
+  ],
+  "pistas": [
+   "¿Qué otro factor tenían los estudiantes que hacían más tareas?",
+   "El texto pregunta si las tareas «causan» las notas."
+  ]
+ },
+ {
+  "clave": "am-lc-006",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Función de un enunciado",
+  "contexto": "Un estudio en un colegio mostró que los estudiantes que hacían más tareas obtenían mejores notas. A partir de ese dato, el consejo académico propuso duplicar las tareas en todos los grados. Sin embargo, el mismo estudio señalaba que esos estudiantes también contaban con más apoyo en casa y más acceso a libros. Antes de decidir, conviene preguntarse si las tareas causan las mejores notas o si ambas cosas dependen de un tercer factor.",
+  "enunciado": "¿Qué función cumple la oración que empieza con «Sin embargo»?",
+  "opciones": [
+   "Resume el resultado principal del estudio.",
+   "Presenta la conclusión final del texto.",
+   "Introduce información que pone en duda la conclusión del consejo académico.",
+   "Confirma la propuesta con un nuevo dato a favor."
+  ],
+  "correcta": 2,
+  "explicacion": "El conector introduce un dato que permite otra explicación y cuestiona la decisión de duplicar las tareas.\n\nFuente: Texto de elaboración propia (lectura crítica)",
+  "dificultad": 3,
+  "por_que": [
+   "El resultado principal se presenta en la primera oración.",
+   "La conclusión es la última oración, que invita a preguntarse por la causa.",
+   "El dato del apoyo en casa abre otra explicación posible para las mejores notas.",
+   "El dato no confirma la propuesta: la debilita."
+  ],
+  "pistas": [
+   "«Sin embargo» introduce un contraste.",
+   "¿El dato nuevo apoya o debilita la propuesta?"
+  ]
+ },
+ {
+  "clave": "am-lc-007",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Evaluar argumentos",
+  "contexto": "Un estudio en un colegio mostró que los estudiantes que hacían más tareas obtenían mejores notas. A partir de ese dato, el consejo académico propuso duplicar las tareas en todos los grados. Sin embargo, el mismo estudio señalaba que esos estudiantes también contaban con más apoyo en casa y más acceso a libros. Antes de decidir, conviene preguntarse si las tareas causan las mejores notas o si ambas cosas dependen de un tercer factor.",
+  "enunciado": "¿Qué información fortalecería más la propuesta de duplicar las tareas?",
+  "opciones": [
+   "Un estudio que compare estudiantes con igual apoyo en casa y encuentre que quienes hacen más tareas obtienen mejores notas.",
+   "Un estudio que muestre que los estudiantes con más tareas tienen más libros en casa.",
+   "La opinión favorable de los docentes del consejo académico.",
+   "Un estudio que muestre que las notas mejoran cuando aumenta el apoyo en casa."
+  ],
+  "correcta": 0,
+  "explicacion": "Comparar grupos con el mismo apoyo en casa aísla el efecto de las tareas; los demás datos apoyan la explicación alternativa o no aportan evidencia.\n\nFuente: Texto de elaboración propia (lectura crítica)",
+  "dificultad": 4,
+  "por_que": [
+   "Al igualar el apoyo en casa se descarta el tercer factor, y la relación entre tareas y notas queda mejor sustentada.",
+   "Refuerza la explicación alternativa (los libros), no la propuesta.",
+   "Una opinión no resuelve la duda sobre la causa.",
+   "Apoya la explicación alternativa: el apoyo en casa, no las tareas."
+  ],
+  "pistas": [
+   "Para fortalecer la propuesta hay que descartar la explicación alternativa.",
+   "Busque un estudio que mantenga igual el apoyo en casa."
+  ]
+ },
+ {
+  "clave": "am-lc-008",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Lectura de textos educativos",
+  "contexto": "Diseñar una clase pensando en el «estudiante promedio» parece razonable, pero ese estudiante no existe. En cualquier grupo hay quienes leen con dificultad, quienes aprenden mejor viendo y quienes necesitan moverse. El Diseño Universal para el Aprendizaje no pide preparar una clase distinta para cada estudiante; pide anticipar la variedad desde el inicio: ofrecer la información de varias maneras, permitir distintas formas de mostrar lo aprendido y buscar diferentes caminos para motivar. Lo que se diseña para algunos termina beneficiando a todos.",
+  "enunciado": "Según el texto, el Diseño Universal para el Aprendizaje pide:",
+  "opciones": [
+   "Anticipar la variedad de estudiantes desde el diseño de la clase.",
+   "Preparar una clase distinta para cada estudiante.",
+   "Diseñar para el estudiante promedio y luego adaptar.",
+   "Adaptar la clase solo para quienes tienen un diagnóstico."
+  ],
+  "correcta": 0,
+  "explicacion": "El DUA anticipa la diversidad desde la planeación: varias formas de presentar la información, de expresar lo aprendido y de motivar.\n\nFuente: Texto de elaboración propia (lectura crítica)",
+  "dificultad": 4,
+  "por_que": [
+   "El texto dice que el DUA «pide anticipar la variedad desde el inicio».",
+   "El texto lo niega expresamente: «no pide preparar una clase distinta para cada estudiante».",
+   "El texto cuestiona el diseño para el «estudiante promedio».",
+   "El texto no limita el diseño a quienes tienen diagnóstico; dice que beneficia a todos."
+  ],
+  "pistas": [
+   "Busque la oración que contrasta lo que el DUA «no pide» con lo que «pide».",
+   "El verbo clave indica pensar antes, no corregir después."
+  ]
+ },
+ {
+  "clave": "am-lc-009",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Función de un enunciado",
+  "contexto": "Diseñar una clase pensando en el «estudiante promedio» parece razonable, pero ese estudiante no existe. En cualquier grupo hay quienes leen con dificultad, quienes aprenden mejor viendo y quienes necesitan moverse. El Diseño Universal para el Aprendizaje no pide preparar una clase distinta para cada estudiante; pide anticipar la variedad desde el inicio: ofrecer la información de varias maneras, permitir distintas formas de mostrar lo aprendido y buscar diferentes caminos para motivar. Lo que se diseña para algunos termina beneficiando a todos.",
+  "enunciado": "En el texto, la afirmación «ese estudiante no existe» sirve para:",
+  "opciones": [
+   "Describir a los estudiantes con dificultades de lectura.",
+   "Concluir que planear las clases es inútil.",
+   "Cuestionar el supuesto de diseñar la clase para un estudiante promedio.",
+   "Afirmar que ningún estudiante aprende en clase."
+  ],
+  "correcta": 2,
+  "explicacion": "La expresión desmonta el supuesto del estudiante promedio para justificar que hay que anticipar la variedad.\n\nFuente: Texto de elaboración propia (lectura crítica)",
+  "dificultad": 3,
+  "por_que": [
+   "Los estudiantes con dificultades se mencionan después, como ejemplo de la variedad.",
+   "El texto propone planear mejor, no dejar de planear.",
+   "Muestra que el «estudiante promedio» es una abstracción: en todo grupo hay variedad.",
+   "El texto no dice que los estudiantes no aprendan."
+  ],
+  "pistas": [
+   "¿A qué «estudiante» se refiere la expresión?",
+   "La oración siguiente da ejemplos de la variedad real de un grupo."
+  ]
+ },
+ {
+  "clave": "am-lc-010",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Lectura de textos educativos",
+  "contexto": "Diseñar una clase pensando en el «estudiante promedio» parece razonable, pero ese estudiante no existe. En cualquier grupo hay quienes leen con dificultad, quienes aprenden mejor viendo y quienes necesitan moverse. El Diseño Universal para el Aprendizaje no pide preparar una clase distinta para cada estudiante; pide anticipar la variedad desde el inicio: ofrecer la información de varias maneras, permitir distintas formas de mostrar lo aprendido y buscar diferentes caminos para motivar. Lo que se diseña para algunos termina beneficiando a todos.",
+  "enunciado": "¿Qué inferencia es coherente con el texto?",
+  "opciones": [
+   "Los estudiantes que aprenden mejor viendo no necesitan leer.",
+   "Con el DUA ya no es necesario evaluar lo aprendido.",
+   "Para aplicar el DUA se necesitan tantos planes como estudiantes.",
+   "Si una docente subtitula un video pensando en un estudiante con baja audición, otros estudiantes también pueden beneficiarse."
+  ],
+  "correcta": 3,
+  "explicacion": "La última oración permite inferir que un apoyo pensado para algunos estudiantes beneficia a muchos otros.\n\nFuente: Texto de elaboración propia (lectura crítica)",
+  "dificultad": 4,
+  "por_que": [
+   "El texto no afirma que algunos estudiantes no necesiten leer.",
+   "El texto pide permitir distintas formas de mostrar lo aprendido, no dejar de evaluar.",
+   "El texto niega que el DUA exija una clase distinta para cada estudiante.",
+   "Aplica la idea final: «Lo que se diseña para algunos termina beneficiando a todos»."
+  ],
+  "pistas": [
+   "Relacione el ejemplo con la última oración del texto.",
+   "Descarte las opciones que contradicen lo que el texto dice que el DUA «no pide»."
+  ]
+ },
+ {
+  "clave": "am-lc-011",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Tesis",
+  "contexto": "Prohibir el celular en el colegio resuelve un problema visible: la distracción. Pero crea otro menos visible: los estudiantes dejan de aprender a usarlo con criterio justamente donde alguien podría enseñarles. Un camino intermedio es acordar con ellos momentos y propósitos de uso, y revisar periódicamente si el acuerdo funciona. La norma impuesta se cumple mientras hay vigilancia; la norma acordada tiene más probabilidades de cumplirse cuando nadie mira.",
+  "enunciado": "¿Qué posición defiende el autor?",
+  "opciones": [
+   "Prohibir el celular hasta que los estudiantes aprendan a usarlo con criterio.",
+   "Acordar con los estudiantes momentos y propósitos de uso del celular, y revisar periódicamente el acuerdo.",
+   "Prohibir el celular porque produce distracción.",
+   "Permitir el uso libre del celular en todas las clases."
+  ],
+  "correcta": 1,
+  "explicacion": "El autor propone una norma acordada con los estudiantes y revisada periódicamente, ni prohibición total ni uso libre.\n\nFuente: Texto de elaboración propia (lectura crítica)",
+  "dificultad": 4,
+  "por_que": [
+   "Es contradictorio con el texto: prohibirlo impide aprender a usarlo con criterio en el colegio.",
+   "Es el «camino intermedio» que propone el autor, respaldado por la última oración.",
+   "El autor reconoce que la prohibición resuelve la distracción, pero dice que crea otro problema.",
+   "El autor no propone uso libre: propone momentos y propósitos acordados."
+  ],
+  "pistas": [
+   "El autor se aparta de dos extremos.",
+   "Busque la expresión «Un camino intermedio»."
+  ]
+ },
+ {
+  "clave": "am-lc-012",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Función de un enunciado",
+  "contexto": "Prohibir el celular en el colegio resuelve un problema visible: la distracción. Pero crea otro menos visible: los estudiantes dejan de aprender a usarlo con criterio justamente donde alguien podría enseñarles. Un camino intermedio es acordar con ellos momentos y propósitos de uso, y revisar periódicamente si el acuerdo funciona. La norma impuesta se cumple mientras hay vigilancia; la norma acordada tiene más probabilidades de cumplirse cuando nadie mira.",
+  "enunciado": "¿Qué relación establece la última oración del texto?",
+  "opciones": [
+   "Equipara la norma impuesta con la acordada, porque ambas requieren vigilancia.",
+   "Afirma que la norma acordada no necesita revisión.",
+   "Contrasta la norma impuesta con la acordada según quién la redacta, sin referirse a su cumplimiento.",
+   "Contrasta la norma impuesta con la acordada según cómo se cumplen cuando no hay vigilancia."
+  ],
+  "correcta": 3,
+  "explicacion": "La oración final compara las dos normas por su cumplimiento sin vigilancia y sustenta la propuesta del autor.\n\nFuente: Texto de elaboración propia (lectura crítica)",
+  "dificultad": 4,
+  "por_que": [
+   "No las equipara: las contrapone.",
+   "El texto propone revisar periódicamente el acuerdo.",
+   "La oración se refiere precisamente al cumplimiento.",
+   "«Se cumple mientras hay vigilancia» frente a «más probabilidades de cumplirse cuando nadie mira»."
+  ],
+  "pistas": [
+   "El punto y coma separa dos ideas opuestas.",
+   "Fíjese en «mientras hay vigilancia» y «cuando nadie mira»."
+  ]
+ },
+ {
+  "clave": "am-lc-013",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Lectura de textos educativos",
+  "contexto": "Prohibir el celular en el colegio resuelve un problema visible: la distracción. Pero crea otro menos visible: los estudiantes dejan de aprender a usarlo con criterio justamente donde alguien podría enseñarles. Un camino intermedio es acordar con ellos momentos y propósitos de uso, y revisar periódicamente si el acuerdo funciona. La norma impuesta se cumple mientras hay vigilancia; la norma acordada tiene más probabilidades de cumplirse cuando nadie mira.",
+  "enunciado": "¿Qué tipo de texto es el anterior, según su propósito?",
+  "opciones": [
+   "Narrativo.",
+   "Instructivo.",
+   "Descriptivo.",
+   "Argumentativo."
+  ],
+  "correcta": 3,
+  "explicacion": "Es argumentativo: plantea un problema, propone una salida y da razones para sostenerla.\n\nFuente: Texto de elaboración propia (lectura crítica)",
+  "dificultad": 2,
+  "por_que": [
+   "No relata una historia con personajes y hechos en el tiempo.",
+   "No da pasos para hacer algo.",
+   "No se limita a describir: defiende una propuesta.",
+   "Presenta un problema, toma posición y la sustenta con razones."
+  ],
+  "pistas": [
+   "¿El autor toma posición frente a un problema?"
+  ]
+ },
+ {
+  "clave": "am-lc-014",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Evaluar argumentos",
+  "contexto": "En el colegio, el 80 % de los estudiantes que reprobaron matemáticas faltó a más de diez clases. Por lo tanto, la mayoría de los estudiantes que faltan a más de diez clases reprueba matemáticas.",
+  "enunciado": "¿Por qué el razonamiento del texto no es válido?",
+  "opciones": [
+   "Invierte la relación: que la mayoría de los reprobados falte mucho no implica que la mayoría de quienes faltan mucho repruebe.",
+   "Porque el 80 % no es una mayoría.",
+   "Porque generaliza a partir de un solo colegio.",
+   "Porque supone que faltar y reprobar son lo mismo."
+  ],
+  "correcta": 0,
+  "explicacion": "De «la mayoría de A es B» no se sigue «la mayoría de B es A». Para concluir, se necesitaría saber cuántos de los que faltan mucho aprueban.\n\nFuente: Texto de elaboración propia (lectura crítica)",
+  "dificultad": 4,
+  "por_que": [
+   "El 80 % se calcula sobre los reprobados; la conclusión habla de los que faltan. Podría haber muchos que faltan y aprueban.",
+   "El 80 % sí es mayoría; el problema es sobre qué grupo se calcula.",
+   "La conclusión se refiere al mismo colegio; el error está en invertir la relación.",
+   "El texto no afirma que sean lo mismo; su error es otro."
+  ],
+  "pistas": [
+   "¿Sobre qué grupo se calcula el 80 %?",
+   "¿La conclusión habla del mismo grupo?"
+  ]
+ },
+ {
+  "clave": "am-lc-015",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Lectura de textos educativos",
+  "contexto": "La rectora no anunció el nuevo horario en la reunión general. Primero se reunió con cada área, escuchó objeciones y ajustó dos franjas. Cuando por fin lo presentó, nadie lo discutió.",
+  "enunciado": "¿Qué se puede inferir del texto?",
+  "opciones": [
+   "Que la reunión general se canceló.",
+   "Que la consulta previa facilitó la aceptación del horario.",
+   "Que los docentes no tenían interés en el horario.",
+   "Que la rectora impuso el horario sin cambios."
+  ],
+  "correcta": 1,
+  "explicacion": "El texto sugiere que escuchar y ajustar antes de presentar favoreció que el horario no se discutiera.\n\nFuente: Texto de elaboración propia (lectura crítica)",
+  "dificultad": 3,
+  "por_que": [
+   "El texto dice que «por fin lo presentó», es decir, sí hubo presentación.",
+   "Escuchó objeciones, ajustó dos franjas y luego nadie discutió el horario: la consulta explica la aceptación.",
+   "Los docentes presentaron objeciones: sí tenían interés.",
+   "El texto dice que ajustó dos franjas."
+  ],
+  "pistas": [
+   "¿Qué hizo la rectora antes de presentar el horario?",
+   "Relacione ese proceso con la reacción final."
+  ]
+ },
+ {
+  "clave": "am-lc-016",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Función de un enunciado",
+  "contexto": "La rectora no anunció el nuevo horario en la reunión general. Primero se reunió con cada área, escuchó objeciones y ajustó dos franjas. Cuando por fin lo presentó, nadie lo discutió.",
+  "enunciado": "En el texto, la palabra «Primero» indica que:",
+  "opciones": [
+   "La consulta con las áreas ocurrió antes de presentar el horario a todos.",
+   "La consulta fue lo más importante para la rectora.",
+   "Hubo un único encuentro con todas las áreas juntas.",
+   "La reunión general ocurrió antes que la consulta."
+  ],
+  "correcta": 0,
+  "explicacion": "«Primero… Cuando por fin…» organiza los hechos en el tiempo.\n\nFuente: Texto de elaboración propia (lectura crítica)",
+  "dificultad": 3,
+  "por_que": [
+   "Marca un orden temporal: primero la consulta y, «por fin», la presentación.",
+   "Aquí «primero» indica orden en el tiempo, no importancia.",
+   "El texto dice que se reunió «con cada área», es decir, con varias por separado.",
+   "Invierte el orden de los hechos."
+  ],
+  "pistas": [
+   "Busque otra expresión de tiempo en el texto.",
+   "«Por fin» confirma el orden."
+  ]
+ },
+ {
+  "clave": "am-lc-017",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Tesis",
+  "contexto": "Algunos afirman que repetir el año ayuda al estudiante a «madurar». Sin embargo, quien repite suele cursar los mismos contenidos con las mismas estrategias que no le funcionaron. Si algo cambia, no es la repetición la que ayuda, sino el apoyo distinto que recibe. Por eso, más que preguntarnos si un estudiante debe repetir, deberíamos preguntarnos qué apoyo necesita, repita o no.",
+  "enunciado": "¿Cuál es la conclusión del texto?",
+  "opciones": [
+   "Repetir el año ayuda al estudiante a madurar.",
+   "La pregunta clave es si el estudiante debe repetir, porque de eso depende el apoyo.",
+   "La pregunta clave es qué apoyo necesita el estudiante, independientemente de si repite.",
+   "Ningún estudiante debe repetir el año."
+  ],
+  "correcta": 2,
+  "explicacion": "La conclusión desplaza la pregunta: no si repite, sino qué apoyo necesita.\n\nFuente: Texto de elaboración propia (lectura crítica)",
+  "dificultad": 4,
+  "por_que": [
+   "Es la idea que el autor discute al comienzo.",
+   "Invierte la conclusión: el autor desplaza la pregunta de la repetición al apoyo.",
+   "La última oración, introducida por «Por eso», propone cambiar la pregunta.",
+   "El texto no prohíbe repetir: dice que la clave es el apoyo, «repita o no»."
+  ],
+  "pistas": [
+   "Busque el conector que introduce la conclusión.",
+   "Fíjese en la expresión «repita o no»."
+  ]
+ },
+ {
+  "clave": "am-lc-018",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Lectura de textos educativos",
+  "contexto": "Algunos afirman que repetir el año ayuda al estudiante a «madurar». Sin embargo, quien repite suele cursar los mismos contenidos con las mismas estrategias que no le funcionaron. Si algo cambia, no es la repetición la que ayuda, sino el apoyo distinto que recibe. Por eso, más que preguntarnos si un estudiante debe repetir, deberíamos preguntarnos qué apoyo necesita, repita o no.",
+  "enunciado": "Según el autor, cuando un estudiante que repite mejora, la mejora se explica por:",
+  "opciones": [
+   "La repetición de los mismos contenidos.",
+   "La madurez que da repetir el año.",
+   "Las mismas estrategias aplicadas por segunda vez.",
+   "El apoyo distinto que recibe."
+  ],
+  "correcta": 3,
+  "explicacion": "El autor atribuye la mejora al apoyo distinto, no a la repetición misma.\n\nFuente: Texto de elaboración propia (lectura crítica)",
+  "dificultad": 4,
+  "por_que": [
+   "El autor niega que la repetición sea la causa.",
+   "Es la creencia que el autor cuestiona.",
+   "El autor dice que esas estrategias «no le funcionaron».",
+   "«Si algo cambia, no es la repetición la que ayuda, sino el apoyo distinto que recibe»."
+  ],
+  "pistas": [
+   "Busque la oración con «no es… sino…»."
+  ]
+ },
+ {
+  "clave": "am-lc-019",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Evaluar argumentos",
+  "contexto": "Algunos afirman que repetir el año ayuda al estudiante a «madurar». Sin embargo, quien repite suele cursar los mismos contenidos con las mismas estrategias que no le funcionaron. Si algo cambia, no es la repetición la que ayuda, sino el apoyo distinto que recibe. Por eso, más que preguntarnos si un estudiante debe repetir, deberíamos preguntarnos qué apoyo necesita, repita o no.",
+  "enunciado": "¿Qué hallazgo debilitaría más el argumento del autor?",
+  "opciones": [
+   "Que algunos docentes creen que repetir ayuda a madurar.",
+   "Que quienes repiten con apoyo adicional mejoran más que quienes repiten sin él.",
+   "Que los estudiantes que repiten con las mismas estrategias y sin apoyo adicional mejoran tanto como quienes reciben apoyo.",
+   "Que el apoyo personalizado mejora el aprendizaje de los estudiantes."
+  ],
+  "correcta": 2,
+  "explicacion": "El argumento se debilita si la repetición, sin cambios en el apoyo, produce mejoras.\n\nFuente: Texto de elaboración propia (lectura crítica)",
+  "dificultad": 4,
+  "por_que": [
+   "Una creencia no es evidencia en contra.",
+   "Apoya al autor: el apoyo marca la diferencia.",
+   "Si sin apoyo se mejora igual, la repetición misma tendría efecto y la tesis del autor pierde fuerza.",
+   "Apoya al autor, no lo debilita."
+  ],
+  "pistas": [
+   "Para debilitar el argumento hay que mostrar que la repetición sola sí ayuda.",
+   "Descarte los hallazgos que favorecen el apoyo."
+  ]
+ },
+ {
+  "clave": "am-lc-020",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Función de un enunciado",
+  "contexto": "Algunos afirman que repetir el año ayuda al estudiante a «madurar». Sin embargo, quien repite suele cursar los mismos contenidos con las mismas estrategias que no le funcionaron. Si algo cambia, no es la repetición la que ayuda, sino el apoyo distinto que recibe. Por eso, más que preguntarnos si un estudiante debe repetir, deberíamos preguntarnos qué apoyo necesita, repita o no.",
+  "enunciado": "La expresión «repita o no», al final del texto, cumple la función de:",
+  "opciones": [
+   "Indicar que el apoyo debe darse en cualquiera de los dos casos.",
+   "Afirmar que repetir es indiferente para el aprendizaje en todos los casos.",
+   "Proponer que se elimine la repetición del año escolar.",
+   "Señalar que la decisión de repetir corresponde al estudiante."
+  ],
+  "correcta": 0,
+  "explicacion": "«Repita o no» indica que la pregunta por el apoyo vale en ambos casos.\n\nFuente: Texto de elaboración propia (lectura crítica)",
+  "dificultad": 4,
+  "por_que": [
+   "La expresión extiende la necesidad de apoyo a quien repite y a quien no.",
+   "El autor no afirma que repetir sea indiferente en todos los casos.",
+   "El texto no propone eliminar la repetición.",
+   "El texto no habla de quién decide la repetición."
+  ],
+  "pistas": [
+   "¿A qué se aplica la pregunta por el apoyo?",
+   "La expresión abarca dos situaciones posibles."
+  ]
+ }
+]

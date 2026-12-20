@@ -1,0 +1,108 @@
+{% load static %}<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{ n.titulo }} · Presentación</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="{% static 'materiales/presentaciones/fuentes.css' %}">
+<style>
+  :root{--acento:#2563eb;--tinta:#1f2937;--suave:#64748b;--papel:#ffffff;--fondo:#0f172a}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--fondo);font-family:Nunito,system-ui,sans-serif;color:var(--tinta)}
+  .np{display:flex;flex-direction:column;height:100%}
+  .np-arriba{display:flex;align-items:center;gap:8px;padding:10px 14px;color:#e2e8f0}
+  .np-arriba .tit{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .np-btn{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;height:38px;padding:0 12px;font:inherit;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+  .np-btn:hover{background:rgba(255,255,255,.24)}
+  .np-escena{flex:1;display:flex;align-items:center;justify-content:center;padding:0 12px;min-height:0}
+  .np-diapo{background:var(--papel);border-radius:18px;width:min(100%,1100px);aspect-ratio:16/9;max-height:100%;padding:clamp(18px,4vw,54px);display:flex;flex-direction:column;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:entra .35s ease}
+  @keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .np-diapo h1{font-family:Fredoka,Nunito,sans-serif;font-size:clamp(1.4rem,3.4vw,2.6rem);margin:0 0 .6em;display:flex;gap:.5em;align-items:center}
+  .np-diapo h1 i{color:var(--acento);font-size:.85em}
+  .np-diapo ul{margin:0;padding-left:1.2em;font-size:clamp(1rem,2vw,1.45rem);line-height:1.45}
+  .np-diapo li{margin:.25em 0}
+  .np-cita{margin-top:auto;background:#eff6ff;border-left:5px solid var(--acento);border-radius:10px;padding:.8em 1em;font-size:clamp(.85rem,1.5vw,1.05rem);color:#1e3a8a}
+  .np-cita b{display:block;font-size:.8em;text-transform:uppercase;letter-spacing:.04em;color:var(--acento);margin-bottom:.25em}
+  .np-cita a{color:inherit}
+  .np-portada{justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff}
+  .np-portada h1{justify-content:center;font-size:clamp(2rem,5vw,3.6rem)}
+  .np-portada h1 i{color:#bfdbfe}
+  .np-portada p{font-size:clamp(1.1rem,2.4vw,1.7rem);margin:0;opacity:.9}
+  .np-opc{display:grid;gap:.5em;margin-top:.4em}
+  .np-opc button{text-align:left;border:2px solid #e2e8f0;background:#fff;border-radius:12px;padding:.6em .9em;font:inherit;font-size:clamp(.95rem,1.8vw,1.2rem);cursor:pointer;display:flex;gap:.6em}
+  .np-opc button:hover{border-color:var(--acento)}
+  .np-opc button b{color:var(--acento)}
+  .np-opc button.bien{border-color:#16a34a;background:#f0fdf4}
+  .np-opc button.mal{border-color:#dc2626;background:#fef2f2}
+  .np-fb{margin-top:.8em;font-size:clamp(.95rem,1.7vw,1.15rem)}
+  .np-q{font-size:clamp(1.05rem,2.1vw,1.5rem);margin:0 0 .4em;font-weight:700}
+  .np-abajo{display:flex;align-items:center;gap:10px;padding:10px 14px 14px;color:#e2e8f0}
+  .np-puntos{flex:1;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+  .np-puntos span{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer}
+  .np-puntos span.act{background:#fff}
+  dialog{border:0;border-radius:16px;max-width:420px;width:calc(100% - 32px);padding:22px}
+  dialog h2{margin:0 0 6px;font-size:1.2rem}
+  dialog p{color:var(--suave);font-size:.92rem;margin:.3em 0 .8em}
+  dialog label{display:flex;gap:8px;align-items:center;padding:6px 0;cursor:pointer}
+  dialog .fila{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+  dialog .b{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;background:var(--acento);color:#fff}
+  dialog .b.sec{background:#e2e8f0;color:var(--tinta)}
+  .np-diapo li.oculto{visibility:hidden}
+  .np-diapo li.ver{animation:entra .35s ease}
+  .np-pista{margin-top:.6em;font-size:.85rem;color:var(--suave)}
+  .np-cloze{margin-top:.6em;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem}
+  .np-cloze button{border:2px solid #bfdbfe;background:#fff;border-radius:999px;padding:4px 12px;font:inherit;cursor:pointer}
+  .np-cloze button.bien{border-color:#16a34a;background:#dcfce7}
+  .np-cloze button.mal{border-color:#dc2626;background:#fee2e2}
+  .np-hueco{display:inline-block;min-width:5em;border-bottom:2px dashed var(--acento);text-align:center;font-weight:700}
+  .np-voz.activa{background:#16a34a}
+  .np-final{justify-content:center;align-items:center;text-align:center;gap:.6em}
+  .np-final .grande{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;color:var(--acento);line-height:1}
+  .np-final .acc{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:1em}
+  .np-final .acc a,.np-final .acc button{border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--acento);color:#fff;text-decoration:none}
+  .np-final .acc .sec{background:#e2e8f0;color:var(--tinta)}
+  .np-marcador{font-size:.85rem;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
+  .np-msg{background:#fef3c7;color:#92400e;padding:8px 14px;font-size:.9rem}
+  @media (max-width:600px){.np-btn span{display:none}.np-diapo{aspect-ratio:auto;height:100%}}
+</style>
+</head>
+<body>
+<div class="np">
+  {% if messages %}{% for m in messages %}<div class="np-msg">{{ m }}</div>{% endfor %}{% endif %}
+  <div class="np-arriba">
+    <a class="np-btn" href="{% url 'concurso:normas' %}" title="Volver a las normas"><i class="fas fa-arrow-left"></i><span>Normas</span></a>
+    <span class="tit">{{ n.titulo }}</span>
+    <a class="np-btn" href="{{ url_texto }}"{% if externo %} target="_blank" rel="noopener"{% endif %} title="{{ texto_label }}"><i class="fas {% if externo %}fa-file-pdf{% else %}fa-scroll{% endif %}"></i><span>{{ texto_label }}</span></a>
+    <button class="np-btn" type="button" id="np-copiar" title="Copiar a Mis presentaciones"><i class="fas fa-wand-magic-sparkles"></i><span>Llevar a Mis presentaciones</span></button>
+    <button class="np-btn np-voz" type="button" id="np-voz" title="Narrar en voz alta"><i class="fas fa-volume-high"></i><span>Narrar</span></button>
+    <button class="np-btn" type="button" id="np-pantalla" title="Pantalla completa"><i class="fas fa-expand"></i></button>
+  </div>
+  <div class="np-escena" id="np-escena"></div>
+  <div class="np-abajo">
+    <button class="np-btn" type="button" id="np-ant" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+    <div class="np-puntos" id="np-puntos"></div>
+    <span class="np-marcador" id="np-marcador" title="Respuestas correctas"></span>
+    <span id="np-cont" style="font-variant-numeric:tabular-nums;font-size:.85rem"></span>
+    <button class="np-btn" type="button" id="np-sig" aria-label="Siguiente"><i class="fas fa-chevron-right"></i></button>
+  </div>
+</div>
+<dialog id="np-dialogo">
+  <form method="post" action="{{ url_copiar }}">{% csrf_token %}
+    <h2>Llevar a Mis presentaciones</h2>
+    <p>Se crea una copia suya para editar: puede agregar personajes que hablan, grabar su voz y descargarla como video.</p>
+    <label><input type="radio" name="estilo" value="pizarra" checked> Pizarra animada (una mano dibuja)</label>
+    <label><input type="radio" name="estilo" value="diapositivas"> Diapositivas</label>
+    <label><input type="radio" name="estilo" value="lienzo"> Lienzo con zoom</label>
+    <div class="fila"><button type="button" class="b sec" id="np-cancelar">Cancelar</button><button class="b">Crear copia</button></div>
+  </form>
+</dialog>
+{{ diapos|json_script:"np-datos" }}
+<script id="np-url" type="application/json">"{{ url_texto|escapejs }}"</script>
+<script id="np-que" type="application/json">"{{ que|default:'la norma'|escapejs }}"</script>
+{% if clave %}<script id="np-clave" type="application/json">"{{ clave|escapejs }}"</script>{% endif %}
+<script src="{% static 'concurso/tiempo.js' %}" data-url="{% url 'concurso:tiempo' %}" data-csrf="{{ csrf_token }}"></script>
+<script src="{% static 'concurso/norma_presentacion.js' %}"></script>
+</body>
+</html>
