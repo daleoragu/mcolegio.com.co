@@ -131,4 +131,67 @@ VIDEOS = [
                                  'previstos. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'pedagogica', 'tema': 'Inclusión', 'titulo': 'Educación inclusiva: DUA y PIAR', 'guia': 'docente-rural',
+        'escenas': [
+            ('portada', {'sub': 'Diseño universal, PIAR y ajustes razonables (Decreto 1421 de 2017)',
+                         'narra': 'Hola. La educación inclusiva parte de una idea sencilla: es la escuela la que se ajusta a los '
+                                  'estudiantes, y no al revés. Veamos cómo se concreta en el aula.'}),
+            ('ideas', {'t': 'La escuela se ajusta al estudiante', 'icono': 'banco-c-esc-pupitre',
+                       'p': ['Todos aprenden en el aula regular, con los demás.',
+                             'DUA: planear desde el inicio para la diversidad.',
+                             'Ajustes razonables: cambian los apoyos, no la meta.'],
+                       'narra': 'Todos los estudiantes aprenden en el aula regular, junto a sus compañeros. El diseño universal '
+                                'para el aprendizaje, o DUA, planea desde el inicio pensando en la diversidad. Y los ajustes '
+                                'razonables cambian los apoyos, no la meta de aprendizaje.'}),
+            ('situacion', {'lugar': 'aula de grado cuarto',
+                           'ctx': 'Un estudiante en silla de ruedas no puede subir al laboratorio, que queda en el segundo piso.',
+                           'd': [('estudiante-silla-preocupa', 'Otra vez me quedo en el salón mientras todos van al laboratorio.'),
+                                 ('docente-rural-explica', 'Eso no es justo. Hoy la práctica la hacemos aquí abajo, todos juntos.')],
+                           'narra': 'Veamos esta situación en un aula de cuarto grado.'}),
+            ('ideas', {'t': 'DUA: tres formas', 'icono': 'banco-c-tec-bombillo',
+                       'p': ['Varias formas de presentar la información.',
+                             'Varias formas de expresar lo aprendido.',
+                             'Varias formas de motivar y comprometer.'],
+                       'narra': 'El DUA propone varias formas de presentar la información: visual, oral o manipulativa. Varias '
+                                'formas de expresar lo aprendido: escrito, oral, gráfico o con un modelo. Y varias formas de '
+                                'motivar y comprometer a los estudiantes.'}),
+            ('pregunta', {'q': 'Según el Decreto 1421 de 2017, ¿quiénes lideran el diseño del PIAR?',
+                          'o': ['El médico tratante y la secretaría de educación.', 'Solo el orientador escolar.',
+                                'Los docentes de aula con el docente de apoyo, la familia y el estudiante.',
+                                'El rector, por resolución.'],
+                          'r': 2,
+                          'e': 'El decreto dice que el diseño del PIAR lo lideran los docentes de aula con el docente de apoyo, '
+                               'la familia y el estudiante. Se elabora en el primer trimestre y se actualiza cada año.'}),
+            ('ejemplo', {'t': 'Ajuste razonable, no rebaja',
+                         'p': ['Baja visión: guía con letra ampliada y más tiempo en la prueba.',
+                               'Dificultad motora: responder de forma oral o en computador.',
+                               'La meta de aprendizaje es la misma para todo el grupo.'],
+                         'res': 'Cambian los apoyos; no baja la exigencia',
+                         'narra': 'Un ajuste razonable puede ser una guía con letra ampliada y más tiempo, o responder de forma '
+                                  'oral o en computador. No es un privilegio ni rebaja lo que el estudiante debe aprender: la meta '
+                                  'es la misma; cambian los apoyos.'}),
+            ('pregunta', {'q': 'Una familia llega a matricular a su hijo con discapacidad, pero aún no tiene diagnóstico médico. '
+                               '¿Qué debe hacer el colegio?',
+                          'o': ['Negar la matrícula hasta que traiga el diagnóstico.', 'Remitirlo a un colegio especializado.',
+                                'Matricularlo solo en la jornada contraria.',
+                                'Hacer la matrícula y registrar en el SIMAT la información que da la familia.'],
+                          'r': 3, 'situacional': True,
+                          'e': 'El Decreto 1421 indica que, si el estudiante no cuenta con el diagnóstico, se procede con la '
+                               'matrícula y con el registro en el SIMAT con base en la información de la familia.'}),
+            ('pregunta', {'q': 'Un estudiante con discapacidad motriz no puede escribir a mano con facilidad. ¿Cuál de estas '
+                               'acciones es un ajuste razonable?',
+                          'o': ['Permitirle responder de forma oral la misma prueba.', 'Eximirlo de la evaluación.',
+                                'Sacarlo a un aula aparte durante la clase.', 'Ponerle siempre la nota mínima aprobatoria.'],
+                          'r': 0,
+                          'e': 'Responder de forma oral cambia el apoyo y mantiene la meta. Eximirlo, separarlo o regalarle la '
+                               'nota rebajan la exigencia o lo excluyen.'}),
+            ('cierre', {'p': ['DUA: planear para todos desde el inicio.',
+                              'PIAR: docentes, docente de apoyo, familia y estudiante.',
+                              'Ajustes razonables: cambian los apoyos, no la meta.'],
+                        'narra': 'Para recordar: el DUA planea para todos desde el inicio; el PIAR lo construyen los docentes con '
+                                 'el docente de apoyo, la familia y el estudiante; y los ajustes razonables cambian los apoyos, no '
+                                 'la meta. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

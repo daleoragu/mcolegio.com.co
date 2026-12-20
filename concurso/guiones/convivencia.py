@@ -126,4 +126,68 @@ VIDEOS = [
                                  'restaurar y hacer seguimiento. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'convivencia', 'tema': 'Debido proceso', 'titulo': 'Debido proceso en el colegio', 'guia': 'coordinadora',
+        'escenas': [
+            ('portada', {'sub': 'Garantías mínimas antes de decidir una sanción',
+                         'narra': 'Hola. Cuando un estudiante comete una falta, la prisa puede llevar a decisiones injustas. El '
+                                  'debido proceso protege a todos. Veamos sus garantías mínimas.'}),
+            ('ideas', {'t': 'Un derecho fundamental', 'icono': 'banco-c-soc-balanza',
+                       'p': ['Art. 29 de la Constitución: aplica a toda clase de actuaciones.',
+                             'También en los procesos disciplinarios del colegio.',
+                             'La falta y la sanción deben estar antes en el manual.'],
+                       'narra': 'El artículo 29 de la Constitución dice que el debido proceso se aplica a toda clase de '
+                                'actuaciones judiciales y administrativas. La Corte Constitucional lo ha aplicado a los procesos '
+                                'disciplinarios en los colegios. Por eso, la falta y la sanción deben estar establecidas antes en '
+                                'el manual de convivencia.'}),
+            ('situacion', {'lugar': 'coordinación',
+                           'ctx': 'Un estudiante rompió un vidrio en el descanso. Un docente quiere que lo suspendan hoy mismo.',
+                           'd': [('docente-matematicas-preocupa', '¡Que lo suspendan hoy mismo! No hay nada que hablar.'),
+                                 ('coordinadora-explica', 'Primero lo escuchamos y seguimos el manual. Así la decisión será justa.')],
+                           'narra': 'Veamos esta situación en coordinación.'}),
+            ('ideas', {'t': 'Garantías mínimas', 'ancho': True,
+                       'p': ['Falta y sanción previamente establecidas en el manual.',
+                             'Comunicar los hechos al estudiante y a su familia.',
+                             'Escuchar sus descargos y recibir sus pruebas.',
+                             'Decidir de forma motivada y proporcional, y permitir recursos.'],
+                       'narra': 'Las garantías mínimas son: que la falta y la sanción estén previamente en el manual; comunicar '
+                                'formalmente los hechos al estudiante y a su familia; escuchar sus descargos y recibir sus '
+                                'pruebas; decidir de forma motivada y proporcional; y permitir los recursos que prevea el manual.'}),
+            ('pregunta', {'q': 'Un coordinador suspende a un estudiante el mismo día, sin escucharlo y por una conducta que no está '
+                               'en el manual. ¿Qué ocurre?',
+                          'o': ['La sanción es válida porque la conducta fue grave.',
+                                'Se vulnera el debido proceso, aunque la conducta haya sido grave.',
+                                'Es válida si la familia firma después.',
+                                'Es válida porque el coordinador tiene autonomía.'],
+                          'r': 1, 'situacional': True,
+                          'e': 'Sin escuchar al estudiante y sin una falta prevista en el manual, se vulnera el debido proceso. '
+                               'La gravedad de la conducta no reemplaza las garantías.'}),
+            ('ejemplo', {'t': 'Proporcional y formativa',
+                         'p': ['Considere la edad del estudiante y su historia.',
+                               'Tenga en cuenta atenuantes y agravantes.',
+                               'Prefiera medidas pedagógicas y de reparación del daño.'],
+                         'res': 'La sanción debe ser proporcional a la falta',
+                         'narra': 'Al decidir, considere la edad del estudiante, su historia, y las circunstancias atenuantes y '
+                                  'agravantes. Prefiera medidas pedagógicas y de reparación del daño. La sanción debe ser '
+                                  'proporcional a la falta y tener carácter formativo.'}),
+            ('pregunta', {'q': 'En un proceso disciplinario escolar, la decisión final debe ser…',
+                          'o': ['motivada y proporcional a la falta.', 'tomada por votación del curso.',
+                                'igual para todos, sin importar las circunstancias.', 'secreta, para proteger al colegio.'],
+                          'r': 0,
+                          'e': 'La decisión se explica (es motivada) y guarda proporción con la falta, teniendo en cuenta '
+                               'atenuantes y agravantes. Tratar igual casos distintos no es justo.'}),
+            ('pregunta', {'q': '¿Cuál de estas disposiciones de un manual de convivencia NO sería válida?',
+                          'o': ['Pedir que el estudiante presente sus descargos.', 'Informar a la familia de los hechos.',
+                                'Permitir apelar la decisión.', 'Sancionar a una estudiante por estar embarazada.'],
+                          'r': 3,
+                          'e': 'El manual no puede ir contra la Constitución ni la ley: sancionar a una estudiante por estar '
+                               'embarazada es discriminatorio. Las otras tres son garantías del debido proceso.'}),
+            ('cierre', {'p': ['El debido proceso también aplica en el colegio.',
+                              'Manual previo, descargos, decisión motivada y recursos.',
+                              'Sanción proporcional, formativa y respetuosa de la dignidad.'],
+                        'narra': 'Para recordar: el debido proceso también aplica en el colegio; exige un manual previo, '
+                                 'descargos, decisión motivada y recursos; y la sanción debe ser proporcional, formativa y '
+                                 'respetuosa de la dignidad. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

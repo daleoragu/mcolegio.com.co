@@ -118,4 +118,65 @@ VIDEOS = [
                                  'específico, lo muy general y lo que el texto no dice. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'lectura', 'tema': 'Evaluar argumentos', 'titulo': 'Evaluar argumentos y detectar falacias', 'guia': 'docente-rural',
+        'escenas': [
+            ('portada', {'sub': 'Premisas, conclusión y falacias frecuentes',
+                         'narra': 'Hola. En lectura crítica no basta con entender el texto: hay que juzgar si sus argumentos se '
+                                  'sostienen. Veamos cómo hacerlo.'}),
+            ('ideas', {'t': 'Un argumento es fuerte si…', 'icono': 'banco-c-len-pergamino',
+                       'p': ['Sus premisas son verdaderas o razonables.',
+                             'Las premisas sí llevan a la conclusión.',
+                             'Hay evidencia suficiente, no un solo caso.'],
+                       'narra': 'Un argumento es fuerte si sus premisas son verdaderas o razonables, si esas premisas sí llevan '
+                                'a la conclusión, y si se apoya en evidencia suficiente y pertinente, no en un solo caso.'}),
+            ('situacion', {'lugar': 'reunión de padres',
+                           'ctx': 'En una reunión, un acudiente opina sobre los jóvenes del colegio.',
+                           'd': [('padre-explica', 'Dos estudiantes copiaron en el examen: los jóvenes de hoy no tienen valores.'),
+                                 ('docente-rural-piensa', 'Dos casos no alcanzan para hablar de todos los jóvenes.')],
+                           'narra': 'Escuchemos este argumento en una reunión de padres.'}),
+            ('ideas', {'t': 'Falacias frecuentes', 'ancho': True,
+                       'p': ['Generalización apresurada: de pocos casos a todos.',
+                             'Ataque a la persona: descalificar a quien habla, no su argumento.',
+                             'Falsa causa: si B vino después de A, A causó B.',
+                             'Falso dilema: solo dos opciones cuando hay más.'],
+                       'narra': 'Estas son las falacias más frecuentes. La generalización apresurada pasa de pocos casos a todos. '
+                                'El ataque a la persona descalifica a quien habla en vez de su argumento. La falsa causa supone '
+                                'que, porque algo vino después, fue causado por lo anterior. Y el falso dilema presenta solo dos '
+                                'opciones cuando hay más.'}),
+            ('pregunta', {'q': '«Desde que el colegio instaló cámaras, subieron los resultados de las pruebas; por tanto, las '
+                               'cámaras mejoran el aprendizaje.» ¿Qué falacia comete?',
+                          'o': ['Ataque a la persona.', 'Falso dilema.', 'Falsa causa.', 'Hombre de paja.'],
+                          'r': 2,
+                          'e': 'Supone que, porque los resultados subieron después de instalar cámaras, las cámaras los '
+                               'causaron. Pudieron influir muchos otros factores.'}),
+            ('ejemplo', {'t': 'Debilitar o fortalecer',
+                         'p': ['Argumento: «La tutoría entre pares mejoró la lectura en sexto».',
+                               'Lo debilita: ese año también se duplicó el tiempo de lectura en clase.',
+                               'Lo fortalece: un grupo parecido, sin tutoría, no mejoró.'],
+                         'res': 'Debilitar: otra explicación. Fortalecer: descartarla',
+                         'narra': 'Para debilitar un argumento, busque otra explicación posible del resultado. Para fortalecerlo, '
+                                  'busque el dato que descarta esas otras explicaciones, como un grupo parecido que no tuvo '
+                                  'tutoría y no mejoró.'}),
+            ('pregunta', {'q': '«La propuesta de la docente de ciencias no sirve: ella llegó hace apenas un año al colegio.» '
+                               '¿Qué falacia es?',
+                          'o': ['Ataque a la persona.', 'Generalización apresurada.', 'Falsa causa.', 'Apelación a la mayoría.'],
+                          'r': 0,
+                          'e': 'Descalifica a quien propone, por su antigüedad, en lugar de discutir la propuesta. Es un ataque '
+                               'a la persona.'}),
+            ('pregunta', {'q': 'Argumento: «El refuerzo de los sábados mejoró los resultados de matemáticas.» ¿Qué dato lo '
+                               'DEBILITA más?',
+                          'o': ['Los estudiantes asistieron con entusiasmo.', 'El refuerzo lo dio un docente con experiencia.',
+                                'El colegio quiere repetir el refuerzo.',
+                                'Los resultados también mejoraron en quienes no asistieron.'],
+                          'r': 3,
+                          'e': 'Si también mejoraron quienes no asistieron, la mejora pudo deberse a otra causa. Las demás '
+                               'opciones no ponen a prueba la relación entre el refuerzo y los resultados.'}),
+            ('cierre', {'p': ['Revise premisas, conexión y evidencia.',
+                              'Nombre la falacia: generalización, ataque, falsa causa…',
+                              'Debilitar: otra explicación. Fortalecer: descartarla.'],
+                        'narra': 'Para recordar: revise premisas, conexión y evidencia; nombre la falacia; y recuerde que debilitar '
+                                 'es mostrar otra explicación y fortalecer es descartarla. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

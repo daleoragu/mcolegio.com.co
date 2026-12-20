@@ -127,4 +127,61 @@ VIDEOS = [
                                  'y el 44 dice que los derechos de los niños prevalecen. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'normativa', 'tema': 'Infancia y adolescencia (Ley 1098)', 'titulo': 'Código de Infancia y Adolescencia',
+        'guia': 'orientadora',
+        'escenas': [
+            ('portada', {'sub': 'Lo que la Ley 1098 de 2006 le pide al colegio',
+                         'narra': 'Hola. La Ley 1098 de 2006, el Código de Infancia y Adolescencia, le asigna al colegio '
+                                  'obligaciones muy concretas. Veamos las que más aparecen en el concurso.'}),
+            ('ideas', {'t': '¿A quién protege?', 'icono': 'banco-c-soc-familia',
+                       'p': ['A todas las personas menores de 18 años (art. 3).',
+                             'Niño o niña: de 0 a 12 años. Adolescente: de 12 a 18.',
+                             'Si hay duda sobre la edad, se presume la inferior.'],
+                       'narra': 'El artículo 3 dice que son titulares de derechos todas las personas menores de dieciocho años. '
+                                'Niño o niña es la persona entre cero y doce años, y adolescente, entre doce y dieciocho. Si hay '
+                                'duda sobre la edad, se presume la edad inferior.'}),
+            ('situacion', {'lugar': 'salón de clase',
+                           'ctx': 'Una docente nota que un estudiante llega a menudo con moretones y evita hablar de su casa.',
+                           'd': [('docente-rural-preocupa', 'No quiero tener problemas con la familia. Mejor espero.'),
+                                 ('orientadora-explica', 'No podemos esperar: activemos la ruta y reportemos a las autoridades.')],
+                           'narra': 'Veamos esta conversación entre una docente y la orientadora.'}),
+            ('ideas', {'t': 'Obligaciones del colegio', 'ancho': True,
+                       'p': ['Art. 42: acceso, permanencia, calidad, dignidad y no discriminación.',
+                             'Art. 43: garantizar la dignidad, la vida y la integridad física y moral.',
+                             'Art. 44: detectar y reportar el maltrato y el abuso.',
+                             'Art. 45: prohibidas las sanciones que maltraten o humillen.'],
+                       'narra': 'El artículo 42 fija obligaciones especiales: facilitar el acceso y garantizar la permanencia, '
+                                'una educación de calidad, respetar la dignidad y evitar toda discriminación. El 43 es la '
+                                'obligación ética fundamental: garantizar la dignidad, la vida y la integridad física y moral. El '
+                                '44 pide detectar y reportar el maltrato y el abuso. Y el 45 prohíbe las sanciones que maltraten '
+                                'o afecten la dignidad, también en el manual de convivencia.'}),
+            ('pregunta', {'q': 'Una docente detecta señales de maltrato en un estudiante. Según el art. 44 de la Ley 1098, ¿qué '
+                               'corresponde?',
+                          'o': ['Esperar a tener pruebas completas antes de decir algo.',
+                                'Hablar solo con la familia y dejar el asunto ahí.',
+                                'Reportar la situación a las autoridades competentes, por la ruta del colegio.',
+                                'Pedirle al estudiante que no se lo cuente a nadie.'],
+                          'r': 2, 'situacional': True,
+                          'e': 'El art. 44, num. 9, pide reportar a las autoridades competentes el abuso o el maltrato '
+                               'detectados. No hace falta tener pruebas completas: el colegio detecta y reporta.'}),
+            ('pregunta', {'q': 'Según la Ley 1098 de 2006, ¿quién es adolescente?',
+                          'o': ['La persona entre 12 y 18 años.', 'La persona entre 14 y 18 años.',
+                                'La persona entre 10 y 16 años.', 'Toda persona menor de 14 años.'],
+                          'r': 0,
+                          'e': 'El art. 3 define al niño o niña entre 0 y 12 años y al adolescente entre 12 y 18 años.'}),
+            ('pregunta', {'q': 'Un manual de convivencia incluye como sanción dejar al estudiante de pie frente al curso durante '
+                               'toda la clase. ¿Qué dice la Ley 1098?',
+                          'o': ['Es válida si la familia la aprueba.', 'Es válida si está escrita en el manual.',
+                                'Es válida solo para faltas graves.', 'Está prohibida, porque afecta la dignidad (art. 45).'],
+                          'r': 3,
+                          'e': 'El art. 45 prohíbe las sanciones que conlleven maltrato físico o psicológico o afecten la '
+                               'dignidad, y prohíbe incluirlas en los manuales de convivencia.'}),
+            ('cierre', {'p': ['Protege a menores de 18: niños hasta 12, adolescentes de 12 a 18.',
+                              'Detectar y reportar el maltrato es obligación (art. 44).',
+                              'Ninguna sanción puede maltratar ni humillar (art. 45).'],
+                        'narra': 'Para recordar: la ley protege a los menores de dieciocho años; detectar y reportar el maltrato es '
+                                 'una obligación; y ninguna sanción puede maltratar ni humillar. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

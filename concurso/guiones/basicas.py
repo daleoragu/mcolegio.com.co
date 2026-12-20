@@ -114,4 +114,60 @@ VIDEOS = [
                                  'un valor fijo, no es proporcional. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'basicas', 'tema': 'Promedios', 'titulo': 'Promedios simples y ponderados', 'guia': 'docente-matematicas',
+        'escenas': [
+            ('portada', {'sub': 'La suma escondida y los pesos de cada nota',
+                         'narra': 'Hola. Los promedios parecen fáciles, pero esconden trampas. Con una sola idea se resuelven '
+                                  'casi todos los problemas. Veámosla.'}),
+            ('ideas', {'t': 'La idea que resuelve casi todo', 'icono': 'banco-c-mat-calculadora',
+                       'p': ['Promedio = suma ÷ cantidad de datos.',
+                             'Si conoce el promedio, conoce la suma: promedio × cantidad.',
+                             'Ponderado: cada dato pesa distinto.'],
+                       'narra': 'El promedio es la suma de los datos entre la cantidad de datos. Por eso, si conoce el promedio '
+                                'y la cantidad, conoce la suma: promedio por cantidad. Y en el promedio ponderado, cada dato '
+                                'pesa distinto.'}),
+            ('situacion', {'lugar': 'salón de clase',
+                           'ctx': 'Un estudiante tiene 3,5 de promedio en cuatro notas y le falta una.',
+                           'd': [('estudiante-hombre-piensa', 'Profe, ¿qué necesito en la última para quedar con 3,8?'),
+                                 ('docente-matematicas-explica', 'Pensemos en la suma, no en el promedio. Hagamos la cuenta.')],
+                           'narra': 'Una pregunta que todo docente ha escuchado.'}),
+            ('ejemplo', {'t': 'La suma escondida',
+                         'p': ['Suma actual: 3,5 × 4 = 14',
+                               'Suma necesaria: 3,8 × 5 = 19',
+                               'Nota que falta: 19 − 14 = 5,0'],
+                         'res': 'Necesita 5,0 en la quinta nota',
+                         'narra': 'Con cuatro notas y promedio tres coma cinco, la suma es catorce. Para quedar con tres coma '
+                                  'ocho en cinco notas, la suma debe ser diecinueve. Le faltan cinco: necesita cinco coma cero.'}),
+            ('pregunta', {'q': 'El promedio de 5 datos es 12. Si se agrega un sexto dato igual a 18, ¿cuál es el nuevo promedio?',
+                          'o': ['15', '13', '12,5', '14'],
+                          'r': 1,
+                          'e': 'Suma inicial: 12 × 5 = 60. Nueva suma: 60 + 18 = 78, y 78 ÷ 6 = 13. 15 sale de promediar 12 '
+                               'y 18 como si pesaran igual.'}),
+            ('ideas', {'t': 'Promedio ponderado', 'icono': 'banco-c-mat-grafica',
+                       'p': ['Suma de (dato × peso) ÷ suma de los pesos.',
+                             '3,0 con 60 % y 4,5 con 40 %: 1,8 + 1,8 = 3,6.',
+                             'Los pesos deben sumar 100 %.'],
+                       'narra': 'En el ponderado, cada dato se multiplica por su peso. Si una evaluación vale el sesenta por '
+                                'ciento y otra el cuarenta, con notas tres y cuatro coma cinco, la nota es uno coma ocho más uno '
+                                'coma ocho: tres coma seis. Los pesos deben sumar cien por ciento.'}),
+            ('pregunta', {'q': 'En un periodo, las tareas valen 40 % y la evaluación 60 %. Una estudiante saca 4,0 en tareas y '
+                               '3,0 en la evaluación. ¿Cuál es su nota del periodo?',
+                          'o': ['3,5', '3,6', '3,0', '3,4'],
+                          'r': 3,
+                          'e': 'Ponderado: 4,0 × 0,4 + 3,0 × 0,6 = 1,6 + 1,8 = 3,4. 3,5 es el promedio simple, que ignora los '
+                               'pesos.'}),
+            ('pregunta', {'q': 'El grado 10A tiene 20 estudiantes con promedio 3,0 y el 10B tiene 30 con promedio 4,0. ¿Cuál es '
+                               'el promedio de todo el grado?',
+                          'o': ['3,6', '3,5', '3,4', '3,8'],
+                          'r': 0,
+                          'e': 'Se pondera por el número de estudiantes: (20 × 3,0 + 30 × 4,0) ÷ 50 = 180 ÷ 50 = 3,6. 3,5 es '
+                               'promediar los promedios, que solo sirve si los grupos tienen el mismo tamaño.'}),
+            ('cierre', {'p': ['Suma = promedio × cantidad.',
+                              'Ponderado: multiplique cada dato por su peso.',
+                              'Grupos de distinto tamaño: no promedie promedios.'],
+                        'narra': 'Para recordar: la suma es promedio por cantidad; en el ponderado se multiplica por los pesos; '
+                                 'y con grupos de distinto tamaño no se promedian los promedios. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

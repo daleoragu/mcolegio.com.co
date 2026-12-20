@@ -115,4 +115,61 @@ VIDEOS = [
                                  'combinación; y en la unión se resta la intersección. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'disciplinar', 'tema': 'Geometría', 'titulo': 'Pitágoras, semejanza y áreas', 'guia': 'docente-matematicas',
+        'escenas': [
+            ('portada', {'sub': 'Lo que pasa con el área cuando el lado cambia',
+                         'narra': 'Hola. En geometría, tres herramientas resuelven buena parte de los problemas. Y hay un error '
+                                  'que casi todos cometemos alguna vez con las áreas. Veámoslo.'}),
+            ('ideas', {'t': 'Tres herramientas', 'icono': 'banco-c-mat-escuadra',
+                       'p': ['Los ángulos internos de un triángulo suman 180°.',
+                             'Pitágoras: a² + b² = c² (c es la hipotenusa).',
+                             'Semejanza con razón k: áreas × k², volúmenes × k³.'],
+                       'narra': 'Los ángulos internos de un triángulo suman ciento ochenta grados. En un triángulo rectángulo, '
+                                'el teorema de Pitágoras dice que a al cuadrado más b al cuadrado es igual a c al cuadrado, donde '
+                                'c es la hipotenusa. Y si dos figuras son semejantes con razón k, las áreas se multiplican por k '
+                                'al cuadrado y los volúmenes por k al cubo.'}),
+            ('situacion', {'lugar': 'cancha del colegio',
+                           'ctx': 'Para el día deportivo hay que marcar la diagonal de una cancha de 30 m por 40 m.',
+                           'd': [('estudiante-mujer-piensa', '¿La diagonal mide 70 metros, sumando los dos lados?'),
+                                 ('docente-matematicas-explica', 'Es la hipotenusa de un triángulo rectángulo. Usemos Pitágoras.')],
+                           'narra': 'Veamos este problema en la cancha del colegio.'}),
+            ('ejemplo', {'t': 'La diagonal de la cancha',
+                         'p': ['30² + 40² = 900 + 1 600 = 2 500',
+                               '√2 500 = 50',
+                               'Es el trío 3-4-5 multiplicado por 10.'],
+                         'res': 'La diagonal mide 50 m, no 70 m',
+                         'narra': 'Treinta al cuadrado más cuarenta al cuadrado da dos mil quinientos, y su raíz es cincuenta. La '
+                                  'diagonal mide cincuenta metros. Es el trío tres, cuatro, cinco multiplicado por diez.'}),
+            ('pregunta', {'q': 'Una escalera de 13 m se apoya en una pared y su base queda a 5 m de la pared. ¿A qué altura '
+                               'toca la pared?',
+                          'o': ['8 m', '18 m', '12 m', '√194 m'],
+                          'r': 2,
+                          'e': '13² − 5² = 169 − 25 = 144, y √144 = 12. Es el trío 5-12-13. √194 sale de tratar la escalera '
+                               'como un cateto.'}),
+            ('ideas', {'t': 'Si el lado se duplica…', 'icono': 'banco-c-mat-cubo',
+                       'p': ['El perímetro se duplica (× 2).',
+                             'El área se cuadruplica (× 4).',
+                             'El volumen se multiplica por 8 (× 2³).'],
+                       'narra': 'Si todas las longitudes se duplican, el perímetro se duplica, pero el área se multiplica por '
+                                'cuatro y el volumen por ocho. Es el error más común: pensar que el área también se duplica.'}),
+            ('pregunta', {'q': 'Un plano del colegio se amplía al triple de su tamaño. ¿Qué pasa con el área del patio en el plano?',
+                          'o': ['Se triplica.', 'Se multiplica por 6.', 'Se multiplica por 27.', 'Se multiplica por 9.'],
+                          'r': 3,
+                          'e': 'Si las longitudes se multiplican por 3, las áreas se multiplican por 3² = 9. Por 27 cambiaría '
+                               'un volumen.'}),
+            ('pregunta', {'q': 'Un tanque cilíndrico mide 2 m de diámetro y 1 m de altura. ¿Cuántos litros caben, '
+                               'aproximadamente? (π ≈ 3,14)',
+                          'o': ['12 560 L', '3 140 L', '6 280 L', '314 L'],
+                          'r': 1,
+                          'e': 'El radio es 1 m: V = π × 1² × 1 ≈ 3,14 m³, y 1 m³ = 1 000 L, así que caben unos 3 140 L. '
+                               '12 560 L sale de usar el diámetro en vez del radio.'}),
+            ('cierre', {'p': ['Pitágoras: solo en triángulos rectángulos.',
+                              'Longitudes × k: áreas × k², volúmenes × k³.',
+                              'Use el radio, no el diámetro, y cuide las unidades.'],
+                        'narra': 'Para recordar: Pitágoras solo vale en triángulos rectángulos; si las longitudes se multiplican '
+                                 'por k, las áreas se multiplican por k al cuadrado y los volúmenes por k al cubo; y use el radio, '
+                                 'no el diámetro. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

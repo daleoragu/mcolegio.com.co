@@ -124,4 +124,71 @@ VIDEOS = [
                                  'el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'gestion', 'tema': 'Gestión académica', 'titulo': 'Gestión académica: el corazón del colegio', 'guia': 'coordinador',
+        'escenas': [
+            ('portada', {'sub': 'Currículo, seguimiento y acompañamiento a los docentes',
+                         'narra': 'Hola. La gestión académica busca algo muy concreto: que los estudiantes aprendan lo que '
+                                  'necesitan. Veamos sus procesos y cómo actuar cuando los resultados preocupan.'}),
+            ('ideas', {'t': 'Cuatro procesos', 'icono': 'banco-c-len-cuaderno',
+                       'p': ['Diseño pedagógico: plan de estudios, metodología y SIEE.',
+                             'Prácticas pedagógicas: lo que pasa en las clases.',
+                             'Gestión de aula: relación pedagógica, planeación y evaluación.',
+                             'Seguimiento académico: resultados, asistencia y apoyos.'],
+                       'narra': 'El diseño pedagógico define el plan de estudios, el enfoque metodológico y los criterios de '
+                                'evaluación. Las prácticas pedagógicas son lo que realmente pasa en las clases. La gestión de aula '
+                                'cubre la relación pedagógica, la planeación y la evaluación. Y el seguimiento académico revisa '
+                                'resultados, asistencia y apoyos a quienes tienen dificultades.'}),
+            ('situacion', {'lugar': 'coordinación',
+                           'ctx': 'En grado séptimo, la reprobación de matemáticas se duplicó este periodo.',
+                           'd': [('docente-matematicas-preocupa', 'Pongamos más tareas para la casa y que estudien más.'),
+                                 ('coordinador-explica', 'Antes, revisemos juntos los resultados y las evaluaciones para ver las causas.')],
+                           'narra': 'Veamos esta conversación en coordinación.'}),
+            ('ejemplo', {'t': 'Un plan con causas, no con castigos',
+                         'p': ['1. Reunir al área y analizar resultados y evaluaciones.',
+                               '2. Observar clases con acuerdo previo y retroalimentar.',
+                               '3. Definir estrategias de apoyo y seguimiento mensual.'],
+                         'res': 'Primero las causas; después las acciones',
+                         'narra': 'Un buen plan empieza por reunir al área y analizar resultados y evaluaciones. Sigue con '
+                                  'observación de clases acordada y retroalimentación. Y termina con estrategias de apoyo y un '
+                                  'seguimiento mensual. Primero las causas; después las acciones.'}),
+            ('pregunta', {'q': 'Un coordinador quiere observar clases para mejorar las prácticas del área. ¿Cuál es la forma '
+                               'más adecuada?',
+                          'o': ['Entrar sin aviso para sorprender a los docentes.',
+                                'Acordar la observación, con propósito formativo y retroalimentación respetuosa.',
+                                'Pedir a los estudiantes que califiquen en público a sus docentes.',
+                                'Usar la observación para iniciar procesos disciplinarios.'],
+                          'r': 1, 'situacional': True,
+                          'e': 'La observación de clase acompaña y forma: se acuerda con el docente, tiene un propósito claro y '
+                               'termina en una retroalimentación respetuosa. No es un mecanismo de castigo.'}),
+            ('ideas', {'t': 'Acompañar a los docentes', 'icono': 'banco-c-len-globo-dialogo',
+                       'p': ['Observación de clase acordada y formativa.',
+                             'Comunidades de aprendizaje para analizar resultados.',
+                             'Formación situada, a partir de necesidades reales.'],
+                       'narra': 'Para acompañar a los docentes: observación de clase acordada y formativa; comunidades de '
+                                'aprendizaje donde se analizan resultados y se comparten estrategias; y formación situada, que '
+                                'parte de las necesidades reales del colegio.'}),
+            ('pregunta', {'q': 'Revisar la coherencia del plan de estudios con el PEI, los estándares y los DBA es parte del '
+                               'proceso de…',
+                          'o': ['diseño pedagógico.', 'gestión administrativa.', 'gestión de la comunidad.', 'gestión financiera.'],
+                          'r': 0,
+                          'e': 'El diseño pedagógico, dentro de la gestión académica, define un plan de estudios coherente con '
+                               'el PEI, los estándares y los DBA.'}),
+            ('pregunta', {'q': 'Tras el primer periodo, un grupo tiene muchos estudiantes con bajo desempeño. ¿Cuál es la mejor '
+                               'decisión desde la gestión académica?',
+                          'o': ['Bajar la exigencia de las evaluaciones para que aprueben.',
+                                'Esperar al final del año para ver si mejoran.',
+                                'Cambiar de grupo a los estudiantes con bajo desempeño.',
+                                'Analizar las causas con los docentes y definir planes de apoyo con seguimiento.'],
+                          'r': 3, 'situacional': True,
+                          'e': 'El seguimiento académico analiza causas y define apoyos a tiempo. Bajar la exigencia o esperar '
+                               'no atiende el problema.'}),
+            ('cierre', {'p': ['Diseño pedagógico, prácticas, aula y seguimiento.',
+                              'Analice las causas antes de decidir acciones.',
+                              'Acompañe con observación acordada y comunidades de aprendizaje.'],
+                        'narra': 'Para recordar: la gestión académica tiene cuatro procesos; se analizan las causas antes de '
+                                 'actuar; y se acompaña a los docentes con observación acordada y comunidades de aprendizaje. '
+                                 'Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]
