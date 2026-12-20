@@ -61,6 +61,10 @@ def _narracion(texto):
     return len(texto) / 14.5
 
 
+# Personajes cuyo dibujo señala hacia la derecha (los demás señalan a la izquierda, hacia el contenido).
+AL_REVES = {'coordinador-explica'}
+
+
 class _Escena:
     """Arma los elementos de una escena llevando la cuenta del tiempo de animación (igual que el motor)."""
 
@@ -90,6 +94,8 @@ class _Escena:
 
     def personaje(self, x, y, w, h, personaje, habla='', espejo=False, entra=True, globo_w=None):
         dur = 0.6 if entra else 0
+        if personaje in AL_REVES:              # dibujado señalando a la derecha: se voltea para que señale el contenido
+            espejo = not espejo
         el = {'tipo': 'personaje', 'personaje': personaje, 'x': x, 'y': y, 'w': w, 'h': h, 'espejo_h': espejo,
               'habla': habla, 'globo': bool(habla), 'voz_eq': 'auto' if habla else '', 'voz_tono': _tono(personaje),
               'voz_escena': False,             # la narración de la escena no es la voz del personaje

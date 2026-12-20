@@ -57,4 +57,62 @@ VIDEOS = [
                                  'el mínimo. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'disciplinar', 'tema': 'Probabilidad', 'titulo': 'Probabilidad sin trampas', 'guia': 'docente-matematicas',
+        'escenas': [
+            ('portada', {'sub': 'Laplace, conteo y la falacia del jugador',
+                         'narra': 'Hola. En probabilidad, la intuición a veces engaña. Veamos tres herramientas y un error muy '
+                                  'común que también aparece en el aula.'}),
+            ('ideas', {'t': 'Regla de Laplace', 'icono': 'banco-c-mat-cubo',
+                       'p': ['P(A) = casos favorables ÷ casos posibles.',
+                             'Siempre entre 0 y 1.',
+                             'P(no A) = 1 − P(A).'],
+                       'narra': 'Si todos los resultados son igual de probables, la probabilidad de un evento es casos '
+                                'favorables entre casos posibles. Siempre está entre cero y uno, y la probabilidad de que no '
+                                'ocurra es uno menos la probabilidad de que ocurra.'}),
+            ('situacion', {'lugar': 'aula de grado noveno',
+                           'ctx': 'En clase, una moneda cayó cara cinco veces seguidas.',
+                           'd': [('estudiante-hombre-explica', '¡Ahora tiene que salir sello! Ya le toca.'),
+                                 ('docente-matematicas-piensa', 'La moneda no tiene memoria. ¿Qué probabilidad tiene el sexto lanzamiento?')],
+                           'narra': 'Una escena muy común en clase.'}),
+            ('pregunta', {'q': 'Tras cinco caras seguidas con una moneda equilibrada, ¿cuál es la probabilidad de que el sexto '
+                               'lanzamiento sea sello?',
+                          'o': ['Mayor que 1/2, porque ya le toca.', '1/2', '1/32', '5/6'],
+                          'r': 1,
+                          'e': 'Los lanzamientos son independientes: la probabilidad sigue siendo 1/2. Creer que «ya le toca» '
+                               'es la falacia del jugador. 1/32 es la probabilidad de cinco caras seguidas.'}),
+            ('ejemplo', {'t': 'Contar: ¿importa el orden?',
+                         'p': ['Presidente, secretario y tesorero entre 8 docentes: 8 × 7 × 6 = 336',
+                               'Comité de 3 entre 8 docentes: 336 ÷ (3 × 2 × 1) = 56',
+                               'Cada comité aparece 6 veces en la lista ordenada.'],
+                         'res': 'Importa el orden: permutación. No importa: combinación',
+                         'narra': 'Si elegimos presidente, secretario y tesorero entre ocho docentes, el orden importa: ocho por '
+                                  'siete por seis, trescientas treinta y seis formas. Si solo elegimos un comité de tres, el orden '
+                                  'no importa: cada comité aparece seis veces en esa lista, así que hay cincuenta y seis.'}),
+            ('pregunta', {'q': 'En una urna hay 3 balotas rojas, 5 azules y 2 verdes. Se saca una al azar. ¿Cuál es la '
+                               'probabilidad de que NO sea azul?',
+                          'o': ['1/2', '3/10', '2/5', '7/10'],
+                          'r': 0,
+                          'e': 'Hay 10 balotas y 5 no son azules (3 rojas y 2 verdes): 5/10 = 1/2. También sale de 1 − P(azul) '
+                               '= 1 − 5/10.'}),
+            ('ideas', {'t': 'Unión: no cuente dos veces', 'icono': 'banco-c-mat-grafica',
+                       'p': ['P(A o B) = P(A) + P(B) − P(A y B).',
+                             'Si son excluyentes, P(A y B) = 0.',
+                             'Si son independientes, P(A y B) = P(A) × P(B).'],
+                       'narra': 'Para la probabilidad de A o B, se suman las dos y se resta la intersección, para no contar dos '
+                                'veces. Si los eventos son excluyentes, la intersección es cero. Y si son independientes, la '
+                                'probabilidad de los dos es el producto.'}),
+            ('pregunta', {'q': 'En un curso de 40 estudiantes, 18 juegan fútbol, 12 juegan baloncesto y 6 juegan ambos. Si se '
+                               'elige uno al azar, ¿cuál es la probabilidad de que juegue al menos uno de los dos?',
+                          'o': ['3/4', '1/2', '9/20', '3/5'],
+                          'r': 3,
+                          'e': 'Se resta la intersección: (18 + 12 − 6) ÷ 40 = 24/40 = 3/5. 3/4 sale de sumar sin restar a '
+                               'quienes juegan ambos.'}),
+            ('cierre', {'p': ['Laplace: favorables ÷ posibles.',
+                              'Orden importa: permutación; no importa: combinación.',
+                              'Unión: sume y reste la intersección.'],
+                        'narra': 'Para recordar: Laplace es favorables entre posibles; si el orden importa, permutación, y si no, '
+                                 'combinación; y en la unión se resta la intersección. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

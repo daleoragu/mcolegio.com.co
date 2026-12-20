@@ -60,4 +60,58 @@ VIDEOS = [
                                  'del tema.'}),
         ],
     },
+    {
+        'seccion': 'basicas', 'tema': 'Proporcionalidad', 'titulo': 'Proporcionalidad directa e inversa', 'guia': 'docente-matematicas',
+        'escenas': [
+            ('portada', {'sub': 'La pregunta que evita la regla de tres equivocada',
+                         'narra': 'Hola. La regla de tres sirve mucho, pero solo si primero sabemos qué tipo de proporcionalidad '
+                                  'tenemos. Veamos cómo reconocerla.'}),
+            ('ideas', {'t': 'Dos tipos de proporcionalidad', 'icono': 'banco-c-mat-grafica',
+                       'p': ['Directa: si una se duplica, la otra también (cociente constante).',
+                             'Inversa: si una se duplica, la otra se reduce a la mitad (producto constante).',
+                             'Antes de calcular: ¿aumenta o disminuye?'],
+                       'narra': 'En la proporcionalidad directa, si una magnitud se duplica, la otra también: su cociente es '
+                                'constante. En la inversa, si una se duplica, la otra se reduce a la mitad: su producto es '
+                                'constante. Antes de calcular, pregúntese: si una aumenta, ¿la otra aumenta o disminuye?'}),
+            ('situacion', {'lugar': 'sala de profesores',
+                           'ctx': 'Seis docentes califican las pruebas del grado en 10 horas. Hoy solo hay cuatro.',
+                           'd': [('coordinador-piensa', 'Si seis tardan 10 horas, cuatro terminarán más rápido, ¿cierto?'),
+                                 ('docente-matematicas-explica', 'Al revés: con menos manos el trabajo dura más. Es inversa.')],
+                           'narra': 'Veamos esta conversación en la sala de profesores.'}),
+            ('ejemplo', {'t': 'Inversa: el producto se mantiene',
+                         'p': ['6 docentes × 10 horas = 60 horas de trabajo',
+                               '4 docentes × t horas = 60 horas de trabajo',
+                               't = 60 ÷ 4 = 15 horas'],
+                         'res': 'Con cuatro docentes tardan 15 horas',
+                         'narra': 'El trabajo total no cambia: seis docentes por diez horas son sesenta horas de trabajo. Con '
+                                  'cuatro docentes, cuatro por t debe dar sesenta. Entonces t es sesenta entre cuatro: quince horas.'}),
+            ('pregunta', {'q': 'Si 4 cuadernos iguales cuestan $14 000, ¿cuánto cuestan 10 cuadernos?',
+                          'o': ['$5 600', '$35 000', '$24 000', '$40 000'],
+                          'r': 1,
+                          'e': 'Es directa: cada cuaderno vale 14 000 ÷ 4 = 3 500, y 10 × 3 500 = 35 000. $5 600 sale de '
+                               'aplicar la regla de tres inversa.'}),
+            ('pregunta', {'q': 'El bus escolar hace la ruta en 40 minutos a 30 km/h. ¿Cuánto tarda en la misma ruta a 40 km/h?',
+                          'o': ['53 minutos y 20 segundos', '50 minutos', '30 minutos', '35 minutos'],
+                          'r': 2,
+                          'e': 'Más velocidad, menos tiempo: es inversa. 40 × 30 = 1 200 y 1 200 ÷ 40 = 30 minutos. '
+                               '53 minutos y 20 segundos sale de aplicar la regla de tres directa.'}),
+            ('ideas', {'t': 'Cuidado: no todo es proporcional', 'icono': 'banco-c-emo-pensando',
+                       'p': ['La edad y la estatura crecen, pero no en proporción.',
+                             'Un cobro fijo más un valor por unidad no es proporcional.',
+                             'Compruebe: ¿el cociente o el producto es constante?'],
+                       'narra': 'Ojo: no todo lo que crece junto es proporcional. La edad y la estatura crecen, pero no en '
+                                'proporción. Y si hay un cobro fijo más un valor por unidad, tampoco: hay que plantear la cuenta.'}),
+            ('pregunta', {'q': 'Una salida pedagógica cuesta $50 000 fijos de transporte más $2 000 por estudiante. Con 30 '
+                               'estudiantes se pagan $110 000. ¿Cuánto se paga con 60?',
+                          'o': ['$220 000', '$190 000', '$120 000', '$170 000'],
+                          'r': 3,
+                          'e': 'No es proporcional por el valor fijo: 50 000 + 60 × 2 000 = 170 000. $220 000 sale de '
+                               'duplicar los $110 000 como si fuera directa.'}),
+            ('cierre', {'p': ['Directa: cociente constante.',
+                              'Inversa: producto constante.',
+                              'Con un valor fijo no es proporcional: plantee la cuenta.'],
+                        'narra': 'Para recordar: en la directa el cociente es constante; en la inversa, el producto. Y si hay '
+                                 'un valor fijo, no es proporcional. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

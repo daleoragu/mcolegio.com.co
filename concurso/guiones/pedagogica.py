@@ -66,4 +66,69 @@ VIDEOS = [
                                  'el consejo directivo, con la escala nacional de cuatro desempeños. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'pedagogica', 'tema': 'Planeación', 'titulo': 'Planear la clase con diseño inverso', 'guia': 'docente-rural',
+        'escenas': [
+            ('portada', {'sub': 'Objetivo, evidencia y secuencia didáctica',
+                         'narra': 'Hola. Una buena clase empieza mucho antes de entrar al salón. Veamos un orden de planeación '
+                                  'que funciona y que aparece con frecuencia en las preguntas del concurso.'}),
+            ('ideas', {'t': 'El orden que funciona', 'icono': 'banco-c-len-cuaderno',
+                       'p': ['1. ¿Qué deben aprender? (estándares, DBA y plan de área)',
+                             '2. ¿Cómo sabré que lo aprendieron? (la evidencia)',
+                             '3. ¿Qué actividades los llevan ahí?'],
+                       'narra': 'Primero, qué deben aprender, a partir de los estándares, los DBA y el plan de área. Segundo, '
+                                'cómo sabré que lo aprendieron: la evidencia se define antes de las actividades. A esto se le '
+                                'llama diseño inverso. Y tercero, qué actividades los llevan hasta esa evidencia.'}),
+            ('situacion', {'lugar': 'sala de profesores',
+                           'ctx': 'Un docente nuevo muestra su planeación de la semana a la coordinadora.',
+                           'd': [('docente-matematicas-piensa', 'Mi objetivo es «ver proporcionalidad». La evaluación la decido después.'),
+                                 ('coordinadora-explica', 'Escribámoslo como algo que el estudiante hará, y definamos primero la evidencia.')],
+                           'narra': 'Veamos esta conversación entre un docente nuevo y la coordinadora.'}),
+            ('ejemplo', {'t': 'Un objetivo bien escrito',
+                         'p': ['Mal: «Ver el tema de proporcionalidad».',
+                               'Bien: «Resolver problemas de proporcionalidad inversa del entorno, justificando el procedimiento».',
+                               'Evidencia: un problema de la tienda escolar resuelto y explicado.'],
+                         'res': 'Objetivo, actividades y evaluación deben ser coherentes',
+                         'narra': '«Ver el tema» no dice qué hará el estudiante. «Resolver problemas de proporcionalidad '
+                                  'inversa del entorno, justificando el procedimiento» sí lo dice, y deja clara la evidencia. '
+                                  'Objetivo, actividades y evaluación deben ser coherentes.'}),
+            ('pregunta', {'q': 'Un docente planea una unidad de estadística. Según el diseño inverso, ¿qué debe definir justo '
+                               'después del objetivo de aprendizaje?',
+                          'o': ['Las actividades de la primera clase.', 'Las páginas del libro que usará.',
+                                'La evidencia que mostrará que el estudiante aprendió.', 'La fecha del examen final.'],
+                          'r': 2,
+                          'e': 'En el diseño inverso, después de qué deben aprender se define cómo se sabrá que lo '
+                               'aprendieron. Las actividades se diseñan luego, para llegar a esa evidencia.'}),
+            ('ideas', {'t': 'La secuencia didáctica', 'icono': 'banco-c-esc-reloj',
+                       'p': ['Inicio: motivación y saberes previos.',
+                             'Desarrollo: construcción y práctica.',
+                             'Cierre: síntesis y evaluación.'],
+                       'narra': 'Las actividades se organizan en una secuencia didáctica: un inicio con motivación y saberes '
+                                'previos, un desarrollo de construcción y práctica, y un cierre con síntesis y evaluación. Y '
+                                'siempre con tiempo para que los estudiantes piensen y hablen.'}),
+            ('pregunta', {'q': '¿Cuál de estos objetivos está mejor formulado?',
+                          'o': ['Que los estudiantes vean el teorema de Pitágoras.',
+                                'Explicar el teorema de Pitágoras en el tablero.',
+                                'Terminar la unidad 4 del libro de texto.',
+                                'Usar el teorema de Pitágoras para calcular distancias en un plano del colegio y justificar el cálculo.'],
+                          'r': 3,
+                          'e': 'D dice qué hará el estudiante y cómo se verá. A no es observable, B describe lo que hace el '
+                               'docente y C es una meta de cobertura, no de aprendizaje.'}),
+            ('pregunta', {'q': 'A mitad de la clase, un grupo ya terminó la práctica y otro no ha comprendido el procedimiento. '
+                               '¿Qué muestra una buena planeación?',
+                          'o': ['Repetir la explicación a todo el curso desde el inicio.',
+                                'Tener previstos un reto para quienes avanzan y un apoyo para quienes lo necesitan.',
+                                'Dejar salir antes al grupo que terminó.',
+                                'Pasar al siguiente tema para cumplir el cronograma.'],
+                          'r': 1, 'situacional': True,
+                          'e': 'Una buena planeación prevé ajustes: retos de ampliación para quienes avanzan y apoyos, como '
+                               'ejemplos o material concreto, para quienes lo necesitan.'}),
+            ('cierre', {'p': ['Objetivo: lo que el estudiante será capaz de hacer.',
+                              'Evidencia antes que actividades (diseño inverso).',
+                              'Inicio, desarrollo y cierre, con ajustes previstos.'],
+                        'narra': 'Para recordar: el objetivo dice qué será capaz de hacer el estudiante; la evidencia se define '
+                                 'antes que las actividades; y la secuencia tiene inicio, desarrollo y cierre, con ajustes '
+                                 'previstos. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

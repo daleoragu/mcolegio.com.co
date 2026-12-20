@@ -61,4 +61,70 @@ VIDEOS = [
                                  'Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'normativa', 'tema': 'Constitución y Ley 115', 'titulo': 'La Constitución en el colegio', 'guia': 'coordinadora',
+        'escenas': [
+            ('portada', {'sub': 'Artículos 44, 67 y 68 en situaciones de todos los días',
+                         'narra': 'Hola. Tres artículos de la Constitución aparecen una y otra vez en el concurso y en la vida '
+                                  'del colegio: el 44, el 67 y el 68. Veamos qué dicen y cómo se aplican.'}),
+            ('ideas', {'t': 'Artículo 67 en tres frases', 'icono': 'banco-c-soc-balanza',
+                       'p': ['La educación es un derecho de la persona y un servicio público con función social.',
+                             'Obligatoria entre los 5 y los 15 años: mínimo un año de preescolar y nueve de básica.',
+                             'Gratuita en las instituciones del Estado.'],
+                       'narra': 'El artículo 67 dice que la educación es un derecho de la persona y un servicio público que '
+                                'tiene una función social. Es obligatoria entre los cinco y los quince años, y comprende como '
+                                'mínimo un año de preescolar y nueve de educación básica. Y es gratuita en las instituciones del '
+                                'Estado, sin perjuicio del cobro de derechos académicos a quienes puedan sufragarlos.'}),
+            ('situacion', {'lugar': 'coordinación',
+                           'ctx': 'Un padre pide que su hijo no reciba la clase de educación religiosa por sus creencias.',
+                           'd': [('padre-explica', 'Respeto la clase, pero no queremos que nuestro hijo la reciba.'),
+                                 ('coordinadora-explica', 'Está en su derecho: en los colegios del Estado nadie puede ser obligado a recibirla.')],
+                           'narra': 'Veamos esta conversación en coordinación.'}),
+            ('pregunta', {'q': 'Según el artículo 67 de la Constitución, la educación obligatoria comprende como mínimo…',
+                          'o': ['un año de preescolar y nueve de educación básica.',
+                                'tres años de preescolar y cinco de básica primaria.',
+                                'nueve años de básica y dos de media.',
+                                'once grados, de primero a undécimo.'],
+                          'r': 0,
+                          'e': 'El art. 67 dice que la educación es obligatoria entre los 5 y los 15 años y comprende, como '
+                               'mínimo, un año de preescolar y nueve de educación básica.'}),
+            ('ideas', {'t': 'Artículo 68: libertad y participación', 'icono': 'banco-c-esc-colegio',
+                       'p': ['Los padres pueden escoger el tipo de educación para sus hijos menores.',
+                             'En los colegios del Estado nadie puede ser obligado a recibir educación religiosa.',
+                             'La comunidad educativa participa en la dirección del colegio.'],
+                       'narra': 'El artículo 68 dice que los padres tienen derecho a escoger el tipo de educación para sus hijos '
+                                'menores, y que en los establecimientos del Estado ninguna persona puede ser obligada a recibir '
+                                'educación religiosa. También dice que la comunidad educativa participa en la dirección de las '
+                                'instituciones.'}),
+            ('pregunta', {'q': 'En un colegio oficial, ¿qué dice la Constitución sobre la educación religiosa?',
+                          'o': ['Es obligatoria para todos los estudiantes.', 'Solo pueden recibirla los mayores de 15 años.',
+                                'Nadie puede ser obligado a recibirla.', 'Está prohibido enseñarla.'],
+                          'r': 2,
+                          'e': 'El art. 68 dice que en los establecimientos del Estado ninguna persona podrá ser obligada a '
+                               'recibir educación religiosa. No la prohíbe: protege la libertad de cada familia.'}),
+            ('ideas', {'t': 'Artículo 44: los niños primero', 'icono': 'banco-c-soc-familia',
+                       'p': ['Los derechos de los niños prevalecen sobre los de los demás.',
+                             'La familia, la sociedad y el Estado deben asistirlos y protegerlos.',
+                             'Cualquier persona puede exigir que se cumplan.'],
+                       'narra': 'El artículo 44 enumera los derechos fundamentales de los niños, entre ellos la educación, y dice '
+                                'que la familia, la sociedad y el Estado tienen la obligación de asistirlos y protegerlos. '
+                                'Cualquier persona puede exigir su cumplimiento. Y cierra con una regla clave: los derechos de '
+                                'los niños prevalecen sobre los derechos de los demás.'}),
+            ('pregunta', {'q': 'Un acudiente se opone a una medida que protege la integridad de un estudiante porque le resulta '
+                               'incómoda. ¿Qué principio constitucional orienta la decisión del colegio?',
+                          'o': ['La autonomía de las familias está por encima de todo.',
+                                'La prevalencia de los derechos de los niños sobre los de los demás (art. 44).',
+                                'La gratuidad de la educación (art. 67).',
+                                'La libertad de enseñanza (art. 27).'],
+                          'r': 1, 'situacional': True,
+                          'e': 'El art. 44 dice que los derechos de los niños prevalecen sobre los derechos de los demás. La '
+                               'comodidad de un adulto no está por encima de la integridad de un estudiante.'}),
+            ('cierre', {'p': ['Art. 67: obligatoria de 5 a 15 años y gratuita en colegios del Estado.',
+                              'Art. 68: nadie puede ser obligado a recibir educación religiosa.',
+                              'Art. 44: los derechos de los niños prevalecen.'],
+                        'narra': 'Para recordar: el artículo 67 hace la educación obligatoria de los cinco a los quince años y '
+                                 'gratuita en los colegios del Estado; el 68 protege la libertad frente a la educación religiosa; '
+                                 'y el 44 dice que los derechos de los niños prevalecen. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

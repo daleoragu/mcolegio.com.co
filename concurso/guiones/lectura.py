@@ -61,4 +61,61 @@ VIDEOS = [
                                  'refuta. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'lectura', 'tema': 'Idea principal', 'titulo': 'Encontrar la idea principal', 'guia': 'docente-rural',
+        'escenas': [
+            ('portada', {'sub': 'Tema, idea y tres filtros para descartar opciones',
+                         'narra': 'Hola. Muchas preguntas de lectura crítica piden la idea principal. Veamos cómo encontrarla '
+                                  'y cómo descartar las opciones que parecen buenas, pero no lo son.'}),
+            ('ideas', {'t': 'Tema e idea no son lo mismo', 'icono': 'banco-c-len-libro',
+                       'p': ['Tema: de qué habla el texto.',
+                             'Idea principal: qué afirma el texto sobre ese tema.',
+                             'Los ejemplos y los datos están para sostenerla.'],
+                       'narra': 'El tema es de qué habla el texto; suele caber en una palabra. La idea principal es lo que el '
+                                'texto afirma sobre ese tema. Los ejemplos, los datos y las anécdotas están para sostenerla.'}),
+            ('situacion', {'lugar': 'biblioteca',
+                           'ctx': 'Una docente prepara a su grupo para la prueba de lectura.',
+                           'd': [('estudiante-mujer-piensa', 'Yo siempre escojo la frase más bonita del texto. ¿Está mal?'),
+                                 ('docente-rural-explica', 'Puede ser solo un detalle. Pregúntese qué dice el texto entero.')],
+                           'narra': 'Escuchemos esta conversación en la biblioteca.'}),
+            ('ideas', {'t': 'Tres filtros para descartar', 'icono': 'banco-c-emo-pensando',
+                       'p': ['Muy específica: habla solo de un ejemplo.',
+                             'Muy general: serviría para cualquier texto.',
+                             'Dice algo que el texto no dice, aunque sea cierto.'],
+                       'narra': 'Use tres filtros. Descarte la opción muy específica, que habla solo de un ejemplo o de un '
+                                'párrafo. Descarte la muy general, que serviría para cualquier texto. Y descarte la que dice algo '
+                                'que el texto no dice, aunque sea cierto en la vida real.'}),
+            ('ejemplo', {'t': 'Leamos un texto corto',
+                         'p': ['«En la vereda, la huerta escolar enseña fracciones al repartir las parcelas,',
+                               'ciencias al observar cómo crecen las plantas',
+                               'y lenguaje al escribir el diario del cultivo.»'],
+                         'res': 'Idea principal: la huerta escolar sirve para aprender varias áreas',
+                         'narra': 'Leamos este texto. Habla de fracciones, de ciencias y de lenguaje, pero todas las frases '
+                                  'dicen lo mismo: la huerta escolar sirve para aprender varias áreas. Esa es la idea principal.'}),
+            ('pregunta', {'q': 'En el texto de la huerta, ¿por qué «la huerta enseña fracciones» NO es la idea principal?',
+                          'o': ['Porque es falsa.', 'Porque es demasiado general.', 'Porque el texto no lo dice.',
+                                'Porque es solo uno de los ejemplos.'],
+                          'r': 3,
+                          'e': 'Es un detalle: uno de los tres ejemplos que sostienen la idea. El texto sí lo dice y no es '
+                               'general; es demasiado específica.'}),
+            ('pregunta', {'q': '«Las tutorías entre estudiantes mejoran la comprensión de quien explica y de quien aprende; '
+                               'además, fortalecen la confianza del grupo.» ¿Cuál es la idea principal?',
+                          'o': ['Las tutorías entre estudiantes benefician a ambos y al grupo.', 'Explicar es difícil.',
+                                'La confianza es un valor importante.', 'Los docentes deben explicar más.'],
+                          'r': 0,
+                          'e': 'A recoge todo el enunciado. B y D no aparecen en el texto, y C es demasiado general.'}),
+            ('pregunta', {'q': 'Un texto presenta datos de tres colegios que redujeron la deserción con tutorías. ¿Qué opción '
+                               'es demasiado general para ser la idea principal?',
+                          'o': ['Las tutorías pueden ayudar a reducir la deserción.', 'La educación es importante.',
+                                'Un colegio redujo la deserción a la mitad.', 'Los colegios usaron tutorías entre pares.'],
+                          'r': 1,
+                          'e': '«La educación es importante» serviría para casi cualquier texto. C es un detalle y A es la '
+                               'idea que el texto sostiene con los datos.'}),
+            ('cierre', {'p': ['Tema: de qué habla. Idea: qué afirma.',
+                              'Descarte lo muy específico y lo muy general.',
+                              'Descarte lo que el texto no dice.'],
+                        'narra': 'Para recordar: el tema es de qué habla el texto y la idea es lo que afirma. Descarte lo muy '
+                                 'específico, lo muy general y lo que el texto no dice. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]
