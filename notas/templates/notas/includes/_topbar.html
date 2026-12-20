@@ -119,10 +119,20 @@
                         {% if 'salon' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'aula' %}active{% endif %}" href="{% url 'aula:inicio' %}"><i class="fas fa-chalkboard-user fa-fw me-2 text-muted"></i>Mi Salón Virtual</a>{% endif %}
                         {% if 'salon' in mods %}<a class="dropdown-item {% if request.resolver_match.app_name == 'materiales' %}active{% endif %}" href="{% url 'materiales:lista' %}"><i class="fas fa-book-open-reader fa-fw me-2 text-muted"></i>Mis materiales</a>{% endif %}
                         {% url 'ajedrez:inicio' as url_ajedrez %}{% if url_ajedrez %}<a class="dropdown-item {% if request.resolver_match.app_name == 'ajedrez' %}active{% endif %}" href="{{ url_ajedrez }}"><i class="fas fa-chess-knight fa-fw me-2 text-muted"></i>Entrenador de ajedrez</a>{% endif %}
-                        {% url 'concurso:inicio' as url_concurso %}{% if url_concurso %}<a class="dropdown-item {% if request.resolver_match.app_name == 'concurso' %}active{% endif %}" href="{{ url_concurso }}"><i class="fas fa-award fa-fw me-2 text-muted"></i>Concurso docente</a>{% endif %}
                         {% if 'portal' in mods %}<a class="dropdown-item {% if 'configuracion-portal' in request.path %}active{% endif %}" href="{% url 'notas:configuracion_portal' %}"><i class="fas fa-newspaper fa-fw me-2 text-muted"></i>Gestionar Portal</a>{% endif %}
                     </div>
                 </section>
+                {% url 'concurso:inicio' as url_concurso %}{% if url_concurso %}<section class="mc-grupo" data-grupo="capacitaciones">
+                    <button type="button" class="mc-grupo-tit"><i class="fas fa-graduation-cap fa-fw me-2"></i>Capacitaciones<i class="fas fa-chevron-down mc-flecha"></i></button>
+                    <div class="mc-grupo-items">
+                        {% with rn=request.resolver_match.url_name %}{% with en_concurso=request.resolver_match.app_name %}
+                        <a class="dropdown-item {% if en_concurso == 'concurso' and rn == 'inicio' or en_concurso == 'concurso' and rn == 'unidad' %}active{% endif %}" href="{{ url_concurso }}"><i class="fas fa-award fa-fw me-2 text-muted"></i>Concurso docente: practicar</a>
+                        <a class="dropdown-item {% if en_concurso == 'concurso' and rn == 'guias' or en_concurso == 'concurso' and rn == 'guia' %}active{% endif %}" href="{% url 'concurso:guias' %}"><i class="fas fa-book-open fa-fw me-2 text-muted"></i>Guías de estudio</a>
+                        <a class="dropdown-item {% if en_concurso == 'concurso' and rn == 'documentos' %}active{% endif %}" href="{% url 'concurso:documentos' %}"><i class="fas fa-folder-open fa-fw me-2 text-muted"></i>Documentos</a>
+                        <a class="dropdown-item {% if en_concurso == 'concurso' and rn == 'normas' or en_concurso == 'concurso' and rn == 'norma' %}active{% endif %}" href="{% url 'concurso:normas' %}"><i class="fas fa-scale-balanced fa-fw me-2 text-muted"></i>Normas</a>
+                        {% endwith %}{% endwith %}
+                    </div>
+                </section>{% endif %}
                 <section class="mc-grupo" data-grupo="comunicacion">
                     <button type="button" class="mc-grupo-tit"><i class="fas fa-comments fa-fw me-2"></i>Comunicación<i class="fas fa-chevron-down mc-flecha"></i></button>
                     <div class="mc-grupo-items">

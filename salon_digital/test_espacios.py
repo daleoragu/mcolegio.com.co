@@ -43,7 +43,8 @@ class Espacios(TestCase):
                  ('/salon_digital/panel/', 'Mi Espacio'), ('/chat/colegas/muro/?ver=guardados', 'Mi Espacio'),
                  ('/aula/', 'Mis Estudiantes'), ('/salon_digital/grupos/', 'Mis Estudiantes'),
                  ('/materiales/', 'Planeación'), ('/aula/instrumentos/', 'Planeación'), ('/aula/banco/', 'Planeación'),
-                 ('/puntoexacto/', 'Evaluaciones'), ('/puntoexacto/nuevo/', 'Evaluaciones')]
+                 ('/puntoexacto/', 'Evaluaciones'), ('/puntoexacto/nuevo/', 'Evaluaciones'),
+                 ('/concurso/', 'Capacitaciones'), ('/concurso/guias/', 'Capacitaciones'), ('/concurso/normas/', 'Capacitaciones')]
         for url, espacio in casos:
             r = self.client.get(url)
             self.assertEqual(r.status_code, 200, url)

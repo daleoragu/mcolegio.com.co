@@ -1,6 +1,7 @@
 """Concurso docente: quién entra, preguntas por ruta, progreso limpio, banco e importación."""
 import io
 import json
+import re
 
 from django.contrib.auth.models import User
 from django.test import TestCase
@@ -37,6 +38,7 @@ class Acceso(TestCase):
         r = self.client.get('/concurso/')
         self.assertContains(r, 'Concurso docente')
         self.assertContains(r, 'Docente de matemáticas')
+        self.assertContains(r, 'Capacitaciones</a>')       # la miga del espacio Capacitaciones
         self.assertNotContains(r, 'Banco de preguntas</a>')
         d = self.client.get('/concurso/preguntas/matematicas/').json()['preguntas']
         comps = {q['c'] for q in d}
@@ -526,5 +528,9 @@ class PistasYPorQue(TestCase):
             self.assertTrue(1 <= len(p.get('pistas', [])) <= 3, p['clave'])
             self.assertIn('Fuente:', p['explicacion'], p['clave'])
             # Las pistas no pueden copiar la opción correcta.
+            ok = p['opciones'][p['correcta']].lower()
             for pi in p['pistas']:
-                self.assertNotIn(p['opciones'][p['correcta']].lower(), pi.lower(), p['clave'])
+                if len(ok) >= 5:
+                    self.assertNotIn(ok, pi.lower(), p['clave'])
+                else:  # respuestas cortas (números): que no aparezcan como palabra suelta
+                    self.assertIsNone(re.search(r'(?<![\w,.])' + re.escape(ok) + r'(?![\w,])', pi.lower()), p['clave'])

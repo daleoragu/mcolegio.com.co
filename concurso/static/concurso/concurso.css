@@ -93,6 +93,8 @@ a.cd-ruta{text-decoration:none;color:inherit}
 .cd-vacio>i{font-size:2rem;color:#94a3b8;margin-bottom:8px}
 @media (max-width:576px){.cd-lectura{padding:14px}.cd-doc-cuerpo{padding-left:14px}.cd-pestanas a{padding:8px 10px;font-size:.85rem}}
 .cd-cabeza>.flex-grow-1{flex:1 1 260px;min-width:0}
+.cd-miga{display:inline-block;font-size:.8rem;font-weight:600;color:#4f46e5;text-decoration:none;margin-bottom:2px}
+.cd-miga:hover{text-decoration:underline}
 
 /* Catálogo de cursos (grupos -> curso -> módulos) */
 .cd-grupos{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}

@@ -3222,5 +3222,2355 @@
    "¿A qué se aplica la pregunta por el apoyo?",
    "La expresión abarca dos situaciones posibles."
   ]
+ },
+ {
+  "clave": "am-gs-001",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Mejoramiento institucional",
+  "contexto": "",
+  "enunciado": "Según la Guía 34 del MEN, ¿cuáles son las tres etapas de la ruta para el mejoramiento institucional, en su orden?",
+  "opciones": [
+   "Autoevaluación institucional, elaboración del plan de mejoramiento, y seguimiento y evaluación.",
+   "Elaboración del plan de mejoramiento, autoevaluación institucional, y seguimiento y evaluación.",
+   "Diagnóstico externo, ejecución del plan, y rendición de cuentas a la secretaría.",
+   "Autoevaluación institucional, seguimiento y evaluación, y elaboración del plan de mejoramiento."
+  ],
+  "correcta": 0,
+  "explicacion": "La ruta del mejoramiento tiene tres etapas: autoevaluación institucional, elaboración del plan de mejoramiento y seguimiento y evaluación de sus resultados.\n\nFuente: Guía 34 del MEN (2008), Guía para el mejoramiento institucional",
+  "dificultad": 3,
+  "por_que": [
+   "Es la ruta del Cuadro No. 4 de la guía: primero mirar cómo está la institución, luego planear y después hacer seguimiento.",
+   "No se puede planear sin antes saber en qué está la institución: la autoevaluación va primero.",
+   "La guía habla de autoevaluación (interna), no de un diagnóstico externo.",
+   "El seguimiento se hace al plan, así que va después de elaborarlo."
+  ],
+  "pistas": [
+   "Antes de planear hay que saber dónde se está.",
+   "El seguimiento se hace sobre algo que ya existe."
+  ]
+ },
+ {
+  "clave": "am-gs-002",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Mejoramiento institucional",
+  "contexto": "",
+  "enunciado": "Según la Guía 34, ¿qué horizonte de tiempo se recomienda para el plan de mejoramiento?",
+  "opciones": [
+   "Tres años, con una sola revisión al final del período.",
+   "Cuatro años, coincidiendo con el período del rector.",
+   "Tres años, con metas anuales.",
+   "Un año, con metas mensuales."
+  ],
+  "correcta": 2,
+  "explicacion": "El plan de mejoramiento se proyecta a tres años, con metas anuales y un ritmo de trabajo continuo, en estrecha relación con el PEI.\n\nFuente: Guía 34 del MEN (2008), Guía para el mejoramiento institucional",
+  "dificultad": 4,
+  "por_que": [
+   "La guía advierte que los resultados no deben revisarse solamente al finalizar el plan; propone metas parciales.",
+   "La guía no liga el plan al período de ningún directivo.",
+   "La guía recomienda «un horizonte de tres años, con metas anuales».",
+   "El plan es de más largo aliento: algunos cambios requieren al menos dos o tres años para mostrar resultados."
+  ],
+  "pistas": [
+   "Los cambios profundos en las prácticas tardan en verse.",
+   "La guía insiste en un ritmo de trabajo continuo con metas parciales."
+  ]
+ },
+ {
+  "clave": "am-gs-003",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Mejoramiento institucional",
+  "contexto": "",
+  "enunciado": "Según la Guía 34, ¿cuáles son las cuatro áreas de gestión de un establecimiento educativo?",
+  "opciones": [
+   "Académica, administrativa, financiera y de infraestructura.",
+   "Directiva, académica, de convivencia y de evaluación.",
+   "Directiva, académica, administrativa y financiera, y de la comunidad.",
+   "Directiva, pedagógica, disciplinaria y de bienestar."
+  ],
+  "correcta": 2,
+  "explicacion": "Las cuatro áreas son: directiva, académica, administrativa y financiera, y de la comunidad; cada una tiene procesos y componentes.\n\nFuente: Guía 34 del MEN (2008), Guía para el mejoramiento institucional",
+  "dificultad": 3,
+  "por_que": [
+   "Administrativa y financiera es una sola área; la infraestructura es un proceso dentro de ella, y falta la directiva y la de la comunidad.",
+   "La convivencia y la evaluación son procesos dentro de otras áreas, no áreas de gestión.",
+   "Son las cuatro áreas del Cuadro No. 3 de la guía.",
+   "La guía no organiza la gestión en áreas disciplinaria ni de bienestar."
+  ],
+  "pistas": [
+   "Una de las áreas une lo administrativo y lo financiero.",
+   "Otra área mira hacia afuera: las relaciones con el entorno social."
+  ]
+ },
+ {
+  "clave": "am-gs-004",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Mejoramiento institucional",
+  "contexto": "",
+  "enunciado": "En la Guía 34, los procesos «diseño pedagógico (curricular), prácticas pedagógicas, gestión de aula y seguimiento académico» pertenecen al área de gestión:",
+  "opciones": [
+   "Académica.",
+   "Directiva.",
+   "De la comunidad.",
+   "Administrativa y financiera."
+  ],
+  "correcta": 0,
+  "explicacion": "La gestión académica reúne diseño pedagógico, prácticas pedagógicas, gestión de aula y seguimiento académico.\n\nFuente: Guía 34 del MEN (2008), Guía para el mejoramiento institucional",
+  "dificultad": 4,
+  "por_que": [
+   "La gestión académica es «la esencia del trabajo de un establecimiento educativo» y agrupa esos cuatro procesos.",
+   "La directiva incluye direccionamiento estratégico, gestión estratégica, gobierno escolar, cultura institucional, clima escolar y relaciones con el entorno.",
+   "La de la comunidad incluye accesibilidad, proyección a la comunidad, participación y convivencia, y prevención de riesgos.",
+   "La administrativa y financiera incluye, entre otros, apoyo a la gestión académica, planta física y recursos, talento humano y apoyo financiero y contable."
+  ],
+  "pistas": [
+   "Todos los procesos nombrados tienen que ver con enseñar y aprender.",
+   "La guía la llama «la esencia» del trabajo del establecimiento."
+  ]
+ },
+ {
+  "clave": "am-gs-005",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Mejoramiento institucional",
+  "contexto": "",
+  "enunciado": "Según la Guía 34, el proceso «apoyo a la gestión académica» (matrícula, archivo académico, boletines) pertenece al área de gestión:",
+  "opciones": [
+   "Directiva.",
+   "De la comunidad.",
+   "Administrativa y financiera.",
+   "Académica."
+  ],
+  "correcta": 2,
+  "explicacion": "El «apoyo a la gestión académica» es un proceso de soporte del área administrativa y financiera, junto con planta física y recursos, servicios complementarios, talento humano y apoyo financiero y contable.\n\nFuente: Guía 34 del MEN (2008), Guía para el mejoramiento institucional",
+  "dificultad": 4,
+  "por_que": [
+   "La directiva orienta la institución; no maneja matrícula ni archivo académico.",
+   "La de la comunidad atiende accesibilidad, proyección, participación y convivencia, y prevención de riesgos.",
+   "Aunque su nombre dice «académica», es un proceso del área administrativa y financiera: da soporte a lo académico.",
+   "El nombre confunde: la gestión académica tiene diseño pedagógico, prácticas pedagógicas, gestión de aula y seguimiento académico."
+  ],
+  "pistas": [
+   "No se guíe solo por el nombre del proceso.",
+   "Matrícula, archivo y boletines son tareas de soporte."
+  ]
+ },
+ {
+  "clave": "am-gs-006",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Mejoramiento institucional",
+  "contexto": "",
+  "enunciado": "Según la Guía 34, «accesibilidad, proyección a la comunidad, participación y convivencia, y prevención de riesgos» son procesos del área de gestión:",
+  "opciones": [
+   "Directiva.",
+   "Académica.",
+   "Administrativa y financiera.",
+   "De la comunidad."
+  ],
+  "correcta": 3,
+  "explicacion": "La gestión de la comunidad se encarga de la accesibilidad, la proyección a la comunidad, la participación y convivencia y la prevención de riesgos.\n\nFuente: Guía 34 del MEN (2008), Guía para el mejoramiento institucional",
+  "dificultad": 4,
+  "por_que": [
+   "La directiva incluye clima escolar y relaciones con el entorno, pero no estos procesos.",
+   "La académica gira en torno al diseño pedagógico, las prácticas, el aula y el seguimiento.",
+   "La administrativa y financiera es el soporte de recursos, planta física y talento humano.",
+   "Son los cuatro procesos del área de gestión de la comunidad (en el Cuadro No. 3 la guía llama «inclusión» al primero; en los anexos, «accesibilidad»)."
+  ],
+  "pistas": [
+   "Estos procesos miran la relación del colegio con las personas y su entorno.",
+   "Uno de ellos atiende la inclusión de todos los estudiantes."
+  ]
+ },
+ {
+  "clave": "am-gs-007",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Mejoramiento institucional",
+  "contexto": "",
+  "enunciado": "En la escala de autoevaluación de la Guía 34, un proceso cuyas acciones están articuladas y son conocidas por la comunidad, pero que nunca se ha evaluado para mejorarlo, está en el nivel de:",
+  "opciones": [
+   "Pertinencia.",
+   "Existencia.",
+   "Mejoramiento continuo.",
+   "Apropiación."
+  ],
+  "correcta": 3,
+  "explicacion": "Escala: 1 existencia, 2 pertinencia, 3 apropiación, 4 mejoramiento continuo. Sin evaluación periódica, el proceso no llega al nivel 4.\n\nFuente: Guía 34 del MEN (2008), Guía para el mejoramiento institucional",
+  "dificultad": 4,
+  "por_que": [
+   "Pertinencia indica que hay algunos principios de planeación, pero aún sin la articulación que describe el caso.",
+   "Existencia corresponde a acciones incipientes, parciales o desordenadas.",
+   "Para llegar a mejoramiento continuo el proceso debe evaluarse periódicamente para fortalecerlo.",
+   "En apropiación «las acciones institucionales tienen un mayor grado de articulación y, en general, son conocidas por la comunidad educativa»."
+  ],
+  "pistas": [
+   "La escala va de 1 a 4: existencia, pertinencia, apropiación y mejoramiento continuo.",
+   "Lo que le falta al proceso es la evaluación periódica."
+  ]
+ },
+ {
+  "clave": "am-gs-008",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Mejoramiento institucional",
+  "contexto": "",
+  "enunciado": "Según la Guía 34, ¿quién lidera el equipo de gestión que pone en marcha los procesos de mejoramiento?",
+  "opciones": [
+   "El coordinador académico, con un equipo designado por la secretaría de educación.",
+   "El rector o director, con un equipo conformado solo por directivos docentes.",
+   "El rector o director, con un equipo conformado por diversos integrantes de la comunidad educativa.",
+   "El consejo directivo, con un equipo conformado solo por docentes."
+  ],
+  "correcta": 2,
+  "explicacion": "El equipo de gestión lo lidera el rector o director y lo conforman diversos integrantes de la comunidad educativa.\n\nFuente: Guía 34 del MEN (2008), Guía para el mejoramiento institucional",
+  "dificultad": 4,
+  "por_que": [
+   "La guía no asigna el liderazgo al coordinador ni dice que la secretaría designe el equipo.",
+   "El liderazgo es correcto, pero el equipo incluye diversos integrantes de la comunidad, no solo directivos.",
+   "La guía habla de un equipo de gestión «conformado por diversos integrantes de la comunidad educativa y liderado por el rector o director».",
+   "Lo lidera el rector o director y no está conformado solo por docentes."
+  ],
+  "pistas": [
+   "El liderazgo es del máximo directivo de la institución.",
+   "El equipo no se limita a un solo estamento."
+  ]
+ },
+ {
+  "clave": "am-gs-009",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Mejoramiento institucional",
+  "contexto": "",
+  "enunciado": "En la segunda etapa de la ruta (elaboración del plan de mejoramiento), según la Guía 34, ¿cuál es el orden de los primeros pasos?",
+  "opciones": [
+   "Definir indicadores, formular objetivos y formular metas.",
+   "Formular metas, definir actividades y formular objetivos.",
+   "Elaborar el cronograma, formular objetivos y definir indicadores.",
+   "Formular objetivos, formular metas y definir indicadores."
+  ],
+  "correcta": 3,
+  "explicacion": "Pasos de la segunda etapa: objetivos, metas, indicadores, actividades y responsables, cronograma, recursos y divulgación del plan.\n\nFuente: Guía 34 del MEN (2008), Guía para el mejoramiento institucional",
+  "dificultad": 3,
+  "por_que": [
+   "Los indicadores miden metas, y las metas concretan objetivos: no pueden ir primero.",
+   "Los objetivos van antes que las metas y las actividades.",
+   "El cronograma se elabora después de definir actividades y responsables.",
+   "El Cuadro No. 4 empieza así: formulación de objetivos, formulación de metas y definición de indicadores; luego actividades, cronograma, recursos y divulgación."
+  ],
+  "pistas": [
+   "Lo general va antes que lo específico.",
+   "Un indicador mide el logro de algo que ya se definió."
+  ]
+ },
+ {
+  "clave": "am-gs-010",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Mejoramiento institucional",
+  "contexto": "",
+  "enunciado": "Según la Guía 34, en la etapa de autoevaluación, al analizar las causas de los problemas encontrados, ¿en qué causas se recomienda hacer énfasis?",
+  "opciones": [
+   "En las internas, porque dependen directamente de la gestión institucional.",
+   "En las externas, porque explican la mayor parte de los resultados.",
+   "En las que señale la secretaría de educación en su visita.",
+   "En las que identifiquen los padres de familia en encuestas."
+  ],
+  "correcta": 0,
+  "explicacion": "El plan de mejoramiento se enfoca en las causas internas, que dependen de la gestión del establecimiento.\n\nFuente: Guía 34 del MEN (2008), Guía para el mejoramiento institucional",
+  "dificultad": 3,
+  "por_que": [
+   "La guía dice: «Es importante hacer especial énfasis en las causas internas, puesto que dependen directamente de la gestión institucional».",
+   "Las causas externas existen, pero el plan debe enfocarse en lo que el colegio puede cambiar.",
+   "La autoevaluación es interna; la guía no la subordina a la visita de la secretaría.",
+   "La opinión de las familias es un insumo, pero no es el criterio de énfasis que fija la guía."
+  ],
+  "pistas": [
+   "El plan debe apuntar a lo que el colegio puede transformar.",
+   "Piense en qué causas están bajo control de la institución."
+  ]
+ },
+ {
+  "clave": "am-gs-011",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Fondos de servicios y gratuidad",
+  "contexto": "",
+  "enunciado": "Según el Decreto 4791 de 2008 (arts. 5 y 6), frente al presupuesto anual del Fondo de Servicios Educativos, ¿qué hace cada instancia?",
+  "opciones": [
+   "El rector elabora el proyecto de presupuesto; el consejo directivo lo analiza, lo ajusta y lo aprueba mediante acuerdo.",
+   "El consejo directivo elabora el proyecto de presupuesto; el rector lo aprueba mediante resolución.",
+   "El rector elabora y aprueba el presupuesto; el consejo directivo solo lo conoce.",
+   "El contador elabora el proyecto de presupuesto; la secretaría de educación lo aprueba."
+  ],
+  "correcta": 0,
+  "explicacion": "El rector elabora y presenta el proyecto de presupuesto; el consejo directivo, antes de iniciar la vigencia, lo analiza, ajusta y aprueba mediante acuerdo.\n\nFuente: Decreto 4791 de 2008 (compilado en el Decreto 1075 de 2015)",
+  "dificultad": 4,
+  "por_que": [
+   "Art. 6, num. 1: el rector elabora el proyecto anual y lo presenta al consejo directivo. Art. 5, num. 1: el consejo directivo lo analiza, introduce ajustes y lo aprueba mediante acuerdo.",
+   "Invierte los papeles: el rector elabora y el consejo directivo aprueba.",
+   "Quien elabora no aprueba: la aprobación es del consejo directivo.",
+   "La norma asigna la elaboración al rector y la aprobación al consejo directivo."
+  ],
+  "pistas": [
+   "Uno elabora y presenta; otro analiza, ajusta y aprueba.",
+   "La aprobación se hace mediante acuerdo, que es el acto propio de un órgano colegiado."
+  ]
+ },
+ {
+  "clave": "am-gs-012",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Fondos de servicios y gratuidad",
+  "contexto": "",
+  "enunciado": "Según el Decreto 4791 de 2008 (art. 4), el rector o director rural, frente al Fondo de Servicios Educativos, es:",
+  "opciones": [
+   "El ordenador del gasto y representante legal del Fondo.",
+   "El revisor fiscal del Fondo, que verifica los gastos del consejo directivo.",
+   "El ordenador del gasto, sin que ello implique representación legal.",
+   "El representante legal del Fondo, que tiene personería jurídica propia."
+  ],
+  "correcta": 2,
+  "explicacion": "El Fondo de Servicios Educativos es una cuenta contable sin personería jurídica; el rector es su ordenador del gasto, sin representación legal.\n\nFuente: Decreto 4791 de 2008 (compilado en el Decreto 1075 de 2015)",
+  "dificultad": 4,
+  "por_que": [
+   "La ordenación del gasto no implica representación legal.",
+   "El rector no es revisor fiscal: ordena el gasto.",
+   "Es el art. 4: los fondos «carecen de personería jurídica. El rector o director rural es el ordenador del gasto… y su ejercicio no implica representación legal».",
+   "El Fondo no tiene personería jurídica."
+  ],
+  "pistas": [
+   "El Fondo es una cuenta contable, no una persona jurídica.",
+   "Ordenar el gasto y representar legalmente son cosas distintas."
+  ]
+ },
+ {
+  "clave": "am-gs-013",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Fondos de servicios y gratuidad",
+  "contexto": "",
+  "enunciado": "Según el Decreto 4791 de 2008 (art. 5, num. 6), frente a la contratación que no supere los 20 salarios mínimos mensuales, al consejo directivo le corresponde:",
+  "opciones": [
+   "Delegar en el contador la reglamentación de los procedimientos.",
+   "Reglamentar mediante acuerdo los procedimientos, formalidades y garantías.",
+   "Celebrar directamente los contratos, previa disponibilidad presupuestal.",
+   "Ejecutar los contratos y ordenar los pagos respectivos."
+  ],
+  "correcta": 1,
+  "explicacion": "El consejo directivo reglamenta por acuerdo la contratación de menor cuantía (hasta 20 smlmv); el rector celebra los contratos y ordena el gasto.\n\nFuente: Decreto 4791 de 2008 (compilado en el Decreto 1075 de 2015)",
+  "dificultad": 4,
+  "por_que": [
+   "La norma no prevé delegar esta reglamentación en el contador.",
+   "Es el num. 6: «Reglamentar mediante acuerdo los procedimientos, formalidades y garantías para toda contratación que no supere los veinte (20) smlmv».",
+   "Celebrar los contratos y ordenar los gastos es responsabilidad del rector (art. 6, num. 4).",
+   "Ejecutar y ordenar pagos corresponde al rector como ordenador del gasto."
+  ],
+  "pistas": [
+   "El consejo directivo fija reglas; el rector contrata.",
+   "El acto del consejo directivo es un acuerdo."
+  ]
+ },
+ {
+  "clave": "am-gs-014",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Fondos de servicios y gratuidad",
+  "contexto": "",
+  "enunciado": "Según el Decreto 4791 de 2008 (art. 6, num. 2), ¿con qué periodicidad mínima presenta el rector al consejo directivo los informes de ejecución del Fondo?",
+  "opciones": [
+   "Solo cuando el consejo directivo los solicite.",
+   "Por lo menos trimestralmente.",
+   "Una vez al año.",
+   "Al menos cada seis meses."
+  ],
+  "correcta": 1,
+  "explicacion": "El rector elabora el flujo de caja mes a mes y presenta informes de ejecución al consejo directivo por lo menos cada trimestre.\n\nFuente: Decreto 4791 de 2008 (compilado en el Decreto 1075 de 2015)",
+  "dificultad": 3,
+  "por_que": [
+   "Es una obligación periódica, no depende de una solicitud.",
+   "Es el num. 2: «presentar los informes de ejecución por lo menos trimestralmente al consejo directivo».",
+   "La norma exige una periodicidad mayor que la anual.",
+   "Cada seis meses es el informe general de gestión del rector al consejo directivo (Ley 715, art. 10.15), no el de ejecución del Fondo."
+  ],
+  "pistas": [
+   "Es más frecuente que el informe de gestión semestral de la Ley 715.",
+   "Piense en cuatro informes al año."
+  ]
+ },
+ {
+  "clave": "am-gs-015",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Fondos de servicios y gratuidad",
+  "contexto": "",
+  "enunciado": "Un colegio recibe un ingreso que no estaba previsto en el presupuesto del Fondo de Servicios Educativos. Según el Decreto 4791 de 2008 (art. 12), ¿qué procede?",
+  "opciones": [
+   "Hacer una adición presupuestal mediante resolución del rector, sin aprobación adicional.",
+   "Gastarlo de inmediato, porque los ingresos imprevistos no requieren adición.",
+   "Hacer un traslado presupuestal autorizado por el consejo académico.",
+   "Hacer una adición presupuestal mediante acuerdo del consejo directivo, previa aprobación de la entidad territorial."
+  ],
+  "correcta": 3,
+  "explicacion": "Ingreso nuevo = adición presupuestal por acuerdo del consejo directivo (previa aprobación de la entidad territorial). Mover recursos entre rubros = traslado, también autorizado por el consejo directivo.\n\nFuente: Decreto 4791 de 2008 (compilado en el Decreto 1075 de 2015)",
+  "dificultad": 4,
+  "por_que": [
+   "La adición se hace por acuerdo del consejo directivo, no por resolución del rector.",
+   "Ningún ingreso se ejecuta sin estar incorporado al presupuesto.",
+   "Un traslado mueve recursos entre rubros existentes; un ingreso nuevo exige adición. Y el consejo académico no tiene funciones presupuestales.",
+   "Art. 12: todo ingreso no previsto «será objeto de una adición presupuestal mediante acuerdo del consejo directivo, previa aprobación de la entidad territorial»."
+  ],
+  "pistas": [
+   "Distinga adición (dinero nuevo) de traslado (mover recursos ya presupuestados).",
+   "La adición la aprueba un órgano colegiado del gobierno escolar."
+  ]
+ },
+ {
+  "clave": "am-gs-016",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Fondos de servicios y gratuidad",
+  "contexto": "",
+  "enunciado": "Según el Decreto 4791 de 2008 (art. 13), ¿cuál de estos gastos NO puede hacer el ordenador del gasto con recursos del Fondo de Servicios Educativos?",
+  "opciones": [
+   "Contratar los servicios de aseo y vigilancia del establecimiento.",
+   "Pagar la participación de estudiantes en un evento deportivo aprobado por el consejo directivo.",
+   "Adquirir material didáctico para las aulas.",
+   "Hacer el mantenimiento de la planta física."
+  ],
+  "correcta": 0,
+  "explicacion": "Entre las prohibiciones del art. 13 están: donaciones y subsidios, gastos inherentes a la administración de personal y la contratación de aseo y vigilancia.\n\nFuente: Decreto 4791 de 2008 (compilado en el Decreto 1075 de 2015)",
+  "dificultad": 4,
+  "por_que": [
+   "Art. 13, num. 3: el ordenador del gasto no puede «Contratar servicios de aseo y vigilancia del establecimiento educativo».",
+   "La participación de los educandos en eventos puede financiarse con aprobación del consejo directivo (art. 5, num. 9).",
+   "El material didáctico es un gasto propio del funcionamiento del establecimiento.",
+   "El mantenimiento de la planta física es un gasto de funcionamiento permitido."
+  ],
+  "pistas": [
+   "Busque un servicio que la norma prohíbe expresamente contratar con el Fondo.",
+   "Las prohibiciones incluyen donaciones, gastos de personal y ciertos servicios generales."
+  ]
+ },
+ {
+  "clave": "am-gs-017",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Fondos de servicios y gratuidad",
+  "contexto": "",
+  "enunciado": "Según el Decreto 4791 de 2008 (art. 5, num. 8), para que un tercero use las instalaciones del colegio, gratuita u onerosamente:",
+  "opciones": [
+   "El consejo académico autoriza, si el uso es educativo.",
+   "El consejo directivo autoriza al rector, previa verificación del procedimiento que el mismo consejo estableció.",
+   "El rector autoriza directamente, informando después al consejo directivo.",
+   "La secretaría de educación autoriza, a solicitud del rector."
+  ],
+  "correcta": 1,
+  "explicacion": "El consejo directivo establece el procedimiento para el uso de las instalaciones y autoriza al rector para permitir su uso por terceros.\n\nFuente: Decreto 4791 de 2008 (compilado en el Decreto 1075 de 2015); Decreto 1860 de 1994, art. 23, lit. l",
+  "dificultad": 4,
+  "por_que": [
+   "El consejo académico no tiene esta función.",
+   "Es el num. 8: el consejo directivo autoriza al rector, «previa verificación del procedimiento establecido por dicho órgano escolar de conformidad con lo dispuesto en el Decreto 1860 de 1994».",
+   "El rector necesita la autorización del consejo directivo; no basta con informar después.",
+   "La norma asigna la autorización al consejo directivo del colegio."
+  ],
+  "pistas": [
+   "El procedimiento para el uso de las instalaciones lo fija un órgano del gobierno escolar (Decreto 1860, art. 23, lit. l).",
+   "Ese mismo órgano es quien autoriza al rector."
+  ]
+ },
+ {
+  "clave": "am-gs-018",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Fondos de servicios y gratuidad",
+  "contexto": "",
+  "enunciado": "Según el Decreto 4791 de 2008 (art. 2), los Fondos de Servicios Educativos sirven para atender gastos:",
+  "opciones": [
+   "Exclusivamente de inversión en infraestructura.",
+   "De funcionamiento, incluidos los viáticos del personal.",
+   "De funcionamiento e inversión distintos a los de personal.",
+   "De personal, incluidos los salarios de los docentes."
+  ],
+  "correcta": 2,
+  "explicacion": "Los Fondos de Servicios Educativos son cuentas contables para administrar ingresos y atender gastos de funcionamiento e inversión, excepto los de personal.\n\nFuente: Decreto 4791 de 2008 (compilado en el Decreto 1075 de 2015)",
+  "dificultad": 3,
+  "por_que": [
+   "No son exclusivamente de inversión: también cubren funcionamiento.",
+   "Los viáticos y gastos de viaje del personal están prohibidos (art. 13, num. 2).",
+   "Es la definición del art. 2: atender «gastos de funcionamiento e inversión distintos a los de personal».",
+   "Los gastos de personal están excluidos expresamente."
+  ],
+  "pistas": [
+   "La definición excluye un tipo de gasto en particular.",
+   "Los salarios de los docentes no se pagan con estos recursos."
+  ]
+ },
+ {
+  "clave": "am-gs-019",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Gobierno escolar",
+  "contexto": "",
+  "enunciado": "Según el Decreto 4791 de 2008 (art. 3), el Fondo de Servicios Educativos lo administra:",
+  "opciones": [
+   "El rector o director rural, en coordinación con el consejo directivo.",
+   "El consejo directivo, en coordinación con el rector o director rural.",
+   "El rector o director rural, en coordinación con el consejo académico.",
+   "El tesorero de la secretaría de educación, en coordinación con el rector."
+  ],
+  "correcta": 0,
+  "explicacion": "El rector administra el Fondo en coordinación con el consejo directivo: presupuestar, recaudar, conservar, invertir, comprometer, ejecutar y rendir cuentas.\n\nFuente: Decreto 4791 de 2008 (compilado en el Decreto 1075 de 2015)",
+  "dificultad": 4,
+  "por_que": [
+   "Es el art. 3: «El rector o director rural en coordinación con el consejo directivo… administra el Fondo de Servicios Educativos».",
+   "Invierte los papeles: administra el rector, en coordinación con el consejo directivo.",
+   "La coordinación es con el consejo directivo, no con el académico.",
+   "La administración es autónoma del establecimiento (art. 2, par.)."
+  ],
+  "pistas": [
+   "Fíjese en quién es el sujeto de la oración y con quién se coordina.",
+   "El órgano pedagógico no maneja recursos."
+  ]
+ },
+ {
+  "clave": "am-gs-020",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Gestión académica",
+  "contexto": "",
+  "enunciado": "En el área de gestión académica de la Guía 34, ¿qué proceso se ocupa del seguimiento a los resultados académicos, la asistencia, el uso pedagógico de las evaluaciones externas y los planes de apoyo?",
+  "opciones": [
+   "Seguimiento académico.",
+   "Gestión de aula.",
+   "Prácticas pedagógicas.",
+   "Diseño pedagógico (curricular)."
+  ],
+  "correcta": 0,
+  "explicacion": "Los cuatro procesos de la gestión académica son diseño pedagógico, prácticas pedagógicas, gestión de aula y seguimiento académico.\n\nFuente: Guía 34 del MEN (2008), Guía para el mejoramiento institucional",
+  "dificultad": 4,
+  "por_que": [
+   "El seguimiento académico mira los resultados, la asistencia, las evaluaciones externas y las actividades de recuperación y apoyo.",
+   "La gestión de aula se centra en la relación y el estilo pedagógico, la planeación de clases y la evaluación en el aula.",
+   "Las prácticas pedagógicas tratan de las opciones didácticas, las estrategias para las tareas escolares y el uso articulado de los recursos y los tiempos para el aprendizaje.",
+   "El diseño pedagógico define el plan de estudios, el enfoque metodológico y la jornada."
+  ],
+  "pistas": [
+   "El nombre del proceso describe lo que hace después de enseñar.",
+   "Incluye mirar resultados y planear apoyos."
+  ]
+ },
+ {
+  "clave": "am-ds-001",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Funciones",
+  "contexto": "",
+  "enunciado": "La función f(x) = 2x² − 8x + 3 tiene su vértice en el punto:",
+  "opciones": [
+   "(4, 3)",
+   "(2, 5)",
+   "(2, −5)",
+   "(−2, 27)"
+  ],
+  "correcta": 2,
+  "explicacion": "Vértice: x = −(−8)/(2·2) = 2; f(2) = −5. Como a > 0, es un mínimo.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 4,
+  "por_que": [
+   "Usa −b/a = 4 en lugar de −b/(2a).",
+   "La abscisa es correcta, pero f(2) = −5, no 5.",
+   "x = −b/(2a) = 8/4 = 2 y f(2) = 8 − 16 + 3 = −5.",
+   "Toma x = −2 por un error de signo en −b/(2a); f(−2) = 27."
+  ],
+  "pistas": [
+   "La abscisa del vértice es −b/(2a).",
+   "Luego evalúe la función en ese valor."
+  ]
+ },
+ {
+  "clave": "am-ds-002",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Funciones",
+  "contexto": "",
+  "enunciado": "¿Para qué valores de k la ecuación x² + kx + 9 = 0 tiene dos raíces reales distintas?",
+  "opciones": [
+   "k = 6 o k = −6",
+   "k < −6 o k > 6",
+   "−6 < k < 6",
+   "Solo k > 6"
+  ],
+  "correcta": 1,
+  "explicacion": "Δ = k² − 36 > 0 ⇔ |k| > 6. Si Δ = 0 hay una raíz doble; si Δ < 0, no hay raíces reales.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 4,
+  "por_que": [
+   "Con k = ±6 el discriminante es cero: hay una raíz doble, no dos distintas.",
+   "El discriminante k² − 36 debe ser positivo: k² > 36, es decir, k < −6 o k > 6.",
+   "En ese intervalo el discriminante es negativo: no hay raíces reales.",
+   "Olvida que k también puede ser negativo: k² > 36 se cumple para k < −6."
+  ],
+  "pistas": [
+   "Use el discriminante b² − 4ac.",
+   "Para dos raíces reales distintas, el discriminante debe ser mayor que cero."
+  ]
+ },
+ {
+  "clave": "am-ds-003",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Álgebra",
+  "contexto": "",
+  "enunciado": "La factorización de x² − 5x + 6 es:",
+  "opciones": [
+   "(x + 1)(x − 6)",
+   "(x − 2)(x − 3)",
+   "(x + 2)(x + 3)",
+   "(x − 1)(x − 6)"
+  ],
+  "correcta": 1,
+  "explicacion": "x² − 5x + 6 = (x − 2)(x − 3). Se comprueba multiplicando: x² − 3x − 2x + 6.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 3,
+  "por_que": [
+   "Su producto es −6, no 6.",
+   "Dos números que multiplicados dan 6 y sumados dan −5: −2 y −3.",
+   "Su producto es 6, pero su suma es +5.",
+   "Su producto es 6, pero su suma es −7."
+  ],
+  "pistas": [
+   "Busque dos números cuyo producto sea 6 y cuya suma sea −5.",
+   "Si el producto es positivo y la suma negativa, ambos números son negativos."
+  ]
+ },
+ {
+  "clave": "am-ds-004",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Álgebra",
+  "contexto": "",
+  "enunciado": "Al simplificar (x² − 9)/(x² + 6x + 9), para x ≠ −3, se obtiene:",
+  "opciones": [
+   "(x − 3)/(x + 3)",
+   "−1",
+   "(x + 3)/(x − 3)",
+   "−9/(6x + 9)"
+  ],
+  "correcta": 0,
+  "explicacion": "(x − 3)(x + 3)/(x + 3)² = (x − 3)/(x + 3), con x ≠ −3. Cancelar términos (como los x²) es un error frecuente.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 4,
+  "por_que": [
+   "x² − 9 = (x − 3)(x + 3) y x² + 6x + 9 = (x + 3)²; se cancela un factor (x + 3).",
+   "Supone que numerador y denominador son opuestos, lo que no es cierto.",
+   "Invierte el resultado.",
+   "Cancela los x² como si fueran factores; solo se cancelan factores comunes, no términos."
+  ],
+  "pistas": [
+   "Factorice el numerador (diferencia de cuadrados) y el denominador (trinomio cuadrado perfecto).",
+   "Solo se pueden cancelar factores, nunca términos sueltos."
+  ]
+ },
+ {
+  "clave": "am-ds-005",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Funciones",
+  "contexto": "",
+  "enunciado": "Si f(x) = 3x − 2 y g(x) = x², entonces (f ∘ g)(2) es:",
+  "opciones": [
+   "16",
+   "8",
+   "14",
+   "10"
+  ],
+  "correcta": 3,
+  "explicacion": "En la composición f ∘ g se aplica primero g y luego f: g(2) = 4 y f(4) = 10.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 3,
+  "por_que": [
+   "Calcula (g ∘ f)(2) = g(f(2)) = g(4) = 16: invierte el orden de la composición.",
+   "Suma f(2) + g(2) = 4 + 4; la composición no es una suma.",
+   "Error de signo: 3·4 − 2 = 10, no 3·4 + 2.",
+   "(f ∘ g)(2) = f(g(2)) = f(4) = 3·4 − 2 = 10."
+  ],
+  "pistas": [
+   "(f ∘ g)(2) significa f(g(2)).",
+   "Primero se aplica g y al resultado se le aplica f."
+  ]
+ },
+ {
+  "clave": "am-ds-006",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Funciones",
+  "contexto": "",
+  "enunciado": "La función inversa de f(x) = (2x + 1)/3 es:",
+  "opciones": [
+   "f⁻¹(x) = (2x − 1)/3",
+   "f⁻¹(x) = (3x − 1)/2",
+   "f⁻¹(x) = 3/(2x + 1)",
+   "f⁻¹(x) = (3x + 1)/2"
+  ],
+  "correcta": 1,
+  "explicacion": "La inversa deshace las operaciones en orden inverso: ×3, −1, ÷2. Se comprueba con f(f⁻¹(x)) = x. No confunda f⁻¹ con 1/f.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 4,
+  "por_que": [
+   "Solo cambia el signo de una operación; no deshace la función.",
+   "De y = (2x + 1)/3: 3y = 2x + 1, x = (3y − 1)/2. Al intercambiar variables: (3x − 1)/2.",
+   "Es el recíproco 1/f(x), no la función inversa.",
+   "Error de signo al despejar: se resta 1, no se suma."
+  ],
+  "pistas": [
+   "Escriba y = f(x) y despeje x.",
+   "Deshaga las operaciones en orden contrario: primero multiplique por 3, luego reste 1 y luego divida entre 2."
+  ]
+ },
+ {
+  "clave": "am-ds-007",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Funciones",
+  "contexto": "",
+  "enunciado": "Una población de bacterias se duplica cada 3 horas. Si empieza con 500, ¿cuántas habrá a las 12 horas?",
+  "opciones": [
+   "2 000",
+   "6 000",
+   "8 000",
+   "4 000"
+  ],
+  "correcta": 2,
+  "explicacion": "Modelo exponencial: P(t) = 500 · 2^(t/3). Para t = 12: 500 · 2⁴ = 8 000.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 4,
+  "por_que": [
+   "Multiplica 500 por el número de períodos (4) en lugar de duplicar 4 veces.",
+   "Multiplica 500 por 12, confundiendo horas con duplicaciones.",
+   "En 12 horas hay 4 duplicaciones: 500 × 2⁴ = 8 000.",
+   "Cuenta solo 3 duplicaciones."
+  ],
+  "pistas": [
+   "¿Cuántos períodos de 3 horas hay en 12 horas?",
+   "Duplicar n veces es multiplicar por 2ⁿ."
+  ]
+ },
+ {
+  "clave": "am-ds-008",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Funciones",
+  "contexto": "",
+  "enunciado": "El valor de log₂ 32 − log₂ 4 es:",
+  "opciones": [
+   "3",
+   "8",
+   "log₂ 28",
+   "1,5"
+  ],
+  "correcta": 0,
+  "explicacion": "log₂ 32 = 5 y log₂ 4 = 2; la diferencia es 3 = log₂ 8.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 3,
+  "por_que": [
+   "log₂ 32 − log₂ 4 = log₂(32/4) = log₂ 8 = 3 (o 5 − 2 = 3).",
+   "Calcula 32/4 pero olvida aplicar el logaritmo.",
+   "La resta de logaritmos no es el logaritmo de la resta.",
+   "Divide los logaritmos (5/2) en lugar de restarlos."
+  ],
+  "pistas": [
+   "Calcule cada logaritmo por separado: ¿2 elevado a qué da 32? ¿Y 4?",
+   "La resta de logaritmos de igual base es el logaritmo del cociente."
+  ]
+ },
+ {
+  "clave": "am-ds-009",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Geometría",
+  "contexto": "",
+  "enunciado": "Los catetos de un triángulo rectángulo miden 9 cm y 12 cm. ¿Cuánto mide la hipotenusa?",
+  "opciones": [
+   "15 cm",
+   "21 cm",
+   "225 cm",
+   "Cerca de 7,9 cm"
+  ],
+  "correcta": 0,
+  "explicacion": "h² = 9² + 12² = 225, así que h = 15 cm (múltiplo de la terna 3, 4, 5).\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 3,
+  "por_que": [
+   "√(9² + 12²) = √(81 + 144) = √225 = 15.",
+   "Suma los catetos; el teorema de Pitágoras suma sus cuadrados.",
+   "Olvida sacar la raíz cuadrada.",
+   "Resta los cuadrados (√(144 − 81)); eso daría un cateto, no la hipotenusa."
+  ],
+  "pistas": [
+   "Use el teorema de Pitágoras.",
+   "No olvide la raíz cuadrada al final."
+  ]
+ },
+ {
+  "clave": "am-ds-010",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Geometría",
+  "contexto": "",
+  "enunciado": "En un triángulo isósceles, uno de los ángulos mide 40°. ¿Cuánto pueden medir los otros dos?",
+  "opciones": [
+   "40° y 40°.",
+   "70° y 70°, o 40° y 100°.",
+   "Solo 70° y 70°.",
+   "Solo 40° y 100°."
+  ],
+  "correcta": 1,
+  "explicacion": "Hay dos casos posibles: 40°, 70°, 70° o 40°, 40°, 100°. Considerar todos los casos es parte del razonamiento geométrico.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 4,
+  "por_que": [
+   "Tres ángulos de 40° suman 120°, no 180°.",
+   "Si 40° es el ángulo desigual, los otros son (180 − 40)/2 = 70°. Si 40° es uno de los iguales, el tercero mide 100°.",
+   "Supone que 40° es el ángulo desigual; también puede ser uno de los dos iguales.",
+   "Supone que 40° es uno de los ángulos iguales; también puede ser el desigual."
+  ],
+  "pistas": [
+   "¿El ángulo de 40° es uno de los iguales o el diferente?",
+   "Analice los dos casos."
+  ]
+ },
+ {
+  "clave": "am-ds-011",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Geometría",
+  "contexto": "",
+  "enunciado": "Un docente pide calcular la suma de los ángulos interiores de un hexágono convexo. ¿Cuál es el resultado correcto?",
+  "opciones": [
+   "720°",
+   "120°",
+   "1 080°",
+   "360°"
+  ],
+  "correcta": 0,
+  "explicacion": "Desde un vértice, el hexágono se divide en 4 triángulos: 4 × 180° = 720°.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 3,
+  "por_que": [
+   "(n − 2) × 180° = 4 × 180° = 720°.",
+   "Es la medida de cada ángulo de un hexágono regular, no la suma.",
+   "Usa n × 180° en lugar de (n − 2) × 180°.",
+   "Es la suma de los ángulos de un cuadrilátero (o de los exteriores de cualquier polígono convexo)."
+  ],
+  "pistas": [
+   "Divida el hexágono en triángulos desde un vértice.",
+   "¿Cuántos triángulos se forman?"
+  ]
+ },
+ {
+  "clave": "am-ds-012",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Medición: área y volumen",
+  "contexto": "",
+  "enunciado": "Si se duplica el radio de un cilindro y se mantiene su altura, el volumen:",
+  "opciones": [
+   "Se multiplica por 8.",
+   "Se multiplica por π.",
+   "Se multiplica por 4.",
+   "Se multiplica por 2."
+  ],
+  "correcta": 2,
+  "explicacion": "Como V = πr²h, duplicar r multiplica el volumen por 2² = 4 si la altura no cambia.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 4,
+  "por_que": [
+   "Sería el caso si se duplicaran todas las dimensiones (radio y altura): 2² × 2.",
+   "π es una constante de la fórmula; no cambia con el radio.",
+   "V = πr²h: si r se duplica, r² se multiplica por 4.",
+   "Supone que el volumen es proporcional al radio; es proporcional a su cuadrado."
+  ],
+  "pistas": [
+   "Escriba la fórmula del volumen del cilindro.",
+   "¿Cómo cambia r² cuando r se duplica?"
+  ]
+ },
+ {
+  "clave": "am-ds-013",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Medición: área y volumen",
+  "contexto": "",
+  "enunciado": "Si todas las aristas de un cubo se triplican, el área total se multiplica por ___ y el volumen por ___.",
+  "opciones": [
+   "6 y 27",
+   "9 y 27",
+   "3 y 9",
+   "9 y 9"
+  ],
+  "correcta": 1,
+  "explicacion": "Con factor de escala k: longitudes × k, áreas × k², volúmenes × k³. Para k = 3: 9 y 27.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 4,
+  "por_que": [
+   "Confunde el número de caras (6) con el factor de escala del área.",
+   "Las áreas escalan con el cuadrado (3² = 9) y los volúmenes con el cubo (3³ = 27).",
+   "Aplica el factor lineal al área y el cuadrado al volumen.",
+   "El volumen escala con el cubo del factor, no con el cuadrado."
+  ],
+  "pistas": [
+   "Piense en un cubo de arista 1 y otro de arista 3.",
+   "El área depende de longitud²; el volumen, de longitud³."
+  ]
+ },
+ {
+  "clave": "am-ds-014",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Geometría analítica",
+  "contexto": "",
+  "enunciado": "La distancia entre los puntos (−1, 2) y (3, 5) es:",
+  "opciones": [
+   "5",
+   "7",
+   "√13",
+   "25"
+  ],
+  "correcta": 0,
+  "explicacion": "d = √(Δx² + Δy²) = √(4² + 3²) = 5.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 3,
+  "por_que": [
+   "√((3 − (−1))² + (5 − 2)²) = √(16 + 9) = 5.",
+   "Suma las diferencias (4 + 3) en lugar de usar Pitágoras.",
+   "Error de signo: 3 − (−1) = 4, no 2.",
+   "Olvida sacar la raíz cuadrada."
+  ],
+  "pistas": [
+   "Calcule las diferencias en x y en y.",
+   "Aplique el teorema de Pitágoras con esas diferencias."
+  ]
+ },
+ {
+  "clave": "am-ds-015",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Geometría analítica",
+  "contexto": "",
+  "enunciado": "¿Cuál es la ecuación de la recta perpendicular a y = 2x − 3 que pasa por el punto (2, 1)?",
+  "opciones": [
+   "y = −½x + 2",
+   "y = 2x − 3",
+   "y = ½x",
+   "y = −2x + 5"
+  ],
+  "correcta": 0,
+  "explicacion": "Pendiente perpendicular: −1/m = −1/2. Con el punto (2, 1): y = −½x + 2.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 4,
+  "por_que": [
+   "La pendiente perpendicular es −1/2; con (2, 1): 1 = −1 + b, b = 2.",
+   "Es la misma recta dada, no una perpendicular.",
+   "Usa el recíproco sin cambiar el signo: esa recta no es perpendicular.",
+   "Cambia el signo sin tomar el recíproco: esa recta no es perpendicular."
+  ],
+  "pistas": [
+   "Dos rectas son perpendiculares si el producto de sus pendientes es −1.",
+   "La pendiente buscada es el recíproco con signo contrario."
+  ]
+ },
+ {
+  "clave": "am-ds-016",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Geometría analítica",
+  "contexto": "",
+  "enunciado": "La circunferencia x² + y² − 6x + 4y − 3 = 0 tiene:",
+  "opciones": [
+   "Centro (3, −2) y radio 4.",
+   "Centro (−3, 2) y radio 4.",
+   "Centro (3, −2) y radio 16.",
+   "Centro (3, −2) y radio √3."
+  ],
+  "correcta": 0,
+  "explicacion": "x² − 6x + y² + 4y = 3 → (x − 3)² + (y + 2)² = 16: centro (3, −2), radio 4.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 4,
+  "por_que": [
+   "Completando cuadrados: (x − 3)² + (y + 2)² = 3 + 9 + 4 = 16; radio 4.",
+   "Error de signo en el centro: (x − 3)² corresponde a h = 3.",
+   "Confunde r² = 16 con el radio.",
+   "Toma el término independiente como r²; falta sumar los cuadrados completados."
+  ],
+  "pistas": [
+   "Complete cuadrados en x y en y.",
+   "Lo que queda a la derecha es r², no r."
+  ]
+ },
+ {
+  "clave": "am-ds-017",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Trigonometría",
+  "contexto": "",
+  "enunciado": "En un triángulo rectángulo, la hipotenusa mide 10 y uno de los ángulos agudos mide 30°. ¿Cuánto mide el cateto opuesto a ese ángulo?",
+  "opciones": [
+   "5√3",
+   "10√3",
+   "20",
+   "5"
+  ],
+  "correcta": 3,
+  "explicacion": "Opuesto = 10 · sen 30° = 5; adyacente = 10 · cos 30° = 5√3.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 3,
+  "por_que": [
+   "Es el cateto adyacente (10 · cos 30°).",
+   "Multiplica la hipotenusa por √3; ningún cateto puede ser mayor que la hipotenusa.",
+   "Divide entre sen 30°; un cateto no puede superar a la hipotenusa.",
+   "sen 30° = opuesto/hipotenusa = 1/2: opuesto = 5."
+  ],
+  "pistas": [
+   "¿Qué razón trigonométrica relaciona el cateto opuesto con la hipotenusa?",
+   "sen 30° = 1/2."
+  ]
+ },
+ {
+  "clave": "am-ds-018",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Trigonometría",
+  "contexto": "",
+  "enunciado": "Si sen θ = 3/5 y θ está en el segundo cuadrante, entonces cos θ es:",
+  "opciones": [
+   "−4/5",
+   "4/5",
+   "−3/4",
+   "3/4"
+  ],
+  "correcta": 0,
+  "explicacion": "cos θ = ±√(1 − sen² θ) = ±4/5; el signo depende del cuadrante: en el segundo, negativo.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 4,
+  "por_que": [
+   "cos² θ = 1 − 9/25 = 16/25; en el segundo cuadrante el coseno es negativo: −4/5.",
+   "El valor absoluto es correcto, pero en el segundo cuadrante el coseno es negativo.",
+   "Es tan θ, no cos θ.",
+   "Es el valor absoluto de la tangente, no el coseno."
+  ],
+  "pistas": [
+   "Use sen² θ + cos² θ = 1.",
+   "En el segundo cuadrante, x es negativa."
+  ]
+ },
+ {
+  "clave": "am-ds-019",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Trigonometría",
+  "contexto": "",
+  "enunciado": "Para sen x ≠ 0, la expresión (1 − cos² x)/sen x es igual a:",
+  "opciones": [
+   "cos x",
+   "1",
+   "tan x",
+   "sen x"
+  ],
+  "correcta": 3,
+  "explicacion": "1 − cos² x = sen² x, por lo que la expresión se reduce a sen x.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 4,
+  "por_que": [
+   "Confunde la identidad: 1 − cos² x es sen² x, no cos² x.",
+   "Simplifica todo el numerador como si fuera sen x.",
+   "No aparece ningún coseno en el denominador después de simplificar.",
+   "1 − cos² x = sen² x, y sen² x / sen x = sen x."
+  ],
+  "pistas": [
+   "Use la identidad pitagórica sen² x + cos² x = 1.",
+   "Despeje 1 − cos² x."
+  ]
+ },
+ {
+  "clave": "am-ds-020",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Estadística",
+  "contexto": "",
+  "enunciado": "Si a cada dato de un conjunto se le suma 5, ¿qué pasa con la media y con la desviación estándar?",
+  "opciones": [
+   "La media no cambia y la desviación estándar aumenta 5.",
+   "Ninguna de las dos cambia.",
+   "La media aumenta 5 y la desviación estándar no cambia.",
+   "Ambas aumentan 5."
+  ],
+  "correcta": 2,
+  "explicacion": "Sumar una constante: media + c, desviación igual. Multiplicar por c: media × c, desviación × |c|.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 4,
+  "por_que": [
+   "Invierte los efectos.",
+   "La media sí cambia: todos los datos aumentaron 5.",
+   "Sumar una constante desplaza todos los datos: la media se desplaza igual, pero la dispersión no cambia.",
+   "La desviación mide la dispersión respecto a la media, que se mueve con los datos."
+  ],
+  "pistas": [
+   "Imagine los datos en una recta numérica y desplácelos 5 unidades.",
+   "¿Cambian las distancias entre los datos?"
+  ]
+ },
+ {
+  "clave": "am-ds-021",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Estadística",
+  "contexto": "",
+  "enunciado": "Si cada dato de un conjunto se multiplica por 2, ¿qué pasa con la media y con la desviación estándar?",
+  "opciones": [
+   "La media se multiplica por 2 y la desviación estándar por 4.",
+   "La media se multiplica por 2 y la desviación estándar no cambia.",
+   "La media aumenta 2 y la desviación estándar se multiplica por 2.",
+   "Ambas se multiplican por 2."
+  ],
+  "correcta": 3,
+  "explicacion": "Al multiplicar por c > 0: media × c, desviación × c, varianza × c².\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 4,
+  "por_que": [
+   "Es la varianza la que se multiplica por 4; la desviación es su raíz.",
+   "Las distancias entre datos se duplican, así que la dispersión cambia.",
+   "Multiplicar no es sumar: la media se duplica.",
+   "Multiplicar por una constante positiva escala las distancias: media × 2 y desviación × 2."
+  ],
+  "pistas": [
+   "Compare con el caso de sumar una constante.",
+   "Si los datos se separan el doble, ¿qué pasa con la dispersión?"
+  ]
+ },
+ {
+  "clave": "am-ds-022",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Probabilidad",
+  "contexto": "",
+  "enunciado": "Se lanzan dos dados equilibrados. ¿Cuál es la probabilidad de que la suma sea 7?",
+  "opciones": [
+   "1/12",
+   "1/6",
+   "1/11",
+   "7/36"
+  ],
+  "correcta": 1,
+  "explicacion": "El espacio muestral tiene 36 resultados equiprobables; 6 suman 7. La suma 7 es la más probable.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 4,
+  "por_que": [
+   "Cuenta solo los pares sin orden (3 de 36); 3-4 y 4-3 son resultados distintos.",
+   "Hay 6 casos favorables (1-6, 2-5, 3-4, 4-3, 5-2, 6-1) de 36 posibles: 6/36 = 1/6.",
+   "Supone que las 11 sumas posibles (2 a 12) son igualmente probables; no lo son.",
+   "Usa la suma (7) como número de casos favorables."
+  ],
+  "pistas": [
+   "Haga la tabla de 6 × 6 resultados.",
+   "Los resultados (3, 4) y (4, 3) son diferentes."
+  ]
+ },
+ {
+  "clave": "am-ds-023",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Probabilidad",
+  "contexto": "",
+  "enunciado": "En un curso, el 60 % son niñas. Practican un deporte el 50 % de las niñas y el 25 % de los niños. Si se elige al azar a un estudiante que practica deporte, ¿cuál es la probabilidad de que sea niña?",
+  "opciones": [
+   "0,50",
+   "0,30",
+   "0,60",
+   "0,75"
+  ],
+  "correcta": 3,
+  "explicacion": "De 100 estudiantes: 30 niñas y 10 niños practican deporte. De los 40 deportistas, 30 son niñas: 0,75 (teorema de Bayes).\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 4,
+  "por_que": [
+   "Es P(deporte | niña), la probabilidad condicional al revés.",
+   "Es P(niña y deporte), sin condicionar a que practique deporte.",
+   "Es P(niña) sin tener en cuenta la información de que practica deporte.",
+   "P(niña | deporte) = 0,6·0,5 / (0,6·0,5 + 0,4·0,25) = 0,30/0,40 = 0,75."
+  ],
+  "pistas": [
+   "Calcule cuántos de cada 100 estudiantes practican deporte y cuántos de ellos son niñas.",
+   "Divida entre el total de quienes practican deporte, no entre todo el curso."
+  ]
+ },
+ {
+  "clave": "am-ds-024",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Probabilidad",
+  "contexto": "",
+  "enunciado": "Al lanzar una moneda equilibrada 3 veces, ¿cuál es la probabilidad de obtener exactamente 2 caras?",
+  "opciones": [
+   "1/2",
+   "3/8",
+   "1/4",
+   "2/3"
+  ],
+  "correcta": 1,
+  "explicacion": "Espacio muestral: 8 resultados. Con exactamente 2 caras: C(3,2) = 3. Probabilidad 3/8.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 3,
+  "por_que": [
+   "Supone que «2 caras» es tan probable como «no 2 caras».",
+   "Hay 8 resultados; tienen exactamente 2 caras CCS, CSC y SCC: 3/8.",
+   "1/4 sería la probabilidad de 2 caras en 2 lanzamientos; con 3 lanzamientos hay que contar las posiciones posibles del sello.",
+   "Divide 2 caras entre 3 lanzamientos; eso no es una probabilidad."
+  ],
+  "pistas": [
+   "Escriba los 8 resultados posibles.",
+   "Cuente los que tienen exactamente dos caras."
+  ]
+ },
+ {
+  "clave": "am-ds-025",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Cálculo",
+  "contexto": "",
+  "enunciado": "La derivada de f(x) = 3x⁴ − 2x² + 5 es:",
+  "opciones": [
+   "f'(x) = 12x³ − 4x + 5",
+   "f'(x) = 3x³ − 2x",
+   "f'(x) = 12x⁴ − 4x²",
+   "f'(x) = 12x³ − 4x"
+  ],
+  "correcta": 3,
+  "explicacion": "f'(x) = 12x³ − 4x. La regla de la potencia multiplica por el exponente y lo reduce en uno.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 3,
+  "por_que": [
+   "La derivada de la constante 5 es 0.",
+   "Baja el exponente pero no lo multiplica por el coeficiente.",
+   "Multiplica por el exponente pero no lo reduce en uno.",
+   "Regla de la potencia: 3·4x³ − 2·2x + 0."
+  ],
+  "pistas": [
+   "d/dx (xⁿ) = n·xⁿ⁻¹.",
+   "La derivada de una constante es cero."
+  ]
+ },
+ {
+  "clave": "am-ds-026",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Cálculo",
+  "contexto": "",
+  "enunciado": "El límite de (x² − 4)/(x − 2) cuando x tiende a 2 es:",
+  "opciones": [
+   "4",
+   "0",
+   "No existe, porque el denominador se anula.",
+   "2"
+  ],
+  "correcta": 0,
+  "explicacion": "La forma 0/0 se resuelve factorizando: (x − 2)(x + 2)/(x − 2) = x + 2 → 4. El límite no depende del valor en x = 2.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 4,
+  "por_que": [
+   "(x² − 4)/(x − 2) = x + 2 para x ≠ 2; el límite es 4.",
+   "Evalúa solo el numerador; la forma 0/0 es indeterminada.",
+   "Que el denominador se anule en x = 2 no impide que el límite exista: se factoriza.",
+   "Toma el valor al que tiende x, no el de la función."
+  ],
+  "pistas": [
+   "Al sustituir aparece 0/0: es una indeterminación, no un resultado.",
+   "Factorice el numerador."
+  ]
+ },
+ {
+  "clave": "am-ds-027",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Cálculo",
+  "contexto": "",
+  "enunciado": "Si f'(x) > 0 en todo un intervalo, entonces en ese intervalo f es:",
+  "opciones": [
+   "Positiva.",
+   "Constante.",
+   "Creciente.",
+   "Cóncava hacia arriba."
+  ],
+  "correcta": 2,
+  "explicacion": "f' > 0: creciente; f' < 0: decreciente; f'' > 0: cóncava hacia arriba. El signo de f no se deduce de f'.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 4,
+  "por_que": [
+   "Una función creciente puede tomar valores negativos.",
+   "Una función constante tiene derivada cero.",
+   "El signo de la primera derivada indica crecimiento: f' > 0 ⇒ f creciente.",
+   "La concavidad la indica la segunda derivada (f'' > 0)."
+  ],
+  "pistas": [
+   "¿Qué información da la primera derivada?",
+   "Distinga la primera derivada (pendiente) de la segunda (concavidad)."
+  ]
+ },
+ {
+  "clave": "am-ds-028",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Números",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos números es irracional?",
+  "opciones": [
+   "√50",
+   "0,333…",
+   "√49",
+   "22/7"
+  ],
+  "correcta": 0,
+  "explicacion": "Son irracionales las raíces no exactas como √50 = 5√2. Los decimales periódicos y las fracciones son racionales.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 3,
+  "por_que": [
+   "√50 = 5√2, y √2 es irracional.",
+   "Un decimal periódico es racional (1/3).",
+   "√49 = 7, un entero.",
+   "22/7 es una fracción, por tanto racional (aunque aproxime a π)."
+  ],
+  "pistas": [
+   "Un número racional se puede escribir como fracción de enteros.",
+   "Revise si la raíz es exacta."
+  ]
+ },
+ {
+  "clave": "am-ds-029",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Números",
+  "contexto": "",
+  "enunciado": "El número 0,4545… (con 45 periódico) escrito como fracción irreducible es:",
+  "opciones": [
+   "1/2",
+   "4/9",
+   "5/11",
+   "9/20"
+  ],
+  "correcta": 2,
+  "explicacion": "x = 0,4545…; 100x − x = 45; x = 45/99 = 5/11.\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 4,
+  "por_que": [
+   "Usa 45/90, que no corresponde a un periodo de dos cifras desde la coma.",
+   "Es 0,444…, que tiene periodo de una cifra.",
+   "Periodo de dos cifras: 45/99 = 5/11.",
+   "Es 0,45 exacto (45/100), sin periodo."
+  ],
+  "pistas": [
+   "Si el periodo tiene dos cifras y empieza después de la coma, se divide entre 99.",
+   "Luego simplifique."
+  ]
+ },
+ {
+  "clave": "am-ds-030",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Números",
+  "contexto": "",
+  "enunciado": "¿Cuántos divisores positivos tiene 72?",
+  "opciones": [
+   "5",
+   "8",
+   "12",
+   "6"
+  ],
+  "correcta": 2,
+  "explicacion": "72 = 2³ · 3²: divisores = (3 + 1)(2 + 1) = 12 (1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72).\n\nFuente: Elaboración propia (conocimiento disciplinar de matemáticas)",
+  "dificultad": 4,
+  "por_que": [
+   "Suma los exponentes.",
+   "Error de conteo; la fórmula da 12.",
+   "72 = 2³ · 3²; número de divisores: (3 + 1)(2 + 1) = 12.",
+   "Multiplica los exponentes (3 × 2) sin sumarles uno."
+  ],
+  "pistas": [
+   "Descomponga 72 en factores primos.",
+   "Sume 1 a cada exponente y multiplique."
+  ]
+ },
+ {
+  "clave": "am-pd-001",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Didáctica del pensamiento espacial",
+  "contexto": "",
+  "enunciado": "Un estudiante dice: «Este es un rectángulo porque tiene cuatro ángulos rectos y lados opuestos iguales», pero niega que un cuadrado sea un rectángulo. Según el modelo de Van Hiele, ¿en qué nivel razona?",
+  "opciones": [
+   "Deducción informal: relaciona propiedades y acepta que el cuadrado es un rectángulo.",
+   "Deducción formal: construye demostraciones a partir de axiomas.",
+   "Análisis: identifica propiedades, pero aún no relaciona unas figuras con otras.",
+   "Visualización: reconoce las figuras solo por su apariencia global."
+  ],
+  "correcta": 2,
+  "explicacion": "Niveles de Van Hiele: visualización (forma global), análisis (propiedades sueltas), deducción informal (relaciones entre propiedades e inclusión de clases), deducción formal (demostración) y rigor.\n\nFuente: Modelo de Van Hiele del razonamiento geométrico",
+  "dificultad": 4,
+  "por_que": [
+   "En deducción informal aceptaría que el cuadrado cumple las propiedades del rectángulo.",
+   "No hay demostración formal en lo que dice.",
+   "Describe la figura por sus propiedades (análisis), pero no establece la inclusión de clases, que es propia del nivel siguiente.",
+   "Ya no se guía solo por la forma: menciona ángulos y lados."
+  ],
+  "pistas": [
+   "El estudiante ya menciona propiedades, no solo la forma.",
+   "Lo que le falta es relacionar clases de figuras entre sí."
+  ]
+ },
+ {
+  "clave": "am-pd-002",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Didáctica del pensamiento espacial",
+  "contexto": "",
+  "enunciado": "Una niña de primero dice que una figura «es un cuadrado porque se parece a la ventana», y que si se gira deja de serlo. Según Van Hiele, su razonamiento está en el nivel de:",
+  "opciones": [
+   "Deducción informal.",
+   "Deducción formal.",
+   "Visualización.",
+   "Análisis."
+  ],
+  "correcta": 2,
+  "explicacion": "En el nivel de visualización las figuras se reconocen por su apariencia; por eso conviene presentarlas en distintas posiciones y tamaños.\n\nFuente: Modelo de Van Hiele del razonamiento geométrico",
+  "dificultad": 4,
+  "por_que": [
+   "En deducción informal relacionaría propiedades entre figuras.",
+   "La deducción formal implica demostrar.",
+   "Reconoce la figura por su aspecto global y la compara con objetos; la posición cambia su identificación.",
+   "En análisis describiría la figura por sus propiedades (lados, ángulos)."
+  ],
+  "pistas": [
+   "Compara la figura con un objeto cotidiano.",
+   "Al girarla, para ella cambia: ¿se fija en propiedades o en el aspecto?"
+  ]
+ },
+ {
+  "clave": "am-pd-003",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Didáctica de las matemáticas",
+  "contexto": "",
+  "enunciado": "Según la teoría de los registros de representación de Duval, pasar de la ecuación y = 2x + 1 a su gráfica en el plano cartesiano es:",
+  "opciones": [
+   "Una conversión, porque se mantiene en el mismo registro.",
+   "Una conversión, porque cambia de registro.",
+   "Un tratamiento, porque cambia de registro.",
+   "Un tratamiento, porque se mantiene en el mismo registro."
+  ],
+  "correcta": 1,
+  "explicacion": "Tratamiento: transformación dentro de un registro (p. ej., simplificar una ecuación). Conversión: paso entre registros (ecuación → gráfica, tabla → enunciado). Para Duval, la conversión es clave para la comprensión.\n\nFuente: Teoría de los registros de representación semiótica (R. Duval)",
+  "dificultad": 4,
+  "por_que": [
+   "La conversión implica cambio de registro, no permanencia en el mismo.",
+   "Conversión: transformar una representación de un registro (algebraico) en otra de otro registro (gráfico).",
+   "Tratamiento es la transformación dentro de un mismo registro, no entre registros.",
+   "Aquí sí hay cambio de registro: de algebraico a gráfico."
+  ],
+  "pistas": [
+   "Duval distingue dos tipos de transformación: dentro de un registro y entre registros.",
+   "La ecuación y la gráfica son registros distintos."
+  ]
+ },
+ {
+  "clave": "am-pd-004",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Didáctica de las matemáticas",
+  "contexto": "",
+  "enunciado": "Un estudiante transforma 2x + 6 = 10 en x + 3 = 5. Según Duval, esa transformación es:",
+  "opciones": [
+   "Un tratamiento, porque ocurre dentro del registro algebraico.",
+   "Una conversión, porque cambia la ecuación.",
+   "Una conversión, porque pasa del registro algebraico al numérico.",
+   "Un tratamiento, porque pasa del registro algebraico al gráfico."
+  ],
+  "correcta": 0,
+  "explicacion": "Transformar una ecuación en otra equivalente es un tratamiento; pasar de la ecuación a una tabla o gráfica es una conversión.\n\nFuente: Teoría de los registros de representación semiótica (R. Duval)",
+  "dificultad": 4,
+  "por_que": [
+   "Dividir ambos miembros entre 2 es una transformación dentro del mismo registro algebraico.",
+   "Cambiar la expresión no es cambiar de registro.",
+   "Ambas expresiones son algebraicas: no hay cambio de registro.",
+   "No aparece ninguna gráfica."
+  ],
+  "pistas": [
+   "¿Las dos expresiones están escritas en el mismo sistema de signos?",
+   "Compare con pasar de una ecuación a una gráfica."
+  ]
+ },
+ {
+  "clave": "am-pd-005",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Didáctica de las matemáticas",
+  "contexto": "",
+  "enunciado": "En la teoría de las situaciones didácticas de Brousseau, el momento en que el docente recoge lo producido por los estudiantes, lo nombra con el lenguaje matemático convencional y le da estatus de saber es la situación de:",
+  "opciones": [
+   "Acción.",
+   "Institucionalización.",
+   "Validación.",
+   "Formulación."
+  ],
+  "correcta": 1,
+  "explicacion": "Brousseau distingue situaciones de acción, formulación, validación e institucionalización; en esta última el docente convierte el conocimiento construido en saber reconocido.\n\nFuente: Teoría de las situaciones didácticas (G. Brousseau)",
+  "dificultad": 4,
+  "por_que": [
+   "En la acción los estudiantes actúan sobre el problema y prueban estrategias.",
+   "La institucionalización da estatus de saber oficial a lo construido y lo conecta con el saber matemático.",
+   "En la validación los estudiantes prueban y defienden sus afirmaciones ante otros.",
+   "En la formulación los estudiantes comunican sus estrategias con un lenguaje compartido."
+  ],
+  "pistas": [
+   "Es el momento en que interviene el docente para «oficializar» el saber.",
+   "Ocurre después de que los estudiantes actúan, formulan y validan."
+  ]
+ },
+ {
+  "clave": "am-pd-006",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Didáctica de las matemáticas",
+  "contexto": "",
+  "enunciado": "En la teoría de Brousseau, cuando el docente entrega a los estudiantes un problema para que lo asuman como propio y lo resuelvan sin que él indique el procedimiento, realiza:",
+  "opciones": [
+   "La devolución.",
+   "La institucionalización.",
+   "El contrato didáctico.",
+   "La transposición didáctica."
+  ],
+  "correcta": 0,
+  "explicacion": "La devolución busca que el estudiante se haga cargo del problema; sin ella, la situación no produce aprendizaje autónomo.\n\nFuente: Teoría de las situaciones didácticas (G. Brousseau)",
+  "dificultad": 4,
+  "por_que": [
+   "La devolución es el acto por el cual el docente logra que el estudiante acepte la responsabilidad del problema.",
+   "La institucionalización ocurre al final, cuando se oficializa el saber.",
+   "El contrato didáctico es el sistema de expectativas recíprocas entre docente y estudiantes, no un acto puntual.",
+   "La transposición didáctica (Chevallard) es la transformación del saber sabio en saber enseñado."
+  ],
+  "pistas": [
+   "El docente «devuelve» algo al estudiante.",
+   "El estudiante debe asumir el problema como suyo."
+  ]
+ },
+ {
+  "clave": "am-pd-007",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Errores y obstáculos",
+  "contexto": "",
+  "enunciado": "Muchos estudiantes afirman que 0,25 es mayor que 0,3 «porque 25 es mayor que 3». Este error se explica mejor como:",
+  "opciones": [
+   "Un obstáculo: extienden a los decimales una regla válida para los naturales.",
+   "Un descuido de cálculo que se corrige con más práctica mecánica.",
+   "Una falta de memoria de la tabla de multiplicar.",
+   "Un obstáculo: extienden a los naturales una regla válida para los decimales."
+  ],
+  "correcta": 0,
+  "explicacion": "Es un obstáculo: un conocimiento válido en los naturales se generaliza a los decimales. Se trabaja comparando con representaciones (rectas, cuadrículas, dinero) y discutiendo el valor posicional.\n\nFuente: Obstáculos epistemológicos y didácticos (G. Brousseau)",
+  "dificultad": 4,
+  "por_que": [
+   "Con los naturales, «más cifras es mayor»; aplicar esa regla a los decimales produce el error.",
+   "No es un descuido: es una concepción que funciona en un dominio y falla en otro.",
+   "No tiene relación con las tablas de multiplicar.",
+   "Invierte el sentido: la regla viene de los naturales y se aplica mal a los decimales."
+  ],
+  "pistas": [
+   "Pregúntese en qué conjunto numérico funciona la regla «más cifras, mayor número».",
+   "Un obstáculo es un conocimiento que sirvió antes y ahora falla."
+  ]
+ },
+ {
+  "clave": "am-pd-008",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Errores y obstáculos",
+  "contexto": "",
+  "enunciado": "Un estudiante escribe (a + b)² = a² + b². ¿Qué actividad ayuda más a que reconstruya la expresión correcta?",
+  "opciones": [
+   "Representar el área de un cuadrado de lado a + b y ver que aparecen dos rectángulos ab.",
+   "Copiar diez veces la fórmula correcta.",
+   "Darle la fórmula correcta y pasar al siguiente tema.",
+   "Restarle puntos para que recuerde el error."
+  ],
+  "correcta": 0,
+  "explicacion": "El error proviene de extender la «linealidad» a la potencia. Un modelo geométrico o un contraejemplo numérico ((1 + 2)² = 9 ≠ 5) permiten reconstruir la expresión.\n\nFuente: Elaboración propia (errores frecuentes en álgebra)",
+  "dificultad": 3,
+  "por_que": [
+   "El modelo de áreas muestra a², b² y dos rectángulos ab: (a + b)² = a² + 2ab + b².",
+   "La repetición mecánica no ataca la concepción errónea.",
+   "Dar la fórmula sin trabajar el error deja intacta la idea equivocada.",
+   "Penalizar no ayuda a comprender por qué la expresión es incorrecta."
+  ],
+  "pistas": [
+   "Busque una representación que haga visible lo que falta.",
+   "Piense en el área de un cuadrado de lado a + b."
+  ]
+ },
+ {
+  "clave": "am-pd-009",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Aprendizaje",
+  "contexto": "",
+  "enunciado": "Según Vygotsky, la zona de desarrollo próximo es:",
+  "opciones": [
+   "La distancia entre lo que el estudiante hace con ayuda y lo que hará al terminar el año.",
+   "El conjunto de tareas que el estudiante ya domina sin ayuda.",
+   "La etapa de desarrollo cognitivo que corresponde a su edad.",
+   "La distancia entre lo que el estudiante hace solo y lo que puede hacer con ayuda de alguien más capaz."
+  ],
+  "correcta": 3,
+  "explicacion": "La ZDP indica dónde la enseñanza es más productiva: en tareas que el estudiante aún no hace solo, pero sí con apoyo.\n\nFuente: L. S. Vygotsky, El desarrollo de los procesos psicológicos superiores",
+  "dificultad": 4,
+  "por_que": [
+   "No compara con un momento futuro, sino lo que logra solo frente a lo que logra con ayuda.",
+   "Eso es el nivel de desarrollo real, no la zona de desarrollo próximo.",
+   "Las etapas por edad son propias de la teoría de Piaget.",
+   "Es la definición clásica: entre el nivel de desarrollo real (solo) y el potencial (con ayuda)."
+  ],
+  "pistas": [
+   "La definición compara dos desempeños del estudiante.",
+   "Uno de ellos requiere a otra persona."
+  ]
+ },
+ {
+  "clave": "am-pd-010",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Aprendizaje",
+  "contexto": "",
+  "enunciado": "Una docente da mucho apoyo a un estudiante al comenzar un tipo de problema y lo va retirando a medida que él gana autonomía. Esta estrategia se conoce como:",
+  "opciones": [
+   "Aprendizaje por descubrimiento puro.",
+   "Instrucción programada.",
+   "Evaluación sumativa.",
+   "Andamiaje."
+  ],
+  "correcta": 3,
+  "explicacion": "El andamiaje opera dentro de la zona de desarrollo próximo: apoyo ajustado y retirado progresivamente hasta la autonomía.\n\nFuente: Wood, Bruner y Ross (1976), noción de andamiaje",
+  "dificultad": 4,
+  "por_que": [
+   "En el descubrimiento puro el docente no da apoyo estructurado.",
+   "La instrucción programada presenta secuencias fijas, sin ajuste del apoyo.",
+   "La evaluación sumativa certifica resultados; no es una estrategia de apoyo.",
+   "El andamiaje (Wood, Bruner y Ross) es un apoyo temporal que se retira gradualmente."
+  ],
+  "pistas": [
+   "La metáfora es la de una estructura provisional en una construcción.",
+   "El apoyo disminuye conforme el estudiante avanza."
+  ]
+ },
+ {
+  "clave": "am-pd-011",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Aprendizaje",
+  "contexto": "",
+  "enunciado": "Según Ausubel, el factor más importante que influye en el aprendizaje significativo es:",
+  "opciones": [
+   "La cantidad de ejercicios que resuelve.",
+   "La edad cronológica del estudiante.",
+   "La extensión del contenido presentado.",
+   "Lo que el estudiante ya sabe."
+  ],
+  "correcta": 3,
+  "explicacion": "Ausubel sostiene que hay que averiguar lo que el estudiante ya sabe y enseñar en consecuencia; los organizadores previos tienden puentes entre lo conocido y lo nuevo.\n\nFuente: D. Ausubel, Psicología educativa: un punto de vista cognoscitivo",
+  "dificultad": 3,
+  "por_que": [
+   "La práctica sin relación con lo que se sabe puede producir aprendizaje memorístico.",
+   "La edad no es el factor central en su teoría.",
+   "Más contenido no garantiza significado.",
+   "Para Ausubel, el nuevo conocimiento se ancla en los conocimientos previos relevantes."
+  ],
+  "pistas": [
+   "El aprendizaje significativo relaciona lo nuevo con algo.",
+   "Piense en los «conocimientos previos»."
+  ]
+ },
+ {
+  "clave": "am-pd-012",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Aprendizaje",
+  "contexto": "",
+  "enunciado": "Un niño de 6 años cree que hay más agua en un vaso alto y delgado que en uno bajo y ancho, aunque vio que se pasó la misma cantidad. Según Piaget, esto es propio de la etapa:",
+  "opciones": [
+   "De operaciones formales, porque razona sobre hipótesis.",
+   "Sensoriomotora, porque aún no usa símbolos.",
+   "Preoperacional, porque aún no conserva la cantidad.",
+   "De operaciones concretas, porque aún no conserva la cantidad."
+  ],
+  "correcta": 2,
+  "explicacion": "Etapas de Piaget: sensoriomotora, preoperacional, operaciones concretas (conservación, clasificación, seriación) y operaciones formales (razonamiento hipotético-deductivo).\n\nFuente: J. Piaget, teoría del desarrollo cognitivo",
+  "dificultad": 4,
+  "por_que": [
+   "El razonamiento hipotético corresponde a operaciones formales, que aquí no aparece.",
+   "El niño ya usa lenguaje y símbolos; no está en la etapa sensoriomotora.",
+   "La falta de conservación es característica de la etapa preoperacional (aproximadamente 2 a 7 años).",
+   "En operaciones concretas el niño ya conserva la cantidad."
+  ],
+  "pistas": [
+   "¿El niño logra la conservación de la cantidad?",
+   "La conservación se alcanza en operaciones concretas."
+  ]
+ },
+ {
+  "clave": "am-pd-013",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Planeación",
+  "contexto": "",
+  "enunciado": "Según Pólya, ¿cuáles son las cuatro fases de la resolución de problemas, en su orden?",
+  "opciones": [
+   "Leer el problema, hacer las operaciones, escribir la respuesta y entregarla.",
+   "Comprender el problema, concebir un plan, ejecutar el plan y examinar la solución.",
+   "Concebir un plan, comprender el problema, ejecutar el plan y examinar la solución.",
+   "Comprender el problema, ejecutar el plan, concebir un plan y examinar la solución."
+  ],
+  "correcta": 1,
+  "explicacion": "Pólya: comprender, planear, ejecutar y examinar la solución obtenida (visión retrospectiva).\n\nFuente: G. Pólya, Cómo plantear y resolver problemas",
+  "dificultad": 3,
+  "por_que": [
+   "Reduce el proceso a pasos mecánicos y omite la planeación y la revisión.",
+   "Son las cuatro fases de «Cómo plantear y resolver problemas».",
+   "No se puede planear sin comprender antes el problema.",
+   "No se puede ejecutar un plan que aún no se ha concebido."
+  ],
+  "pistas": [
+   "La primera fase es entender qué se pide.",
+   "La última fase mira hacia atrás."
+  ]
+ },
+ {
+  "clave": "am-pd-014",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Planeación",
+  "contexto": "",
+  "enunciado": "Al terminar un problema, el docente pide: «Verifiquen si el resultado tiene sentido, ¿podrían resolverlo de otra forma?, ¿sirve el método para otro problema?». Según Pólya, trabaja la fase de:",
+  "opciones": [
+   "Comprender el problema.",
+   "Concebir un plan.",
+   "Ejecutar el plan.",
+   "Examinar la solución (visión retrospectiva)."
+  ],
+  "correcta": 3,
+  "explicacion": "La fase de examinar la solución consolida el aprendizaje: verificar, buscar otras soluciones y transferir el método.\n\nFuente: G. Pólya, Cómo plantear y resolver problemas",
+  "dificultad": 4,
+  "por_que": [
+   "Comprender es identificar datos, incógnita y condiciones, antes de resolver.",
+   "Concebir un plan es elegir una estrategia antes de ejecutarla.",
+   "Ejecutar es llevar a cabo el plan, no revisarlo.",
+   "Revisar el resultado, buscar otros caminos y transferir el método es la visión retrospectiva."
+  ],
+  "pistas": [
+   "Las preguntas se hacen después de obtener el resultado.",
+   "Miran hacia atrás y hacia otros problemas."
+  ]
+ },
+ {
+  "clave": "am-pd-015",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Planeación",
+  "contexto": "",
+  "enunciado": "Un docente planea así: primero define lo que los estudiantes deben comprender, luego decide qué evidencias le mostrarán que lo lograron y, por último, diseña las actividades. Este enfoque se conoce como:",
+  "opciones": [
+   "Diseño inverso (planificación a la inversa).",
+   "Planeación por contenidos, desde el índice del libro.",
+   "Planeación por actividades, desde lo que motiva a los estudiantes.",
+   "Diseño inverso, que empieza por las actividades y termina en los objetivos."
+  ],
+  "correcta": 0,
+  "explicacion": "Diseño inverso: 1) identificar resultados deseados; 2) determinar evidencias aceptables; 3) planear experiencias de aprendizaje.\n\nFuente: G. Wiggins y J. McTighe, Understanding by Design",
+  "dificultad": 4,
+  "por_que": [
+   "Wiggins y McTighe proponen: resultados deseados, evidencias aceptables y luego experiencias de aprendizaje.",
+   "Partir del índice del libro es planear desde los contenidos, no desde los aprendizajes y las evidencias.",
+   "Partir de actividades atractivas sin definir antes el aprendizaje y la evidencia es lo que el diseño inverso busca evitar.",
+   "Describe el orden al revés: el diseño inverso termina en las actividades."
+  ],
+  "pistas": [
+   "El enfoque empieza por el final: lo que se quiere lograr.",
+   "Las actividades se diseñan de últimas."
+  ]
+ },
+ {
+  "clave": "am-pd-016",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Evaluación",
+  "contexto": "",
+  "enunciado": "Una docente aplica, a mitad de la unidad, una pregunta corta de salida, revisa las respuestas y al día siguiente cambia su explicación para los estudiantes que no comprendieron. ¿Qué tipo de evaluación hace?",
+  "opciones": [
+   "Diagnóstica, porque la aplica antes de iniciar la unidad.",
+   "Sumativa, porque certifica el logro al final de la unidad.",
+   "Formativa, porque usa la información para ajustar la enseñanza durante el proceso.",
+   "Sumativa, porque usa la información para ajustar la enseñanza durante el proceso."
+  ],
+  "correcta": 2,
+  "explicacion": "Diagnóstica: antes, para conocer el punto de partida. Formativa: durante, para ajustar. Sumativa: al final, para valorar o certificar el logro.\n\nFuente: Decreto 1290 de 2009, art. 3, num. 2 y 3; enfoque de evaluación formativa",
+  "dificultad": 4,
+  "por_que": [
+   "La aplicó a mitad de la unidad, no antes de iniciarla.",
+   "No certifica al final: la usa para mejorar en el camino.",
+   "La evaluación formativa recoge evidencias durante el aprendizaje y las usa para ajustar la enseñanza.",
+   "Ajustar la enseñanza durante el proceso es justamente lo que define a la formativa, no a la sumativa."
+  ],
+  "pistas": [
+   "¿Cuándo se aplicó y para qué se usó la información?",
+   "Lo que define el tipo es el uso de la información."
+  ]
+ },
+ {
+  "clave": "am-pd-017",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Evaluación",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1290 de 2009 (art. 5), la escala de valoración nacional es:",
+  "opciones": [
+   "Excelente, Sobresaliente, Aceptable, Insuficiente y Deficiente.",
+   "Desempeño Superior, Alto, Medio y Bajo.",
+   "Una escala numérica de 1,0 a 5,0 obligatoria para todos los colegios.",
+   "Desempeño Superior, Alto, Básico y Bajo."
+  ],
+  "correcta": 3,
+  "explicacion": "Cada colegio define su escala, con equivalencia a la nacional: Superior, Alto, Básico y Bajo. Básico es la superación de los desempeños necesarios; Bajo, su no superación.\n\nFuente: Decreto 1290 de 2009, art. 5",
+  "dificultad": 4,
+  "por_que": [
+   "Esa escala corresponde a normas anteriores; el Decreto 1290 adoptó otra.",
+   "La escala dice «Básico», no «Medio».",
+   "Cada colegio define su escala (numérica o no), pero debe expresar su equivalencia con la escala nacional.",
+   "Es el art. 5: «Desempeño Superior, Desempeño Alto, Desempeño Básico, Desempeño Bajo»."
+  ],
+  "pistas": [
+   "Son cuatro niveles de desempeño.",
+   "El nivel que indica la superación de lo necesario se llama «básico»."
+  ]
+ },
+ {
+  "clave": "am-pd-018",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Evaluación",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1290 de 2009 (art. 5), el «desempeño básico» se entiende como:",
+  "opciones": [
+   "El promedio aritmético de las notas del período.",
+   "La superación de los desempeños necesarios en relación con las áreas obligatorias y fundamentales.",
+   "La no superación de los desempeños necesarios en relación con las áreas obligatorias y fundamentales.",
+   "La superación de todos los desempeños, incluidos los de profundización."
+  ],
+  "correcta": 1,
+  "explicacion": "Desempeño básico = superación de los desempeños necesarios en las áreas obligatorias y fundamentales; desempeño bajo = no superación.\n\nFuente: Decreto 1290 de 2009, art. 5",
+  "dificultad": 4,
+  "por_que": [
+   "No es un promedio: es un nivel de desempeño con referentes definidos.",
+   "Es el texto del art. 5, que toma como referentes los estándares, las orientaciones y lineamientos del MEN y el PEI.",
+   "Esa es la definición de desempeño bajo.",
+   "El básico se refiere a los desempeños necesarios, no a todos ni a los de profundización."
+  ],
+  "pistas": [
+   "El nivel básico ya implica aprobar.",
+   "Su contrario es el desempeño bajo."
+  ]
+ },
+ {
+  "clave": "am-pd-019",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Evaluación",
+  "contexto": "",
+  "enunciado": "En una actividad, cada estudiante valora el trabajo de un compañero con una rúbrica; luego valora su propio trabajo con la misma rúbrica. Estas dos formas de evaluación son, en su orden:",
+  "opciones": [
+   "Autoevaluación y coevaluación.",
+   "Heteroevaluación y autoevaluación.",
+   "Coevaluación y heteroevaluación.",
+   "Coevaluación y autoevaluación."
+  ],
+  "correcta": 3,
+  "explicacion": "Autoevaluación: uno mismo; coevaluación: pares; heteroevaluación: otro con distinto rol. El Decreto 1290 exige incluir procesos de autoevaluación de los estudiantes (art. 4, num. 5).\n\nFuente: Decreto 1290 de 2009, art. 4, num. 5; tipos de evaluación según el agente",
+  "dificultad": 4,
+  "por_que": [
+   "Invierte el orden.",
+   "La heteroevaluación la hace alguien de distinto rol (por ejemplo, el docente al estudiante).",
+   "La segunda valoración es del propio trabajo: autoevaluación.",
+   "Coevaluación: entre pares. Autoevaluación: el estudiante valora su propio trabajo."
+  ],
+  "pistas": [
+   "«Co» indica entre iguales.",
+   "«Auto» indica a uno mismo."
+  ]
+ },
+ {
+  "clave": "am-pd-020",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Evaluación",
+  "contexto": "",
+  "enunciado": "¿Cuál de estas retroalimentaciones es más útil para que un estudiante mejore la solución de un problema?",
+  "opciones": [
+   "«Bien hecho, sigue así.»",
+   "«Nota: 3,2.»",
+   "«Tienes errores, estudia más.»",
+   "«Planteaste bien la ecuación; revisa el paso 3: al pasar el 4 restando cambiaste el signo. Vuelve a resolver desde ahí.»"
+  ],
+  "correcta": 3,
+  "explicacion": "La retroalimentación efectiva es específica, oportuna y orientada a la acción: indica lo logrado, lo que falta y el siguiente paso.\n\nFuente: Elaboración propia con base en el enfoque de evaluación formativa",
+  "dificultad": 3,
+  "por_que": [
+   "Es un elogio general: no dice qué está bien ni cómo mejorar.",
+   "Una nota sola no informa qué corregir.",
+   "Es vaga: no dice dónde está el error ni cómo corregirlo.",
+   "Señala lo logrado, ubica el error con precisión y dice qué hacer a continuación."
+  ],
+  "pistas": [
+   "Una buena retroalimentación responde: ¿dónde estoy?, ¿qué falta?, ¿qué hago ahora?",
+   "Debe ser específica."
+  ]
+ },
+ {
+  "clave": "am-pd-021",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Inclusión (Decreto 1421)",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1421 de 2017, ¿quiénes lideran el diseño del Plan Individual de Ajustes Razonables (PIAR)?",
+  "opciones": [
+   "El docente de apoyo, con el orientador y el médico tratante.",
+   "El rector, con el consejo académico.",
+   "La familia, con los profesionales de la salud que atienden al estudiante.",
+   "El o los docentes de aula, con el docente de apoyo, la familia y el estudiante."
+  ],
+  "correcta": 3,
+  "explicacion": "El PIAR lo diseñan los docentes de aula con el docente de apoyo, la familia y el estudiante; se elabora en el primer trimestre y se actualiza cada año.\n\nFuente: Decreto 1421 de 2017 (Decreto 1075 de 2015, art. 2.3.3.5.2.3.5)",
+  "dificultad": 4,
+  "por_que": [
+   "El docente de apoyo participa, pero el liderazgo es de los docentes de aula; el diagnóstico médico no es requisito.",
+   "Los directivos y el orientador participan según la organización escolar, pero no lideran el diseño.",
+   "Los informes de salud son un insumo, pero el diseño es pedagógico y lo lideran los docentes de aula.",
+   "Art. 2.3.3.5.2.3.5: «El diseño de los PIAR lo liderarán el o los docentes de aula con el docente de apoyo, la familia y el estudiante»."
+  ],
+  "pistas": [
+   "El PIAR es una herramienta pedagógica para el aula.",
+   "Quien enseña al estudiante cada día está en el centro del diseño."
+  ]
+ },
+ {
+  "clave": "am-pd-022",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Inclusión (Decreto 1421)",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1421 de 2017, ¿cuándo debe elaborarse el PIAR de un estudiante con discapacidad matriculado desde el inicio del año?",
+  "opciones": [
+   "Solo cuando la familia entregue un diagnóstico médico.",
+   "Durante el primer trimestre del año escolar, y se actualiza anualmente.",
+   "Durante el primer mes del año escolar, y se actualiza cada período.",
+   "Al finalizar el año escolar, para el año siguiente."
+  ],
+  "correcta": 1,
+  "explicacion": "El PIAR se elabora en el primer trimestre, se actualiza anualmente y facilita la entrega pedagógica entre grados. Para ingresos extemporáneos, el plazo es de máximo 30 días.\n\nFuente: Decreto 1421 de 2017 (Decreto 1075 de 2015, arts. 2.3.3.5.1.4 y 2.3.3.5.2.3.5)",
+  "dificultad": 4,
+  "por_que": [
+   "Los ajustes razonables «no dependen de un diagnóstico médico», sino de las barreras que enfrenta el estudiante.",
+   "La norma dice: «Se deberá elaborar durante el primer trimestre del año escolar, se actualizará anualmente».",
+   "El plazo es el primer trimestre (para matrícula extemporánea, no más de 30 días) y la actualización es anual.",
+   "Se elabora al inicio, para orientar el año en curso."
+  ],
+  "pistas": [
+   "El PIAR orienta el año en curso, así que se hace pronto.",
+   "El diagnóstico médico no es condición para los ajustes."
+  ]
+ },
+ {
+  "clave": "am-pd-023",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Inclusión (Decreto 1421)",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1421 de 2017, los ajustes razonables:",
+  "opciones": [
+   "Dependen de un diagnóstico médico, que debe aportar la familia antes de cualquier ajuste.",
+   "Reemplazan al Diseño Universal del Aprendizaje cuando hay estudiantes con discapacidad.",
+   "Se aplican por igual a todos los estudiantes del grupo, sin valoración individual.",
+   "No dependen de un diagnóstico médico, sino de las barreras que impiden el goce del derecho a la educación."
+  ],
+  "correcta": 3,
+  "explicacion": "Los ajustes razonables son individuales, complementan el DUA y responden a las barreras que enfrenta el estudiante, no a un diagnóstico médico.\n\nFuente: Decreto 1421 de 2017 (Decreto 1075 de 2015, art. 2.3.3.5.1.4)",
+  "dificultad": 4,
+  "por_que": [
+   "Contradice la definición del decreto.",
+   "Los ajustes razonables persisten «a pesar de que se incorpore el DUA»: lo complementan, no lo reemplazan.",
+   "Se basan en las necesidades específicas de cada estudiante, tras una evaluación de sus características.",
+   "La definición dice que su realización «no depende de un diagnóstico médico de deficiencia, sino de las barreras visibles e invisibles»."
+  ],
+  "pistas": [
+   "Fíjese en qué origina el ajuste: ¿un papel médico o una barrera?",
+   "El DUA es para todos; los ajustes son individuales y lo complementan."
+  ]
+ },
+ {
+  "clave": "am-pd-024",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Inclusión (Decreto 1421)",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1421 de 2017, un currículo flexible es aquel que:",
+  "opciones": [
+   "Mantiene los mismos objetivos generales para todos, pero da diferentes oportunidades de acceder a ellos.",
+   "Fija objetivos distintos y más bajos para los estudiantes con discapacidad.",
+   "Permite que cada estudiante elija qué áreas cursar.",
+   "Mantiene las mismas actividades para todos, pero cambia los objetivos de algunos."
+  ],
+  "correcta": 0,
+  "explicacion": "Currículo flexible: mismos objetivos generales, distintas oportunidades de acceso, organizando la enseñanza desde la diversidad.\n\nFuente: Decreto 1421 de 2017 (Decreto 1075 de 2015, art. 2.3.3.5.1.4)",
+  "dificultad": 4,
+  "por_que": [
+   "Es la definición del decreto: mismos objetivos generales, diferentes oportunidades de acceso.",
+   "El currículo flexible no rebaja objetivos: diversifica el acceso.",
+   "No se trata de elegir áreas, sino de organizar la enseñanza desde la diversidad.",
+   "Invierte la idea: los objetivos se mantienen y lo que varía son las oportunidades de acceso."
+  ],
+  "pistas": [
+   "¿Qué se mantiene igual para todos y qué cambia?",
+   "La flexibilidad está en el camino, no en la meta."
+  ]
+ },
+ {
+  "clave": "am-pd-025",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Inclusión (Decreto 1421)",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1421 de 2017, una vez finalizado el diseño del PIAR se elabora un acta de acuerdo, que firman:",
+  "opciones": [
+   "El acudiente y el médico tratante.",
+   "El rector y el secretario de educación.",
+   "El estudiante y el orientador escolar.",
+   "El acudiente, el directivo de la institución, el docente de apoyo y los docentes a cargo."
+  ],
+  "correcta": 3,
+  "explicacion": "El acta de acuerdo recoge los compromisos y la firman acudiente, directivo, docente de apoyo y docentes a cargo, que conservan copia para el seguimiento.\n\nFuente: Decreto 1421 de 2017 (Decreto 1075 de 2015, art. 2.3.3.5.2.3.6)",
+  "dificultad": 4,
+  "por_que": [
+   "El médico no firma el acta; los informes de salud son un insumo del PIAR.",
+   "La secretaría no firma el acta de cada estudiante.",
+   "La norma no menciona esas dos firmas como las del acta.",
+   "Art. 2.3.3.5.2.3.6: el acta «deberá ser firmada por el acudiente, el directivo de la institución educativa, el docente de apoyo y los docentes a cargo»."
+  ],
+  "pistas": [
+   "El acta recoge compromisos de la familia y del colegio.",
+   "Firman quienes asumen esos compromisos y tendrán copia para el seguimiento."
+  ]
+ },
+ {
+  "clave": "am-pd-026",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Inclusión",
+  "contexto": "",
+  "enunciado": "Para una unidad de fracciones, una docente presenta el tema con material concreto, video subtitulado y texto; permite que los estudiantes muestren lo aprendido con un dibujo, una explicación oral o una prueba escrita, y ofrece retos de distinto nivel. ¿Qué enfoque aplica?",
+  "opciones": [
+   "Currículo paralelo, porque tiene objetivos diferentes para cada grupo.",
+   "Diseño Universal del Aprendizaje: una clase distinta para cada estudiante.",
+   "Diseño Universal del Aprendizaje: múltiples formas de representación, de acción y expresión, y de implicación.",
+   "Ajustes razonables individuales, porque cambia la actividad solo para quien tiene discapacidad."
+  ],
+  "correcta": 2,
+  "explicacion": "El DUA anticipa la diversidad desde la planeación. Los ajustes razonables complementan el DUA para necesidades individuales que persisten.\n\nFuente: Decreto 1421 de 2017 (Decreto 1075 de 2015, art. 2.3.3.5.1.4); principios del DUA (CAST)",
+  "dificultad": 4,
+  "por_que": [
+   "Los objetivos son los mismos para todos; lo que varía son las formas de acceso y expresión.",
+   "El DUA no exige una clase distinta para cada estudiante, sino anticipar la diversidad en un mismo diseño.",
+   "Varias formas de presentar (representación), de mostrar lo aprendido (acción y expresión) y de motivar (implicación) son los tres principios del DUA.",
+   "Lo que hace es para todo el grupo desde el diseño, no un ajuste individual."
+  ],
+  "pistas": [
+   "La planeación está pensada para todo el grupo desde el principio.",
+   "Identifique tres tipos de opciones: para presentar, para expresar y para motivar."
+  ]
+ },
+ {
+  "clave": "am-pd-027",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Evaluación",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1290 de 2009 (art. 3), ¿cuál de estos es un propósito de la evaluación de los estudiantes en el ámbito institucional?",
+  "opciones": [
+   "Establecer sanciones para quienes no alcancen los logros.",
+   "Comparar a los docentes entre sí según las notas de sus estudiantes.",
+   "Proporcionar información para consolidar o reorientar los procesos educativos.",
+   "Clasificar a los estudiantes en grupos según su rendimiento para siempre."
+  ],
+  "correcta": 2,
+  "explicacion": "El art. 3 fija cinco propósitos: identificar características y ritmos, reorientar procesos, apoyar a quienes tienen debilidades o desempeños superiores, determinar la promoción y aportar al plan de mejoramiento.\n\nFuente: Decreto 1290 de 2009, art. 3",
+  "dificultad": 4,
+  "por_que": [
+   "La evaluación no tiene propósito sancionatorio.",
+   "El art. 3 se refiere a los estudiantes, no a comparar docentes.",
+   "Es el num. 2 del art. 3: «Proporcionar información básica para consolidar o reorientar los procesos educativos».",
+   "El decreto no plantea clasificar de forma permanente: habla de identificar ritmos y estilos para valorar avances."
+  ],
+  "pistas": [
+   "Los propósitos del art. 3 son formativos.",
+   "Busque la opción que hable de mejorar los procesos."
+  ]
+ },
+ {
+  "clave": "am-pd-028",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Evaluación",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1290 de 2009 (art. 6), cuando un establecimiento determina que un estudiante no puede ser promovido al grado siguiente:",
+  "opciones": [
+   "Debe trasladarlo a otro establecimiento.",
+   "Debe garantizarle el cupo solo si el manual de convivencia lo permite.",
+   "Debe garantizarle en todos los casos el cupo para que continúe su proceso formativo.",
+   "Puede negarle el cupo si el estudiante reprobó dos años seguidos."
+  ],
+  "correcta": 2,
+  "explicacion": "Cada colegio define sus criterios de promoción y el porcentaje de asistencia que incide en ella, pero si un estudiante no es promovido debe garantizarle el cupo.\n\nFuente: Decreto 1290 de 2009, art. 6",
+  "dificultad": 4,
+  "por_que": [
+   "La norma garantiza el cupo en el mismo establecimiento.",
+   "La garantía no depende del manual; la fija el decreto.",
+   "Es el art. 6: «debe garantizarle en todos los casos, el cupo para que continúe con su proceso formativo».",
+   "La norma dice «en todos los casos»: no admite esa excepción."
+  ],
+  "pistas": [
+   "La expresión clave del artículo es «en todos los casos».",
+   "No promover no significa excluir."
+  ]
+ },
+ {
+  "clave": "am-pd-029",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Didáctica de las matemáticas",
+  "contexto": "",
+  "enunciado": "En la teoría de Brousseau, cuando un estudiante responde lo que cree que el docente espera (por ejemplo, «siempre hay que sumar los números del problema») en lugar de razonar sobre la situación, se evidencia un efecto del:",
+  "opciones": [
+   "Registro de representación.",
+   "Nivel de visualización.",
+   "Contrato didáctico.",
+   "Obstáculo epistemológico."
+  ],
+  "correcta": 2,
+  "explicacion": "El contrato didáctico regula lo que docente y estudiantes esperan uno del otro. Problemas con datos inútiles o sin solución ayudan a romper efectos como «usar todos los números».\n\nFuente: Teoría de las situaciones didácticas (G. Brousseau)",
+  "dificultad": 4,
+  "por_que": [
+   "Los registros de representación son de la teoría de Duval.",
+   "Los niveles de razonamiento geométrico son de Van Hiele.",
+   "El contrato didáctico son las expectativas implícitas entre docente y estudiantes; algunos de sus efectos llevan a responder por costumbre y no por comprensión.",
+   "Un obstáculo epistemológico es propio del saber mismo y de su historia, no de las expectativas del aula."
+  ],
+  "pistas": [
+   "El estudiante actúa según lo que «se espera» en clase.",
+   "Son reglas implícitas, no escritas."
+  ]
+ },
+ {
+  "clave": "am-pd-030",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Errores y obstáculos",
+  "contexto": "",
+  "enunciado": "Un estudiante afirma que «multiplicar siempre da un resultado mayor» y no acepta que 8 × 0,5 = 4. ¿Qué origen tiene esta concepción?",
+  "opciones": [
+   "Generaliza una propiedad de la multiplicación de decimales a los naturales.",
+   "Generaliza una propiedad de la multiplicación de naturales mayores que 1 a todos los números.",
+   "Desconoce la tabla del 8.",
+   "Confunde la multiplicación con la potenciación."
+  ],
+  "correcta": 1,
+  "explicacion": "Es una concepción que funciona con naturales mayores que 1 y falla con factores menores que 1. Se trabaja con modelos de área y con el significado de «la mitad de 8».\n\nFuente: Obstáculos en el paso de los naturales a los racionales (elaboración propia)",
+  "dificultad": 4,
+  "por_que": [
+   "Invierte el origen: la idea surge con los naturales y falla con los decimales.",
+   "Con naturales mayores que 1, multiplicar «agranda»; con factores entre 0 y 1 el producto es menor.",
+   "El error no está en la tabla del 8, sino en la idea de que multiplicar agranda.",
+   "No hay potencias en la situación."
+  ],
+  "pistas": [
+   "¿En qué números «multiplicar agranda» sí es cierto?",
+   "Piense en multiplicar por un número entre 0 y 1."
+  ]
  }
 ]
