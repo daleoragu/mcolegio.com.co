@@ -20,6 +20,7 @@ derecha; si alguien vuelve a hablar, su nueva línea reemplaza la anterior en el
 """
 import importlib
 import pkgutil
+import re
 
 from materiales import presentaciones as P
 
@@ -39,6 +40,12 @@ def _tono(personaje):
     if personaje.startswith(AGUDAS):
         return 'aguda'
     return 'grave' if personaje.startswith(GRAVES) else 'normal'
+
+
+def _unir(texto):
+    """Espacio no separable en cifras y unidades («120 000», «25 %», «10 m»), para que no se partan al final del renglón."""
+    texto = re.sub(r'(?<=\d) (?=\d{3}(?!\d))', '\u00a0', texto)
+    return re.sub(r'(?<=\d) (?=(%|m\b|m²|cm|km|°|horas?\b|años?\b|meses\b))', '\u00a0', texto)
 
 
 def _dur(texto, rapido=1.0):
@@ -68,6 +75,7 @@ class _Escena:
 
     def texto(self, x, y, w, h, texto, tam, fuente=CUERPO, color=TINTA, negrita=False, efecto='dibujar', rapido=1.0,
               **extra):
+        texto = _unir(texto)
         dur = 0.6 if efecto == 'aparecer' else _dur(texto, rapido)
         el = P._t(0, x, y, w, h, texto, tam, fuente=fuente, color=color, negrita=negrita, efecto=efecto, dur=dur, **extra)
         return self._sumar(el, dur)
@@ -84,6 +92,7 @@ class _Escena:
         dur = 0.6 if entra else 0
         el = {'tipo': 'personaje', 'personaje': personaje, 'x': x, 'y': y, 'w': w, 'h': h, 'espejo_h': espejo,
               'habla': habla, 'globo': bool(habla), 'voz_eq': 'auto' if habla else '', 'voz_tono': _tono(personaje),
+              'voz_escena': False,             # la narración de la escena no es la voz del personaje
               'entrada': {'efecto': 'aparecer' if entra else 'ninguno', 'dur': dur or 0.1, 'retraso': 0}}
         if globo_w:
             el['globo_w'] = globo_w
@@ -157,7 +166,7 @@ def _ejemplo(v, d):
         esc.texto(130, 175 + i * paso, 1340, paso - 6, p, d.get('tam', 42))
     if d.get('res'):
         esc.forma(110, 680, 1380, 140, 'redondeado', relleno='#fef9c3', color='#ca8a04', grosor=4)
-        esc.texto(140, 703, 1320, 100, d['res'], 44, color='#713f12', negrita=True)
+        esc.texto(140, 722, 1320, 90, d['res'], 44, color='#713f12', negrita=True)
     return [esc]
 
 
@@ -174,7 +183,7 @@ def _pregunta(v, d, numero):
     r.texto(110, 175, 960, 150, d['o'][d['r']], 40, color=VERDE, rapido=1.6)
     r.texto(110, 340, 960, 470, d['e'], 38, rapido=1.5)
     r.personaje(1100, 270, 450, 600, f'{v["guia"]}-explica')
-    return [q, r], {'e': d['q'], 'o': list(d['o']), 'k': d['r'], 'ex': d['e']}
+    return [q, r], {'e': _unir(d['q']), 'o': [_unir(o) for o in d['o']], 'k': d['r'], 'ex': _unir(d['e'])}
 
 
 def _cierre(v, d):

@@ -349,7 +349,7 @@
     function partirLineas(ctx, texto, ancho) {
         const lineas = [];
         String(texto || '').split('\n').forEach(parrafo => {
-            const palabras = parrafo.split(/(\s+)/);
+            const palabras = parrafo.split(/([^\S\u00a0\u202f]+)/);      // el espacio no separable no parte la línea
             let actual = '';
             palabras.forEach(p => {
                 const prueba = actual + p;
