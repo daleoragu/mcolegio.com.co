@@ -1,0 +1,71 @@
+/* Mappo: editor de mapas conceptuales y organizadores gráficos. */
+.mp-ed{display:flex;flex-direction:column;height:100%;min-height:420px;background:#f8fafc;outline:none;position:relative}
+.mp-barra{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:6px 8px;background:#fff;border-bottom:1px solid #e2e8f0}
+.mp-barra .btn{white-space:nowrap}
+.mp-sep{width:1px;align-self:stretch;background:#e2e8f0;margin:0 2px}
+.mp-zoom{min-width:58px}
+.mp-cuerpo{flex:1;display:flex;min-height:0}
+.mp-lienzo{flex:1;position:relative;overflow:hidden;min-width:0;touch-action:none}
+.mp-svg{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:default;user-select:none;-webkit-user-select:none}
+.mp-svg .mp-nodo{cursor:move}
+.mp-svg .mp-enlace{cursor:pointer}
+.mp-svg .mp-enlace.sel .mp-linea{filter:drop-shadow(0 0 3px #f59e0b) drop-shadow(0 0 2px #f59e0b)}
+.mp-svg .mp-marco{fill:none;stroke:#0ea5e9}
+.mp-svg .mp-conectar{cursor:crosshair}
+.mp-svg .mp-conectar circle{fill:#0ea5e9;stroke:#fff;stroke-width:2}
+.mp-svg .mp-conectar path{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mp-svg .mp-conectar:hover circle{fill:#0369a1}
+.mp-svg .mp-tirador{fill:#fff;stroke:#0ea5e9;stroke-width:2px;vector-effect:non-scaling-stroke;cursor:nwse-resize}
+.mp-svg .mp-goma{stroke:#0ea5e9;fill:none}
+.mp-svg .mp-seleccion{fill:rgba(14,165,233,.08);stroke:#0ea5e9}
+.mp-svg .mp-guia{stroke:#ec4899}
+.mp-escribir{position:absolute;z-index:3;border:2px solid #0ea5e9;border-radius:8px;background:rgba(255,255,255,.96);padding:2px 6px;resize:none;line-height:1.22;box-shadow:0 4px 16px rgba(2,132,199,.2);color:#1f2937;outline:none}
+.mp-pista{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(15,23,42,.78);color:#fff;font-size:.8rem;padding:6px 12px;border-radius:999px;pointer-events:none;max-width:92%;text-align:center}
+.mp-aviso{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#fef3c7;color:#92400e;border:1px solid #fcd34d;font-size:.85rem;padding:6px 12px;border-radius:10px;z-index:4}
+.mp-panel{width:270px;flex:none;border-left:1px solid #e2e8f0;background:#fff;padding:10px 12px;overflow-y:auto}
+.mp-titulo-panel{font-weight:700;margin-bottom:8px;color:#0f172a}
+.mp-et{display:block;font-size:.78rem;font-weight:600;color:#475569;margin:2px 0 3px}
+.mp-muestras{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;align-items:center}
+.mp-muestra{width:22px;height:22px;border-radius:6px;border:1px solid #cbd5e1;padding:0;display:grid;place-items:center;font-size:.7rem;color:#94a3b8;background:#fff}
+.mp-muestra.activa{outline:2px solid #0ea5e9;outline-offset:1px}
+.mp-color{width:26px;height:24px;padding:0;border:1px solid #cbd5e1;border-radius:6px;background:none}
+.mp-formas{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:8px}
+.mp-forma{border:1px solid #e2e8f0;border-radius:8px;background:#fff;padding:2px;color:#334155;display:grid;place-items:center}
+.mp-forma.activa{border-color:#0ea5e9;background:#e0f2fe;color:#0369a1}
+.mp-ayuda-panel{font-size:.78rem;color:#475569;background:#f8fafc;border-radius:10px;padding:8px 10px}
+.mp-ayuda-panel ul{padding-left:1.1rem;margin:4px 0 0}
+.mp-galeria{position:absolute;inset:0;z-index:6;background:rgba(15,23,42,.45);display:flex;align-items:flex-start;justify-content:center;padding:18px;overflow-y:auto}
+.mp-galeria[hidden]{display:none}
+.mp-galeria-caja{background:#fff;border-radius:16px;padding:14px 16px;max-width:1100px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.mp-plantillas{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.mp-plantilla{border:1px solid #e2e8f0;border-radius:12px;background:#fff;text-align:left;padding:0 0 8px;overflow:hidden;display:flex;flex-direction:column}
+.mp-plantilla:hover{border-color:#0ea5e9;box-shadow:0 0 0 3px rgba(14,165,233,.15)}
+.mp-plantilla canvas{width:100%;aspect-ratio:16/9;display:block;background:#fff;border-bottom:1px solid #f1f5f9;margin-bottom:6px}
+.mp-plantilla b{font-size:.88rem;padding:0 10px;color:#0f172a}
+.mp-plantilla small{font-size:.74rem;color:#64748b;padding:0 10px;line-height:1.3}
+/* Ventana a pantalla completa (presentaciones y documentos) */
+.mp-ventana{position:fixed;inset:0;z-index:2050;background:#fff;display:flex;flex-direction:column}
+.mp-ventana-cab{display:flex;align-items:center;gap:8px;padding:8px 12px;background:linear-gradient(90deg,#0f766e,#0369a1);color:#fff}
+.mp-ventana-cab .btn-outline-secondary{color:#fff;border-color:rgba(255,255,255,.6)}
+.mp-ventana-cab .btn-outline-secondary:hover{background:rgba(255,255,255,.15)}
+.mp-marca{font-weight:800;letter-spacing:.02em;font-size:1.05rem}
+.mp-ventana-titulo{opacity:.9;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-ventana-cuerpo{flex:1;min-height:0}
+body.mp-abierto{overflow:hidden}
+/* Página de Mappo */
+.mappo-pagina .mp-ed{height:calc(100vh - 150px);border:1px solid #e2e8f0;border-radius:14px;overflow:hidden}
+body.mappo-completa .mappo-pagina .mp-ed{position:fixed;inset:0;z-index:1040;height:100vh;border-radius:0}
+.mappo-cab{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.mappo-cab .mappo-titulo{max-width:420px;font-weight:600}
+.mappo-tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.mappo-tarjeta{background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.mappo-tarjeta canvas{width:100%;aspect-ratio:16/9;display:block;background:#fff;border-bottom:1px solid #e2e8f0}
+.mappo-tarjeta .cuerpo{padding:10px 12px;flex:1}
+.mp-solo-movil{display:none}
+@media (max-width:768px){
+  .mp-solo-movil{display:inline-block}
+  .mp-panel{position:absolute;right:0;top:0;bottom:0;width:min(270px,85vw);z-index:5;box-shadow:-8px 0 20px rgba(0,0,0,.12)}
+  .mp-ed:not(.mp-con-panel) .mp-panel{display:none}
+  .mp-barra .btn span{display:none}
+  .mp-barra .btn i.me-1{margin-right:0!important}
+}

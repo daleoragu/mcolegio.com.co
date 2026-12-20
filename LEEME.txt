@@ -1,25 +1,43 @@
-MEJORAS MCOLEGIO 0208 — Presentación Órbita y TrazoVivo
-========================================================
+MEJORAS MCOLEGIO · PAQUETE 0212
+MAPPO: mapas conceptuales y organizadores gráficos
+==================================================
 
-1) Copie el contenido de esta carpeta sobre el proyecto (respeta las carpetas).
+1) Copie el contenido de esta carpeta sobre su proyecto (respetando las rutas).
 
-2) HAY MIGRACIÓN NUEVA. Ejecute en su equipo y luego en DigitalOcean:
+2) IMPORTANTE: hay una migración nueva. Ejecute:
        python manage.py migrate
-   (materiales 0018: solo cambia los nombres de los estilos; no toca datos)
+   primero en su equipo y luego en DigitalOcean.
+   (materiales/migrations/0020_mappo.py crea los «Mapas» y el campo «mapa» de las imágenes).
 
-3) Cambiaron archivos estáticos (JS): en el navegador presione Ctrl+F5.
+3) Cambiaron archivos estáticos (JavaScript y CSS): al abrir la plataforma
+   presione Ctrl+F5 para que el navegador tome los nuevos.
 
-Archivo nuevo:
-  - materiales/migrations/0018_estilo_presentacion_orbita.py
+DÓNDE QUEDA
+- Mis materiales > «Mappo (mapas y organizadores)»  (dirección: /materiales/mappo/)
+- En el editor de presentaciones (diapositivas, TrazoVivo y Órbita): botón «Mapa».
+- En las plantillas de documentos (guías, talleres…): botón verde «Mapa»,
+  en «Insertar» y en la barra de agregar bloques.
 
-Qué cambia:
-  - «Lienzo con zoom» ahora se llama «Presentación Órbita».
-  - «Pizarra animada» ahora se llama «TrazoVivo».
-  - TrazoVivo (tablero infinito): plano secuencia (la cámara no se detiene y se
-    desliza de una idea a la otra) y panorámica final con todo lo escrito.
-    Ambos vienen encendidos; se apagan en el editor, pestaña del tema.
-  - Concurso docente: cada norma y cada documento del MEN se puede ver en Órbita
-    (botón «Órbita» arriba en la presentación, enlace en el material de la unidad
-    y paso opcional en cada lección).
+ARCHIVOS NUEVOS
+- materiales/mappo.py
+- materiales/views_mappo.py
+- materiales/migrations/0020_mappo.py
+- materiales/static/materiales/mappo/nucleo.js
+- materiales/static/materiales/mappo/editor.js
+- materiales/static/materiales/mappo/mappo.css
+- materiales/templates/materiales/mappo.html
+- materiales/templates/materiales/mappo_editor.html
+- materiales/templates/materiales/_mappo_a_presentacion.html
 
+ARCHIVOS MODIFICADOS
+- materiales/models.py, materiales/urls.py, materiales/views.py
+- materiales/presentaciones.py, materiales/guion.py
+- materiales/static/materiales/editor.js
+- materiales/static/materiales/presentaciones/editor.js
+- materiales/static/materiales/presentaciones/motor.js
+- materiales/templates/materiales/editor.html, lista.html, presentacion_editor.html,
+  presentacion_ver.html, presentaciones.html
+- concurso/templates/concurso/guia.html
+
+No se incluye config/settings.py: conserve el suyo.
 No se borró ningún archivo.

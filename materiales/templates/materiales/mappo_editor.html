@@ -1,0 +1,68 @@
+{% extends base %}
+{% load static %}
+{% block page_title %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'materiales/presentaciones/fuentes.css' %}">
+<link rel="stylesheet" href="{% static 'materiales/mappo/mappo.css' %}">
+<div class="mappo-pagina" id="mappo" data-guardar="{% url 'materiales:mappo_guardar' mapa.pk %}" data-version="{{ mapa.version }}">
+  {% csrf_token %}
+  <div class="mappo-cab">
+    <a href="{% url 'materiales:mappo' %}" class="btn btn-sm btn-outline-secondary" title="Mis mapas"><i class="fas fa-arrow-left"></i></a>
+    <span class="fw-bold" style="color:#0f766e"><i class="fas fa-diagram-project me-1"></i>Mappo</span>
+    <input class="form-control form-control-sm mappo-titulo" id="mappo-titulo" value="{{ mapa.titulo }}" maxlength="120" aria-label="Título del mapa">
+    <span class="small text-muted" id="mappo-estado">Guardado</span>
+  </div>
+  <div id="mappo-editor"></div>
+</div>
+{% include 'materiales/_mappo_a_presentacion.html' %}
+{{ datos|json_script:"mappo-datos" }}
+<script src="{% static 'materiales/mappo/nucleo.js' %}"></script>
+<script src="{% static 'materiales/mappo/editor.js' %}"></script>
+<script>
+(function () {
+  'use strict';
+  const raiz = document.getElementById('mappo'), estado = t => { document.getElementById('mappo-estado').textContent = t; };
+  const csrf = raiz.querySelector('[name=csrfmiddlewaretoken]').value, titulo = document.getElementById('mappo-titulo');
+  let version = parseInt(raiz.dataset.version, 10) || 0, pendiente = null, tGuardar = null, guardando = false;
+  const botones = '<button type="button" class="btn btn-sm btn-outline-secondary" id="mappo-completa" title="Pantalla completa"><i class="fas fa-expand"></i></button>' +
+    '<button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#mappo-modal-pres" data-accion="{% url 'materiales:mappo_a_presentacion' mapa.pk %}"><i class="fas fa-person-chalkboard me-1"></i><span>A una presentación</span></button>';
+  // El editor ocupa lo que queda de la ventana (sin que la página tenga que bajar).
+  const cajaEd = document.getElementById('mappo-editor');
+  const medir = () => {
+    if (document.body.classList.contains('mappo-completa')) { cajaEd.style.height = ''; return; }
+    cajaEd.style.height = Math.max(420, innerHeight - cajaEd.getBoundingClientRect().top - 12) + 'px';
+  };
+  medir();
+  window.addEventListener('resize', medir);
+  const ed = new Mappo.Editor(cajaEd, JSON.parse(document.getElementById('mappo-datos').textContent),
+    {nombre: titulo.value, botones, alCambiar: m => { pendiente = m; estado('Sin guardar'); clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 1200); }});
+  async function guardar() {
+    if (guardando) { clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 600); return; }
+    guardando = true; estado('Guardando…');
+    const cuerpo = {titulo: titulo.value, version};
+    if (pendiente) cuerpo.datos = pendiente;
+    const enviado = pendiente; pendiente = null;
+    try {
+      const r = await fetch(raiz.dataset.guardar, {method: 'POST', headers: {'X-CSRFToken': csrf, 'Content-Type': 'application/json'}, body: JSON.stringify(cuerpo)});
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.ok) { version = d.version; estado(pendiente ? 'Sin guardar' : 'Guardado'); }
+      else { if (!pendiente) pendiente = enviado; estado(d.error || 'No se pudo guardar'); if (d.conflicto) alert(d.error); }
+    } catch (e) { if (!pendiente) pendiente = enviado; estado('Sin conexión: se guardará al volver'); clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 5000); }
+    guardando = false;
+  }
+  titulo.addEventListener('input', () => { estado('Sin guardar'); ed.op.nombre = titulo.value; clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 1200); });
+  window.addEventListener('beforeunload', ev => { if (pendiente || guardando) { guardar(); ev.preventDefault(); ev.returnValue = ''; } });
+  document.getElementById('mappo-completa').addEventListener('click', () => {
+    const si = !document.body.classList.contains('mappo-completa');
+    document.body.classList.toggle('mappo-completa', si);
+    document.getElementById('mappo-completa').innerHTML = si ? '<i class="fas fa-compress"></i>' : '<i class="fas fa-expand"></i>';
+    medir(); setTimeout(() => ed.ajustarVista(), 60);
+  });
+  // «A una presentación»: guarda antes de llevarlo.
+  document.getElementById('mappo-form-pres').addEventListener('submit', async ev => {
+    if (!pendiente) return;
+    ev.preventDefault(); await guardar(); ev.target.submit();
+  });
+})();
+</script>
+{% endblock %}

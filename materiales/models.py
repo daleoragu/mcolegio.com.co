@@ -119,6 +119,8 @@ class Imagen(models.Model):
     dibujo = models.JSONField(null=True, blank=True, help_text='Si se dibujó a mano alzada: los trazos (y la imagen de fondo), para volver a editarlo.')
     personaje = models.JSONField(null=True, blank=True,
                                  help_text='Si es «Mi personaje»: {look, escena} (cómo se ve, pose y globo), para volver a editarlo.')
+    mapa = models.JSONField(null=True, blank=True,
+                            help_text='Si es un mapa u organizador de Mappo: el mapa (ver mappo.py), para volver a editarlo.')
     recorte = models.JSONField(null=True, blank=True,
                                help_text='Si es un recorte: {origen: id de la imagen original, x, y, w, h (0..1), giro}, para volver a recortar.')
     creada = models.DateTimeField(auto_now_add=True)
@@ -480,3 +482,55 @@ class AudioPresentacion(models.Model):
 
     def __str__(self):
         return f'Audio {self.pk}'
+
+
+class VozPremium(models.Model):
+    """Cuenta habilitada para narrar sus presentaciones con ElevenLabs. Gasta los créditos de la cuenta de ElevenLabs
+    de la plataforma (variable de entorno ELEVENLABS_API_KEY), con un cupo de caracteres por mes. Los superusuarios
+    pueden narrar sin cupo. Unos 1000 caracteres son, más o menos, un minuto de voz."""
+    usuario = models.OneToOneField(User, on_delete=models.CASCADE, related_name='voz_premium')
+    activo = models.BooleanField(default=True)
+    caracteres_mes = models.PositiveIntegerField(default=20000, help_text='Cupo de caracteres por mes (20 000 ≈ 20 minutos de voz).')
+    mes = models.CharField(max_length=7, blank=True, help_text='Mes de lo usado (AAAA-MM).')
+    usados = models.PositiveIntegerField(default=0, help_text='Caracteres usados en ese mes.')
+    nota = models.CharField(max_length=200, blank=True)
+    creado = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'voz premium (ElevenLabs)'
+        verbose_name_plural = 'voces premium (ElevenLabs)'
+
+    def __str__(self):
+        return f'Voz premium de {self.usuario}'
+
+    def usados_mes(self, mes):
+        return self.usados if self.mes == mes else 0
+
+    def quedan(self, mes):
+        return max(0, self.caracteres_mes - self.usados_mes(mes))
+
+
+class Mapa(models.Model):
+    """Un mapa de Mappo: mapa conceptual u organizador gráfico (cuadro sinóptico, red de ideas, matriz DOFA, flujo,
+    línea de tiempo…). Los datos son un JSON (ver mappo.py); el mismo mapa se puede llevar a una presentación."""
+    propietario = models.ForeignKey(User, on_delete=models.CASCADE, related_name='mapas')
+    colegio = models.ForeignKey('notas.Colegio', on_delete=models.CASCADE, null=True, blank=True, related_name='mapas')
+    titulo = models.CharField(max_length=120)
+    tipo = models.CharField(max_length=20, default='libre')
+    datos = models.JSONField(default=dict, blank=True)
+    version = models.PositiveIntegerField(default=0)
+    creado = models.DateTimeField(auto_now_add=True)
+    actualizado = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-actualizado']
+        verbose_name = 'mapa (Mappo)'
+        verbose_name_plural = 'mapas (Mappo)'
+
+    def __str__(self):
+        return self.titulo
+
+    @property
+    def nombre_tipo(self):
+        from .mappo import NOMBRES_TIPO
+        return NOMBRES_TIPO.get(self.tipo, 'Mapa')

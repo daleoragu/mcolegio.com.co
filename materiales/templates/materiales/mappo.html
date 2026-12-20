@@ -1,0 +1,89 @@
+{% extends base %}
+{% load static %}
+{% block page_title %}
+<h3 class="mb-0 fw-bold"><i class="fas fa-diagram-project me-2" style="color:#0f766e"></i>Mappo</h3>
+<p class="text-muted small mb-0">Mapas conceptuales y organizadores gráficos: cuadro sinóptico, red de ideas, matriz DOFA, diagrama de flujo, línea de tiempo y más. Úselos en sus presentaciones y en sus guías.</p>
+{% endblock %}
+{% block content %}
+{% include 'materiales/_estilos.html' %}
+<link rel="stylesheet" href="{% static 'materiales/presentaciones/fuentes.css' %}">
+<link rel="stylesheet" href="{% static 'materiales/mappo/mappo.css' %}">
+<div class="mm">
+<div class="row g-3">
+  <div class="col-lg-5">
+    <form method="post" action="{% url 'materiales:mappo_crear' %}" class="mm-tarjeta" id="mappo-crear">{% csrf_token %}
+      <h6 class="fw-bold mb-2">Nuevo mapa</h6>
+      <label class="form-label small mb-1" for="mappo-titulo">Título</label>
+      <input class="form-control mb-3" name="titulo" id="mappo-titulo" maxlength="120" placeholder="Ej.: Los ecosistemas" required>
+      <input type="hidden" name="tipo" id="mappo-tipo" value="conceptual">
+      <input type="hidden" name="datos" id="mappo-datos" value="">
+      <div class="small fw-semibold mb-1">¿Qué organizador quiere hacer?</div>
+      <div class="mp-plantillas mb-3" id="mappo-plantillas"></div>
+      <button class="btn btn-primary w-100" style="background:#0f766e;border-color:#0f766e"><i class="fas fa-plus me-1"></i>Crear y abrir</button>
+    </form>
+    <div class="mm-tarjeta mt-3 small text-muted">
+      <b class="text-dark"><i class="far fa-lightbulb me-1"></i>Cómo se usa Mappo</b>
+      <ul class="mb-0 ps-3 mt-1">
+        <li><b>Doble clic</b> en el fondo crea una idea; doble clic en una idea o línea, escribe.</li>
+        <li>Arrastre el <b>círculo azul</b> de una idea hasta otra para unirlas con una palabra de enlace.</li>
+        <li><b>Tab</b> crea una idea hija; <b>Ordenar</b> acomoda todo como árbol, sinóptico o mapa mental.</li>
+        <li>Desde una presentación o una guía use el botón <b>Mapa / organizador</b> para insertarlo.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="mm-tarjeta">
+      <h6 class="fw-bold mb-3">Mis mapas</h6>
+      {% if mapas %}
+      <div class="mappo-tarjetas">
+        {% for m in mapas %}
+        <div class="mappo-tarjeta">
+          <a href="{% url 'materiales:mappo_editor' m.pk %}"><canvas data-mapa="{{ m.pk }}"></canvas></a>
+          <div class="cuerpo">
+            <a class="fw-semibold text-decoration-none text-dark d-block" href="{% url 'materiales:mappo_editor' m.pk %}">{{ m.titulo }}</a>
+            <span class="badge rounded-pill text-bg-light">{{ m.nombre_tipo }}</span>
+            <span class="small text-muted ms-1">{{ m.actualizado|date:"d/m/Y" }}</span>
+          </div>
+          <div class="d-flex gap-1 px-2 pb-2">
+            <a class="btn btn-sm btn-outline-primary" href="{% url 'materiales:mappo_editor' m.pk %}"><i class="fas fa-pen me-1"></i>Abrir</a>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#mappo-modal-pres" data-accion="{% url 'materiales:mappo_a_presentacion' m.pk %}" title="Llevar a una presentación"><i class="fas fa-person-chalkboard"></i></button>
+            <form method="post" action="{% url 'materiales:mappo_duplicar' m.pk %}" class="m-0">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary" title="Duplicar"><i class="far fa-copy"></i></button></form>
+            <form method="post" action="{% url 'materiales:mappo_eliminar' m.pk %}" class="m-0 ms-auto" onsubmit="return confirm('¿Eliminar este mapa?')">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" title="Eliminar"><i class="far fa-trash-can"></i></button></form>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="text-center text-muted py-4"><i class="fas fa-diagram-project fa-2x mb-2" style="color:#99f6e4"></i><div>Todavía no tiene mapas. Escoja una plantilla y cree el primero.</div></div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+</div>
+{% include 'materiales/_mappo_a_presentacion.html' %}
+{{ datos_mapas|json_script:"mappo-mapas" }}
+<script src="{% static 'materiales/mappo/nucleo.js' %}"></script>
+<script src="{% static 'materiales/mappo/editor.js' %}"></script>
+<script>
+(function () {
+  'use strict';
+  const M = window.Mappo, caja = document.getElementById('mappo-plantillas'), tipo = document.getElementById('mappo-tipo');
+  const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
+  caja.innerHTML = Object.entries(M.PLANTILLAS).map(([k, p]) => `<button type="button" class="mp-plantilla${k === 'conceptual' ? ' activa' : ''}" data-tipo="${k}">` +
+    `<canvas data-mini="${k}"></canvas><b><i class="fas ${p.icono} me-1"></i>${esc(p.t)}</b><small>${esc(p.d)}</small></button>`).join('');
+  const marcar = () => caja.querySelectorAll('.mp-plantilla').forEach(b => { b.style.borderColor = b.dataset.tipo === tipo.value ? '#0f766e' : ''; b.style.boxShadow = b.dataset.tipo === tipo.value ? '0 0 0 3px rgba(15,118,110,.2)' : ''; });
+  caja.addEventListener('click', ev => { const b = ev.target.closest('[data-tipo]'); if (b) { tipo.value = b.dataset.tipo; marcar(); } });
+  marcar();
+  const pintar = () => {
+    caja.querySelectorAll('canvas[data-mini]').forEach(cv => M.miniatura(cv, M.plantilla(cv.dataset.mini)));
+    const datos = JSON.parse(document.getElementById('mappo-mapas').textContent || '{}');
+    document.querySelectorAll('canvas[data-mapa]').forEach(cv => { if (datos[cv.dataset.mapa]) M.miniatura(cv, datos[cv.dataset.mapa]); });
+  };
+  pintar();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(pintar);
+  document.getElementById('mappo-crear').addEventListener('submit', () => {
+    document.getElementById('mappo-datos').value = JSON.stringify(M.plantilla(tipo.value));
+  });
+})();
+</script>
+{% endblock %}

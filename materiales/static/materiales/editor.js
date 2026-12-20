@@ -11,6 +11,7 @@
     var RECORTES = JSON.parse((document.getElementById('mm-recortes') || {}).textContent || '{}');
     var DIBUJOS = JSON.parse((document.getElementById('mm-dibujos') || {}).textContent || '{}');
     var PERSONAJES = JSON.parse((document.getElementById('mm-personajes') || {}).textContent || '{}');
+    var MAPAS = JSON.parse((document.getElementById('mm-mapas') || {}).textContent || '{}');
     var NUBE = JSON.parse(document.getElementById('mm-nube-config').textContent || '{}');
     datos.bloques = datos.bloques || [];
     datos.opciones = Object.assign({ columnas: 1, letra: 11, modo: 'normal', nombre_estudiante: true, datos: true }, datos.opciones || {});
@@ -696,6 +697,7 @@
             if (tipo === 'hoja') { $('#mm-archivo-hoja').click(); return; }
             if (tipo === 'grafica') { abrirGrafica(null); return; }
             if (tipo === 'dibujo') { abrirDibujo(null); return; }
+            if (tipo === 'mapa') { abrirMapa(null); return; }
             if (tipo === 'personaje') { abrirPersonaje(null); return; }
             if (tipo === 'banco') { abrirBanco(); return; }
             insertar(nuevo(tipo));
@@ -797,9 +799,11 @@
         }
         if (PERSONAJES[b.imagen]) controles.push(el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary py-0',
             html: '<i class="fas fa-user-astronaut me-1"></i>Editar personaje', onclick: function () { activo = b.id; abrirPersonaje(b); } }));
-        if (!GRAFICAS[b.imagen] && !DIBUJOS[b.imagen] && !PERSONAJES[b.imagen]) controles.push(el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary py-0', html: '<i class="fas fa-crop-simple me-1"></i>Recortar',
+        if (MAPAS[b.imagen]) controles.push(el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary py-0',
+            html: '<i class="fas fa-diagram-project me-1"></i>Editar mapa', onclick: function () { activo = b.id; abrirMapa(b); } }));
+        if (!GRAFICAS[b.imagen] && !DIBUJOS[b.imagen] && !PERSONAJES[b.imagen] && !MAPAS[b.imagen]) controles.push(el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary py-0', html: '<i class="fas fa-crop-simple me-1"></i>Recortar',
             onclick: function () { recortarDe(b); } }));
-        if (b.imagen && IMAGENES[b.imagen] && !PERSONAJES[b.imagen]) controles.push(el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary py-0',
+        if (b.imagen && IMAGENES[b.imagen] && !PERSONAJES[b.imagen] && !MAPAS[b.imagen]) controles.push(el('button', { type: 'button', class: 'btn btn-sm btn-outline-primary py-0',
             html: '<i class="fas fa-pen-nib me-1"></i>' + (DIBUJOS[b.imagen] ? 'Editar dibujo' : 'Dibujar encima'),
             onclick: function () { activo = b.id; abrirDibujo(b); } }));
         var hijos = [caja, el('div', { class: 'mm-img-ajustes' }, controles)];
@@ -878,6 +882,28 @@
             if (b) { b.imagen = j.id; if (b.tipo === 'imagen' && !b.ancho) b.ancho = 70; pintar(); cambio(); }
             else { var n = nuevo('imagen'); n.imagen = j.id; n.ancho = 70; n.pie = ''; insertar(n); }
             estado('Dibujo guardado');
+        });
+    }
+    // Mapa u organizador (Mappo): queda como imagen en la guía y se puede volver a editar.
+    function abrirMapa(b) {
+        if (!window.Mappo || !window.Mappo.abrirVentana) { estado('No cargó Mappo.', true); return; }
+        var previo = b && b.imagen && MAPAS[b.imagen] ? MAPAS[b.imagen] : null;
+        window.Mappo.abrirVentana(previo, {
+            titulo: previo ? 'Editar el mapa de la guía' : 'Mapa u organizador para la guía', elegir: !previo,
+            textoListo: previo ? 'Guardar el mapa' : 'Insertar en la guía', urlLista: CFG.mappo.lista,
+            alListo: function (mapa, ed) {
+                if (!mapa.nodos.length) throw new Error('El mapa está vacío.');
+                return ed.png(2).then(function (cv) {
+                    return fetch(CFG.mappo.guardar, { method: 'POST', headers: { 'X-CSRFToken': CFG.csrf, 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ png: cv.toDataURL('image/png'), mapa: mapa, imagen: previo ? b.imagen : null }) });
+                }).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (j) {
+                    if (!j.ok) throw new Error(j.error || 'No se pudo guardar el mapa.');
+                    IMAGENES[j.id] = j.url; MAPAS[j.id] = j.mapa;
+                    if (b) { b.imagen = j.id; pintar(); cambio(); }
+                    else { var n = nuevo('imagen'); n.imagen = j.id; n.ancho = 90; n.pie = ''; insertar(n); }
+                    estado('Mapa guardado');
+                });
+            }
         });
     }
     // «Mi personaje»: el muñeco del docente con su pose y su globo (nuevo, o editar uno que ya está en la guía)
@@ -1712,6 +1738,7 @@
             if (tipo === 'hoja') { $('#mm-archivo-hoja').click(); return; }
             if (tipo === 'grafica') { abrirGrafica(null); return; }
             if (tipo === 'dibujo') { abrirDibujo(null); return; }
+            if (tipo === 'mapa') { abrirMapa(null); return; }
             if (tipo === 'personaje') { abrirPersonaje(null); return; }
             if (tipo === 'banco') { abrirBanco(); return; }
             insertar(nuevo(tipo));

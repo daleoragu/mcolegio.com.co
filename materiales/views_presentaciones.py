@@ -16,12 +16,17 @@ from django.utils.text import slugify
 from django.views.decorators.clickjacking import xframe_options_sameorigin
 from django.views.decorators.http import require_POST
 
+from . import guion as G
+from . import narracion
 from . import presentaciones as P
 from .models import AudioPresentacion, Imagen, Presentacion
 from .views import MB, _nube, vista
 
 MAX_AUDIO = 15 * MB
 MAX_PAGINA = 4 * MB
+MAX_DOCUMENTO = 10 * MB
+XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
 
 
 def _mias(request, a):
@@ -68,6 +73,40 @@ def crear(request, a):
 
 @require_POST
 @vista
+def desde_documento(request, a):
+    """Una presentación nueva desde un Word, un PDF, un texto pegado o la plantilla de guion en Excel: cada título
+    abre una escena, en pantalla quedan las ideas cortas y el texto completo queda como guion para narrar."""
+    estilo = request.POST.get('estilo')
+    estilo = estilo if estilo in P.ESTILOS else 'pizarra'
+    titulo = (request.POST.get('titulo') or '').strip()[:120]
+    archivo, texto = request.FILES.get('archivo'), (request.POST.get('texto') or '').strip()
+    try:
+        if archivo is not None:
+            if archivo.size > MAX_DOCUMENTO:
+                raise G.ErrorGuion('El archivo pasa de 10 MB.')
+            titulo, estilo, contenido = G.desde_archivo(archivo.name, archivo.read(), estilo, titulo)
+        elif texto:
+            titulo, estilo, contenido = G.desde_archivo('texto.txt', texto[:200000].encode('utf-8'), estilo, titulo)
+        else:
+            raise G.ErrorGuion('Suba un archivo o pegue un texto.')
+    except G.ErrorGuion as e:
+        messages.error(request, str(e))
+        return redirect('materiales:presentaciones')
+    p = Presentacion.objects.create(propietario=request.user, colegio=a.colegio, titulo=(titulo or 'Mi presentación')[:120],
+                                    estilo=estilo, contenido=contenido)
+    n = len(contenido['escenas'])
+    messages.success(request, f'Se armaron {n} escena{"s" if n != 1 else ""} con su guion. Revise los textos y use «Narrar» '
+                              'para que la presentación se lea sola.')
+    return redirect('materiales:presentacion_editor', pk=p.pk)
+
+
+@vista
+def plantilla_guion(request, a):
+    return _descarga(G.plantilla_excel(), XLSX, 'plantilla-guion-presentacion.xlsx')
+
+
+@require_POST
+@vista
 def duplicar(request, a, pk):
     p = _mia(request, a, pk)
     copia = Presentacion.objects.create(propietario=request.user, colegio=a.colegio, titulo=f'{p.titulo} (copia)'[:120],
@@ -98,7 +137,7 @@ def editor(request, a, pk):
     return render(request, 'materiales/presentacion_editor.html', {
         'base': a.base, 'acceso': a, 'p': p, 'motor': _contexto_motor(p, base), 'nube': _nube(a),
         'estilos': Presentacion.ESTILOS, 'fuentes': P.FUENTES, 'papeles': P.PAPELES, 'manos': P.MANOS,
-        'imagenes': imagenes, 'aulas': a.aulas(),
+        'imagenes': imagenes, 'aulas': a.aulas(), 'voz_premium': narracion.estado(request.user),
         'enlace': request.build_absolute_uri(reverse('materiales:presentacion_publica', args=[p.token])) if p.token else '',
     })
 
@@ -186,6 +225,28 @@ def audio_subir(request, a):
     x.archivo.save(f'audio{ext}', ContentFile(archivo.read()), save=False)
     x.save()
     return JsonResponse({'ok': True, 'id': x.pk, 'duracion': duracion, 'nube': _nube(a)})
+
+
+@require_POST
+@vista
+def narrar(request, a):
+    """Narración premium: el guion de una escena leído por ElevenLabs. Queda como audio del docente (cuenta en su
+    nube) y se usa como voz de la escena, igual que una grabación."""
+    try:
+        datos = json.loads(request.body or b'{}')
+    except ValueError:
+        datos = {}
+    texto, voz = str(datos.get('texto') or '')[:narracion.MAX_TEXTO], str(datos.get('voz') or '')
+    if a.usado() + 2 * MB > a.cuota():
+        return JsonResponse({'ok': False, 'error': f'Su nube está llena ({round(a.cuota() / MB)} MB).'}, status=400)
+    try:
+        mp3, duracion, quedan = narracion.narrar(request.user, texto, voz)
+    except narracion.ErrorVoz as e:
+        return JsonResponse({'ok': False, 'error': str(e)}, status=400)
+    x = AudioPresentacion(propietario=request.user, tipo_mime='audio/mpeg', peso=len(mp3), duracion=duracion)
+    x.archivo.save('voz.mp3', ContentFile(mp3), save=False)
+    x.save()
+    return JsonResponse({'ok': True, 'id': x.pk, 'duracion': duracion, 'quedan': quedan, 'nube': _nube(a)})
 
 
 # ---------------------------------------------------------------------------
@@ -292,6 +353,40 @@ def _descarga(datos, tipo, nombre):
 
 def _nombre(p, ext):
     return f'{slugify(p.titulo)[:60] or "presentacion"}.{ext}'
+
+
+@vista
+def word(request, a, pk):
+    """El guion en Word: qué se ve y qué se lee en cada escena."""
+    p = _mia(request, a, pk)
+    return _descarga(G.a_word(p, _datos_audio(p)), DOCX, _nombre(p, 'docx'))
+
+
+@vista
+def excel(request, a, pk):
+    """El guion en Excel, para editarlo y volverlo a subir."""
+    p = _mia(request, a, pk)
+    return _descarga(G.a_excel(p), XLSX, _nombre(p, 'xlsx').replace('.xlsx', '-guion.xlsx'))
+
+
+@require_POST
+@vista
+def guion_subir(request, a, pk):
+    """El Excel del guion, de vuelta: actualiza el guion, quién lee, los segundos, la transición y los textos de las
+    escenas con ID; las filas nuevas se agregan al final."""
+    p = _mia(request, a, pk)
+    archivo = request.FILES.get('archivo')
+    if archivo is None or archivo.size > MAX_DOCUMENTO:
+        return JsonResponse({'ok': False, 'error': 'Suba el Excel del guion (máximo 10 MB).'}, status=400)
+    try:
+        _titulo, _estilo, filas = G.leer_excel(archivo.read())
+        contenido, cambiadas, nuevas = G.actualizar(p.contenido, filas, p.estilo)
+    except G.ErrorGuion as e:
+        return JsonResponse({'ok': False, 'error': str(e)}, status=400)
+    p.contenido = contenido
+    p.version += 1
+    p.save()
+    return JsonResponse({'ok': True, 'cambiadas': cambiadas, 'nuevas': nuevas, 'version': p.version})
 
 
 @require_POST

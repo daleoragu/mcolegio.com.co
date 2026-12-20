@@ -8,7 +8,8 @@ Contenido (JSON) de una presentación::
      "mano": herramienta de MANOS ("marcador", "lapicero", "tiza"… o "ninguna"), "piel": tono de PIELES,
      "musica": {"audio": <id> | null, "volumen": 0.3},
      "escenas": [{"id", "titulo", "x", "y", "escala", "giro", "fondo", "transicion", "espera", "voz", "notas",
-                  "elementos": [{"id", "tipo": "texto" | "imagen" | "icono" | "forma", "x", "y", "w", "h", "giro",
+                  "elementos": [{"id", "tipo": "texto" | "imagen" | "icono" | "forma" | "personaje" | "organizador",
+                                 "x", "y", "w", "h", "giro",
                                  ... (lo de cada tipo) ...,
                                  "entrada": {"efecto", "dur", "retraso", "junto"}}]}]}
 
@@ -83,7 +84,7 @@ MANOS_IMAGEN = (
 )
 FUENTES = ('Nunito', 'Caveat', 'Patrick Hand', 'Fredoka', 'Bebas Neue', 'Merriweather', 'Kalam', 'Indie Flower',
            'Gloria Hallelujah', 'Shadows Into Light', 'Amatic SC', 'Permanent Marker', 'Dancing Script', 'Schoolbell')
-TIPOS = ('texto', 'imagen', 'icono', 'forma', 'personaje')
+TIPOS = ('texto', 'imagen', 'icono', 'forma', 'personaje', 'organizador')     # organizador: un mapa de Mappo (mappo.py)
 # Personajes que hablan (dibujos en static/materiales/presentaciones/personajes/) y sus bocas.
 PERSONAJES = ('docente-mujer', 'docente-hombre', 'rectora', 'nina-preescolar', 'nino-preescolar', 'nina-primaria',
               'nino-primaria', 'adolescente-mujer', 'adolescente-hombre', 'abuela', 'abuelo', 'campesino', 'medica',
@@ -98,13 +99,17 @@ GESTOS = ('reposo', 'sonrisa')
 LABIOS = ('', 'claro', 'medio', 'oscuro')
 MAX_HABLA = 600
 FORMAS = ('rect', 'redondeado', 'elipse', 'flecha', 'linea', 'estrella', 'triangulo', 'globo')
-EFECTOS = ('dibujar', 'trazo', 'contorno', 'mano', 'revelar', 'maquina', 'aparecer', 'deslizar', 'crecer', 'girar', 'ninguno')
+EFECTOS = ('dibujar', 'trazo', 'contorno', 'mano', 'revelar', 'maquina', 'partes', 'aparecer', 'deslizar', 'crecer', 'girar',
+           'ninguno')         # partes: un organizador aparece idea por idea (sin mano)
 DESDE = ('abajo', 'izquierda', 'derecha', 'arriba')
 PINTADOS = ('liso', 'rayado', 'crayon', 'acuarela')
 TRANSICIONES = ('fundido', 'deslizar', 'zoom', 'empujar', 'borrar', 'corte')
 MOVIMIENTOS = ('natural', 'constante')          # cómo se mueve la mano al dibujar
 MODOS_PIZARRA = ('infinita', 'paginas')         # la pizarra: un tablero grande o página por página
 ALINEAR = ('left', 'center', 'right')
+# Narración: quién lee el guion de cada escena (la voz concreta la elige el docente para cada papel).
+VOCES_ROL = ('auto', 'narradora', 'narrador', 'profesora', 'profesor')     # auto: según el personaje de la escena
+MAX_NARRACION = 3000
 
 _COLOR = re.compile(r'^#[0-9a-fA-F]{6}$')
 _ID = re.compile(r'^[A-Za-z0-9_-]{1,24}$')
@@ -198,6 +203,11 @@ def _limpiar_elemento(e, k):
             return None
         el.update({'icono': icono, 'color': _color(e.get('color')), 'grosor': _num(e.get('grosor'), 0.5, 20, 3),
                    'relleno': _color(e.get('relleno')), 'pintado': _opcion(e.get('pintado'), PINTADOS, 'liso')})
+    elif tipo == 'organizador':
+        from . import mappo
+        el['mapa'] = mappo.limpiar(e.get('mapa'), FUENTES)
+        if not el['mapa']['nodos']:
+            return None
     elif tipo == 'personaje':
         if e.get('personaje') not in PERSONAJES:
             return None
@@ -241,7 +251,11 @@ def _limpiar_escena(s, k):
         'escala': _num(s.get('escala'), 0.02, 50, 1), 'giro': _num(s.get('giro'), -360, 360, 0),
         'fondo': _color(s.get('fondo')), 'transicion': _opcion(s.get('transicion'), TRANSICIONES, 'fundido'),
         'espera': _num(s.get('espera'), 0, 120, 2), 'voz': _entero(s.get('voz')),
-        'notas': _texto(s.get('notas'), 3000), 'elementos': elementos,
+        'notas': _texto(s.get('notas'), 3000),
+        # Guion: lo que se lee en voz alta en esta escena, y quién lo lee.
+        'narracion': _texto(s.get('narracion'), MAX_NARRACION),
+        'voz_rol': _opcion(s.get('voz_rol'), VOCES_ROL, 'auto'),
+        'elementos': elementos,
     }
 
 
@@ -276,6 +290,8 @@ def limpiar(datos, estilo=None):
         'pizarra_modo': _opcion(datos.get('pizarra_modo'), MODOS_PIZARRA, 'infinita'),
         # TrazoVivo en tablero infinito: plano secuencia (la cámara no se detiene) y panorámica final con todo lo escrito.
         'secuencia': datos.get('secuencia') is not False, 'panoramica': datos.get('panoramica') is not False,
+        # Con voz, la mano escribe al ritmo de la narración (la animación se estira para acompañarla).
+        'ajustar_voz': datos.get('ajustar_voz') is not False,
         'musica': {'audio': _entero(musica.get('audio')), 'volumen': _num(musica.get('volumen'), 0, 1, 0.3)},
         'escenas': escenas,
     }
@@ -534,7 +550,7 @@ def a_pptx(presentacion, leer_imagen, pngs=None):
                 datos = leer_imagen(el['imagen'])
                 if datos:
                     forma = slide.shapes.add_picture(io.BytesIO(datos), x, y, w, h)
-            elif el['tipo'] == 'icono':
+            elif el['tipo'] in ('icono', 'organizador'):
                 datos = pngs.get(f"{esc['id']}/{el['id']}")
                 if datos:
                     forma = slide.shapes.add_picture(io.BytesIO(datos), x, y, w, h)
@@ -576,8 +592,9 @@ def a_pptx(presentacion, leer_imagen, pngs=None):
                         xfrm.set('flipH', '1')
                     if el.get('espejo_v'):
                         xfrm.set('flipV', '1')
-        if esc['notas']:
-            slide.notes_slide.notes_text_frame.text = esc['notas']
+        notas = '\n\n'.join(x for x in (esc.get('narracion') and 'Guion: ' + esc['narracion'], esc['notas']) if x)
+        if notas:
+            slide.notes_slide.notes_text_frame.text = notas
     salida = io.BytesIO()
     ppt.save(salida)
     return salida.getvalue()

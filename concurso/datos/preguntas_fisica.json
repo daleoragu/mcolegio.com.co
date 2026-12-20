@@ -1,0 +1,1394 @@
+[
+ {
+  "clave": "fis-rf-01",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "La física en el currículo y sus referentes",
+  "contexto": "",
+  "enunciado": "En la Ley 115 de 1994, ¿en qué área obligatoria y fundamental está incluida la física?",
+  "opciones": [
+   "En «Matemáticas».",
+   "En «Tecnología e informática».",
+   "En «Ciencias naturales y educación ambiental».",
+   "La física es un área independiente desde 6.°."
+  ],
+  "correcta": 2,
+  "explicacion": "El artículo 23 de la Ley 115 no tiene un área llamada física: la física hace parte de «Ciencias naturales y educación ambiental».\n\nFuente: Ley 115 de 1994, art. 23",
+  "dificultad": 2,
+  "por_que": [
+   "La física usa las matemáticas, pero no es esa área.",
+   "No es el área de la física.",
+   "Es el área de la ley.",
+   "La ley no la separa."
+  ],
+  "pistas": [
+   "Piense en el área de las ciencias.",
+   "Lea el artículo 23."
+  ]
+ },
+ {
+  "clave": "fis-rf-02",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "La física en el currículo y sus referentes",
+  "contexto": "",
+  "enunciado": "Según los Estándares, ¿en qué grupo de grados el entorno físico se divide en procesos químicos y procesos físicos?",
+  "opciones": [
+   "De 10.° a 11.°.",
+   "De 6.° a 7.°.",
+   "Desde 1.°.",
+   "De 8.° a 9.°."
+  ],
+  "correcta": 0,
+  "explicacion": "En 10.° y 11.° el entorno físico se subdivide en procesos químicos y procesos físicos, porque el saber disciplinar es una meta y no un punto de partida.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 115 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Es el grupo de la media.",
+   "Ahí se trabaja integrado.",
+   "Desde 1.° se integran física, química y biología.",
+   "Ahí se trabaja integrado."
+  ],
+  "pistas": [
+   "Es en la media.",
+   "El saber disciplinar es una meta."
+  ]
+ },
+ {
+  "clave": "fis-rf-03",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "La física en el currículo y sus referentes",
+  "contexto": "",
+  "enunciado": "¿En qué grado los DBA de ciencias naturales proponen las leyes de Newton y la conservación de la energía mecánica?",
+  "opciones": [
+   "5.°.",
+   "11.°.",
+   "10.°.",
+   "8.°."
+  ],
+  "correcta": 2,
+  "explicacion": "Los DBA de 10.° incluyen comprender el equilibrio y los cambios de velocidad según las fuerzas (leyes de Newton) y la conservación de la energía mecánica. En 8.° está la termodinámica y en 11.° las ondas, la electricidad y el magnetismo.\n\nFuente: Derechos Básicos de Aprendizaje de Ciencias Naturales (MEN, 2016), pág. 34 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "No está en ese grado.",
+   "En 11.° están ondas y electricidad.",
+   "Es el grado del DBA.",
+   "En 8.° está la termodinámica."
+  ],
+  "pistas": [
+   "Es en la media.",
+   "No es el último grado."
+  ]
+ },
+ {
+  "clave": "fis-rf-04",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "La física en el currículo y sus referentes",
+  "contexto": "",
+  "enunciado": "Un colegio quiere que sus estudiantes de media con vocación científica tengan más horas de física y química. ¿Qué permite la Ley 115?",
+  "opciones": [
+   "Solo los colegios técnicos pueden hacerlo.",
+   "Organizar la programación para que los estudiantes intensifiquen, entre otros, en ciencias naturales, según su vocación e intereses.",
+   "Eliminar las demás áreas en 10.° y 11.°.",
+   "Nada: todas las áreas deben tener la misma intensidad."
+  ],
+  "correcta": 1,
+  "explicacion": "El parágrafo del artículo 31 dice que, aunque todas las áreas de la media académica son obligatorias y fundamentales, las instituciones pueden organizar la programación para que los estudiantes intensifiquen, entre otros, en ciencias naturales.\n\nFuente: Ley 115 de 1994, art. 31, parágrafo",
+  "dificultad": 3,
+  "por_que": [
+   "Es para la media académica.",
+   "Es lo que dice el parágrafo del artículo 31.",
+   "Todas las áreas siguen siendo obligatorias.",
+   "La ley permite intensificar."
+  ],
+  "pistas": [
+   "Lea el parágrafo del artículo 31.",
+   "Vocación e intereses."
+  ]
+ },
+ {
+  "clave": "fis-rf-05",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "La física en el currículo y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Por qué los Estándares trabajan física, química y biología de manera integrada hasta 9.° y las diferencian en 10.° y 11.°?",
+  "opciones": [
+   "Porque el saber disciplinar es una meta y no un punto de partida: primero se comprenden los fenómenos de forma integral.",
+   "Porque no hay docentes de física en la básica.",
+   "Porque la física no se puede enseñar a niños.",
+   "Porque la prueba Saber solo evalúa física en 11.°."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Estándares dicen: «Conscientes de que el saber disciplinar es una meta y no un punto de partida», y por eso solo en 10.° y 11.° separan procesos biológicos, químicos y físicos.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), págs. 115 y 118 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "Es la razón que dan los Estándares.",
+   "No es la razón del documento.",
+   "Desde 1.° hay acciones de física.",
+   "No es la razón del documento."
+  ],
+  "pistas": [
+   "Meta, no punto de partida.",
+   "Lo integral va primero."
+  ]
+ },
+ {
+  "clave": "fis-rf-06",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "La física en el currículo y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos es un estándar de procesos físicos de 10.° y 11.°?",
+  "opciones": [
+   "Explico las fuerzas entre objetos como interacciones debidas a la carga eléctrica y a la masa.",
+   "Relaciono grupos funcionales con las propiedades de las sustancias.",
+   "Describo características de seres vivos y objetos inertes.",
+   "Explico la diversidad biológica como consecuencia de cambios ambientales y genéticos."
+  ],
+  "correcta": 0,
+  "explicacion": "Es uno de los estándares de procesos físicos de 10.° y 11.°. Los grupos funcionales son de química, la diversidad biológica de biología y la descripción de seres vivos es de 1.° a 3.°.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 141 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Es un estándar de procesos físicos.",
+   "Es de procesos químicos.",
+   "Es de 1.° a 3.°.",
+   "Es de procesos biológicos."
+  ],
+  "pistas": [
+   "Busque fuerzas y cargas.",
+   "Es de física."
+  ]
+ },
+ {
+  "clave": "fis-ci-01",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Cinemática: describir el movimiento",
+  "contexto": "",
+  "enunciado": "Una atleta da una vuelta completa a una pista de 400 m y termina donde empezó. ¿Cuál es su distancia recorrida y su desplazamiento?",
+  "opciones": [
+   "200 m y 0 m.",
+   "0 m y 400 m.",
+   "400 m y 400 m.",
+   "400 m y 0 m."
+  ],
+  "correcta": 3,
+  "explicacion": "La distancia es todo el camino recorrido (400 m). El desplazamiento es el cambio de posición: termina donde empezó, así que es 0.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 2,
+  "por_que": [
+   "La distancia es la vuelta completa.",
+   "Está al revés.",
+   "El desplazamiento no es 400 m.",
+   "Distancia y desplazamiento son distintos."
+  ],
+  "pistas": [
+   "Termina donde empezó.",
+   "El desplazamiento mira el cambio de posición."
+  ]
+ },
+ {
+  "clave": "fis-ci-02",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Cinemática: describir el movimiento",
+  "contexto": "",
+  "enunciado": "Una moto parte del reposo y acelera a 3 m/s² durante 4 s. ¿Qué distancia recorre?",
+  "opciones": [
+   "48 m.",
+   "7 m.",
+   "12 m.",
+   "24 m."
+  ],
+  "correcta": 3,
+  "explicacion": "x = ½ · a · t² = ½ · 3 · 4² = 24 m. (Su velocidad final es v = 3 · 4 = 12 m/s.)\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 3,
+  "por_que": [
+   "Olvidó el ½.",
+   "Sumó 3 + 4.",
+   "Esa es la velocidad final en m/s.",
+   "Es el resultado de x = ½ · a · t²."
+  ],
+  "pistas": [
+   "Parte del reposo.",
+   "Use x = ½ · a · t²."
+  ]
+ },
+ {
+  "clave": "fis-ci-03",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Cinemática: describir el movimiento",
+  "contexto": "",
+  "enunciado": "En una gráfica de velocidad contra tiempo, ¿qué representa el área bajo la curva?",
+  "opciones": [
+   "La masa.",
+   "El desplazamiento.",
+   "La aceleración.",
+   "La fuerza."
+  ],
+  "correcta": 1,
+  "explicacion": "En la gráfica v–t, la pendiente es la aceleración y el área bajo la curva es el desplazamiento.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 3,
+  "por_que": [
+   "La gráfica no muestra masas.",
+   "Es el área bajo la curva.",
+   "La aceleración es la pendiente.",
+   "La gráfica no muestra fuerzas."
+  ],
+  "pistas": [
+   "Velocidad por tiempo da…",
+   "La pendiente es otra cosa."
+  ]
+ },
+ {
+  "clave": "fis-ci-04",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Cinemática: describir el movimiento",
+  "contexto": "",
+  "enunciado": "Se deja caer una piedra desde el reposo y tarda 2 s en llegar al suelo. Si g = 10 m/s² y no hay resistencia del aire, ¿desde qué altura cayó?",
+  "opciones": [
+   "5 m.",
+   "20 m.",
+   "10 m.",
+   "40 m."
+  ],
+  "correcta": 1,
+  "explicacion": "h = ½ · g · t² = ½ · 10 · 2² = 20 m. Llega con v = g · t = 20 m/s.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 3,
+  "por_que": [
+   "Sería con t = 1 s.",
+   "Es el resultado de h = ½ · g · t².",
+   "Sería con t = √2 s.",
+   "Olvidó el ½."
+  ],
+  "pistas": [
+   "Es caída libre.",
+   "Use h = ½ · g · t²."
+  ]
+ },
+ {
+  "clave": "fis-ci-05",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Cinemática: describir el movimiento",
+  "contexto": "",
+  "enunciado": "Un balón se lanza verticalmente hacia arriba. En el punto más alto, ¿qué se puede afirmar?",
+  "opciones": [
+   "La velocidad es cero y la aceleración sigue siendo g, hacia abajo.",
+   "La velocidad y la aceleración son cero.",
+   "La aceleración cambia de sentido y apunta hacia arriba.",
+   "La velocidad es máxima y la aceleración es cero."
+  ],
+  "correcta": 0,
+  "explicacion": "En el punto más alto el balón se detiene un instante (v = 0), pero la gravedad sigue actuando: la aceleración es g, hacia abajo, durante todo el vuelo. Es una idea previa frecuente pensar que la aceleración también es cero.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 4,
+  "por_que": [
+   "Es lo correcto.",
+   "Es la idea previa más común.",
+   "La gravedad siempre apunta hacia abajo.",
+   "En el punto más alto la velocidad es cero."
+  ],
+  "pistas": [
+   "La gravedad no se apaga.",
+   "Velocidad cero no implica aceleración cero."
+  ]
+ },
+ {
+  "clave": "fis-ci-06",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Cinemática: describir el movimiento",
+  "contexto": "",
+  "enunciado": "Desde la misma mesa, al mismo tiempo, una canica sale rodando horizontalmente por el borde y otra se deja caer. Sin resistencia del aire, ¿cuál llega primero al suelo?",
+  "opciones": [
+   "Depende de la masa de cada canica.",
+   "La que se deja caer.",
+   "Llegan al mismo tiempo.",
+   "La que sale rodando, porque va más rápido."
+  ],
+  "correcta": 2,
+  "explicacion": "El movimiento vertical es independiente del horizontal: las dos parten con velocidad vertical cero y caen con la misma aceleración g, así que llegan juntas. La que sale rodando solo cae más lejos.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 4,
+  "por_que": [
+   "La masa no cambia la caída sin aire.",
+   "El movimiento horizontal no cambia el tiempo de caída.",
+   "Los movimientos en x y en y son independientes.",
+   "Va más rápido en horizontal, pero cae igual."
+  ],
+  "pistas": [
+   "Separe el movimiento en x y en y.",
+   "En y, las dos hacen lo mismo."
+  ]
+ },
+ {
+  "clave": "fis-dn-01",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Dinámica: fuerzas y leyes de Newton",
+  "contexto": "",
+  "enunciado": "Cuando un bus frena de golpe, los pasajeros «se van hacia adelante». ¿Qué ley explica este fenómeno?",
+  "opciones": [
+   "La ley de acción y reacción.",
+   "La ley de la inercia (primera ley de Newton).",
+   "La ley de gravitación universal.",
+   "La ley de Hooke."
+  ],
+  "correcta": 1,
+  "explicacion": "Por inercia, el cuerpo del pasajero tiende a seguir moviéndose con la velocidad que llevaba, aunque el bus se detenga.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 2,
+  "por_que": [
+   "No explica este caso.",
+   "Es la ley que lo explica.",
+   "No tiene que ver con la atracción entre masas.",
+   "Es la ley de los resortes."
+  ],
+  "pistas": [
+   "El cuerpo «quiere» seguir moviéndose.",
+   "Primera ley."
+  ]
+ },
+ {
+  "clave": "fis-dn-02",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Dinámica: fuerzas y leyes de Newton",
+  "contexto": "",
+  "enunciado": "Una caja de 10 kg se empuja con una fuerza de 50 N sobre un piso que ejerce una fricción de 20 N. ¿Cuál es su aceleración?",
+  "opciones": [
+   "3 m/s².",
+   "2 m/s².",
+   "7 m/s².",
+   "5 m/s²."
+  ],
+  "correcta": 0,
+  "explicacion": "Fuerza neta = 50 − 20 = 30 N. a = F / m = 30 / 10 = 3 m/s².\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 3,
+  "por_que": [
+   "Es el resultado con la fuerza neta.",
+   "Usó solo la fricción.",
+   "Sumó la fricción.",
+   "Olvidó restar la fricción."
+  ],
+  "pistas": [
+   "Primero calcule la fuerza neta.",
+   "a = F neta / m."
+  ]
+ },
+ {
+  "clave": "fis-dn-03",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Dinámica: fuerzas y leyes de Newton",
+  "contexto": "",
+  "enunciado": "Un libro descansa sobre una mesa. Según la tercera ley de Newton, ¿cuál es la reacción al peso del libro (la fuerza con que la Tierra lo atrae)?",
+  "opciones": [
+   "La fricción entre el libro y la mesa.",
+   "No tiene reacción porque el libro está quieto.",
+   "La fuerza con que el libro atrae a la Tierra.",
+   "La fuerza normal que la mesa ejerce sobre el libro."
+  ],
+  "correcta": 2,
+  "explicacion": "Acción y reacción actúan sobre cuerpos distintos: la Tierra atrae al libro y el libro atrae a la Tierra. La normal también actúa sobre el libro, por eso no es la reacción del peso (aunque aquí tengan igual valor).\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 3,
+  "por_que": [
+   "La fricción no es la reacción del peso.",
+   "Toda fuerza tiene reacción.",
+   "Es el par acción-reacción.",
+   "Peso y normal actúan sobre el mismo cuerpo."
+  ],
+  "pistas": [
+   "Acción y reacción actúan sobre cuerpos distintos.",
+   "Si la Tierra atrae al libro…"
+  ]
+ },
+ {
+  "clave": "fis-dn-04",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Dinámica: fuerzas y leyes de Newton",
+  "contexto": "",
+  "enunciado": "Si la distancia entre dos planetas se duplica, ¿qué pasa con la fuerza gravitacional entre ellos?",
+  "opciones": [
+   "Se duplica.",
+   "No cambia.",
+   "Se reduce a la mitad.",
+   "Se reduce a la cuarta parte."
+  ],
+  "correcta": 3,
+  "explicacion": "F = G · m₁ · m₂ / d². Si d se duplica, d² se multiplica por 4 y la fuerza queda dividida entre 4.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 3,
+  "por_que": [
+   "La fuerza disminuye con la distancia.",
+   "Sí depende de la distancia.",
+   "La distancia está al cuadrado.",
+   "Es la relación con el cuadrado de la distancia."
+  ],
+  "pistas": [
+   "La distancia está al cuadrado.",
+   "2² = 4."
+  ]
+ },
+ {
+  "clave": "fis-dn-05",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Dinámica: fuerzas y leyes de Newton",
+  "contexto": "",
+  "enunciado": "Un balón rueda por la cancha y se detiene. Un estudiante dice: «se le acabó la fuerza que le dio la patada». ¿Qué explicación es correcta según Newton?",
+  "opciones": [
+   "El balón se detiene porque su masa disminuye.",
+   "La del estudiante: los objetos llevan la fuerza que reciben hasta gastarla.",
+   "El balón se detiene porque la gravedad lo frena horizontalmente.",
+   "El balón se detiene porque la fricción con el piso y el aire actúan en contra de su movimiento; sin ellas seguiría moviéndose."
+  ],
+  "correcta": 3,
+  "explicacion": "La fuerza no se guarda dentro del objeto: actúa durante la patada. Después, la fricción cambia su velocidad hasta detenerlo. Es la idea previa aristotélica de que el movimiento necesita una fuerza constante.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 4,
+  "por_que": [
+   "La masa no cambia.",
+   "Es una idea previa aristotélica.",
+   "La gravedad actúa hacia abajo, no en contra del avance.",
+   "Es la explicación según Newton."
+  ],
+  "pistas": [
+   "La fuerza no se guarda.",
+   "Busque qué fuerza actúa en contra."
+  ]
+ },
+ {
+  "clave": "fis-dn-06",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Dinámica: fuerzas y leyes de Newton",
+  "contexto": "",
+  "enunciado": "Un carro avanza en línea recta a 60 km/h constantes. ¿Qué se puede afirmar sobre la fuerza neta que actúa sobre él?",
+  "opciones": [
+   "Es grande y apunta hacia adelante, porque se está moviendo.",
+   "Es cero: la fuerza del motor se equilibra con la fricción y la resistencia del aire.",
+   "No se puede saber sin conocer su masa.",
+   "Es igual a su peso."
+  ],
+  "correcta": 1,
+  "explicacion": "Velocidad constante en línea recta significa aceleración cero, y por la segunda ley, fuerza neta cero (primera ley de Newton).\n\nFuente: Derechos Básicos de Aprendizaje de Ciencias Naturales (MEN, 2016), pág. 34 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "Moverse no requiere fuerza neta.",
+   "Es la primera ley.",
+   "Con aceleración cero, la fuerza neta es cero.",
+   "El peso es vertical y se equilibra con la normal."
+  ],
+  "pistas": [
+   "Velocidad constante → aceleración cero.",
+   "Primera ley de Newton."
+  ]
+ },
+ {
+  "clave": "fis-en-01",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Trabajo, energía y su conservación",
+  "contexto": "",
+  "enunciado": "¿Cuál es la energía cinética de un objeto de 2 kg que se mueve a 3 m/s?",
+  "opciones": [
+   "18 J.",
+   "3 J.",
+   "9 J.",
+   "6 J."
+  ],
+  "correcta": 2,
+  "explicacion": "Ec = ½ · m · v² = ½ · 2 · 3² = 9 J.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 2,
+  "por_que": [
+   "Olvidó el ½.",
+   "No es el cálculo.",
+   "Es el resultado de ½ · m · v².",
+   "Multiplicó m · v."
+  ],
+  "pistas": [
+   "La velocidad va al cuadrado.",
+   "No olvide el ½."
+  ]
+ },
+ {
+  "clave": "fis-en-02",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Trabajo, energía y su conservación",
+  "contexto": "",
+  "enunciado": "Una pelota cae desde 5 m de altura. Sin fricción y con g = 10 m/s², ¿con qué velocidad llega al suelo?",
+  "opciones": [
+   "Depende de la masa de la pelota.",
+   "50 m/s.",
+   "5 m/s.",
+   "10 m/s."
+  ],
+  "correcta": 3,
+  "explicacion": "La energía potencial se convierte en cinética: m · g · h = ½ · m · v² → v² = 2 · 10 · 5 = 100 → v = 10 m/s. La masa se cancela.\n\nFuente: Derechos Básicos de Aprendizaje de Ciencias Naturales (MEN, 2016), pág. 34 del PDF (conservación de la energía mecánica)",
+  "dificultad": 3,
+  "por_que": [
+   "La masa se cancela.",
+   "Le faltó sacar la raíz.",
+   "No es el resultado.",
+   "Es el resultado por conservación de la energía."
+  ],
+  "pistas": [
+   "Ep arriba = Ec abajo.",
+   "La masa se cancela."
+  ]
+ },
+ {
+  "clave": "fis-en-03",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Trabajo, energía y su conservación",
+  "contexto": "",
+  "enunciado": "Un carro avanza por una vía plana. ¿Cuánto trabajo hace la fuerza normal del piso sobre el carro?",
+  "opciones": [
+   "Depende de la velocidad.",
+   "Mucho, porque sostiene todo el peso.",
+   "El mismo que el motor.",
+   "Ninguno, porque es perpendicular al desplazamiento."
+  ],
+  "correcta": 3,
+  "explicacion": "W = F · d · cos θ. La normal forma 90° con el desplazamiento y cos 90° = 0: no hace trabajo.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 3,
+  "por_que": [
+   "La velocidad no cambia el ángulo.",
+   "Sostener no es hacer trabajo en física.",
+   "El motor sí hace trabajo; la normal no.",
+   "Es perpendicular al movimiento."
+  ],
+  "pistas": [
+   "Mire el ángulo entre fuerza y desplazamiento.",
+   "cos 90° = 0."
+  ]
+ },
+ {
+  "clave": "fis-en-04",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Trabajo, energía y su conservación",
+  "contexto": "",
+  "enunciado": "Un motor hace 6000 J de trabajo en 20 s. ¿Cuál es su potencia?",
+  "opciones": [
+   "300 W.",
+   "6020 W.",
+   "30 W.",
+   "120 000 W."
+  ],
+  "correcta": 0,
+  "explicacion": "P = W / t = 6000 / 20 = 300 W.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 3,
+  "por_que": [
+   "Es el resultado de W / t.",
+   "Sumó.",
+   "Error en la división.",
+   "Multiplicó en lugar de dividir."
+  ],
+  "pistas": [
+   "Potencia es trabajo por tiempo.",
+   "Divida."
+  ]
+ },
+ {
+  "clave": "fis-en-05",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Trabajo, energía y su conservación",
+  "contexto": "",
+  "enunciado": "¿Por qué un airbag reduce las lesiones en un choque?",
+  "opciones": [
+   "Porque elimina el cambio de cantidad de movimiento.",
+   "Porque aumenta el tiempo en que se detiene la persona; con el mismo cambio de cantidad de movimiento, la fuerza promedio es menor.",
+   "Porque hace que la energía desaparezca.",
+   "Porque aumenta la masa de la persona."
+  ],
+  "correcta": 1,
+  "explicacion": "Impulso: F · Δt = Δp. El cambio de cantidad de movimiento es el mismo (la persona pasa de moverse a detenerse); si Δt aumenta, la fuerza promedio disminuye.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 141 del PDF (conservación del momento lineal e impulso)",
+  "dificultad": 4,
+  "por_que": [
+   "El cambio de cantidad de movimiento es el mismo.",
+   "Es la explicación por el impulso.",
+   "La energía se transforma, no desaparece.",
+   "La masa no cambia."
+  ],
+  "pistas": [
+   "F · Δt = Δp.",
+   "Más tiempo, menos fuerza."
+  ]
+ },
+ {
+  "clave": "fis-en-06",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Trabajo, energía y su conservación",
+  "contexto": "",
+  "enunciado": "Un carrito de 1 kg a 4 m/s choca con otro de 1 kg en reposo y quedan pegados. ¿Con qué velocidad se mueven juntos?",
+  "opciones": [
+   "1 m/s.",
+   "0 m/s.",
+   "4 m/s.",
+   "2 m/s."
+  ],
+  "correcta": 3,
+  "explicacion": "Se conserva la cantidad de movimiento: 1 · 4 = (1 + 1) · v → v = 2 m/s. La energía cinética baja de 8 J a 4 J: es un choque inelástico.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 4,
+  "por_que": [
+   "No es el resultado.",
+   "Sí siguen moviéndose.",
+   "La masa que se mueve se duplicó.",
+   "Es lo que da la conservación de la cantidad de movimiento."
+  ],
+  "pistas": [
+   "Conserve p = m · v.",
+   "Después se mueven 2 kg."
+  ]
+ },
+ {
+  "clave": "fis-ft-01",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Fluidos y termodinámica",
+  "contexto": "",
+  "enunciado": "¿Qué principio explica el funcionamiento del gato hidráulico con el que se levanta un carro?",
+  "opciones": [
+   "La ley de Hooke.",
+   "El de Pascal.",
+   "El de Arquímedes.",
+   "El de Bernoulli."
+  ],
+  "correcta": 1,
+  "explicacion": "Por el principio de Pascal, la presión aplicada a un líquido encerrado se transmite igual a todos sus puntos: una fuerza pequeña en un émbolo pequeño produce una fuerza grande en uno grande.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 2,
+  "por_que": [
+   "Es de resortes.",
+   "Es la transmisión de la presión.",
+   "Es el del empuje.",
+   "Es de fluidos en movimiento."
+  ],
+  "pistas": [
+   "La presión se transmite.",
+   "F₁/A₁ = F₂/A₂."
+  ]
+ },
+ {
+  "clave": "fis-ft-02",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Fluidos y termodinámica",
+  "contexto": "",
+  "enunciado": "¿Por qué las represas son más gruesas en la base que arriba?",
+  "opciones": [
+   "Por estética.",
+   "Porque el agua de abajo está más fría.",
+   "Porque arriba hay más agua.",
+   "Porque la presión del agua aumenta con la profundidad."
+  ],
+  "correcta": 3,
+  "explicacion": "La presión hidrostática es P = ρ · g · h: crece con la profundidad. La base soporta la mayor presión.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 3,
+  "por_que": [
+   "Tiene una razón física.",
+   "La temperatura no es la razón.",
+   "No es la razón.",
+   "P = ρ · g · h."
+  ],
+  "pistas": [
+   "Piense en un buceador.",
+   "P = ρ · g · h."
+  ]
+ },
+ {
+  "clave": "fis-ft-03",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Fluidos y termodinámica",
+  "contexto": "",
+  "enunciado": "¿Por qué flota un barco de acero, si el acero es más denso que el agua?",
+  "opciones": [
+   "Porque su forma desaloja un volumen de agua cuyo peso es igual al peso del barco: su densidad promedio es menor que la del agua.",
+   "Porque el agua de mar no tiene gravedad.",
+   "Porque los motores lo mantienen arriba.",
+   "Porque el acero pierde peso en el agua."
+  ],
+  "correcta": 0,
+  "explicacion": "Principio de Arquímedes: el empuje es igual al peso del agua desalojada. El casco hueco hace que la densidad promedio del barco (acero más aire) sea menor que la del agua.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 3,
+  "por_que": [
+   "Es el principio de Arquímedes.",
+   "La gravedad actúa en el mar.",
+   "Flota aun con motores apagados.",
+   "El peso no cambia."
+  ],
+  "pistas": [
+   "Piense en el empuje.",
+   "Densidad promedio."
+  ]
+ },
+ {
+  "clave": "fis-ft-04",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Fluidos y termodinámica",
+  "contexto": "",
+  "enunciado": "Una baranda de metal y una banca de madera están a la misma temperatura, pero el metal se siente más frío. ¿Por qué?",
+  "opciones": [
+   "Porque la madera produce calor.",
+   "Porque el metal tiene «frío» acumulado.",
+   "Porque el metal conduce mejor el calor y lo saca más rápido de la mano.",
+   "Porque el metal está a menor temperatura."
+  ],
+  "correcta": 2,
+  "explicacion": "Ambos están a la misma temperatura. La sensación depende de qué tan rápido se transfiere el calor de la mano: el metal es mejor conductor.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 3,
+  "por_que": [
+   "La madera no produce calor.",
+   "El frío no es una sustancia.",
+   "Es la conductividad térmica.",
+   "Están a la misma temperatura."
+  ],
+  "pistas": [
+   "Misma temperatura, distinta sensación.",
+   "Piense en conducción."
+  ]
+ },
+ {
+  "clave": "fis-ft-05",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Fluidos y termodinámica",
+  "contexto": "",
+  "enunciado": "En un día caluroso alguien deja abierta la puerta del refrigerador para enfriar la cocina cerrada. ¿Qué pasa?",
+  "opciones": [
+   "La cocina se enfría solo si el refrigerador es nuevo.",
+   "La cocina no se enfría: el refrigerador bota a la cocina el calor que saca, más la energía de su motor; la cocina se calienta un poco.",
+   "No pasa nada con la temperatura.",
+   "La cocina se enfría, porque el refrigerador produce frío."
+  ],
+  "correcta": 1,
+  "explicacion": "El refrigerador no produce frío: usa trabajo para mover calor de adentro hacia afuera. Con la puerta abierta, saca y devuelve calor a la misma cocina y además agrega la energía del motor (primera y segunda ley de la termodinámica).\n\nFuente: Derechos Básicos de Aprendizaje de Ciencias Naturales (MEN, 2016), pág. 27 del PDF (máquinas térmicas)",
+  "dificultad": 4,
+  "por_que": [
+   "No depende de que sea nuevo.",
+   "Es lo que dicen las leyes de la termodinámica.",
+   "La energía del motor termina como calor.",
+   "El frío no se produce."
+  ],
+  "pistas": [
+   "El refrigerador mueve calor.",
+   "¿A dónde bota el calor?"
+  ]
+ },
+ {
+  "clave": "fis-ft-06",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Fluidos y termodinámica",
+  "contexto": "",
+  "enunciado": "¿Cuánto calor se necesita para calentar 200 g de agua de 20 °C a 70 °C? (calor específico del agua: 1 cal/g·°C)",
+  "opciones": [
+   "10 000 cal.",
+   "4000 cal.",
+   "250 cal.",
+   "14 000 cal."
+  ],
+  "correcta": 0,
+  "explicacion": "Q = m · c · ΔT = 200 · 1 · (70 − 20) = 10 000 cal.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 4,
+  "por_que": [
+   "Es el resultado de Q = m · c · ΔT.",
+   "Usó solo la temperatura inicial.",
+   "Sumó.",
+   "Usó la temperatura final en lugar del cambio."
+  ],
+  "pistas": [
+   "Use el cambio de temperatura.",
+   "Q = m · c · ΔT."
+  ]
+ },
+ {
+  "clave": "fis-on-01",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Ondas, sonido y luz",
+  "contexto": "",
+  "enunciado": "¿Cuál de estas afirmaciones es correcta?",
+  "opciones": [
+   "El sonido viaja en el vacío y la luz no.",
+   "Los dos necesitan aire para viajar.",
+   "La luz viaja en el vacío y el sonido no.",
+   "Ninguno viaja en el vacío."
+  ],
+  "correcta": 2,
+  "explicacion": "El sonido es una onda mecánica: necesita un medio. La luz es una onda electromagnética: viaja también en el vacío (por eso vemos el Sol).\n\nFuente: Derechos Básicos de Aprendizaje de Ciencias Naturales (MEN, 2016), pág. 37 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Es al revés.",
+   "La luz no necesita aire.",
+   "Es lo correcto.",
+   "La luz sí viaja en el vacío."
+  ],
+  "pistas": [
+   "La luz del Sol llega a la Tierra.",
+   "El sonido es una onda mecánica."
+  ]
+ },
+ {
+  "clave": "fis-on-02",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Ondas, sonido y luz",
+  "contexto": "",
+  "enunciado": "Una onda tiene una frecuencia de 50 Hz y una longitud de onda de 2 m. ¿Cuál es su velocidad?",
+  "opciones": [
+   "25 m/s.",
+   "100 m/s.",
+   "0,04 m/s.",
+   "52 m/s."
+  ],
+  "correcta": 1,
+  "explicacion": "v = λ · f = 2 · 50 = 100 m/s.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 3,
+  "por_que": [
+   "Dividió f entre λ.",
+   "Es el resultado de v = λ · f.",
+   "Dividió λ entre f.",
+   "Sumó."
+  ],
+  "pistas": [
+   "v = λ · f.",
+   "Multiplique."
+  ]
+ },
+ {
+  "clave": "fis-on-03",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Ondas, sonido y luz",
+  "contexto": "",
+  "enunciado": "Al subir el volumen de un parlante, la canción suena más fuerte pero en el mismo tono. ¿Qué característica de la onda cambió?",
+  "opciones": [
+   "La amplitud.",
+   "La velocidad.",
+   "El medio.",
+   "La frecuencia."
+  ],
+  "correcta": 0,
+  "explicacion": "La intensidad (fuerte o débil) depende de la amplitud; el tono (agudo o grave) depende de la frecuencia, que no cambió.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 3,
+  "por_que": [
+   "La amplitud determina la intensidad.",
+   "En el aire la velocidad se mantiene.",
+   "El medio sigue siendo el aire.",
+   "Si cambiara, cambiaría el tono."
+  ],
+  "pistas": [
+   "Fuerte o débil.",
+   "El tono no cambió."
+  ]
+ },
+ {
+  "clave": "fis-on-04",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Ondas, sonido y luz",
+  "contexto": "",
+  "enunciado": "Un lápiz dentro de un vaso con agua parece quebrado. ¿Qué fenómeno lo explica?",
+  "opciones": [
+   "La refracción.",
+   "La difracción.",
+   "La reflexión.",
+   "La polarización."
+  ],
+  "correcta": 0,
+  "explicacion": "La luz cambia de velocidad y de dirección al pasar del agua al aire: es la refracción.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 3,
+  "por_que": [
+   "Es el cambio de dirección al cambiar de medio.",
+   "La difracción es rodear obstáculos.",
+   "La reflexión es el rebote de la onda.",
+   "No explica el efecto."
+  ],
+  "pistas": [
+   "La luz cambia de medio.",
+   "Cambia su velocidad."
+  ]
+ },
+ {
+  "clave": "fis-on-05",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Ondas, sonido y luz",
+  "contexto": "",
+  "enunciado": "Un sonido pasa del aire al agua. ¿Qué magnitud de la onda se mantiene igual?",
+  "opciones": [
+   "La longitud de onda.",
+   "La frecuencia.",
+   "La velocidad.",
+   "Ninguna."
+  ],
+  "correcta": 1,
+  "explicacion": "La frecuencia la fija la fuente y no cambia al cambiar de medio. La velocidad (mayor en el agua) y la longitud de onda sí cambian (v = λ · f).\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 4,
+  "por_que": [
+   "Cambia con la velocidad.",
+   "La fija la fuente.",
+   "En el agua el sonido va más rápido.",
+   "La frecuencia se mantiene."
+  ],
+  "pistas": [
+   "¿Quién fija la frecuencia?",
+   "v = λ · f."
+  ]
+ },
+ {
+  "clave": "fis-on-06",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Ondas, sonido y luz",
+  "contexto": "",
+  "enunciado": "¿Por qué la luz se puede polarizar y el sonido en el aire no?",
+  "opciones": [
+   "Porque la luz es una onda transversal y el sonido en el aire es longitudinal.",
+   "Porque el sonido no transporta energía.",
+   "Porque la luz necesita un medio.",
+   "Porque la luz es más rápida."
+  ],
+  "correcta": 0,
+  "explicacion": "La polarización selecciona una dirección de vibración perpendicular a la propagación: solo es posible en ondas transversales.\n\nFuente: Derechos Básicos de Aprendizaje de Ciencias Naturales (MEN, 2016), pág. 37 del PDF (fenómenos ondulatorios)",
+  "dificultad": 4,
+  "por_que": [
+   "Es la razón.",
+   "El sonido sí transporta energía.",
+   "La luz no necesita medio.",
+   "La velocidad no es la razón."
+  ],
+  "pistas": [
+   "Piense en la dirección de la vibración.",
+   "Transversal o longitudinal."
+  ]
+ },
+ {
+  "clave": "fis-el-01",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Electricidad y magnetismo",
+  "contexto": "",
+  "enunciado": "Una resistencia de 4 Ω se conecta a una batería de 12 V. ¿Qué corriente circula?",
+  "opciones": [
+   "0,33 A.",
+   "16 A.",
+   "48 A.",
+   "3 A."
+  ],
+  "correcta": 3,
+  "explicacion": "Ley de Ohm: I = V / R = 12 / 4 = 3 A.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 2,
+  "por_que": [
+   "Dividió al revés.",
+   "Sumó.",
+   "Multiplicó.",
+   "Es I = V / R."
+  ],
+  "pistas": [
+   "V = I · R.",
+   "Despeje la corriente."
+  ]
+ },
+ {
+  "clave": "fis-el-02",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Electricidad y magnetismo",
+  "contexto": "",
+  "enunciado": "¿Por qué los aparatos de una casa se conectan en paralelo?",
+  "opciones": [
+   "Para que la corriente sea la misma en todos.",
+   "Porque en serie no circula corriente.",
+   "Para gastar menos energía.",
+   "Para que todos reciban el mismo voltaje y funcionen de forma independiente."
+  ],
+  "correcta": 3,
+  "explicacion": "En paralelo, cada aparato recibe el voltaje de la red y si uno se apaga o se daña, los demás siguen funcionando.\n\nFuente: Derechos Básicos de Aprendizaje de Ciencias Naturales (MEN, 2016), pág. 38 del PDF (circuitos en serie y en paralelo)",
+  "dificultad": 3,
+  "por_que": [
+   "En paralelo la corriente se reparte.",
+   "En serie sí circula corriente.",
+   "No es la razón.",
+   "Es la razón."
+  ],
+  "pistas": [
+   "Piense en qué pasa si se daña uno.",
+   "Mismo voltaje."
+  ]
+ },
+ {
+  "clave": "fis-el-03",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Electricidad y magnetismo",
+  "contexto": "",
+  "enunciado": "Dos resistencias de 6 Ω se conectan en paralelo. ¿Cuál es la resistencia equivalente?",
+  "opciones": [
+   "36 Ω.",
+   "12 Ω.",
+   "3 Ω.",
+   "6 Ω."
+  ],
+  "correcta": 2,
+  "explicacion": "1/R = 1/6 + 1/6 = 2/6 → R = 3 Ω. En paralelo la resistencia equivalente es menor que cualquiera de las resistencias.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 3,
+  "por_que": [
+   "Multiplicó.",
+   "Ese es el resultado en serie.",
+   "Es el resultado en paralelo.",
+   "En paralelo disminuye."
+  ],
+  "pistas": [
+   "En paralelo se suman los inversos.",
+   "Debe dar menos de 6 Ω."
+  ]
+ },
+ {
+  "clave": "fis-el-04",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Electricidad y magnetismo",
+  "contexto": "",
+  "enunciado": "Si la distancia entre dos cargas se reduce a la mitad, ¿qué pasa con la fuerza eléctrica entre ellas?",
+  "opciones": [
+   "Se reduce a la mitad.",
+   "Se multiplica por 4.",
+   "No cambia.",
+   "Se duplica."
+  ],
+  "correcta": 1,
+  "explicacion": "Ley de Coulomb: F = k · q₁ · q₂ / d². Si d se divide entre 2, d² se divide entre 4 y la fuerza se multiplica por 4.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 3,
+  "por_que": [
+   "La fuerza aumenta al acercarse.",
+   "Es la relación con el cuadrado de la distancia.",
+   "Sí depende de la distancia.",
+   "La distancia está al cuadrado."
+  ],
+  "pistas": [
+   "La distancia está al cuadrado.",
+   "(1/2)² = 1/4."
+  ]
+ },
+ {
+  "clave": "fis-el-05",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Electricidad y magnetismo",
+  "contexto": "",
+  "enunciado": "Una ducha eléctrica de 1500 W se usa 20 minutos al día durante 30 días. ¿Cuánta energía consume?",
+  "opciones": [
+   "1,5 kWh.",
+   "45 000 kWh.",
+   "15 kWh.",
+   "900 kWh."
+  ],
+  "correcta": 2,
+  "explicacion": "E = P · t = 1,5 kW · (1/3 h por día) · 30 días = 15 kWh.\n\nFuente: contenido disciplinar básico de física",
+  "dificultad": 4,
+  "por_que": [
+   "Es la potencia, no la energía.",
+   "No pasó a kilovatios ni a horas.",
+   "Es P · t en kW y horas.",
+   "Usó minutos en lugar de horas."
+  ],
+  "pistas": [
+   "Pase a kW y a horas.",
+   "20 minutos = 1/3 de hora."
+  ]
+ },
+ {
+  "clave": "fis-el-06",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Electricidad y magnetismo",
+  "contexto": "",
+  "enunciado": "En un circuito con una pila ideal y tres bombillos iguales en paralelo, se retira uno. ¿Qué pasa con los otros dos?",
+  "opciones": [
+   "Se apagan.",
+   "Brillan menos.",
+   "Siguen encendidos con el mismo brillo.",
+   "Brillan más."
+  ],
+  "correcta": 2,
+  "explicacion": "En paralelo, cada bombillo tiene su propio camino y recibe el mismo voltaje de la pila; retirar uno no cambia el voltaje ni la corriente de los demás (con una pila ideal).\n\nFuente: Derechos Básicos de Aprendizaje de Ciencias Naturales (MEN, 2016), pág. 38 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "Eso pasaría en serie.",
+   "Su voltaje no cambia.",
+   "Cada rama es independiente.",
+   "Su voltaje no cambia."
+  ],
+  "pistas": [
+   "Cada rama tiene su camino.",
+   "El voltaje de cada rama no cambia."
+  ]
+ },
+ {
+  "clave": "fis-dd-01",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Didáctica y evaluación de la física",
+  "contexto": "",
+  "enunciado": "Para trabajar la idea previa de que «sin fuerza, el movimiento se acaba», ¿qué actividad es más adecuada?",
+  "opciones": [
+   "Ver un video sin discusión.",
+   "Dictar la primera ley de Newton.",
+   "Pedir que predigan qué pasa con un carrito en superficies cada vez más lisas, comprobarlo y discutir qué lo frena.",
+   "Resolver diez ejercicios de F = m · a."
+  ],
+  "correcta": 2,
+  "explicacion": "La estrategia de predecir, observar y explicar pone a prueba la idea previa y lleva a reconocer el papel de la fricción.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 104 del PDF (situación de elaboración propia)",
+  "dificultad": 2,
+  "por_que": [
+   "Sin discusión no hay cambio.",
+   "Dictar no cambia la idea previa.",
+   "Pone a prueba la idea previa.",
+   "Los ejercicios no confrontan la idea."
+  ],
+  "pistas": [
+   "Predecir, observar y explicar.",
+   "Confronte la idea."
+  ]
+ },
+ {
+  "clave": "fis-dd-02",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Didáctica y evaluación de la física",
+  "contexto": "",
+  "enunciado": "Para enseñar la relación entre la longitud de un péndulo y su periodo, ¿qué secuencia es más coherente con los Estándares?",
+  "opciones": [
+   "Plantear la pregunta, medir periodos con distintas longitudes, graficar, buscar la regularidad y llegar al modelo matemático.",
+   "Escribir la fórmula, demostrarla y hacer ejercicios.",
+   "Copiar la fórmula del libro.",
+   "Mostrar una simulación y pasar al examen."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Estándares de 10.° y 11.° piden modelar matemáticamente fenómenos cotidianos. La ecuación llega como resumen de una regularidad que los estudiantes observaron.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 141 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Es modelación a partir de datos.",
+   "La fórmula llega al final, no al principio.",
+   "No hay indagación.",
+   "Falta la indagación."
+  ],
+  "pistas": [
+   "Los datos van antes que la fórmula.",
+   "Piense en modelar."
+  ]
+ },
+ {
+  "clave": "fis-dd-03",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Didáctica y evaluación de la física",
+  "contexto": "",
+  "enunciado": "Al medir la gravedad con un péndulo, un grupo obtiene 9,5 m/s². ¿Qué orientación es más adecuada según los Estándares?",
+  "opciones": [
+   "Cambiar los datos para que den 9,8 m/s².",
+   "Analizar las fuentes de error (medición del tiempo, de la longitud, amplitud) y si la diferencia es razonable para el orden de magnitud del error.",
+   "Repetir hasta que dé exacto y descartar las demás medidas.",
+   "Decirles que se equivocaron y que el valor correcto es 9,8 m/s²."
+  ],
+  "correcta": 1,
+  "explicacion": "Los Estándares piden interpretar «los resultados teniendo en cuenta el orden de magnitud del error experimental». Una diferencia del 3 % es una oportunidad para analizar el error, no un fracaso.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 138 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Alterar datos va contra la ética.",
+   "Es lo que piden los Estándares.",
+   "Descartar datos es alterarlos.",
+   "Desaprovecha el análisis del error."
+  ],
+  "pistas": [
+   "Todo resultado tiene error.",
+   "Orden de magnitud del error."
+  ]
+ },
+ {
+  "clave": "fis-dd-04",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Didáctica y evaluación de la física",
+  "contexto": "",
+  "enunciado": "¿Cuál es el uso más adecuado de las simulaciones en la clase de física?",
+  "opciones": [
+   "Reemplazar todas las prácticas reales.",
+   "Usarlas solo como premio al final de la clase.",
+   "Evitarlas porque no son ciencia.",
+   "Complementar: mostrar lo que no se ve (campos, ondas, partículas) y explorar variables, sin dejar la experiencia directa."
+  ],
+  "correcta": 3,
+  "explicacion": "Las simulaciones ayudan a ver modelos y a explorar variables con rapidez, pero no reemplazan la manipulación de objetos reales ni la medición con error.\n\nFuente: situación de elaboración propia",
+  "dificultad": 3,
+  "por_que": [
+   "La experiencia directa sigue siendo necesaria.",
+   "Desaprovecha su potencial.",
+   "Son herramientas útiles.",
+   "Es el uso adecuado."
+  ],
+  "pistas": [
+   "Complementar, no reemplazar.",
+   "Lo que no se ve."
+  ]
+ },
+ {
+  "clave": "fis-dd-05",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Didáctica y evaluación de la física",
+  "contexto": "",
+  "enunciado": "En un examen, un estudiante llega al número correcto pero con unidades equivocadas y sin explicar el razonamiento; otro plantea bien el diagrama de cuerpo libre y comete un error de cálculo. ¿Qué valoración es más coherente con una evaluación formativa?",
+  "opciones": [
+   "Anular los dos exámenes.",
+   "Calificar solo el resultado final: el primero bien y el segundo mal.",
+   "Dar la misma nota a todo el grupo.",
+   "Valorar el razonamiento, las unidades y el planteamiento con una rúbrica, y retroalimentar a cada uno en lo que le falta."
+  ],
+  "correcta": 3,
+  "explicacion": "La evaluación en ciencias mira conceptos, procedimientos y razonamiento, no solo el resultado. La retroalimentación señala a cada estudiante qué mejorar.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 112 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "No es una solución pedagógica.",
+   "El resultado solo no muestra el aprendizaje.",
+   "No distingue los aprendizajes.",
+   "Valora el proceso y retroalimenta."
+  ],
+  "pistas": [
+   "El proceso cuenta.",
+   "Piense en una rúbrica."
+  ]
+ },
+ {
+  "clave": "fis-dd-06",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Didáctica y evaluación de la física",
+  "contexto": "",
+  "enunciado": "Un colegio rural no tiene laboratorio de física. ¿Qué puede hacer la docente para trabajar la indagación?",
+  "opciones": [
+   "Pedir que cada estudiante compre un kit costoso.",
+   "Dejar la física solo en el tablero hasta que haya laboratorio.",
+   "Diseñar experiencias con materiales sencillos (botellas, resortes, carritos, linternas, cuerdas) a partir de preguntas de los estudiantes.",
+   "Ver videos de laboratorios y copiar los resultados."
+  ],
+  "correcta": 2,
+  "explicacion": "La indagación depende de buenas preguntas y del control de variables, no de equipos costosos. Los materiales sencillos permiten medir, comparar y modelar.\n\nFuente: Lineamientos Curriculares de Ciencias Naturales y Educación Ambiental (MEN, 1998), pág. 52 del PDF (situación de elaboración propia)",
+  "dificultad": 4,
+  "por_que": [
+   "Puede excluir estudiantes.",
+   "Sin indagación no se desarrolla la competencia.",
+   "Es posible y pertinente.",
+   "Copiar resultados no es indagar."
+  ],
+  "pistas": [
+   "No hace falta un laboratorio costoso.",
+   "Preguntas y materiales sencillos."
+  ]
+ }
+]
