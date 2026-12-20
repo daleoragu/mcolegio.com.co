@@ -1,3 +1,9 @@
-<div class="cd-rutas">
-  {% for k, r in rutas.items %}<a class="cd-ruta {% if k == ruta %}activa{% endif %}" href="?ruta={{ k }}"><i class="fas {{ r.icono }}"></i><span><b>{{ r.nombre }}</b></span></a>{% endfor %}
-</div>
+{% load static %}<form class="cd-rutas-sel" method="get" data-auto-enviar>
+  <label for="cd-ruta-sel"><i class="fas fa-graduation-cap"></i>Capacitación</label>
+  <select id="cd-ruta-sel" name="ruta" class="form-select form-select-sm">
+    {% for g in menu_rutas %}<optgroup label="{{ g.nombre }}">{% for r in g.rutas %}<option value="{{ r.id }}"{% if r.id == ruta %} selected{% endif %}>{{ r.nombre }}</option>{% endfor %}</optgroup>{% endfor %}
+  </select>
+  <noscript><button class="btn btn-sm btn-outline-primary">Ver</button></noscript>
+  <a class="small" href="{% url 'concurso:escoger' %}">Ver todas las capacitaciones</a>
+</form>
+<script src="{% static 'concurso/escoger.js' %}"></script>

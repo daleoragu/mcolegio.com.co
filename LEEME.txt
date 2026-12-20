@@ -1,50 +1,35 @@
-MEJORAS MCOLEGIO 0203: unidad «Saberes de orientación escolar» (docente orientador)
-====================================================================================
+MEJORAS MCOLEGIO 0203b: CORRIGE «cannot import name 'MENU_RUTAS'»
+=================================================================
 
-QUÉ TRAE
-- La unidad propia del docente orientador ya tiene contenido. La capacitación
-  «Docente orientador» queda Completa (6 de 6 unidades).
-- 8 lecciones, cada una con su guía de estudio, sus presentaciones y textos
-  oficiales de las normas, y su reto:
-    1. El servicio de orientación escolar
-    2. El orientador en la convivencia escolar
-    3. Detección, protocolos y remisión
-    4. Confidencialidad, registro y seguimiento
-    5. Proyecto de vida y orientación socio-ocupacional
-    6. Educación para la sexualidad y proyectos pedagógicos
-    7. Inclusión y PIAR desde la orientación
-    8. Familias y escuela para padres
-- 48 preguntas nuevas, todas de elaboración propia, con dos pistas, el porqué de
-  cada opción y niveles de dificultad del 2 al 4. Las citas de normas se
-  verificaron contra los textos oficiales que ya están en la plataforma.
-- Las guías ahora muestran tablas.
+POR QUÉ SALIÓ EL ERROR
+En su computador, concurso/views.py ya es el nuevo (zip 0203), pero
+concurso/models.py es de antes del zip 0202. MENU_RUTAS se agregó en el 0202, y
+como models.py no cambió en el 0203, ese zip no lo traía.
+El error salió antes de llegar a la base de datos: no se cambió nada en ella.
+
+QUÉ TRAE ESTE ZIP
+La carpeta «concurso» COMPLETA, tal como está hoy (zips 0201, 0202 y 0203
+juntos), más dos plantillas fuera de ella:
+  notas/templates/notas/includes/_topbar.html
+  salon_digital/templates/salon_digital/inicio.html
+Así ya no puede quedar ninguna pieza vieja mezclada con una nueva.
+No toca config/settings.py ni config/urls.py.
 
 CÓMO INSTALAR
-1. Copie el contenido de la carpeta «mejoras-mcolegio» encima del proyecto,
-   respetando las carpetas (reemplace los archivos que pregunte).
-2. Suba los cambios a GitHub (rama master) como siempre.
-3. En DigitalOcean, después del despliegue, debe correr la migración nueva:
-       python manage.py migrate
-   (Es la 0015_unidad_orientacion: carga las 8 guías y las 48 preguntas.
-   No borra ni cambia nada de lo que ya existe.)
-4. Si usa collectstatic en el despliegue, se encarga solo del CSS nuevo.
-
-ARCHIVOS (11)
-  concurso/banco.py
-  concurso/datos/generar_guias.py
-  concurso/datos/guias_base.json
-  concurso/datos/guias_orientacion.py              (nuevo)
-  concurso/datos/preguntas_orientacion.json        (nuevo)
-  concurso/lecciones.py
-  concurso/migrations/0015_unidad_orientacion.py   (nuevo)
-  concurso/normas.py
-  concurso/static/concurso/concurso.css
-  concurso/texto.py
-  concurso/views.py
-
-No hay archivos para borrar. No toca config/settings.py.
+1. Copie el contenido de «mejoras-mcolegio» encima del proyecto y acepte
+   reemplazar todos los archivos.
+2. (Opcional) Si existe, borre este archivo, que ya no se usa:
+     concurso/templates/concurso/includes/_tarjetas_capacitacion.html
+3. Corra:
+     python manage.py migrate
+   Debe aplicar las que falten de estas dos:
+     concurso.0014_capacitaciones_por_cargo
+     concurso.0015_unidad_orientacion
+4. Suba los cambios a GitHub (master) y, después del despliegue, corra también
+   migrate en DigitalOcean.
 
 CÓMO PROBAR
-- Entre a /concurso/curso/orientador/ y abra «Unidad 3: Saberes de orientación
-  escolar». Deben salir las 8 lecciones en el orden de arriba.
-- En /concurso/capacitaciones/#orientacion el orientador debe decir «Completa».
+- /concurso/capacitaciones/ : pestañas Docente de aula, Docente orientador y
+  Directivos docentes.
+- /concurso/curso/orientador/ : la «Unidad 3: Saberes de orientación escolar»
+  debe mostrar 8 lecciones.

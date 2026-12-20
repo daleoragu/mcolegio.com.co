@@ -1,0 +1,57 @@
+{# «Escoja qué capacitación quiere tomar»: 1) el cargo al que se presenta, 2) su nivel, área o cargo. Cada capacitación #}
+{# tiene su enlace propio. Recibe catalogo (con las capacitaciones resueltas) y actual. Sin JavaScript se ve todo. #}
+<div class="cd-esc" data-escoger data-actual="{{ actual }}">
+  <label class="cd-esc-buscar">
+    <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+    <input type="search" class="form-control" data-esc-buscar autocomplete="off" placeholder="Busque su cargo o su área: inglés, primaria, orientador, rector…" aria-label="Buscar una capacitación por cargo o área">
+  </label>
+
+  <p class="cd-esc-paso"><span>1</span>¿A qué cargo se presenta?</p>
+  <div class="cd-esc-cargos" role="tablist" aria-label="Cargo al que se presenta">
+    {% for g in catalogo %}{% if g.cursos %}
+    <button type="button" class="cd-esc-cargo" role="tab" id="cd-esc-tab-{{ g.id }}" data-esc-cargo="{{ g.id }}" aria-controls="cd-esc-{{ g.id }}" aria-selected="false">
+      <span class="cd-esc-cargo-ic"><i class="fas {{ g.icono }}"></i></span>
+      <span class="cd-esc-cargo-txt"><b>{{ g.nombre }}</b><small>{{ g.descripcion }}</small></span>
+      <span class="cd-esc-cuenta">{{ g.n }} {% if g.n == 1 %}capacitación{% else %}capacitaciones{% endif %}</span>
+    </button>
+    {% endif %}{% endfor %}
+  </div>
+
+  {% for g in catalogo %}{% if g.cursos %}
+  <section class="cd-esc-panel" id="cd-esc-{{ g.id }}" data-esc-panel="{{ g.id }}" role="tabpanel" aria-labelledby="cd-esc-tab-{{ g.id }}">
+    <p class="cd-esc-paso"><span>2</span>{{ g.paso }} <small>· {{ g.nombre }}</small></p>
+    {% for c in g.cursos %}
+    <div class="cd-esc-sub" data-esc-sub>
+      {% if g.cursos|length > 1 %}<h3 class="cd-esc-subtit"><i class="fas {{ c.icono }}"></i>{{ c.nombre }}<small>{{ c.descripcion }}</small></h3>{% endif %}
+      <div class="cd-esc-grid">
+        {% for r in c.items %}
+        <div class="cd-esc-item{% if r.id == actual %} actual{% endif %}" data-esc-item data-buscar="{{ r.nombre }} {{ r.corto }} {{ r.claves }} {{ g.nombre }} {{ c.nombre }}">
+          <a class="cd-esc-ent" href="{{ r.url }}" data-ruta="{{ r.id }}" title="{{ r.nombre }}">
+            <span class="cd-esc-ic"><i class="fas {{ r.icono }}"></i></span>
+            <span class="cd-esc-txt">
+              <b>{{ r.corto }}</b>
+              <small>{{ r.n }} preguntas de práctica</small>
+              {% if r.completa %}<span class="cd-esc-est completa"><i class="fas fa-circle-check"></i>Completa</span>
+              {% else %}<span class="cd-esc-est comunes" title="Las unidades comunes ya tienen guías, videos y preguntas; la unidad propia del cargo o del área está en preparación."><i class="fas fa-hourglass-half"></i>{{ r.listas }} de {{ r.componentes|length }} unidades listas</span>{% endif %}
+              {% if r.id == actual %}<span class="cd-esc-est actual"><i class="fas fa-check"></i>La que está tomando</span>{% endif %}
+            </span>
+            <i class="fas fa-chevron-right cd-esc-flecha" aria-hidden="true"></i>
+          </a>
+          <button type="button" class="cd-esc-copiar" data-copiar="{{ r.url }}" title="Copiar el enlace de esta capacitación" aria-label="Copiar el enlace de {{ r.nombre }}"><i class="fas fa-link"></i></button>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}{% endfor %}
+
+  <div class="cd-esc-nada" data-esc-nada hidden><i class="fas fa-magnifying-glass me-1"></i>No encontramos esa capacitación. Pruebe con otra palabra (por ejemplo «sociales», «artes» o «rural») o escoja su cargo arriba.</div>
+
+  <p class="cd-esc-leyenda"><span class="cd-esc-est completa"><i class="fas fa-circle-check"></i>Completa</span> todas las unidades tienen guías, videos y preguntas.
+    <span class="cd-esc-est comunes"><i class="fas fa-hourglass-half"></i>Unidades listas</span> ya puede estudiar las unidades comunes (razonamiento cuantitativo, lectura crítica, pedagogía, normas y juicio situacional); la unidad propia del área o del cargo está en preparación.</p>
+
+  {% for g in catalogo %}{% if not g.cursos %}
+  <div class="cd-esc-pronto"><i class="fas {{ g.icono }}"></i><div><b>{{ g.nombre }}</b><small>{{ g.pronto }}</small></div></div>
+  {% endif %}{% endfor %}
+</div>

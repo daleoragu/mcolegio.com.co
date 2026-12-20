@@ -3,25 +3,119 @@ from django.db import models
 
 # Rutas de estudio y sus componentes. Para agregar otra ruta (por ejemplo, otra área o rector),
 # basta con sumarla aquí y cargar sus preguntas en el banco.
-RUTAS = {
-    'matematicas': {'nombre': 'Docente de matemáticas', 'icono': 'fa-square-root-variable',
-                    'componentes': ['basicas', 'lectura', 'pedagogica', 'disciplinar', 'normativa', 'situacional']},
-    'coordinador': {'nombre': 'Directivo docente: coordinador', 'icono': 'fa-user-tie',
-                    'componentes': ['basicas', 'lectura', 'gestion', 'convivencia', 'normativa', 'situacional']},
-    'rector': {'nombre': 'Directivo docente: rector', 'icono': 'fa-school',
-               'componentes': ['basicas', 'lectura', 'gestion', 'convivencia', 'normativa', 'situacional']},
-}
+# --- Capacitaciones del concurso docente -------------------------------------------------------------------------
+# Cada ruta es una capacitación con sus unidades (los componentes de la prueba escrita). Las unidades comunes
+# (razonamiento cuantitativo, lectura crítica, pedagogía, normas y juicio situacional) son las mismas para todos los
+# docentes de aula: las áreas nuevas usan el material de «base» y solo su unidad propia («propias») queda por llenar.
+_COMUNES_AULA = ['basicas', 'lectura', 'pedagogica']
+_CIERRE_AULA = ['normativa', 'situacional']
+_NOTA_PEDAGOGIA = ('Por ahora muchos ejemplos de esta unidad son de clases de matemáticas: lo que se evalúa (planear, '
+                   'evaluar, incluir, usar los resultados) es igual en todas las áreas.')
 
-# Catálogo de cursos, como en Khan Academy: grupos -> cursos -> módulos (cada módulo es una ruta de RUTAS).
-# «Colegio» queda listo para ir agregando grados y áreas.
+
+def _aula(nombre, corto, icono, comp, claves='', personaje=''):
+    return {'nombre': nombre, 'corto': corto, 'icono': icono, 'componentes': _COMUNES_AULA + [comp] + _CIERRE_AULA,
+            'base': 'matematicas', 'propias': [comp], 'claves': claves, 'personaje': personaje,
+            'notas': {'pedagogica': _NOTA_PEDAGOGIA}}
+
+
+RUTAS = {
+    'matematicas': {'nombre': 'Docente de matemáticas', 'corto': 'Matemáticas', 'icono': 'fa-square-root-variable',
+                    'componentes': ['basicas', 'lectura', 'pedagogica', 'disciplinar', 'normativa', 'situacional'],
+                    'claves': 'aritmetica algebra geometria estadistica', 'personaje': 'docente-matematicas'},
+    'coordinador': {'nombre': 'Directivo docente: coordinador', 'corto': 'Coordinador', 'icono': 'fa-user-tie',
+                    'componentes': ['basicas', 'lectura', 'gestion', 'convivencia', 'normativa', 'situacional'],
+                    'claves': 'coordinadora coordinacion directivo', 'personaje': 'coordinadora'},
+    'rector': {'nombre': 'Directivo docente: rector', 'corto': 'Rector', 'icono': 'fa-school',
+               'componentes': ['basicas', 'lectura', 'gestion', 'convivencia', 'normativa', 'situacional'],
+               'claves': 'rectora rectoria directivo', 'personaje': 'rector'},
+    'rural': {'nombre': 'Directivo docente: director rural', 'corto': 'Director rural', 'icono': 'fa-mountain-sun',
+              'componentes': ['basicas', 'lectura', 'gestion', 'convivencia', 'normativa', 'situacional'],
+              'base': 'rector', 'claves': 'directora rural campo sede directivo', 'personaje': 'docente-rural'},
+    'orientador': {'nombre': 'Docente orientador', 'corto': 'Docente orientador', 'icono': 'fa-hands-holding-child',
+                   'componentes': ['basicas', 'lectura', 'orientacion', 'convivencia', 'normativa', 'situacional'],
+                   'base': 'matematicas', 'propias': ['orientacion'], 'comparte': {'convivencia': 'coordinador'},
+                   'claves': 'orientadora orientacion escolar psicologia psicoorientador trabajo social',
+                   'personaje': 'orientadora'},
+    'preescolar': _aula('Docente de preescolar', 'Preescolar', 'fa-shapes', 'disc_preescolar',
+                        'transicion jardin educacion inicial infancia'),
+    'primaria': _aula('Docente de básica primaria', 'Básica primaria', 'fa-pencil', 'disc_primaria',
+                      'primaria basica primero quinto'),
+    'lenguaje': _aula('Docente de lengua castellana', 'Lengua castellana', 'fa-book', 'disc_lenguaje',
+                      'espanol castellano humanidades lectura escritura literatura'),
+    'ingles': _aula('Docente de inglés', 'Inglés', 'fa-language', 'disc_ingles',
+                    'ingles idioma extranjero bilinguismo english humanidades'),
+    'naturales': _aula('Docente de ciencias naturales', 'Ciencias naturales', 'fa-leaf', 'disc_naturales',
+                       'biologia ciencias naturales educacion ambiental'),
+    'fisica': _aula('Docente de física', 'Física', 'fa-atom', 'disc_fisica', 'fisica ciencias naturales'),
+    'quimica': _aula('Docente de química', 'Química', 'fa-flask', 'disc_quimica', 'quimica ciencias naturales'),
+    'sociales': _aula('Docente de ciencias sociales', 'Ciencias sociales', 'fa-earth-americas', 'disc_sociales',
+                      'historia geografia constitucion democracia'),
+    'filosofia': _aula('Docente de filosofía', 'Filosofía', 'fa-scroll', 'disc_filosofia', 'filosofia media'),
+    'economia': _aula('Docente de ciencias económicas y políticas', 'Ciencias económicas y políticas', 'fa-chart-line',
+                      'disc_economia', 'economia politica media'),
+    'deporte': _aula('Docente de educación física', 'Educación física', 'fa-person-running', 'disc_deporte',
+                     'educacion fisica recreacion deportes deporte'),
+    'artistica': _aula('Docente de educación artística', 'Educación artística', 'fa-palette', 'disc_artistica',
+                       'artes musica danza teatro artes plasticas cultura'),
+    'tecnologia': _aula('Docente de tecnología e informática', 'Tecnología e informática', 'fa-laptop-code',
+                        'disc_tecnologia', 'tecnologia informatica sistemas computacion'),
+    'etica': _aula('Docente de ética y valores', 'Ética y valores', 'fa-hand-holding-heart', 'disc_etica',
+                   'etica valores humanos'),
+    'religion': _aula('Docente de educación religiosa', 'Educación religiosa', 'fa-dove', 'disc_religion',
+                      'religion educacion religiosa'),
+}
+RUTA_INICIAL = 'matematicas'
+
+
+def fuentes(ruta, comp=None):
+    """Rutas cuyo material (preguntas, guías, documentos) sirve también para esta ruta en este componente: la suya
+    y, si comparte, la de base (salvo en sus unidades propias). Sin componente: lo general (p. ej. documentos)."""
+    r = RUTAS[ruta]
+    salida = [ruta]
+    otra = r.get('comparte', {}).get(comp) or (r.get('base') if comp not in r.get('propias', []) else None)
+    if otra:
+        salida.append(otra)
+    return salida
+
+
+# Catálogo, como en Khan Academy: grupos (el cargo al que se presenta) -> cursos -> módulos (cada uno una ruta).
+# «Cursos del colegio» queda listo para ir agregando grados y áreas.
 CATALOGO = [
-    {'id': 'concursos', 'nombre': 'Concursos', 'icono': 'fa-award', 'cursos': [
-        {'id': 'docente', 'nombre': 'Concurso docente', 'icono': 'fa-chalkboard-user',
-         'descripcion': 'Docentes y directivos docentes (CNSC)', 'modulos': ['matematicas', 'coordinador', 'rector']},
-    ]},
-    {'id': 'colegio', 'nombre': 'Colegio', 'icono': 'fa-school', 'cursos': [],
+    {'id': 'aula', 'nombre': 'Docente de aula', 'icono': 'fa-chalkboard-user',
+     'descripcion': 'El grupo con más vacantes de la convocatoria. Por lo general no pide experiencia previa: '
+                    'revise el perfil de su área.',
+     'paso': 'Escoja su nivel o su área', 'cursos': [
+         {'id': 'niveles', 'nombre': 'Preescolar y básica primaria', 'icono': 'fa-shapes',
+          'descripcion': 'Docentes de un grado, con todas sus áreas', 'modulos': ['preescolar', 'primaria']},
+         {'id': 'areas', 'nombre': 'Secundaria y media, por área', 'icono': 'fa-book-open',
+          'descripcion': 'Docentes de un área en los grados 6.° a 11.°',
+          'modulos': ['matematicas', 'lenguaje', 'ingles', 'naturales', 'fisica', 'quimica', 'sociales', 'filosofia',
+                      'economia', 'deporte', 'artistica', 'tecnologia', 'etica', 'religion']},
+     ]},
+    {'id': 'orientacion', 'nombre': 'Docente orientador', 'icono': 'fa-hands-holding-child',
+     'descripcion': 'Acompañamiento y orientación escolar. Admite licenciaturas y otras profesiones afines, según el '
+                    'manual de funciones vigente.',
+     'paso': 'Entre a su capacitación', 'cursos': [
+         {'id': 'orientador', 'nombre': 'Orientación escolar', 'icono': 'fa-hands-holding-child',
+          'descripcion': 'Convivencia, acompañamiento a estudiantes y familias', 'modulos': ['orientador']},
+     ]},
+    {'id': 'directivos', 'nombre': 'Directivos docentes', 'icono': 'fa-user-tie',
+     'descripcion': 'Rector, coordinador y director rural: son los cargos que exigen experiencia previa en docencia, '
+                    'dirección o gestión educativa.',
+     'paso': 'Escoja su cargo', 'cursos': [
+         {'id': 'directivos', 'nombre': 'Directivos docentes', 'icono': 'fa-user-tie',
+          'descripcion': 'Gestión escolar, convivencia y normas', 'modulos': ['rector', 'coordinador', 'rural']},
+     ]},
+    {'id': 'colegio', 'nombre': 'Cursos del colegio', 'icono': 'fa-school', 'cursos': [],
+     'descripcion': 'Cursos por grado y por área para estudiantes.',
      'pronto': 'Muy pronto: cursos por grado y por área (matemáticas, lenguaje, ciencias…).'},
 ]
+# Para los selectores de las páginas de guías, documentos y normas: las capacitaciones agrupadas por cargo.
+MENU_RUTAS = [{'nombre': g['nombre'], 'rutas': [{'id': m, 'nombre': RUTAS[m]['nombre']}
+                                                for c in g['cursos'] for m in c['modulos']]}
+              for g in CATALOGO if g['cursos']]
+
 COMPONENTES = {
     'basicas': 'Competencias básicas: razonamiento cuantitativo',
     'lectura': 'Competencias básicas: lectura crítica',
@@ -31,6 +125,22 @@ COMPONENTES = {
     'convivencia': 'Convivencia escolar',
     'normativa': 'Normatividad educativa',
     'situacional': 'Juicio situacional',
+    'orientacion': 'Saberes de orientación escolar',
+    'disc_preescolar': 'Saberes de educación preescolar',
+    'disc_primaria': 'Saberes de básica primaria',
+    'disc_lenguaje': 'Saberes de lengua castellana',
+    'disc_ingles': 'Saberes de inglés',
+    'disc_naturales': 'Saberes de ciencias naturales y educación ambiental',
+    'disc_fisica': 'Saberes de física',
+    'disc_quimica': 'Saberes de química',
+    'disc_sociales': 'Saberes de ciencias sociales',
+    'disc_filosofia': 'Saberes de filosofía',
+    'disc_economia': 'Saberes de ciencias económicas y políticas',
+    'disc_deporte': 'Saberes de educación física, recreación y deportes',
+    'disc_artistica': 'Saberes de educación artística',
+    'disc_tecnologia': 'Saberes de tecnología e informática',
+    'disc_etica': 'Saberes de ética y valores humanos',
+    'disc_religion': 'Saberes de educación religiosa',
 }
 
 
