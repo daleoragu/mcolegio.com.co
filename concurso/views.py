@@ -86,6 +86,8 @@ def limpiar(d):
                     if isinstance(k, str) and len(k) < 80 and L.existe(k)}
     salida['u'] = {c: [_entero(x, 0, 100) for x in v[-6:] if isinstance(x, (int, float))]
                    for c, v in list((d.get('u') or {}).items())[:40] if c in COMPONENTES and isinstance(v, list)}
+    # Nivel de complejidad elegido a mano por módulo (si no está, va en automático).
+    salida['niv'] = {r: _entero(n, 1, 4) for r, n in list((d.get('niv') or {}).items())[:10] if r in RUTAS}
     # Plan de cuestionarios progresivo por módulo: fecha de inicio, preguntas diarias de las dos primeras semanas,
     # cuánto se multiplica cada dos semanas, tope opcional y el resultado de cada día ([correctas, preguntas]).
     salida['plan'] = {}
@@ -269,7 +271,7 @@ def editar(request, pk=None):
             return redirect('concurso:banco')
         rutas = [r for r in request.POST.getlist('rutas') if r in RUTAS]
         datos = {k: request.POST.get(k, '').strip() for k in ('tema', 'contexto', 'enunciado', 'opcion_a', 'opcion_b',
-                                                                'opcion_c', 'opcion_d', 'explicacion')}
+                                                                'opcion_c', 'opcion_d', 'explicacion', 'pistas')}
         comp, correcta = request.POST.get('componente'), request.POST.get('correcta')
         if not rutas or comp not in COMPONENTES or correcta not in ('A', 'B', 'C', 'D') or \
                 not all(datos[k] for k in ('enunciado', 'opcion_a', 'opcion_b', 'opcion_c', 'opcion_d')):
@@ -277,7 +279,9 @@ def editar(request, pk=None):
         for k, v in datos.items():
             setattr(p, k, v[:80] if k == 'tema' else v)
         p.rutas, p.componente, p.correcta = ' '.join(rutas), comp if comp in COMPONENTES else p.componente, correcta or p.correcta
-        p.dificultad = _entero(request.POST.get('dificultad'), 1, 3)
+        p.dificultad = _entero(request.POST.get('dificultad'), 1, 4)
+        pq = [request.POST.get(f'por_que_{x}', '').strip()[:1000] for x in 'abcd']
+        p.por_que = pq if any(pq) else []
         p.activa = request.POST.get('activa') == '1'
         if not error:
             p.save()
@@ -285,7 +289,7 @@ def editar(request, pk=None):
             return redirect('concurso:nueva' if request.POST.get('accion') == 'otra' else 'concurso:banco')
     return render(request, 'concurso/editar.html', {
         'base': _base(request), 'p': p, 'rutas': RUTAS, 'componentes': COMPONENTES, 'error': error,
-        'mis_rutas': p.lista_rutas(),
+        'mis_rutas': p.lista_rutas(), 'por_que': list(zip('ABCD', 'abcd', p.lista_por_que() or [''] * 4)),
     })
 
 
@@ -321,7 +325,7 @@ def importar(request):
 @login_required
 def cargar_base_vista(request):
     _solo_admin(request)
-    n = banco_mod.cargar_base()
+    n = banco_mod.cargar_todo()
     messages.success(request, f'{n} pregunta(s) base agregadas.' if n else 'Ya estaban todas las preguntas base.')
     return redirect('concurso:banco')
 

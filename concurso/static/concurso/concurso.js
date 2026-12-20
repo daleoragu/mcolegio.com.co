@@ -169,7 +169,41 @@
         }
         return n;
     }
-    const priorizarQs = l => mezclar(l).sort((x, y) => { const sx = prog.p[x.id], sy = prog.p[y.id]; return (sx ? sx.a / sx.i + 1 : 0) - (sy ? sy.a / sy.i + 1 : 0); });
+    // Nivel de complejidad (por módulo): sube solo con las preguntas distintas respondidas y el porcentaje de aciertos.
+    // En «Experto» salen sobre todo preguntas cuyas opciones se parecen y cambia una palabra clave.
+    prog.niv = prog.niv || {};
+    const NIV_C = [
+        {n: 1, nombre: 'Básico', maxD: 2, pref: [1, 2], frac: 0, acc: 0, txt: 'Preguntas fáciles y medias para conocer cada tema.'},
+        {n: 2, nombre: 'Intermedio', maxD: 3, pref: [2, 3], frac: 0.12, acc: 60, txt: 'Entran las difíciles: situaciones con más datos.'},
+        {n: 3, nombre: 'Avanzado', maxD: 4, pref: [3, 4], frac: 0.35, acc: 70, txt: 'Sobre todo difíciles y las primeras de experto.'},
+        {n: 4, nombre: 'Experto', maxD: 4, pref: [4], frac: 0.65, acc: 75, txt: 'Opciones casi iguales: cambia un verbo, un plazo o un órgano. Comprensión al máximo.'},
+    ];
+    let nivelAct = NIV_C[0];
+    function estadNivel(qs) {
+        let vistas = 0, a = 0, i = 0;
+        for (const q of qs) { const s = prog.p[q.id]; if (s && s.i) { vistas++; a += s.a; i += s.i; } }
+        const acc = i ? Math.round(a / i * 100) : 0;
+        const req = NIV_C.map(x => ({x, min: Math.round(x.frac * qs.length)}));
+        let auto = NIV_C[0];
+        for (const r of req) if (vistas >= r.min && acc >= r.acc) auto = r.x;
+        const elegido = NIV_C.find(x => x.n === prog.niv[ruta]);
+        return {vistas, acc, auto, act: elegido || auto, req, manual: !!elegido};
+    }
+    const rangoD = q => { const d = q.d || 2; return d > nivelAct.maxD ? 2 : nivelAct.pref.includes(d) ? 0 : 1; };
+    const priorizarQs = l => mezclar(l).map(q => { const s = prog.p[q.id]; return {q, v: rangoD(q) + (s && s.i ? 1 + s.a / s.i : 0)}; })
+        .sort((x, y) => x.v - y.v).map(x => x.q);
+    function pintarNivel(qs) {
+        const caja = $('#cd-nivelc'); if (!caja) return;
+        const E = estadNivel(qs); nivelAct = E.act;
+        const sig = E.req.find(r => r.x.n === E.auto.n + 1);
+        const falta = sig ? Math.max(0, sig.min - E.vistas) : 0;
+        caja.innerHTML = `<div class="d-flex flex-wrap align-items-center gap-2"><b class="small"><i class="fas fa-signal me-1"></i>Nivel de complejidad</b>
+              <select class="form-select form-select-sm w-auto ms-auto" id="cd-nivel-sel" aria-label="Nivel de complejidad">
+                <option value="0" ${E.manual ? '' : 'selected'}>Automático (va en ${E.auto.nombre})</option>
+                ${NIV_C.map(x => `<option value="${x.n}" ${E.manual && E.act.n === x.n ? 'selected' : ''}>${x.nombre}</option>`).join('')}</select></div>
+            <div class="cd-nivelc-pasos">${NIV_C.map(x => `<div class="${x.n < E.act.n ? 'pasado' : x.n === E.act.n ? 'actual' : ''}" title="${esc(x.txt)}"><span>${x.n}</span><b>${x.nombre}</b></div>`).join('')}</div>
+            <div class="small text-muted">${esc(E.act.txt)} ${sig && !E.manual ? `Para subir a <b>${sig.x.nombre}</b>: ${falta ? `responda ${falta} preguntas distintas más` : 'ya tiene las preguntas'}${E.acc < sig.x.acc ? `${falta ? ' y' : ''} llegue a ${sig.x.acc}% de aciertos (va en ${E.acc}%)` : ''}.` : ''}</div>`;
+    }
     function seleccionPlan(qs, n) {
         // Hasta un 30 % son repasos que tocan hoy; el resto, equilibrado entre componentes y primero lo no visto o fallado.
         n = Math.min(n, qs.length);
@@ -324,6 +358,7 @@
         pintarHoy();
         $('#cd-comps').innerHTML = '<div class="text-muted small"><i class="fas fa-spinner fa-spin me-1"></i>Cargando preguntas…</div>';
         const qs = await cargar(ruta), e = estad(qs), r = rutaAct(), D = dominio(r);
+        pintarNivel(qs);
         pintarPlan(qs);
         const sims = prog.sim.filter(s => s.r === ruta), ult = sims[sims.length - 1];
         // Barra de dominio: un segmento por tema, del color de su nivel.
@@ -407,6 +442,7 @@
         const c = r.componentes[i];
         caja.innerHTML = '<div class="text-muted small"><i class="fas fa-spinner fa-spin me-1"></i>Cargando la unidad…</div>';
         const qs = await cargar(ruta);
+        nivelAct = estadNivel(qs).act;
         const ts = (c.temas || []).map(t => ({c: c.id, t, k: c.id + '|' + t}));
         const lecs = ts.map(x => ({x, titulo: x.t, n: nivel(x.k), h: (prog.t[x.k] || {}).h || [], pasos: pasosTema(x, qs)}));
         const usados = new Set(ts.flatMap(x => LEC.tema[x.t] || []));
@@ -498,17 +534,51 @@
     }
     const fmt = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
     function pintarReloj() { const r = $('#cd-reloj'); if (r && prueba) { const q = prueba.hasta - Date.now(); r.textContent = fmt(q); r.classList.toggle('poco', q < 300000); } }
+    // Pistas como en Khan Academy: primero las escritas para la pregunta y luego se descartan dos opciones incorrectas
+    // con su razón. Responder bien con pista cuenta como medio acierto en el reto y no sube la caja de repaso.
+    function pistasDe(it) {
+        if (it.pistas) return it.pistas;
+        const q = it.q, letras = 'ABCD', l = (q.pi || []).map(x => ({t: x}));
+        const malas = mezclar(it.orden.filter(o => o !== q.k && q.pq && q.pq[o])).slice(0, 2);
+        malas.forEach(o => l.push({t: `Descarte la ${letras[it.orden.indexOf(o)]}: ${q.pq[o]}`, descarta: o}));
+        return (it.pistas = l);
+    }
+    function partesEx(q) {
+        const ex = q.ex || '', i = ex.search(/\n\s*\nFuente:/);
+        return i < 0 ? {razon: ex, fuente: ''} : {razon: ex.slice(0, i).trim(), fuente: ex.slice(i).trim()};
+    }
+    // Después de responder: por qué la elegida es (o no es) la correcta, por qué la correcta sí y por qué no las otras.
+    function porqueHtml(it) {
+        const q = it.q, letras = 'ABCD', {razon, fuente} = partesEx(q);
+        const fila = o => {
+            const i = it.orden.indexOf(o), ok = o === q.k, mia = it.resp === o, propia = q.pq && q.pq[o];
+            const r = ok ? [propia, razon].filter((x, j, l) => x && l.indexOf(x) === j).join(' ') : propia;
+            return `<div class="cd-pq ${ok ? 'ok' : 'no'} ${mia ? 'mia' : ''}"><span class="l">${letras[i]}</span><div><b>${ok ? (mia ? 'Su respuesta es la correcta' : 'Esta es la correcta') : (mia ? 'Su respuesta no es la correcta' : 'No es la correcta')}</b>${r ? ' · ' + texto(r) : ''}</div></div>`;
+        };
+        if (!q.pq || !q.pq.length) return `${razon ? `<div class="mt-1">${texto(razon)}</div>` : ''}${fuente ? `<div class="cd-pq-fuente">${texto(fuente)}</div>` : ''}`;
+        const primero = it.resp !== null && it.resp !== q.k ? [it.resp, q.k] : [q.k];
+        const otras = it.orden.filter(o => !primero.includes(o));
+        return `<div class="cd-porque">${primero.map(fila).join('')}
+            <details class="cd-pq-otras"${it.resp === null ? ' open' : ''}><summary>Por qué no las otras (${otras.length})</summary>${otras.map(fila).join('')}</details>
+            ${fuente ? `<div class="cd-pq-fuente">${texto(fuente)}</div>` : ''}</div>`;
+    }
+
     function pintarPrueba() {
         const P = prueba, it = P.items[P.idx], q = it.q, sim = P.modo === 'simulacro';
         const resp = it.resp !== null, letras = 'ABCD';
         const opciones = it.orden.map((o, i) => {
             let cl = '';
+            const descartada = !sim && !resp && (it.pistas || []).slice(0, it.pv || 0).some(p => p.descarta === o);
             if (sim) cl = it.resp === o ? 'elegida' : '';
             else if (resp) cl = o === q.k ? 'correcta' : it.resp === o ? 'mal' : 'apagada';
-            return `<button class="cd-op ${cl}" data-op="${o}" ${!sim && resp ? 'disabled' : ''}><span class="l">${letras[i]}</span><span>${texto(q.o[o])}</span></button>`;
+            else if (descartada) cl = 'descartada';
+            return `<button class="cd-op ${cl}" data-op="${o}" ${(!sim && resp) || descartada ? 'disabled' : ''}><span class="l">${letras[i]}</span><span>${texto(q.o[o])}</span></button>`;
         }).join('');
         const respondidas = P.items.filter(x => x.resp !== null).length;
-        const fb = !sim && resp ? `<div class="cd-fb ${it.resp === q.k ? 'bien' : 'mal'}"><b>${it.resp === q.k ? '<i class="fas fa-check me-1"></i>¡Correcto!' : `<i class="fas fa-xmark me-1"></i>La respuesta es la ${letras[it.orden.indexOf(q.k)]}.`}</b>${q.ex ? `<div class="mt-1">${texto(q.ex)}</div>` : ''}${guiaDe(q) ? `<a class="cd-fb-guia" href="${guiaDe(q)}" target="_blank" rel="noopener"><i class="fas fa-book-open me-1"></i>Estudiar la guía de ${esc(q.t)}</a>` : ''}</div>` : '';
+        const ps = sim ? [] : pistasDe(it), pv = it.pv || 0;
+        const pistasHtml = !sim && ps.length ? `<div class="cd-pistas">${ps.slice(0, pv).map((p, i) => `<div class="cd-pista"><i class="fas fa-lightbulb me-1"></i><b>Pista ${i + 1}.</b> ${texto(p.t)}</div>`).join('')}
+            ${!resp && pv < ps.length ? `<button class="btn btn-sm btn-outline-warning" data-accion="pista"><i class="fas fa-lightbulb me-1"></i>${pv ? 'Otra pista' : 'Pedir una pista'} (${pv + 1} de ${ps.length})</button>` : ''}</div>` : '';
+        const fb = !sim && resp ? `<div class="cd-fb ${it.resp === q.k ? 'bien' : 'mal'}"><b>${it.resp === q.k ? `<i class="fas fa-check me-1"></i>¡Correcto${pv ? ', con ayuda de ' + (pv === 1 ? 'una pista' : pv + ' pistas') : ''}!` : `<i class="fas fa-xmark me-1"></i>La respuesta es la ${letras[it.orden.indexOf(q.k)]}.`}</b>${porqueHtml(it)}${guiaDe(q) ? `<a class="cd-fb-guia" href="${guiaDe(q)}" target="_blank" rel="noopener"><i class="fas fa-book-open me-1"></i>Estudiar la guía de ${esc(q.t)}</a>` : ''}</div>` : '';
         $('#cd-prueba').innerHTML = `<div class="cd-barra-prueba">
             <button class="btn btn-sm btn-outline-secondary" data-accion="salir"><i class="fas fa-arrow-left me-1"></i>Salir</button>
             <span class="flex-grow-1 small fw-semibold">${esc(P.titulo)} · Pregunta ${P.idx + 1} de ${P.items.length}</span>
@@ -516,10 +586,10 @@
             ${sim ? `<button class="btn btn-sm btn-success" data-accion="terminar">Terminar (${respondidas}/${P.items.length})</button>` : ''}</div>
           <div class="cd-progreso"><span style="width:${Math.round((sim ? respondidas : P.idx + (resp ? 1 : 0)) / P.items.length * 100)}%"></span></div>
           <div class="cd-preg">
-            <div class="cd-etq">${esc(nombreComp(q.c))}${q.t ? ' · ' + esc(q.t) : ''} · ${['', 'fácil', 'media', 'difícil'][q.d] || ''}</div>
+            <div class="cd-etq">${esc(nombreComp(q.c))}${q.t ? ' · ' + esc(q.t) : ''} · ${q.d === 4 ? '<span class="cd-experto"><i class="fas fa-crown me-1"></i>experto</span>' : ['', 'fácil', 'media', 'difícil'][q.d] || ''}</div>
             ${q.x ? `<div class="cd-contexto">${texto(q.x)}</div>` : ''}
             <div class="cd-enunciado">${texto(q.e)}</div>
-            <div class="cd-ops">${opciones}</div>${fb}
+            <div class="cd-ops">${opciones}</div>${pistasHtml}${fb}
             <div class="cd-nav">
               <button class="btn btn-outline-secondary" data-accion="ant" ${P.idx ? '' : 'disabled'}><i class="fas fa-chevron-left"></i></button>
               ${P.idx < P.items.length - 1 ? `<button class="btn btn-primary" data-accion="sig" ${!sim && !resp ? 'disabled' : ''}>Siguiente <i class="fas fa-chevron-right ms-1"></i></button>`
@@ -529,9 +599,11 @@
           </div>`;
         pintarReloj();
     }
-    function anotar(q, bien) {
+    function anotar(q, bien, conPista) {
         const s = prog.p[q.id] = prog.p[q.id] || {c: 0, n: '', a: 0, i: 0};
-        s.i++; if (bien) s.a++;
+        s.i++;
+        if (bien && conPista) { s.n = sumarDias(HOY, 1); prog.dias[HOY] = (prog.dias[HOY] || 0) + 1; return; }   // con pista: se repasa mañana
+        if (bien) s.a++;
         s.c = bien ? Math.min(5, s.c + 1) : 0;
         s.n = sumarDias(HOY, bien ? DIAS_CAJA[s.c] || 30 : 1);
         prog.dias[HOY] = (prog.dias[HOY] || 0) + 1;
@@ -540,7 +612,7 @@
         const it = prueba.items[prueba.idx];
         if (prueba.modo === 'simulacro') { it.resp = o; pintarPrueba(); return; }
         if (it.resp !== null) return;
-        it.resp = o; anotar(it.q, o === it.q.k); guardar(); pintarPrueba();
+        it.resp = o; anotar(it.q, o === it.q.k, (it.pv || 0) > 0); guardar(); pintarPrueba();
     }
     function terminar() {
         const P = prueba; if (!P) return;
@@ -564,7 +636,7 @@
         const cambios = [];
         if (P.dominio) {
             const porT = {};
-            for (const it of P.items) if (it.q.t) { const k = it.q.c + '|' + it.q.t, x = porT[k] = porT[k] || [0, 0, it.q.t]; x[1]++; if (it.resp === it.q.k) x[0]++; }
+            for (const it of P.items) if (it.q.t) { const k = it.q.c + '|' + it.q.t, x = porT[k] = porT[k] || [0, 0, it.q.t]; x[1]++; if (it.resp === it.q.k) x[0] += it.pv ? 0.5 : 1; }
             for (const [k, [a, n, t]] of Object.entries(porT)) {
                 if (P.dominio === 'reto' ? k !== P.reto : n < 2) continue;
                 const antes = nivel(k); anotarTema(k, a / n * 100); cambios.push({t, antes, despues: nivel(k)});
@@ -583,7 +655,7 @@
         const debil = Object.entries(comp).filter(([, [a, n]]) => n >= 3).sort((x, y) => x[1][0] / x[1][1] - y[1][0] / y[1][1])[0];
         $('#cd-prueba').innerHTML = `<div class="cd-resultado">
             <div class="cd-res-cifra ${pct >= 80 ? 'bien' : pct >= 60 ? 'medio' : 'bajo'}">${pct}%</div>
-            <div class="fw-bold">${bien} de ${P.items.length} correctas${sim ? ` · ${Math.round(seg / 60)} min` : ''}</div>
+            <div class="fw-bold">${bien} de ${P.items.length} correctas${sim ? ` · ${Math.round(seg / 60)} min` : ''}${P.items.some(x => x.pv && x.resp === x.q.k) ? ` <span class="small text-muted">(${P.items.filter(x => x.pv && x.resp === x.q.k).length} con pista)</span>` : ''}</div>
             ${cambios.length ? `<div class="cd-cambios">${cambios.map(c => `<div class="${c.despues > c.antes ? 'sube' : c.despues < c.antes ? 'baja' : ''}"><span>${esc(c.t)}</span>${insignia(c.antes, true)}<i class="fas fa-arrow-right"></i>${insignia(c.despues)}${c.despues > c.antes && c.despues >= 2 ? '<b class="ms-1">¡Subió de nivel!</b>' : ''}</div>`).join('')}</div>` : ''}
             ${P.dominio === 'reto' && cambios.length && cambios[0].despues < 4 ? `<div class="small text-muted mt-1">${cambios[0].despues >= 3 ? 'Para «Dominado» necesita 90% o más en el próximo reto.' : 'Repase la guía del tema y vuelva a intentarlo: cada reto trae preguntas en otro orden.'}</div>` : ''}
             ${debil && !P.reto && debil[1][0] / debil[1][1] < 0.8 ? `<div class="small mt-1">Para reforzar: <b>${esc(nombreComp(debil[0]))}</b> (${Math.round(debil[1][0] / debil[1][1] * 100)}%).</div>` : ''}
@@ -594,8 +666,8 @@
           </div>
           ${malas.length ? `<h3 class="h6 fw-bold mt-3">Revise las que falló</h3>${malas.map(it => `<div class="cd-revisa">
               ${it.q.x ? `<div class="cd-contexto small">${texto(it.q.x)}</div>` : ''}<div class="fw-semibold">${texto(it.q.e)}</div>
-              <div class="small mt-1">${it.resp === null ? '<span class="text-muted">Sin responder.</span>' : `<span class="text-danger"><i class="fas fa-xmark me-1"></i>Usted: ${texto(it.q.o[it.resp])}</span>`}<br><span class="text-success"><i class="fas fa-check me-1"></i>Correcta: ${texto(it.q.o[it.q.k])}</span></div>
-              ${it.q.ex ? `<div class="small text-muted mt-1">${texto(it.q.ex)}</div>` : ''}${guiaDe(it.q) ? `<a class="small" href="${guiaDe(it.q)}" target="_blank" rel="noopener"><i class="fas fa-book-open me-1"></i>Guía: ${esc(it.q.t)}</a>` : ''}</div>`).join('')}` : ''}`;
+              <div class="small mt-1">${it.resp === null ? '<span class="text-muted">Sin responder.</span>' : `<span class="text-danger"><i class="fas fa-xmark me-1"></i>Usted (${'ABCD'[it.orden.indexOf(it.resp)]}): ${texto(it.q.o[it.resp])}</span>`}<br><span class="text-success"><i class="fas fa-check me-1"></i>Correcta (${'ABCD'[it.orden.indexOf(it.q.k)]}): ${texto(it.q.o[it.q.k])}</span></div>
+              <div class="small">${porqueHtml(it)}</div>${guiaDe(it.q) ? `<a class="small" href="${guiaDe(it.q)}" target="_blank" rel="noopener"><i class="fas fa-book-open me-1"></i>Guía: ${esc(it.q.t)}</a>` : ''}</div>`).join('')}` : ''}`;
         prueba = {modo: 'fin', malas: malas.map(x => x.q)};
     }
     function salir() {
@@ -668,6 +740,7 @@
             while (sel.length < Math.min(n, qs.length)) for (const c of cs) { if (porC[c].length && sel.length < n) sel.push(porC[c].shift()); }
             empezar('simulacro', mezclar(sel), {seg: t, titulo: 'Simulacro'});
         }
+        else if (a === 'pista' && prueba && prueba.items) { const it = prueba.items[prueba.idx]; it.pv = Math.min(pistasDe(it).length, (it.pv || 0) + 1); pintarPrueba(); }
         else if (a === 'sig') { prueba.idx++; pintarPrueba(); }
         else if (a === 'ant') { prueba.idx--; pintarPrueba(); }
         else if (a === 'terminar') terminar();
@@ -682,6 +755,7 @@
     });
     raiz.addEventListener('change', e => {
         if (e.target.id === 'cd-meta') { prog.meta = +e.target.value || 20; guardar(); pintarHoy(); }
+        if (e.target.id === 'cd-nivel-sel') { const v = +e.target.value; if (v) prog.niv[ruta] = v; else delete prog.niv[ruta]; guardar(); pintarNivel(banco[ruta] || []); }
     });
     // El anillo de hoy se actualiza solo mientras estudia.
     let ultimoMin = -1;

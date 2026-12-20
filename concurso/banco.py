@@ -1,12 +1,39 @@
 """Banco de preguntas del concurso: carga de las preguntas base, plantilla de Excel e importación."""
 import io
 import json
+import re
 from pathlib import Path
 
 from .models import COMPONENTES, RUTAS, Pregunta
 
 BASE = Path(__file__).resolve().parent / 'datos' / 'preguntas_base.json'
-COLUMNAS = ['Rutas', 'Componente', 'Tema', 'Contexto', 'Enunciado', 'A', 'B', 'C', 'D', 'Correcta', 'Explicación', 'Dificultad']
+COLUMNAS = ['Rutas', 'Componente', 'Tema', 'Contexto', 'Enunciado', 'A', 'B', 'C', 'D', 'Correcta', 'Explicación', 'Dificultad',
+            'Pista 1', 'Pista 2', 'Pista 3', 'Por qué A', 'Por qué B', 'Por qué C', 'Por qué D']
+# Banco ampliado (lotes nuevos con pistas, explicación por opción y nivel experto).
+AMPLIACION = BASE.parent / 'preguntas_ampliacion.json'
+
+
+def separar_por_que(explicacion, opciones):
+    """Las preguntas de estudio traen «Por qué no las otras:» dentro de la explicación, con una línea por opción
+    («- «texto de la opción»: razón»). Devuelve (explicación sin esa parte, [razón A, B, C, D]) o (explicación, [])."""
+    ex = explicacion or ''
+    m = re.search(r'\n*Por qué no las otras:\s*\n', ex)
+    if not m:
+        return ex, []
+    cab, resto, fuente = ex[:m.start()].strip(), ex[m.end():], ''
+    mf = re.search(r'\n\s*\n(Fuente:.*)$', resto, re.S)
+    if mf:
+        fuente, resto = mf.group(1).strip(), resto[:mf.start()]
+    pq = [''] * 4
+    for txt, razon in re.findall(r'^- «(.+?)»: (.+)$', resto, re.M):
+        txt = txt.strip()
+        idx = [i for i, o in enumerate(opciones) if o.strip() == txt or (txt.endswith('…') and o.strip().startswith(txt[:-1].rstrip()))]
+        if len(idx) != 1:
+            return ex, []
+        pq[idx[0]] = razon.strip()
+    if not any(pq):
+        return ex, []
+    return cab + ('\n\n' + fuente if fuente else ''), pq
 
 
 GUIAS_BASE = BASE.parent / 'guias_base.json'
@@ -61,17 +88,30 @@ def cargar_base(modelo=Pregunta, archivo=None):
     """Agrega las preguntas base que falten (por su clave). No toca las que ya existen ni las editadas."""
     datos = json.loads((archivo or BASE).read_text(encoding='utf-8'))
     existentes = set(modelo.objects.exclude(clave=None).values_list('clave', flat=True))
+    # Las migraciones viejas usan el modelo de su época, sin pistas ni explicación por opción.
+    nuevo = {f.name for f in modelo._meta.get_fields()} >= {'por_que', 'pistas'}
     nuevas = []
     for p in datos:
         if p['clave'] in existentes:
             continue
         o = p['opciones']
+        ex, extra = p.get('explicacion', ''), {}
+        if nuevo:
+            pq = p.get('por_que') or []
+            if not pq:
+                ex, pq = separar_por_que(ex, o)
+            extra = {'por_que': pq, 'pistas': '\n'.join(p.get('pistas') or [])}
         nuevas.append(modelo(clave=p['clave'], rutas=' '.join(p['rutas']), componente=p['componente'], tema=p['tema'],
                              contexto=p.get('contexto', ''), enunciado=p['enunciado'], opcion_a=o[0], opcion_b=o[1],
                              opcion_c=o[2], opcion_d=o[3], correcta='ABCD'[p['correcta']],
-                             explicacion=p.get('explicacion', ''), dificultad=p.get('dificultad', 2)))
+                             explicacion=ex, dificultad=p.get('dificultad', 2), **extra))
     modelo.objects.bulk_create(nuevas)
     return len(nuevas)
+
+
+def cargar_todo(modelo=Pregunta):
+    """Todas las preguntas que trae la plataforma (base, planes de estudio y banco ampliado) que falten."""
+    return sum(cargar_base(modelo, archivo=a) for a in (BASE, ESTUDIO_PREGUNTAS, AMPLIACION) if a.exists())
 
 
 def _codigo(valor, opciones):
@@ -91,12 +131,15 @@ def plantilla_excel():
     ws.title = 'Preguntas'
     ws.append(COLUMNAS)
     ws.append(['matematicas', 'disciplinar', 'Geometría', '', '¿Cuánto suman los ángulos interiores de un triángulo?',
-               '90°', '180°', '270°', '360°', 'B', 'En todo triángulo los ángulos interiores suman 180°.', 1])
+               '90°', '180°', '270°', '360°', 'B', 'En todo triángulo los ángulos interiores suman 180°.', 1,
+               'Piense en lo que pasa si recorta las tres esquinas y las junta.', 'Las tres esquinas juntas forman una línea recta.', '',
+               '90° es un solo ángulo recto, no la suma de los tres.', '', '270° son tres ángulos rectos: ningún triángulo los tiene.',
+               '360° es la suma de los ángulos de un cuadrilátero.'])
     for c in ws[1]:
         c.font = Font(bold=True, color='FFFFFF')
         c.fill = PatternFill('solid', fgColor='1E3A8A')
         c.alignment = Alignment(wrap_text=True, vertical='center')
-    for col, ancho in zip('ABCDEFGHIJKL', [22, 16, 18, 40, 50, 24, 24, 24, 24, 10, 50, 10]):
+    for col, ancho in zip('ABCDEFGHIJKLMNOPQRS', [22, 16, 18, 40, 50, 24, 24, 24, 24, 10, 50, 10, 36, 36, 36, 36, 36, 36, 36]):
         ws.column_dimensions[col].width = ancho
     ayuda = wb.create_sheet('Instrucciones')
     filas = [['Cómo llenar la plantilla'], [''],
@@ -107,7 +150,9 @@ def plantilla_excel():
              ['A, B, C, D', 'Las cuatro opciones de respuesta.'],
              ['Correcta', 'La letra de la opción correcta: A, B, C o D.'],
              ['Explicación', 'Por qué esa es la respuesta (se muestra al practicar).'],
-             ['Dificultad', '1 fácil, 2 media, 3 difícil.'], [''],
+             ['Dificultad', '1 fácil, 2 media, 3 difícil, 4 experto (las opciones se parecen y cambia una palabra clave).'],
+             ['Pista 1 a 3', 'Opcionales. Ayudas que se ven al estudiar, una por una, sin revelar la respuesta.'],
+             ['Por qué A a D', 'Opcionales. Por qué cada opción es o no es la correcta (se muestra después de responder).'], [''],
              ['Escriba preguntas propias. No copie preguntas de pruebas oficiales ni de libros con derechos de autor.']]
     for f in filas:
         ayuda.append(f)
@@ -129,7 +174,7 @@ def importar_excel(archivo):
         if n > 2001:
             errores.append('Se leen máximo 2000 filas por archivo.')
             break
-        v = [('' if x is None else str(x).strip()) for x in (list(fila) + [None] * 12)[:12]]
+        v = [('' if x is None else str(x).strip()) for x in (list(fila) + [None] * 19)[:19]]
         if not any(v):
             continue
         rutas = [r for r in v[0].lower().replace(',', ' ').split() if r in RUTAS]
@@ -142,12 +187,14 @@ def importar_excel(archivo):
             errores.append(f'Fila {n}: revise {", ".join(falta)}.')
             continue
         try:
-            dif = min(3, max(1, int(float(v[11] or 2))))
+            dif = min(4, max(1, int(float(v[11] or 2))))
         except ValueError:
             dif = 2
         Pregunta.objects.create(rutas=' '.join(dict.fromkeys(rutas)), componente=comp, tema=v[2][:80], contexto=v[3][:4000],
                                 enunciado=v[4][:4000], opcion_a=v[5][:1000], opcion_b=v[6][:1000], opcion_c=v[7][:1000],
-                                opcion_d=v[8][:1000], correcta=correcta, explicacion=v[10][:4000], dificultad=dif)
+                                opcion_d=v[8][:1000], correcta=correcta, explicacion=v[10][:4000], dificultad=dif,
+                                pistas='\n'.join(x[:500] for x in v[12:15] if x),
+                                por_que=[x[:1000] for x in v[15:19]] if any(v[15:19]) else [])
         creadas += 1
     wb.close()
     return creadas, errores

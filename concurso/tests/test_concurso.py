@@ -441,3 +441,90 @@ class PlanDeCuestionarios(TestCase):
         # Sin cuestionario largo ni descanso.
         pl = limpiar({'plan': {'rector': {'ini': '2026-12-01', 'dl': 0, 'des': 0}}})['plan']['rector']
         self.assertEqual((pl['dl'], pl['des']), (0, 0))
+
+
+class PistasYPorQue(TestCase):
+    """Pistas tipo Khan, explicación de cada opción y nivel experto."""
+
+    def test_separar_por_que(self):
+        from concurso.banco import separar_por_que
+        ops = ['Uno', 'Dos opciones largas que se recortan', 'Tres', 'Cuatro']
+        ex = ('Es la A por esto.\nPor qué no las otras:\n- «Dos opciones…»: no aplica.\n- «Tres»: es otra cosa.\n'
+              '- «Cuatro»: tampoco.\n\nFuente: Ley 115 de 1994, art. 1.')
+        texto, pq = separar_por_que(ex, ops)
+        self.assertNotIn('Por qué no las otras', texto)
+        self.assertIn('Fuente: Ley 115', texto)
+        self.assertEqual(pq, ['', 'no aplica.', 'es otra cosa.', 'tampoco.'])
+        self.assertEqual(separar_por_que('Sin detalle.', ops), ('Sin detalle.', []))
+
+    def test_la_migracion_separo_las_preguntas_de_estudio(self):
+        p = Pregunta.objects.filter(clave__startswith='em-').first()
+        self.assertIsNotNone(p)
+        self.assertNotIn('Por qué no las otras', p.explicacion)
+        letras = 'ABCD'
+        razones = p.lista_por_que()
+        self.assertEqual(len(razones), 4)
+        self.assertEqual(sum(1 for i, r in enumerate(razones) if r and letras[i] != p.correcta), 3)
+        d = p.como_dict()
+        self.assertEqual(d['pq'], razones)
+        self.assertEqual(d['pi'], [])
+
+    def test_pistas_maximo_tres(self):
+        p = Pregunta(enunciado='x', pistas='una\n\n dos \ntres\ncuatro')
+        self.assertEqual(p.lista_pistas(), ['una', 'dos', 'tres'])
+        self.assertEqual(Pregunta(enunciado='x').lista_por_que(), [])
+
+    def test_limpiar_nivel(self):
+        d = limpiar({'niv': {'matematicas': 9, 'rector': 'x', 'coordinador': 3, 'inventada': 2}})
+        self.assertEqual(d['niv'], {'matematicas': 4, 'rector': 1, 'coordinador': 3})
+
+    def test_editar_guarda_pistas_por_que_y_experto(self):
+        self.client.force_login(User.objects.create_superuser('jefe', password='x'))
+        datos = {'rutas': ['rector'], 'componente': 'gestion', 'tema': 'Prueba', 'contexto': '', 'enunciado': '¿Experta?',
+                 'opcion_a': 'a', 'opcion_b': 'b', 'opcion_c': 'c', 'opcion_d': 'd', 'correcta': 'B', 'dificultad': '4',
+                 'activa': '1', 'explicacion': 'Porque sí.', 'pistas': 'Mire el verbo.\nCompare b y c.',
+                 'por_que_a': 'No es a.', 'por_que_b': 'Es b.', 'por_que_c': 'No es c.', 'por_que_d': '', 'accion': 'guardar'}
+        self.assertEqual(self.client.post('/concurso/banco/nueva/', datos).status_code, 302)
+        p = Pregunta.objects.get(enunciado='¿Experta?')
+        self.assertEqual(p.dificultad, 4)
+        self.assertEqual(p.lista_pistas(), ['Mire el verbo.', 'Compare b y c.'])
+        self.assertEqual(p.lista_por_que(), ['No es a.', 'Es b.', 'No es c.', ''])
+        self.assertContains(self.client.get(f'/concurso/banco/{p.pk}/'), 'Mire el verbo.')
+
+    def test_importar_con_pistas_y_por_que(self):
+        from openpyxl import load_workbook
+        self.client.force_login(User.objects.create_superuser('jefe', password='x'))
+        wb = load_workbook(io.BytesIO(plantilla_excel()))
+        ws = wb['Preguntas']
+        ws.append(['rector', 'gestion', 'Tema', '', '¿Importada experta?', '1', '2', '3', '4', 'C', 'Expl.', 4,
+                   'Pista uno', 'Pista dos', '', 'no 1', 'no 2', 'sí 3', 'no 4'])
+        salida = io.BytesIO()
+        wb.save(salida)
+        salida.seek(0)
+        salida.name = 'preguntas.xlsx'
+        self.client.post('/concurso/banco/importar/', {'archivo': salida}, follow=True)
+        p = Pregunta.objects.get(enunciado='¿Importada experta?')
+        self.assertEqual((p.dificultad, p.lista_pistas(), p.lista_por_que()), (4, ['Pista uno', 'Pista dos'], ['no 1', 'no 2', 'sí 3', 'no 4']))
+
+    def test_ampliacion_bien_formada(self):
+        from concurso.banco import AMPLIACION
+        datos = json.loads(AMPLIACION.read_text(encoding='utf-8'))
+        claves = set()
+        for p in datos:
+            self.assertNotIn(p['clave'], claves)
+            claves.add(p['clave'])
+            self.assertEqual(len(p['opciones']), 4, p['clave'])
+            self.assertEqual(len(set(p['opciones'])), 4, p['clave'])
+            self.assertIn(p['correcta'], range(4))
+            self.assertIn(p.get('dificultad', 2), (1, 2, 3, 4))
+            self.assertTrue(set(p['rutas']) <= set(RUTAS), p['clave'])
+            for r in p['rutas']:
+                self.assertIn(p['componente'], RUTAS[r]['componentes'], p['clave'])
+            pq = p.get('por_que', [])
+            self.assertEqual(len(pq), 4, p['clave'])
+            self.assertTrue(all(x.strip() for x in pq), p['clave'])
+            self.assertTrue(1 <= len(p.get('pistas', [])) <= 3, p['clave'])
+            self.assertIn('Fuente:', p['explicacion'], p['clave'])
+            # Las pistas no pueden copiar la opción correcta.
+            for pi in p['pistas']:
+                self.assertNotIn(p['opciones'][p['correcta']].lower(), pi.lower(), p['clave'])

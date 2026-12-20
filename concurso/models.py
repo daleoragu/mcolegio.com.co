@@ -34,6 +34,9 @@ COMPONENTES = {
 }
 
 
+DIFICULTADES = [(1, 'Fácil'), (2, 'Media'), (3, 'Difícil'), (4, 'Experto')]
+
+
 class Pregunta(models.Model):
     """Una pregunta de práctica de selección múltiple con única respuesta."""
     clave = models.CharField(max_length=20, unique=True, null=True, blank=True,
@@ -49,7 +52,12 @@ class Pregunta(models.Model):
     opcion_d = models.TextField()
     correcta = models.CharField(max_length=1, choices=[(x, x) for x in 'ABCD'])
     explicacion = models.TextField(blank=True)
-    dificultad = models.PositiveSmallIntegerField(default=2, choices=[(1, 'Fácil'), (2, 'Media'), (3, 'Difícil')])
+    # Por qué cada opción es o no es la respuesta (lista de 4 textos, en el orden A-D; el de la correcta puede ir vacío
+    # porque lo dice la explicación) y pistas para estudiar (una por línea), como en Khan Academy.
+    por_que = models.JSONField(default=list, blank=True)
+    pistas = models.TextField(blank=True, help_text='Una pista por línea (máximo 3). No deben revelar la respuesta.')
+    # 4 = experto: las opciones se parecen mucho y cambia una palabra clave (un verbo, un plazo, un órgano).
+    dificultad = models.PositiveSmallIntegerField(default=2, choices=DIFICULTADES)
     activa = models.BooleanField(default=True)
     creada = models.DateTimeField(auto_now_add=True)
     actualizada = models.DateTimeField(auto_now=True)
@@ -66,7 +74,14 @@ class Pregunta(models.Model):
     def como_dict(self):
         return {'id': self.id, 'c': self.componente, 't': self.tema, 'x': self.contexto, 'e': self.enunciado,
                 'o': [self.opcion_a, self.opcion_b, self.opcion_c, self.opcion_d], 'k': 'ABCD'.index(self.correcta),
-                'ex': self.explicacion, 'd': self.dificultad}
+                'ex': self.explicacion, 'd': self.dificultad, 'pq': self.lista_por_que(), 'pi': self.lista_pistas()}
+
+    def lista_por_que(self):
+        pq = self.por_que if isinstance(self.por_que, list) else []
+        return [str(x or '') for x in pq[:4]] + [''] * (4 - len(pq[:4])) if any(pq) else []
+
+    def lista_pistas(self):
+        return [x.strip() for x in (self.pistas or '').splitlines() if x.strip()][:3]
 
 
 class ProgresoConcurso(models.Model):
