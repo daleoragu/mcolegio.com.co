@@ -9,13 +9,15 @@ import re
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.db.models import Q
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from . import banco as banco_mod
-from .models import (CATALOGO, CATEGORIAS_DOC, COMPONENTES, EXT_DOC, MAX_DOC, RUTAS, SECCIONES_GUIA, Documento, Guia,
+from .models import (CATALOGO, CATEGORIAS_DOC, COMPONENTES, EXT_DOC, MAX_DOC, MENU_RUTAS, RUTA_INICIAL, RUTAS, SECCIONES_GUIA,
+                     Documento, Guia, fuentes,
                      Pregunta, ProgresoConcurso)
 from .texto import a_html
 
@@ -87,11 +89,11 @@ def limpiar(d):
     salida['u'] = {c: [_entero(x, 0, 100) for x in v[-6:] if isinstance(x, (int, float))]
                    for c, v in list((d.get('u') or {}).items())[:40] if c in COMPONENTES and isinstance(v, list)}
     # Nivel de complejidad elegido a mano por módulo (si no está, va en automático).
-    salida['niv'] = {r: _entero(n, 1, 4) for r, n in list((d.get('niv') or {}).items())[:10] if r in RUTAS}
+    salida['niv'] = {r: _entero(n, 1, 4) for r, n in list((d.get('niv') or {}).items())[:40] if r in RUTAS}
     # Plan de cuestionarios progresivo por módulo: fecha de inicio, preguntas diarias de las dos primeras semanas,
     # cuánto se multiplica cada dos semanas, tope opcional y el resultado de cada día ([correctas, preguntas]).
     salida['plan'] = {}
-    for r, pl in list((d.get('plan') or {}).items())[:10]:
+    for r, pl in list((d.get('plan') or {}).items())[:40]:
         if r not in RUTAS or not isinstance(pl, dict) or not (isinstance(pl.get('ini'), str) and _FECHA.match(pl['ini'])):
             continue
         try:
@@ -140,13 +142,35 @@ def curso(request, ruta):
 
 
 def _resumen_rutas():
-    """Cada capacitación con sus unidades y el número de preguntas activas (para escoger cuál tomar)."""
-    activas = list(Pregunta.objects.filter(activa=True).values_list('rutas', flat=True))
+    """Cada capacitación con sus unidades, los temas y preguntas activas de cada una (contando el material que
+    comparte con su ruta de base) y si ya está completa o solo con las unidades comunes."""
+    from .lecciones import ordenar_temas
+    filas = [(set(rs.split()), c, t) for rs, c, t in Pregunta.objects.filter(activa=True).values_list('rutas', 'componente', 'tema')]
     salida = []
     for k, v in RUTAS.items():
-        salida.append({'id': k, 'nombre': v['nombre'], 'icono': v['icono'],
-                       'unidades': [COMPONENTES[c] for c in v['componentes']],
-                       'n': sum(1 for rs in activas if k in rs.split())})
+        fu = {c: set(fuentes(k, c)) for c in v['componentes']}
+        temas, cuenta = {c: set() for c in fu}, {c: 0 for c in fu}
+        for rs, c, t in filas:
+            if c in fu and rs & fu[c]:
+                cuenta[c] += 1
+                if t:
+                    temas[c].add(t)
+        comps = [{'id': c, 'nombre': COMPONENTES[c], 'temas': ordenar_temas(c, temas[c]), 'n': cuenta[c],
+                  'nota': v.get('notas', {}).get(c, '')} for c in v['componentes']]
+        listas = sum(1 for c in comps if c['n'])
+        salida.append({'id': k, 'nombre': v['nombre'], 'corto': v.get('corto', v['nombre']), 'icono': v['icono'],
+                       'personaje': v.get('personaje', ''), 'claves': v.get('claves', ''), 'componentes': comps,
+                       'n': sum(cuenta.values()), 'listas': listas, 'completa': listas == len(comps)})
+    return salida
+
+
+def _catalogo(request, resumen):
+    """El catálogo con cada capacitación resuelta (nombre, preguntas, estado y su enlace propio), en su orden."""
+    por_id = {r['id']: r for r in _enlaces(request, resumen)}
+    salida = []
+    for g in CATALOGO:
+        cursos = [dict(c, items=[por_id[m] for m in c['modulos'] if m in por_id]) for c in g['cursos']]
+        salida.append(dict(g, cursos=cursos, n=sum(len(c['items']) for c in cursos)))
     return salida
 
 
@@ -158,7 +182,7 @@ def escoger(request):
     progreso = ProgresoConcurso.objects.filter(usuario=request.user).first()
     actual = limpiar(progreso.datos if progreso else {})['ruta']
     return render(request, 'concurso/escoger.html', {
-        'base': _base(request), 'catalogo': CATALOGO, 'lista': _enlaces(request, _resumen_rutas()), 'actual': actual,
+        'base': _base(request), 'catalogo': _catalogo(request, _resumen_rutas()), 'actual': actual,
     })
 
 
@@ -175,18 +199,7 @@ def _inicio(request, ruta_ini='', unidad_ini=''):
         raise Http404
     progreso = ProgresoConcurso.objects.filter(usuario=request.user).first()
     prog = limpiar(progreso.datos if progreso else {})
-    activas = Pregunta.objects.filter(activa=True)
-    # Temas de cada componente por ruta (para la barra de dominio y las unidades), en orden alfabético.
-    pares = {}
-    for rutas_txt, comp, tema in activas.values_list('rutas', 'componente', 'tema'):
-        for r in rutas_txt.split():
-            if r in RUTAS and tema:
-                pares.setdefault(r, {}).setdefault(comp, set()).add(tema)
-    rutas = []
-    for k, v in RUTAS.items():
-        comps = [{'id': c, 'nombre': COMPONENTES[c], 'temas': sorted(pares.get(k, {}).get(c, []))} for c in v['componentes']]
-        rutas.append({'id': k, 'nombre': v['nombre'], 'icono': v['icono'], 'componentes': comps,
-                      'n': sum(1 for p in activas.values_list('rutas', flat=True) if k in p.split())})
+    rutas = _resumen_rutas()
     # Mapa «componente|tema» -> guía (enlace y si tiene video), para Guía · Video · Reto de cada tema.
     guias = {}
     # Un tema puede tener varias guías (la explicación y las fichas de repaso): va la que tenga video, si no la primera.
@@ -213,16 +226,13 @@ def _inicio(request, ruta_ini='', unidad_ini=''):
                       for sl in lista] for c, lista in R.por_componente().items()}
     # Sin curso elegido todavía (ni guardado ni en el enlace): primero «Escoja qué capacitación quiere tomar».
     elegida = bool(ruta_ini or request.GET or prog['ruta'])
-    escoger_lista = [] if elegida else _enlaces(request, [
-        {'id': r['id'], 'nombre': r['nombre'], 'icono': r['icono'], 'n': r['n'],
-         'unidades': [c['nombre'] for c in r['componentes']]} for r in rutas])
+    catalogo = _catalogo(request, [dict(r) for r in rutas])
     return render(request, 'concurso/inicio.html', {
         'base': _base(request), 'rutas': rutas, 'normas_unidad': normas_unidad, 'men_unidad': men_unidad, 'progreso': prog,
         'lecciones': L.para_inicio(), 'ruta_ini': ruta_ini, 'unidad_ini': unidad_ini,
         'hoy': datetime.date.today().isoformat(), 'es_admin': request.user.is_superuser, 'guias': guias,
-        'catalogo': CATALOGO, 'pestana': 'practicar',
-        'ruta_elegida': elegida, 'escoger_lista': escoger_lista, 'actual': prog['ruta'],
-        'ruta_nombre': RUTAS[ruta_ini or prog['ruta'] or next(iter(RUTAS))]['nombre'],
+        'catalogo': catalogo, 'pestana': 'practicar', 'ruta_elegida': elegida, 'actual': prog['ruta'],
+        'ruta_nombre': RUTAS[ruta_ini or prog['ruta'] or RUTA_INICIAL]['nombre'],
     })
 
 
@@ -230,8 +240,13 @@ def _inicio(request, ruta_ini='', unidad_ini=''):
 def preguntas(request, ruta):
     if not puede_entrar(request.user) or ruta not in RUTAS:
         raise Http404
-    qs = Pregunta.objects.filter(activa=True, rutas__contains=ruta, componente__in=RUTAS[ruta]['componentes'])
-    return JsonResponse({'preguntas': [p.como_dict() for p in qs if ruta in p.lista_rutas()]})
+    filtro = Q()
+    for c in RUTAS[ruta]['componentes']:
+        for f in fuentes(ruta, c):
+            filtro |= Q(componente=c, rutas__contains=f)
+    qs = Pregunta.objects.filter(filtro, activa=True)
+    # Comprobación exacta (rutas__contains también encontraría un id dentro de otro).
+    return JsonResponse({'preguntas': [p.como_dict() for p in qs if set(p.lista_rutas()) & set(fuentes(ruta, p.componente))]})
 
 
 @require_POST
@@ -390,13 +405,18 @@ def cargar_base_vista(request):
 
 
 # --- Guías de estudio ---------------------------------------------------------------------------------------------
+def _sirve(obj, ruta, comp=None):
+    """¿Esta guía o documento sirve para la ruta? Es suya o de la ruta con la que comparte ese componente."""
+    return bool(set(obj.lista_rutas()) & set(fuentes(ruta, comp)))
+
+
 def _ruta_pedida(request):
     r = request.GET.get('ruta', '')
     if r in RUTAS:
         return r
     progreso = ProgresoConcurso.objects.filter(usuario=request.user).first()
     r = (progreso.datos or {}).get('ruta') if progreso else None
-    return r if r in RUTAS else next(iter(RUTAS))
+    return r if r in RUTAS else RUTA_INICIAL
 
 
 @login_required
@@ -405,10 +425,10 @@ def guias(request):
         raise Http404
     ruta = _ruta_pedida(request)
     secciones = ['general'] + RUTAS[ruta]['componentes']
-    todas = [g for g in Guia.objects.filter(activa=True, seccion__in=secciones) if ruta in g.lista_rutas()]
+    todas = [g for g in Guia.objects.filter(activa=True, seccion__in=secciones) if _sirve(g, ruta, g.seccion)]
     grupos = [{'id': s, 'nombre': SECCIONES_GUIA[s], 'guias': [g for g in todas if g.seccion == s]} for s in secciones]
     return render(request, 'concurso/guias.html', {
-        'base': _base(request), 'ruta': ruta, 'rutas': RUTAS, 'grupos': [g for g in grupos if g['guias']],
+        'base': _base(request), 'ruta': ruta, 'rutas': RUTAS, 'menu_rutas': MENU_RUTAS, 'grupos': [g for g in grupos if g['guias']],
         'es_admin': request.user.is_superuser, 'pestana': 'guias',
     })
 
@@ -442,10 +462,10 @@ def guia(request, pk):
         raise Http404
     g = get_object_or_404(Guia, pk=pk, activa=True)
     ruta = _ruta_pedida(request)
-    if ruta not in g.lista_rutas():
+    if not _sirve(g, ruta, g.seccion):
         ruta = g.lista_rutas()[0]
     hermanas = [x for x in Guia.objects.filter(activa=True, seccion=g.seccion).only('id', 'titulo', 'rutas', 'tema', 'resumen')
-                if ruta in x.lista_rutas()]
+                if _sirve(x, ruta, g.seccion)]
     mismo_tema = [x for x in hermanas if g.tema and x.tema == g.tema and x.pk != g.pk]
     i = next((k for k, x in enumerate(hermanas) if x.pk == g.pk), 0)
     n_preg = Pregunta.objects.filter(activa=True, componente=g.seccion, tema=g.tema).count() if g.tema else 0
@@ -501,12 +521,12 @@ def documentos(request):
     if not puede_entrar(request.user):
         raise Http404
     ruta = _ruta_pedida(request)
-    docs = [d for d in Documento.objects.filter(activo=True) if ruta in d.lista_rutas()]
+    docs = [d for d in Documento.objects.filter(activo=True) if _sirve(d, ruta)]
     for d in docs:
         d.html = a_html(d.explicacion)
     grupos = [{'id': k, 'nombre': v, 'docs': [d for d in docs if d.categoria == k]} for k, v in CATEGORIAS_DOC.items()]
     return render(request, 'concurso/documentos.html', {
-        'base': _base(request), 'ruta': ruta, 'rutas': RUTAS, 'grupos': [g for g in grupos if g['docs']],
+        'base': _base(request), 'ruta': ruta, 'rutas': RUTAS, 'menu_rutas': MENU_RUTAS, 'grupos': [g for g in grupos if g['docs']],
         'es_admin': request.user.is_superuser, 'pestana': 'documentos',
     })
 
@@ -602,7 +622,7 @@ def normas(request):
     for c in RUTAS[ruta]['componentes']:
         vistos += [s for s in por_comp_men.get(c, []) if s not in vistos]
     return render(request, 'concurso/normas.html', {
-        'base': _base(request), 'ruta': ruta, 'rutas': RUTAS, 'unidades': unidades, 'compilado': compilado,
+        'base': _base(request), 'ruta': ruta, 'rutas': RUTAS, 'menu_rutas': MENU_RUTAS, 'unidades': unidades, 'compilado': compilado,
         'referentes': [R.info(s) for s in vistos], 'otros_men': R.OTROS,
         'es_admin': request.user.is_superuser, 'pestana': 'normas',
     })

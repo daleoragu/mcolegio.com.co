@@ -1,35 +1,50 @@
-mejoras-mcolegio 0201 — Capacitaciones: «Escoja qué capacitación quiere tomar»
-===============================================================================
+MEJORAS MCOLEGIO 0203: unidad «Saberes de orientación escolar» (docente orientador)
+====================================================================================
 
 QUÉ TRAE
-- Página nueva para escoger la capacitación: /concurso/capacitaciones/
-  Cada curso (Docente de matemáticas, Directivo docente: coordinador, Directivo docente: rector)
-  sale en una tarjeta con sus 6 unidades, el número de preguntas, su enlace visible y los botones
-  «Tomar esta capacitación» y «Copiar enlace». «Colegio» queda como «Muy pronto».
-- Enlace propio de cada curso, para abrirlo directo o compartirlo:
-    /concurso/curso/matematicas/
-    /concurso/curso/coordinador/
-    /concurso/curso/rector/
-  Al abrir un enlace, esa capacitación queda como la elegida.
-- En la página de práctica, el botón que decía «Explorar cursos» ahora dice
-  «Escoja qué capacitación quiere tomar» y debajo muestra el curso que tiene abierto.
-  El menú trae cada curso como enlace (Ctrl+clic lo abre en otra pestaña) con un botón para copiarlo
-  y el enlace «Ver todas con su enlace».
-- Quien entra por primera vez (sin curso escogido) ve primero el selector; después entra directo a su curso.
-- La miga «Capacitaciones» (arriba del título) y el menú superior («Escoger capacitación») llevan al selector.
+- La unidad propia del docente orientador ya tiene contenido. La capacitación
+  «Docente orientador» queda Completa (6 de 6 unidades).
+- 8 lecciones, cada una con su guía de estudio, sus presentaciones y textos
+  oficiales de las normas, y su reto:
+    1. El servicio de orientación escolar
+    2. El orientador en la convivencia escolar
+    3. Detección, protocolos y remisión
+    4. Confidencialidad, registro y seguimiento
+    5. Proyecto de vida y orientación socio-ocupacional
+    6. Educación para la sexualidad y proyectos pedagógicos
+    7. Inclusión y PIAR desde la orientación
+    8. Familias y escuela para padres
+- 48 preguntas nuevas, todas de elaboración propia, con dos pistas, el porqué de
+  cada opción y niveles de dificultad del 2 al 4. Las citas de normas se
+  verificaron contra los textos oficiales que ya están en la plataforma.
+- Las guías ahora muestran tablas.
 
 CÓMO INSTALAR
-1. Copie el contenido de esta carpeta sobre la raíz del repositorio (reemplace los archivos).
-   NO trae config/settings.py ni config/urls.py: no los toque.
-2. No hay migraciones nuevas.
-3. Suba a GitHub (master) y deje que DigitalOcean despliegue. collectstatic se ejecuta solo
-   (hay un archivo nuevo: concurso/static/concurso/copiar.js).
+1. Copie el contenido de la carpeta «mejoras-mcolegio» encima del proyecto,
+   respetando las carpetas (reemplace los archivos que pregunte).
+2. Suba los cambios a GitHub (rama master) como siempre.
+3. En DigitalOcean, después del despliegue, debe correr la migración nueva:
+       python manage.py migrate
+   (Es la 0015_unidad_orientacion: carga las 8 guías y las 48 preguntas.
+   No borra ni cambia nada de lo que ya existe.)
+4. Si usa collectstatic en el despliegue, se encarga solo del CSS nuevo.
 
-ARCHIVOS
-concurso/views.py, concurso/urls.py
-concurso/templates/concurso/escoger.html (nuevo)
-concurso/templates/concurso/includes/_tarjetas_capacitacion.html (nuevo)
-concurso/templates/concurso/includes/_cabeza.html, concurso/templates/concurso/inicio.html
-concurso/static/concurso/concurso.css, concurso/static/concurso/concurso.js
-concurso/static/concurso/copiar.js (nuevo)
-notas/templates/notas/includes/_topbar.html
+ARCHIVOS (11)
+  concurso/banco.py
+  concurso/datos/generar_guias.py
+  concurso/datos/guias_base.json
+  concurso/datos/guias_orientacion.py              (nuevo)
+  concurso/datos/preguntas_orientacion.json        (nuevo)
+  concurso/lecciones.py
+  concurso/migrations/0015_unidad_orientacion.py   (nuevo)
+  concurso/normas.py
+  concurso/static/concurso/concurso.css
+  concurso/texto.py
+  concurso/views.py
+
+No hay archivos para borrar. No toca config/settings.py.
+
+CÓMO PROBAR
+- Entre a /concurso/curso/orientador/ y abra «Unidad 3: Saberes de orientación
+  escolar». Deben salir las 8 lecciones en el orden de arriba.
+- En /concurso/capacitaciones/#orientacion el orientador debe decir «Completa».

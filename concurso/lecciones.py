@@ -62,7 +62,30 @@ TEMA_LECCIONES = {
     'Peticiones y respuestas': ['n:ley-1755-2015'],
     'Recursos y gratuidad': ['n:decreto-4791-2008'],
     'Diálogo con las familias': ['n:ley-2025-2020'],
+    # Saberes de orientación escolar (docente orientador)
+    'El servicio de orientación escolar': ['n:decreto-1860-1994', 'n:ley-115-1994', 'n:decreto-1850-2002'],
+    'El orientador en la convivencia escolar': ['n:ley-1620-2013'],
+    'Detección, protocolos y remisión': ['n:decreto-1965-2013', 'n:ley-1098-2006'],
+    'Confidencialidad, registro y seguimiento': ['n:decreto-1965-2013', 'n:ley-1620-2013'],
+    'Proyecto de vida y orientación socio-ocupacional': ['n:ley-115-1994', 'n:decreto-1860-1994'],
+    'Educación para la sexualidad y proyectos pedagógicos': ['n:ley-1620-2013', 'n:ley-115-1994'],
+    'Inclusión y PIAR desde la orientación': ['n:decreto-1421-2017'],
+    'Familias y escuela para padres': ['n:ley-2025-2020', 'n:decreto-459-2024'],
 }
+
+
+# Orden de las lecciones en la unidad cuando no debe ser alfabético (por defecto los temas salen en orden alfabético).
+ORDEN_TEMAS = {
+    'orientacion': ['El servicio de orientación escolar', 'El orientador en la convivencia escolar',
+                    'Detección, protocolos y remisión', 'Confidencialidad, registro y seguimiento',
+                    'Proyecto de vida y orientación socio-ocupacional', 'Educación para la sexualidad y proyectos pedagógicos',
+                    'Inclusión y PIAR desde la orientación', 'Familias y escuela para padres'],
+}
+
+
+def ordenar_temas(componente, temas):
+    orden = ORDEN_TEMAS.get(componente, [])
+    return sorted(temas, key=lambda t: (orden.index(t) if t in orden else len(orden), t))
 
 
 def existe(clave):
