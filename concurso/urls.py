@@ -6,6 +6,8 @@ app_name = 'concurso'
 
 urlpatterns = [
     path('', views.inicio, name='inicio'),
+    path('capacitaciones/', views.escoger, name='escoger'),
+    path('curso/<str:ruta>/', views.curso, name='curso'),
     path('unidad/<str:ruta>/<str:comp>/', views.unidad, name='unidad'),
     path('preguntas/<str:ruta>/', views.preguntas, name='preguntas'),
     path('guardar/', views.guardar, name='guardar'),

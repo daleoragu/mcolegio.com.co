@@ -126,7 +126,8 @@
                     <button type="button" class="mc-grupo-tit"><i class="fas fa-graduation-cap fa-fw me-2"></i>Capacitaciones<i class="fas fa-chevron-down mc-flecha"></i></button>
                     <div class="mc-grupo-items">
                         {% with rn=request.resolver_match.url_name %}{% with en_concurso=request.resolver_match.app_name %}
-                        <a class="dropdown-item {% if en_concurso == 'concurso' and rn == 'inicio' or en_concurso == 'concurso' and rn == 'unidad' %}active{% endif %}" href="{{ url_concurso }}"><i class="fas fa-award fa-fw me-2 text-muted"></i>Concurso docente: practicar</a>
+                        <a class="dropdown-item {% if en_concurso == 'concurso' and rn == 'escoger' %}active{% endif %}" href="{% url 'concurso:escoger' %}"><i class="fas fa-hand-pointer fa-fw me-2 text-muted"></i>Escoger capacitación</a>
+                        <a class="dropdown-item {% if en_concurso == 'concurso' and rn == 'inicio' or en_concurso == 'concurso' and rn == 'unidad' or en_concurso == 'concurso' and rn == 'curso' %}active{% endif %}" href="{{ url_concurso }}"><i class="fas fa-award fa-fw me-2 text-muted"></i>Concurso docente: practicar</a>
                         <a class="dropdown-item {% if en_concurso == 'concurso' and rn == 'guias' or en_concurso == 'concurso' and rn == 'guia' %}active{% endif %}" href="{% url 'concurso:guias' %}"><i class="fas fa-book-open fa-fw me-2 text-muted"></i>Guías de estudio</a>
                         <a class="dropdown-item {% if en_concurso == 'concurso' and rn == 'documentos' %}active{% endif %}" href="{% url 'concurso:documentos' %}"><i class="fas fa-folder-open fa-fw me-2 text-muted"></i>Documentos</a>
                         <a class="dropdown-item {% if en_concurso == 'concurso' and rn == 'normas' or en_concurso == 'concurso' and rn == 'norma' %}active{% endif %}" href="{% url 'concurso:normas' %}"><i class="fas fa-scale-balanced fa-fw me-2 text-muted"></i>Normas</a>

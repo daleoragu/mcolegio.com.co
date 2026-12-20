@@ -534,3 +534,54 @@ class PistasYPorQue(TestCase):
                     self.assertNotIn(ok, pi.lower(), p['clave'])
                 else:  # respuestas cortas (números): que no aparezcan como palabra suelta
                     self.assertIsNone(re.search(r'(?<![\w,.])' + re.escape(ok) + r'(?![\w,])', pi.lower()), p['clave'])
+
+
+class EscogerCapacitacion(TestCase):
+    """«Escoja qué capacitación quiere tomar»: cada curso con su enlace propio."""
+    def setUp(self):
+        self.doc = User.objects.create_user('profe_escoge', password='x')
+        self.client.force_login(self.doc)
+
+    def test_pagina_para_escoger_con_enlaces(self):
+        r = self.client.get('/concurso/capacitaciones/')
+        self.assertContains(r, 'Escoja qué capacitación quiere tomar')
+        for ruta, nombre in (('matematicas', 'Docente de matemáticas'), ('coordinador', 'Directivo docente: coordinador'),
+                             ('rector', 'Directivo docente: rector')):
+            self.assertContains(r, nombre)
+            self.assertContains(r, f'href="/concurso/curso/{ruta}/"')
+            self.assertContains(r, f'http://testserver/concurso/curso/{ruta}/')
+        self.assertContains(r, 'Copiar enlace')
+        self.assertContains(r, 'Muy pronto')
+
+    def test_sin_curso_elegido_muestra_el_selector(self):
+        r = self.client.get('/concurso/')
+        self.assertContains(r, 'class="cd sin-elegir"')
+        self.assertContains(r, 'id="cd-elegir"')
+        self.assertContains(r, 'Tomar esta capacitación')
+
+    def test_el_enlace_del_curso_lo_abre_y_lo_deja_elegido(self):
+        from concurso.models import ProgresoConcurso
+        r = self.client.get('/concurso/curso/coordinador/')
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, 'data-ruta-ini="coordinador"')
+        self.assertContains(r, '<b id="cd-exp-actual">Directivo docente: coordinador</b>', html=False)
+        self.assertEqual(ProgresoConcurso.objects.get(usuario=self.doc).datos['ruta'], 'coordinador')
+        # De vuelta al inicio ya no pregunta: entra a su capacitación, y el menú trae el enlace de cada una.
+        r = self.client.get('/concurso/')
+        self.assertNotContains(r, 'sin-elegir')
+        self.assertNotContains(r, 'id="cd-elegir"')
+        self.assertContains(r, '¿Qué capacitación quiere tomar?')
+        self.assertContains(r, 'href="/concurso/curso/rector/" data-ruta="rector"')
+        self.assertContains(r, 'data-copiar="/concurso/curso/matematicas/"')
+        r = self.client.get('/concurso/capacitaciones/')
+        self.assertContains(r, 'La que está tomando')
+        self.assertEqual(self.client.get('/concurso/curso/inventada/').status_code, 404)
+
+    def test_estudiante_no_entra(self):
+        from notas.models import Colegio, Estudiante
+        col = Colegio.objects.create(nombre='Colegio Escoge', slug='escoge')
+        u = User.objects.create_user('alumno_escoge', password='x')
+        Estudiante.objects.create(colegio=col, user=u)
+        self.client.force_login(u)
+        self.assertEqual(self.client.get('/concurso/capacitaciones/').status_code, 404)
+        self.assertEqual(self.client.get('/concurso/curso/matematicas/').status_code, 404)
