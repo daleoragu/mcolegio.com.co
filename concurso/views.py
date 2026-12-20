@@ -144,6 +144,7 @@ def curso(request, ruta):
 def _resumen_rutas():
     """Cada capacitación con sus unidades, los temas y preguntas activas de cada una (contando el material que
     comparte con su ruta de base) y si ya está completa o solo con las unidades comunes."""
+    from .lecciones import ordenar_temas
     filas = [(set(rs.split()), c, t) for rs, c, t in Pregunta.objects.filter(activa=True).values_list('rutas', 'componente', 'tema')]
     salida = []
     for k, v in RUTAS.items():
@@ -154,7 +155,7 @@ def _resumen_rutas():
                 cuenta[c] += 1
                 if t:
                     temas[c].add(t)
-        comps = [{'id': c, 'nombre': COMPONENTES[c], 'temas': sorted(temas[c]), 'n': cuenta[c],
+        comps = [{'id': c, 'nombre': COMPONENTES[c], 'temas': ordenar_temas(c, temas[c]), 'n': cuenta[c],
                   'nota': v.get('notas', {}).get(c, '')} for c in v['componentes']]
         listas = sum(1 for c in comps if c['n'])
         salida.append({'id': k, 'nombre': v['nombre'], 'corto': v.get('corto', v['nombre']), 'icono': v['icono'],

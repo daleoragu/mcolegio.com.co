@@ -134,6 +134,16 @@ class GuiasYDocumentos(TestCase):
         self.assertEqual(Guia.objects.filter(clave__in=[g['clave'] for g in datos]).count(), len(datos))
         self.assertEqual(cargar_guias(), 0)
 
+    def test_tablas_en_las_guias(self):
+        from concurso.texto import a_html
+        h = a_html('Antes\n| Tipo | Qué es |\n|---|---|\n| I | **leve** <b>x</b> |\n| II | repetida |\n\nDespués')
+        self.assertIn('<div class="cd-tabla"><table><thead><tr><th>Tipo</th><th>Qué es</th></tr></thead>', h)
+        self.assertIn('<td><strong>leve</strong> &lt;b&gt;x&lt;/b&gt;</td>', h)
+        self.assertEqual(h.count('<tr>'), 3)
+        self.assertIn('<p>Antes</p>', h)
+        self.assertIn('<p>Después</p>', h)
+        self.assertNotIn('<table>', a_html('Un | suelto | en el texto'))
+
     def test_texto_seguro(self):
         from concurso.texto import a_html
         h = a_html('## Hola\n<script>alert(1)</script> **fuerte**\n\n- uno\n- dos\n\n> nota')
@@ -509,8 +519,8 @@ class PistasYPorQue(TestCase):
         self.assertEqual((p.dificultad, p.lista_pistas(), p.lista_por_que()), (4, ['Pista uno', 'Pista dos'], ['no 1', 'no 2', 'sí 3', 'no 4']))
 
     def test_ampliacion_bien_formada(self):
-        from concurso.banco import AMPLIACION
-        datos = json.loads(AMPLIACION.read_text(encoding='utf-8'))
+        from concurso.banco import AMPLIACION, ORIENTACION
+        datos = json.loads(AMPLIACION.read_text(encoding='utf-8')) + json.loads(ORIENTACION.read_text(encoding='utf-8'))
         claves = set()
         for p in datos:
             self.assertNotIn(p['clave'], claves)
@@ -630,6 +640,37 @@ class CapacitacionesPorCargo(TestCase):
         r = self.client.get('/concurso/capacitaciones/')
         self.assertContains(r, 'Completa')
         self.assertContains(r, 'unidades listas')
+
+    def test_unidad_de_orientacion_completa(self):
+        from concurso.banco import ORIENTACION, cargar_base, cargar_guias
+        from concurso.models import Guia
+        datos = json.loads(ORIENTACION.read_text(encoding='utf-8'))
+        self.assertGreaterEqual(len(datos), 40)
+        self.assertEqual(cargar_base(archivo=ORIENTACION), 0)              # la migración ya las cargó
+        self.assertEqual(cargar_guias(), 0)
+        d = self.client.get('/concurso/preguntas/orientador/').json()['preguntas']
+        propias = [q for q in d if q['c'] == 'orientacion']
+        self.assertEqual(len(propias), len(datos))
+        # cada tema de la unidad tiene su guía y sus lecciones de normas
+        from concurso.lecciones import TEMA_LECCIONES
+        temas = {p['tema'] for p in datos}
+        guias = set(Guia.objects.filter(seccion='orientacion', rutas__contains='orientador').values_list('tema', flat=True))
+        self.assertEqual(temas, guias)
+        self.assertTrue(temas <= set(TEMA_LECCIONES))
+        # la unidad propia no se cuela en las demás capacitaciones
+        mat = self.client.get('/concurso/preguntas/matematicas/').json()['preguntas']
+        self.assertNotIn('orientacion', {q['c'] for q in mat})
+        r = self.client.get('/concurso/curso/orientador/')
+        self.assertContains(r, 'Saberes de orientaci')
+        from concurso.views import _resumen_rutas
+        ori = next(x for x in _resumen_rutas() if x['id'] == 'orientador')
+        self.assertTrue(ori['completa'])                                    # ya no sale «5 de 6 listas»
+        temas_u = next(c for c in ori['componentes'] if c['id'] == 'orientacion')['temas']
+        self.assertEqual(len(temas_u), 8)
+        self.assertEqual(temas_u[0], 'El servicio de orientación escolar')   # orden de la unidad, no alfabético
+        r = self.client.get('/concurso/guias/?ruta=orientador')
+        self.assertContains(r, 'El orientador en la convivencia escolar')
+        self.assertNotContains(self.client.get('/concurso/guias/?ruta=matematicas'), 'El orientador en la convivencia escolar')
 
     def test_guias_y_documentos_comunes_llegan_a_las_areas_nuevas(self):
         r = self.client.get('/concurso/guias/?ruta=lenguaje')

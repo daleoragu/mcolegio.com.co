@@ -1,0 +1,1394 @@
+[
+ {
+  "clave": "or-se-01",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "El servicio de orientación escolar",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1860 de 1994 (art. 40), el objetivo general del servicio de orientación estudiantil es:",
+  "opciones": [
+   "Atender los casos de indisciplina que remiten los docentes.",
+   "Contribuir al pleno desarrollo de la personalidad de los educandos.",
+   "Aplicar pruebas psicológicas a los estudiantes con bajo rendimiento.",
+   "Diagnosticar y tratar los trastornos de aprendizaje de los estudiantes."
+  ],
+  "correcta": 1,
+  "explicacion": "El art. 40 fija un objetivo amplio y para todos los estudiantes: contribuir al pleno desarrollo de su personalidad.\n\nFuente: Decreto 1860 de 1994, art. 40 (compilado en el Decreto 1075 de 2015, art. 2.3.3.1.6.5)",
+  "dificultad": 2,
+  "por_que": [
+   "La disciplina no es el objetivo del servicio. Las faltas se atienden con el manual de convivencia y la ruta de atención.",
+   "Es la expresión del art. 40: «contribuir al pleno desarrollo de la personalidad de los educandos».",
+   "Una prueba puede ser un instrumento, no el objetivo. Además, el servicio es para todos, no solo para quienes tienen bajo rendimiento.",
+   "Diagnosticar y tratar es propio del sector salud. La orientación escolar es un servicio educativo."
+  ],
+  "pistas": [
+   "Piense en un objetivo amplio, para todos los estudiantes, no en un problema puntual.",
+   "La norma habla de la personalidad de los educandos."
+  ]
+ },
+ {
+  "clave": "or-se-02",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "El servicio de orientación escolar",
+  "contexto": "",
+  "enunciado": "¿Cuál de los siguientes NO es uno de los aspectos en que el Decreto 1860 de 1994 (art. 40) concreta el servicio de orientación?",
+  "opciones": [
+   "La toma de decisiones personales.",
+   "La identificación de aptitudes e intereses.",
+   "La asignación de la nota de comportamiento de cada período.",
+   "La participación en la vida académica, social y comunitaria."
+  ],
+  "correcta": 2,
+  "explicacion": "Los literales del art. 40 hablan de decisiones, aptitudes e intereses, conflictos, participación, valores y formación personal. Calificar no es una finalidad del servicio de orientación.\n\nFuente: Decreto 1860 de 1994, art. 40, lits. a-f",
+  "dificultad": 3,
+  "por_que": [
+   "Aparece en el lit. a del art. 40.",
+   "Aparece en el lit. b: «la identificación de aptitud e intereses».",
+   "No aparece en el art. 40. Calificar no es una de las finalidades que la norma le da al servicio de orientación.",
+   "Aparece en el lit. d del art. 40."
+  ],
+  "pistas": [
+   "Los literales hablan de decisiones, intereses, conflictos, participación y valores.",
+   "Busque la opción que corresponde a la evaluación, no a la orientación."
+  ]
+ },
+ {
+  "clave": "or-se-03",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "El servicio de orientación escolar",
+  "contexto": "",
+  "enunciado": "La Ley 115 de 1994 (art. 13) incluye la orientación entre los objetivos comunes de todos los niveles. ¿Cómo la formula?",
+  "opciones": [
+   "«Desarrollar acciones de orientación vocacional en la educación media».",
+   "«Desarrollar acciones de orientación psicológica y terapéutica».",
+   "«Desarrollar acciones de orientación disciplinaria y convivencial».",
+   "«Desarrollar acciones de orientación escolar, profesional y ocupacional»."
+  ],
+  "correcta": 3,
+  "explicacion": "El lit. f del art. 13 pone la orientación escolar, profesional y ocupacional como objetivo común de todos los niveles, no solo de la media.\n\nFuente: Ley 115 de 1994, art. 13, lit. f",
+  "dificultad": 3,
+  "por_que": [
+   "El lit. f no se limita a la media ni a lo vocacional: es un objetivo común de todos los niveles.",
+   "La norma no le da a la escuela una función terapéutica. La atención en salud corresponde a otras entidades.",
+   "La convivencia tiene su propio sistema (Ley 1620 de 2013). El lit. f habla de orientación escolar, profesional y ocupacional.",
+   "Es el texto del art. 13, lit. f, de la Ley 115."
+  ],
+  "pistas": [
+   "Recuerde que es un objetivo común de todos los niveles, no de uno solo.",
+   "Son tres adjetivos: uno de la escuela y dos del mundo del trabajo."
+  ]
+ },
+ {
+  "clave": "or-se-04",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "El servicio de orientación escolar",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1075 de 2015 (art. 2.4.3.3.3, par. 2, modificado por el Decreto 277 de 2025), ¿cómo se organiza la jornada laboral de los docentes orientadores?",
+  "opciones": [
+   "Ocho horas diarias de permanencia en la institución, todas dedicadas a atender estudiantes.",
+   "Seis horas diarias continuas de permanencia según la planeación institucional; las dos restantes, de manera autónoma.",
+   "Seis horas de permanencia repartidas entre las jornadas; las dos restantes, en la oficina de la secretaría.",
+   "Cuatro horas de atención individual y cuatro de trabajo en casa, según lo decida cada orientador."
+  ],
+  "correcta": 1,
+  "explicacion": "El parágrafo 2 fija seis horas diarias continuas de permanencia, de acuerdo con la planeación institucional, y deja las dos horas restantes para actividades propias del cargo, realizadas autónomamente.\n\nFuente: Decreto 1075 de 2015, art. 2.4.3.3.3, par. 2 (modificado por el Decreto 277 de 2025)",
+  "dificultad": 3,
+  "por_que": [
+   "No es la regla vigente: la norma fija seis horas de permanencia y deja dos para trabajo autónomo.",
+   "Es lo que dice el par. 2: «seis (6) horas diarias continuas de permanencia de acuerdo con la planeación institucional»; las dos restantes «se realizarán autónomamente».",
+   "Las seis horas son continuas, no repartidas, y las dos restantes son autónomas, no en un lugar fijo.",
+   "La norma no habla de cuatro y cuatro, ni deja la distribución a decisión de cada orientador."
+  ],
+  "pistas": [
+   "La permanencia es continua.",
+   "Piense en seis más dos."
+  ]
+ },
+ {
+  "clave": "or-se-05",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "El servicio de orientación escolar",
+  "contexto": "En una institución, los docentes envían a orientación a todo estudiante que «molesta en clase» y esperan que el orientador «lo arregle». La sala de orientación vive llena y no queda tiempo para actividades con los grupos.",
+  "enunciado": "¿Cuál es la acción más pertinente del orientador?",
+  "opciones": [
+   "Atender uno por uno a todos los remitidos hasta reducir la lista de espera.",
+   "Negarse a recibir más estudiantes hasta que los docentes resuelvan sus casos.",
+   "Acordar con coordinación criterios de remisión y un plan de prevención con grupos y apoyo a docentes.",
+   "Pedir a la rectoría que sancione a los estudiantes remitidos más de tres veces."
+  ],
+  "correcta": 2,
+  "explicacion": "El servicio de orientación es para todos y busca el desarrollo de los estudiantes. Organizarlo con criterios, prevención y apoyo a los docentes, que también orientan, es más eficaz que atender casos sin fin.\n\nFuente: Situación de elaboración propia; Decreto 1860 de 1994, art. 40; Decreto 1075 de 2015, art. 2.4.3.2.2",
+  "dificultad": 3,
+  "por_que": [
+   "Atender caso por caso sin cambiar la forma de trabajo mantiene el problema: la orientación queda reducida a apagar incendios.",
+   "Negarse deja sin atención a estudiantes que pueden necesitarla y rompe el trabajo en equipo.",
+   "Organiza el servicio con criterios claros, prevención con grupos y apoyo a los docentes, que también deben orientar a sus estudiantes.",
+   "Sancionar no es función del orientador ni resuelve la causa. Las consecuencias las define el manual, con debido proceso."
+  ],
+  "pistas": [
+   "Busque la respuesta que cambia la organización del servicio, no solo el caso del día.",
+   "Recuerde que todos los docentes orientan; el orientador apoya y articula."
+  ]
+ },
+ {
+  "clave": "or-se-06",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "El servicio de orientación escolar",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1075 de 2015 (art. 2.4.3.2.2, antes Decreto 1850 de 2002, art. 6), ¿quiénes deben brindar orientación a los estudiantes?",
+  "opciones": [
+   "Los directores de grupo, con una disminución de su asignación académica.",
+   "Los docentes orientadores, de manera exclusiva y en forma individual.",
+   "Todos los directivos docentes y los docentes, en forma grupal o individual.",
+   "Los coordinadores en forma grupal y los orientadores en forma individual."
+  ],
+  "correcta": 2,
+  "explicacion": "La norma dice que todos los directivos docentes y los docentes deben brindar orientación a sus estudiantes. Los orientadores escolares se asignan para apoyar ese servicio.\n\nFuente: Decreto 1075 de 2015, art. 2.4.3.2.2 (Decreto 1850 de 2002, art. 6)",
+  "dificultad": 4,
+  "por_que": [
+   "La norma dice lo contrario: la dirección de grupo no implica una disminución de la asignación de 22 horas en secundaria y media.",
+   "Los orientadores apoyan el servicio, pero la orientación no es exclusiva de ellos.",
+   "Es el texto del artículo: «Todos los directivos docentes y los docentes deben brindar orientación a sus estudiantes, en forma grupal o individual».",
+   "La norma no hace esa distribución por cargos."
+  ],
+  "pistas": [
+   "La orientación es tarea de todos.",
+   "Fíjese en lo que dice la norma sobre la asignación académica."
+  ]
+ },
+ {
+  "clave": "or-cv-01",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "El orientador en la convivencia escolar",
+  "contexto": "",
+  "enunciado": "Según la Ley 1620 de 2013 (art. 12), ¿quién preside el comité escolar de convivencia?",
+  "opciones": [
+   "El docente con función de orientación.",
+   "El coordinador de convivencia.",
+   "El rector del establecimiento educativo.",
+   "El personero estudiantil."
+  ],
+  "correcta": 2,
+  "explicacion": "El orientador es miembro del comité, pero quien lo preside es el rector.\n\nFuente: Ley 1620 de 2013, art. 12",
+  "dificultad": 2,
+  "por_que": [
+   "El orientador es miembro del comité («el docente con función de orientación»), pero no lo preside.",
+   "El coordinador es miembro «cuando exista este cargo»; no lo preside.",
+   "Es el texto del art. 12: «El rector del establecimiento educativo, quien preside el comité».",
+   "El personero es miembro del comité; no lo preside."
+  ],
+  "pistas": [
+   "Piense en quién preside también el consejo directivo y el consejo académico.",
+   "Es la máxima autoridad del establecimiento."
+  ]
+ },
+ {
+  "clave": "or-cv-02",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "El orientador en la convivencia escolar",
+  "contexto": "",
+  "enunciado": "¿Cuál de las siguientes tareas le asigna la Ley 1620 de 2013 (art. 32) al personal de orientación escolar para la convivencia?",
+  "opciones": [
+   "Imponer las sanciones previstas en el manual de convivencia.",
+   "Documentar y registrar los casos en el Sistema de Información Unificado de Convivencia Escolar.",
+   "Presidir las sesiones extraordinarias del comité escolar de convivencia.",
+   "Investigar los presuntos delitos que ocurran dentro del colegio."
+  ],
+  "correcta": 1,
+  "explicacion": "El num. 2 del art. 32 pide documentar y registrar en el sistema de información los casos de acoso, violencia escolar o vulneración de derechos sexuales y reproductivos.\n\nFuente: Ley 1620 de 2013, arts. 12 y 32, num. 2",
+  "dificultad": 2,
+  "por_que": [
+   "Ninguno de los ocho numerales del art. 32 le da al orientador facultades para sancionar.",
+   "Es el num. 2 del art. 32.",
+   "El comité lo preside el rector (art. 12).",
+   "Investigar delitos corresponde a las autoridades. El colegio informa, protege y acompaña."
+  ],
+  "pistas": [
+   "Las tareas del art. 32 son de identificar, registrar, acompañar y remitir.",
+   "Busque la que tiene que ver con el sistema de información."
+  ]
+ },
+ {
+  "clave": "or-cv-03",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "El orientador en la convivencia escolar",
+  "contexto": "",
+  "enunciado": "Ante un caso de violencia escolar que debe atender una entidad externa, la Ley 1620 de 2013 (art. 32, num. 4) indica que el orientador debe:",
+  "opciones": [
+   "Decidir por sí mismo a qué entidad enviar al estudiante y hacer el traslado.",
+   "Esperar a que la familia decida si acude o no a la entidad competente.",
+   "Resolver el caso dentro del colegio para evitar la intervención externa.",
+   "Actuar como agente de enlace o de apoyo a la remisión del caso, según la ruta."
+  ],
+  "correcta": 3,
+  "explicacion": "El orientador es el puente entre el colegio y las entidades: apoya la remisión que decide el comité y que traslada el rector (art. 31).\n\nFuente: Ley 1620 de 2013, arts. 31 y 32, num. 4",
+  "dificultad": 3,
+  "por_que": [
+   "La remisión sigue la ruta y las decisiones del comité, y el traslado lo hace el rector (art. 31). El orientador no decide solo.",
+   "La ruta no queda a la espera de la familia: el colegio debe actuar, y a la familia se le informa y se la vincula.",
+   "Si el caso supera la función del colegio, retenerlo pone en riesgo al estudiante.",
+   "Es el num. 4: «Actuar como agentes de enlace o agentes que apoyan la remisión de los casos»."
+  ],
+  "pistas": [
+   "El orientador es un puente entre el colegio y las entidades.",
+   "No decide solo ni se queda con el caso."
+  ]
+ },
+ {
+  "clave": "or-cv-04",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "El orientador en la convivencia escolar",
+  "contexto": "",
+  "enunciado": "La Ley 1620 de 2013 (art. 32) permite fortalecer la orientación escolar para la convivencia mediante:",
+  "opciones": [
+   "Alianzas con instituciones de educación superior para las prácticas de estudiantes de último semestre de psicología, psiquiatría y programas afines.",
+   "La designación de estudiantes de grado once como orientadores de los cursos inferiores.",
+   "Convenios con empresas privadas para que sus psicólogos laborales asuman la orientación escolar.",
+   "La asignación de la orientación a los docentes que tengan menor carga académica en el año."
+  ],
+  "correcta": 0,
+  "explicacion": "El art. 32 prevé alianzas con instituciones de educación superior para crear espacios de práctica. El Decreto 1965 de 2013 (art. 52) lo desarrolla y agrega que la orientación se garantiza con docentes orientadores de planta.\n\nFuente: Ley 1620 de 2013, art. 32; Decreto 1965 de 2013, art. 52",
+  "dificultad": 3,
+  "por_que": [
+   "Es lo que dice el segundo inciso del art. 32.",
+   "No existe esa figura. Los estudiantes pueden formarse como mediadores en situaciones tipo I, pero no son orientadores.",
+   "La norma habla de instituciones de educación superior, no de empresas.",
+   "No es lo que prevé la ley. La orientación se garantiza con docentes orientadores de las plantas globales (Decreto 1965, art. 52)."
+  ],
+  "pistas": [
+   "Piense en practicantes.",
+   "La alianza es con instituciones de educación superior."
+  ]
+ },
+ {
+  "clave": "or-cv-05",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "El orientador en la convivencia escolar",
+  "contexto": "El comité escolar de convivencia revisará en su próxima sesión tres casos de acoso escolar. El rector le pide al orientador que prepare su aporte para la reunión.",
+  "enunciado": "De acuerdo con el art. 32 de la Ley 1620 de 2013, ¿qué aporte es más propio del orientador?",
+  "opciones": [
+   "Proponer la sanción que debe recibir cada uno de los estudiantes implicados.",
+   "Pedir que el comité no trate los casos, para proteger la intimidad de los estudiantes.",
+   "Llevar los casos documentados y estrategias e instrumentos para promover y evaluar la convivencia.",
+   "Presentar el informe de los tres casos en la reunión general de padres de familia."
+  ],
+  "correcta": 2,
+  "explicacion": "El num. 6 del art. 32 pide apoyar al comité con estrategias e instrumentos para promover y evaluar la convivencia, y documentar los casos que revise.\n\nFuente: Ley 1620 de 2013, art. 32, num. 6; Decreto 1965 de 2013, art. 41",
+  "dificultad": 3,
+  "por_que": [
+   "Las consecuencias las define el manual con debido proceso; el art. 32 no le da al orientador la tarea de sancionar.",
+   "La intimidad se protege con reserva, no impidiendo que el comité cumpla su función.",
+   "Corresponde al num. 6 del art. 32.",
+   "Divulgar los casos en una reunión general viola la confidencialidad que exige el Decreto 1965 (art. 41)."
+  ],
+  "pistas": [
+   "Revise el numeral 6 del art. 32.",
+   "Apoyo al comité = estrategias, instrumentos y documentación."
+  ]
+ },
+ {
+  "clave": "or-cv-06",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "El orientador en la convivencia escolar",
+  "contexto": "",
+  "enunciado": "Según el art. 32 de la Ley 1620 de 2013, frente al manual de convivencia, al personal de orientación le corresponde:",
+  "opciones": [
+   "Adoptarlo como instancia de decisión del gobierno escolar.",
+   "Liderar su ajuste como instancia responsable de las modificaciones.",
+   "Aprobarlo en representación de los docentes de la institución.",
+   "Participar en su construcción, redacción, socialización e implementación."
+  ],
+  "correcta": 3,
+  "explicacion": "Cada actor tiene su verbo: el consejo directivo adopta el manual, el comité de convivencia lidera su ajuste y el orientador participa en su construcción, redacción, socialización e implementación.\n\nFuente: Ley 1620 de 2013, art. 32, num. 7; Decreto 1965 de 2013, art. 36, num. 3, lit. a; Decreto 1860 de 1994, art. 23, lit. c",
+  "dificultad": 4,
+  "por_que": [
+   "Adoptar el manual le corresponde al consejo directivo (Decreto 1860, art. 23, lit. c).",
+   "Liderar el ajuste del manual le corresponde al comité escolar de convivencia (Decreto 1965, art. 36, num. 3, lit. a).",
+   "No existe esa función para el orientador.",
+   "Es el num. 7 del art. 32: «Participar en la construcción, redacción, socialización e implementación del manual de convivencia»."
+  ],
+  "pistas": [
+   "Distinga entre quien adopta, quien lidera el ajuste y quien participa.",
+   "El orientador aporta, pero no decide solo."
+  ]
+ },
+ {
+  "clave": "or-pr-01",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Detección, protocolos y remisión",
+  "contexto": "Durante un partido en el descanso, dos estudiantes de séptimo discuten por una falta y se insultan. Nadie resulta lastimado y es la primera vez que tienen un problema.",
+  "enunciado": "Según el Decreto 1965 de 2013, esta es una situación:",
+  "opciones": [
+   "Tipo I.",
+   "Tipo II.",
+   "Tipo III.",
+   "Que no afecta la convivencia y no requiere atención."
+  ],
+  "correcta": 0,
+  "explicacion": "Es un conflicto manejado inadecuadamente, esporádico y sin daño al cuerpo o a la salud: una situación tipo I, que se atiende con mediación pedagógica (art. 42).\n\nFuente: Decreto 1965 de 2013, arts. 39 (num. 2), 40 y 42",
+  "dificultad": 2,
+  "por_que": [
+   "Conflicto mal manejado, esporádico y sin daño al cuerpo o a la salud (art. 40, num. 1).",
+   "El tipo II exige que la situación sea repetida o sistemática, o que cause daño al cuerpo o a la salud sin incapacidad.",
+   "El tipo III corresponde a presuntos delitos.",
+   "Sí afecta el clima escolar y debe atenderse con el protocolo tipo I (art. 42)."
+  ],
+  "pistas": [
+   "¿Hubo daño al cuerpo o a la salud? ¿Es algo repetido?",
+   "Piense en el tipo de situación más leve."
+  ]
+ },
+ {
+  "clave": "or-pr-02",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Detección, protocolos y remisión",
+  "contexto": "Desde hace dos meses, un grupo de estudiantes de noveno publica memes burlándose de una compañera en el grupo de mensajería del curso. Ella dejó de participar en clase.",
+  "enunciado": "Según el Decreto 1965 de 2013, se trata de una situación:",
+  "opciones": [
+   "Tipo I, porque son mensajes y no agresiones físicas.",
+   "Tipo II, porque es ciberacoso repetido que no constituye delito.",
+   "Tipo III, porque toda agresión por medios electrónicos es delito.",
+   "Ajena al colegio, porque ocurre fuera de la jornada escolar."
+  ],
+  "correcta": 1,
+  "explicacion": "La agresión electrónica también es agresión escolar. Cuando es repetida o sistemática y no constituye delito, es tipo II.\n\nFuente: Ley 1620 de 2013, art. 2; Decreto 1965 de 2013, arts. 39 (num. 3, lit. e) y 40 (num. 2)",
+  "dificultad": 3,
+  "por_que": [
+   "La agresión electrónica es una forma de agresión escolar (art. 39, num. 3, lit. e). Y al ser sistemática, ya no es tipo I.",
+   "Ciberacoso repetido durante dos meses que no reviste las características de un delito: tipo II (art. 40, num. 2, lit. a).",
+   "No toda agresión electrónica es delito. Sería tipo III si constituyera un presunto delito, por ejemplo, la difusión de material sexual de una menor.",
+   "El ciberacoso entre compañeros afecta la convivencia escolar: la Ley 1620 (art. 2) y el Decreto 1965 (art. 40) lo incluyen expresamente."
+  ],
+  "pistas": [
+   "Fíjese en la duración: dos meses.",
+   "No toda agresión por redes es delito."
+  ]
+ },
+ {
+  "clave": "or-pr-03",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Detección, protocolos y remisión",
+  "contexto": "",
+  "enunciado": "En una situación tipo III, según el Decreto 1965 de 2013 (art. 44), ¿quién pone la situación en conocimiento de la Policía Nacional?",
+  "opciones": [
+   "El docente que conoció el caso, después de reunir las pruebas.",
+   "El orientador, una vez termine la entrevista con la víctima.",
+   "El presidente del comité escolar de convivencia, de manera inmediata.",
+   "La familia de la víctima, si decide presentar la denuncia."
+  ],
+  "correcta": 2,
+  "explicacion": "El num. 3 del art. 44 dice que el presidente del comité, «de manera inmediata y por el medio más expedito», pondrá la situación en conocimiento de la Policía Nacional.\n\nFuente: Decreto 1965 de 2013, art. 44, nums. 2 y 3",
+  "dificultad": 3,
+  "por_que": [
+   "El docente informa por la vía del protocolo; reunir pruebas no le corresponde.",
+   "El orientador acompaña y sirve de enlace, pero el num. 3 le asigna esta actuación al presidente del comité. Su papel no es reunir pruebas, sino proteger y acompañar.",
+   "Es lo que dice el num. 3 del art. 44.",
+   "A la familia se le informa (num. 2), pero el colegio no espera su decisión para poner el caso en conocimiento de la autoridad."
+  ],
+  "pistas": [
+   "Es la misma persona que preside el comité.",
+   "La norma dice «de manera inmediata»."
+  ]
+ },
+ {
+  "clave": "or-pr-04",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Detección, protocolos y remisión",
+  "contexto": "",
+  "enunciado": "Según la Ley 1620 de 2013 (art. 31), las situaciones de alto riesgo que no pueden resolverse por las vías del manual de convivencia son trasladadas al ICBF, la Comisaría de Familia, la Personería o la Policía de Infancia y Adolescencia por:",
+  "opciones": [
+   "El rector, de conformidad con las decisiones del comité escolar de convivencia.",
+   "El orientador escolar, por ser el enlace de la institución con las entidades.",
+   "El coordinador, una vez agotado el debido proceso del manual de convivencia.",
+   "El consejo directivo, mediante un acuerdo aprobado por la mayoría de sus miembros."
+  ],
+  "correcta": 0,
+  "explicacion": "El traslado lo hace el rector, según las decisiones del comité. El orientador apoya la remisión como enlace (art. 32, num. 4).\n\nFuente: Ley 1620 de 2013, arts. 31 y 32, num. 4",
+  "dificultad": 3,
+  "por_que": [
+   "Es el texto del art. 31: «serán trasladadas por el rector de la institución, de conformidad con las decisiones del Comité Escolar de Convivencia».",
+   "El orientador apoya la remisión como enlace (art. 32, num. 4), pero el traslado lo hace el rector.",
+   "La ley no le asigna esta función al coordinador.",
+   "El consejo directivo no tiene esta función dentro de la ruta."
+  ],
+  "pistas": [
+   "Distinga entre quien traslada el caso y quien apoya la remisión.",
+   "Es quien preside el comité."
+  ]
+ },
+ {
+  "clave": "or-pr-05",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Detección, protocolos y remisión",
+  "contexto": "Una estudiante de sexto le cuenta a la orientadora que su padrastro la toca de manera indebida cuando la mamá no está en casa. Le pide que no le diga a nadie.",
+  "enunciado": "¿Cuál es la actuación más adecuada de la orientadora?",
+  "opciones": [
+   "Guardar el secreto para no romper la confianza y acompañarla en sesiones semanales de orientación.",
+   "Citar al padrastro a una reunión para escuchar su versión antes de tomar cualquier decisión.",
+   "Escucharla sin juzgar, explicarle que para protegerla debe activar la ruta e informar de inmediato.",
+   "Pedirle que escriba lo sucedido con todos los detalles y presentar ese escrito al consejo directivo."
+  ],
+  "correcta": 2,
+  "explicacion": "Es un presunto delito sexual: situación tipo III. Se escucha sin juzgar, se le explica a la niña por qué no se puede guardar el secreto y se informa de inmediato por el protocolo, para que el presidente del comité ponga el caso en conocimiento de la autoridad y se tomen medidas de protección.\n\nFuente: Situación de elaboración propia; Ley 1098 de 2006, art. 44, num. 9; Decreto 1965 de 2013, arts. 40 (num. 3) y 44",
+  "dificultad": 4,
+  "por_que": [
+   "Guardar el secreto deja a la niña en riesgo. La Ley 1098 (art. 44, num. 9) obliga a reportar el abuso a las autoridades.",
+   "Confrontar al presunto agresor puede aumentar el riesgo, y al colegio no le corresponde investigar.",
+   "Protege a la niña, es honesta con ella sobre los límites de la confidencialidad y activa el protocolo tipo III.",
+   "Hacerla escribir con detalle la expone a revivir lo ocurrido, y el consejo directivo no es la instancia de la ruta."
+  ],
+  "pistas": [
+   "¿Es un presunto delito? Entonces, ¿qué tipo de situación es?",
+   "Confidencialidad no significa guardar un secreto que deja a la niña en peligro."
+  ]
+ },
+ {
+  "clave": "or-pr-06",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Detección, protocolos y remisión",
+  "contexto": "",
+  "enunciado": "La Ley 1098 de 2006 (art. 44) obliga a las instituciones educativas a poner en marcha mecanismos para:",
+  "opciones": [
+   "El tratamiento médico de los estudiantes víctimas de maltrato en la enfermería del colegio.",
+   "La sanción de los padres de familia que maltratan a sus hijos.",
+   "La expulsión inmediata de los estudiantes que consumen sustancias psicoactivas.",
+   "La detección oportuna, el apoyo y la orientación en casos de maltrato, abuso sexual o violencia intrafamiliar."
+  ],
+  "correcta": 3,
+  "explicacion": "Las obligaciones del colegio son de detectar, apoyar, orientar, prevenir y reportar (art. 44, nums. 2, 7 y 9), no de tratar ni de sancionar.\n\nFuente: Ley 1098 de 2006, art. 44, nums. 2, 7 y 9",
+  "dificultad": 2,
+  "por_que": [
+   "El colegio remite a salud; no da tratamiento médico.",
+   "Las medidas frente a los padres las toman las autoridades competentes; el colegio reporta (num. 9).",
+   "La ley pide prevenir el tráfico y consumo (num. 7), no expulsar.",
+   "Es el num. 2 del art. 44."
+  ],
+  "pistas": [
+   "Las obligaciones del colegio son de detectar, apoyar, orientar, prevenir y reportar.",
+   "No son de tratar ni de sancionar."
+  ]
+ },
+ {
+  "clave": "or-cf-01",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Confidencialidad, registro y seguimiento",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1965 de 2013 (art. 41), los protocolos del colegio deben definir, entre otros aspectos:",
+  "opciones": [
+   "La lista pública de los estudiantes involucrados en situaciones de convivencia.",
+   "Los mecanismos para garantizar el derecho a la intimidad y a la confidencialidad.",
+   "El valor de las multas para las familias que no asistan a las citaciones.",
+   "El procedimiento para que cada docente aplique sus propias sanciones."
+  ],
+  "correcta": 1,
+  "explicacion": "El num. 2 del art. 41 exige mecanismos para garantizar la intimidad y la confidencialidad, en los términos de la Constitución, la Ley 1098 y la Ley 1581 de 2012.\n\nFuente: Decreto 1965 de 2013, art. 41; Ley 2025 de 2020, art. 4",
+  "dificultad": 2,
+  "por_que": [
+   "Una lista pública contradice la confidencialidad que exige el mismo artículo.",
+   "Es el num. 2 del art. 41.",
+   "No hay multas. Ante la inasistencia de las familias a la escuela de padres, la Ley 2025 solo admite sanciones pedagógicas no pecuniarias.",
+   "Las consecuencias se rigen por el manual y el principio de proporcionalidad (num. 5), no por el criterio de cada docente."
+  ],
+  "pistas": [
+   "Busque la opción que protege a las personas.",
+   "Piense en la Ley 1581 de protección de datos."
+  ]
+ },
+ {
+  "clave": "or-cf-02",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Confidencialidad, registro y seguimiento",
+  "contexto": "En la sala de profesores, varios docentes le preguntan a la orientadora por qué un estudiante de décimo ha faltado tanto. Ella sabe que el estudiante está en un proceso por violencia intrafamiliar.",
+  "enunciado": "¿Qué debería hacer la orientadora?",
+  "opciones": [
+   "Contar los detalles del caso para que los docentes comprendan y sean más flexibles.",
+   "Decir que no sabe nada, para proteger por completo la información del estudiante.",
+   "Compartir solo lo necesario para que apoyen al estudiante, sin detalles íntimos ni público.",
+   "Pedir a los docentes que llamen a la familia para que ella les explique lo que pasa."
+  ],
+  "correcta": 2,
+  "explicacion": "La intimidad se protege compartiendo solo lo que cada persona necesita saber para apoyar al estudiante, en un espacio adecuado.\n\nFuente: Situación de elaboración propia; Decreto 1965 de 2013, art. 41, num. 2",
+  "dificultad": 3,
+  "por_que": [
+   "Divulgar detalles íntimos vulnera el derecho a la intimidad (Decreto 1965, art. 41, num. 2).",
+   "Mentir no ayuda: los docentes necesitan saber cómo apoyar al estudiante en clase.",
+   "Protege la intimidad y, a la vez, permite que los docentes apoyen.",
+   "Traslada la explicación a la familia, la expone y no resuelve cómo apoyar al estudiante."
+  ],
+  "pistas": [
+   "Intimidad no es lo mismo que silencio total.",
+   "Piense en qué necesitan saber los docentes para apoyar, y nada más."
+  ]
+ },
+ {
+  "clave": "or-cf-03",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Confidencialidad, registro y seguimiento",
+  "contexto": "",
+  "enunciado": "Un estudiante le revela al orientador una situación de riesgo y le pide guardar total secreto. ¿Qué debe hacer el orientador?",
+  "opciones": [
+   "Prometerle que nadie se enterará, para mantener su confianza.",
+   "Pedirle que vuelva cuando esté dispuesto a que se informe a otros.",
+   "Contarle todo a la familia sin decirle nada al estudiante.",
+   "Explicarle los límites de la confidencialidad y que, para protegerlo, debe activar la ruta."
+  ],
+  "correcta": 3,
+  "explicacion": "La confianza se cuida diciendo la verdad: el orientador guarda reserva, pero no puede callar una situación de riesgo.\n\nFuente: Ley 1098 de 2006, art. 44, num. 9; Decreto 1965 de 2013, art. 41",
+  "dificultad": 2,
+  "por_que": [
+   "Prometer secreto absoluto es prometer algo que no se puede cumplir si hay riesgo: la ley obliga a reportar (Ley 1098, art. 44, num. 9).",
+   "Aplazar deja al estudiante en riesgo.",
+   "Actuar a sus espaldas rompe la confianza y puede no ser seguro si el riesgo viene de la casa.",
+   "Es honesto con el estudiante y lo protege."
+  ],
+  "pistas": [
+   "La confianza se cuida diciendo la verdad sobre lo que se puede y no se puede guardar.",
+   "El riesgo obliga a actuar."
+  ]
+ },
+ {
+  "clave": "or-cf-04",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Confidencialidad, registro y seguimiento",
+  "contexto": "",
+  "enunciado": "Según la Ley 1620 de 2013 (art. 30), el componente de seguimiento de la ruta de atención integral se centra en:",
+  "opciones": [
+   "El reporte oportuno al Sistema de Información Unificado de Convivencia Escolar del estado de cada caso.",
+   "La vigilancia permanente de los estudiantes que han cometido faltas al manual.",
+   "La revisión anual del manual de convivencia por parte del consejo directivo.",
+   "La aplicación de encuestas de clima escolar al finalizar cada año lectivo."
+  ],
+  "correcta": 0,
+  "explicacion": "El art. 30 define el seguimiento como el reporte oportuno al sistema de información del estado de cada caso atendido.\n\nFuente: Ley 1620 de 2013, art. 30",
+  "dificultad": 3,
+  "por_que": [
+   "Es la definición del art. 30.",
+   "Vigilar a los estudiantes no es el seguimiento que define la ley y puede estigmatizarlos.",
+   "La revisión del manual es otro asunto.",
+   "Las encuestas pueden servir para la promoción o la prevención, pero no son lo que define este componente."
+  ],
+  "pistas": [
+   "El seguimiento está ligado al sistema de información.",
+   "Piense en el estado de cada caso."
+  ]
+ },
+ {
+  "clave": "or-cf-05",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Confidencialidad, registro y seguimiento",
+  "contexto": "",
+  "enunciado": "En las situaciones tipo II y tipo III, según el Decreto 1965 de 2013 (arts. 43 y 44), frente al Sistema de Información Unificado de Convivencia Escolar, al presidente del comité escolar de convivencia le corresponde:",
+  "opciones": [
+   "Consultar la información del caso en el aplicativo del sistema.",
+   "Autorizar la información del caso en el aplicativo del sistema.",
+   "Reportar la información del caso al aplicativo del sistema.",
+   "Archivar la información del caso en el aplicativo del sistema."
+  ],
+  "correcta": 2,
+  "explicacion": "Los dos protocolos usan el mismo verbo: el presidente del comité «reportará la información del caso al aplicativo».\n\nFuente: Decreto 1965 de 2013, art. 43, num. 9, y art. 44, num. 7",
+  "dificultad": 4,
+  "por_que": [
+   "Consultar no es la acción que fija la norma.",
+   "No hay una autorización previa: la norma ordena reportar.",
+   "Es el verbo del art. 43, num. 9, y del art. 44, num. 7.",
+   "El caso no se archiva: sigue en seguimiento."
+  ],
+  "pistas": [
+   "Es la misma acción en los dos protocolos.",
+   "El sistema necesita recibir la información."
+  ]
+ },
+ {
+  "clave": "or-cf-06",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Confidencialidad, registro y seguimiento",
+  "contexto": "Un estudiante de octavo le informó al orientador que un compañero está siendo acosado. Ahora teme que los agresores se enteren de que fue él.",
+  "enunciado": "Según el Decreto 1965 de 2013 (art. 41), el protocolo del colegio debe:",
+  "opciones": [
+   "Revelar el nombre de quien informó, para que los agresores también le ofrezcan disculpas.",
+   "Contar con mecanismos para proteger a quien informa de posibles acciones en su contra.",
+   "Pedirle al estudiante que se retracte para evitar que el conflicto crezca.",
+   "Exigir que quien informa presente pruebas escritas antes de que el colegio actúe."
+  ],
+  "correcta": 1,
+  "explicacion": "El num. 3 del art. 41 exige mecanismos para proteger a quien informe sobre situaciones que afecten la convivencia.\n\nFuente: Decreto 1965 de 2013, art. 41, nums. 1 y 3",
+  "dificultad": 3,
+  "por_que": [
+   "Revelar el nombre expone al estudiante que informó.",
+   "Es el num. 3 del art. 41.",
+   "Retractarse deja sin atender el acoso.",
+   "El protocolo debe facilitar la recepción de las informaciones (num. 1), no ponerles barreras."
+  ],
+  "pistas": [
+   "¿Qué pasaría si nadie se atreviera a informar?",
+   "La norma protege a quien informa."
+  ]
+ },
+ {
+  "clave": "or-pv-01",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Proyecto de vida y orientación socio-ocupacional",
+  "contexto": "",
+  "enunciado": "El Decreto 1860 de 1994 (art. 40) incluye en el servicio de orientación «la identificación de aptitud e intereses». ¿Qué acción la desarrolla mejor?",
+  "opciones": [
+   "Aplicar una prueba de intereses en grado once y entregar a cada estudiante la carrera que debe estudiar.",
+   "Organizar cada año una feria con las universidades de la capital para los estudiantes de once.",
+   "Recomendar a cada estudiante la carrera con el salario promedio más alto del mercado laboral.",
+   "Desarrollar un proceso gradual en el que los estudiantes reconozcan sus intereses y habilidades."
+  ],
+  "correcta": 3,
+  "explicacion": "Identificar aptitudes e intereses es un proceso: el estudiante se reconoce a sí mismo con actividades, reflexión y diálogo, y nadie decide por él.\n\nFuente: Decreto 1860 de 1994, art. 40, lits. a y b",
+  "dificultad": 2,
+  "por_que": [
+   "La prueba es un insumo, no un veredicto. Decidir por el estudiante contradice la toma de decisiones personales (lit. a).",
+   "Una feria aislada ayuda a explorar, pero no a identificar aptitudes, y se limita a la universidad.",
+   "El salario es un dato entre muchos; no identifica aptitudes ni intereses.",
+   "Un proceso gradual permite que el estudiante se reconozca y decida."
+  ],
+  "pistas": [
+   "Busque un proceso, no un evento.",
+   "El estudiante debe reconocerse a sí mismo; nadie decide por él."
+  ]
+ },
+ {
+  "clave": "or-pv-02",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Proyecto de vida y orientación socio-ocupacional",
+  "contexto": "En un municipio rural, la mayoría de los estudiantes de once dice que no seguirá estudiando porque «no hay universidad cerca». La orientadora quiere responder a esa situación.",
+  "enunciado": "¿Qué estrategia es más pertinente?",
+  "opciones": [
+   "Insistir en que todos se trasladen a estudiar a la universidad de la ciudad capital.",
+   "Aceptar su decisión y dedicar el tiempo de orientación a los grados inferiores.",
+   "Explorar con ellos opciones técnicas, tecnológicas, virtuales y de financiación en la región.",
+   "Invitar a una universidad privada para que presente sus descuentos de matrícula."
+  ],
+  "correcta": 2,
+  "explicacion": "La orientación profesional y ocupacional amplía las alternativas reales del estudiante y tiene en cuenta su contexto.\n\nFuente: Situación de elaboración propia; Ley 115 de 1994, art. 13, lit. f",
+  "dificultad": 3,
+  "por_que": [
+   "Ignora el contexto y reduce el proyecto de vida a la universidad.",
+   "Renuncia a la orientación profesional y ocupacional que pide la Ley 115 (art. 13, lit. f).",
+   "Amplía las alternativas reales y considera el contexto rural.",
+   "Es una sola opción, comercial, que no amplía el panorama de los estudiantes."
+  ],
+  "pistas": [
+   "Busque la opción que amplía las alternativas reales.",
+   "Tenga en cuenta el contexto rural."
+  ]
+ },
+ {
+  "clave": "or-pv-03",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Proyecto de vida y orientación socio-ocupacional",
+  "contexto": "",
+  "enunciado": "La Ley 115 de 1994 (art. 92) pide que el PEI incorpore acciones pedagógicas para favorecer, en especial, ciertas capacidades. ¿Qué grupo corresponde a esa norma?",
+  "opciones": [
+   "Toma de decisiones, trabajo en equipo y administración eficiente del tiempo.",
+   "Disciplina, puntualidad y presentación personal.",
+   "Competencias laborales específicas, emprendimiento y manejo financiero.",
+   "Lectura crítica, matemáticas e inglés."
+  ],
+  "correcta": 0,
+  "explicacion": "El art. 92 nombra, entre otras, la toma de decisiones, la adquisición de criterios, el trabajo en equipo, la administración eficiente del tiempo, la solución de conflictos, la comunicación, la negociación y la participación.\n\nFuente: Ley 115 de 1994, art. 92",
+  "dificultad": 2,
+  "por_que": [
+   "Son capacidades que nombra el art. 92.",
+   "Son normas de comportamiento, no las capacidades del art. 92.",
+   "Pueden trabajarse en otros proyectos, pero no son las capacidades que nombra el art. 92.",
+   "Son áreas que evalúan las pruebas Saber 11, no las capacidades del art. 92."
+  ],
+  "pistas": [
+   "Son capacidades para la vida, no áreas ni normas de comportamiento.",
+   "Una de ellas tiene que ver con el tiempo."
+  ]
+ },
+ {
+  "clave": "or-pv-04",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Proyecto de vida y orientación socio-ocupacional",
+  "contexto": "Un estudiante de once obtiene en una prueba de intereses un perfil artístico, pero su familia insiste en que estudie medicina. El estudiante está confundido.",
+  "enunciado": "¿Cuál es el papel del orientador?",
+  "opciones": [
+   "Informar a la familia que la prueba es concluyente y que debe respetar el resultado.",
+   "Facilitar el diálogo con la familia, con información, para que el estudiante decida con autonomía.",
+   "Apoyar la decisión de la familia, porque es la que financiará los estudios del joven.",
+   "Recomendar que el estudiante aplace cualquier decisión hasta cumplir la mayoría de edad."
+  ],
+  "correcta": 1,
+  "explicacion": "El orientador contribuye a que el estudiante tome sus propias decisiones: informa, facilita el diálogo con la familia y respeta su autonomía.\n\nFuente: Situación de elaboración propia; Decreto 1860 de 1994, art. 40, lit. a; Ley 115 de 1994, art. 92",
+  "dificultad": 3,
+  "por_que": [
+   "Ninguna prueba es concluyente: es un insumo para conversar.",
+   "Desarrolla la toma de decisiones personales y vincula a la familia sin excluir al estudiante.",
+   "Ignora la voz del estudiante y la toma de decisiones personales (Decreto 1860, art. 40, lit. a).",
+   "Aplazar no desarrolla la capacidad de decidir; la orientación acompaña el proceso."
+  ],
+  "pistas": [
+   "¿Quién debe decidir?",
+   "La prueba no es un veredicto y la familia no decide sola."
+  ]
+ },
+ {
+  "clave": "or-pv-05",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Proyecto de vida y orientación socio-ocupacional",
+  "contexto": "",
+  "enunciado": "El Decreto 1860 de 1994 (art. 40) dice que el servicio de orientación debe contribuir, en particular, a «la toma de decisiones personales». Esto significa que el orientador:",
+  "opciones": [
+   "Desarrolla en el estudiante la capacidad de tomar sus propias decisiones.",
+   "Toma las decisiones que el estudiante todavía no es capaz de tomar.",
+   "Aprueba las decisiones que el estudiante toma sobre su futuro.",
+   "Comunica a la familia las decisiones que debe tomar el estudiante."
+  ],
+  "correcta": 0,
+  "explicacion": "El verbo de la norma es contribuir: el protagonista de la decisión es el estudiante, y el orientador fortalece su capacidad de decidir.\n\nFuente: Decreto 1860 de 1994, art. 40, lit. a",
+  "dificultad": 4,
+  "por_que": [
+   "Contribuir es fortalecer la capacidad del estudiante para decidir por sí mismo.",
+   "Decidir por el estudiante lo sustituye en vez de formarlo.",
+   "Aprobar implica una autoridad sobre su decisión que el orientador no tiene.",
+   "Decidir por él y comunicarlo a otros también lo sustituye."
+  ],
+  "pistas": [
+   "El verbo de la norma es «contribuir».",
+   "El protagonista es el estudiante."
+  ]
+ },
+ {
+  "clave": "or-pv-06",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Proyecto de vida y orientación socio-ocupacional",
+  "contexto": "",
+  "enunciado": "La Ley 1620 de 2013 (art. 20) relaciona la educación para la sexualidad con el proyecto de vida. ¿Qué afirmación es coherente con esa idea?",
+  "opciones": [
+   "El proyecto de vida se trabaja solo en grado once, cuando el estudiante elige carrera.",
+   "El proyecto de vida es un documento que el estudiante entrega como requisito de grado.",
+   "El proyecto de vida integra decisiones sobre estudio, trabajo, relaciones, salud y participación.",
+   "El proyecto de vida depende exclusivamente de lo que decida la familia del estudiante."
+  ],
+  "correcta": 2,
+  "explicacion": "El art. 20 presenta las emociones, la sexualidad y los estilos de vida sanos como «elementos fundamentales para la construcción del proyecto de vida del estudiante»: el proyecto de vida es integral.\n\nFuente: Ley 1620 de 2013, art. 20",
+  "dificultad": 3,
+  "por_que": [
+   "El art. 20 pide desarrollar los proyectos gradualmente, de acuerdo con la edad, no solo en once.",
+   "Reducirlo a un requisito le quita su sentido formativo.",
+   "Es coherente con el art. 20, que vincula aspectos personales, afectivos y de salud con el proyecto de vida.",
+   "Es del estudiante, con el apoyo de la familia y de la escuela."
+  ],
+  "pistas": [
+   "El art. 20 habla de emociones, cuerpo, salud y estilos de vida como parte del proyecto de vida.",
+   "Piense en algo integral, no solo académico."
+  ]
+ },
+ {
+  "clave": "or-sx-01",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Educación para la sexualidad y proyectos pedagógicos",
+  "contexto": "",
+  "enunciado": "Según la Ley 1620 de 2013 (art. 20), los proyectos pedagógicos de educación para la sexualidad son formulados y gestionados por:",
+  "opciones": [
+   "El docente orientador, como único responsable del proyecto.",
+   "El docente de ciencias naturales, dentro de la asignatura de biología.",
+   "Una entidad de salud contratada por la secretaría de educación.",
+   "Los docentes de todas las áreas y grados, con otros actores de la comunidad."
+  ],
+  "correcta": 3,
+  "explicacion": "Los proyectos los formulan y gestionan los docentes de todas las áreas y grados, construidos colectivamente con otros actores de la comunidad educativa y sin una asignatura específica.\n\nFuente: Ley 1620 de 2013, arts. 20 y 32, num. 7",
+  "dificultad": 2,
+  "por_que": [
+   "El orientador participa (art. 32, num. 7), pero no es el único responsable.",
+   "La ley dice que los proyectos van «sin una asignatura específica»: no se limitan a un área.",
+   "Otras entidades pueden apoyar, pero la ley asigna la formulación a los docentes.",
+   "Es lo que dice el art. 20."
+  ],
+  "pistas": [
+   "Fíjese en la palabra «todas».",
+   "No hay una asignatura específica."
+  ]
+ },
+ {
+  "clave": "or-sx-02",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Educación para la sexualidad y proyectos pedagógicos",
+  "contexto": "",
+  "enunciado": "La Ley 115 de 1994 (art. 14, lit. e) hace obligatoria la educación sexual. ¿Cómo debe impartirse, según ese literal?",
+  "opciones": [
+   "Solo a partir de la educación media, cuando los estudiantes tienen más madurez.",
+   "De acuerdo con las necesidades psíquicas, físicas y afectivas de los educandos según su edad.",
+   "En una asignatura específica de una hora semanal en todos los grados.",
+   "Mediante charlas anuales a cargo de profesionales externos al colegio."
+  ],
+  "correcta": 1,
+  "explicacion": "El lit. e pide impartirla según las necesidades psíquicas, físicas y afectivas de cada edad, y el par. 1 aclara que no exige asignatura específica: se incorpora a todo el plan de estudios.\n\nFuente: Ley 115 de 1994, art. 14, lit. e y par. 1",
+  "dificultad": 3,
+  "por_que": [
+   "La norma la hace obligatoria en preescolar, básica y media; no la limita a la media.",
+   "Es el texto del lit. e.",
+   "El par. 1 dice que no exige asignatura específica.",
+   "Una charla anual no es incorporarla al currículo y al plan de estudios."
+  ],
+  "pistas": [
+   "Piense en la edad y en las necesidades de cada estudiante.",
+   "El parágrafo 1 dice que no exige asignatura."
+  ]
+ },
+ {
+  "clave": "or-sx-03",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Educación para la sexualidad y proyectos pedagógicos",
+  "contexto": "En una institución aumentaron los casos de embarazo adolescente. El rector le pide a la orientadora que «haga algo» con el tema.",
+  "enunciado": "¿Qué propuesta es más coherente con la Ley 1620 de 2013?",
+  "opciones": [
+   "Organizar una charla con un médico para los estudiantes de décimo y once.",
+   "Construir con los docentes un proyecto gradual, desde un diagnóstico, que atraviese las áreas.",
+   "Repartir folletos sobre métodos anticonceptivos a la salida de la jornada.",
+   "Citar a las familias de las estudiantes embarazadas para analizar los casos en grupo."
+  ],
+  "correcta": 1,
+  "explicacion": "La ley pide un proyecto pedagógico gradual, desde todas las áreas y construido colectivamente, no una actividad aislada.\n\nFuente: Situación de elaboración propia; Ley 1620 de 2013, art. 20; Decreto 1965 de 2013, art. 41",
+  "dificultad": 3,
+  "por_que": [
+   "Una charla para dos grados no es un proyecto gradual en todos los niveles.",
+   "Responde a lo que pide el art. 20: diagnóstico, gradualidad y trabajo desde las áreas.",
+   "Es información sin proceso pedagógico; no desarrolla competencias para decidir.",
+   "Expone a las estudiantes y vulnera su intimidad."
+  ],
+  "pistas": [
+   "La ley pide un proyecto, no una actividad.",
+   "Debe ser gradual y desde todas las áreas."
+  ]
+ },
+ {
+  "clave": "or-sx-04",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Educación para la sexualidad y proyectos pedagógicos",
+  "contexto": "",
+  "enunciado": "Según la Ley 1098 de 2006 (art. 44, num. 10), las instituciones educativas deben:",
+  "opciones": [
+   "Garantizar la atención médica en salud sexual y reproductiva de los estudiantes.",
+   "Informar a las autoridades sobre los noviazgos entre estudiantes.",
+   "Orientar a la comunidad educativa para la formación en la salud sexual y reproductiva y la vida en pareja.",
+   "Prohibir que se traten temas de sexualidad sin la presencia de las familias."
+  ],
+  "correcta": 2,
+  "explicacion": "La obligación del colegio es educativa: orientar a la comunidad para la formación en salud sexual y reproductiva.\n\nFuente: Ley 1098 de 2006, art. 44, num. 10",
+  "dificultad": 3,
+  "por_que": [
+   "La atención médica corresponde al sector salud.",
+   "No existe esa obligación, y vulneraría la intimidad de los estudiantes.",
+   "Es el texto del num. 10 del art. 44.",
+   "Contradice la educación sexual obligatoria (Ley 115, art. 14)."
+  ],
+  "pistas": [
+   "La obligación del colegio es educativa, no médica.",
+   "Busque el verbo «orientar»."
+  ]
+ },
+ {
+  "clave": "or-sx-05",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Educación para la sexualidad y proyectos pedagógicos",
+  "contexto": "",
+  "enunciado": "Según la Ley 1620 de 2013 (art. 20), en el currículo, el establecimiento educativo deberá ________ el tiempo y las condiciones destinados a los proyectos pedagógicos.",
+  "opciones": [
+   "sugerir",
+   "hacer explícito",
+   "reducir al mínimo",
+   "dejar a criterio de cada docente"
+  ],
+  "correcta": 1,
+  "explicacion": "Si el proyecto no tiene tiempo y condiciones en el currículo, queda en el aire. Por eso la ley pide hacerlos explícitos.\n\nFuente: Ley 1620 de 2013, art. 20",
+  "dificultad": 3,
+  "por_que": [
+   "No es una sugerencia: es un deber del establecimiento.",
+   "Es el texto del art. 20: «deberá hacer explícito el tiempo y condiciones destinadas a los proyectos».",
+   "Es lo contrario de lo que pide la norma.",
+   "La norma pide que quede explícito en el currículo, no a criterio de cada docente."
+  ],
+  "pistas": [
+   "Si no está en el currículo, el proyecto queda en el aire.",
+   "La norma pide claridad."
+  ]
+ },
+ {
+  "clave": "or-sx-06",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Educación para la sexualidad y proyectos pedagógicos",
+  "contexto": "",
+  "enunciado": "Según la Ley 1620 de 2013 (art. 20), los proyectos de educación para la sexualidad tienen como objetivo desarrollar competencias en los estudiantes para:",
+  "opciones": [
+   "Tomar decisiones supervisadas por su familia y orientadas solo a prevenir el embarazo.",
+   "Memorizar el funcionamiento del aparato reproductor y los métodos de anticoncepción.",
+   "Tomar decisiones indicadas por los docentes y orientadas al cumplimiento del manual.",
+   "Tomar decisiones informadas, autónomas, responsables, saludables y orientadas al bienestar."
+  ],
+  "correcta": 3,
+  "explicacion": "La palabra clave es autonomía: los proyectos buscan que los estudiantes tomen decisiones informadas, autónomas, responsables, placenteras, saludables y orientadas al bienestar.\n\nFuente: Ley 1620 de 2013, art. 20",
+  "dificultad": 4,
+  "por_que": [
+   "La ley habla de decisiones autónomas; la prevención del embarazo es una parte, no el único fin.",
+   "Memorizar contenidos no es desarrollar competencias para decidir.",
+   "La autonomía es lo contrario de obedecer lo que otros indican.",
+   "Corresponde al texto del art. 20."
+  ],
+  "pistas": [
+   "La palabra clave es autonomía.",
+   "No se trata de memorizar ni de obedecer."
+  ]
+ },
+ {
+  "clave": "or-in-01",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Inclusión y PIAR desde la orientación",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1075 de 2015 (art. 2.3.3.5.2.3.5, antes Decreto 1421 de 2017), el diseño del PIAR lo lideran:",
+  "opciones": [
+   "El o los docentes de aula con el docente de apoyo, la familia y el estudiante.",
+   "El orientador escolar y el coordinador académico de la institución.",
+   "Los profesionales de la salud que emitieron el diagnóstico del estudiante.",
+   "El rector y el consejo académico, con el visto bueno de la secretaría."
+  ],
+  "correcta": 0,
+  "explicacion": "Lo lideran los docentes de aula con el docente de apoyo, la familia y el estudiante. «Según la organización escolar, participarán los directivos docentes y el orientador».\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.5.2.3.5 (Decreto 1421 de 2017)",
+  "dificultad": 3,
+  "por_que": [
+   "Es el texto de la norma.",
+   "El orientador participa «según la organización escolar», pero no lidera el diseño.",
+   "Sus informes son un insumo del PIAR; no lo diseñan.",
+   "Los directivos participan según la organización escolar; no lideran el diseño."
+  ],
+  "pistas": [
+   "Lo lidera quien le enseña al estudiante todos los días.",
+   "El estudiante y su familia también están."
+  ]
+ },
+ {
+  "clave": "or-in-02",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Inclusión y PIAR desde la orientación",
+  "contexto": "",
+  "enunciado": "¿Cuándo debe elaborarse el PIAR, según el Decreto 1421 de 2017 (compilado en el Decreto 1075 de 2015)?",
+  "opciones": [
+   "Al terminar el año escolar, para la entrega pedagógica al grado siguiente.",
+   "Solo cuando la familia presente un diagnóstico médico del estudiante.",
+   "Durante el primer trimestre del año escolar, con actualización anual.",
+   "Cada vez que el estudiante pierda un periodo académico."
+  ],
+  "correcta": 2,
+  "explicacion": "El PIAR se elabora en el primer trimestre, se actualiza cada año y facilita la entrega pedagógica entre grados.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.5.2.3.5",
+  "dificultad": 2,
+  "por_que": [
+   "Facilita la entrega entre grados, pero se elabora al comienzo del año.",
+   "Los ajustes no dependen de un diagnóstico médico.",
+   "Es lo que dice la norma.",
+   "No está ligado a perder periodos."
+  ],
+  "pistas": [
+   "Se hace al comienzo, para que sirva todo el año.",
+   "Se actualiza cada año."
+  ]
+ },
+ {
+  "clave": "or-in-03",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Inclusión y PIAR desde la orientación",
+  "contexto": "Un estudiante de cuarto tiene dificultades evidentes para leer y escribir, y su familia todavía no tiene un diagnóstico médico. La docente dice que no puede hacer ajustes hasta que llegue el diagnóstico.",
+  "enunciado": "¿Qué debería plantear el orientador?",
+  "opciones": [
+   "Que la docente tiene razón: sin un diagnóstico no es posible hacer ajustes.",
+   "Que se identifiquen las barreras y se hagan los ajustes, que no dependen de un diagnóstico.",
+   "Que el estudiante sea remitido a una institución especializada en dificultades de aprendizaje.",
+   "Que la familia contrate un tutor particular mientras obtiene el diagnóstico."
+  ],
+  "correcta": 1,
+  "explicacion": "Según el decreto, la realización de los ajustes razonables «no depende de un diagnóstico médico de deficiencia», sino de las barreras que impiden el goce del derecho a la educación.\n\nFuente: Situación de elaboración propia; Decreto 1421 de 2017, art. 2.3.3.5.1.4, num. 4",
+  "dificultad": 3,
+  "por_que": [
+   "Contradice la definición de ajustes razonables del decreto.",
+   "Se basa en las barreras, como dice la norma, y no deja al estudiante esperando.",
+   "Excluirlo contradice la educación inclusiva, que busca el aprendizaje con pares en un ambiente común.",
+   "Traslada a la familia una responsabilidad del colegio."
+  ],
+  "pistas": [
+   "¿De qué dependen los ajustes razonables según el decreto?",
+   "Piense en barreras, no en diagnósticos."
+  ]
+ },
+ {
+  "clave": "or-in-04",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Inclusión y PIAR desde la orientación",
+  "contexto": "",
+  "enunciado": "Un estudiante con discapacidad se vincula al sistema educativo en agosto, con el año escolar avanzado. Según el Decreto 1075 de 2015 (art. 2.3.3.5.2.3.5, par. 1), el PIAR y el acta de acuerdo deben elaborarse en un término:",
+  "opciones": [
+   "No mayor a sesenta (60) días.",
+   "Hasta el inicio del año escolar siguiente.",
+   "No mayor a quince (15) días hábiles.",
+   "No mayor a treinta (30) días."
+  ],
+  "correcta": 3,
+  "explicacion": "Para la vinculación extemporánea, la norma fija un término no mayor a treinta días para elaborar el PIAR y firmar el acta de acuerdo.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.5.2.3.5, par. 1",
+  "dificultad": 3,
+  "por_que": [
+   "No es el plazo de la norma.",
+   "Dejaría sin apoyos al estudiante el resto del año.",
+   "No es el plazo de la norma.",
+   "Es el plazo del par. 1."
+  ],
+  "pistas": [
+   "Es un mes.",
+   "La norma dice «no mayor a»."
+  ]
+ },
+ {
+  "clave": "or-in-05",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Inclusión y PIAR desde la orientación",
+  "contexto": "",
+  "enunciado": "Un estudiante con discapacidad se traslada de institución. Según el Decreto 1075 de 2015 (art. 2.3.3.5.2.3.5, par. 2), a la institución receptora le corresponde:",
+  "opciones": [
+   "Conservar el PIAR anterior sin cambios hasta el final del año.",
+   "Actualizar el PIAR al nuevo contexto escolar y conservar la historia escolar.",
+   "Reemplazar el PIAR anterior por uno nuevo, sin tener en cuenta el anterior.",
+   "Solicitar a la institución de origen que actualice el PIAR."
+  ],
+  "correcta": 1,
+  "explicacion": "La institución de origen, con la familia, entrega la historia escolar. La receptora actualiza el PIAR al nuevo contexto y conserva la historia escolar.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.5.2.3.5, par. 2",
+  "dificultad": 4,
+  "por_que": [
+   "El contexto cambió; la norma pide actualizar el PIAR, no dejarlo igual.",
+   "Es lo que dice el par. 2.",
+   "Desperdicia la historia escolar, que la norma pide conservar.",
+   "La institución de origen entrega la historia; la actualización le corresponde a la receptora."
+  ],
+  "pistas": [
+   "El PIAR viaja con el estudiante, pero el contexto cambia.",
+   "La receptora no empieza de cero ni deja todo igual."
+  ]
+ },
+ {
+  "clave": "or-in-06",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Inclusión y PIAR desde la orientación",
+  "contexto": "Varios compañeros imitan y se burlan de la forma de hablar de un estudiante con dificultades en el lenguaje. La docente lo ha notado en varias clases.",
+  "enunciado": "¿Cuál es la respuesta más pertinente desde orientación?",
+  "opciones": [
+   "Sugerir a la familia que lo cambie de curso para evitar las burlas.",
+   "Pedirle al estudiante que participe menos en clase mientras pasa la situación.",
+   "Atender la situación con el protocolo que corresponda y trabajar con el grupo el respeto por la diferencia.",
+   "Esperar a que la situación escale para activar la ruta de atención."
+  ],
+  "correcta": 2,
+  "explicacion": "La Ley 1098 (art. 44, num. 6) pide mecanismos para impedir las burlas hacia estudiantes con dificultades en el lenguaje. Si las burlas son repetidas, es una situación tipo II.\n\nFuente: Situación de elaboración propia; Ley 1098 de 2006, art. 44, num. 6; Decreto 1965 de 2013, art. 40",
+  "dificultad": 3,
+  "por_que": [
+   "Traslada el problema a la víctima.",
+   "Excluye al estudiante en vez de proteger su participación.",
+   "Atiende la situación por el protocolo y trabaja con el grupo para prevenir.",
+   "La prevención y la atención oportuna son deberes del colegio."
+  ],
+  "pistas": [
+   "La Ley 1098 protege expresamente a los estudiantes con dificultades en el lenguaje.",
+   "Las burlas se repiten: ¿qué tipo de situación es?"
+  ]
+ },
+ {
+  "clave": "or-fa-01",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Familias y escuela para padres",
+  "contexto": "",
+  "enunciado": "Según la Ley 2025 de 2020, las escuelas para padres y madres de familia y cuidadores son:",
+  "opciones": [
+   "Obligatorias para las instituciones públicas y privadas en preescolar, básica y media.",
+   "Voluntarias para las instituciones privadas y obligatorias para las públicas.",
+   "Obligatorias solo en los colegios con altos índices de violencia escolar.",
+   "Opcionales, según lo decida cada año el consejo de padres."
+  ],
+  "correcta": 0,
+  "explicacion": "El art. 2 dice que las instituciones públicas y privadas implementarán de manera obligatoria las escuelas de padres en preescolar, básica y media.\n\nFuente: Ley 2025 de 2020, art. 2",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo que dice el art. 2.",
+   "La ley las hace obligatorias para ambas.",
+   "No dependen de índices de violencia.",
+   "No dependen del consejo de padres."
+  ],
+  "pistas": [
+   "Públicas y privadas por igual.",
+   "Los tres niveles: preescolar, básica y media."
+  ]
+ },
+ {
+  "clave": "or-fa-02",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Familias y escuela para padres",
+  "contexto": "",
+  "enunciado": "Según la Ley 2025 de 2020 (art. 4), ante la inasistencia injustificada de las familias a la escuela de padres, las instituciones pueden:",
+  "opciones": [
+   "Imponer multas proporcionales al número de inasistencias.",
+   "Negar la renovación de la matrícula del estudiante para el año siguiente.",
+   "Aplicar solo sanciones pedagógicas no pecuniarias, previstas en el manual.",
+   "Disminuir la valoración de comportamiento del estudiante en el periodo."
+  ],
+  "correcta": 2,
+  "explicacion": "La ley solo admite sanciones pedagógicas no pecuniarias, estipuladas en el manual de convivencia, con derecho de defensa e incorporadas en el PEI.\n\nFuente: Ley 2025 de 2020, art. 4",
+  "dificultad": 3,
+  "por_que": [
+   "Pecuniario se refiere al dinero: la ley prohíbe ese tipo de sanción.",
+   "Castiga al estudiante por la conducta de la familia y afecta su derecho a la educación; no es lo que prevé la ley.",
+   "Es lo que dice el art. 4.",
+   "Tampoco es una sanción a la familia: afecta al estudiante."
+  ],
+  "pistas": [
+   "«Pecuniario» se refiere al dinero.",
+   "La sanción es para la familia y tiene que ser pedagógica."
+  ]
+ },
+ {
+  "clave": "or-fa-03",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Familias y escuela para padres",
+  "contexto": "",
+  "enunciado": "¿Cuál de las siguientes es una justa causa de inasistencia a la escuela de padres, según la Ley 2025 de 2020 (art. 4, par.)?",
+  "opciones": [
+   "No estar de acuerdo con el tema de la sesión.",
+   "Tener otro hijo estudiando en una institución diferente.",
+   "Haber asistido a la misma sesión el año anterior.",
+   "La negativa del empleador a dar permiso para asistir."
+  ],
+  "correcta": 3,
+  "explicacion": "El parágrafo reconoce como justas causas el caso fortuito, la fuerza mayor y la negativa del empleador a dar permiso.\n\nFuente: Ley 2025 de 2020, art. 4, par.",
+  "dificultad": 3,
+  "por_que": [
+   "No está entre las justas causas.",
+   "No está entre las justas causas.",
+   "No está entre las justas causas.",
+   "Es una de las tres justas causas del parágrafo."
+  ],
+  "pistas": [
+   "La ley menciona el caso fortuito, la fuerza mayor y una tercera causa laboral.",
+   "Piense en el trabajo."
+  ]
+ },
+ {
+  "clave": "or-fa-04",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Familias y escuela para padres",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1075 de 2015 (art. 2.3.4.1.1.9, lit. b, incorporado por el Decreto 459 de 2024), en la Alianza Familias-Escuela los docentes y docentes orientadores se constituyen en:",
+  "opciones": [
+   "Responsables únicos del diseño y la aprobación de la alianza, en reemplazo del consejo directivo.",
+   "Veedores del cumplimiento de la alianza, con facultad para sancionar a las familias.",
+   "Agentes claves en la definición y desarrollo de acciones, en coordinación con el consejo directivo.",
+   "Invitados ocasionales a las actividades que organice el consejo de padres de familia."
+  ],
+  "correcta": 2,
+  "explicacion": "La norma los llama «agentes claves» en la definición y desarrollo de acciones de la alianza, en coordinación con el consejo directivo, e interlocutores directos de estudiantes y familias.\n\nFuente: Decreto 1075 de 2015, art. 2.3.4.1.1.9, lits. b y e (Decreto 459 de 2024)",
+  "dificultad": 4,
+  "por_que": [
+   "El consejo directivo aprueba los instrumentos y hace seguimiento (lit. e); no hay reemplazo.",
+   "La norma no les da una función sancionatoria.",
+   "Es el texto del lit. b.",
+   "Minimiza su papel: la norma los llama agentes claves e interlocutores directos."
+  ],
+  "pistas": [
+   "La norma usa la palabra «claves».",
+   "Trabajan en coordinación con una instancia del gobierno escolar."
+  ]
+ },
+ {
+  "clave": "or-fa-05",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Familias y escuela para padres",
+  "contexto": "A las sesiones de la escuela de padres asiste menos del 20 % de las familias. Muchas trabajan en jornadas extensas y otras dicen que «los temas no sirven».",
+  "enunciado": "¿Qué estrategia debería proponer la orientadora?",
+  "opciones": [
+   "Pedir al consejo directivo que la inasistencia sea causal de pérdida del cupo.",
+   "Caracterizar a las familias y ajustar horarios, formatos y temas a sus necesidades.",
+   "Mantener la programación y enviar circulares que recuerden que es obligatoria.",
+   "Suspender la escuela de padres hasta que mejore la participación."
+  ],
+  "correcta": 1,
+  "explicacion": "Antes de programar hay que conocer a las familias. El Decreto 459 pide caracterizar sus contextos y necesidades para definir la alianza.\n\nFuente: Situación de elaboración propia; Ley 2025 de 2020, arts. 2 y 4; Decreto 1075 de 2015, art. 2.3.4.1.1.9",
+  "dificultad": 3,
+  "por_que": [
+   "Castiga al estudiante; la ley solo permite sanciones pedagógicas no pecuniarias (art. 4).",
+   "Responde a las causas de la baja asistencia; caracterizar a las familias está previsto en el art. 2.3.4.1.1.9 (lits. c y e).",
+   "Repetir lo mismo no ataca las causas.",
+   "La escuela de padres es obligatoria (art. 2)."
+  ],
+  "pistas": [
+   "Busque la causa de la baja asistencia.",
+   "Conocer a las familias antes de programar."
+  ]
+ },
+ {
+  "clave": "or-fa-06",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Familias y escuela para padres",
+  "contexto": "",
+  "enunciado": "Según la Ley 1620 de 2013 (art. 32, num. 8), el personal de orientación debe involucrar a las familias en los componentes y protocolos de la ruta de atención integral a través de:",
+  "opciones": [
+   "El consejo directivo.",
+   "La escuela para padres y madres.",
+   "Las reuniones de entrega de boletines.",
+   "La asociación de exalumnos."
+  ],
+  "correcta": 1,
+  "explicacion": "El num. 8 del art. 32 nombra la escuela para padres y madres como el medio para involucrar a las familias en la ruta.\n\nFuente: Ley 1620 de 2013, art. 32, num. 8",
+  "dificultad": 3,
+  "por_que": [
+   "Es una instancia del gobierno escolar con representación de los padres, pero no es el medio que nombra la ley.",
+   "Es el texto del num. 8.",
+   "Pueden ser un espacio de contacto, pero no son el mecanismo que nombra la ley.",
+   "No tiene relación con la ruta de atención."
+  ],
+  "pistas": [
+   "Es el mismo espacio que regula la Ley 2025 de 2020.",
+   "Piense en formación para las familias."
+  ]
+ }
+]
