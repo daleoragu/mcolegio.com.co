@@ -116,6 +116,24 @@ TEMA_LECCIONES = {
     'Ciencia, tecnología y sociedad': ['m:lineamientos-naturales', 'm:estandares-naturales'],
     'Educación ambiental y PRAE': ['n:ley-1549-2012', 'n:d1075-ambiental'],
     'Didáctica y evaluación en ciencias': ['n:decreto-1290-2009', 'm:dba-naturales'],
+    # Saberes de física (docente de física)
+    'La física en el currículo y sus referentes': ['n:ley-115-1994', 'm:estandares-naturales'],
+    'Cinemática: describir el movimiento': ['m:dba-naturales'],
+    'Dinámica: fuerzas y leyes de Newton': ['m:dba-naturales', 'm:estandares-naturales'],
+    'Trabajo, energía y su conservación': ['m:dba-naturales'],
+    'Fluidos y termodinámica': ['m:dba-naturales', 'm:estandares-naturales'],
+    'Ondas, sonido y luz': ['m:dba-naturales'],
+    'Electricidad y magnetismo': ['m:dba-naturales', 'm:estandares-naturales'],
+    'Didáctica y evaluación de la física': ['n:decreto-1290-2009', 'm:lineamientos-naturales'],
+    # Saberes de química (docente de química)
+    'La química en el currículo y sus referentes': ['n:ley-115-1994', 'm:estandares-naturales'],
+    'Materia: propiedades, estados y mezclas': ['m:dba-naturales'],
+    'Estructura atómica y tabla periódica': ['m:estandares-naturales'],
+    'Enlace químico y nomenclatura inorgánica': ['m:dba-naturales'],
+    'Reacciones químicas y estequiometría': ['m:dba-naturales', 'm:estandares-naturales'],
+    'Soluciones, gases, equilibrio y pH': ['m:dba-naturales', 'm:estandares-naturales'],
+    'Química orgánica y biomoléculas': ['m:dba-naturales'],
+    'Didáctica, laboratorio seguro y química ambiental': ['n:decreto-1290-2009', 'n:d1075-ambiental'],
 }
 
 
@@ -148,6 +166,8 @@ ORDEN_TEMAS = {
                        'Estándares de ciencias naturales: columnas y entornos', 'Pensamiento científico e indagación',
                        'Entorno vivo: procesos biológicos', 'Entorno físico: procesos químicos y físicos',
                        'Ciencia, tecnología y sociedad', 'Educación ambiental y PRAE', 'Didáctica y evaluación en ciencias'],
+    'disc_fisica': ['La física en el currículo y sus referentes', 'Cinemática: describir el movimiento', 'Dinámica: fuerzas y leyes de Newton', 'Trabajo, energía y su conservación', 'Fluidos y termodinámica', 'Ondas, sonido y luz', 'Electricidad y magnetismo', 'Didáctica y evaluación de la física'],
+    'disc_quimica': ['La química en el currículo y sus referentes', 'Materia: propiedades, estados y mezclas', 'Estructura atómica y tabla periódica', 'Enlace químico y nomenclatura inorgánica', 'Reacciones químicas y estequiometría', 'Soluciones, gases, equilibrio y pH', 'Química orgánica y biomoléculas', 'Didáctica, laboratorio seguro y química ambiental'],
 }
 
 

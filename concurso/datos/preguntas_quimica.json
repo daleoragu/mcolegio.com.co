@@ -1,0 +1,1394 @@
+[
+ {
+  "clave": "qui-rf-01",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "La química en el currículo y sus referentes",
+  "contexto": "",
+  "enunciado": "Según los DBA, ¿en qué grado se espera que el estudiante comprenda la acidez y la basicidad como propiedades químicas de algunas sustancias?",
+  "opciones": [
+   "9.°.",
+   "11.°.",
+   "3.°.",
+   "6.°."
+  ],
+  "correcta": 0,
+  "explicacion": "El DBA de 9.° dice que el estudiante «Comprende que la acidez y la basicidad son propiedades químicas de algunas sustancias» y las relaciona con su importancia biológica, cotidiana e industrial.\n\nFuente: Derechos Básicos de Aprendizaje de Ciencias Naturales (MEN, 2016), pág. 30 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Es el grado del DBA.",
+   "En 11.° está la química orgánica.",
+   "No está en ese grado.",
+   "No está en ese grado."
+  ],
+  "pistas": [
+   "Es en la básica secundaria.",
+   "Es antes de la media."
+  ]
+ },
+ {
+  "clave": "qui-rf-02",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "La química en el currículo y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos es un estándar de procesos químicos de 10.° y 11.°?",
+  "opciones": [
+   "Explico las fuerzas entre objetos como interacciones debidas a la carga eléctrica y a la masa.",
+   "Clasifico seres vivos en diversos grupos taxonómicos.",
+   "Relaciono la estructura de las moléculas orgánicas e inorgánicas con sus propiedades físicas y químicas y su capacidad de cambio químico.",
+   "Identifico diferentes estados físicos de la materia (el agua, por ejemplo)."
+  ],
+  "correcta": 2,
+  "explicacion": "Es el gran estándar de procesos químicos de 10.° y 11.°. El de fuerzas es de procesos físicos; los estados del agua son de 1.° a 3.°; la clasificación de seres vivos, de 4.° a 5.°.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 140 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Es de procesos físicos.",
+   "Es de 4.° a 5.°.",
+   "Es el estándar de procesos químicos.",
+   "Es de 1.° a 3.°."
+  ],
+  "pistas": [
+   "Busque moléculas y cambio químico.",
+   "Es de la media."
+  ]
+ },
+ {
+  "clave": "qui-rf-03",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "La química en el currículo y sus referentes",
+  "contexto": "",
+  "enunciado": "Desde qué grupo de grados los Estándares piden usar la tabla periódica como herramienta para predecir procesos químicos?",
+  "opciones": [
+   "De 4.° a 5.°.",
+   "De 1.° a 3.°.",
+   "De 6.° a 7.°.",
+   "Solo en 10.° y 11.°."
+  ],
+  "correcta": 2,
+  "explicacion": "En 6.° a 7.° aparece: «Explico y utilizo la tabla periódica como herramienta para predecir procesos químicos». En 10.° y 11.° se profundiza.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 137 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "No aparece ahí.",
+   "No aparece ahí.",
+   "Es el grupo donde aparece.",
+   "Aparece antes."
+  ],
+  "pistas": [
+   "Es en la básica secundaria.",
+   "Aparece antes de la media."
+  ]
+ },
+ {
+  "clave": "qui-rf-04",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "La química en el currículo y sus referentes",
+  "contexto": "",
+  "enunciado": "Un docente explica la oxidación del hierro mostrando la puntilla oxidada, un dibujo de átomos de hierro que pierden electrones y la ecuación. ¿Qué está haciendo?",
+  "opciones": [
+   "Conectando los tres niveles de representación: macroscópico, submicroscópico y simbólico.",
+   "Enseñando física en lugar de química.",
+   "Repitiendo lo mismo tres veces sin necesidad.",
+   "Evaluando la memoria de los estudiantes."
+  ],
+  "correcta": 0,
+  "explicacion": "Conectar lo que se observa, la explicación en partículas y la representación con fórmulas ayuda a comprender, y evita que el estudiante salte de la ecuación al fenómeno sin entender.\n\nFuente: situación de elaboración propia",
+  "dificultad": 3,
+  "por_que": [
+   "Son los tres niveles de representación.",
+   "Es química.",
+   "Cada nivel aporta algo distinto.",
+   "No es una evaluación."
+  ],
+  "pistas": [
+   "Observación, partículas, símbolos.",
+   "Tres niveles."
+  ]
+ },
+ {
+  "clave": "qui-rf-05",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "La química en el currículo y sus referentes",
+  "contexto": "",
+  "enunciado": "El DBA de 10.° sobre compuestos inorgánicos menciona varios mecanismos de reacción. ¿Cuál de estos NO aparece en ese DBA?",
+  "opciones": [
+   "Fisión nuclear.",
+   "Neutralización.",
+   "Precipitación.",
+   "Óxido-reducción."
+  ],
+  "correcta": 0,
+  "explicacion": "El DBA de 10.° menciona óxido-reducción, descomposición, neutralización y precipitación. La fisión nuclear no es una reacción química.\n\nFuente: Derechos Básicos de Aprendizaje de Ciencias Naturales (MEN, 2016), pág. 35 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "No aparece y no es una reacción química.",
+   "Sí aparece.",
+   "Sí aparece.",
+   "Sí aparece."
+  ],
+  "pistas": [
+   "Una no es una reacción química.",
+   "Piense en el núcleo."
+  ]
+ },
+ {
+  "clave": "qui-rf-06",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "La química en el currículo y sus referentes",
+  "contexto": "",
+  "enunciado": "Hasta 9.°, ¿cómo trabajan los Estándares la química?",
+  "opciones": [
+   "Como un área aparte con su propio plan de estudios.",
+   "Solo como laboratorio.",
+   "No se trabaja química antes de 10.°.",
+   "Integrada con la física y la biología, dentro del entorno físico."
+  ],
+  "correcta": 3,
+  "explicacion": "Los Estándares trabajan física, química y biología de manera integral desde el primer grupo de grados; la química aparece en el entorno físico hasta 9.° y como procesos químicos en 10.° y 11.°.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), págs. 115 y 118 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "No es un área aparte hasta 9.°.",
+   "No es solo laboratorio.",
+   "Hay acciones de química desde primaria.",
+   "Es lo que dicen los Estándares."
+  ],
+  "pistas": [
+   "Integrada.",
+   "Entorno físico."
+  ]
+ },
+ {
+  "clave": "qui-ma-01",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Materia: propiedades, estados y mezclas",
+  "contexto": "",
+  "enunciado": "¿Cuál de estas es una mezcla homogénea?",
+  "opciones": [
+   "Agua con azúcar disuelta.",
+   "Ensalada de frutas.",
+   "Agua con aceite.",
+   "Agua con arena."
+  ],
+  "correcta": 0,
+  "explicacion": "En una mezcla homogénea no se distinguen sus componentes a simple vista: el azúcar disuelta forma una sola fase.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 2,
+  "por_que": [
+   "Es una sola fase.",
+   "Se distinguen los componentes.",
+   "Se ven dos fases.",
+   "Se ven dos fases."
+  ],
+  "pistas": [
+   "Una sola fase.",
+   "No se distinguen los componentes."
+  ]
+ },
+ {
+  "clave": "qui-ma-02",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Materia: propiedades, estados y mezclas",
+  "contexto": "",
+  "enunciado": "Un trozo de metal de 54 g desplaza 20 mL de agua en una probeta. ¿Cuál es su densidad?",
+  "opciones": [
+   "2,7 g/mL.",
+   "1080 g/mL.",
+   "74 g/mL.",
+   "0,37 g/mL."
+  ],
+  "correcta": 0,
+  "explicacion": "Densidad = masa / volumen = 54 / 20 = 2,7 g/mL (coincide con la del aluminio).\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 3,
+  "por_que": [
+   "Es masa / volumen.",
+   "Multiplicó.",
+   "Sumó.",
+   "Dividió al revés."
+  ],
+  "pistas": [
+   "d = m / V.",
+   "El volumen es el agua desplazada."
+  ]
+ },
+ {
+  "clave": "qui-ma-03",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Materia: propiedades, estados y mezclas",
+  "contexto": "",
+  "enunciado": "¿Cuál de estas propiedades sirve para identificar una sustancia pura?",
+  "opciones": [
+   "El volumen.",
+   "El punto de ebullición.",
+   "La masa.",
+   "La forma."
+  ],
+  "correcta": 1,
+  "explicacion": "El punto de ebullición es una propiedad específica (intensiva): no depende de la cantidad y es característico de cada sustancia. La masa y el volumen son generales.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 3,
+  "por_que": [
+   "Depende de la cantidad.",
+   "Es característico de cada sustancia.",
+   "Depende de la cantidad.",
+   "No identifica la sustancia."
+  ],
+  "pistas": [
+   "No debe depender de la cantidad.",
+   "Propiedad específica."
+  ]
+ },
+ {
+  "clave": "qui-ma-04",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Materia: propiedades, estados y mezclas",
+  "contexto": "",
+  "enunciado": "Según el modelo cinético-molecular, ¿por qué los gases se pueden comprimir y los líquidos casi no?",
+  "opciones": [
+   "Porque los gases no tienen masa.",
+   "Porque las partículas de los gases son más pequeñas.",
+   "Porque las partículas de los líquidos están quietas.",
+   "Porque en los gases las partículas están muy separadas, con mucho espacio entre ellas."
+  ],
+  "correcta": 3,
+  "explicacion": "En los gases hay grandes espacios entre partículas; al comprimir, esos espacios se reducen. En los líquidos las partículas ya están juntas.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 3,
+  "por_que": [
+   "Los gases sí tienen masa.",
+   "El tamaño de las partículas no es la razón.",
+   "En los líquidos se mueven.",
+   "Es el espacio entre partículas."
+  ],
+  "pistas": [
+   "Piense en el espacio entre partículas.",
+   "Separación."
+  ]
+ },
+ {
+  "clave": "qui-ma-05",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Materia: propiedades, estados y mezclas",
+  "contexto": "",
+  "enunciado": "Al calentar una botella con un globo en la boca, el globo se infla. Un estudiante dice que «las partículas del aire crecieron». ¿Qué es lo correcto?",
+  "opciones": [
+   "El calor entra como una sustancia y ocupa espacio.",
+   "Se formaron partículas nuevas de aire.",
+   "Las partículas se mueven más rápido y se separan más; su tamaño no cambia.",
+   "Tiene razón: las partículas se dilatan con el calor."
+  ],
+  "correcta": 2,
+  "explicacion": "Al aumentar la temperatura aumenta la energía cinética de las partículas: se mueven más y ocupan más espacio. Atribuir a las partículas las propiedades del material (que «crecen») es una idea previa frecuente.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 4,
+  "por_que": [
+   "El calor no es una sustancia.",
+   "No se forman partículas nuevas.",
+   "Es la explicación del modelo cinético.",
+   "Es una idea previa."
+  ],
+  "pistas": [
+   "Las partículas no cambian de tamaño.",
+   "Piense en su movimiento."
+  ]
+ },
+ {
+  "clave": "qui-ma-06",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Materia: propiedades, estados y mezclas",
+  "contexto": "",
+  "enunciado": "Se tiene una mezcla de arena, sal y limaduras de hierro. ¿Cuál es un orden adecuado para separar los tres componentes?",
+  "opciones": [
+   "Filtrar, decantar y destilar.",
+   "Usar un imán, disolver en agua, filtrar la arena y evaporar el agua para recuperar la sal.",
+   "Evaporar, filtrar y usar un imán.",
+   "Tamizar y evaporar."
+  ],
+  "correcta": 1,
+  "explicacion": "El imán separa el hierro; el agua disuelve la sal pero no la arena; el filtro retiene la arena; al evaporar el agua queda la sal.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 135 del PDF (métodos de separación de mezclas)",
+  "dificultad": 4,
+  "por_que": [
+   "No separa el hierro.",
+   "Es el orden adecuado.",
+   "No se puede evaporar antes de disolver.",
+   "No separa la sal de la arena."
+  ],
+  "pistas": [
+   "Empiece por lo magnético.",
+   "La sal se disuelve."
+  ]
+ },
+ {
+  "clave": "qui-at-01",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Estructura atómica y tabla periódica",
+  "contexto": "",
+  "enunciado": "¿Qué indica el número atómico (Z) de un elemento?",
+  "opciones": [
+   "El número de neutrones.",
+   "La masa del átomo en gramos.",
+   "El número de protones del núcleo.",
+   "La suma de protones y neutrones."
+  ],
+  "correcta": 2,
+  "explicacion": "El número atómico es el número de protones e identifica al elemento. Protones más neutrones es el número másico.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 2,
+  "por_que": [
+   "No es el número de neutrones.",
+   "No es una masa.",
+   "Es la definición.",
+   "Ese es el número másico."
+  ],
+  "pistas": [
+   "Identifica al elemento.",
+   "Protones."
+  ]
+ },
+ {
+  "clave": "qui-at-02",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Estructura atómica y tabla periódica",
+  "contexto": "",
+  "enunciado": "¿Cuántos neutrones tiene un átomo de sodio-23, si el número atómico del sodio es 11?",
+  "opciones": [
+   "11.",
+   "23.",
+   "34.",
+   "12."
+  ],
+  "correcta": 3,
+  "explicacion": "Neutrones = A − Z = 23 − 11 = 12.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 3,
+  "por_que": [
+   "Esos son los protones.",
+   "Es el número másico.",
+   "Sumó A + Z.",
+   "Es A − Z."
+  ],
+  "pistas": [
+   "Neutrones = A − Z.",
+   "A = 23."
+  ]
+ },
+ {
+  "clave": "qui-at-03",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Estructura atómica y tabla periódica",
+  "contexto": "",
+  "enunciado": "En el experimento de Rutherford, la mayoría de las partículas alfa atravesó la lámina de oro sin desviarse. ¿Qué concluyó?",
+  "opciones": [
+   "Que el átomo es una esfera maciza.",
+   "Que el átomo es casi todo espacio vacío, con un núcleo pequeño, denso y positivo.",
+   "Que los electrones están en niveles de energía.",
+   "Que el oro no tiene átomos."
+  ],
+  "correcta": 1,
+  "explicacion": "Si casi todas pasan, el átomo es mayormente vacío; las pocas que rebotaban mostraban un núcleo muy pequeño, denso y con carga positiva.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 140 del PDF (estructura de los átomos a partir de diferentes teorías)",
+  "dificultad": 3,
+  "por_que": [
+   "El resultado contradice esa idea.",
+   "Es la conclusión de Rutherford.",
+   "Esa es la idea de Bohr.",
+   "No tiene sentido."
+  ],
+  "pistas": [
+   "Casi todas pasaron.",
+   "Pocas rebotaron."
+  ]
+ },
+ {
+  "clave": "qui-at-04",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Estructura atómica y tabla periódica",
+  "contexto": "",
+  "enunciado": "¿Qué tienen en común el carbono-12 y el carbono-14?",
+  "opciones": [
+   "El mismo número de neutrones.",
+   "El mismo número másico.",
+   "El mismo número de protones.",
+   "Nada."
+  ],
+  "correcta": 2,
+  "explicacion": "Son isótopos: el mismo número de protones (6) y distinto número de neutrones (6 y 8).\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 3,
+  "por_que": [
+   "Tienen distinto número de neutrones.",
+   "Sus números másicos son 12 y 14.",
+   "Son isótopos.",
+   "Son el mismo elemento."
+  ],
+  "pistas": [
+   "Son el mismo elemento.",
+   "Isótopos."
+  ]
+ },
+ {
+  "clave": "qui-at-05",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Estructura atómica y tabla periódica",
+  "contexto": "",
+  "enunciado": "La configuración electrónica del cloro (Z = 17) es 1s² 2s² 2p⁶ 3s² 3p⁵. ¿Qué ion tiende a formar?",
+  "opciones": [
+   "Cl⁻, ganando un electrón.",
+   "No forma iones.",
+   "Cl⁺, perdiendo un electrón.",
+   "Cl²⁺, perdiendo dos electrones."
+  ],
+  "correcta": 0,
+  "explicacion": "Tiene 7 electrones de valencia (3s² 3p⁵): le es más fácil ganar uno y completar 8 que perder siete. Forma Cl⁻.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 4,
+  "por_que": [
+   "Gana uno para completar 8.",
+   "Sí forma iones.",
+   "Le cuesta mucho más perder.",
+   "No es la tendencia."
+  ],
+  "pistas": [
+   "Cuente los electrones de valencia.",
+   "Le falta uno para 8."
+  ]
+ },
+ {
+  "clave": "qui-at-06",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Estructura atómica y tabla periódica",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos átomos tiene mayor radio atómico?",
+  "opciones": [
+   "Sodio (Na).",
+   "Flúor (F).",
+   "Litio (Li).",
+   "Potasio (K)."
+  ],
+  "correcta": 3,
+  "explicacion": "En un grupo, el radio aumenta hacia abajo porque hay más niveles de energía. Li, Na y K están en el grupo 1 y el K es el de más abajo; el flúor, a la derecha, es pequeño.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 140 del PDF (uso de la tabla periódica)",
+  "dificultad": 4,
+  "por_que": [
+   "Está arriba del K.",
+   "Está a la derecha y es pequeño.",
+   "Está más arriba en el grupo.",
+   "Es el que está más abajo en el grupo 1."
+  ],
+  "pistas": [
+   "Hacia abajo, más niveles.",
+   "Grupo 1."
+  ]
+ },
+ {
+  "clave": "qui-en-01",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Enlace químico y nomenclatura inorgánica",
+  "contexto": "",
+  "enunciado": "¿Qué tipo de enlace tiene la sal de cocina (NaCl)?",
+  "opciones": [
+   "Covalente apolar.",
+   "Puente de hidrógeno.",
+   "Metálico.",
+   "Iónico."
+  ],
+  "correcta": 3,
+  "explicacion": "Un metal (sodio) transfiere un electrón a un no metal (cloro): se forman iones que se atraen. Es un enlace iónico.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 2,
+  "por_que": [
+   "No comparten por igual.",
+   "Es una fuerza intermolecular.",
+   "No son dos metales.",
+   "Hay transferencia de electrones."
+  ],
+  "pistas": [
+   "Metal y no metal.",
+   "Transferencia de electrones."
+  ]
+ },
+ {
+  "clave": "qui-en-02",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Enlace químico y nomenclatura inorgánica",
+  "contexto": "",
+  "enunciado": "¿Por qué el agua disuelve la sal pero no el aceite?",
+  "opciones": [
+   "Porque el agua está fría.",
+   "Porque el agua es polar: disuelve sustancias polares o iónicas, y el aceite es apolar.",
+   "Porque la sal es líquida.",
+   "Porque el aceite es más pesado."
+  ],
+  "correcta": 1,
+  "explicacion": "«Lo semejante disuelve a lo semejante»: el agua, polar, atrae a los iones de la sal; el aceite, apolar, no se mezcla con ella.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 3,
+  "por_que": [
+   "La temperatura no es la razón.",
+   "Es la polaridad.",
+   "La sal es sólida.",
+   "El aceite es menos denso que el agua."
+  ],
+  "pistas": [
+   "Lo semejante disuelve a lo semejante.",
+   "Polaridad."
+  ]
+ },
+ {
+  "clave": "qui-en-03",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Enlace químico y nomenclatura inorgánica",
+  "contexto": "",
+  "enunciado": "¿A qué función química pertenece el CaO, que resulta de la unión del calcio con el oxígeno?",
+  "opciones": [
+   "Óxido ácido.",
+   "Ácido.",
+   "Sal.",
+   "Óxido básico."
+  ],
+  "correcta": 3,
+  "explicacion": "Un metal unido al oxígeno forma un óxido básico. Con agua forma el hidróxido de calcio.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 3,
+  "por_que": [
+   "El óxido ácido es de un no metal.",
+   "No es un ácido.",
+   "No es una sal.",
+   "Es metal + oxígeno."
+  ],
+  "pistas": [
+   "El calcio es un metal.",
+   "Metal + oxígeno."
+  ]
+ },
+ {
+  "clave": "qui-en-04",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Enlace químico y nomenclatura inorgánica",
+  "contexto": "",
+  "enunciado": "¿Qué se forma en una reacción de neutralización entre un ácido y una base?",
+  "opciones": [
+   "Un óxido y hidrógeno.",
+   "Una sal y agua.",
+   "Un hidrocarburo.",
+   "Un metal y oxígeno."
+  ],
+  "correcta": 1,
+  "explicacion": "Ácido + base → sal + agua. Ejemplo: HCl + NaOH → NaCl + H₂O.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 3,
+  "por_que": [
+   "No es el producto.",
+   "Es la neutralización.",
+   "No es el producto.",
+   "No es el producto."
+  ],
+  "pistas": [
+   "Piense en HCl + NaOH.",
+   "Se forma agua."
+  ]
+ },
+ {
+  "clave": "qui-en-05",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Enlace químico y nomenclatura inorgánica",
+  "contexto": "",
+  "enunciado": "¿Por qué el agua hierve a 100 °C, una temperatura mucho mayor que la de otras moléculas de tamaño parecido, como el metano?",
+  "opciones": [
+   "Porque entre sus moléculas hay puentes de hidrógeno, fuerzas intermoleculares fuertes.",
+   "Porque el agua es un compuesto iónico.",
+   "Porque sus enlaces covalentes son muy débiles.",
+   "Porque el agua tiene más masa que cualquier gas."
+  ],
+  "correcta": 0,
+  "explicacion": "Para hervir hay que separar las moléculas. Los puentes de hidrógeno entre moléculas de agua son fuertes y exigen más energía.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 4,
+  "por_que": [
+   "Son las fuerzas entre moléculas.",
+   "El agua es covalente.",
+   "Al hervir no se rompen los enlaces internos.",
+   "Su masa molar es pequeña."
+  ],
+  "pistas": [
+   "Al hervir se separan las moléculas.",
+   "Fuerzas intermoleculares."
+  ]
+ },
+ {
+  "clave": "qui-en-06",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Enlace químico y nomenclatura inorgánica",
+  "contexto": "",
+  "enunciado": "Un sólido tiene un punto de fusión muy alto, no conduce la electricidad en estado sólido y sí la conduce disuelto en agua. ¿Qué tipo de enlace tiene probablemente?",
+  "opciones": [
+   "Fuerzas de dispersión.",
+   "Iónico.",
+   "Metálico.",
+   "Covalente apolar."
+  ],
+  "correcta": 1,
+  "explicacion": "Los compuestos iónicos forman redes cristalinas (punto de fusión alto); en estado sólido los iones no se mueven, pero disueltos o fundidos sí, y conducen.\n\nFuente: Derechos Básicos de Aprendizaje de Ciencias Naturales (MEN, 2016), pág. 27 del PDF (propiedades a partir del tipo de enlace)",
+  "dificultad": 4,
+  "por_que": [
+   "Daría un punto de fusión bajo.",
+   "Son las propiedades iónicas.",
+   "Los metales conducen en estado sólido.",
+   "No conducirían disueltos."
+  ],
+  "pistas": [
+   "Conduce solo disuelto.",
+   "Iones que se liberan."
+  ]
+ },
+ {
+  "clave": "qui-re-01",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Reacciones químicas y estequiometría",
+  "contexto": "",
+  "enunciado": "Al balancear una ecuación química, ¿qué se puede modificar?",
+  "opciones": [
+   "Los símbolos de los elementos.",
+   "Los subíndices de las fórmulas.",
+   "Las flechas.",
+   "Los coeficientes."
+  ],
+  "correcta": 3,
+  "explicacion": "Se ajustan los coeficientes. Cambiar un subíndice cambia la sustancia (H₂O no es H₂O₂).\n\nFuente: Derechos Básicos de Aprendizaje de Ciencias Naturales (MEN, 2016), pág. 35 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Cambia el elemento.",
+   "Cambia la sustancia.",
+   "No se balancea así.",
+   "Es lo que se ajusta."
+  ],
+  "pistas": [
+   "No cambie las sustancias.",
+   "Los números de adelante."
+  ]
+ },
+ {
+  "clave": "qui-re-02",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Reacciones químicas y estequiometría",
+  "contexto": "",
+  "enunciado": "¿Cuántos moles hay en 36 g de agua? (masa molar del agua: 18 g/mol)",
+  "opciones": [
+   "2 mol.",
+   "18 mol.",
+   "648 mol.",
+   "0,5 mol."
+  ],
+  "correcta": 0,
+  "explicacion": "moles = masa / masa molar = 36 / 18 = 2 mol.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 3,
+  "por_que": [
+   "Es masa / masa molar.",
+   "Esa es la masa molar.",
+   "Multiplicó.",
+   "Dividió al revés."
+  ],
+  "pistas": [
+   "n = m / M.",
+   "Divida."
+  ]
+ },
+ {
+  "clave": "qui-re-03",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Reacciones químicas y estequiometría",
+  "contexto": "",
+  "enunciado": "En la reacción N₂ + 3H₂ → 2NH₃, ¿cuántos moles de amoníaco se forman con 6 moles de hidrógeno (con nitrógeno suficiente)?",
+  "opciones": [
+   "6 mol.",
+   "2 mol.",
+   "4 mol.",
+   "12 mol."
+  ],
+  "correcta": 2,
+  "explicacion": "La relación es 3 mol de H₂ : 2 mol de NH₃. Con 6 mol de H₂: 6 · 2 / 3 = 4 mol de NH₃.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 3,
+  "por_que": [
+   "La relación no es 1 a 1.",
+   "Sería con 3 mol de H₂.",
+   "Es la proporción de coeficientes.",
+   "Multiplicó mal la proporción."
+  ],
+  "pistas": [
+   "Use los coeficientes.",
+   "3 H₂ dan 2 NH₃."
+  ]
+ },
+ {
+  "clave": "qui-re-04",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Reacciones químicas y estequiometría",
+  "contexto": "",
+  "enunciado": "¿Qué productos se forman en la combustión completa del metano (CH₄) y qué tipo de reacción es según la energía?",
+  "opciones": [
+   "Carbono e hidrógeno; endotérmica.",
+   "Metanol; exotérmica.",
+   "Monóxido de carbono y oxígeno; endotérmica.",
+   "Dióxido de carbono y agua; exotérmica."
+  ],
+  "correcta": 3,
+  "explicacion": "CH₄ + 2O₂ → CO₂ + 2H₂O, y libera calor: es exotérmica (por eso se usa como combustible).\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 3,
+  "por_que": [
+   "No es una descomposición.",
+   "No es el producto.",
+   "No son los productos.",
+   "Es la combustión completa."
+  ],
+  "pistas": [
+   "Es un combustible.",
+   "Libera calor."
+  ]
+ },
+ {
+  "clave": "qui-re-05",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Reacciones químicas y estequiometría",
+  "contexto": "",
+  "enunciado": "En 2H₂ + O₂ → 2H₂O se ponen a reaccionar 4 mol de H₂ con 1 mol de O₂. ¿Cuál es el reactivo límite y cuánta agua se forma?",
+  "opciones": [
+   "El H₂; 4 mol de agua.",
+   "Ninguno; 5 mol de agua.",
+   "El O₂; 2 mol de agua.",
+   "El H₂; 2 mol de agua."
+  ],
+  "correcta": 2,
+  "explicacion": "4 mol de H₂ necesitarían 2 mol de O₂ y solo hay 1: el O₂ se acaba primero. 1 mol de O₂ produce 2 mol de agua y sobran 2 mol de H₂.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 4,
+  "por_que": [
+   "El H₂ está en exceso.",
+   "Hay un reactivo límite.",
+   "El O₂ se acaba primero.",
+   "El H₂ no es el límite."
+  ],
+  "pistas": [
+   "¿Cuánto O₂ necesitarían 4 mol de H₂?",
+   "El que se acaba primero."
+  ]
+ },
+ {
+  "clave": "qui-re-06",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Reacciones químicas y estequiometría",
+  "contexto": "",
+  "enunciado": "Según la estequiometría, una reacción debería producir 50 g de producto, pero en el laboratorio se obtienen 40 g. ¿Cuál es el rendimiento?",
+  "opciones": [
+   "125 %.",
+   "40 %.",
+   "10 %.",
+   "80 %."
+  ],
+  "correcta": 3,
+  "explicacion": "Rendimiento = (real / teórico) × 100 = (40 / 50) × 100 = 80 %.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 140 del PDF (cálculos cuantitativos en cambios químicos)",
+  "dificultad": 4,
+  "por_que": [
+   "Dividió al revés.",
+   "No es el cálculo.",
+   "Es la diferencia en gramos.",
+   "Es real / teórico × 100."
+  ],
+  "pistas": [
+   "Real entre teórico.",
+   "Multiplique por 100."
+  ]
+ },
+ {
+  "clave": "qui-so-01",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Soluciones, gases, equilibrio y pH",
+  "contexto": "",
+  "enunciado": "Se disuelven 10 g de sal en 90 g de agua. ¿Cuál es el porcentaje en masa de sal?",
+  "opciones": [
+   "90 %.",
+   "11,1 %.",
+   "10 %.",
+   "9 %."
+  ],
+  "correcta": 2,
+  "explicacion": "% m/m = masa de soluto / masa de solución × 100 = 10 / (10 + 90) × 100 = 10 %.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 2,
+  "por_que": [
+   "Es el porcentaje de agua.",
+   "Dividió solo entre el agua.",
+   "Es soluto / solución × 100.",
+   "No es el cálculo."
+  ],
+  "pistas": [
+   "La solución es soluto más solvente.",
+   "10 + 90 = 100."
+  ]
+ },
+ {
+  "clave": "qui-so-02",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Soluciones, gases, equilibrio y pH",
+  "contexto": "",
+  "enunciado": "Se disuelven 0,5 mol de soluto hasta completar 250 mL de solución. ¿Cuál es la molaridad?",
+  "opciones": [
+   "0,002 M.",
+   "0,125 M.",
+   "125 M.",
+   "2 M."
+  ],
+  "correcta": 3,
+  "explicacion": "M = moles / litros = 0,5 / 0,25 = 2 M.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 139 del PDF (relaciones cuantitativas en soluciones)",
+  "dificultad": 3,
+  "por_que": [
+   "Dividió al revés.",
+   "Multiplicó.",
+   "No pasó los mL a litros.",
+   "Es moles / litros."
+  ],
+  "pistas": [
+   "Pase los mL a litros.",
+   "M = n / V."
+  ]
+ },
+ {
+  "clave": "qui-so-03",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Soluciones, gases, equilibrio y pH",
+  "contexto": "",
+  "enunciado": "A temperatura constante, si la presión de un gas se duplica, ¿qué pasa con su volumen?",
+  "opciones": [
+   "No cambia.",
+   "Se duplica.",
+   "Se reduce a la cuarta parte.",
+   "Se reduce a la mitad."
+  ],
+  "correcta": 3,
+  "explicacion": "Ley de Boyle: P · V = constante. Si P se duplica, V se reduce a la mitad.\n\nFuente: Derechos Básicos de Aprendizaje de Ciencias Naturales (MEN, 2016), pág. 28 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Sí cambia.",
+   "Es inversamente proporcional.",
+   "No es la relación.",
+   "Es la ley de Boyle."
+  ],
+  "pistas": [
+   "P · V = constante.",
+   "Inversamente proporcional."
+  ]
+ },
+ {
+  "clave": "qui-so-04",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Soluciones, gases, equilibrio y pH",
+  "contexto": "",
+  "enunciado": "Una solución tiene pH 3 y otra pH 5. ¿Cuántas veces más ácida es la primera?",
+  "opciones": [
+   "15 veces.",
+   "100 veces.",
+   "2 veces.",
+   "1000 veces."
+  ],
+  "correcta": 1,
+  "explicacion": "La escala de pH es logarítmica: cada unidad es un factor de 10. Dos unidades: 10 × 10 = 100 veces.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 3,
+  "por_que": [
+   "No es la relación.",
+   "Cada unidad es un factor de 10.",
+   "La escala no es lineal.",
+   "Serían tres unidades."
+  ],
+  "pistas": [
+   "La escala es logarítmica.",
+   "Cada unidad, ×10."
+  ]
+ },
+ {
+  "clave": "qui-so-05",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Soluciones, gases, equilibrio y pH",
+  "contexto": "",
+  "enunciado": "En la síntesis del amoníaco, N₂(g) + 3H₂(g) ⇌ 2NH₃(g), ¿hacia dónde se desplaza el equilibrio si se aumenta la presión?",
+  "opciones": [
+   "Hacia donde haya más hidrógeno.",
+   "No se desplaza.",
+   "Hacia el amoníaco, porque hay menos moles de gas en los productos.",
+   "Hacia los reactivos, porque hay más moléculas."
+  ],
+  "correcta": 2,
+  "explicacion": "Principio de Le Châtelier: al aumentar la presión, el sistema se desplaza hacia el lado con menos moles de gas (2 frente a 4) para contrarrestar el cambio.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 4,
+  "por_que": [
+   "No es el criterio.",
+   "Sí se desplaza.",
+   "Es lo que predice Le Châtelier.",
+   "Sería al disminuir la presión."
+  ],
+  "pistas": [
+   "Cuente los moles de gas.",
+   "El sistema contrarresta el cambio."
+  ]
+ },
+ {
+  "clave": "qui-so-06",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Soluciones, gases, equilibrio y pH",
+  "contexto": "",
+  "enunciado": "Un gas ocupa 2 L a 27 °C. Si se calienta a 127 °C a presión constante, ¿qué volumen ocupa aproximadamente?",
+  "opciones": [
+   "1,5 L.",
+   "2 L.",
+   "2,7 L.",
+   "9,4 L."
+  ],
+  "correcta": 2,
+  "explicacion": "Ley de Charles con temperaturas en kelvin: 300 K → 400 K. V₂ = 2 · 400 / 300 ≈ 2,7 L. Si se usan grados Celsius, el resultado (9,4 L) es incorrecto.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 4,
+  "por_que": [
+   "El volumen aumenta al calentar.",
+   "El volumen cambia con la temperatura.",
+   "Es el cálculo en kelvin.",
+   "Usó grados Celsius en lugar de kelvin."
+  ],
+  "pistas": [
+   "Pase a kelvin.",
+   "V/T = constante."
+  ]
+ },
+ {
+  "clave": "qui-or-01",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Química orgánica y biomoléculas",
+  "contexto": "",
+  "enunciado": "¿Cuántos enlaces covalentes forma normalmente un átomo de carbono?",
+  "opciones": [
+   "2.",
+   "4.",
+   "1.",
+   "6."
+  ],
+  "correcta": 1,
+  "explicacion": "El carbono tiene 4 electrones de valencia y forma 4 enlaces covalentes, lo que le permite formar cadenas y anillos.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 2,
+  "por_que": [
+   "No es el número.",
+   "Tiene 4 electrones de valencia.",
+   "No es el número.",
+   "No es el número."
+  ],
+  "pistas": [
+   "Cuente los electrones de valencia.",
+   "Grupo 14."
+  ]
+ },
+ {
+  "clave": "qui-or-02",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Química orgánica y biomoléculas",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos compuestos es un alqueno?",
+  "opciones": [
+   "Etino, C₂H₂.",
+   "Metano, CH₄.",
+   "Propano, C₃H₈.",
+   "Eteno, C₂H₄."
+  ],
+  "correcta": 3,
+  "explicacion": "Los alquenos tienen al menos un doble enlace y terminan en -eno. El propano y el metano son alcanos; el etino es un alquino.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 3,
+  "por_que": [
+   "Es un alquino.",
+   "Es un alcano.",
+   "Es un alcano.",
+   "Tiene un doble enlace."
+  ],
+  "pistas": [
+   "Terminación -eno.",
+   "Doble enlace."
+  ]
+ },
+ {
+  "clave": "qui-or-03",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Química orgánica y biomoléculas",
+  "contexto": "",
+  "enunciado": "¿Qué grupo funcional tiene el ácido acético del vinagre?",
+  "opciones": [
+   "Amina (–NH₂).",
+   "Ácido carboxílico (–COOH).",
+   "Alcohol (–OH).",
+   "Cetona (–CO–)."
+  ],
+  "correcta": 1,
+  "explicacion": "El ácido acético es CH₃COOH: tiene el grupo carboxilo.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 3,
+  "por_que": [
+   "No tiene nitrógeno.",
+   "Es el grupo carboxilo.",
+   "El etanol es el alcohol.",
+   "La acetona es la cetona."
+  ],
+  "pistas": [
+   "Es un ácido.",
+   "–COOH."
+  ]
+ },
+ {
+  "clave": "qui-or-04",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Química orgánica y biomoléculas",
+  "contexto": "",
+  "enunciado": "El etanol y el dimetil éter tienen la misma fórmula molecular (C₂H₆O) pero propiedades distintas. ¿Cómo se llaman?",
+  "opciones": [
+   "Isótopos.",
+   "Polímeros.",
+   "Isómeros.",
+   "Alótropos."
+  ],
+  "correcta": 2,
+  "explicacion": "Los isómeros tienen la misma fórmula molecular y distinta estructura, por eso sus propiedades cambian.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 3,
+  "por_que": [
+   "Los isótopos son átomos.",
+   "Son cadenas de monómeros.",
+   "Misma fórmula, distinta estructura.",
+   "Son formas de un mismo elemento."
+  ],
+  "pistas": [
+   "Misma fórmula molecular.",
+   "Distinta estructura."
+  ]
+ },
+ {
+  "clave": "qui-or-05",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Química orgánica y biomoléculas",
+  "contexto": "",
+  "enunciado": "En una práctica se quiere comprobar si una muestra contiene azúcares reductores, como la glucosa. ¿Qué prueba se usa?",
+  "opciones": [
+   "Biuret.",
+   "Lugol.",
+   "Benedict.",
+   "Sudán III."
+  ],
+  "correcta": 2,
+  "explicacion": "El reactivo de Benedict (o el de Fehling) cambia de color con azúcares reductores. El lugol detecta almidón, el Biuret proteínas y el Sudán III lípidos.\n\nFuente: Derechos Básicos de Aprendizaje de Ciencias Naturales (MEN, 2016), pág. 38 del PDF (pruebas para clasificar compuestos orgánicos)",
+  "dificultad": 4,
+  "por_que": [
+   "Detecta proteínas.",
+   "Detecta almidón.",
+   "Detecta azúcares reductores.",
+   "Detecta lípidos."
+  ],
+  "pistas": [
+   "Azúcares reductores.",
+   "También sirve Fehling."
+  ]
+ },
+ {
+  "clave": "qui-or-06",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Química orgánica y biomoléculas",
+  "contexto": "",
+  "enunciado": "¿Por qué muchos plásticos se acumulan en el ambiente por décadas o siglos?",
+  "opciones": [
+   "Porque están hechos de metales.",
+   "Porque son polímeros de cadenas largas que pocos microorganismos pueden degradar.",
+   "Porque son sustancias naturales.",
+   "Porque se evaporan lentamente."
+  ],
+  "correcta": 1,
+  "explicacion": "Los plásticos son polímeros sintéticos muy estables; la mayoría de los organismos descomponedores no tienen las enzimas para romperlos con rapidez.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 4,
+  "por_que": [
+   "Son compuestos orgánicos.",
+   "Es la razón química.",
+   "Son sintéticos.",
+   "No se evaporan."
+  ],
+  "pistas": [
+   "Piense en los polímeros.",
+   "Descomponedores."
+  ]
+ },
+ {
+  "clave": "qui-dq-01",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Didáctica, laboratorio seguro y química ambiental",
+  "contexto": "",
+  "enunciado": "Para diluir un ácido concentrado en el laboratorio, ¿qué se debe hacer?",
+  "opciones": [
+   "Agregar el ácido lentamente sobre el agua.",
+   "Mezclarlos de golpe.",
+   "Calentar el ácido antes.",
+   "Agregar el agua sobre el ácido."
+  ],
+  "correcta": 0,
+  "explicacion": "Se agrega el ácido al agua, poco a poco, para que el calor que se libera se disipe en mucha agua y no haya salpicaduras.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 2,
+  "por_que": [
+   "Es la norma de seguridad.",
+   "Es peligroso.",
+   "Aumenta el riesgo.",
+   "Puede salpicar ácido."
+  ],
+  "pistas": [
+   "El ácido va al agua.",
+   "Poco a poco."
+  ]
+ },
+ {
+  "clave": "qui-dq-02",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Didáctica, laboratorio seguro y química ambiental",
+  "contexto": "",
+  "enunciado": "Los estudiantes balancean ecuaciones de memoria pero no saben explicar qué pasa en la reacción. ¿Qué recomendaría al docente?",
+  "opciones": [
+   "Más ejercicios de balanceo.",
+   "Representar la reacción con modelos de partículas (bolitas, dibujos) para mostrar cómo se reorganizan los átomos y conectar con lo observado.",
+   "Evaluar con preguntas de falso y verdadero.",
+   "Dejar el balanceo para la universidad."
+  ],
+  "correcta": 1,
+  "explicacion": "El nivel submicroscópico (átomos que se reorganizan) da sentido al simbólico (la ecuación) y al macroscópico (lo que se observa). El DBA de 8.° pide explicar con esquemas cómo se recombinan los átomos.\n\nFuente: Derechos Básicos de Aprendizaje de Ciencias Naturales (MEN, 2016), pág. 27 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Refuerza la memoria, no la comprensión.",
+   "Conecta los niveles de representación.",
+   "No ayuda a comprender.",
+   "Es un aprendizaje de la básica y la media."
+  ],
+  "pistas": [
+   "Falta el nivel de las partículas.",
+   "Modelos."
+  ]
+ },
+ {
+  "clave": "qui-dq-03",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Didáctica, laboratorio seguro y química ambiental",
+  "contexto": "",
+  "enunciado": "Un estudiante dice que al quemar papel «la materia desaparece» porque queda poca ceniza. ¿Qué es lo correcto?",
+  "opciones": [
+   "La masa se conserva: gran parte de la materia se convierte en gases (dióxido de carbono y vapor de agua) que no vemos.",
+   "Tiene razón: la combustión destruye materia.",
+   "La materia se convierte en energía.",
+   "La ceniza pesa lo mismo que el papel."
+  ],
+  "correcta": 0,
+  "explicacion": "En las reacciones químicas la masa se conserva. Si se recogieran todos los gases, la masa total sería igual a la del papel más el oxígeno que reaccionó.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 3,
+  "por_que": [
+   "Es la conservación de la masa.",
+   "Es una idea previa.",
+   "Eso no ocurre en una reacción química común.",
+   "La ceniza pesa menos: falta la masa de los gases."
+  ],
+  "pistas": [
+   "¿A dónde fue la materia?",
+   "Piense en los gases."
+  ]
+ },
+ {
+  "clave": "qui-dq-04",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Didáctica, laboratorio seguro y química ambiental",
+  "contexto": "",
+  "enunciado": "Al terminar una práctica queda una solución con sulfato de cobre. ¿Qué se debe hacer con ella?",
+  "opciones": [
+   "Botarla por el lavamanos con mucha agua.",
+   "Recogerla en un recipiente rotulado para su disposición adecuada como residuo químico.",
+   "Botarla a la basura común.",
+   "Dejarla en el mesón."
+  ],
+  "correcta": 1,
+  "explicacion": "Los residuos con metales no se botan por el desagüe: se separan, se rotulan y se disponen según su tipo.\n\nFuente: contenido disciplinar básico de química",
+  "dificultad": 3,
+  "por_que": [
+   "Contamina el agua.",
+   "Es el manejo adecuado.",
+   "No es el manejo adecuado.",
+   "Es un riesgo."
+  ],
+  "pistas": [
+   "No todo va al desagüe.",
+   "Rotular y separar."
+  ]
+ },
+ {
+  "clave": "qui-dq-05",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Didáctica, laboratorio seguro y química ambiental",
+  "contexto": "",
+  "enunciado": "Una docente de una sede sin laboratorio quiere trabajar ácidos y bases. ¿Qué actividad es más adecuada?",
+  "opciones": [
+   "Preparar un indicador con repollo morado y probar con vinagre, limón, bicarbonato y jabón, registrando colores y discutiendo resultados.",
+   "Pedir que compren reactivos de laboratorio.",
+   "Explicarlo solo con definiciones.",
+   "Saltarse el tema."
+  ],
+  "correcta": 0,
+  "explicacion": "Materiales caseros permiten indagar con menos riesgo y costo, y conectan la química con la vida cotidiana, como pide el DBA de 9.°.\n\nFuente: Derechos Básicos de Aprendizaje de Ciencias Naturales (MEN, 2016), pág. 30 del PDF (situación de elaboración propia)",
+  "dificultad": 4,
+  "por_que": [
+   "Es indagación con materiales caseros.",
+   "Puede excluir estudiantes y generar riesgos.",
+   "Sin experiencia es más difícil comprender.",
+   "El tema es un aprendizaje básico."
+  ],
+  "pistas": [
+   "Materiales caseros.",
+   "Indicadores naturales."
+  ]
+ },
+ {
+  "clave": "qui-dq-06",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Didáctica, laboratorio seguro y química ambiental",
+  "contexto": "",
+  "enunciado": "En un municipio, la minería artesanal de oro usa mercurio. ¿Qué proyecto de química es más pertinente para articular con el PRAE?",
+  "opciones": [
+   "Investigar cómo se usa el mercurio, cómo llega al agua y a los peces (bioacumulación), sus efectos en la salud y alternativas, y socializarlo con la comunidad.",
+   "Memorizar las propiedades del mercurio.",
+   "Prohibir que los estudiantes hablen del tema.",
+   "Hacer una cartelera sobre la tabla periódica."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Estándares piden explicar cambios químicos en la industria y el ambiente. Un problema real del contexto integra conceptos, indagación y compromisos sociales.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 141 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "Integra química, ambiente y comunidad.",
+   "No conecta con el problema.",
+   "Va contra la formación crítica.",
+   "No aborda el problema."
+  ],
+  "pistas": [
+   "Parta del problema real.",
+   "Química, salud y ambiente."
+  ]
+ }
+]

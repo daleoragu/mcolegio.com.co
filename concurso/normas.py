@@ -71,7 +71,7 @@ NORMAS = {
 COMPONENTES_NORMA = {
     'constitucion-1991': ('normativa', 'situacional'),
     'ley-115-1994': ('normativa', 'pedagogica', 'gestion', 'orientacion', 'disc_preescolar', 'disc_primaria',
-                     'disc_ingles', 'disc_naturales'),
+                     'disc_ingles', 'disc_naturales', 'disc_fisica', 'disc_quimica'),
     'decreto-1860-1994': ('normativa', 'gestion', 'orientacion', 'disc_primaria'),
     'ley-715-2001': ('normativa', 'gestion'),
     'decreto-1278-2002': ('normativa',),
@@ -79,7 +79,8 @@ COMPONENTES_NORMA = {
     'decreto-1850-2002': ('normativa', 'gestion', 'orientacion'),
     'ley-1952-2019': ('normativa', 'situacional'),
     'ley-1755-2015': ('normativa', 'situacional'),
-    'decreto-1290-2009': ('normativa', 'pedagogica', 'gestion', 'disc_primaria', 'disc_ingles', 'disc_naturales'),
+    'decreto-1290-2009': ('normativa', 'pedagogica', 'gestion', 'disc_primaria', 'disc_ingles', 'disc_naturales',
+                          'disc_fisica', 'disc_quimica'),
     'decreto-1421-2017': ('normativa', 'pedagogica', 'gestion', 'orientacion', 'disc_primaria'),
     'ley-1618-2013': ('normativa', 'pedagogica'),
     'ley-2216-2022': ('normativa', 'pedagogica'),
