@@ -19,7 +19,7 @@ const srt = s => { const ms = Math.round(s * 1000); return new Date(ms).toISOStr
 // La narración en trozos de subtítulo (igual que el reproductor de la plataforma).
 function trozos(t) {
     const frases = (String(t || '').match(/[^.!?…]+[.!?…]*["»”)]?\s*/g) || []).map(x => x.trim()).filter(Boolean);
-    return frases.flatMap(f => {
+    const partes = frases.flatMap(f => {
         if (f.length <= 90) return [f];
         const salida = []; let actual = '';
         f.replace(/([,;:])\s+/g, '$1\u0001').split('\u0001').forEach(parte => {
@@ -29,6 +29,14 @@ function trozos(t) {
         if (actual) salida.push(actual);
         return salida;
     });
+    // Un trozo muy corto («Hola.») dura un instante en pantalla: se une al siguiente.
+    const unidos = [];
+    partes.forEach(p => {
+        const ant = unidos[unidos.length - 1];
+        if (ant !== undefined && ant.length < 25 && (ant + ' ' + p).length <= 110) unidos[unidos.length - 1] = ant + ' ' + p;
+        else unidos.push(p);
+    });
+    return unidos;
 }
 const limpio = t => String(t).replace(/\|/g, '/').replace(/\s+/g, ' ').trim();
 
