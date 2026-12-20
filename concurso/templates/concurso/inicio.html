@@ -19,7 +19,7 @@
           {% for g in catalogo %}<div class="cd-grupo-cuerpo" data-grupo-cuerpo="{{ g.id }}"{% if not forloop.first %} hidden{% endif %}>
             {% for c in g.cursos %}<div class="cd-exp-curso">
               <div class="cd-exp-curso-tit"><i class="fas {{ c.icono }}"></i><div><b>{{ c.nombre }}</b><small>{{ c.descripcion }}</small></div></div>
-              {% for r in rutas %}{% if r.id in c.modulos %}<div class="cd-exp-fila"><a class="cd-exp-mod" href="{% url 'concurso:curso' r.id %}" data-ruta="{{ r.id }}"><i class="fas {{ r.icono }}"></i><span><b>{{ r.nombre }}</b><small>{{ r.componentes|length }} unidades · {{ r.n }} preguntas</small></span><span class="cd-exp-pct" data-ruta-pct="{{ r.id }}"></span></a><button type="button" class="cd-exp-copiar" data-copiar="{% url 'concurso:curso' r.id %}" title="Copiar el enlace de esta capacitación" aria-label="Copiar el enlace de {{ r.nombre }}"><i class="fas fa-link"></i></button></div>{% endif %}{% endfor %}
+              {% for r in c.items %}<div class="cd-exp-fila"><a class="cd-exp-mod" href="{{ r.url }}" data-ruta="{{ r.id }}" title="{{ r.nombre }}"><i class="fas {{ r.icono }}"></i><span><b>{{ r.corto }}</b><small>{{ r.n }} preguntas{% if not r.completa %} · <span class="cd-exp-prep">{{ r.listas }} de {{ r.componentes|length }} listas</span>{% endif %}</small></span><span class="cd-exp-pct" data-ruta-pct="{{ r.id }}"></span></a><button type="button" class="cd-exp-copiar" data-copiar="{{ r.url }}" title="Copiar el enlace de esta capacitación" aria-label="Copiar el enlace de {{ r.nombre }}"><i class="fas fa-link"></i></button></div>{% endfor %}
             </div>{% empty %}<div class="cd-vacio"><i class="fas fa-seedling d-block"></i><b>{{ g.pronto }}</b><div class="small text-muted mt-1">Usarán la misma barra de dominio, las metas diarias y el contador de tiempo.</div></div>{% endfor %}
           </div>{% endfor %}
         </div>
@@ -28,10 +28,10 @@
     <div class="cd-tira" id="cd-tira" aria-label="Mi racha y mi estudio de hoy"></div>
   </div>
 
-  {% if escoger_lista %}<section class="cd-elegir" id="cd-elegir" aria-labelledby="cd-elegir-tit">
+  {% if not ruta_elegida %}<section class="cd-elegir" id="cd-elegir" aria-labelledby="cd-elegir-tit">
     <h2 class="cd-elegir-tit" id="cd-elegir-tit"><i class="fas fa-hand-pointer me-2"></i>Escoja qué capacitación quiere tomar</h2>
-    <p class="small text-muted mb-2">Cada capacitación tiene su propio enlace: puede abrirla aquí mismo o copiar el enlace para guardarlo o compartirlo. Después la cambia cuando quiera con el botón de arriba.</p>
-    {% with lista=escoger_lista %}{% include 'concurso/includes/_tarjetas_capacitacion.html' %}{% endwith %}
+    <p class="small text-muted mb-2">Hay capacitación para todos los cargos. Cada una tiene su propio enlace: puede abrirla aquí mismo o copiar el enlace para guardarlo o compartirlo. Después la cambia cuando quiera con el botón de arriba.</p>
+    {% include 'concurso/includes/_escoger.html' %}
   </section>{% endif %}
 
   <div class="cd-k">
@@ -91,5 +91,6 @@
 {{ lecciones|json_script:"cd-lecciones" }}
 <script src="{% static 'concurso/tiempo.js' %}" data-url="{% url 'concurso:tiempo' %}" data-csrf="{{ csrf_token }}"></script>
 <script src="{% static 'concurso/copiar.js' %}"></script>
+<script src="{% static 'concurso/escoger.js' %}"></script>
 <script src="{% static 'concurso/concurso.js' %}"></script>
 {% endblock %}

@@ -7,13 +7,14 @@
   <div class="cd-cabeza">
     <div class="cd-sello"><i class="fas fa-graduation-cap"></i></div>
     <div class="flex-grow-1">
-      <a class="cd-miga" href="{% url 'concurso:escoger' %}"><i class="fas fa-graduation-cap me-1"></i>Capacitaciones</a>
+      <a class="cd-miga" href="{% url 'concurso:escoger' %}"><i class="fas fa-graduation-cap me-1"></i>Capacitaciones · Concurso docente</a>
       <h1 class="h3 fw-bold mb-0">Escoja qué capacitación quiere tomar</h1>
-      <p class="mb-0 small text-muted">Cada capacitación tiene su propio enlace: ábralo para empezar o cópielo para guardarlo en sus favoritos o compartirlo con sus compañeros. Puede cambiar de capacitación cuando quiera y su avance de cada una se conserva.</p>
+      <p class="mb-0 small text-muted">Hay capacitación para todos los cargos. Cada una tiene su propio enlace: ábralo para empezar o cópielo para guardarlo o compartirlo con sus compañeros. Puede cambiar cuando quiera y su avance se conserva.</p>
     </div>
   </div>
-  {% include 'concurso/includes/_tarjetas_capacitacion.html' %}
-  <p class="cd-aviso"><i class="fas fa-circle-info me-1"></i>Son preguntas de práctica escritas para mcolegio: no son preguntas oficiales de la CNSC ni del ICFES. Revise siempre la convocatoria vigente para conocer las pruebas, los componentes y los temas de su cargo.</p>
+  {% include 'concurso/includes/_escoger.html' %}
+  <p class="cd-aviso"><i class="fas fa-circle-info me-1"></i>Son preguntas de práctica escritas para mcolegio: no son preguntas oficiales de la CNSC ni del ICFES. Revise siempre la convocatoria vigente y el manual de funciones para conocer los cargos, los requisitos, las pruebas y los temas de su empleo.</p>
 </div>
 <script src="{% static 'concurso/copiar.js' %}"></script>
+<script src="{% static 'concurso/escoger.js' %}"></script>
 {% endblock %}

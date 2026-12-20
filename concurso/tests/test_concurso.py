@@ -194,7 +194,7 @@ class CursosTipoKhan(TestCase):
 
     def test_catalogo_y_modulo_rector(self):
         r = self.client.get('/concurso/')
-        self.assertContains(r, 'Concursos')
+        self.assertContains(r, 'Docente de aula')
         self.assertContains(r, 'Muy pronto')
         self.assertContains(r, 'Directivo docente: rector')
         self.assertContains(r, 'concurso/tiempo.js')
@@ -545,19 +545,23 @@ class EscogerCapacitacion(TestCase):
     def test_pagina_para_escoger_con_enlaces(self):
         r = self.client.get('/concurso/capacitaciones/')
         self.assertContains(r, 'Escoja qué capacitación quiere tomar')
+        for cargo in ('Docente de aula', 'Docente orientador', 'Directivos docentes', '¿A qué cargo se presenta?'):
+            self.assertContains(r, cargo)
         for ruta, nombre in (('matematicas', 'Docente de matemáticas'), ('coordinador', 'Directivo docente: coordinador'),
-                             ('rector', 'Directivo docente: rector')):
-            self.assertContains(r, nombre)
-            self.assertContains(r, f'href="/concurso/curso/{ruta}/"')
-            self.assertContains(r, f'http://testserver/concurso/curso/{ruta}/')
-        self.assertContains(r, 'Copiar enlace')
+                             ('rector', 'Directivo docente: rector'), ('rural', 'Directivo docente: director rural'),
+                             ('orientador', 'Docente orientador'), ('ingles', 'Docente de inglés'),
+                             ('primaria', 'Docente de básica primaria')):
+            self.assertContains(r, f'title="{nombre}"')
+            self.assertContains(r, f'href="/concurso/curso/{ruta}/" data-ruta="{ruta}"')
+            self.assertContains(r, f'data-copiar="/concurso/curso/{ruta}/"')
+        self.assertContains(r, 'Copiar el enlace')
         self.assertContains(r, 'Muy pronto')
 
     def test_sin_curso_elegido_muestra_el_selector(self):
         r = self.client.get('/concurso/')
         self.assertContains(r, 'class="cd sin-elegir"')
         self.assertContains(r, 'id="cd-elegir"')
-        self.assertContains(r, 'Tomar esta capacitación')
+        self.assertContains(r, 'data-esc-buscar')
 
     def test_el_enlace_del_curso_lo_abre_y_lo_deja_elegido(self):
         from concurso.models import ProgresoConcurso
@@ -585,3 +589,54 @@ class EscogerCapacitacion(TestCase):
         self.client.force_login(u)
         self.assertEqual(self.client.get('/concurso/capacitaciones/').status_code, 404)
         self.assertEqual(self.client.get('/concurso/curso/matematicas/').status_code, 404)
+
+
+class CapacitacionesPorCargo(TestCase):
+    """Docente de aula (preescolar, primaria y áreas), docente orientador y directivos: todos con capacitación."""
+    def setUp(self):
+        self.doc = User.objects.create_user('profe_cargo', password='x')
+        self.client.force_login(self.doc)
+
+    def test_ningun_id_de_ruta_esta_dentro_de_otro(self):
+        # Las preguntas guardan sus rutas como texto («matematicas coordinador»): un id no puede contener a otro.
+        from concurso.models import CATALOGO, COMPONENTES, RUTAS
+        ids = list(RUTAS)
+        for a in ids:
+            for b in ids:
+                self.assertFalse(a != b and a in b, f'{a} está dentro de {b}')
+        en_catalogo = [m for g in CATALOGO for c in g['cursos'] for m in c['modulos']]
+        self.assertEqual(sorted(en_catalogo), sorted(ids))          # cada capacitación sale una vez en el catálogo
+        for r in RUTAS.values():
+            self.assertTrue(all(c in COMPONENTES for c in r['componentes']))
+
+    def test_un_area_nueva_ya_trae_las_unidades_comunes(self):
+        d = self.client.get('/concurso/preguntas/ingles/').json()['preguntas']
+        comps = {q['c'] for q in d}
+        self.assertEqual(comps, {'basicas', 'lectura', 'pedagogica', 'normativa', 'situacional'})
+        mat = self.client.get('/concurso/preguntas/matematicas/').json()['preguntas']
+        self.assertEqual(len(d), len([q for q in mat if q['c'] != 'disciplinar']))
+        r = self.client.get('/concurso/curso/ingles/')
+        self.assertContains(r, 'Saberes de ingl')
+        self.assertContains(r, 'muchos ejemplos de esta unidad son de clases de matem')   # nota honesta en pedagogía
+        self.assertContains(r, '5 de 6 listas')
+
+    def test_orientador_y_director_rural(self):
+        d = self.client.get('/concurso/preguntas/orientador/').json()['preguntas']
+        self.assertIn('convivencia', {q['c'] for q in d})          # la convivencia la comparte con coordinación
+        self.assertNotIn('gestion', {q['c'] for q in d})
+        rural = self.client.get('/concurso/preguntas/rural/').json()['preguntas']
+        rector = self.client.get('/concurso/preguntas/rector/').json()['preguntas']
+        self.assertEqual(len(rural), len(rector))                   # director rural: completa desde ya
+        r = self.client.get('/concurso/capacitaciones/')
+        self.assertContains(r, 'Completa')
+        self.assertContains(r, 'unidades listas')
+
+    def test_guias_y_documentos_comunes_llegan_a_las_areas_nuevas(self):
+        r = self.client.get('/concurso/guias/?ruta=lenguaje')
+        self.assertContains(r, 'Competencias básicas: lectura crítica')
+        self.assertContains(r, '<optgroup label="Docente de aula">', html=False)
+        self.assertContains(r, '<option value="lenguaje" selected>Docente de lengua castellana</option>', html=False)
+        self.assertContains(self.client.get('/concurso/documentos/?ruta=lenguaje'), 'Anexo Técnico')
+        self.assertContains(self.client.get('/concurso/documentos/?ruta=rural'), 'Anexo Técnico')
+        self.assertEqual(self.client.get('/concurso/unidad/ingles/disc_ingles/').status_code, 200)
+        self.assertEqual(self.client.get('/concurso/unidad/ingles/disciplinar/').status_code, 404)
