@@ -937,10 +937,14 @@
         else h += '<p class="small text-muted mb-2">La cámara vuela hasta esta escena. Ubíquela con el botón «Mapa».</p>';
         h += `<label class="form-label small mb-1">Se queda (s) después de animar</label><input type="number" class="form-control form-control-sm mb-2" min="0" max="120" step="0.5" data-esc="espera" value="${s.espera}">` +
             `<label class="form-label small mb-1">Fondo de esta escena</label>${colorCampo('fondo', s.fondo, 'Quitar').replace('data-prop', 'data-esc').replace('data-quitar', 'data-esc-quitar')}` +
-            `<hr class="my-2"><div class="small fw-semibold mb-1"><i class="fas fa-microphone me-1"></i>Voz de la escena</div><div class="pe-voz mb-1">` +
+            `<hr class="my-2"><div class="small fw-semibold mb-1"><i class="fas fa-microphone-lines me-1"></i>Guion (lo que se lee en voz alta)</div>` +
+            `<textarea class="form-control form-control-sm mb-1" rows="4" maxlength="3000" data-esc="narracion" placeholder="Escriba lo que dice la voz en esta escena. Si lo deja vacío, se leen los textos que se ven.">${esc(s.narracion || '')}</textarea>` +
+            `<select class="form-select form-select-sm mb-1" data-esc="voz_rol" title="Quién lee">${opciones(ROLES_VOZ, s.voz_rol || 'auto')}</select>` +
+            `<button type="button" class="btn btn-sm btn-outline-danger w-100 mb-2" id="pe-narrar-una" title="Leer el guion de esta escena con las voces elegidas en «Narrar»"><i class="fas fa-wand-magic-sparkles me-1"></i>Narrar esta escena</button>` +
+            `<div class="small fw-semibold mb-1"><i class="fas fa-microphone me-1"></i>Voz de la escena</div><div class="pe-voz mb-1">` +
             (s.voz ? `<audio controls preload="none" src="${urlAudio(s.voz)}" style="height:30px;max-width:100%"></audio><span class="small text-muted">${durVoz.toFixed(1)} s</span><button type="button" class="btn btn-sm btn-link text-danger" id="pe-voz-quitar">Quitar</button>`
                 : `<button type="button" class="btn btn-sm btn-outline-danger" id="pe-grabar"><i class="fas fa-circle me-1"></i>Grabar</button><label class="btn btn-sm btn-outline-secondary mb-0">Subir audio<input type="file" accept="audio/*" hidden id="pe-voz-archivo"></label>`) +
-            `</div><p class="small text-muted">La escena dura por lo menos lo que dura la voz.</p>` +
+            `</div><p class="small text-muted">La escena dura por lo menos lo que dura la voz, y la mano escribe a su ritmo.</p>` +
             `<label class="form-label small mb-1">Notas para usted (salen en el PowerPoint)</label><textarea class="form-control form-control-sm mb-2" rows="3" data-esc="notas">${esc(s.notas)}</textarea>`;
         if (mundo()) h += `<div class="small fw-semibold mb-1">Ubicación en la ${c.estilo === 'lienzo' ? 'Órbita' : 'pizarra'}</div><div class="row g-1 mb-1">` +
             [['x', 'X', 10], ['y', 'Y', 10], ['escala', 'Tamaño', 0.1], ['giro', 'Giro', 1]].map(([k, t, paso]) =>
@@ -960,6 +964,7 @@
         if (b.dataset.escQuitar) { s[b.dataset.escQuitar] = ''; cambio('esc-quitar'); panelEscena(); }
         else if (b.id === 'pe-voz-quitar') { s.voz = null; cambio('voz'); panelEscena(); }
         else if (b.id === 'pe-grabar') grabar(b);
+        else if (b.id === 'pe-narrar-una') narrarEscenas([actual], b);
     });
     propsEsc.addEventListener('change', ev => {
         if (ev.target.id === 'pe-voz-archivo' && ev.target.files[0]) subirAudio(ev.target.files[0], null).then(id => { if (id) { escena().voz = id; cambio('voz'); panelEscena(); } });
@@ -1006,6 +1011,170 @@
         grabadora.start();
         boton.innerHTML = '<i class="fas fa-stop me-1"></i>Detener'; boton.classList.add('pe-grabando');
     }
+
+    // --- Narración: la presentación se lee sola -------------------------------------------------------------------
+    // Cada escena tiene su guion y quién lo lee. La voz (gratis en el navegador o premium con ElevenLabs) queda como
+    // audio de la escena: suena al presentar, entra en el video y la mano escribe a su ritmo.
+    const ROLES_VOZ = [['auto', 'Lee: según el personaje'], ['narradora', 'Lee: narradora'], ['narrador', 'Lee: narrador'], ['profesora', 'Lee: profesora'], ['profesor', 'Lee: profesor']];
+    const PAPELES = [['narradora', 'Narradora'], ['narrador', 'Narrador'], ['profesora', 'Profesora'], ['profesor', 'Profesor']];
+    const premium = (() => { try { return JSON.parse($('#pe-voz-premium').textContent) || {}; } catch (e) { return {}; } })();
+    const VOZ_HOMBRE = /^(docente-hombre|rector-|coordinador-|docente-matematicas|padre-|abuelo|campesino|buho-profesor)/;
+    const VOZ_MUJER = /^(docente-mujer|rectora|coordinadora-|orientadora|docente-rural|secretaria|madre-|abuela|medica|cientifica)/;
+    function rolDe(s) {
+        if (s.voz_rol && s.voz_rol !== 'auto') return s.voz_rol;
+        const p = s.elementos.find(e => e.tipo === 'personaje' && (VOZ_HOMBRE.test(e.personaje) || VOZ_MUJER.test(e.personaje)));
+        return p ? (VOZ_HOMBRE.test(p.personaje) ? 'profesor' : 'profesora') : 'narradora';
+    }
+    function guionDe(s, conTextos) {
+        const g = (s.narracion || '').trim();
+        if (g || !conTextos) return g;
+        return s.elementos.filter(e => (e.tipo === 'texto' && e.texto) || (e.tipo === 'personaje' && e.habla))
+            .map(e => (e.tipo === 'texto' ? e.texto : e.habla).replace(/\s*\n\s*/g, '. ').trim())
+            .map(t => /[.!?:;]$/.test(t) ? t : t + '.').join(' ');
+    }
+    const $n = id => document.getElementById(id);
+    const motorVoz = () => (($n('pn-premium') || {}).checked && premium.activo) ? 'premium' : 'gratis';
+    function listaVoces() {
+        return motorVoz() === 'premium' ? (premium.voces || []).map(v => [v.id, v.nombre])
+            : (window.VozGratis ? VozGratis.VOCES.map(v => [v.id, v.nombre]) : []);
+    }
+    let elegidas = {gratis: {}, premium: {}};
+    try { elegidas = Object.assign(elegidas, JSON.parse(localStorage.getItem('pe-voces') || '{}')); } catch (e) { /* sin almacenamiento */ }
+    function vozDe(rol) {
+        const m = motorVoz(), lista = listaVoces().map(v => v[0]);
+        const v = elegidas[m][rol];
+        if (v && lista.includes(v)) return v;
+        return m === 'premium' ? (lista.includes(rol) ? rol : lista[0]) : (window.VozGratis ? VozGratis.POR_ROL[rol] : '');
+    }
+    function pintarPapeles() {
+        const caja = $n('pn-papeles');
+        if (!caja) return;
+        const voces = listaVoces();
+        caja.innerHTML = PAPELES.map(([rol, nombre]) => `<div class="col-6 col-md-3"><label class="form-label mb-0 small">${nombre}</label>` +
+            `<select class="form-select form-select-sm" data-papel="${rol}">${opciones(voces, vozDe(rol))}</select></div>`).join('');
+        $n('pn-vel-fila').style.display = motorVoz() === 'premium' ? 'none' : '';
+    }
+    function guardarElegidas() { try { localStorage.setItem('pe-voces', JSON.stringify(elegidas)); } catch (e) { /* sin almacenamiento */ } }
+    const modalNarrar = $n('pe-modal-narrar');
+    if (modalNarrar) {
+        modalNarrar.addEventListener('show.bs.modal', () => { pintarPapeles(); pintarListaNarrar(); });
+        modalNarrar.addEventListener('change', ev => {
+            const t = ev.target;
+            if (t.name === 'pn-motor') pintarPapeles();
+            else if (t.dataset.papel) { elegidas[motorVoz()][t.dataset.papel] = t.value; guardarElegidas(); }
+            if (t.id === 'pn-cuales' || t.id === 'pn-textos') pintarListaNarrar();
+        });
+        $n('pn-vel').addEventListener('input', ev => { $n('pn-vel-txt').textContent = (+ev.target.value).toFixed(2) + '×'; });
+        $n('pn-narrar').addEventListener('click', () => {
+            const todas = $n('pn-cuales').value === 'todas', conTextos = $n('pn-textos').checked;
+            const cuales = c.escenas.map((s, i) => i).filter(i => (todas || !c.escenas[i].voz) && guionDe(c.escenas[i], conTextos));
+            if (!cuales.length) { $n('pn-estado').textContent = 'No hay escenas para narrar (¿ya tienen voz o no tienen guion?).'; return; }
+            narrarEscenas(cuales, $n('pn-narrar'));
+        });
+        $n('pn-probar').addEventListener('click', async () => {
+            const b = $n('pn-probar');
+            b.disabled = true;
+            try {
+                const r = await generarVoz('Hola. Así se escucha esta voz en sus presentaciones.', 'narradora', m => { $n('pn-estado').textContent = m; });
+                $n('pn-estado').textContent = '';
+                const a = new Audio(URL.createObjectURL(r.blob)); a.play().catch(() => {});
+            } catch (e) { $n('pn-estado').textContent = e.message; }
+            b.disabled = false;
+        });
+    }
+    function pintarListaNarrar(marcas) {
+        const ol = $n('pn-lista');
+        if (!ol) return;
+        const conTextos = $n('pn-textos').checked;
+        ol.innerHTML = c.escenas.map((s, i) => {
+            const g = guionDe(s, conTextos), m = (marcas || {})[i];
+            const rol = PAPELES.find(p => p[0] === rolDe(s))[1];
+            return `<li><b>${esc(s.titulo || nombreEscena(s))}</b> · <span class="text-muted">${rol}</span> · ` +
+                (m || (s.voz ? `<span class="text-success">con voz (${(duraciones[s.voz] || 0).toFixed(1)} s)</span>` : g ? '<span class="text-muted">lista para narrar</span>' : '<span class="text-warning">sin guion</span>')) +
+                (g ? `<div class="text-muted text-truncate" style="max-width:100%">${esc(g.slice(0, 160))}</div>` : '') + '</li>';
+        }).join('');
+    }
+    // texto → {blob, duracion}. En premium el servidor ya guarda el audio y responde con su id.
+    async function generarVoz(texto, rol, aviso) {
+        if (motorVoz() === 'premium') {
+            aviso && aviso('ElevenLabs está leyendo…');
+            const r = await fetch(raiz.dataset.narrar, {method: 'POST', headers: {'X-CSRFToken': csrf, 'Content-Type': 'application/json'},
+                body: JSON.stringify({texto, voz: vozDe(rol)})});
+            const d = await r.json().catch(() => ({}));
+            if (!d.ok) throw new Error(d.error || 'No se pudo narrar.');
+            if (d.quedan != null && $n('pn-quedan')) $n('pn-quedan').textContent = d.quedan;
+            duraciones[d.id] = d.duracion; motor.op.duracionAudio = duraciones;
+            const blob = await (await fetch(urlAudio(d.id))).blob().catch(() => null);
+            return {id: d.id, blob, duracion: d.duracion};
+        }
+        if (!window.VozGratis) throw new Error('La voz gratis no cargó. Recargue la página.');
+        const mb = n => (n / 1048576).toFixed(0);
+        return VozGratis.decir(texto, {voz: vozDe(rol), vel: +(($n('pn-vel') || {}).value || 1),
+            avance: (que, llevo, total) => aviso && aviso(`Descargando ${que === 'voz' ? 'la voz' : 'el lector'} (solo la primera vez): ${mb(llevo)}${total ? ' de ' + mb(total) : ''} MB`)});
+    }
+    let narrando = false;
+    async function narrarEscenas(indices, boton) {
+        if (narrando) return;
+        narrando = true;
+        const conTextos = $n('pn-textos') ? $n('pn-textos').checked : true;
+        const original = boton ? boton.innerHTML : '';
+        const barra = $n('pn-barra'), marcas = {};
+        if (barra) barra.classList.remove('d-none');
+        let hechas = 0, error = '';
+        for (const i of indices) {
+            const s = c.escenas[i], texto = guionDe(s, conTextos);
+            if (!texto) { marcas[i] = '<span class="text-warning">sin guion</span>'; continue; }
+            const aviso = m => { estado(m); if (boton) boton.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>' + esc(m.length > 40 ? 'Narrando…' : m); marcas[i] = `<span class="text-primary">${esc(m)}</span>`; pintarListaNarrar(marcas); };
+            aviso(`Narrando ${hechas + 1} de ${indices.length}…`);
+            try {
+                const r = await generarVoz(texto, rolDe(s), aviso);
+                const id = r.id || await subirAudio(new File([r.blob], 'voz.wav', {type: 'audio/wav'}), r.duracion);
+                if (!id) throw new Error('No se pudo guardar la voz.');
+                s.voz = id;
+                marcas[i] = `<span class="text-success">narrada (${(r.duracion || 0).toFixed(1)} s)</span>`;
+                hechas++;
+                cambio('narrar-' + s.id, {sinPanel: true});
+            } catch (e) {
+                error = e.message || String(e);
+                marcas[i] = `<span class="text-danger">${esc(error)}</span>`;
+                pintarListaNarrar(marcas);
+                break;
+            }
+            if (barra) barra.firstElementChild.style.width = Math.round(100 * (indices.indexOf(i) + 1) / indices.length) + '%';
+            pintarListaNarrar(marcas);
+        }
+        motor.poner(c); dibujar(); panel();
+        if (boton) boton.innerHTML = original;
+        if (barra) setTimeout(() => barra.classList.add('d-none'), 1500);
+        const msg = error ? `Se detuvo: ${error}` : `Listo: ${hechas} escena${hechas === 1 ? '' : 's'} con voz. Presente o descargue el video.`;
+        if ($n('pn-estado')) $n('pn-estado').textContent = msg;
+        estado(sucio ? 'Sin guardar' : 'Guardado');
+        if (!$n('pe-modal-narrar').classList.contains('show') && error) alert(msg);
+        narrando = false;
+    }
+
+    // Guion en Word y Excel: se guarda antes de bajarlo; el Excel editado se sube y la página se recarga con los cambios.
+    $$('[data-guardar-antes]').forEach(a => a.addEventListener('click', async ev => {
+        if (!sucio) return;
+        ev.preventDefault();
+        clearTimeout(temporizador); await guardar();
+        location.href = a.href;
+    }));
+    const subirGuion = $('#pe-guion-subir');
+    if (subirGuion) subirGuion.addEventListener('change', async () => {
+        const f = subirGuion.files[0];
+        if (!f) return;
+        clearTimeout(temporizador); await guardar();
+        const fd = new FormData(); fd.append('archivo', f);
+        estado('Subiendo el guion…');
+        const r = await fetch(subirGuion.dataset.url, {method: 'POST', headers: {'X-CSRFToken': csrf}, body: fd});
+        const d = await r.json().catch(() => ({}));
+        subirGuion.value = '';
+        if (!d.ok) { alert(d.error || 'No se pudo leer el guion.'); estado(sucio ? 'Sin guardar' : 'Guardado'); return; }
+        alert(`Guion actualizado: ${d.cambiadas} escena${d.cambiadas === 1 ? '' : 's'} cambiada${d.cambiadas === 1 ? '' : 's'}` +
+            (d.nuevas ? ` y ${d.nuevas} nueva${d.nuevas === 1 ? '' : 's'}` : '') + '. Si cambió el guion, vuelva a «Narrar» esas escenas (elija «Todas»).');
+        sucio = false; location.reload();
+    });
 
     // --- Estilo (tema) ------------------------------------------------------------------------------------------
     function muestraMano() {

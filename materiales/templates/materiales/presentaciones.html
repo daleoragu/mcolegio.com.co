@@ -48,6 +48,20 @@
       <button class="btn btn-primary w-100" style="background:#7c3aed;border-color:#7c3aed"><i class="fas fa-plus me-1"></i>Crear y editar</button>
       <p class="small text-muted mb-0 mt-2">El estilo se puede cambiar después en el editor: el mismo contenido se ve de las tres formas.</p>
     </form>
+    <form method="post" enctype="multipart/form-data" action="{% url 'materiales:presentacion_desde_documento' %}" class="mm-tarjeta mt-3" id="mp-documento">{% csrf_token %}
+      <h6 class="fw-bold mb-1"><i class="fas fa-file-import me-1" style="color:#b91c1c"></i>Desde un documento o un guion</h6>
+      <p class="small text-muted mb-2">Suba un <b>Word</b>, un <b>PDF</b>, un <b>texto</b> o un <b>guion en Excel</b>: cada título se vuelve una escena, en pantalla quedan las ideas cortas y el texto completo queda como guion. Después, «Narrar» la lee en voz alta y el video sale con la voz.</p>
+      <input class="form-control form-control-sm mb-2" type="file" name="archivo" id="mp-archivo" accept=".docx,.pdf,.txt,.md,.xlsx" aria-label="Documento">
+      <details class="mb-2"><summary class="small">O pegue el texto aquí</summary>
+        <textarea class="form-control form-control-sm mt-1" name="texto" rows="5" maxlength="200000" placeholder="# Título de la primera escena&#10;Texto de la escena…&#10;&#10;# Otra escena&#10;- una idea&#10;- otra idea"></textarea>
+      </details>
+      <div class="row g-2 mb-2">
+        <div class="col-7"><input class="form-control form-control-sm" name="titulo" maxlength="120" placeholder="Título (opcional)" aria-label="Título"></div>
+        <div class="col-5"><select class="form-select form-select-sm" name="estilo" aria-label="Estilo"><option value="pizarra">TrazoVivo</option><option value="diapositivas">Diapositivas</option><option value="lienzo">Órbita</option></select></div>
+      </div>
+      <button class="btn btn-danger btn-sm w-100"><i class="fas fa-wand-magic-sparkles me-1"></i>Armar la presentación</button>
+      <p class="small mb-0 mt-2"><a href="{% url 'materiales:presentacion_plantilla_guion' %}"><i class="fas fa-file-excel me-1 text-success"></i>Descargar la plantilla de guion (Excel)</a> · una fila por escena: título, texto en pantalla, guion, quién lee, segundos y transición.</p>
+    </form>
   </div>
   <div class="col-lg-7">
     <h6 class="fw-bold mb-2">Mis presentaciones ({{ presentaciones|length }})</h6>

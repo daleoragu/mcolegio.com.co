@@ -480,3 +480,29 @@ class AudioPresentacion(models.Model):
 
     def __str__(self):
         return f'Audio {self.pk}'
+
+
+class VozPremium(models.Model):
+    """Cuenta habilitada para narrar sus presentaciones con ElevenLabs. Gasta los créditos de la cuenta de ElevenLabs
+    de la plataforma (variable de entorno ELEVENLABS_API_KEY), con un cupo de caracteres por mes. Los superusuarios
+    pueden narrar sin cupo. Unos 1000 caracteres son, más o menos, un minuto de voz."""
+    usuario = models.OneToOneField(User, on_delete=models.CASCADE, related_name='voz_premium')
+    activo = models.BooleanField(default=True)
+    caracteres_mes = models.PositiveIntegerField(default=20000, help_text='Cupo de caracteres por mes (20 000 ≈ 20 minutos de voz).')
+    mes = models.CharField(max_length=7, blank=True, help_text='Mes de lo usado (AAAA-MM).')
+    usados = models.PositiveIntegerField(default=0, help_text='Caracteres usados en ese mes.')
+    nota = models.CharField(max_length=200, blank=True)
+    creado = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'voz premium (ElevenLabs)'
+        verbose_name_plural = 'voces premium (ElevenLabs)'
+
+    def __str__(self):
+        return f'Voz premium de {self.usuario}'
+
+    def usados_mes(self, mes):
+        return self.usados if self.mes == mes else 0
+
+    def quedan(self, mes):
+        return max(0, self.caracteres_mes - self.usados_mes(mes))

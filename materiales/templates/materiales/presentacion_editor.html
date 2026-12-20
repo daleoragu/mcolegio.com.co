@@ -8,7 +8,7 @@
      data-base="{% url 'materiales:presentacion_editor' p.pk %}" data-subir-imagen="{% url 'materiales:imagen_subir' %}"
      data-subir-audio="{% url 'materiales:presentacion_audio_subir' %}" data-presentar="{% url 'materiales:presentacion_presentar' p.pk %}"
      data-pptx="{% url 'materiales:presentacion_pptx' p.pk %}" data-pdf="{% url 'materiales:presentacion_pdf' p.pk %}"
-     data-compartir="{% url 'materiales:presentacion_compartir' p.pk %}">
+     data-compartir="{% url 'materiales:presentacion_compartir' p.pk %}" data-narrar="{% url 'materiales:presentacion_narrar' %}">
   {% csrf_token %}
   <!-- Barra superior -->
   <div class="pe-barra">
@@ -25,12 +25,17 @@
       <button class="btn btn-sm btn-outline-secondary" id="pe-completa" title="Pantalla completa (F11)"><i class="fas fa-expand"></i></button>
       <button class="btn btn-sm btn-outline-secondary" id="pe-deshacer" title="Deshacer (Ctrl+Z)"><i class="fas fa-rotate-left"></i></button>
       <button class="btn btn-sm btn-outline-secondary" id="pe-rehacer" title="Rehacer (Ctrl+Y)"><i class="fas fa-rotate-right"></i></button>
+      <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#pe-modal-narrar" title="La presentación se lee sola: cada escena con su voz"><i class="fas fa-microphone-lines me-1"></i><span class="pe-oculto-movil">Narrar</span></button>
       <div class="dropdown">
         <button class="btn btn-sm btn-outline-success dropdown-toggle" data-bs-toggle="dropdown"><i class="fas fa-download me-1"></i><span class="pe-oculto-movil">Descargar</span></button>
         <ul class="dropdown-menu dropdown-menu-end">
           <li><a class="dropdown-item" href="{% url 'materiales:presentacion_presentar' p.pk %}?video=1"><i class="fas fa-film me-2 text-danger"></i>Video (MP4)</a></li>
           <li><button class="dropdown-item" id="pe-pptx"><i class="fas fa-file-powerpoint me-2" style="color:#c2410c"></i>PowerPoint (.pptx)</button></li>
           <li><button class="dropdown-item" id="pe-pdf"><i class="fas fa-file-pdf me-2 text-danger"></i>PDF (una página por escena)</button></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" data-guardar-antes href="{% url 'materiales:presentacion_word' p.pk %}"><i class="fas fa-file-word me-2 text-primary"></i>Guion en Word (.docx)</a></li>
+          <li><a class="dropdown-item" data-guardar-antes href="{% url 'materiales:presentacion_excel' p.pk %}"><i class="fas fa-file-excel me-2 text-success"></i>Guion en Excel (.xlsx)</a></li>
+          <li><label class="dropdown-item mb-0" style="cursor:pointer" title="Edite el guion en Excel y súbalo: se actualizan las escenas"><i class="fas fa-file-arrow-up me-2 text-success"></i>Subir el guion editado (Excel)<input type="file" accept=".xlsx" hidden id="pe-guion-subir" data-url="{% url 'materiales:presentacion_guion' p.pk %}"></label></li>
         </ul>
       </div>
       <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#pe-modal-compartir"><i class="fas fa-share-nodes me-1"></i><span class="pe-oculto-movil">Compartir</span></button>
@@ -211,6 +216,33 @@
   </div></div></div>
 
   <!-- Modal: compartir -->
+  <div class="modal fade" id="pe-modal-narrar" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+    <div class="modal-header"><h6 class="modal-title"><i class="fas fa-microphone-lines me-1 text-danger"></i>Narrar la presentación</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body small">
+      <p class="mb-2">Cada escena se lee en voz alta con su <b>guion</b> (pestaña «Escena»). La voz queda guardada en la escena: suena al presentar y en el video descargado, y la mano escribe al ritmo de la voz.</p>
+      <div class="row g-2 mb-2">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold mb-1">Con qué voz</label>
+          <div class="form-check"><input class="form-check-input" type="radio" name="pn-motor" id="pn-gratis" value="gratis" checked><label class="form-check-label" for="pn-gratis"><b>Voz gratis</b> · corre en su navegador (la primera vez descarga la voz, unos 85 MB)</label></div>
+          <div class="form-check"><input class="form-check-input" type="radio" name="pn-motor" id="pn-premium" value="premium" {% if not voz_premium.activo %}disabled{% endif %}><label class="form-check-label" for="pn-premium"><b>Voz premium (ElevenLabs)</b> · {% if voz_premium.activo %}{% if voz_premium.quedan is None %}sin cupo{% else %}le quedan <span id="pn-quedan">{{ voz_premium.quedan }}</span> caracteres este mes{% endif %}{% else %}no habilitada para su cuenta{% endif %}</label></div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold mb-1">Qué escenas</label>
+          <select class="form-select form-select-sm mb-1" id="pn-cuales"><option value="sin">Solo las que no tienen voz</option><option value="todas">Todas (reemplaza las voces que ya tienen)</option></select>
+          <div class="form-check"><input class="form-check-input" type="checkbox" id="pn-textos" checked><label class="form-check-label" for="pn-textos">Si una escena no tiene guion, leer los textos que se ven</label></div>
+        </div>
+      </div>
+      <label class="form-label fw-semibold mb-1">La voz de cada papel</label>
+      <div class="row g-2 mb-2" id="pn-papeles"></div>
+      <div class="row g-2 mb-2 align-items-center" id="pn-vel-fila"><div class="col-auto"><label class="form-label mb-0" for="pn-vel">Velocidad</label></div><div class="col"><input type="range" class="form-range" id="pn-vel" min="0.8" max="1.25" step="0.05" value="1"></div><div class="col-auto"><span id="pn-vel-txt">1.00×</span></div></div>
+      <div class="d-flex gap-2 flex-wrap mb-2"><button type="button" class="btn btn-sm btn-outline-secondary" id="pn-probar"><i class="fas fa-play me-1"></i>Probar la voz</button><span class="text-muted align-self-center" id="pn-estado"></span></div>
+      <div class="progress mb-2 d-none" id="pn-barra" style="height:8px"><div class="progress-bar bg-danger" style="width:0%"></div></div>
+      <ol class="pn-lista mb-0" id="pn-lista"></ol>
+      <p class="text-muted mt-2 mb-0">Voces gratis: Piper (rhasspy), con modelos de licencia libre; la voz «Mujer · España» y «Hombre grave · España» usan el corpus Sharvard (CC BY 3.0, Universidad de Edimburgo).</p>
+    </div>
+    <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button><button type="button" class="btn btn-danger btn-sm" id="pn-narrar"><i class="fas fa-microphone-lines me-1"></i>Narrar</button></div>
+  </div></div></div>
+
   <div class="modal fade" id="pe-modal-compartir" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
     <div class="modal-header"><h6 class="modal-title"><i class="fas fa-share-nodes me-1"></i>Compartir</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body">
@@ -236,8 +268,10 @@
   </div></div></div>
 </div>
 {{ motor|json_script:"pe-datos" }}
+{{ voz_premium|json_script:"pe-voz-premium" }}
 <script src="{% static 'materiales/presentaciones/iconos.js' %}"></script>
 <script src="{% static 'materiales/presentaciones/motor.js' %}"></script>
 <script src="{% static 'materiales/presentaciones/voz_equipo.js' %}"></script>
+<script src="{% static 'materiales/presentaciones/voz_gratis.js' %}"></script>
 <script src="{% static 'materiales/presentaciones/editor.js' %}"></script>
 {% endblock %}

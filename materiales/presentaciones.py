@@ -105,6 +105,9 @@ TRANSICIONES = ('fundido', 'deslizar', 'zoom', 'empujar', 'borrar', 'corte')
 MOVIMIENTOS = ('natural', 'constante')          # cómo se mueve la mano al dibujar
 MODOS_PIZARRA = ('infinita', 'paginas')         # la pizarra: un tablero grande o página por página
 ALINEAR = ('left', 'center', 'right')
+# Narración: quién lee el guion de cada escena (la voz concreta la elige el docente para cada papel).
+VOCES_ROL = ('auto', 'narradora', 'narrador', 'profesora', 'profesor')     # auto: según el personaje de la escena
+MAX_NARRACION = 3000
 
 _COLOR = re.compile(r'^#[0-9a-fA-F]{6}$')
 _ID = re.compile(r'^[A-Za-z0-9_-]{1,24}$')
@@ -241,7 +244,11 @@ def _limpiar_escena(s, k):
         'escala': _num(s.get('escala'), 0.02, 50, 1), 'giro': _num(s.get('giro'), -360, 360, 0),
         'fondo': _color(s.get('fondo')), 'transicion': _opcion(s.get('transicion'), TRANSICIONES, 'fundido'),
         'espera': _num(s.get('espera'), 0, 120, 2), 'voz': _entero(s.get('voz')),
-        'notas': _texto(s.get('notas'), 3000), 'elementos': elementos,
+        'notas': _texto(s.get('notas'), 3000),
+        # Guion: lo que se lee en voz alta en esta escena, y quién lo lee.
+        'narracion': _texto(s.get('narracion'), MAX_NARRACION),
+        'voz_rol': _opcion(s.get('voz_rol'), VOCES_ROL, 'auto'),
+        'elementos': elementos,
     }
 
 
@@ -276,6 +283,8 @@ def limpiar(datos, estilo=None):
         'pizarra_modo': _opcion(datos.get('pizarra_modo'), MODOS_PIZARRA, 'infinita'),
         # TrazoVivo en tablero infinito: plano secuencia (la cámara no se detiene) y panorámica final con todo lo escrito.
         'secuencia': datos.get('secuencia') is not False, 'panoramica': datos.get('panoramica') is not False,
+        # Con voz, la mano escribe al ritmo de la narración (la animación se estira para acompañarla).
+        'ajustar_voz': datos.get('ajustar_voz') is not False,
         'musica': {'audio': _entero(musica.get('audio')), 'volumen': _num(musica.get('volumen'), 0, 1, 0.3)},
         'escenas': escenas,
     }
@@ -576,8 +585,9 @@ def a_pptx(presentacion, leer_imagen, pngs=None):
                         xfrm.set('flipH', '1')
                     if el.get('espejo_v'):
                         xfrm.set('flipV', '1')
-        if esc['notas']:
-            slide.notes_slide.notes_text_frame.text = esc['notas']
+        notas = '\n\n'.join(x for x in (esc.get('narracion') and 'Guion: ' + esc['narracion'], esc['notas']) if x)
+        if notas:
+            slide.notes_slide.notes_text_frame.text = notas
     salida = io.BytesIO()
     ppt.save(salida)
     return salida.getvalue()

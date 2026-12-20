@@ -850,6 +850,16 @@
                         : {ini: comienzo, fin: comienzo + dur};
                 });
                 const voz = s.voz ? (this.op.duracionAudio[s.voz] || 0) : 0;
+                // Ajustar a la voz (como VideoScribe): si la narración dura más que la animación, la mano escribe más
+                // despacio para terminar casi junto con la voz, en vez de escribir rápido y quedarse esperando.
+                if (voz && this.c.ajustar_voz !== false && fin > anim) {
+                    const f = Math.min(3, (voz * 0.9) / (fin - anim));
+                    if (f > 1.05) {
+                        const estirar = x => anim + (x - anim) * f;
+                        tiempos.forEach(p => { for (const k of ['ini', 'fin', 'h0', 'h1']) if (p[k] != null) p[k] = estirar(p[k]); });
+                        fin = estirar(fin);
+                    }
+                }
                 const finEscena = Math.max(fin + (s.espera != null ? s.espera : 2), anim + voz + 0.3);
                 pasos.push({tipo: 'escena', i, ini, anim, finAnim: fin, fin: finEscena, tiempos});
                 t = finEscena;

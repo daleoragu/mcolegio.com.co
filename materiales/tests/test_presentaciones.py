@@ -368,3 +368,230 @@ class MisPresentaciones(TestCase):
         self.assertTrue(r.content.startswith(b'%PDF'))
         self.assertEqual(r.content.count(b'/Type /Page\n') + r.content.count(b'/Type /Page '), 3)
         self.assertEqual(self.c.post(f'/materiales/presentaciones/{p.pk}/pdf/', {}).status_code, 400)
+
+
+class Narracion(TestCase):
+    """La presentación se lee sola: guion por escena, voz gratis (navegador) y voz premium (ElevenLabs con cupo)."""
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.u = User.objects.create_user('lectora', password='x', first_name='Lu')
+        Cuenta.objects.create(usuario=cls.u, slug='lu', nombre_publico='Lu', estado='verificada', plan='ilimitado')
+
+    def setUp(self):
+        self.c = Client(HTTP_HOST='localhost')
+        self.c.force_login(self.u)
+
+    def narrar(self, texto='La Ley 1278 de 2002 es el estatuto.', voz='narradora'):
+        return self.c.post('/materiales/presentaciones/narrar/', json.dumps({'texto': texto, 'voz': voz}), content_type='application/json')
+
+    def test_guion_y_quien_lee(self):
+        c = P.limpiar({'escenas': [{'narracion': 'Hola a todos.', 'voz_rol': 'profesor'}, {'voz_rol': 'pirata'}, {}]})
+        self.assertEqual([(s['narracion'], s['voz_rol']) for s in c['escenas']], [('Hola a todos.', 'profesor'), ('', 'auto'), ('', 'auto')])
+        self.assertTrue(c['ajustar_voz'])
+        self.assertFalse(P.limpiar({'ajustar_voz': False})['ajustar_voz'])
+        self.assertEqual(len(P.limpiar({'escenas': [{'narracion': 'x' * 9000}]})['escenas'][0]['narracion']), P.MAX_NARRACION)
+
+    def test_texto_para_la_voz(self):
+        from materiales.voz_texto import para_voz
+        self.assertEqual(para_voz('La Ley 1278 de 2002 y el Decreto 1290.'), 'La Ley doce setenta y ocho de 2002 y el Decreto doce noventa.')
+        self.assertIn('Ley 115 de 1994', para_voz('Ley 115 de 1994'))             # tres cifras: completa
+        self.assertIn('Decreto diez setenta y cinco', para_voz('Decreto 1075 de 2015'))
+        self.assertIn('Ley dieciséis cero uno', para_voz('Ley 1601'))
+        self.assertEqual(para_voz('art. 23 (el 80%)'), 'artículo 23, el 80 por ciento')
+
+    def test_editor_ofrece_narrar_con_voz_gratis(self):
+        p = Presentacion.objects.create(propietario=self.u, titulo='T', contenido=P.plantilla('pizarra', 'en_blanco', 'T'), estilo='pizarra')
+        r = self.c.get(f'/materiales/presentaciones/{p.pk}/')
+        self.assertContains(r, 'id="pe-modal-narrar"')
+        self.assertContains(r, 'presentaciones/voz_gratis.js')
+        self.assertContains(r, 'no habilitada para su cuenta')                     # sin clave ni permiso, solo la gratis
+        self.assertContains(r, '"activo": false')
+
+    def test_premium_sin_clave_no_narra(self):
+        import os
+        from unittest import mock
+        with mock.patch.dict(os.environ, {'ELEVENLABS_API_KEY': ''}):
+            r = self.narrar()
+        self.assertEqual(r.status_code, 400)
+        self.assertIn('no está configurada', r.json()['error'])
+
+    def test_premium_con_cupo(self):
+        import os
+        from unittest import mock
+        from materiales.models import VozPremium
+        respuesta = mock.Mock(status_code=200, content=b'\xff\xfb' + b'0' * 7998)      # 8000 bytes a 64 kbps = 1 s
+        with mock.patch.dict(os.environ, {'ELEVENLABS_API_KEY': 'k-prueba'}), mock.patch('materiales.narracion.requests.post', return_value=respuesta) as post:
+            self.assertIn('no tiene voz premium', self.narrar().json()['error'])        # sin permiso
+            self.assertEqual(post.call_count, 0)
+            vp = VozPremium.objects.create(usuario=self.u, caracteres_mes=100)
+            editor = self.c.get(f'/materiales/presentaciones/{Presentacion.objects.create(propietario=self.u, titulo="T", contenido=P.plantilla("diapositivas", "en_blanco", "T")).pk}/')
+            self.assertContains(editor, 'le quedan <span id="pn-quedan">100</span> caracteres')
+            j = self.narrar().json()
+            self.assertTrue(j['ok'], j)
+            self.assertAlmostEqual(j['duracion'], 1.0, places=2)
+            enviado = post.call_args.kwargs['json']['text']
+            self.assertEqual(enviado, 'La Ley doce setenta y ocho de 2002 es el estatuto.')     # la norma por pares
+            self.assertEqual(post.call_args.kwargs['headers']['xi-api-key'], 'k-prueba')
+            self.assertIn('zl1Ut8dvwcVSuQSB9XkG', post.call_args.args[0])                         # la voz de la narradora
+            x = AudioPresentacion.objects.get(pk=j['id'])
+            self.assertEqual((x.propietario, x.tipo_mime, x.peso), (self.u, 'audio/mpeg', 8000))
+            vp.refresh_from_db()
+            self.assertEqual(vp.usados, len(enviado))
+            self.assertEqual(j['quedan'], 100 - len(enviado))
+            # No alcanza el cupo: no se llama a ElevenLabs
+            n = post.call_count
+            self.assertIn('No alcanza el cupo', self.narrar('x' * 90).json()['error'])
+            self.assertEqual(post.call_count, n)
+            # Voz desconocida
+            self.assertIn('no está disponible', self.narrar('Hola', 'pirata').json()['error'])
+            # Si ElevenLabs falla, el cupo se devuelve
+            antes = VozPremium.objects.get(pk=vp.pk).usados
+            post.return_value = mock.Mock(status_code=401, content=b'', json=lambda: {'detail': {'message': 'invalid key'}})
+            self.assertIn('clave de ElevenLabs', self.narrar('Hola').json()['error'])
+            self.assertEqual(VozPremium.objects.get(pk=vp.pk).usados, antes)
+            # Mes nuevo: el cupo vuelve a empezar
+            VozPremium.objects.filter(pk=vp.pk).update(mes='2000-01', usados=100)
+            post.return_value = respuesta
+            self.assertTrue(self.narrar('Hola').json()['ok'])
+
+    def test_superusuario_sin_cupo_y_voces_extra(self):
+        import os
+        from unittest import mock
+        from materiales import narracion
+        jefe = User.objects.create_superuser('jefe', 'jefe@example.com', 'x')
+        extra = {'ELEVENLABS_API_KEY': 'k', 'ELEVENLABS_VOCES_EXTRA': 'Mi voz:abc123'}
+        with mock.patch.dict(os.environ, extra):
+            self.assertIn('extra0', narracion.voces(jefe))
+            self.assertNotIn('extra0', narracion.voces(self.u))                    # la voz propia no queda para otros
+            self.assertIsNone(narracion.estado(jefe)['quedan'])
+
+
+class GuionDocumentos(TestCase):
+    """De un Word, PDF, texto o Excel a una presentación con guion, y de la presentación a Word y Excel (ida y vuelta)."""
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.u = User.objects.create_user('guionista', password='x', first_name='Gu')
+        Cuenta.objects.create(usuario=cls.u, slug='gu', nombre_publico='Gu', estado='verificada', plan='ilimitado')
+
+    def setUp(self):
+        self.c = Client(HTTP_HOST='localhost')
+        self.c.force_login(self.u)
+
+    def docx(self):
+        import docx
+        d = docx.Document()
+        d.add_heading('Los ecosistemas', 0)
+        d.add_heading('Qué es un ecosistema', 1)
+        d.add_paragraph('Un ecosistema es el conjunto de seres vivos y el lugar donde viven. Incluye el agua, el suelo y el aire.')
+        d.add_paragraph('Los seres vivos se relacionan entre sí y con su entorno.')
+        d.add_heading('Cadenas alimentarias', 1)
+        d.add_paragraph('Productores', style='List Bullet')
+        d.add_paragraph('Consumidores', style='List Bullet')
+        b = io.BytesIO()
+        d.save(b)
+        return b.getvalue()
+
+    def test_desde_word(self):
+        r = self.c.post('/materiales/presentaciones/desde-documento/', {'estilo': 'pizarra', 'archivo': SimpleUploadedFile('eco.docx', self.docx())})
+        p = Presentacion.objects.get(propietario=self.u)
+        self.assertRedirects(r, f'/materiales/presentaciones/{p.pk}/', fetch_redirect_response=False)
+        self.assertEqual((p.titulo, p.estilo), ('Los ecosistemas', 'pizarra'))
+        esc = p.contenido['escenas']
+        self.assertEqual([s['titulo'] for s in esc], ['Los ecosistemas', 'Qué es un ecosistema', 'Cadenas alimentarias'])
+        self.assertIn('Un ecosistema es el conjunto de seres vivos y el lugar donde viven.', esc[1]['elementos'][1]['texto'])
+        self.assertNotIn('Incluye el agua', esc[1]['elementos'][1]['texto'])                   # en pantalla, lo corto
+        self.assertIn('Incluye el agua, el suelo y el aire.', esc[1]['narracion'])            # en el guion, todo
+        self.assertEqual(esc[2]['narracion'], 'Cadenas alimentarias. Productores. Consumidores.')
+        self.assertEqual((esc[1]['x'], esc[2]['x']), (1900, 3800))                             # tablero infinito
+
+    def test_desde_texto_pegado_y_errores(self):
+        self.c.post('/materiales/presentaciones/desde-documento/', {'estilo': 'diapositivas', 'titulo': 'Repaso',
+                    'texto': '# La célula\nEs la unidad básica de la vida.\n\n# Sus partes\n- Membrana\n- Núcleo'})
+        p = Presentacion.objects.get(propietario=self.u)
+        self.assertEqual([s['titulo'] for s in p.contenido['escenas']], ['Repaso', 'La célula', 'Sus partes'])
+        r = self.c.post('/materiales/presentaciones/desde-documento/', {'archivo': SimpleUploadedFile('virus.exe', b'MZ')}, follow=True)
+        self.assertContains(r, 'Suba un Word')
+        r = self.c.post('/materiales/presentaciones/desde-documento/', {}, follow=True)
+        self.assertContains(r, 'Suba un archivo o pegue un texto')
+        self.assertEqual(Presentacion.objects.filter(propietario=self.u).count(), 1)
+
+    def test_plantilla_excel_crea_presentacion_con_quien_lee(self):
+        r = self.c.get('/materiales/presentaciones/plantilla-guion/')
+        self.assertEqual(r.status_code, 200)
+        self.assertIn('spreadsheetml', r['Content-Type'])
+        self.c.post('/materiales/presentaciones/desde-documento/', {'archivo': SimpleUploadedFile('g.xlsx', r.content)})
+        p = Presentacion.objects.get(propietario=self.u)
+        self.assertEqual((p.titulo, p.estilo), ('El ciclo del agua', 'pizarra'))                 # de la hoja «Ajustes»
+        self.assertEqual([(s['titulo'], s['voz_rol']) for s in p.contenido['escenas']],
+                         [('El ciclo del agua', 'narradora'), ('Evaporación', 'profesora'), ('Condensación', 'profesor'), ('Precipitación', 'narradora')])
+        self.assertEqual(p.contenido['escenas'][3]['espera'], 3)
+        self.assertEqual(p.contenido['escenas'][0]['elementos'][0]['tam'], 104)                 # la primera fila es portada
+
+    def test_word_y_excel_de_ida_y_vuelta(self):
+        from openpyxl import load_workbook
+        self.c.post('/materiales/presentaciones/desde-documento/', {'archivo': SimpleUploadedFile('eco.docx', self.docx())})
+        p = Presentacion.objects.get(propietario=self.u)
+        w = self.c.get(f'/materiales/presentaciones/{p.pk}/word/')
+        self.assertEqual(w.status_code, 200)
+        import docx
+        texto = '\n'.join(x.text for x in docx.Document(io.BytesIO(w.content)).paragraphs)
+        self.assertIn('2. Qué es un ecosistema', texto)
+        self.assertIn('Incluye el agua, el suelo y el aire.', texto)
+        x = self.c.get(f'/materiales/presentaciones/{p.pk}/excel/')
+        libro = load_workbook(io.BytesIO(x.content))
+        h = libro['Guion']
+        self.assertEqual(h['B3'].value, 'Qué es un ecosistema')
+        self.assertEqual(h['H3'].value, p.contenido['escenas'][1]['id'])
+        # Se edita en Excel: guion y quién lee de la escena 2, texto en pantalla, y una fila nueva al final
+        h['D3'] = 'Nuevo guion para los ecosistemas.'
+        h['E3'] = 'Profesor'
+        h['C3'] = '• Seres vivos\n• Su entorno'
+        h.append([4, 'Para cerrar', 'Gracias', 'Esto fue todo por hoy.', 'Narradora', 1, '', ''])
+        b = io.BytesIO()
+        libro.save(b)
+        r = self.c.post(f'/materiales/presentaciones/{p.pk}/guion/', {'archivo': SimpleUploadedFile('g.xlsx', b.getvalue())})
+        self.assertEqual(r.json()['cambiadas'], 3)
+        self.assertEqual(r.json()['nuevas'], 1)
+        p.refresh_from_db()
+        e = p.contenido['escenas']
+        self.assertEqual((e[1]['narracion'], e[1]['voz_rol']), ('Nuevo guion para los ecosistemas.', 'profesor'))
+        self.assertEqual(e[1]['elementos'][1]['texto'], '• Seres vivos\n• Su entorno')
+        self.assertEqual((e[3]['titulo'], e[3]['narracion'], e[3]['espera']), ('Para cerrar', 'Esto fue todo por hoy.', 1))
+        self.assertEqual(len({s['id'] for s in e}), 4)
+        # Solo el dueño
+        otro = User.objects.create_user('otro2', password='x')
+        Cuenta.objects.create(usuario=otro, slug='otro2', nombre_publico='O', estado='verificada', plan='ilimitado')
+        c2 = Client(HTTP_HOST='localhost')
+        c2.force_login(otro)
+        for url in ('word/', 'excel/'):
+            self.assertEqual(c2.get(f'/materiales/presentaciones/{p.pk}/{url}').status_code, 404)
+
+    def test_presentacion_del_concurso_trae_guion(self):
+        from concurso import normas as N
+        from concurso.normas_a_presentacion import contenido
+        c = contenido(N.presentacion('ley-1651-2013'), 'pizarra')
+        self.assertTrue(all(s['narracion'] for s in c['escenas']))
+        self.assertTrue(c['escenas'][0]['narracion'].startswith('Hoy repasamos Ley 1651 de 2013.'))
+        pregunta = next(s for s in c['escenas'] if s['titulo'] == 'Póngase a prueba')
+        self.assertIn('Opción A:', pregunta['narracion'])
+        self.assertTrue(any(s['narracion'].startswith('La respuesta es la ') for s in c['escenas']))
+
+    def test_desde_pdf(self):
+        from reportlab.lib.pagesizes import letter
+        from reportlab.pdfgen import canvas
+        b = io.BytesIO()
+        c = canvas.Canvas(b, pagesize=letter)
+        y = 740
+        for linea in ('La fotosíntesis', 'Las plantas fabrican su alimento con la luz del sol. Para eso usan el',
+                      'agua, el dióxido de carbono y la clorofila de sus hojas verdes.', 'Así crecen.', 'Qué produce',
+                      'Produce oxígeno y glucosa, que la planta usa para crecer y vivir', 'durante el día y la noche.'):
+            c.drawString(72, y, linea)
+            y -= 18
+        c.save()
+        self.c.post('/materiales/presentaciones/desde-documento/', {'archivo': SimpleUploadedFile('f.pdf', b.getvalue())})
+        p = Presentacion.objects.get(propietario=self.u)
+        self.assertEqual(p.titulo, 'La fotosíntesis')
+        self.assertEqual(p.contenido['escenas'][-1]['titulo'], 'Qué produce')
+        self.assertIn('durante el día y la noche.', p.contenido['escenas'][-1]['narracion'])
