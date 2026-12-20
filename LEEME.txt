@@ -1,30 +1,27 @@
-PAQUETE 0196 · ARREGLO DEL «SERVER ERROR 500»
-=============================================
+Paquete 0197 - Capacitaciones con diseño de curso (barra lateral de unidades)
 
-POR QUÉ SALÍA EL ERROR
-  Su GitHub ya tiene todo el paquete 0195, pero config/ seguía sin las líneas
-  del concurso. El menú nuevo de Mi Salón buscaba la dirección del concurso,
-  no la encontraba y la página se caía. Fue un fallo mío: ahora, si un módulo
-  no está en la configuración, su enlace simplemente no sale.
+Qué trae
+- Menú «Explorar cursos»: a la izquierda Concursos / Colegio y a la derecha los módulos
+  (matemáticas, coordinador, rector) con su porcentaje de dominio.
+- Barra izquierda con el curso y sus unidades (UNIDAD 1, UNIDAD 2...). La unidad abierta queda resaltada.
+  En un reto, la barra muestra la lección: guía, video, presentación, texto oficial y el reto con su nivel,
+  con flechas para pasar a la lección anterior o siguiente.
+- Página del curso: un cuadro por tema con el color de su nivel (Dominado, Competente, Familiar,
+  Intentado, Sin empezar) y la estrella de la prueba de la unidad. «¡A continuación para usted!» marca
+  la unidad que sigue. El simulacro queda como «Desafío del curso».
+- Página de la unidad: «A continuación para usted» con el botón Continuar y cada lección con dos columnas,
+  «Aprende» (guía, video, presentación, texto) y «Practica» (reto con lo que falta para subir de nivel).
+- Antes de cada práctica sale una portada: «¿Todo listo para practicar?», el número de preguntas y el botón
+  «Vamos». El reloj del simulacro empieza al oprimir «Vamos».
+- En el celular, la barra de unidades se abre y se cierra con un botón arriba. En el computador se puede
+  ocultar con la flecha «<».
 
-QUÉ TRAE (archivos completos, para reemplazar)
-  config/settings.py         Su versión de master + 'concurso' en INSTALLED_APPS
-                             + CSRF_TRUSTED_ORIGINS (evita el 403 al ingresar).
-  config/urls.py             Su versión de master + la ruta 'concurso/'.
-  salon_digital/espacios.py  El menú ya no se cae si falta un módulo.
+Cómo instalar
+1. Copie el contenido de la carpeta mejoras-mcolegio encima de su repositorio (reemplaza 3 archivos).
+2. Haga commit y push. No hay migraciones nuevas ni cambios en config.
+3. Después de desplegar, recargue la página con Ctrl+F5 para que el navegador tome el CSS y el JS nuevos.
 
-  En los dos de config/ no se quitó ni se cambió ninguna línea suya: solo se
-  agregaron las que faltaban.
-
-CÓMO INSTALAR
-  1. Reemplace esos tres archivos en su proyecto.
-  2. Revise en GitHub, antes de desplegar, que config/settings.py tenga la
-     línea 'concurso', y config/urls.py la línea path('concurso/', ...).
-  3. Suba a master. En el registro del despliegue deben salir:
-         Applying concurso.0001_initial... OK
-         ...
-         Applying concurso.0013_banco_ampliado_lote2... OK
-  4. Abra https://mcolegio.com.co/concurso/ y busque «Capacitaciones» en el menú.
-
-Si sigue el error 500, envíeme las últimas líneas del registro de la
-aplicación en DigitalOcean (pestaña Runtime Logs): ahí sale el motivo exacto.
+Archivos
+- concurso/templates/concurso/inicio.html
+- concurso/static/concurso/concurso.js
+- concurso/static/concurso/concurso.css

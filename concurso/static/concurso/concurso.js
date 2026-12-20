@@ -302,7 +302,7 @@
             tope: num('cd-plan-tope', [0, 30, 50, 80, 100, 150], 0)});
     }
 
-    // --- Panel de inicio ---------------------------------------------------------------------------------------------
+    // --- Curso, unidades y barra lateral (diseño como Khan Academy) -------------------------------------------------
     function estad(qs) {
         const porComp = {};
         let vistas = 0, bien = 0, intentos = 0, repasar = 0;
@@ -316,62 +316,117 @@
         return {porComp, vistas, pct: intentos ? Math.round(bien / intentos * 100) : null, repasar};
     }
     const insignia = (n, chica) => `<span class="cd-nivel ${NIVELES[n].id}${chica ? ' chica' : ''}" title="${NIVELES[n].nombre}"><i class="fas ${NIVELES[n].icono}"></i>${chica ? '' : NIVELES[n].nombre}</span>`;
-    function filaTema(x, qs) {
-        const n = nivel(x.k), g = GUIAS[x.k], nq = qs.filter(q => q.c === x.c && q.t === x.t).length;
-        const h = (prog.t[x.k] || {}).h || [];
-        return `<div class="cd-tema-fila">
-            ${insignia(n, true)}
-            <div class="cd-tema-nombre"><b>${esc(x.t)}</b><small>${NIVELES[n].nombre}${h.length ? ` · último reto ${h[h.length - 1]}%` : ''}</small></div>
-            <div class="cd-tema-acc">
-              ${g ? `<a href="${g.u}" class="cd-mini" title="Guía de ${esc(x.t)}"><i class="fas fa-book-open"></i><span>Guía</span></a>` : '<span class="cd-mini apagado" title="Guía en preparación"><i class="fas fa-book-open"></i><span>Guía</span></span>'}
-              ${g && g.v ? `<a href="${g.u}#cd-ver" class="cd-mini ${prog.v[g.id] ? 'visto' : ''}" title="${prog.v[g.id] ? 'Video visto' : 'Ver el video'}"><i class="fas ${prog.v[g.id] ? 'fa-circle-check' : 'fa-circle-play'}"></i><span>Video</span></a>` : '<span class="cd-mini apagado" title="Video en preparación"><i class="fas fa-circle-play"></i><span>Video</span></span>'}
-              <button class="cd-mini reto" data-accion="reto" data-comp="${x.c}" data-tema="${esc(x.t)}" ${nq ? '' : 'disabled'} title="Reto de ${Math.min(5, nq)} preguntas"><i class="fas fa-bolt"></i><span>Reto</span></button>
-            </div></div>`;
+    const temasC = c => (c.temas || []).map(t => ({c: c.id, t, k: c.id + '|' + t}));
+    const pctComp = c => { const ts = temasC(c); return ts.length ? Math.round(ts.reduce((s, y) => s + PUNTOS[nivel(y.k)], 0) / ts.length) : 0; };
+    const ultimo = l => l && l.length ? l[l.length - 1] : null;
+    const urlCurso = () => raiz.dataset.urlInicio + '?ruta=' + ruta;
+    // Un cuadro por tema, del color de su nivel: al hacer clic empieza el reto del tema.
+    function cuadro(x) {
+        const n = nivel(x.k), h = ultimo((prog.t[x.k] || {}).h);
+        return `<button type="button" class="cd-cu ${NIVELES[n].id}" data-accion="reto" data-comp="${esc(x.c)}" data-tema="${esc(x.t)}" title="${esc(x.t)} · ${NIVELES[n].nombre}${h !== null ? ' · ' + h + '%' : ''}" aria-label="Reto de ${esc(x.t)}: ${NIVELES[n].nombre}"></button>`;
     }
-    function filasMen(comp) {
-        const ns = MEN_U[comp] || [];
-        if (!ns.length) return '';
-        return `<details class="cd-lecciones men"><summary class="cd-lecciones-tit"><i class="fas fa-book-open me-1"></i>Referentes del MEN (${ns.length})</summary>` +
-            ns.map(n => `<div class="cd-tema-fila norma">
-            <span class="cd-nivel chica" title="Documento del MEN"><i class="fas fa-book-open"></i></span>
-            <div class="cd-tema-nombre"><b>${esc(n.t)}</b><small>${esc(n.n)}</small></div>
-            <div class="cd-tema-acc">
-              <a href="${n.p}" class="cd-mini" title="Presentación de ${esc(n.t)}"><i class="fas fa-person-chalkboard"></i><span>Presentación</span></a>
-              <a href="${esc(n.x)}" class="cd-mini" target="_blank" rel="noopener" title="Documento oficial (PDF)"><i class="fas fa-file-pdf"></i><span>PDF</span></a>
-            </div></div>`).join('') + '</details>';
+    // La estrella de la unidad: gris sin hacer, borde si la intentó y dorada con 80 % o más.
+    function estrella(c, nq) {
+        const u = ultimo(prog.u[c.id]);
+        return `<button type="button" class="cd-estrella ${u === null ? '' : u >= 80 ? 'hecha' : 'intento'}" data-accion="comp" data-comp="${esc(c.id)}" ${nq ? '' : 'disabled'} title="Prueba de la unidad${u !== null ? ' · último ' + u + '%' : ''}" aria-label="Prueba de la unidad${u !== null ? ': último resultado ' + u + '%' : ''}"><i class="fas fa-star"></i></button>`;
     }
-    function filasNormas(comp) {
-        const ns = NORMAS_U[comp] || [];
-        if (!ns.length) return '';
-        return `<details class="cd-lecciones"${comp === 'normativa' ? ' open' : ''}><summary class="cd-lecciones-tit"><i class="fas fa-scale-balanced me-1"></i>Lecciones de normas (${ns.length})</summary>` +
-            ns.map(n => `<div class="cd-tema-fila norma">
-            <span class="cd-nivel chica" title="Norma"><i class="fas fa-scale-balanced"></i></span>
-            <div class="cd-tema-nombre"><b>${esc(n.t)}</b><small>${esc(n.n)}</small></div>
-            <div class="cd-tema-acc">
-              <a href="${n.p}" class="cd-mini" title="Presentación de ${esc(n.t)}"><i class="fas fa-person-chalkboard"></i><span>Presentación</span></a>
-              <a href="${n.x}" class="cd-mini" title="Texto oficial de ${esc(n.t)}"><i class="fas fa-scroll"></i><span>Texto</span></a>
-            </div></div>`).join('') + '</details>';
+    const leyenda = () => `<div class="cd-ley">${[4, 3, 2, 1, 0].map(n => `<span><i class="cd-cu ${NIVELES[n].id}"></i>${NIVELES[n].nombre}</span>`).join('')}<span><i class="fas fa-star cd-ley-est"></i>Prueba de la unidad</span></div>`;
+    // Cuántas debe acertar en el próximo reto para subir de nivel (los umbrales de nivel()).
+    function metaReto(k, nq) {
+        const n = nivel(k), m = Math.min(5, nq);
+        if (!m) return 'Este tema todavía no tiene preguntas.';
+        if (n === 4) return '¡Dominado! Un reto de repaso de vez en cuando mantiene el nivel.';
+        const [umbral, sube] = n <= 1 ? [0.7, 2] : n === 2 ? [0.8, 3] : [0.9, 4];
+        return `Acierte ${Math.ceil(umbral * m - 1e-9)} de ${m} para subir a ${NIVELES[sube].nombre}.`;
     }
+    // Un paso (guía, video, presentación, texto o reto) como enlace, botón o apagado.
+    function enlacePaso(p, cl, dentro) {
+        if (p.nd) return `<li class="${cl} nd"><span title="${esc(p.det)}">${dentro}</span></li>`;
+        if (p.reto) return `<li class="${cl}"><button type="button" data-accion="reto" data-comp="${esc(p.c)}" data-tema="${esc(p.t)}">${dentro}</button></li>`;
+        return `<li class="${cl}"><a href="${esc(p.href)}"${p.ext ? ' target="_blank" rel="noopener"' : ''}>${dentro}</a></li>`;
+    }
+    const iconoPaso = (p, cl) => p.reto ? `<span class="cd-cu ${NIVELES[p.n].id}"><i class="fas ${NIVELES[p.n].icono}"></i></span>`
+        : `<span class="${cl} ${p.hecho ? 'hecho' : ''}"><i class="fas ${p.hecho ? 'fa-check' : p.ic}"></i></span>`;
+    const ladoPaso = (p, activo) => enlacePaso(p, activo ? 'activa' : '',
+        `${iconoPaso(p, 'cd-lado-pic')}<span class="cd-lado-txt"><span>${esc(p.nom)}${p.sub ? ': ' + esc(p.sub) : ''}</span><small>${esc(p.det)}</small></span>`);
+
+    // Barra lateral: el curso con sus unidades; en un reto o en la prueba de la unidad, la lección con sus pasos.
+    let ladoAbierto = false;
+    function pintarLado() {
+        const caja = $('#cd-lado'); if (!caja) return;
+        const r = rutaAct(), P = prueba, qs = banco[ruta] || [];
+        const ci = P && P.comp ? r.componentes.findIndex(c => c.id === P.comp) : -1;
+        const migas = c => `<div class="cd-lado-migas"><a href="${urlCurso()}" data-accion="modulo">Curso: ${esc(r.nombre)}</a><i class="fas fa-chevron-right"></i><a href="${urlUnidad(c.id)}" data-unidad="${esc(c.id)}">Unidad ${ci + 1}</a></div>`;
+        let etq, cuerpo;
+        if (P && P.reto && ci >= 0) {
+            const comp = r.componentes[ci], tema = P.reto.slice(comp.id.length + 1), ts = comp.temas || [], j = ts.indexOf(tema);
+            const flecha = (t, ic, txt) => `<button type="button" data-accion="reto" data-comp="${esc(comp.id)}" data-tema="${esc(t || '')}" ${t ? '' : 'disabled'} aria-label="${txt}" title="${t ? esc(txt + ': ' + t) : txt}"><i class="fas ${ic}"></i></button>`;
+            etq = `Lección ${j + 1}: ${tema}`;
+            cuerpo = `<div class="cd-lado-lec">${migas(comp)}
+                <div class="cd-lado-lecnav">${flecha(ts[j - 1], 'fa-chevron-left', 'Lección anterior')}<b>Lección ${j + 1}: ${esc(tema)}</b>${flecha(ts[j + 1], 'fa-chevron-right', 'Lección siguiente')}</div></div>
+              <ul class="cd-lado-pasos">${pasosTema({c: comp.id, t: tema, k: P.reto}, qs).map(p => ladoPaso(p, p.reto)).join('')}</ul>`;
+        } else if (P && P.dominio === 'unidad' && ci >= 0) {
+            const comp = r.componentes[ci], u = ultimo(prog.u[comp.id]);
+            etq = `Unidad ${ci + 1}: prueba de la unidad`;
+            cuerpo = `<div class="cd-lado-lec">${migas(comp)}<div class="cd-lado-lecnav"><b>Unidad ${ci + 1}: ${esc(comp.nombre)}</b></div></div>
+              <ul class="cd-lado-pasos">${temasC(comp).map((x, j) => { const n = nivel(x.k), h = ultimo((prog.t[x.k] || {}).h);
+                  return ladoPaso({reto: true, c: x.c, t: x.t, n, nom: `Lección ${j + 1}`, sub: x.t, det: NIVELES[n].nombre + (h !== null ? ` · ${h}%` : '')}, false); }).join('')}
+                <li class="activa"><span><span class="cd-lado-pic estrella ${u !== null && u >= 80 ? 'hecho' : ''}"><i class="fas fa-star"></i></span><span class="cd-lado-txt"><span>Prueba de la unidad</span><small>${u !== null ? 'Último resultado: ' + u + '%' : '10 preguntas de toda la unidad'}</small></span></span></li></ul>`;
+        } else {
+            const iu = r.componentes.findIndex(c => c.id === unidad), sim = P && P.modo === 'simulacro';
+            etq = iu >= 0 ? `Unidad ${iu + 1}: ${r.componentes[iu].nombre}` : 'Unidades del curso';
+            cuerpo = `<nav class="cd-lado-lista" aria-label="Unidades del curso">
+                <a href="${urlCurso()}" data-accion="modulo" class="cd-lado-u ${!P && iu < 0 ? 'activa' : ''}"><small>Curso</small><span>Resumen y dominio del curso</span></a>
+                ${r.componentes.map((c, i) => `<a href="${urlUnidad(c.id)}" data-unidad="${esc(c.id)}" class="cd-lado-u ${i === iu && !sim ? 'activa' : ''}"><small>Unidad ${i + 1}</small><span>${esc(c.nombre)}</span><i class="cd-lado-barra" title="${pctComp(c)}% de dominio"><b style="width:${pctComp(c)}%"></b></i></a>`).join('')}
+                <a href="${urlCurso()}#cd-desafio" data-accion="ir-sim" class="cd-lado-u ${sim ? 'activa' : ''}"><small>Desafío del curso</small><span><i class="fas fa-trophy me-1"></i>Simulacro con tiempo</span></a></nav>`;
+        }
+        caja.classList.toggle('abierto', ladoAbierto);
+        caja.innerHTML = `<button type="button" class="cd-lado-abrir" data-accion="lado-movil" aria-expanded="${ladoAbierto}"><i class="fas fa-bars"></i><span>${esc(etq)}</span><i class="fas fa-chevron-down"></i></button>
+            <div class="cd-lado-cuerpo">
+              <div class="cd-lado-cab"><span class="cd-lado-ic"><i class="fas ${esc(r.icono)}"></i></span>
+                <div class="cd-lado-cab-txt"><a href="${urlCurso()}" data-accion="modulo">${esc(r.nombre)}</a><small>${r.componentes.length} unidades · ${dominio(r).pct}% de dominio</small></div></div>
+              ${cuerpo}</div>`;
+    }
+    // Franja de arriba: racha, minutos de hoy y preguntas respondidas hoy.
+    function pintarTira() {
+        const caja = $('#cd-tira'); if (!caja) return;
+        const r = racha(), n = prog.dias[HOY] || 0;
+        caja.innerHTML = `<span title="Días seguidos estudiando"><i class="fas fa-fire"></i><b>${r}</b> ${r === 1 ? 'día' : 'días'} de racha</span>
+            <span title="Minutos de estudio hoy y su meta diaria"><i class="fas fa-clock"></i><b>${minDia(HOY)}</b> de ${prog.meta} min hoy</span>
+            <span title="Preguntas respondidas hoy"><i class="fas fa-circle-check"></i><b>${n}</b> ${n === 1 ? 'pregunta' : 'preguntas'} hoy</span>`;
+    }
+
     async function pintarPanel() {
-        raiz.querySelectorAll('.cd-ruta').forEach(b => { b.classList.toggle('activa', b.dataset.ruta === ruta); b.setAttribute('aria-selected', b.dataset.ruta === ruta); });
+        raiz.querySelectorAll('[data-ruta]').forEach(b => b.classList.toggle('activa', b.dataset.ruta === ruta));
         RUTAS.forEach(x => { const e = raiz.querySelector(`[data-ruta-pct="${x.id}"]`); if (e) e.textContent = dominio(x).pct + '%'; });
-        pintarHoy();
+        pintarHoy(); pintarTira();
+        const r = rutaAct();
+        $('#cd-curso-tit').textContent = r.nombre;
         $('#cd-comps').innerHTML = '<div class="text-muted small"><i class="fas fa-spinner fa-spin me-1"></i>Cargando preguntas…</div>';
-        const qs = await cargar(ruta), e = estad(qs), r = rutaAct(), D = dominio(r);
-        pintarNivel(qs);
-        pintarPlan(qs);
+        const qs = await cargar(ruta), e = estad(qs), D = dominio(r);
+        pintarLado(); pintarNivel(qs); pintarPlan(qs);
         const sims = prog.sim.filter(s => s.r === ruta), ult = sims[sims.length - 1];
-        // Barra de dominio: un segmento por tema, del color de su nivel.
-        $('#cd-dom-titulo').textContent = 'Dominio del módulo: ' + r.nombre;
-        $('#cd-dom-pct').innerHTML = `<b>${D.pct}%</b> de dominio`;
-        $('#cd-segmentos').innerHTML = D.ts.map(x => `<span class="${NIVELES[nivel(x.k)].id}" title="${esc(x.t)} · ${NIVELES[nivel(x.k)].nombre}"></span>`).join('');
-        $('#cd-leyenda').innerHTML = NIVELES.slice().reverse().map((nv, i) => { const n = 4 - i; return `<span><i class="cd-punto ${nv.id}"></i>${nv.nombre} <b>${D.cuenta[n]}</b></span>`; }).join('');
+        $('#cd-dom-pct').innerHTML = `Dominio del curso: <b>${D.pct}%</b> <span class="text-muted">· ${D.cuenta[4]} de ${D.ts.length} temas dominados</span>`;
+        $('#cd-leyenda').innerHTML = leyenda();
+        // «A continuación para usted»: la primera unidad, en orden, que aún no está dominada.
+        const rec = r.componentes.find(c => temasC(c).length && pctComp(c) < 100);
+        $('#cd-comps').innerHTML = r.componentes.map((c, i) => {
+            const ts = temasC(c), x = e.porComp[c.id] || {total: 0}, esRec = c === rec;
+            return `<div class="cd-uk${esRec ? ' rec' : ''}">
+                ${esRec ? '<div class="cd-uk-rec"><i class="fas fa-location-arrow me-1"></i>¡A continuación para usted!</div>' : ''}
+                <a class="cd-uk-tit" href="${urlUnidad(c.id)}" data-unidad="${esc(c.id)}"><b>Unidad ${i + 1}</b><span>${esc(c.nombre)}</span></a>
+                <div class="cd-uk-fila">${ts.map(cuadro).join('')}${estrella(c, x.total)}</div>
+                <small class="text-muted">${pctComp(c)}% de dominio · ${ts.length} ${ts.length === 1 ? 'tema' : 'temas'} · ${x.total} preguntas</small>
+                ${esRec ? `<a class="btn btn-primary btn-sm" href="${urlUnidad(c.id)}" data-unidad="${esc(c.id)}">Ir a la unidad<i class="fas fa-chevron-right ms-1"></i></a>` : ''}
+              </div>`;
+        }).join('');
+        $('#cd-sim-ult').innerHTML = ult ? `Último simulacro: <b>${Math.round(ult.a / ult.n * 100)}%</b> (${ult.a} de ${ult.n}) el ${fechaCorta(ult.f)}.` : '<span class="text-muted">Aún no ha hecho simulacros en este curso.</span>';
         // Temas a practicar: los intentados más bajos primero, luego los que no ha empezado.
-        const orden = D.ts.map(x => ({x, n: nivel(x.k), h: ((prog.t[x.k] || {}).h || []).slice(-1)[0] || 0}))
+        const orden = D.ts.map(x => ({x, n: nivel(x.k), h: ultimo((prog.t[x.k] || {}).h) || 0}))
             .filter(o => o.n < 4).sort((a, b) => (a.n === 0) - (b.n === 0) || a.n - b.n || a.h - b.h).slice(0, 4);
         $('#cd-practicar-ya').innerHTML = orden.length ? `<div class="cd-ya"><b class="small"><i class="fas fa-bullseye me-1"></i>Temas a practicar</b>
-            <div class="cd-ya-lista">${orden.map(o => `<button data-accion="reto" data-comp="${o.x.c}" data-tema="${esc(o.x.t)}">${insignia(o.n, true)}<span>${esc(o.x.t)}</span><i class="fas fa-bolt"></i></button>`).join('')}</div></div>`
-            : (D.ts.length ? '<div class="cd-fb bien mt-2"><i class="fas fa-crown me-1"></i><b>¡Dominó todos los temas del módulo!</b> Haga un simulacro para mantenerse.</div>' : '');
+            <div class="cd-ya-lista">${orden.map(o => `<button data-accion="reto" data-comp="${esc(o.x.c)}" data-tema="${esc(o.x.t)}">${insignia(o.n, true)}<span>${esc(o.x.t)}</span><i class="fas fa-bolt"></i></button>`).join('')}</div></div>`
+            : (D.ts.length ? '<div class="cd-fb bien mt-0"><i class="fas fa-crown me-1"></i><b>¡Dominó todos los temas del curso!</b> Haga un simulacro para mantenerse.</div>' : '');
         $('#cd-tarjetas').innerHTML = [
             [D.cuenta[4] + '<small> / ' + D.ts.length + '</small>', 'temas dominados'],
             [e.vistas + '<small> / ' + qs.length + '</small>', 'preguntas practicadas'],
@@ -380,26 +435,12 @@
         ].map(([c, t]) => `<div class="cd-tarjeta"><div class="cifra">${c}</div><div class="txt">${t}</div></div>`).join('');
         $('#cd-btn-repaso').innerHTML = `<i class="fas fa-rotate me-1"></i>Repasar falladas${e.repasar ? ` <span class="badge text-bg-light">${e.repasar}</span>` : ''}`;
         $('#cd-btn-repaso').disabled = !e.repasar;
-        $('#cd-comps').innerHTML = r.componentes.map((c, i) => {
-            const x = e.porComp[c.id] || {total: 0};
-            const ts = (c.temas || []).map(t => ({c: c.id, t, k: c.id + '|' + t}));
-            const pts = ts.reduce((s, y) => s + PUNTOS[nivel(y.k)], 0), pct = ts.length ? Math.round(pts / ts.length) : 0;
-            return `<div class="cd-unidad">
-                <div class="cd-unidad-cab"><span class="cd-unidad-n">Unidad ${i + 1}</span>
-                  <div class="flex-grow-1"><a class="cd-unidad-link" href="${urlUnidad(c.id)}" data-unidad="${c.id}" title="Abrir la unidad con sus lecciones en orden"><b>${esc(c.nombre)}</b><i class="fas fa-chevron-right ms-1"></i></a><div class="small text-muted">${ts.length} temas · ${x.total} preguntas · ${pct}% de dominio</div></div>
-                  <button class="btn btn-sm btn-outline-primary" data-accion="comp" data-comp="${c.id}" ${x.total ? '' : 'disabled'} title="10 preguntas de toda la unidad"><i class="fas fa-flag-checkered me-1"></i>Prueba de la unidad</button></div>
-                <div class="cd-segmentos chico">${ts.map(y => `<span class="${NIVELES[nivel(y.k)].id}"></span>`).join('')}</div>
-                ${ts.map(y => filaTema(y, qs)).join('')}
-                ${filasNormas(c.id)}
-                ${filasMen(c.id)}
-              </div>`;
-        }).join('');
         $('#cd-historial').innerHTML = sims.length ? `<table class="table table-sm cd-hist"><thead><tr><th>Fecha</th><th>Resultado</th><th>Tiempo</th><th>Por componente</th></tr></thead><tbody>${sims.slice(-8).reverse().map(s =>
             `<tr><td>${s.f.split('-').reverse().join('/')}</td><td><b>${s.a}/${s.n}</b> (${Math.round(s.a / s.n * 100)}%)</td><td>${Math.round(s.s / 60)} min</td><td>${Object.entries(s.comp).map(([c, [a, n]]) => `<span class="cd-chip" title="${esc(nombreComp(c))}">${esc(nombreComp(c).replace('Competencias básicas: ', ''))} ${Math.round(a / n * 100)}%</span>`).join(' ')}</td></tr>`).join('')}</tbody></table>`
-            : '<div class="text-muted">Todavía no ha hecho simulacros en este módulo.</div>';
+            : '<div class="text-muted">Todavía no ha hecho simulacros en este curso.</div>';
     }
 
-    // --- Página de la unidad (como Khan Academy): lecciones en orden Guía → Video → Presentación → Texto → Reto -------
+    // --- Página de la unidad: cada lección con «Aprende» (guía, video, presentación, texto) y «Practica» (reto) -------
     let unidad = raiz.dataset.unidadIni || null, sigPaso = null;
     const urlUnidad = c => raiz.dataset.urlUnidad.replace('RUTA', ruta).replace('COMP', c);
     function pasosFicha(k) {
@@ -417,24 +458,34 @@
     function pasosTema(x, qs) {
         const g = GUIAS[x.k], nq = qs.filter(q => q.c === x.c && q.t === x.t).length, n = nivel(x.k), h = (prog.t[x.k] || {}).h || [];
         const ks = LEC.tema[x.t] || [], l = [];
-        l.push(g ? {ic: 'fa-book-open', nom: 'Guía', href: g.u, hecho: !!prog.g[g.id], det: prog.g[g.id] ? 'Leída' : 'Leer'}
-            : {ic: 'fa-book-open', nom: 'Guía', nd: true, det: 'En preparación'});
-        l.push(g && g.v ? {ic: 'fa-circle-play', nom: 'Video', href: g.u + '#cd-ver', hecho: !!prog.v[g.id], det: prog.v[g.id] ? 'Visto' : 'Con preguntas'}
-            : {ic: 'fa-circle-play', nom: 'Video', nd: true, det: 'En preparación'});
+        l.push(g ? {ic: 'fa-book-open', nom: 'Guía de estudio', href: g.u, hecho: !!prog.g[g.id], det: prog.g[g.id] ? 'Leída' : 'Leer'}
+            : {ic: 'fa-book-open', nom: 'Guía de estudio', nd: true, det: 'En preparación'});
+        l.push(g && g.v ? {ic: 'fa-play', nom: 'Video', href: g.u + '#cd-ver', hecho: !!prog.v[g.id], det: prog.v[g.id] ? 'Visto' : 'Con preguntas'}
+            : {ic: 'fa-play', nom: 'Video', nd: true, det: 'En preparación'});
         ks.forEach(k => l.push(...pasosFicha(k)));
         ks.forEach(k => l.push(...pasosTexto(k)));
-        l.push({ic: 'fa-bolt', nom: 'Reto', reto: true, c: x.c, t: x.t, nd: !nq, hecho: n >= 3,
-            det: !nq ? 'Sin preguntas aún' : h.length ? `${h[h.length - 1]}% · ${NIVELES[n].nombre}` : `${Math.min(5, nq)} pregunta${Math.min(5, nq) === 1 ? '' : 's'}`});
+        l.push({ic: 'fa-bolt', nom: 'Reto del tema', reto: true, c: x.c, t: x.t, n, nq, nd: !nq, hecho: n >= 3,
+            det: !nq ? 'Sin preguntas aún' : h.length ? `${NIVELES[n].nombre} · ${h[h.length - 1]}%` : `${NIVELES[n].nombre} · ${Math.min(5, nq)} pregunta${Math.min(5, nq) === 1 ? '' : 's'}`});
         return l;
     }
     const cuenta = p => !p.nd && !p.opcional;
-    function pasoHtml(p) {
-        const dentro = `<span class="cd-paso-ic"><i class="fas ${p.hecho ? 'fa-check' : p.ic}"></i></span>
-            <span class="cd-paso-txt"><b>${esc(p.nom)}</b>${p.sub ? `<small class="sub">${esc(p.sub)}</small>` : ''}<small>${esc(p.det)}</small></span>`;
-        const cl = [p.nd ? 'nd' : p.hecho ? 'hecho' : '', p.reto ? 'reto' : '', p === sigPaso ? 'sig' : ''].join(' ');
-        if (p.nd) return `<li class="${cl}"><span title="${esc(p.det)}">${dentro}</span></li>`;
-        if (p.reto) return `<li class="${cl}"><button type="button" data-accion="reto" data-comp="${esc(p.c)}" data-tema="${esc(p.t)}">${dentro}</button></li>`;
-        return `<li class="${cl}"><a href="${esc(p.href)}"${p.ext ? ' target="_blank" rel="noopener"' : ''}>${dentro}</a></li>`;
+    const apHtml = p => enlacePaso(p, p === sigPaso ? 'sig' : '',
+        `${iconoPaso(p, 'cd-ap-ic')}<span class="cd-ap-txt"><b>${esc(p.nom)}</b>${p.sub ? `<small class="sub">${esc(p.sub)}</small>` : ''}<small>${p.hecho ? '<i class="fas fa-circle-check text-success me-1"></i>' : ''}${esc(p.det)}</small></span>`);
+    function lecHtml(l, j) {
+        const aprende = l.pasos.filter(p => !p.reto), reto = l.pasos.find(p => p.reto);
+        const cs = l.pasos.filter(cuenta), hechos = cs.filter(p => p.hecho).length;
+        const practica = reto ? `<div class="cd-pk${reto === sigPaso ? ' sig' : ''}">
+              <div class="cd-pk-fila"><span class="cd-cu ${NIVELES[l.n].id}"><i class="fas ${NIVELES[l.n].icono}"></i></span>
+                <div class="min-w-0"><b>Reto: ${esc(l.titulo)}</b><small>${NIVELES[l.n].nombre}${l.h.length ? ` · último ${l.h[l.h.length - 1]}%` : ''}</small></div></div>
+              <p class="small text-muted mb-2">${esc(metaReto(l.x.k, reto.nq))}</p>
+              <button type="button" class="btn btn-sm ${reto === sigPaso ? 'btn-primary' : 'btn-outline-primary'}" data-accion="reto" data-comp="${esc(l.x.c)}" data-tema="${esc(l.x.t)}" ${reto.nq ? '' : 'disabled'}><i class="fas fa-bolt me-1"></i>${l.h.length ? 'Practicar otra vez' : 'Practicar'}</button></div>` : '';
+        return `<section class="cd-lk${l.extra ? ' extra' : ''}" id="cd-lec-${j}">
+            <header class="cd-lk-cab"><div class="min-w-0"><small class="cd-k-etq">${l.extra ? 'Lecturas de la unidad' : 'Lección ' + (j + 1)}</small><h3>${esc(l.titulo)}</h3></div>
+              ${l.extra ? '' : insignia(l.n)}<span class="cd-lec-cuenta ${cs.length && hechos === cs.length ? 'lista' : ''}" title="Pasos hechos">${hechos}/${cs.length}</span></header>
+            <div class="cd-lk-cols${reto ? '' : ' una'}">
+              <div class="cd-lk-col"><h4>Aprende</h4><ul class="cd-ap">${aprende.map(apHtml).join('')}</ul></div>
+              ${reto ? `<div class="cd-lk-col"><h4>Practica</h4>${practica}</div>` : ''}
+            </div></section>`;
     }
     async function pintarUnidad() {
         const r = rutaAct(), i = r.componentes.findIndex(c => c.id === unidad), caja = $('#cd-unidad');
@@ -443,61 +494,41 @@
         caja.innerHTML = '<div class="text-muted small"><i class="fas fa-spinner fa-spin me-1"></i>Cargando la unidad…</div>';
         const qs = await cargar(ruta);
         nivelAct = estadNivel(qs).act;
-        const ts = (c.temas || []).map(t => ({c: c.id, t, k: c.id + '|' + t}));
+        const ts = temasC(c);
         const lecs = ts.map(x => ({x, titulo: x.t, n: nivel(x.k), h: (prog.t[x.k] || {}).h || [], pasos: pasosTema(x, qs)}));
         const usados = new Set(ts.flatMap(x => LEC.tema[x.t] || []));
         const extra = (LEC.unidad[c.id] || []).filter(k => !usados.has(k));
-        if (extra.length) lecs.push({extra: true, titulo: 'Más lecciones de la unidad', pasos: extra.flatMap(k => [...pasosFicha(k), ...pasosTexto(k)])});
+        if (extra.length) lecs.push({extra: true, titulo: 'Normas y documentos del MEN de esta unidad', pasos: extra.flatMap(k => [...pasosFicha(k), ...pasosTexto(k)])});
         const todos = lecs.flatMap(l => l.pasos.filter(cuenta).map(p => ({p, l})));
         const hechos = todos.filter(o => o.p.hecho).length;
         const sig = todos.find(o => !o.p.hecho);
         sigPaso = sig ? sig.p : null;
-        const pts = ts.reduce((s, y) => s + PUNTOS[nivel(y.k)], 0), pct = ts.length ? Math.round(pts / ts.length) : 0;
-        const cuentaN = [0, 0, 0, 0, 0]; ts.forEach(y => cuentaN[nivel(y.k)]++);
-        const nqU = qs.filter(q => q.c === c.id).length, hu = prog.u[c.id] || [];
+        const nqU = qs.filter(q => q.c === c.id).length, hu = prog.u[c.id] || [], u = ultimo(hu);
         const ant = r.componentes[i - 1], sigU = r.componentes[i + 1];
-        caja.innerHTML = `<nav class="cd-u-migas" aria-label="Ubicación">
-              <a href="${raiz.dataset.urlInicio}?ruta=${ruta}" data-accion="modulo"><i class="fas fa-arrow-left me-1"></i>${esc(r.nombre)}</a>
-              <span class="text-muted">/</span><span>Unidad ${i + 1} de ${r.componentes.length}</span></nav>
-            <header class="cd-u-cab">
-              <div class="cd-u-tit"><span class="cd-unidad-n">Unidad ${i + 1}</span><h2>${esc(c.nombre)}</h2>
-                <div class="small text-muted">${ts.length} lecciones · ${nqU} preguntas${extra.length ? ` · ${extra.length} lecturas más` : ''}</div></div>
-              <div class="cd-u-dom">
-                <div class="d-flex justify-content-between align-items-baseline mb-1"><span class="cd-dom-pct"><b>${pct}%</b> de dominio</span>
-                  <small class="text-muted">${hechos} de ${todos.length} pasos hechos</small></div>
-                <div class="cd-segmentos">${ts.map(y => `<span class="${NIVELES[nivel(y.k)].id}" title="${esc(y.t)} · ${NIVELES[nivel(y.k)].nombre}"></span>`).join('')}</div>
-                <div class="cd-u-pasos-barra" title="Pasos hechos"><span style="width:${todos.length ? Math.round(hechos / todos.length * 100) : 0}%"></span></div>
-                <div class="cd-leyenda">${NIVELES.slice().reverse().map((nv, j) => `<span><i class="cd-punto ${nv.id}"></i>${nv.nombre} <b>${cuentaN[4 - j]}</b></span>`).join('')}</div>
-              </div>
-              <div class="cd-u-acc">
-                ${sig ? `<button class="btn btn-primary" data-accion="continuar"><i class="fas fa-play me-1"></i>Continuar: ${esc(sig.p.nom)} · ${esc(sig.l.titulo)}</button>`
-                    : '<span class="cd-fb bien m-0 py-1"><i class="fas fa-crown me-1"></i>¡Completó todos los pasos de la unidad!</span>'}
-                <button class="btn btn-outline-primary" data-accion="comp" data-comp="${c.id}" ${nqU ? '' : 'disabled'}><i class="fas fa-flag-checkered me-1"></i>Prueba de la unidad</button>
-              </div>
-            </header>
-            <div class="cd-u-cuerpo">
-              <aside class="cd-u-indice" aria-label="Lecciones de la unidad">
-                ${lecs.map((l, j) => { const cs = l.pasos.filter(cuenta); return `<a href="#cd-lec-${j}">${l.extra ? '<span class="cd-nivel chica"><i class="fas fa-book-open"></i></span>' : insignia(l.n, true)}<span>${esc(l.titulo)}</span><small>${cs.filter(p => p.hecho).length}/${cs.length}</small></a>`; }).join('')}
-                <a href="#cd-lec-prueba"><span class="cd-nivel chica"><i class="fas fa-flag-checkered"></i></span><span>Prueba de la unidad</span><small>${hu.length ? hu[hu.length - 1] + '%' : ''}</small></a>
-              </aside>
-              <div class="cd-u-lecs">
-                ${lecs.map((l, j) => { const cs = l.pasos.filter(cuenta); return `<section class="cd-lec${l.extra ? ' extra' : ''}" id="cd-lec-${j}">
-                  <div class="cd-lec-cab">${l.extra ? '<span class="cd-nivel chica"><i class="fas fa-book-open"></i></span>' : insignia(l.n, true)}
-                    <div class="tit"><span class="cd-lec-n">${l.extra ? 'Normas y documentos del MEN de esta unidad' : 'Lección ' + (j + 1)}</span><b>${esc(l.titulo)}</b>
-                      ${l.extra ? '' : `<small>${NIVELES[l.n].nombre}${l.h.length ? ` · último reto ${l.h[l.h.length - 1]}%` : ''}</small>`}</div>
-                    <span class="cd-lec-cuenta ${cs.length && cs.every(p => p.hecho) ? 'lista' : ''}">${cs.filter(p => p.hecho).length}/${cs.length}</span></div>
-                  <ol class="cd-pasos-l">${l.pasos.map(pasoHtml).join('')}</ol></section>`; }).join('')}
-                <section class="cd-lec prueba" id="cd-lec-prueba">
-                  <div class="cd-lec-cab"><span class="cd-nivel chica"><i class="fas fa-flag-checkered"></i></span>
-                    <div class="tit"><span class="cd-lec-n">Para cerrar</span><b>Prueba de la unidad</b><small>10 preguntas de toda la unidad. Cuenta para el dominio de cada tema con 2 o más preguntas.</small></div></div>
-                  ${hu.length ? `<div class="cd-u-hist">Mis resultados: ${hu.map(x => `<span class="cd-chip ${x >= 80 ? 'bien' : x >= 60 ? 'medio' : 'bajo'}">${x}%</span>`).join(' ')}</div>` : ''}
-                  <button class="btn btn-primary mt-2" data-accion="comp" data-comp="${c.id}" ${nqU ? '' : 'disabled'}><i class="fas fa-flag-checkered me-1"></i>${hu.length ? 'Hacer otra vez' : 'Empezar la prueba'}</button>
-                </section>
-                <div class="cd-u-sigant">
-                  ${ant ? `<a class="btn btn-outline-secondary btn-sm" href="${urlUnidad(ant.id)}" data-unidad="${ant.id}"><i class="fas fa-chevron-left me-1"></i>Unidad ${i}: ${esc(ant.nombre)}</a>` : '<span></span>'}
-                  ${sigU ? `<a class="btn btn-outline-secondary btn-sm" href="${urlUnidad(sigU.id)}" data-unidad="${sigU.id}">Unidad ${i + 2}: ${esc(sigU.nombre)}<i class="fas fa-chevron-right ms-1"></i></a>` : ''}
-                </div>
-              </div>
+        pintarLado();
+        caja.innerHTML = `<nav class="cd-k-migas" aria-label="Ubicación"><a href="${urlCurso()}" data-accion="modulo">Concurso docente: ${esc(r.nombre)}</a><i class="fas fa-chevron-right"></i><span>Unidad ${i + 1}</span></nav>
+            <h2 class="cd-k-h">Unidad ${i + 1}: ${esc(c.nombre)}</h2>
+            <div class="cd-k-dom">Dominio de la unidad: <b>${pctComp(c)}%</b> <span class="text-muted">· ${hechos} de ${todos.length} pasos hechos · ${nqU} preguntas</span></div>
+            ${leyenda()}
+            <div class="cd-uk-fila grande">${ts.map(cuadro).join('')}${estrella(c, nqU)}</div>
+            ${sig ? `<div class="cd-sigk"><span class="cd-sigk-ic"><i class="fas ${sig.p.ic}"></i></span>
+                <div class="flex-grow-1 min-w-0"><small class="cd-k-etq">A continuación para usted</small><b>${esc(sig.p.nom)}${sig.p.sub ? ': ' + esc(sig.p.sub) : ''}</b>
+                  <small class="d-block text-muted">${sig.l.extra ? esc(sig.l.titulo) : `Lección ${lecs.indexOf(sig.l) + 1}: ${esc(sig.l.titulo)}`}</small></div>
+                <button type="button" class="btn btn-primary" data-accion="continuar">Continuar<i class="fas fa-chevron-right ms-1"></i></button></div>`
+              : `<div class="cd-sigk listo"><span class="cd-sigk-ic"><i class="fas fa-crown"></i></span>
+                <div class="flex-grow-1 min-w-0"><b>¡Completó todos los pasos de la unidad!</b><small class="d-block text-muted">Haga la prueba de la unidad para ganar la estrella.</small></div>
+                <button type="button" class="btn btn-primary" data-accion="comp" data-comp="${esc(c.id)}" ${nqU ? '' : 'disabled'}><i class="fas fa-star me-1"></i>Prueba de la unidad</button></div>`}
+            ${lecs.map(lecHtml).join('')}
+            <section class="cd-lk prueba" id="cd-lec-prueba">
+              <header class="cd-lk-cab"><span class="cd-estrella grande ${u === null ? '' : u >= 80 ? 'hecha' : 'intento'}" aria-hidden="true"><i class="fas fa-star"></i></span>
+                <div class="min-w-0 flex-grow-1"><small class="cd-k-etq">Para cerrar la unidad</small><h3>Prueba de la unidad</h3>
+                  <small class="text-muted">10 preguntas de toda la unidad. Con 80% o más gana la estrella; cuenta para el dominio de cada tema con 2 o más preguntas.</small></div></header>
+              <div class="cd-lk-pie">${hu.length ? `<div class="cd-u-hist mb-2">Mis resultados: ${hu.map(x => `<span class="cd-chip ${x >= 80 ? 'bien' : x >= 60 ? 'medio' : 'bajo'}">${x}%</span>`).join(' ')}</div>` : ''}
+                <button type="button" class="btn btn-primary" data-accion="comp" data-comp="${esc(c.id)}" ${nqU ? '' : 'disabled'}><i class="fas fa-star me-1"></i>${hu.length ? 'Hacer otra vez' : 'Empezar la prueba'}</button></div>
+            </section>
+            <div class="cd-u-sigant">
+              ${ant ? `<a class="btn btn-outline-secondary btn-sm" href="${urlUnidad(ant.id)}" data-unidad="${esc(ant.id)}"><i class="fas fa-chevron-left me-1"></i>Unidad ${i}: ${esc(ant.nombre)}</a>` : '<span></span>'}
+              ${sigU ? `<a class="btn btn-outline-secondary btn-sm" href="${urlUnidad(sigU.id)}" data-unidad="${esc(sigU.id)}">Unidad ${i + 2}: ${esc(sigU.nombre)}<i class="fas fa-chevron-right ms-1"></i></a>` : ''}
             </div>`;
     }
     function mostrar() {
@@ -505,12 +536,14 @@
         $('#cd-prueba').classList.add('d-none');
         $('#cd-panel').classList.toggle('d-none', !!unidad);
         $('#cd-unidad').classList.toggle('d-none', !unidad);
+        ladoAbierto = false;
+        pintarLado(); pintarTira();
         return unidad ? pintarUnidad() : pintarPanel();
     }
     function irA(u) {
         if (prueba && prueba.reloj) clearInterval(prueba.reloj);
         prueba = null; unidad = u;
-        history.pushState({u}, '', u ? urlUnidad(u) : raiz.dataset.urlInicio + '?ruta=' + ruta);
+        history.pushState({u}, '', u ? urlUnidad(u) : urlCurso());
         window.scrollTo(0, 0);
         return mostrar();
     }
@@ -521,16 +554,69 @@
         if (m && RUTAS.some(x => x.id === m[1])) { ruta = m[1]; unidad = decodeURIComponent(m[2]); } else unidad = null;
         mostrar();
     });
+    // Menú «Explorar cursos» y barra lateral plegable.
+    const menuExp = () => $('#cd-explorar-menu'), botonExp = () => $('[data-accion="explorar"]');
+    function cerrarExplorar() { const m = menuExp(); if (m && !m.hidden) { m.hidden = true; botonExp().setAttribute('aria-expanded', 'false'); } }
+    let plegado = false;
+    try { plegado = localStorage.getItem('cd-lado-plegado') === '1'; } catch (e) { plegado = false; }
+    raiz.classList.toggle('lado-plegado', plegado);
 
     // --- Prueba (práctica, repaso o simulacro) -----------------------------------------------------------------------
+    // Toda práctica empieza con una portada («¿Todo listo para practicar?» y el botón «Vamos»); el reloj corre desde «Vamos».
     function empezar(modo, qs, opc = {}) {
         if (!qs.length) return;
-        prueba = {modo, idx: 0, inicio: Date.now(), hasta: opc.seg ? Date.now() + opc.seg * 1000 * qs.length : 0, titulo: opc.titulo || '',
+        if (prueba && prueba.reloj) clearInterval(prueba.reloj);
+        prueba = {modo, idx: 0, inicio: 0, hasta: 0, seg: opc.seg || 0, listo: false, titulo: opc.titulo || '',
             reto: opc.reto || '', comp: opc.comp || '', plan: !!opc.plan, dominio: opc.dominio || (opc.reto ? 'reto' : modo === 'simulacro' ? 'sim' : ''),
             items: qs.map(q => ({q, orden: mezclar([0, 1, 2, 3]), resp: null}))};
         $('#cd-panel').classList.add('d-none'); $('#cd-unidad').classList.add('d-none'); $('#cd-prueba').classList.remove('d-none');
-        if (prueba.hasta) prueba.reloj = setInterval(() => { if (Date.now() >= prueba.hasta) terminar(); else pintarReloj(); }, 1000);
-        pintarPrueba(); raiz.scrollIntoView({behavior: 'smooth', block: 'start'});
+        ladoAbierto = false;
+        pintarLado(); pintarPortada();
+        $('.cd-k').scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+    async function empezarReto(comp, tema) {
+        const qs = banco[ruta] || await cargar(ruta), sel = priorizarQs(qs.filter(q => q.c === comp && q.t === tema)).slice(0, 5);
+        if (sel.length) empezar('practica', sel, {titulo: 'Reto · ' + tema, reto: comp + '|' + tema, comp});
+    }
+    const PERSONAJE = {matematicas: 'docente-matematicas', coordinador: 'coordinadora', rector: 'rector'};
+    function pintarPortada() {
+        const P = prueba, n = P.items.length, sim = P.modo === 'simulacro';
+        let titulo = P.titulo, aviso = '', h3 = '¿Todo listo para practicar?', sub = '¡Vamos, demuestre lo que sabe!', expr = 'explica';
+        if (P.reto) {
+            const nv = nivel(P.reto);
+            titulo = P.items[0].q.t;
+            aviso = nv === 4 ? 'Ya tiene el dominio de este tema: este reto es de repaso y le ayuda a mantener el nivel.'
+                : `Va en «${NIVELES[nv].nombre}». ${metaReto(P.reto, n)}`;
+            if (nv === 4) expr = 'sorpresa';
+        } else if (P.dominio === 'unidad') {
+            titulo = 'Prueba de la unidad: ' + nombreComp(P.comp);
+            h3 = '¿Todo listo para la prueba de la unidad?'; sub = 'Preguntas de todos los temas de la unidad.';
+            aviso = 'Con 80% o más gana la estrella de la unidad. Cuenta para el dominio de cada tema con 2 o más preguntas.';
+        } else if (sim) {
+            h3 = '¿Todo listo para el simulacro?'; expr = 'piensa';
+            sub = P.seg ? `Tiene ${Math.round(P.seg * n / 60)} minutos (${coma(P.seg / 60)} min por pregunta), como en la prueba escrita.` : 'Sin tiempo: tómese el que necesite.';
+            aviso = 'Las respuestas y el porqué de cada opción se ven al final, como en la prueba real.';
+        } else if (P.plan) aviso = 'Es el cuestionario de su plan: al terminar queda marcado el día.';
+        const pj = PERSONAJE[ruta];
+        $('#cd-prueba').innerHTML = `<div class="cd-portada">
+            <div class="cd-portada-cab"><button type="button" class="btn btn-sm btn-outline-secondary" data-accion="salir"><i class="fas fa-arrow-left me-1"></i>Volver</button><h2>${esc(titulo)}</h2></div>
+            <div class="cd-portada-azul">
+              ${aviso ? `<div class="cd-portada-aviso"><i class="fas fa-circle-info"></i><span>${esc(aviso)}</span></div>` : ''}
+              <h3>${h3}</h3><p>${esc(sub)}</p>
+              <div class="cd-portada-n">${n} ${n === 1 ? 'pregunta' : 'preguntas'}</div>
+              <div class="cd-portada-arte" aria-hidden="true"><span class="f1"></span><span class="f2"></span><span class="f3"></span><em class="s1">π</em><em class="s2">√</em><em class="s3">%</em><em class="s4">∑</em>
+                ${pj && raiz.dataset.personajes ? `<img src="${raiz.dataset.personajes}personaje-${pj}-${expr}.webp" alt="">` : ''}</div>
+            </div>
+            <div class="cd-portada-pie"><span class="small text-muted">${sim ? 'Sin pistas, como en la prueba real.' : 'Puede pedir pistas en cada pregunta.'}</span>
+              <button type="button" class="btn btn-primary btn-lg px-4" data-accion="vamos">Vamos</button></div>
+          </div>`;
+        const b = $('[data-accion="vamos"]'); if (b) b.focus({preventScroll: true});
+    }
+    function vamos() {
+        const P = prueba; if (!P || !P.items || P.listo) return;
+        P.listo = true; P.inicio = Date.now();
+        if (P.seg) { P.hasta = Date.now() + P.seg * 1000 * P.items.length; P.reloj = setInterval(() => { if (Date.now() >= P.hasta) terminar(); else pintarReloj(); }, 1000); }
+        pintarPrueba();
     }
     const fmt = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
     function pintarReloj() { const r = $('#cd-reloj'); if (r && prueba) { const q = prueba.hasta - Date.now(); r.textContent = fmt(q); r.classList.toggle('poco', q < 300000); } }
@@ -662,17 +748,18 @@
             <table class="table table-sm mt-2 cd-res-tabla"><tbody>${Object.entries(comp).map(([c, [a, n]]) => `<tr><td>${esc(nombreComp(c))}</td><td class="text-end"><b>${a}/${n}</b></td><td style="width:40%"><div class="cd-barra"><span style="width:${Math.round(a / n * 100)}%"></span></div></td></tr>`).join('')}</tbody></table>
             <div class="d-flex flex-wrap gap-2 justify-content-center mt-2"><button class="btn btn-primary" data-accion="volver"><i class="fas ${unidad ? 'fa-list-check' : 'fa-house'} me-1"></i>${unidad ? 'Volver a la unidad' : 'Volver al inicio'}</button>
               ${P.reto ? `${guiaDe(P.items[0].q) ? `<a class="btn btn-outline-primary" href="${guiaDe(P.items[0].q)}"><i class="fas fa-book-open me-1"></i>Ver la guía</a>` : ''}<button class="btn btn-outline-success" data-accion="reto" data-comp="${esc(P.items[0].q.c)}" data-tema="${esc(P.items[0].q.t)}"><i class="fas fa-bolt me-1"></i>Otro reto</button>` : ''}
-              ${malas.length ? `<button class="btn btn-warning" data-accion="rehacer"><i class="fas fa-rotate me-1"></i>Practicar las ${malas.length} que fallé</button>` : ''}</div>
+              ${malas.length ? `<button class="btn btn-warning" data-accion="rehacer"><i class="fas fa-rotate me-1"></i>${malas.length === 1 ? 'Practicar la que fallé' : `Practicar las ${malas.length} que fallé`}</button>` : ''}</div>
           </div>
           ${malas.length ? `<h3 class="h6 fw-bold mt-3">Revise las que falló</h3>${malas.map(it => `<div class="cd-revisa">
               ${it.q.x ? `<div class="cd-contexto small">${texto(it.q.x)}</div>` : ''}<div class="fw-semibold">${texto(it.q.e)}</div>
               <div class="small mt-1">${it.resp === null ? '<span class="text-muted">Sin responder.</span>' : `<span class="text-danger"><i class="fas fa-xmark me-1"></i>Usted (${'ABCD'[it.orden.indexOf(it.resp)]}): ${texto(it.q.o[it.resp])}</span>`}<br><span class="text-success"><i class="fas fa-check me-1"></i>Correcta (${'ABCD'[it.orden.indexOf(it.q.k)]}): ${texto(it.q.o[it.q.k])}</span></div>
               <div class="small">${porqueHtml(it)}</div>${guiaDe(it.q) ? `<a class="small" href="${guiaDe(it.q)}" target="_blank" rel="noopener"><i class="fas fa-book-open me-1"></i>Guía: ${esc(it.q.t)}</a>` : ''}</div>`).join('')}` : ''}`;
-        prueba = {modo: 'fin', malas: malas.map(x => x.q)};
+        prueba = {modo: 'fin', malas: malas.map(x => x.q), reto: P.reto, comp: P.comp, dominio: P.dominio};
+        pintarLado(); pintarTira();
     }
     function salir() {
         if (prueba && prueba.reloj) clearInterval(prueba.reloj);
-        if (prueba && prueba.modo === 'simulacro' && !confirm('¿Salir del simulacro? No se guardará.')) return;
+        if (prueba && prueba.modo === 'simulacro' && prueba.listo && !confirm('¿Salir del simulacro? No se guardará.')) return;
         prueba = null;
         mostrar();
     }
@@ -682,23 +769,43 @@
         if (gr) {
             raiz.querySelectorAll('[data-grupo]').forEach(x => { x.classList.toggle('activa', x === gr); x.setAttribute('aria-selected', x === gr); });
             raiz.querySelectorAll('[data-grupo-cuerpo]').forEach(x => { x.hidden = x.dataset.grupoCuerpo !== gr.dataset.grupo; });
-            $('#cd-panel').classList.toggle('d-none', !raiz.querySelector(`[data-grupo-cuerpo="${gr.dataset.grupo}"] .cd-ruta`));
             return;
         }
         const un = e.target.closest('[data-unidad]');
         if (un && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); return irA(un.dataset.unidad); }
         const r = e.target.closest('[data-ruta]');
-        if (r) { ruta = r.dataset.ruta; prog.ruta = ruta; guardar(); return pintarPanel(); }
+        if (r) { cerrarExplorar(); ruta = r.dataset.ruta; prog.ruta = ruta; guardar(); return irA(null); }
         const op = e.target.closest('[data-op]');
         if (op && prueba && prueba.items) return responder(+op.dataset.op);
         const ir = e.target.closest('[data-ir]');
         if (ir && prueba && prueba.items) { prueba.idx = +ir.dataset.ir; return pintarPrueba(); }
         const b = e.target.closest('[data-accion]');
         if (!b) return;
+        if (b.dataset.accion === 'explorar') {
+            const m = menuExp(), abrir = m.hidden;
+            m.hidden = !abrir; b.setAttribute('aria-expanded', String(abrir));
+            return;
+        }
+        if (b.dataset.accion === 'plegar') {
+            plegado = !plegado; raiz.classList.toggle('lado-plegado', plegado);
+            try { localStorage.setItem('cd-lado-plegado', plegado ? '1' : '0'); } catch (err) { /* sin almacenamiento: solo por esta visita */ }
+            return;
+        }
+        if (b.dataset.accion === 'lado-movil') {
+            ladoAbierto = !ladoAbierto; $('#cd-lado').classList.toggle('abierto', ladoAbierto); b.setAttribute('aria-expanded', String(ladoAbierto));
+            return;
+        }
+        if (b.dataset.accion === 'vamos') return vamos();
         if (b.dataset.accion === 'consejo') { consejo = (consejo + 1) % CONSEJOS.length; return pintarHoy(); }
         if (b.dataset.accion === 'modulo') { e.preventDefault(); return irA(null); }
+        if (b.dataset.accion === 'ir-sim') {
+            e.preventDefault();
+            if (unidad || prueba) await irA(null);
+            const d = $('#cd-desafio'); if (d) d.scrollIntoView({behavior: 'smooth', block: 'center'});
+            return;
+        }
         if (b.dataset.accion === 'continuar' && sigPaso) {
-            if (sigPaso.reto) { const x = raiz.querySelector('.cd-pasos-l li.sig button'); if (x) x.click(); return; }
+            if (sigPaso.reto) return empezarReto(sigPaso.c, sigPaso.t);
             if (sigPaso.ext) window.open(sigPaso.href, '_blank', 'noopener'); else location.href = sigPaso.href;
             return;
         }
@@ -725,10 +832,7 @@
             return;
         }
         if (a === 'mixta') empezar('practica', priorizar(qs).slice(0, 10), {titulo: 'Práctica rápida'});
-        else if (a === 'reto') {
-            const comp = b.dataset.comp, tema = b.dataset.tema;
-            empezar('practica', priorizar(qs.filter(q => q.c === comp && q.t === tema)).slice(0, 5), {titulo: 'Reto · ' + tema, reto: comp + '|' + tema});
-        }
+        else if (a === 'reto') empezarReto(b.dataset.comp, b.dataset.tema);
         else if (a === 'comp') empezar('practica', priorizar(qs.filter(q => q.c === b.dataset.comp)).slice(0, 10), {titulo: 'Prueba de la unidad · ' + nombreComp(b.dataset.comp), dominio: 'unidad', comp: b.dataset.comp});
         else if (a === 'tema') empezar('practica', priorizar(qs.filter(q => q.c === b.dataset.comp && q.t === b.dataset.tema)).slice(0, 10), {titulo: b.dataset.tema});
         else if (a === 'repaso') empezar('practica', mezclar(qs.filter(q => { const s = prog.p[q.id]; return s && s.c < 5 && s.n && s.n <= HOY && s.a < s.i; })).slice(0, 20), {titulo: 'Repaso de falladas'});
@@ -747,8 +851,11 @@
         else if (a === 'salir' || a === 'volver') salir();
         else if (a === 'rehacer' && prueba && prueba.malas) empezar('practica', mezclar(prueba.malas), {titulo: 'Las que falló'});
     });
+    document.addEventListener('click', e => { if (!e.target.closest('.cd-explorar')) cerrarExplorar(); });
     document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { const m = menuExp(); if (m && !m.hidden) { cerrarExplorar(); botonExp().focus(); return; } }
         if (!prueba || !prueba.items || /input|select|textarea/i.test(e.target.tagName)) return;
+        if (!prueba.listo) { if (e.key === 'Enter' && !/^(button|a)$/i.test(e.target.tagName)) { e.preventDefault(); vamos(); } return; }
         const n = 'abcd'.indexOf(e.key.toLowerCase());
         if (n >= 0) { const b = raiz.querySelectorAll('.cd-op')[n]; if (b && !b.disabled) b.click(); }
         else if (e.key === 'Enter' || e.key === 'ArrowRight') { const b = raiz.querySelector('[data-accion="sig"]:not([disabled]),.cd-nav [data-accion="terminar"]:not([disabled])'); if (b) b.click(); }
@@ -759,7 +866,7 @@
     });
     // El anillo de hoy se actualiza solo mientras estudia.
     let ultimoMin = -1;
-    if (window.CDTiempo) window.CDTiempo.alCambiar(() => { const m = minDia(HOY); if (m !== ultimoMin && !prueba) { ultimoMin = m; pintarHoy(); } });
+    if (window.CDTiempo) window.CDTiempo.alCambiar(() => { const m = minDia(HOY); if (m !== ultimoMin) { ultimoMin = m; pintarTira(); if (!prueba) pintarHoy(); } });
 
     // Desde una guía: ?reto=<componente>&tema=<tema>&ruta=<ruta> abre el reto del tema (?practicar= hace 10 preguntas).
     const pedido = new URLSearchParams(location.search);
@@ -776,7 +883,7 @@
             await mostrar();
             const qs = await cargar(ruta), sel = qs.filter(q => q.c === comp && (!tema || q.t === tema));
             if (!sel.length) return;
-            if (esReto && tema) empezar('practica', mezclar(sel).slice(0, 5), {titulo: 'Reto · ' + tema, reto: comp + '|' + tema});
+            if (esReto && tema) empezar('practica', mezclar(sel).slice(0, 5), {titulo: 'Reto · ' + tema, reto: comp + '|' + tema, comp});
             else empezar('practica', mezclar(sel).slice(0, 10), {titulo: tema || nombreComp(comp)});
         })();
     } else mostrar();
