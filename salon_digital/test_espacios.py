@@ -50,6 +50,18 @@ class Espacios(TestCase):
             self.assertEqual(r.status_code, 200, url)
             self.assertContains(r, f'aria-current="page">{espacio}</a>', msg_prefix=url)
 
+    def test_un_modulo_sin_instalar_no_tumba_el_menu(self):
+        # Si a config/urls.py le falta la línea de un módulo (como pasó con el concurso), su espacio no sale
+        # y las demás páginas siguen funcionando (antes daba «Server Error 500»).
+        from unittest import mock
+        from salon_digital import espacios as E
+        extra = E.ESPACIOS + [('fantasma', 'Módulo fantasma', 'fa-ghost', 'noinstalado:inicio')]
+        with mock.patch.object(E, 'ESPACIOS', extra):
+            r = self.client.get('/salon_digital/inicio/')
+        self.assertEqual(r.status_code, 200)
+        self.assertNotContains(r, 'Módulo fantasma')
+        self.assertContains(r, 'Capacitaciones')
+
     def test_sala_de_profesores_reacomodada(self):
         from django.utils import timezone
         from chat.views_colegas import perfil_de

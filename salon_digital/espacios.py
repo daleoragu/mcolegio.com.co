@@ -3,7 +3,7 @@ y Capacitaciones.
 
 Cada página de la plataforma pertenece a uno de ellos; el menú de arriba (y la barra de abajo en el celular)
 marca el espacio y, debajo, salen sus secciones como pestañas."""
-from django.urls import reverse
+from django.urls import NoReverseMatch, reverse
 
 ESPACIOS = [
     # id, nombre, icono, url
@@ -101,6 +101,18 @@ def _url(destino):
     return destino if destino.startswith('/') else reverse(destino)
 
 
+def _menu(actual):
+    """Los espacios del menú. Uno cuyo módulo no está instalado (p. ej. falta su línea en config/urls.py) no sale:
+    así una configuración incompleta esconde el enlace en vez de tumbar todas las páginas."""
+    menu = []
+    for i, n, ic, u in ESPACIOS:
+        try:
+            menu.append({'id': i, 'nombre': n, 'icono': ic, 'url': _url(u), 'on': i == actual})
+        except NoReverseMatch:
+            continue
+    return menu
+
+
 def espacios(request):
     """Procesador de contexto: solo para los docentes de Mi Salón Virtual (sin colegio)."""
     user = getattr(request, 'user', None)
@@ -112,7 +124,12 @@ def espacios(request):
     except Exception:
         return {}
     actual, seccion = ubicar(request)
-    secciones = [{'nombre': n, 'icono': ic, 'url': _url(u), 'on': k == seccion} for n, ic, u, k in SECCIONES.get(actual, [])]
+    secciones = []
+    for n, ic, u, k in SECCIONES.get(actual, []):
+        try:
+            secciones.append({'nombre': n, 'icono': ic, 'url': _url(u), 'on': k == seccion})
+        except NoReverseMatch:
+            continue
     extra = {}
     if actual == 'estudiantes':
         # Cambio rápido de grupo: cada grupo activo como una pestaña más (la del aula abierta, marcada)
@@ -133,7 +150,7 @@ def espacios(request):
         secciones = secciones[:1] + grupos + secciones[1:] + [{'nombre': 'Nuevo grupo', 'icono': 'fa-plus', 'url': reverse('salon_digital:nuevo_grupo'), 'on': False}]
     return {
         'espacio_actual': actual,
-        'espacios_menu': [{'id': i, 'nombre': n, 'icono': ic, 'url': _url(u), 'on': i == actual} for i, n, ic, u in ESPACIOS],
+        'espacios_menu': _menu(actual),
         'secciones_menu': secciones,
         **extra,
     }
