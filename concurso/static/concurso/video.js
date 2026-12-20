@@ -1,6 +1,7 @@
 // Video de un tema con preguntas: al llegar al segundo de cada pregunta el video se pausa, aparece la situación
-// encima y sigue cuando la persona responde (con la explicación). Funciona con YouTube o con un archivo .mp4.
-// La página trae #cd-video-config (json_script) {id, yt, src, preguntas:[{t, e, o:[4], k, ex}]} y #cd-video.
+// encima y sigue cuando la persona responde (con la explicación). Funciona con YouTube, Drive, un archivo .mp4 o un
+// video de pizarra (video_pizarra.js). La página trae #cd-video-config (json_script)
+// {id, yt, drive, src, pizarra, narracion, preguntas:[{t | escena, e, o:[4], k, ex}]} y #cd-video.
 (function () {
     'use strict';
     const nodo = document.getElementById('cd-video-config');
@@ -138,6 +139,16 @@
             tope = setTimeout(() => window.CDTiempo.video(false), 15 * 60000);
         }, 0));
         sig();
+    } else if (cfg.pizarra && window.CDPizarra) {
+        // Video de pizarra hecho con el motor de presentaciones: cada pregunta pausa cuando la mano termina de escribirla.
+        jugador = window.CDPizarra(caja, cfg, {
+            alEstado: estado, alTerminar: fin,
+            alListo: () => {
+                preguntas.forEach(p => { if (p.escena != null) p.t = jugador.tiempoEscena(p.escena); });
+                pintarMarcas();
+            },
+        });
+        setInterval(vigilar, 100);
     } else if (cfg.src) {
         const v = document.createElement('video');
         v.src = cfg.src; v.controls = true; v.playsInline = true; v.preload = 'metadata';
@@ -151,5 +162,6 @@
         setInterval(vigilar, 250);
     }
     pintarMarcas();
-    window.CDVideo = {abrir: i => abrir(i), estado: () => ({abierta, hechas: [...hechas], aciertos, terminado}), ir: s => jugador && jugador.ir(s)};
+    window.CDVideo = {abrir: i => abrir(i), estado: () => ({abierta, hechas: [...hechas], aciertos, terminado}), ir: s => jugador && jugador.ir(s),
+                      jugador: () => jugador, preguntas: () => preguntas};
 })();

@@ -206,6 +206,8 @@ def _limpiar_elemento(e, k):
                    'labios': _opcion(e.get('labios'), LABIOS, ''), 'globo': bool(e.get('globo')),
                    'voz_escena': e.get('voz_escena') is not False,
                    'voz_eq': _texto(e.get('voz_eq'), 100), 'voz_tono': _opcion(e.get('voz_tono'), TONOS_VOZ, 'normal')})
+        if e.get('globo_w'):                          # ancho máximo del globo (cuando dos personajes conversan)
+            el['globo_w'] = _num(e.get('globo_w'), 200, 900, 620)
         for k, minimo, maximo in (('bx', 0, 1), ('by', 0, 1), ('bw', 0.02, 0.6)):
             if e.get(k) is not None:                  # sin valor: la ubicación de la boca que trae el personaje
                 n = _num(e.get(k), minimo, maximo, None)

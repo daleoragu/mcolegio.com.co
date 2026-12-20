@@ -1136,8 +1136,11 @@
                 ctx.fillStyle = s.fondo || this.papel().fondo;
                 ctx.fillRect(0, 0, ANCHO, ALTO);
                 if (!s.fondo) this.patronLocal(ctx);
-                s.elementos.forEach((el, j) => this.dibujarElemento(ctx, s, el, this.progresoElemento(paso, j, tt), {
-                    camara: null}));
+                const tapa = this.mismoSitio(s), prog = j => this.progresoElemento(paso, j, tt);
+                s.elementos.forEach((el, j) => {
+                    if (tapa[j] && tapa[j].some(k => prog(k) > 0)) return;
+                    this.dibujarElemento(ctx, s, el, prog(j), {camara: null});
+                });
                 ctx.restore();
             };
             const vuelo = p.anim - p.ini;
@@ -1197,16 +1200,39 @@
                     ctx.shadowColor = 'rgba(15,23,42,0.18)'; ctx.shadowBlur = 30; ctx.fill();
                     ctx.shadowBlur = 0;
                 }
+                const avance = j => {
+                    const el = s.elementos[j];
+                    if (i < indiceActual) return 1;
+                    if (i > indiceActual) return this.efecto(el) === 'ninguno' ? 1 : 0;     // lienzo: se ve lo fijo
+                    return this.progresoElemento(paso, j, t);
+                };
+                const tapa = this.mismoSitio(s);
                 s.elementos.forEach((el, j) => {
-                    let p;
-                    if (i < indiceActual) p = 1;
-                    else if (i > indiceActual) p = this.efecto(el) === 'ninguno' ? 1 : 0;     // lienzo: se ve lo fijo
-                    else p = this.progresoElemento(paso, j, t);
+                    if (tapa[j] && tapa[j].some(k => avance(k) > 0)) return;
+                    const p = avance(j);
                     if (p > 0) this.dibujarElemento(ctx, s, el, p, {mano: i === indiceActual});
                 });
                 ctx.restore();
             });
             ctx.restore();
+        }
+
+        // Un personaje que vuelve a hablar desde el mismo sitio (o cambia de expresión) reemplaza al anterior:
+        // {j: [k, ...]} = los personajes posteriores en el mismo cuadro que el personaje j.
+        mismoSitio(s) {
+            const tapa = {}, pers = [];
+            s.elementos.forEach((el, j) => { if (el.tipo === 'personaje') pers.push(j); });
+            if (pers.length < 2) return tapa;
+            const caja = el => [el.x, el.y, el.w, el.h].map(Math.round).join(',');
+            const grupo = el => (PERSONAJES[el.personaje] || {}).g || el.personaje;
+            pers.forEach((j, n) => {
+                const a = s.elementos[j];
+                pers.slice(n + 1).forEach(k => {
+                    const b = s.elementos[k];
+                    if (grupo(a) === grupo(b) && caja(a) === caja(b)) (tapa[j] = tapa[j] || []).push(k);
+                });
+            });
+            return tapa;
         }
 
         // Dibuja un elemento con su avance p (0..1) según su efecto de entrada.
@@ -1690,7 +1716,13 @@
                 const w = bw * lado, h = w * (boca.height || boca.naturalHeight) / (boca.width || boca.naturalWidth);
                 ctx.drawImage(boca, ox + bx * lado - w / 2, oy + by * lado - h / 2, w, h);
             }
-            if (el.globo && dice.dicho != null && (el.habla || '').trim()) this.pintarGlobo(ctx, s, el, dice.dicho, ox, oy, lado);
+            if (el.globo && dice.dicho != null && (el.habla || '').trim()) {
+                // El dibujo puede ir volteado, pero el globo y su texto se leen al derecho.
+                ctx.save();
+                if (el.espejo_h) { ctx.translate(el.w, 0); ctx.scale(-1, 1); }
+                this.pintarGlobo(ctx, s, el, dice.dicho, ox, oy, lado);
+                ctx.restore();
+            }
             return null;
         }
 
@@ -1699,7 +1731,8 @@
             const texto = el.habla.trim(), tam = Math.max(22, Math.min(40, lado * 0.075));
             ctx.save();
             ctx.font = `600 ${tam}px ${familia(el.fuente, this.c.tema.fuente)}`;
-            const ancho = Math.max(260, Math.min(620, lado * 1.25)), lineas = partirLineas(ctx, texto, ancho - tam * 1.4);
+            const ancho = el.globo_w ? lim(el.globo_w, 200, 900) : Math.max(260, Math.min(620, lado * 1.25));
+            const lineas = partirLineas(ctx, texto, ancho - tam * 1.4);
             const alto = lineas.length * tam * 1.25 + tam * 1.1;
             const izquierda = el.x + el.w * 0.6 + ancho > ANCHO && el.x - ancho * 0.4 > 0;
             const gx = izquierda ? ox + lado * 0.4 - ancho : ox + lado * 0.6, gy = oy + lado * 0.1 - alto;
