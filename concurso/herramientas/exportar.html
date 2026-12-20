@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Exportar video de pizarra</title>
+<link rel="stylesheet" href="../../materiales/static/materiales/presentaciones/fuentes.css">
+<style>body{margin:0;background:#fff}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../materiales/static/materiales/presentaciones/iconos.js"></script>
+<script src="../../materiales/static/materiales/presentaciones/motor.js"></script>
+<script>
+// Página que usa exportar_video.js: dibuja la pizarra en el instante pedido y devuelve el cuadro en JPEG.
+let m, ctx, W, H;
+const lienzo = document.getElementById('c');
+window.preparar = async (datos, ancho, voces) => {
+    W = ancho; H = Math.round(ancho * 9 / 16); lienzo.width = W; lienzo.height = H; ctx = lienzo.getContext('2d');
+    const dur = {};
+    datos.pizarra.escenas.forEach((s, k) => { if (voces[k]) { s.voz = 1000 + k; dur[1000 + k] = voces[k]; } });
+    m = new MotorPresentacion(lienzo, datos.pizarra, {duracionAudio: dur, mostrarMano: true});
+    await m.cargar();
+    await document.fonts.ready;
+    m.creado = 0;
+    // Un primer dibujo de cada escena terminada deja listos los trazos de la escritura.
+    const pasos = m.pasos.filter(p => p.tipo === 'escena');
+    pasos.forEach(p => m.dibujar(p.finAnim - 0.01, ctx, W, H));
+    return {duracion: m.duracion, anims: pasos.map(p => p.anim),
+            preguntas: datos.preguntas.map(q => m.finAnimacion(q.escena) + 0.3)};
+};
+window.cuadros = (ts, calidad) => ts.map(t => { m.dibujar(t, ctx, W, H); return lienzo.toDataURL('image/jpeg', calidad).split(',')[1]; });
+</script></body></html>

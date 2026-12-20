@@ -43,5 +43,9 @@
   </article>
 </div>
 <script src="{% static 'concurso/tiempo.js' %}" data-url="{% url 'concurso:tiempo' %}" data-csrf="{{ csrf_token }}" data-marca='{"guia": {{ g.pk }}}' data-marca-seg="45"></script>
+{% if video_cfg.pizarra %}<link rel="stylesheet" href="{% static 'materiales/presentaciones/fuentes.css' %}">
+<script src="{% static 'materiales/presentaciones/iconos.js' %}"></script>
+<script src="{% static 'materiales/presentaciones/motor.js' %}"></script>
+<script src="{% static 'concurso/video_pizarra.js' %}"></script>{% endif %}
 {% if video_cfg %}<script src="{% static 'concurso/video.js' %}"></script>{% endif %}
 {% endblock %}

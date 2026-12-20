@@ -349,7 +349,7 @@
     function partirLineas(ctx, texto, ancho) {
         const lineas = [];
         String(texto || '').split('\n').forEach(parrafo => {
-            const palabras = parrafo.split(/(\s+)/);
+            const palabras = parrafo.split(/([^\S\u00a0\u202f]+)/);      // el espacio no separable no parte la línea
             let actual = '';
             palabras.forEach(p => {
                 const prueba = actual + p;
@@ -386,80 +386,200 @@
         }
     }
 
-    // Recorre el esqueleto como lo haría una mano: letra por letra (renglón por renglón, de izquierda a derecha),
-    // empezando por una punta y siguiendo la línea sin quiebres bruscos. Devuelve trazos en píxeles.
-    function recorrerEsqueleto(sk, W, H, altoRenglon, topes) {
-        const V = [-W - 1, -W, -W + 1, -1, 1, W - 1, W, W + 1];
-        const etiqueta = new Int32Array(W * H).fill(-1), comps = [];
-        for (let i = 0; i < W * H; i++) {
-            if (!sk[i] || etiqueta[i] >= 0) continue;
-            const c = {px: [], x0: W, y0: H, y1: 0}, pila = [i];
-            etiqueta[i] = comps.length;
-            while (pila.length) {
-                const j = pila.pop(), x = j % W, y = (j / W) | 0;
-                c.px.push(j); if (x < c.x0) c.x0 = x; if (y < c.y0) c.y0 = y; if (y > c.y1) c.y1 = y;
-                for (const d of V) { const v = j + d; if (sk[v] && etiqueta[v] < 0) { etiqueta[v] = comps.length; pila.push(v); } }
-            }
-            c.x1 = 0; for (const j of c.px) { const xx = j % W; if (xx > c.x1) c.x1 = xx; }
-            // El renglón es el más cercano al centro de la letra (las letras con colita, como g, p o y, siguen en su renglón).
-            const cy = (c.y0 + c.y1) / 2;
-            c.renglon = topes && topes.length ? topes.reduce((m, t, k) => Math.abs(cy - (t + altoRenglon / 2)) < Math.abs(cy - (topes[m] + altoRenglon / 2)) ? k : m, 0)
-                : Math.floor(cy / altoRenglon);
-            c.marca = (c.y1 - c.y0) < altoRenglon * 0.22 && (c.x1 - c.x0) < altoRenglon * 0.4;
-            comps.push(c);
+    // Recorre el esqueleto de UNA letra como lo haría una mano. El esqueleto se vuelve un grafo (puntas, cruces y
+    // tramos), se podan las «espinitas» que deja el adelgazado en las esquinas y se juntan los tramos partidos, así
+    // cada letra sale en pocos trazos largos. Se empieza por donde se empieza a escribir (arriba a la izquierda, o
+    // según INICIO_LETRA) y en cada cruce se sigue derecho. Las partes pequeñas (puntos, tildes) van al final.
+    // Inicio del primer trazo de las letras que no empiezan arriba a la izquierda: [x, y] en la caja de la letra
+    // (0..1) y la dirección de salida. Las letras con tilde usan la de su letra base.
+    const INICIO_LETRA = {
+        a: [0.85, 0.2, -1, 0], d: [0.7, 0.42, -1, 0], g: [0.85, 0.06, -1, 0], q: [0.85, 0.06, -1, 0], o: [0.55, 0, -1, 0],
+        c: [0.95, 0.12, -1, -0.3], e: [0.05, 0.55, 1, 0], f: [0.95, 0.05, -1, 0], s: [0.95, 0.1, -1, 0],
+        O: [0.55, 0, -1, 0], Q: [0.55, 0, -1, 0], C: [0.95, 0.12, -1, -0.3], G: [0.95, 0.12, -1, -0.3], S: [0.95, 0.1, -1, 0],
+        0: [0.55, 0, -1, 0], 6: [0.85, 0.02, -1, 0.4], 8: [0.62, 0.03, -1, 0], 9: [0.85, 0.15, -1, 0], 2: [0.05, 0.22, 0.3, -1],
+        3: [0.1, 0.08, 1, 0], '@': [0.7, 0.35, -1, 0],
+    };
+    function vecinosEsq(sk, W, j) {       // vecinos sin las diagonales que ya se alcanzan por un lado (escalones)
+        const out = [], ar = sk[j - W], ab = sk[j + W], iz = sk[j - 1], de = sk[j + 1];
+        if (ar) out.push(j - W); if (ab) out.push(j + W); if (iz) out.push(j - 1); if (de) out.push(j + 1);
+        if (sk[j - W - 1] && !ar && !iz) out.push(j - W - 1);
+        if (sk[j - W + 1] && !ar && !de) out.push(j - W + 1);
+        if (sk[j + W - 1] && !ab && !iz) out.push(j + W - 1);
+        if (sk[j + W + 1] && !ab && !de) out.push(j + W + 1);
+        return out;
+    }
+    function trazosLetra(sk, W, H, grueso, ch) {
+        const n = W * H, vec = new Map(), nodo = new Int32Array(n).fill(-1), nodos = [], tramos = [];
+        for (let j = 0; j < n; j++) if (sk[j]) vec.set(j, vecinosEsq(sk, W, j));
+        if (!vec.size) return [];
+        const P = j => [j % W, (j / W) | 0];
+        // Nodos: puntas (1 vecino), puntos sueltos (0) y cruces (3 o más, los pegados forman un solo cruce).
+        for (const [j, v] of vec) {
+            if (v.length === 2 || nodo[j] >= 0) continue;
+            const id = nodos.length, px = [j];
+            nodo[j] = id;
+            if (v.length >= 3) for (let k = 0; k < px.length; k++) for (const w of vec.get(px[k])) if (nodo[w] < 0 && vec.get(w).length >= 3) { nodo[w] = id; px.push(w); }
+            nodos.push({px});
         }
-        // Las letras van de izquierda a derecha en cada renglón; los puntos de la i y las tildes, justo después de su letra.
-        const letras = comps.filter(c => !c.marca).sort((a, b) => a.renglon - b.renglon || a.x0 - b.x0);
-        comps.filter(c => c.marca).sort((a, b) => a.renglon - b.renglon || a.x0 - b.x0).forEach(m => {
-            const cx = (m.x0 + m.x1) / 2;
-            let k = -1;
-            letras.forEach((l, i) => { if (l.renglon === m.renglon && !l.marca && l.x0 <= cx) k = i; });
-            if (k < 0) { const sig = letras.findIndex(l => l.renglon > m.renglon); k = (sig < 0 ? letras.length : sig) - 1; }
-            letras.splice(k + 1, 0, m);
-        });
-        comps.length = 0; letras.forEach(c => comps.push(c));
-        const usado = new Uint8Array(W * H), trazos = [];
-        let pluma = null;
-        const libres = j => { let n = 0; for (const d of V) if (sk[j + d] && !usado[j + d]) n++; return n; };
-        comps.forEach(c => {
-            if (c.px.length < 3) return;
-            let trazosComp = 0;
+        // Tramos entre nodos.
+        const visto = new Uint8Array(n), pares = new Set();
+        nodos.forEach((N, id) => N.px.forEach(q => vec.get(q).forEach(v => {
+            if (nodo[v] === id) return;
+            if (nodo[v] >= 0) {
+                const k = Math.min(q, v) + ':' + Math.max(q, v);
+                if (!pares.has(k)) { pares.add(k); tramos.push({a: id, b: nodo[v], px: [q, v]}); }
+                return;
+            }
+            if (visto[v]) return;
+            const px = [q, v]; visto[v] = 1;
+            let ant = q, act = v, fin = -1;
             for (;;) {
-                // Empieza por una punta libre (la más cercana a donde quedó el lápiz); si no hay, por el píxel más a la izquierda.
-                let inicio = -1, mejor = Infinity;
-                for (const j of c.px) {
-                    if (usado[j]) continue;
-                    const x = j % W, y = (j / W) | 0, punta = libres(j) <= 1;
-                    // La primera línea de cada letra arranca arriba a la izquierda (aunque no sea una punta); las demás,
-                    // desde la punta libre más cercana al lápiz.
-                    const nueva = !trazosComp, d = nueva ? x + y * 1.6 + (punta ? 0 : (c.y1 - c.y0) * 0.35)
-                        : Math.hypot(x - pluma[0], y - pluma[1]) + (punta ? 0 : 1e5);
-                    if (d < mejor) { mejor = d; inicio = j; }
-                }
-                if (inicio < 0) break;
-                const camino = [inicio]; usado[inicio] = 1;
-                let actual = inicio, dx = 0, dy = 0.5;         // de arriba hacia abajo, como se escribe
-                for (;;) {
-                    let sig = -1, puntaje = -Infinity;
-                    for (const d of V) {
-                        const v = actual + d;
-                        if (!sk[v] || usado[v]) continue;
-                        const vx = (v % W) - (actual % W), vy = ((v / W) | 0) - ((actual / W) | 0);
-                        const q = (vx * dx + vy * dy) / Math.hypot(vx, vy) + (Math.abs(vx) + Math.abs(vy) === 1 ? 0.15 : 0);
-                        if (q > puntaje) { puntaje = q; sig = v; }
+                const sig = vec.get(act).find(w => w !== ant && !(w === q && px.length < 3));
+                if (sig === undefined) break;
+                if (nodo[sig] >= 0) { px.push(sig); fin = nodo[sig]; break; }
+                if (visto[sig]) break;
+                visto[sig] = 1; px.push(sig); ant = act; act = sig;
+            }
+            if (fin < 0) { const id2 = nodos.length; nodos.push({px: [act]}); nodo[act] = id2; fin = id2; }
+            tramos.push({a: id, b: fin, px});
+        })));
+        // Lazos sin cruces ni puntas (la o, el cero): un nodo en su punto más alto.
+        for (const [j, v] of vec) {
+            if (v.length !== 2 || visto[j] || nodo[j] >= 0) continue;
+            const ciclo = [j]; visto[j] = 1;
+            let ant = -1, act = j;
+            for (;;) {
+                const sig = vec.get(act).find(w => w !== ant && !visto[w]);
+                if (sig === undefined) break;
+                visto[sig] = 1; ciclo.push(sig); ant = act; act = sig;
+            }
+            let k0 = 0; ciclo.forEach((q, k) => { if (q < ciclo[k0]) k0 = k; });
+            const px = ciclo.slice(k0).concat(ciclo.slice(0, k0));
+            const id = nodos.length; nodos.push({px: [px[0]]}); nodo[px[0]] = id;
+            tramos.push({a: id, b: id, px: px.concat([px[0]])});
+        }
+        nodos.forEach((N, id) => { if (N.px.length === 1 && vec.get(N.px[0]).length === 0) tramos.push({a: id, b: id, px: [N.px[0]]}); });
+        const vivos = () => tramos.filter(t => !t.muerto);
+        const gradoDe = () => { const g = new Int32Array(nodos.length); vivos().forEach(t => { g[t.a]++; g[t.b]++; }); return g; };
+        // Se podan las espinitas (tramos cortos de un cruce a una punta) y se unen los tramos que quedan partidos.
+        const corto = Math.max(2.5, grueso * 0.95);
+        for (let vuelta = 0; vuelta < 3; vuelta++) {
+            let g = gradoDe(), cambio = false;
+            vivos().forEach(t => {
+                if (t.a === t.b || t.px.length > corto) return;
+                if ((g[t.a] === 1 && g[t.b] >= 3) || (g[t.b] === 1 && g[t.a] >= 3)) { t.muerto = true; g[t.a]--; g[t.b]--; cambio = true; }
+            });
+            g = gradoDe();
+            nodos.forEach((N, id) => {
+                if (g[id] !== 2) return;
+                const [t1, t2] = vivos().filter(t => t.a === id || t.b === id);
+                if (!t1 || !t2 || t1 === t2 || t1.a === t1.b || t2.a === t2.b) return;
+                const p1 = t1.b === id ? t1.px : t1.px.slice().reverse(), p2 = t2.a === id ? t2.px : t2.px.slice().reverse();
+                const o1 = t1.b === id ? t1.a : t1.b, o2 = t2.a === id ? t2.b : t2.a;
+                t1.muerto = t2.muerto = true;
+                tramos.push({a: o1, b: o2, px: p1.concat(p2.slice(1))});
+                g[id] = 0; cambio = true;
+            });
+            if (!cambio) break;
+        }
+        const ts = vivos();
+        if (!ts.length) return nodos.length ? [[P(nodos[0].px[0])]] : [];
+        // Partes de la letra (componentes): las grandes de izquierda a derecha; los puntos y las tildes al final.
+        const parte = new Int32Array(nodos.length).fill(-1), partes = [];
+        ts.forEach(t => {
+            if (parte[t.a] >= 0 && parte[t.b] >= 0 && parte[t.a] !== parte[t.b]) {
+                const a = parte[t.a], b = parte[t.b];
+                for (let k = 0; k < parte.length; k++) if (parte[k] === b) parte[k] = a;
+                partes[b] = null;
+            }
+            const id = parte[t.a] >= 0 ? parte[t.a] : parte[t.b] >= 0 ? parte[t.b] : partes.push({}) - 1;
+            parte[t.a] = parte[t.b] = id;
+        });
+        const grupos = [];
+        partes.forEach((x, id) => {
+            if (!x) return;
+            const tt = ts.filter(t => parte[t.a] === id);
+            if (!tt.length) return;
+            let x0 = W, y0 = H, x1 = 0, y1 = 0;
+            tt.forEach(t => t.px.forEach(j => { const [x, y] = P(j); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }));
+            grupos.push({tt, x0, y0, x1, y1, largo: tt.reduce((n, t) => n + t.px.length, 0)});
+        });
+        // Puntos, tildes y virgulillas: las partes mucho más pequeñas que el cuerpo de la letra.
+        const mayor = Math.max(...grupos.map(c => c.largo));
+        grupos.forEach(c => { c.marca = grupos.length > 1 && c.largo < mayor * 0.45; });
+        grupos.sort((a, b) => (a.marca - b.marca) || (Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > 0.5 * Math.min(a.x1 - a.x0, b.x1 - b.x0) ? a.y0 - b.y0 : a.x0 - b.x0));
+        const dirDe = (px, alFinal) => {
+            const k = Math.min(px.length - 1, 5);
+            const [ax, ay] = P(alFinal ? px[px.length - 1 - k] : px[0]), [bx, by] = P(alFinal ? px[px.length - 1] : px[k]);
+            const d = Math.hypot(bx - ax, by - ay) || 1;
+            return [(bx - ax) / d, (by - ay) / d];
+        };
+        const areaDe = px => { let s = 0; for (let k = 1; k < px.length; k++) { const [x0, y0] = P(px[k - 1]), [x1, y1] = P(px[k]); s += x0 * y1 - x1 * y0; } return s; };
+        const plantilla = INICIO_LETRA[ch] || INICIO_LETRA[(ch || '').normalize('NFD')[0]];
+        const salida = [];
+        let pluma = null;
+        grupos.forEach((c, ig) => {
+            const anchoC = Math.max(1, c.x1 - c.x0), altoC = Math.max(1, c.y1 - c.y0);
+            const libres = id => c.tt.filter(t => !t.usado && (t.a === id || t.b === id));
+            // Primer trazo con plantilla: se parte el tramo en el punto más cercano al inicio de la letra.
+            let inicio = -1, dirIni = null;
+            if (ig === 0 && plantilla) {
+                const tx = c.x0 + plantilla[0] * anchoC, ty = c.y0 + plantilla[1] * altoC;
+                let mejor = null;
+                c.tt.forEach(t => t.px.forEach((j, k) => { const [x, y] = P(j), d = Math.hypot(x - tx, y - ty); if (!mejor || d < mejor.d) mejor = {t, k, d}; }));
+                if (mejor) {
+                    const {t, k} = mejor;
+                    if (k <= 2) inicio = t.a; else if (k >= t.px.length - 3) inicio = t.b;
+                    else {
+                        const id = nodos.length; nodos.push({px: [t.px[k]]});
+                        t.muerto = true; c.tt.splice(c.tt.indexOf(t), 1);
+                        const t1 = {a: t.a, b: id, px: t.px.slice(0, k + 1)}, t2 = {a: id, b: t.b, px: t.px.slice(k)};
+                        c.tt.push(t1, t2); inicio = id;
                     }
-                    if (sig < 0) break;
-                    const nx = (sig % W) - (actual % W), ny = ((sig / W) | 0) - ((actual / W) | 0);
-                    dx = dx * 0.6 + nx * 0.4; dy = dy * 0.6 + ny * 0.4;
-                    usado[sig] = 1; camino.push(sig); actual = sig;
+                    dirIni = [plantilla[2], plantilla[3]];
                 }
-                const ultimo = camino[camino.length - 1];
-                pluma = [ultimo % W, (ultimo / W) | 0];
-                trazosComp++;
-                if (camino.length >= 2 || !trazos.length) trazos.push(camino.map(j => [j % W, (j / W) | 0]));
+            }
+            for (let vuelta = 0; vuelta < 200; vuelta++) {
+                if (inicio < 0) {
+                    // El siguiente trazo: arriba a la izquierda primero, mejor desde una punta, y no lejos del lápiz.
+                    const g = new Map();
+                    c.tt.forEach(t => { if (!t.usado) { g.set(t.a, (g.get(t.a) || 0) + 1); g.set(t.b, (g.get(t.b) || 0) + 1); } });
+                    let mejor = Infinity;
+                    for (const [id, gr] of g) {
+                        const [x, y] = P(nodos[id].px[0]);
+                        const s = (x - c.x0) / altoC + 1.6 * (y - c.y0) / altoC + (gr === 1 ? 0 : gr % 2 ? 0.5 : 0.8)
+                            + (pluma ? 0.25 * Math.hypot(x - pluma[0], y - pluma[1]) / altoC : 0);
+                        if (s < mejor) { mejor = s; inicio = id; }
+                    }
+                    if (inicio < 0) break;
+                }
+                const trazo = [];
+                let act = inicio, dir = dirIni || [0.25, 0.97];
+                inicio = -1; dirIni = null;
+                for (let paso = 0; paso < 400; paso++) {
+                    // Entre los tramos libres de este nodo, el que sigue más derecho (los lazos, en el sentido de la escritura).
+                    let elegido = null, mejor = -Infinity;
+                    libres(act).forEach(t => {
+                        const opciones = t.a === t.b ? [t.px, t.px.slice().reverse()] : [t.a === act ? t.px : t.px.slice().reverse()];
+                        opciones.forEach(px => {
+                            const d = dirDe(px, false);
+                            let q = d[0] * dir[0] + d[1] * dir[1];
+                            if (t.a === t.b) q += areaDe(px) < 0 ? 0.3 : 0;      // lazos contra el reloj, como se escribe la o
+                            if (q > mejor) { mejor = q; elegido = {t, px}; }
+                        });
+                    });
+                    if (!elegido) break;
+                    const {t, px} = elegido;
+                    t.usado = true;
+                    (trazo.length ? px.slice(1) : px).forEach(j => trazo.push(P(j)));
+                    act = t.a === act ? t.b : t.a;
+                    dir = dirDe(px, true);
+                }
+                if (trazo.length) { salida.push(trazo); pluma = trazo[trazo.length - 1]; }
+                if (!c.tt.some(t => !t.usado)) break;
             }
         });
-        return trazos;
+        return salida;
     }
 
     // Suaviza y aligera un trazo de píxeles.
@@ -1016,8 +1136,11 @@
                 ctx.fillStyle = s.fondo || this.papel().fondo;
                 ctx.fillRect(0, 0, ANCHO, ALTO);
                 if (!s.fondo) this.patronLocal(ctx);
-                s.elementos.forEach((el, j) => this.dibujarElemento(ctx, s, el, this.progresoElemento(paso, j, tt), {
-                    camara: null}));
+                const tapa = this.mismoSitio(s), prog = j => this.progresoElemento(paso, j, tt);
+                s.elementos.forEach((el, j) => {
+                    if (tapa[j] && tapa[j].some(k => prog(k) > 0)) return;
+                    this.dibujarElemento(ctx, s, el, prog(j), {camara: null});
+                });
                 ctx.restore();
             };
             const vuelo = p.anim - p.ini;
@@ -1077,16 +1200,39 @@
                     ctx.shadowColor = 'rgba(15,23,42,0.18)'; ctx.shadowBlur = 30; ctx.fill();
                     ctx.shadowBlur = 0;
                 }
+                const avance = j => {
+                    const el = s.elementos[j];
+                    if (i < indiceActual) return 1;
+                    if (i > indiceActual) return this.efecto(el) === 'ninguno' ? 1 : 0;     // lienzo: se ve lo fijo
+                    return this.progresoElemento(paso, j, t);
+                };
+                const tapa = this.mismoSitio(s);
                 s.elementos.forEach((el, j) => {
-                    let p;
-                    if (i < indiceActual) p = 1;
-                    else if (i > indiceActual) p = this.efecto(el) === 'ninguno' ? 1 : 0;     // lienzo: se ve lo fijo
-                    else p = this.progresoElemento(paso, j, t);
+                    if (tapa[j] && tapa[j].some(k => avance(k) > 0)) return;
+                    const p = avance(j);
                     if (p > 0) this.dibujarElemento(ctx, s, el, p, {mano: i === indiceActual});
                 });
                 ctx.restore();
             });
             ctx.restore();
+        }
+
+        // Un personaje que vuelve a hablar desde el mismo sitio (o cambia de expresión) reemplaza al anterior:
+        // {j: [k, ...]} = los personajes posteriores en el mismo cuadro que el personaje j.
+        mismoSitio(s) {
+            const tapa = {}, pers = [];
+            s.elementos.forEach((el, j) => { if (el.tipo === 'personaje') pers.push(j); });
+            if (pers.length < 2) return tapa;
+            const caja = el => [el.x, el.y, el.w, el.h].map(Math.round).join(',');
+            const grupo = el => (PERSONAJES[el.personaje] || {}).g || el.personaje;
+            pers.forEach((j, n) => {
+                const a = s.elementos[j];
+                pers.slice(n + 1).forEach(k => {
+                    const b = s.elementos[k];
+                    if (grupo(a) === grupo(b) && caja(a) === caja(b)) (tapa[j] = tapa[j] || []).push(k);
+                });
+            });
+            return tapa;
         }
 
         // Dibuja un elemento con su avance p (0..1) según su efecto de entrada.
@@ -1274,29 +1420,44 @@
                 document.fonts.load(fuente).then(() => { this.guiones = {}; if (this.op.alCargar) this.op.alCargar(); }).catch(() => {});
                 return null;
             }
-            const margen = tam * 0.45, cv = document.createElement('canvas');
-            const x = cv.getContext('2d', {willReadFrequently: true});
-            x.font = fuente;
+            // Cada letra se dibuja sola, se adelgaza hasta su esqueleto y se recorre como la escribiría una mano:
+            // así la mano va letra por letra aunque la fuente las una, y los puntos y tildes van con su letra.
+            const margen = tam * 0.45, med = document.createElement('canvas').getContext('2d');
+            med.font = fuente;
             const x0 = Math.min(...pos.map(q => q[0])) - margen, y0 = Math.min(...pos.map(q => q[1])) - margen;
-            const W0 = Math.max(...lineas.map((l, k) => pos[k][0] + x.measureText(l).width)) + margen - x0, H0 = lineas.length * alto + 2 * margen;
-            let r = Math.min(1.4, 60 / tam);
-            if (W0 * H0 * r * r > 1.6e6) r = Math.sqrt(1.6e6 / (W0 * H0));
-            const W = Math.ceil(W0 * r) + 4, H = Math.ceil(H0 * r) + 4;
-            cv.width = W; cv.height = H;
-            x.setTransform(r, 0, 0, r, 2 - x0 * r, 2 - y0 * r);
-            x.font = fuente; x.textBaseline = 'top'; x.fillStyle = '#000';
-            lineas.forEach((l, k) => x.fillText(l, pos[k][0], pos[k][1]));
-            let a;
-            try { a = x.getImageData(0, 0, W, H).data; } catch (e) { return (this.guiones[clave] = null); }
-            const b = new Uint8Array(W * H);
-            let tinta = 0;
-            for (let i = 0; i < W * H; i++) if (a[4 * i + 3] > 110) { b[i] = 1; tinta++; }
-            for (let xx = 0; xx < W; xx++) { b[xx] = 0; b[(H - 1) * W + xx] = 0; }
-            for (let yy = 0; yy < H; yy++) { b[yy * W] = 0; b[yy * W + W - 1] = 0; }
-            adelgazar(b, W, H);
-            let largoEsq = 0;
-            for (let i = 0; i < W * H; i++) largoEsq += b[i];
-            const trazos = recorrerEsqueleto(b, W, H, alto * r, pos.map(q => (q[1] - y0) * r + 2)).map(t => suavizarTrazo(t).map(([px, py]) => [(px - 2) / r + x0, (py - 2) / r + y0]));
+            const W0 = Math.max(...lineas.map((l, k) => pos[k][0] + med.measureText(l).width)) + margen - x0, H0 = lineas.length * alto + 2 * margen;
+            const r = Math.min(1.4, 60 / tam), celda = tam * 0.7, cv = document.createElement('canvas');
+            const x = cv.getContext('2d', {willReadFrequently: true});
+            const trazos = [];
+            let tinta = 0, largoEsq = 0;
+            for (let k = 0; k < lineas.length; k++) {
+                const letras = Array.from(lineas[k]);
+                let prefijo = '';
+                for (const ch of letras) {
+                    const cx = pos[k][0] + med.measureText(prefijo).width;
+                    prefijo += ch;
+                    if (!ch.trim()) continue;
+                    const X0 = cx - celda, Y0 = pos[k][1] - celda;
+                    const W = Math.ceil((med.measureText(ch).width + 2 * celda) * r) + 4, H = Math.ceil((alto + 2 * celda) * r) + 4;
+                    cv.width = W; cv.height = H;
+                    x.setTransform(r, 0, 0, r, 2 - X0 * r, 2 - Y0 * r);
+                    x.font = fuente; x.textBaseline = 'top'; x.fillStyle = '#000';
+                    x.fillText(ch, cx, pos[k][1]);
+                    let a;
+                    try { a = x.getImageData(0, 0, W, H).data; } catch (e) { return (this.guiones[clave] = null); }
+                    let mx = W, my = H, Mx = -1, My = -1;
+                    for (let yy = 0; yy < H; yy++) for (let xx = 0; xx < W; xx++) if (a[4 * (yy * W + xx) + 3] > 110) { if (xx < mx) mx = xx; if (xx > Mx) Mx = xx; if (yy < my) my = yy; if (yy > My) My = yy; }
+                    if (Mx < 0) continue;
+                    const ox = mx - 1, oy = my - 1, Wc = Mx - mx + 3, Hc = My - my + 3, b = new Uint8Array(Wc * Hc);
+                    let tl = 0, el2 = 0;
+                    for (let yy = my; yy <= My; yy++) for (let xx = mx; xx <= Mx; xx++) if (a[4 * (yy * W + xx) + 3] > 110) { b[(yy - oy) * Wc + xx - ox] = 1; tl++; }
+                    adelgazar(b, Wc, Hc);
+                    for (let i = 0; i < b.length; i++) el2 += b[i];
+                    tinta += tl; largoEsq += el2;
+                    trazosLetra(b, Wc, Hc, el2 ? tl / el2 : 3, ch).forEach(t => trazos.push(
+                        suavizarTrazo(t).map(([px, py]) => [(px + ox - 2) / r + X0, (py + oy - 2) / r + Y0])));
+                }
+            }
             if (!trazos.length) return (this.guiones[clave] = null);
             const grueso = largoEsq ? tinta / largoEsq / r : tam * 0.1;
             // Pasos: trazos con la punta en el papel y saltos por el aire (más rápidos) entre ellos.
@@ -1370,8 +1531,18 @@
                 if (recorrer === 0) break;
             }
             x.stroke();
+            // La tinta se pinta aparte y se recorta con la máscara de una sola vez: si cada renglón se pintara con
+            // «source-in», cada fillText borraría lo ya escrito en los renglones anteriores.
+            if (!this.lienzoTinta) this.lienzoTinta = document.createElement('canvas');
+            const cvT = this.lienzoTinta;
+            if (cvT.width < cv.width || cvT.height < cv.height) { cvT.width = Math.max(cvT.width, cv.width); cvT.height = Math.max(cvT.height, cv.height); }
+            const xt = cvT.getContext('2d');
+            xt.setTransform(1, 0, 0, 1, 0, 0); xt.clearRect(0, 0, W, H);
+            xt.setTransform(sc, 0, 0, sc, -x0 * sc, -y0 * sc);
+            pintarTinta(xt);
+            x.setTransform(1, 0, 0, 1, 0, 0);
             x.globalCompositeOperation = 'source-in';
-            pintarTinta(x);
+            x.drawImage(cvT, 0, 0, W, H, 0, 0, W, H);
             x.globalCompositeOperation = 'source-over';
             ctx.drawImage(cv, 0, 0, W, H, x0, y0, W / sc, H / sc);
             if (p > 0.96) { ctx.save(); ctx.globalAlpha *= (p - 0.96) / 0.04; pintarTinta(ctx); ctx.restore(); }
@@ -1545,7 +1716,13 @@
                 const w = bw * lado, h = w * (boca.height || boca.naturalHeight) / (boca.width || boca.naturalWidth);
                 ctx.drawImage(boca, ox + bx * lado - w / 2, oy + by * lado - h / 2, w, h);
             }
-            if (el.globo && dice.dicho != null && (el.habla || '').trim()) this.pintarGlobo(ctx, s, el, dice.dicho, ox, oy, lado);
+            if (el.globo && dice.dicho != null && (el.habla || '').trim()) {
+                // El dibujo puede ir volteado, pero el globo y su texto se leen al derecho.
+                ctx.save();
+                if (el.espejo_h) { ctx.translate(el.w, 0); ctx.scale(-1, 1); }
+                this.pintarGlobo(ctx, s, el, dice.dicho, ox, oy, lado);
+                ctx.restore();
+            }
             return null;
         }
 
@@ -1554,7 +1731,8 @@
             const texto = el.habla.trim(), tam = Math.max(22, Math.min(40, lado * 0.075));
             ctx.save();
             ctx.font = `600 ${tam}px ${familia(el.fuente, this.c.tema.fuente)}`;
-            const ancho = Math.max(260, Math.min(620, lado * 1.25)), lineas = partirLineas(ctx, texto, ancho - tam * 1.4);
+            const ancho = el.globo_w ? lim(el.globo_w, 200, 900) : Math.max(260, Math.min(620, lado * 1.25));
+            const lineas = partirLineas(ctx, texto, ancho - tam * 1.4);
             const alto = lineas.length * tam * 1.25 + tam * 1.1;
             const izquierda = el.x + el.w * 0.6 + ancho > ANCHO && el.x - ancho * 0.4 > 0;
             const gx = izquierda ? ox + lado * 0.4 - ancho : ox + lado * 0.6, gy = oy + lado * 0.1 - alto;

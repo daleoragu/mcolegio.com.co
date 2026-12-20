@@ -1,27 +1,27 @@
-Paquete 0197 - Capacitaciones con diseño de curso (barra lateral de unidades)
+MEJORAS MCOLEGIO — PAQUETE 0200
+================================
 
 Qué trae
-- Menú «Explorar cursos»: a la izquierda Concursos / Colegio y a la derecha los módulos
-  (matemáticas, coordinador, rector) con su porcentaje de dominio.
-- Barra izquierda con el curso y sus unidades (UNIDAD 1, UNIDAD 2...). La unidad abierta queda resaltada.
-  En un reto, la barra muestra la lección: guía, video, presentación, texto oficial y el reto con su nivel,
-  con flechas para pasar a la lección anterior o siguiente.
-- Página del curso: un cuadro por tema con el color de su nivel (Dominado, Competente, Familiar,
-  Intentado, Sin empezar) y la estrella de la prueba de la unidad. «¡A continuación para usted!» marca
-  la unidad que sigue. El simulacro queda como «Desafío del curso».
-- Página de la unidad: «A continuación para usted» con el botón Continuar y cada lección con dos columnas,
-  «Aprende» (guía, video, presentación, texto) y «Practica» (reto con lo que falta para subir de nivel).
-- Antes de cada práctica sale una portada: «¿Todo listo para practicar?», el número de preguntas y el botón
-  «Vamos». El reloj del simulacro empieza al oprimir «Vamos».
-- En el celular, la barra de unidades se abre y se cierra con un botón arriba. En el computador se puede
-  ocultar con la flecha «<».
+--------
+1. Seis guiones nuevos de video del concurso docente (tanda 6), con su
+   pregunta en pausa y su explicación:
+   - Básicas: Secuencias
+   - Disciplinar: Álgebra
+   - Pedagógica: Motivación y Comunicación con las familias
+   - Gestión: Permanencia escolar
+   - Convivencia: Prevención
+   - Normativa: Jornada y asignación académica
+   Con esto quedan 44 videos en total.
+
+2. Exportador de videos (concurso/herramientas/exportar_video.js):
+   los subtítulos muy cortos («Hola.») ahora se unen con la frase
+   siguiente para que no pasen en un instante.
 
 Cómo instalar
-1. Copie el contenido de la carpeta mejoras-mcolegio encima de su repositorio (reemplaza 3 archivos).
-2. Haga commit y push. No hay migraciones nuevas ni cambios en config.
-3. Después de desplegar, recargue la página con Ctrl+F5 para que el navegador tome el CSS y el JS nuevos.
+-------------
+- Copie las carpetas de este zip sobre el proyecto, reemplazando los
+  archivos con el mismo nombre.
+- NO hay migraciones nuevas: no necesita correr migrate.
+- No cambia config/settings.py.
 
-Archivos
-- concurso/templates/concurso/inicio.html
-- concurso/static/concurso/concurso.js
-- concurso/static/concurso/concurso.css
+Los videos con voz (MP4 para YouTube) van aparte, en sus propios zips.

@@ -172,6 +172,7 @@ a.cd-ruta{text-decoration:none;color:inherit}
 .cd-video-marco{position:relative;aspect-ratio:16/9;background:#0f172a;border-radius:12px;overflow:hidden}
 .cd-video-marco>#cd-video,.cd-video-marco iframe,.cd-video-marco video{position:absolute;inset:0;width:100%;height:100%;border:0}
 .cd-video-mp4{width:100%;border-radius:12px;background:#0f172a}
+.cd-video-caja{scroll-margin-top:84px}
 .cd-video-capa{position:absolute;inset:0;background:rgba(15,23,42,.78);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}
 .cd-video-capa.abajo{position:static;background:none;padding:0;margin-top:10px}
 .cd-vq{background:#fff;border-radius:12px;padding:14px;max-width:640px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -503,3 +504,25 @@ span.cd-estrella{cursor:default}
   .cd-plegar{display:none}
   .cd.lado-plegado .cd-k{grid-template-columns:minmax(0,1fr)}
 }
+
+/* --- Video de pizarra (video_pizarra.js): lienzo del motor con barra de control, subtítulos y botón grande --- */
+.cd-video-marco>.cd-pz{background:#fff;outline:none}
+.cd-pz-lienzo{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+.cd-pz-carga{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#475569;font-weight:600;background:#fff}
+.cd-pz-grande{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;border:0;background:rgba(37,99,235,.85);color:#fff;font-size:1.6rem;box-shadow:0 10px 30px rgba(15,23,42,.35);cursor:pointer;display:flex;align-items:center;justify-content:center;padding-left:6px}
+.cd-pz-grande:hover{background:#1d4ed8}
+.cd-pz-grande[hidden]{display:none}
+.cd-pz-sub{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);width:max-content;max-width:min(88%,720px);background:rgba(15,23,42,.78);color:#fff;border-radius:6px;padding:3px 10px;font-size:clamp(.72rem,1.45vw,.95rem);line-height:1.3;text-align:center;pointer-events:none}
+.cd-pz-sub[hidden]{display:none}
+.cd-pz-barra{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:6px;padding:8px 10px;background:linear-gradient(transparent,rgba(15,23,42,.75));color:#fff;transition:opacity .25s}
+.cd-pz.andando:not(:hover):not(:focus-within) .cd-pz-barra{opacity:0}
+.cd-pz.andando:not(:hover):not(:focus-within) .cd-pz-sub{bottom:14px}
+.cd-pz-barra button{background:none;border:0;color:#fff;width:34px;height:34px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.cd-pz-barra button:hover,.cd-pz-barra button:focus-visible{background:rgba(255,255,255,.18)}
+.cd-pz-barra button.apagado{opacity:.5}
+.cd-pz-barra button[hidden]{display:none}
+.cd-pz-barra input[type=range]{flex:1;min-width:60px;accent-color:#60a5fa}
+.cd-pz-t{font-size:.78rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cd-video-marco:fullscreen{border-radius:0;aspect-ratio:auto;display:flex;align-items:center;justify-content:center}
+.cd-video-marco:fullscreen>.cd-pz{position:relative;width:min(100vw,177.78vh);height:min(56.25vw,100vh);inset:auto}
+@media (max-width:600px){.cd-pz-t{display:none}.cd-pz-barra{gap:2px;padding:6px}.cd-pz-sub{bottom:50px}}

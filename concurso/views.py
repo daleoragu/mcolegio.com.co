@@ -144,10 +144,16 @@ def _inicio(request, ruta_ini='', unidad_ini=''):
     # Mapa «componente|tema» -> guía (enlace y si tiene video), para Guía · Video · Reto de cada tema.
     guias = {}
     # Un tema puede tener varias guías (la explicación y las fichas de repaso): va la que tenga video, si no la primera.
+    # Los temas con guion de pizarra (concurso/guiones) tienen video aunque la guía no traiga enlace.
+    from . import videos as VID
+    con_pizarra = VID.temas_con_video()
     for g in Guia.objects.filter(activa=True).exclude(tema='').order_by('orden', 'pk'):
         k = f'{g.seccion}|{g.tema}'
-        if k not in guias or (g.video and not guias[k]['v']):
-            guias[k] = {'u': reverse('concurso:guia', args=[g.pk]), 'v': bool(g.video), 'id': g.pk}
+        if k not in guias or (g.video and not guias[k]['link']):
+            guias[k] = {'u': reverse('concurso:guia', args=[g.pk]), 'v': bool(g.video) or k in con_pizarra,
+                        'link': bool(g.video), 'id': g.pk}
+    for x in guias.values():
+        del x['link']
     # Lecciones de normas de cada unidad: presentación y texto oficial.
     from . import normas as N
     normas_unidad = {c: [{'t': N.NORMAS[sl][0], 'n': N.NORMAS[sl][1],
@@ -359,6 +365,24 @@ def _normas_guia(g):
     return [N.info(s) for s in N.menciones(f'{g.titulo}\n{g.resumen}\n{g.contenido}')]
 
 
+def _guia_del_video(seccion, tema):
+    """La guía que lleva el video del tema: la primera que tenga un enlace de video o, si ninguna, la primera."""
+    gs = list(Guia.objects.filter(activa=True, seccion=seccion, tema=tema).order_by('orden', 'pk').only('pk', 'video'))
+    return next((x for x in gs if x.video), gs[0] if gs else None)
+
+
+def _video_pizarra(g):
+    """El video de pizarra del tema (concurso/guiones), si lo tiene y si esta es la guía que lleva el video."""
+    from . import videos as VID
+    if not g.tema or g.video:
+        return None
+    principal = _guia_del_video(g.seccion, g.tema)
+    if not principal or principal.pk != g.pk:
+        return None
+    cfg = VID.config(g.seccion, g.tema)
+    return {'id': g.pk, **cfg} if cfg else None
+
+
 @login_required
 def guia(request, pk):
     if not puede_entrar(request.user):
@@ -380,7 +404,7 @@ def guia(request, pk):
         'unidad_nombre': COMPONENTES.get(g.seccion, ''), 'normas_guia': _normas_guia(g), 'es_admin': request.user.is_superuser, 'pestana': 'guias',
         'video_cfg': {'id': g.pk, 'yt': g.video_youtube(), 'drive': g.video_drive(),
                       'src': '' if (g.video_youtube() or g.video_drive()) else g.video,
-                      'preguntas': g.preguntas_video()} if g.video else None,
+                      'preguntas': g.preguntas_video()} if g.video else _video_pizarra(g),
     })
 
 
