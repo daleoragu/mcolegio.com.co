@@ -312,4 +312,67 @@ VIDEOS = [
                                  'con seguimiento; y en el acoso, primero proteja. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'convivencia', 'tema': 'Prevención', 'titulo': 'Promoción y prevención', 'guia': 'orientadora',
+        'escenas': [
+            ('portada', {'sub': 'Actuar antes de que pase: clima escolar y riesgos (Ley 1620)',
+                         'narra': 'Hola. La convivencia no se trabaja solo cuando hay una pelea. Veamos los componentes de la '
+                                  'ruta que actúan antes de que ocurra un caso.'}),
+            ('ideas', {'t': 'Los cuatro componentes de la ruta', 'ancho': True,
+                       'p': ['Promoción: competencias ciudadanas y buen clima escolar.',
+                             'Prevención: intervenir a tiempo sobre los riesgos.',
+                             'Atención: actuar ante los casos.',
+                             'Seguimiento: reportar y revisar cada caso.'],
+                       'narra': 'El artículo 30 de la Ley 1620 de 2013 organiza la ruta en cuatro componentes: promoción, '
+                                'prevención, atención y seguimiento. Hoy nos centramos en los dos primeros.'}),
+            ('ideas', {'t': 'Promoción y prevención', 'icono': 'banco-c-tec-bombillo',
+                       'p': ['Promoción: para todos; fortalece la convivencia.',
+                             'Prevención: sobre riesgos identificados.',
+                             'Las dos son parte de la ruta, no solo la sanción.'],
+                       'narra': 'La promoción es para todos: desarrolla competencias y mejora el clima escolar. La prevención '
+                                'actúa sobre riesgos ya identificados, antes de que se vuelvan patrones. Las dos son parte de '
+                                'la ruta, tanto como la atención.'}),
+            ('situacion', {'lugar': 'orientación',
+                           'ctx': 'El comité escolar de convivencia revisa los reportes del semestre.',
+                           'd': [('coordinador-piensa', 'Casi todos los conflictos de séptimo pasan en el descanso.'),
+                                 ('orientadora-explica', 'Ahí está el riesgo: planeemos acciones con ese curso antes de que crezca.')],
+                           'narra': 'Veamos cómo los reportes ayudan a prevenir.'}),
+            ('pregunta', {'q': 'El comité detecta que los conflictos de un curso se concentran en el descanso y diseña acciones '
+                               'con ese curso para que no se repitan. ¿A qué componente de la ruta corresponde?',
+                          'o': ['Atención.', 'Prevención.', 'Seguimiento.', 'Sanción.'],
+                          'r': 1,
+                          'e': 'La prevención interviene a tiempo sobre riesgos identificados para evitar que se vuelvan '
+                               'patrones. La atención actúa cuando ya ocurrió un caso.'}),
+            ('ejemplo', {'t': 'Acciones de prevención',
+                         'p': ['1. Identificar los riesgos según el clima escolar y el contexto.',
+                               '2. Fortalecer acciones que mitiguen esas situaciones.',
+                               '3. Diseñar protocolos para las situaciones más comunes.'],
+                         'res': 'Decreto 1965 de 2013, art. 37',
+                         'narra': 'El artículo 37 del Decreto 1965 de 2013 señala tres acciones de prevención: identificar los '
+                                  'riesgos a partir del clima escolar y del contexto, fortalecer las acciones que los mitiguen '
+                                  'y diseñar protocolos para atender las situaciones más comunes.'}),
+            ('pregunta', {'q': '¿Cuál de estas es una acción de promoción de la convivencia?',
+                          'o': ['Llamar a las familias de dos estudiantes que se golpearon.',
+                                'Remitir un caso a la Policía de Infancia y Adolescencia.',
+                                'Desarrollar con todos los cursos un proyecto de competencias ciudadanas.',
+                                'Reportar un caso en el sistema de información.'],
+                          'r': 2,
+                          'e': 'La promoción fortalece la convivencia de todos sin esperar a que haya un caso. Las demás '
+                               'opciones responden a casos ya ocurridos o los reportan.'}),
+            ('pregunta', {'q': 'En un colegio solo se habla de convivencia cuando hay una pelea, y siempre para sancionar. ¿Qué '
+                               'le recomendaría al comité escolar de convivencia?',
+                          'o': ['Incluir acciones de promoción y prevención, como identificar riesgos y mejorar el clima.',
+                                'Aumentar las sanciones para que sirvan de ejemplo.',
+                                'Dejar la convivencia en manos de cada docente.',
+                                'Esperar a que haya más casos para justificar un proyecto.'],
+                          'r': 0, 'situacional': True,
+                          'e': 'La ruta no es solo atender y sancionar: la promoción y la prevención actúan antes de que '
+                               'pase. Sanciones más fuertes no cambian las causas.'}),
+            ('cierre', {'p': ['Promoción: para todos, clima y competencias.',
+                              'Prevención: sobre riesgos identificados.',
+                              'Los reportes muestran dónde actuar.'],
+                        'narra': 'Para recordar: la promoción es para todos; la prevención actúa sobre riesgos identificados; '
+                                 'y los reportes muestran dónde y cuándo actuar. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

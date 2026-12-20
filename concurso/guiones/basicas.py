@@ -279,4 +279,68 @@ VIDEOS = [
                                  'uno no»; y con pistas, haga una tabla. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'basicas', 'tema': 'Secuencias', 'titulo': 'Secuencias y patrones', 'guia': 'docente-matematicas',
+        'escenas': [
+            ('portada', {'sub': 'Aritméticas, geométricas y patrones con figuras',
+                         'narra': 'Hola. En las preguntas de secuencias hay que descubrir la regla y comprobarla. Veamos un '
+                                  'método en tres pasos.'}),
+            ('ideas', {'t': 'Tres pasos para descubrir la regla', 'icono': 'banco-c-tec-bombillo',
+                       'p': ['Mire las diferencias: si son iguales, es aritmética.',
+                             'Si no, mire los cocientes: si son iguales, es geométrica.',
+                             'Si no, mire diferencias de diferencias o patrones que alternan.'],
+                       'narra': 'Primero, reste términos seguidos: si la diferencia es siempre la misma, la secuencia es '
+                                'aritmética. Si no, divida: si el cociente es siempre el mismo, es geométrica. Y si tampoco, '
+                                'mire las diferencias de las diferencias o si alternan dos patrones.'}),
+            ('ejemplo', {'t': 'Progresión aritmética',
+                         'p': ['3, 7, 11, 15, …  la diferencia es 4.',
+                               'Término n = primero + (n − 1) × diferencia',
+                               'Término 20 = 3 + 19 × 4 = 79'],
+                         'res': 'El término 20 es 79',
+                         'narra': 'En 3, 7, 11, 15, la diferencia es 4. El término n es el primero más n menos 1 veces la '
+                                  'diferencia. Para el término 20: 3 más 19 por 4, que da 79. Ojo: se multiplica por 19, no '
+                                  'por 20.'}),
+            ('pregunta', {'q': '¿Cuál es el término 15 de la secuencia 5, 8, 11, 14, …?',
+                          'o': ['50', '47', '45', '44'],
+                          'r': 1,
+                          'e': 'La diferencia es 3. Término 15 = 5 + 14 × 3 = 47. Si usó 15 × 3, obtuvo 50: es el error de '
+                               'usar n en lugar de n − 1.'}),
+            ('situacion', {'lugar': 'salón de clase',
+                           'ctx': 'En el tablero: 2, 6, 18, 54, …',
+                           'd': [('estudiante-mujer-piensa', 'Suma 4, luego 12, luego 36. ¿Cuál es la regla?'),
+                                 ('docente-matematicas-explica', 'Mira los cocientes: cada término se multiplica por 3.')],
+                           'narra': 'Veamos qué pasa cuando las diferencias no son iguales.'}),
+            ('ideas', {'t': 'Progresión geométrica', 'icono': 'banco-c-mat-calculadora',
+                       'p': ['Se multiplica siempre por la misma razón.',
+                             '2, 6, 18, 54, … tiene razón 3.',
+                             'Término n = primero × razón elevada a (n − 1).'],
+                       'narra': 'En una progresión geométrica se multiplica siempre por el mismo número, la razón. En 2, 6, '
+                                '18, 54, la razón es 3. El término n es el primero por la razón elevada a n menos 1.'}),
+            ('pregunta', {'q': 'En la secuencia 2, 6, 18, 54, …, ¿cuál es el sexto término?',
+                          'o': ['486', '162', '1458', '216'],
+                          'r': 0,
+                          'e': 'Es geométrica de razón 3: el quinto término es 162 y el sexto es 162 × 3 = 486. 1458 sería '
+                               'el séptimo.'}),
+            ('ejemplo', {'t': 'Patrones con figuras',
+                         'p': ['Fila de triángulos con palillos: 3, 5, 7, …',
+                               'Cada triángulo nuevo agrega 2 palillos.',
+                               'Figura n: 3 + (n − 1) × 2 = 2n + 1'],
+                         'res': 'Figura 10: 21 palillos',
+                         'narra': 'Con palillos armamos una fila de triángulos: 3, 5, 7 palillos. Cada triángulo nuevo agrega '
+                                  '2, porque comparte un lado. La regla es 2n más 1, y la figura 10 usa 21 palillos. Dibujar '
+                                  'la figura siguiente ayuda a comprobarla.'}),
+            ('pregunta', {'q': 'Con palillos se arma una fila de cuadrados: 1 cuadrado usa 4 palillos, 2 cuadrados usan 7 y 3 '
+                               'cuadrados usan 10. ¿Cuántos palillos se usan para 25 cuadrados?',
+                          'o': ['100', '75', '79', '76'],
+                          'r': 3,
+                          'e': 'Cada cuadrado nuevo agrega 3 palillos: 3n + 1. Con 25 cuadrados, 3 × 25 + 1 = 76. 100 sale '
+                               'de contar 4 palillos por cuadrado sin ver los que se comparten.'}),
+            ('cierre', {'p': ['Primero diferencias; luego cocientes.',
+                              'Aritmética: primero + (n − 1) × diferencia.',
+                              'Compruebe la regla con un tercer término.'],
+                        'narra': 'Para recordar: primero mire las diferencias y luego los cocientes; en la aritmética, '
+                                 'multiplique por n menos 1; y compruebe siempre la regla con un tercer término. Ahora, haga '
+                                 'el reto del tema.'}),
+        ],
+    },
 ]

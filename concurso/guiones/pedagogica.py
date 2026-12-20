@@ -316,4 +316,146 @@ VIDEOS = [
                                  'andamiaje; y que el estudiante haga, explique y reflexione. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'pedagogica', 'tema': 'Motivación', 'titulo': 'Motivar para aprender', 'guia': 'docente-rural',
+        'escenas': [
+            ('portada', {'sub': 'Intrínseca y extrínseca, sentido, reto y autonomía',
+                         'narra': 'Hola. Un estudiante motivado aprende más y se rinde menos. Veamos qué dice la pedagogía '
+                                  'sobre cómo motivar, y qué respuestas suelen ser trampa en la prueba.'}),
+            ('ideas', {'t': 'Dos tipos de motivación', 'icono': 'banco-c-tec-bombillo',
+                       'p': ['Intrínseca: la tarea interesa o reta. Es la más duradera.',
+                             'Extrínseca: un premio o un castigo. Sirve a ratos.',
+                             'En exceso, los premios pueden apagar la intrínseca.'],
+                       'narra': 'La motivación intrínseca nace de la tarea misma, porque interesa o reta, y es la más '
+                                'duradera. La extrínseca depende de premios o castigos: sirve en momentos puntuales, pero '
+                                'en exceso puede apagar la intrínseca.'}),
+            ('situacion', {'lugar': 'salón de clase',
+                           'ctx': 'La docente entrega una guía con 20 ejercicios de porcentajes.',
+                           'd': [('estudiante-hombre-preocupa', '¿Y esto para qué me sirve, profe?'),
+                                 ('docente-rural-explica', 'Buena pregunta. Calculemos cuánto ahorraría el colegio con bombillos LED.')],
+                           'narra': 'Veamos cómo la misma matemática puede tener sentido.'}),
+            ('ideas', {'t': 'Qué favorece la motivación', 'ancho': True,
+                       'p': ['Sentido: saber para qué sirve lo que se aprende.',
+                             'Reto adecuado: ni tan fácil que aburra ni tan difícil que frustre.',
+                             'Autonomía: opciones sobre cómo trabajar o presentar.',
+                             'Sentirse capaz: reconocer el esfuerzo, la estrategia y el progreso.',
+                             'Expectativas altas para todos los estudiantes.'],
+                       'narra': 'Cinco claves: que la tarea tenga sentido; que el reto sea adecuado; que haya autonomía para '
+                                'elegir cómo trabajar; que el estudiante se sienta capaz, porque se reconoce su esfuerzo; y '
+                                'expectativas altas para todos.'}),
+            ('pregunta', {'q': 'Un docente quiere que sus estudiantes se interesen por la estadística. ¿Qué estrategia favorece '
+                               'más la motivación intrínseca?',
+                          'o': ['Dar puntos extra a quien termine primero.',
+                                'Hacer una encuesta real en el colegio y analizar sus resultados.',
+                                'Advertir que el tema saldrá en el examen final.',
+                                'Premiar con dulces las respuestas correctas.'],
+                          'r': 1,
+                          'e': 'Un problema real da sentido y reto a la tarea. Las otras opciones dependen de premios o '
+                               'amenazas: motivan desde afuera, no por la tarea misma.'}),
+            ('ejemplo', {'t': 'Elogiar el esfuerzo, no la etiqueta',
+                         'p': ['«Eres muy inteligente» → evita retos para no fallar.',
+                               '«Probaste otra estrategia y funcionó» → sigue intentando.',
+                               'La habilidad se desarrolla con práctica.'],
+                         'res': 'Mentalidad de crecimiento',
+                         'narra': 'Decir «eres muy inteligente» puede hacer que el estudiante evite retos para no fallar. '
+                                  'Reconocer la estrategia y el esfuerzo le muestra que la habilidad se desarrolla con '
+                                  'práctica. Es la mentalidad de crecimiento.'}),
+            ('pregunta', {'q': 'Una estudiante dice «yo soy mala para matemáticas» y ni siquiera intenta los problemas. ¿Qué '
+                               'haría usted?',
+                          'o': ['Decirle que no todos nacen para las matemáticas.',
+                                'Bajarle la exigencia para que no se frustre.',
+                                'Ponerla a trabajar sola hasta que mejore.',
+                                'Darle retos alcanzables y reconocer su estrategia y su progreso.'],
+                          'r': 3, 'situacional': True,
+                          'e': 'Los retos alcanzables y el reconocimiento de la estrategia le muestran que puede mejorar con '
+                               'práctica. Bajar la exigencia o confirmar la etiqueta refuerza la creencia.'}),
+            ('pregunta', {'q': '¿Qué riesgo tiene usar la nota como la única forma de motivar?',
+                          'o': ['Que los estudiantes trabajen solo por la nota y dejen de esforzarse cuando no cuenta.',
+                                'Que las notas suban demasiado.',
+                                'Ninguno: la nota es la mejor motivación.',
+                                'Que las familias no entiendan el boletín.'],
+                          'r': 0,
+                          'e': 'Si todo depende de la nota, la motivación es extrínseca: cuando la actividad no se califica, '
+                               'el interés desaparece.'}),
+            ('cierre', {'p': ['La motivación intrínseca es la más duradera.',
+                              'Sentido, reto adecuado y autonomía.',
+                              'Elogie el esfuerzo y la estrategia.'],
+                        'narra': 'Para recordar: la motivación intrínseca es la más duradera; dele a la tarea sentido, un reto '
+                                 'adecuado y autonomía; y elogie el esfuerzo y la estrategia. Ahora, haga el reto del tema.'}),
+        ],
+    },
+    {
+        'seccion': 'pedagogica', 'tema': 'Familias', 'titulo': 'Trabajar con las familias', 'guia': 'docente-matematicas',
+        'escenas': [
+            ('portada', {'sub': 'Corresponsabilidad, comunicación y acuerdos',
+                         'narra': 'Hola. La familia es corresponsable de la educación de sus hijos. Veamos cómo comunicarnos '
+                                  'con ella para que esa alianza funcione.'}),
+            ('ideas', {'t': 'Una alianza', 'icono': 'banco-c-soc-familia',
+                       'p': ['El colegio necesita a la familia.',
+                             'La familia necesita información clara y a tiempo.',
+                             'Juntos acuerdan qué hace cada uno.'],
+                       'narra': 'El colegio necesita a la familia, y la familia necesita información clara y a tiempo. La '
+                                'clave es acordar qué hará cada uno y revisar si funciona.'}),
+            ('ideas', {'t': 'Comunicación que funciona', 'ancho': True,
+                       'p': ['Oportuna: no esperar al informe del periodo.',
+                             'Con evidencias: trabajos, registros y fechas.',
+                             'Escuchando: la familia ve causas que el docente no ve.',
+                             'Empezando por las fortalezas del estudiante.',
+                             'Con acuerdos y una fecha para revisarlos.'],
+                       'narra': 'La comunicación funciona cuando es oportuna, cuando muestra evidencias concretas, cuando '
+                                'escucha, porque la familia conoce causas que el docente no ve, cuando empieza por las '
+                                'fortalezas y cuando termina en acuerdos con una fecha para revisarlos.'}),
+            ('situacion', {'lugar': 'reunión de padres',
+                           'ctx': 'La docente citó a la madre apenas notó que el estudiante bajó su rendimiento.',
+                           'd': [('madre-preocupa', 'Me preocupa. En casa lo noto cansado y distraído.'),
+                                 ('docente-matematicas-explica', 'Gracias por contarme. Veamos sus trabajos y acordemos cómo apoyarlo.')],
+                           'narra': 'Veamos una citación a tiempo.'}),
+            ('pregunta', {'q': 'Un estudiante bajó mucho su rendimiento a mitad del periodo. ¿Qué es lo más adecuado?',
+                          'o': ['Esperar al informe del periodo para que la familia lo vea.',
+                                'Enviar una nota diciendo que el estudiante no estudia.',
+                                'Citar a la familia, mostrar evidencias, escuchar y acordar compromisos con seguimiento.',
+                                'Pedir a la familia que le enseñe en casa lo que no aprendió en clase.'],
+                          'r': 2, 'situacional': True,
+                          'e': 'La comunicación oportuna, con evidencias, escucha y acuerdos con seguimiento permite actuar '
+                               'a tiempo. Esperar al boletín llega tarde.'}),
+            ('ejemplo', {'t': 'Si la familia llega molesta',
+                         'p': ['1. Escuchar sin interrumpir.',
+                               '2. Reconocer su preocupación.',
+                               '3. Volver a los hechos y acordar pasos.'],
+                         'res': 'Calma, hechos y acuerdos',
+                         'narra': 'Si la familia llega molesta: primero, escuche sin interrumpir. Segundo, reconozca su '
+                                  'preocupación. Tercero, vuelva a los hechos y acuerden los pasos.'}),
+            ('pregunta', {'q': 'Un padre llega molesto y alzando la voz por una nota baja de su hija. ¿Cuál es la primera '
+                               'acción más adecuada?',
+                          'o': ['Responderle con el mismo tono para poner límites.',
+                                'Escucharlo sin interrumpir y reconocer su preocupación.',
+                                'Pedirle que se retire y vuelva otro día.',
+                                'Cambiar la nota para evitar el conflicto.'],
+                          'r': 1,
+                          'e': 'Escuchar y reconocer la preocupación baja la tensión; después se revisan los hechos y se '
+                               'acuerdan pasos. Cambiar la nota sin razón académica no es una opción.'}),
+            ('ideas', {'t': 'Cuando hay vulneración de derechos', 'icono': 'banco-c-soc-balanza',
+                       'p': ['El maltrato o el abandono no se resuelven solo con la familia.',
+                             'El colegio activa la ruta y reporta a la autoridad.',
+                             'Primero se protege al estudiante.'],
+                       'narra': 'Ojo: si hay indicios de maltrato o abandono, no es algo que se resuelva solo hablando con la '
+                                'familia. El colegio activa la ruta y reporta a las autoridades competentes. Primero se '
+                                'protege al estudiante.'}),
+            ('pregunta', {'q': 'Un estudiante le cuenta a su docente que en su casa lo golpean con frecuencia. ¿Qué debe hacer '
+                               'el docente?',
+                          'o': ['Citar a los padres para que se comprometan a no hacerlo más.',
+                                'Guardar el secreto porque el estudiante se lo pidió.',
+                                'Esperar a ver si se repite.',
+                                'Informar al colegio para activar la ruta y reportar a las autoridades competentes.'],
+                          'r': 3,
+                          'e': 'Es un indicio de vulneración de derechos: el colegio activa la ruta y reporta. Citar solo a '
+                               'los padres puede poner al estudiante en mayor riesgo.'}),
+            ('cierre', {'p': ['Comunicación oportuna y con evidencias.',
+                              'Escuchar, empezar por las fortalezas y acordar.',
+                              'Si hay vulneración de derechos: ruta y reporte.'],
+                        'narra': 'Para recordar: comuníquese a tiempo y con evidencias; escuche, empiece por las fortalezas y '
+                                 'termine en acuerdos; y si hay vulneración de derechos, active la ruta y reporte. Ahora, haga '
+                                 'el reto del tema.'}),
+        ],
+    },
 ]

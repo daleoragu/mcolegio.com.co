@@ -313,4 +313,68 @@ VIDEOS = [
                                  'y decisiones con evidencia en un clima de confianza. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'gestion', 'tema': 'Permanencia', 'titulo': 'Permanencia escolar', 'guia': 'coordinadora',
+        'escenas': [
+            ('portada', {'sub': 'Alertas tempranas y estrategias contra la deserción',
+                         'narra': 'Hola. Que los estudiantes sigan estudiando es una tarea de todo el colegio. Veamos por qué '
+                                  'se van, cómo detectarlo a tiempo y qué hacer.'}),
+            ('ideas', {'t': 'Por qué se van', 'ancho': True,
+                       'p': ['Del estudiante: bajo rendimiento, extraedad, desmotivación, trabajo infantil.',
+                             'De la familia: cambios de domicilio o dificultades económicas.',
+                             'Del colegio: clima escolar negativo, acoso, clases poco pertinentes.',
+                             'Del contexto: distancia, transporte, violencia.'],
+                       'narra': 'Las causas de la deserción pueden ser del estudiante, de la familia, del colegio o del '
+                                'contexto. Las del colegio, como el clima escolar o el acoso, son las que la institución '
+                                'puede cambiar más directamente.'}),
+            ('ideas', {'t': 'Alertas tempranas', 'icono': 'banco-c-esc-reloj',
+                       'p': ['Ausencias repetidas.',
+                             'Bajas notas en varias áreas.',
+                             'Cambios bruscos de conducta o repitencia.'],
+                       'narra': 'Las alertas tempranas son señales de riesgo: ausencias repetidas, bajas notas en varias '
+                                'áreas, cambios bruscos de conducta o repitencia. Detectarlas a tiempo permite actuar.'}),
+            ('situacion', {'lugar': 'coordinación',
+                           'ctx': 'Un estudiante de grado octavo faltó tres días seguidos.',
+                           'd': [('docente-rural-preocupa', '¿Lo reporto cuando complete las fallas del periodo?'),
+                                 ('coordinadora-explica', 'No esperemos: llamemos hoy a la familia y averigüemos qué pasa.')],
+                           'narra': 'Veamos una alerta temprana en la coordinación.'}),
+            ('pregunta', {'q': 'Un estudiante de octavo falta tres días seguidos sin excusa. ¿Qué es lo más adecuado?',
+                          'o': ['Esperar a que complete el máximo de fallas para reportarlo.',
+                                'Contactar de inmediato a la familia, indagar la causa y activar apoyos.',
+                                'Retirarlo del SIMAT.',
+                                'Anotarlo en el observador y esperar.'],
+                          'r': 1, 'situacional': True,
+                          'e': 'Las ausencias repetidas son una alerta temprana: actuar de inmediato permite conocer la causa '
+                               'y apoyar al estudiante antes de que deserte.'}),
+            ('ideas', {'t': 'Estrategias que funcionan', 'ancho': True,
+                       'p': ['Seguimiento diario a la asistencia y contacto rápido con la familia.',
+                             'Planes de apoyo académico y tutorías.',
+                             'Alimentación escolar, transporte y útiles.',
+                             'Modelos educativos flexibles para estudiantes en extraedad.',
+                             'Un clima escolar acogedor.'],
+                       'narra': 'Las estrategias que funcionan atacan la causa: seguimiento a la asistencia, apoyo académico, '
+                                'alimentación y transporte, modelos flexibles para la extraedad y un clima escolar que haga '
+                                'que el estudiante quiera estar.'}),
+            ('pregunta', {'q': 'Un colegio rural tiene muchos estudiantes de 15 años en grados de primaria. ¿Qué estrategia '
+                               'atiende mejor esta causa de deserción?',
+                          'o': ['Exigirles más tareas para que se pongan al día.',
+                                'Pedirles que busquen otro colegio.',
+                                'Ofrecer un modelo educativo flexible para estudiantes en extraedad.',
+                                'Esperar a que terminen la primaria.'],
+                          'r': 2,
+                          'e': 'La extraedad es un factor de riesgo de deserción. Los modelos educativos flexibles les '
+                               'permiten avanzar a su ritmo y seguir estudiando.'}),
+            ('pregunta', {'q': 'Al analizar la deserción, el colegio encuentra que varios estudiantes se fueron por acoso '
+                               'escolar. ¿A qué tipo de causa corresponde?',
+                          'o': ['Del colegio: el clima escolar.', 'Del contexto.', 'De la familia.', 'Del estudiante.'],
+                          'r': 0,
+                          'e': 'El acoso depende del clima escolar: es una causa institucional, y el colegio puede actuar '
+                               'sobre ella con prevención y con la ruta de atención.'}),
+            ('cierre', {'p': ['Las ausencias son la primera alerta: actuar ya.',
+                              'Atender la causa: escolar, familiar o del contexto.',
+                              'Apoyos, flexibilidad y buen clima escolar.'],
+                        'narra': 'Para recordar: ante las ausencias, actúe ya; identifique la causa; y ofrezca apoyos, '
+                                 'flexibilidad y un buen clima escolar. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

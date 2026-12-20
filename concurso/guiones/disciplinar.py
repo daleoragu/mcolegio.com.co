@@ -294,4 +294,68 @@ VIDEOS = [
                                  'representaciones; y el error como información. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'disciplinar', 'tema': 'Álgebra', 'titulo': 'Álgebra: ecuaciones y sistemas', 'guia': 'docente-matematicas',
+        'escenas': [
+            ('portada', {'sub': 'Productos notables, ecuaciones cuadráticas y sistemas 2 × 2',
+                         'narra': 'Hola. En álgebra, la prueba no pide fórmulas de memoria sino usarlas bien y detectar los '
+                                  'errores típicos. Empecemos.'}),
+            ('ideas', {'t': 'Productos notables', 'icono': 'banco-c-mat-cubo', 'tam': 54,
+                       'p': ['(a + b)² = a² + 2ab + b²',
+                             '(a − b)² = a² − 2ab + b²',
+                             '(a + b)(a − b) = a² − b²'],
+                       'narra': 'El cuadrado de una suma es el primero al cuadrado, más el doble del primero por el segundo, '
+                                'más el segundo al cuadrado. Igual con la resta, cambiando el signo del doble producto. Y la '
+                                'suma por la diferencia da una diferencia de cuadrados.'}),
+            ('pregunta', {'q': '¿Cuál es el desarrollo de (x + 5)²?',
+                          'o': ['x² + 25', 'x² + 10x + 25', 'x² + 5x + 25', '2x + 10'],
+                          'r': 1,
+                          'e': '(x + 5)² = x² + 2 × 5 × x + 25 = x² + 10x + 25. Escribir x² + 25 es el error más común: '
+                               'falta el doble producto.'}),
+            ('situacion', {'lugar': 'salón de clase',
+                           'ctx': 'Un estudiante de noveno resuelve x² = 16.',
+                           'd': [('estudiante-hombre-explica', 'Saco raíz y queda x = 4. ¡Listo!'),
+                                 ('docente-matematicas-piensa', '¿Y qué pasa si reemplazas x por −4?')],
+                           'narra': 'Veamos un error muy frecuente en noveno.'}),
+            ('ejemplo', {'t': 'Ecuación cuadrática por factorización', 'tam': 48,
+                         'p': ['x² − 5x + 6 = 0',
+                               'Dos números que sumen 5 y multipliquen 6: 2 y 3.',
+                               '(x − 2)(x − 3) = 0  →  x = 2  o  x = 3'],
+                         'res': 'Verifique: 4 − 10 + 6 = 0',
+                         'narra': 'Para x al cuadrado menos 5x más 6 igual a cero, buscamos dos números que sumen 5 y '
+                                  'multipliquen 6: 2 y 3. Así, x menos 2 por x menos 3 es cero, y x vale 2 o 3. Siempre '
+                                  'verifique reemplazando.'}),
+            ('ideas', {'t': 'Sistemas de dos ecuaciones', 'icono': 'banco-c-mat-grafica',
+                       'p': ['Sustitución: despeje una variable y reemplácela.',
+                             'Reducción: sume para que una variable se cancele.',
+                             'En la gráfica: rectas que se cortan, paralelas o iguales.'],
+                       'narra': 'Un sistema de dos ecuaciones se resuelve por sustitución o por reducción. En la gráfica, si '
+                                'las rectas se cortan hay una solución; si son paralelas, ninguna; y si son la misma recta, '
+                                'infinitas.'}),
+            ('pregunta', {'q': 'Resuelva el sistema: x + y = 10 y x − y = 4.',
+                          'o': ['x = 7, y = 3', 'x = 6, y = 4', 'x = 3, y = 7', 'x = 14, y = −4'],
+                          'r': 0,
+                          'e': 'Sumando las dos ecuaciones: 2x = 14, así que x = 7. Luego y = 10 − 7 = 3. Verifique: '
+                               '7 − 3 = 4.'}),
+            ('ideas', {'t': 'Errores que la prueba busca', 'ancho': True, 'tam': 48,
+                       'p': ['(a + b)² no es a² + b²: falta el doble producto 2ab.',
+                             'x² = 16 tiene dos soluciones: x = 4 y x = −4.',
+                             'Dividir entre x puede borrar la solución x = 0.'],
+                       'narra': 'Tres errores que la prueba suele poner como opciones: olvidar el doble producto, olvidar la '
+                                'solución negativa al sacar raíz y dividir entre x, perdiendo la solución cero.'}),
+            ('pregunta', {'q': 'Un estudiante simplifica (x + 3)² como x² + 9. ¿Cuál es la intervención más adecuada?',
+                          'o': ['Decirle la fórmula y pedirle que la copie diez veces.',
+                                'Ponerle cero y pasar al siguiente ejercicio.',
+                                'Pedirle que reemplace x por 1 en ambas expresiones y compare.',
+                                'Decirle que así funciona solo con números pequeños.'],
+                          'r': 2, 'situacional': True,
+                          'e': 'Con x = 1: (1 + 3)² = 16, pero 1 + 9 = 10. El contraejemplo le muestra que algo falta, y '
+                               'luego un modelo de áreas le explica el 6x.'}),
+            ('cierre', {'p': ['Cuadrado de una suma: no olvide 2ab.',
+                              'Al sacar raíz: la positiva y la negativa.',
+                              'Verifique siempre reemplazando.'],
+                        'narra': 'Para recordar: en el cuadrado de una suma no olvide el doble producto; al sacar raíz hay '
+                                 'dos soluciones; y verifique siempre reemplazando. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

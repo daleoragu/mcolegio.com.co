@@ -295,4 +295,67 @@ VIDEOS = [
                                  'que no pueden trabajar en el colegio. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'normativa', 'tema': 'Jornada y asignación académica', 'titulo': 'Jornada escolar y asignación académica',
+        'guia': 'coordinador',
+        'escenas': [
+            ('portada', {'sub': 'Horas mínimas, asignación académica y jornada laboral',
+                         'narra': 'Hola. La jornada escolar y la laboral las regula el Decreto 1850 de 2002, compilado en el '
+                                  'Decreto 1075 de 2015 y modificado en 2025 por el Decreto 277. Veamos los números que más se '
+                                  'preguntan.'}),
+            ('ideas', {'t': 'Intensidad mínima semanal (horas de 60 minutos)', 'ancho': True,
+                       'p': ['Preescolar: 20 horas.',
+                             'Básica primaria: 25 horas (1000 al año).',
+                             'Secundaria y media académica: 30 horas (1200 al año).',
+                             'Media técnica: 37 horas (1480 al año).',
+                             'Mínimo el 80 % para las áreas obligatorias y fundamentales.'],
+                       'narra': 'Los estudiantes deben recibir como mínimo 20 horas semanales en preescolar, 25 en primaria, 30 '
+                                'en secundaria y media académica y 37 en media técnica, en horas de 60 minutos. Y al menos el '
+                                '80 por ciento se dedica a las áreas obligatorias y fundamentales.'}),
+            ('ideas', {'t': 'Asignación académica semanal', 'icono': 'banco-c-esc-reloj',
+                       'p': ['Preescolar: 20 horas.',
+                             'Básica primaria: 25 horas.',
+                             'Secundaria y media: 22 horas.'],
+                       'narra': 'La asignación académica es el tiempo de clase directa del docente: 20 horas semanales en '
+                                'preescolar, 25 en primaria y 22 en secundaria y media.'}),
+            ('pregunta', {'q': '¿Cuál es la asignación académica semanal de un docente de básica secundaria y media?',
+                          'o': ['20 horas.', '25 horas.', '30 horas.', '22 horas.'],
+                          'r': 3,
+                          'e': 'Son 22 horas efectivas de 60 minutos. 30 horas es la intensidad mínima de los estudiantes de '
+                               'secundaria y media académica, no la asignación del docente.'}),
+            ('situacion', {'lugar': 'coordinación',
+                           'ctx': 'Un docente de secundaria asumió la dirección de grupo de décimo.',
+                           'd': [('docente-matematicas-piensa', '¿Me bajan horas de clase por ser director de grupo?'),
+                                 ('coordinador-explica', 'No: la dirección de grupo no disminuye sus 22 horas de asignación.')],
+                           'narra': 'Una pregunta frecuente en la coordinación.'}),
+            ('ejemplo', {'t': 'La jornada laboral del docente de aula',
+                         'p': ['8 horas diarias en total.',
+                               '6 horas continuas de permanencia en el colegio.',
+                               '2 horas autónomas en actividades propias del cargo.'],
+                         'res': 'Jornada laboral: 6 + 2 = 8 horas',
+                         'narra': 'La jornada laboral es de 8 horas diarias. El docente de aula permanece 6 horas continuas en '
+                                  'el colegio, y las otras 2 las cumple de forma autónoma en actividades propias del cargo, '
+                                  'como preparar clases o calificar.'}),
+            ('pregunta', {'q': 'Desde el Decreto 277 de 2025, ¿qué es el descanso pedagógico estudiantil?',
+                          'o': ['Cinco minutos de cada periodo de sesenta, dentro de la jornada, para el bienestar estudiantil.',
+                                'Un recreo adicional de media hora al final de la jornada.',
+                                'Un día libre al mes para los estudiantes.',
+                                'Una pausa que solo aplica en preescolar.'],
+                          'r': 0,
+                          'e': 'Son 5 minutos de cada periodo de 60 minutos de la asignación académica: una actividad '
+                               'pedagógica de bienestar incluida en la jornada escolar.'}),
+            ('pregunta', {'q': 'Además de las 40 semanas lectivas con estudiantes, ¿cuántas semanas dedican docentes y '
+                               'directivos a actividades de desarrollo institucional?',
+                          'o': ['Dos semanas.', 'Cinco semanas.', 'Siete semanas.', 'Diez semanas.'],
+                          'r': 1,
+                          'e': 'Son 5 semanas para revisar el PEI y el plan de estudios, hacer la evaluación institucional y '
+                               'actualizarse, distintas a las 40 semanas lectivas.'}),
+            ('cierre', {'p': ['Intensidad mínima: 20, 25, 30 o 37 horas según el nivel.',
+                              'Asignación: 20, 25 o 22 horas; la dirección de grupo no la reduce.',
+                              'Jornada laboral: 8 horas, 6 de permanencia continua.'],
+                        'narra': 'Para recordar: la intensidad mínima depende del nivel; la asignación es de 20, 25 o 22 horas y '
+                                 'la dirección de grupo no la reduce; y la jornada laboral es de 8 horas, con 6 de permanencia '
+                                 'continua. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]
