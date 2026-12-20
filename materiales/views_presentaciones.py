@@ -392,13 +392,21 @@ def guion_subir(request, a, pk):
 @require_POST
 @vista
 def pptx(request, a, pk):
-    """PowerPoint editable. Los íconos llegan ya dibujados (PNG) desde el navegador: icono_<escena>__<elemento>."""
+    """PowerPoint editable. Los íconos llegan ya dibujados (PNG) desde el navegador: icono_<escena>__<elemento>; los
+    mapas de Mappo llegan como geometría (JSON de Mappo.aPptx) para armarlos con figuras nativas:
+    organizador_<escena>__<elemento>."""
     p = _mia(request, a, pk)
-    pngs = {}
+    pngs, organizadores = {}, {}
     for clave, archivo in request.FILES.items():
         if clave.startswith('icono_') and '__' in clave and archivo.size <= MAX_PAGINA:
             escena, elemento = clave[6:].split('__', 1)
             pngs[f'{escena}/{elemento}'] = archivo.read()
+        elif clave.startswith('organizador_') and '__' in clave and archivo.size <= MAX_PAGINA:
+            escena, elemento = clave[12:].split('__', 1)
+            try:
+                organizadores[f'{escena}/{elemento}'] = json.loads(archivo.read().decode('utf-8'))
+            except (ValueError, UnicodeDecodeError):
+                pass
     usadas = P.imagenes_usadas(p.contenido)
     imagenes = {x.pk: x for x in Imagen.objects.filter(propietario=request.user, pk__in=usadas)}
 
@@ -408,7 +416,7 @@ def pptx(request, a, pk):
             return None
         with x.archivo.open('rb') as f:
             return f.read()
-    datos = P.a_pptx(p, leer, pngs)
+    datos = P.a_pptx(p, leer, pngs, organizadores)
     return _descarga(datos, 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
                      _nombre(p, 'pptx'))
 

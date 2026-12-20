@@ -1436,6 +1436,13 @@
         await guardar();
         const fd = new FormData();
         for (const s of c.escenas) for (const el of s.elementos) if (el.tipo === 'icono' || el.tipo === 'organizador') {
+            // Los mapas van como geometría y en el PowerPoint quedan con formas, textos y líneas editables.
+            const arm = el.tipo === 'organizador' && window.Mappo && Mappo.aPptx ? motor.armadoMappo(el) : null;
+            if (arm && arm.pasos.length) {
+                const geo = Mappo.aPptx(arm, {x: el.x, y: el.y, w: el.w, h: el.h, tinta: motor.colorTexto(s), fondo: s.fondo || motor.papel().fondo});
+                fd.append(`organizador_${s.id}__${el.id}`, new Blob([JSON.stringify(geo)], {type: 'application/json'}), 'mapa.json');
+                continue;
+            }
             const cv = document.createElement('canvas'), k = 2;
             cv.width = Math.max(2, Math.round(el.w * k)); cv.height = Math.max(2, Math.round(el.h * k));
             const x = cv.getContext('2d'); x.scale(k, k);

@@ -208,15 +208,16 @@
             if (Math.abs(dx) >= Math.abs(dy) * 0.9) {
                 const s = dx >= 0 ? 1 : -1, p0 = [s > 0 ? A.x + A.w : A.x, ancla(A)], p1 = [s > 0 ? B.x : B.x + B.w, ancla(B)];
                 const mx = (p0[0] + p1[0]) / 2;
-                return bezier(p0, [mx, p0[1]], [mx, p1[1]], p1);
+                return Object.assign(bezier(p0, [mx, p0[1]], [mx, p1[1]], p1), {bez: [p0, [mx, p0[1]], [mx, p1[1]], p1]});
             }
             const s = dy >= 0 ? 1 : -1, p0 = [ca[0], s > 0 ? A.y + A.h : A.y], p1 = [cb[0], s > 0 ? B.y : B.y + B.h];
             const my = (p0[1] + p1[1]) / 2;
-            return bezier(p0, [p0[0], my], [p1[0], my], p1);
+            return Object.assign(bezier(p0, [p0[0], my], [p1[0], my], p1), {bez: [p0, [p0[0], my], [p1[0], my], p1]});
         }
         if (e.estilo === 'arco') {
             const L = Math.hypot(dx, dy) || 1, c = [(ca[0] + cb[0]) / 2 + dy / L * L * 0.28, (ca[1] + cb[1]) / 2 - dx / L * L * 0.28];
-            return cuad(borde(A, c[0], c[1]), c, borde(B, c[0], c[1]), 24);
+            const q0 = borde(A, c[0], c[1]), q1 = borde(B, c[0], c[1]);
+            return Object.assign(cuad(q0, c, q1, 24), {bez: [q0, c, q1]});
         }
         if (e.estilo === 'codo') {
             const gapV = B.y >= A.y + A.h || B.y + B.h <= A.y, gapH = B.x >= A.x + A.w || B.x + B.w <= A.x;
@@ -327,10 +328,11 @@
             const L = largo(p);
             if (fin && L > s) flechas.push(cabeza(p[p.length - 1], puntoA(p, Math.max(0, L - s)), s));
             if (ini && L > s) flechas.push(cabeza(p[0], puntoA(p, Math.min(L, s)), s));
-            const medio = puntoA(p, L / 2);
+            const medio = puntoA(p, L / 2), ruta = p;
             p = recortar(p, ini ? s * 0.6 : 0, fin ? s * 0.6 : 0);
             p.forEach(q => crecer(q[0], q[1]));
-            pasos.push({clase: 'enlace', id: e.id, enlace: e, trazos: [p], flechas, color: e.color, grosor: e.grosor, discontinuo: e.discontinuo,
+            // ruta: el recorrido completo, de borde a borde (en PowerPoint la punta de flecha la pone la línea misma).
+            pasos.push({clase: 'enlace', id: e.id, enlace: e, trazos: [p], ruta, flechas, color: e.color, grosor: e.grosor, discontinuo: e.discontinuo,
                 etiqueta: e.texto ? etiquetaEn(e.texto, e.tam || 19, medio) : null, peso: 0.6 + (e.texto ? 0.5 : 0)});
         }
         function pasoLlave(A, lista) {
@@ -774,7 +776,40 @@
         return e;
     }
 
+    // --- PowerPoint: el mapa como figuras nativas (materiales/mappo.py → organizador_a_pptx) ------------------
+    // Geometría lista para dibujar con formas, textos y líneas editables, ya ajustada (centrada, sin deformar) a la
+    // caja op = {x, y, w, h} de la diapositiva (escena de 1600 × 900). tinta y fondo: color del texto y del papel.
+    function aPptx(arm, op) {
+        op = op || {};
+        const c = arm.caja, bw = Math.max(1, c.x1 - c.x0), bh = Math.max(1, c.y1 - c.y0);
+        const W = op.w || 1600, H = op.h || 900, k = Math.min(W / bw, H / bh);
+        const ox = (op.x || 0) + (W - bw * k) / 2 - c.x0 * k, oy = (op.y || 0) + (H - bh * k) / 2 - c.y0 * k;
+        const r2 = v => Math.round(v * 100) / 100, X = v => r2(ox + v * k), Y = v => r2(oy + v * k), S = v => r2(v * k);
+        const P = q => [X(q[0]), Y(q[1])], C = b => ({x: X(b.x), y: Y(b.y), w: S(b.w), h: S(b.h)});
+        const tinta = op.tinta || '#1f2937', fondo = op.fondo || '#ffffff', nodos = [], lineas = [];
+        arm.pasos.forEach(paso => {
+            if (paso.clase === 'nodo') {
+                const n = paso.nodo, t = paso.titulo;
+                const ss = Math.max(1, Math.min(n.w, n.h));
+                nodos.push({id: n.id, forma: n.forma, x: X(n.x), y: Y(n.y), w: S(n.w), h: S(n.h),
+                    radio: Math.round(Math.min(ss * 0.24, 26) / ss * 1000) / 1000,
+                    relleno: paso.cerrado ? (paso.relleno || '') : '', opacidad: paso.opacidad, borde: paso.borde || tinta,
+                    grosor: S(paso.grosor || 0), discontinuo: !!paso.discontinuo, texto: n.texto || '', tam: S(n.tam || 24),
+                    negrita: !!n.negrita, alinear: n.alinear || 'center', va: n.va || 'centro', color: colorTextoNodo(paso, tinta),
+                    caja: C(cajaTexto(n)),
+                    titulo: t ? Object.assign(C(t), {texto: t.texto, tam: S(t.tam), color: t.color || tinta, banda: paso.banda ? paso.banda.color : ''}) : null});
+                return;
+            }
+            const e = paso.enlace, ruta = paso.clase === 'llave' ? paso.trazos[0] : (paso.ruta || paso.trazos[0]), g = paso.etiqueta;
+            lineas.push({estilo: paso.clase === 'llave' ? 'llave' : e.estilo, de: e.de, a: paso.clase === 'llave' ? '' : e.a,
+                flecha: paso.clase === 'llave' ? 'ninguna' : e.flecha, color: paso.color || tinta, grosor: S(paso.grosor || 3),
+                discontinuo: !!paso.discontinuo, puntos: ruta.map(P), bez: ruta.bez ? ruta.bez.map(P) : null,
+                etiqueta: g ? {texto: g.texto, cx: X(g.cx), cy: Y(g.cy), w: S(g.w), h: S(g.h), tam: S(g.tam)} : null});
+        });
+        return {v: 1, tinta, fondo, nodos, lineas};
+    }
+
     global.Mappo = {FORMAS, ESTILOS, FLECHAS, PLANTILLAS, NODO, ENLACE, ALTO_LINEA, familiaCSS, medidor, partir, tintaSobre, luz,
         normalizar, contorno, cajaTexto, borde, armar, dibujar, dibujarPaso, svg, svgPaso, proposiciones, ordenar, ajustar, plantilla,
-        nuevoNodo, nuevoEnlace, nuevoId, colorTextoNodo};
+        nuevoNodo, nuevoEnlace, nuevoId, colorTextoNodo, aPptx};
 })(typeof window !== 'undefined' ? window : globalThis);

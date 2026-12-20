@@ -98,6 +98,7 @@
       <li><button type="button" class="dropdown-item" data-exportar="png"><i class="far fa-image me-2"></i>Imagen (PNG)</button></li>
       <li><button type="button" class="dropdown-item" data-exportar="svg"><i class="fas fa-bezier-curve me-2"></i>Imagen para ampliar (SVG)</button></li>
       <li><button type="button" class="dropdown-item" data-exportar="txt"><i class="far fa-file-lines me-2"></i>Proposiciones (texto)</button></li>
+      ${this.op.urlPptx ? '<li><button type="button" class="dropdown-item" data-exportar="pptx"><i class="far fa-file-powerpoint me-2"></i>PowerPoint (editable)</button></li>' : ''}
     </ul>
   </div>
   <button type="button" class="btn btn-sm btn-light mp-solo-movil" data-acc="panel" title="Colores, forma y más"><i class="fas fa-sliders"></i></button>
@@ -711,6 +712,17 @@
             const base = (this.op.nombre || 'mapa').replace(/[^\wáéíóúñ -]+/gi, '').trim().replace(/\s+/g, '-').toLowerCase() || 'mapa';
             if (tipo === 'png') { const cv = await this.png(2); cv.toBlob(b => this.descargar(b, base + '.png'), 'image/png'); }
             else if (tipo === 'svg') this.descargar(new Blob([M.svg(this.m)], {type: 'image/svg+xml'}), base + '.svg');
+            else if (tipo === 'pptx') {
+                // Cada idea queda como forma de PowerPoint con su texto; las líneas rectas, pegadas a las cajas.
+                if (document.fonts && document.fonts.load) await document.fonts.load(`24px ${M.familiaCSS(this.m.fuente)}`).catch(() => {});
+                const fondo = this.m.fondo || '#ffffff';
+                const geo = M.aPptx(M.armar(this.m), {x: 60, y: 50, w: 1480, h: 800, tinta: M.tintaSobre(fondo), fondo});
+                const r = await fetch(this.op.urlPptx, {method: 'POST', credentials: 'same-origin',
+                    headers: {'X-CSRFToken': this.op.csrf || '', 'Content-Type': 'application/json'},
+                    body: JSON.stringify({geo, mapa: this.mapa()})}).catch(() => null);
+                if (!r || !r.ok) { alert('No se pudo armar el PowerPoint. Intente de nuevo.'); return; }
+                this.descargar(await r.blob(), base + '.pptx');
+            }
             else this.descargar(new Blob([M.proposiciones(this.m).join('\r\n') + '\r\n'], {type: 'text/plain;charset=utf-8'}), base + '-proposiciones.txt');
         }
     }

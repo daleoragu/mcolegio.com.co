@@ -35,7 +35,7 @@
   medir();
   window.addEventListener('resize', medir);
   const ed = new Mappo.Editor(cajaEd, JSON.parse(document.getElementById('mappo-datos').textContent),
-    {nombre: titulo.value, botones, alCambiar: m => { pendiente = m; estado('Sin guardar'); clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 1200); }});
+    {nombre: titulo.value, botones, urlPptx: '{% url 'materiales:mappo_pptx' mapa.pk %}', csrf, alCambiar: m => { pendiente = m; estado('Sin guardar'); clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 1200); }});
   async function guardar() {
     if (guardando) { clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 600); return; }
     guardando = true; estado('Guardando…');
