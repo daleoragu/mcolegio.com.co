@@ -172,4 +172,59 @@ VIDEOS = [
                                  'no el diámetro. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'disciplinar', 'tema': 'Estadística', 'titulo': 'Media, mediana y dispersión', 'guia': 'docente-matematicas',
+        'escenas': [
+            ('portada', {'sub': 'Cuándo usar cada medida y qué dice la dispersión',
+                         'narra': 'Hola. Elegir la medida equivocada puede contar una historia falsa sobre los datos. Veamos '
+                                  'cuándo conviene cada una.'}),
+            ('ideas', {'t': 'Tendencia central', 'icono': 'banco-c-mat-grafica',
+                       'p': ['Media: suma ÷ cantidad. La mueven los extremos.',
+                             'Mediana: el dato del medio, con los datos ordenados.',
+                             'Moda: el dato que más se repite.'],
+                       'narra': 'La media es la suma entre la cantidad de datos, y la mueven mucho los valores extremos. La '
+                                'mediana es el dato del medio cuando los datos están ordenados. Y la moda es el dato que más se '
+                                'repite.'}),
+            ('situacion', {'lugar': 'consejo académico',
+                           'ctx': 'El colegio quiere describir el tiempo típico de viaje de los estudiantes.',
+                           'd': [('rector-piensa', 'Saquemos el promedio y ya.'),
+                                 ('docente-matematicas-explica', 'Ojo: un solo dato muy alto sube el promedio. Miremos la mediana.')],
+                           'narra': 'Veamos esta conversación en el consejo académico.'}),
+            ('ejemplo', {'t': 'Cuando un extremo engaña',
+                         'p': ['Minutos de viaje: 10, 10, 15, 15, 15, 20, 90',
+                               'Media: 175 ÷ 7 = 25 minutos',
+                               'Mediana: 15 minutos. Moda: 15 minutos.'],
+                         'res': 'Con datos extremos, la mediana describe mejor lo típico',
+                         'narra': 'Con estos tiempos, la media da veinticinco minutos, porque un estudiante tarda noventa. Pero '
+                                  'la mediana y la moda son quince: eso es lo típico. Con datos extremos, la mediana describe mejor.'}),
+            ('pregunta', {'q': 'Notas de un grupo: 2,0; 4,5; 3,0; 4,0; 3,5; 5,0. ¿Cuál es la mediana?',
+                          'o': ['3,5', '3,75', '3,67', '4,0'],
+                          'r': 1,
+                          'e': 'Ordenadas: 2,0 · 3,0 · 3,5 · 4,0 · 4,5 · 5,0. Con seis datos, la mediana es el promedio de los '
+                               'dos centrales: (3,5 + 4,0) ÷ 2 = 3,75. 3,5 sale de no ordenar los datos.'}),
+            ('ideas', {'t': 'Dispersión', 'icono': 'banco-c-mat-regla',
+                       'p': ['Rango: máximo − mínimo.',
+                             'Desviación estándar: qué tan lejos están los datos de la media.',
+                             'Si todos los datos son iguales, la desviación es 0.'],
+                       'narra': 'La dispersión dice qué tan separados están los datos. El rango es el máximo menos el mínimo. La '
+                                'desviación estándar mide qué tan lejos están, en promedio, de la media, y está en las mismas '
+                                'unidades. Si todos los datos son iguales, vale cero.'}),
+            ('pregunta', {'q': 'Dos grupos tienen promedio 3,5 en matemáticas. En el grupo A la desviación estándar es 0,2 y en '
+                               'el B es 1,1. ¿Qué se puede concluir?',
+                          'o': ['El grupo B tiene mejores notas.', 'Los dos grupos son iguales.',
+                                'Las notas del grupo A están más concentradas cerca de 3,5.', 'El grupo A tiene más estudiantes.'],
+                          'r': 2,
+                          'e': 'Con la misma media, una desviación menor significa datos más concentrados. En el grupo B hay '
+                               'notas más altas y más bajas.'}),
+            ('pregunta', {'q': '¿Qué gráfica es la más adecuada para mostrar cómo cambió la asistencia mes a mes durante el año?',
+                          'o': ['Circular.', 'Barras de categorías sin orden.', 'Diagrama de caja.', 'Línea.'],
+                          'r': 3,
+                          'e': 'La gráfica de línea muestra cambios en el tiempo. La circular muestra partes de un todo.'}),
+            ('cierre', {'p': ['Con datos extremos, prefiera la mediana.',
+                              'Ordene los datos antes de buscar la mediana.',
+                              'Misma media no es misma dispersión.'],
+                        'narra': 'Para recordar: con datos extremos, prefiera la mediana; ordene antes de buscarla; y la misma '
+                                 'media no significa la misma dispersión. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

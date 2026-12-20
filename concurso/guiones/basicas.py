@@ -170,4 +170,58 @@ VIDEOS = [
                                  'y con grupos de distinto tamaño no se promedian los promedios. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'basicas', 'tema': 'Razones', 'titulo': 'Razones y repartos', 'guia': 'docente-matematicas',
+        'escenas': [
+            ('portada', {'sub': 'Repartir en una razón, parte y todo, y escalas',
+                         'narra': 'Hola. Las razones aparecen en repartos, en mapas y en la composición de un curso. Veamos '
+                                  'cómo usarlas sin confundirnos.'}),
+            ('ideas', {'t': 'Qué es una razón', 'icono': 'banco-c-mat-fracciones',
+                       'p': ['a : b compara dos cantidades por cociente.',
+                             '«3 niñas por cada 2 niños» es la razón 3 : 2.',
+                             'El orden importa: 3 : 2 no es 2 : 3.'],
+                       'narra': 'Una razón compara dos cantidades por cociente. «Tres niñas por cada dos niños» es la razón tres '
+                                'a dos. Y el orden importa: tres a dos no es lo mismo que dos a tres.'}),
+            ('situacion', {'lugar': 'biblioteca',
+                           'ctx': 'Llegaron 450 libros para repartir entre dos sedes en razón 4 : 5.',
+                           'd': [('secretaria-piensa', '¿Le doy 4 libros a una sede y 5 a la otra, hasta que se acaben?'),
+                                 ('docente-matematicas-explica', 'Más rápido: dividimos en 9 partes iguales y repartimos.')],
+                           'narra': 'Veamos este reparto en la biblioteca.'}),
+            ('ejemplo', {'t': 'Repartir en la razón 4 : 5',
+                         'p': ['Partes: 4 + 5 = 9',
+                               'Cada parte: 450 ÷ 9 = 50 libros',
+                               'Sede A: 4 × 50 = 200. Sede B: 5 × 50 = 250.'],
+                         'res': 'Compruebe: 200 + 250 = 450',
+                         'narra': 'Se suman las partes: cuatro más cinco, nueve. Cada parte vale cuatrocientos cincuenta entre '
+                                  'nueve: cincuenta libros. La sede A recibe doscientos y la sede B, doscientos cincuenta. Y se '
+                                  'comprueba que sumen el total.'}),
+            ('pregunta', {'q': 'En un curso, la razón entre niñas y niños es 3 : 2. ¿Qué fracción del curso son niñas?',
+                          'o': ['3/2', '2/3', '3/5', '2/5'],
+                          'r': 2,
+                          'e': 'Por cada 5 estudiantes, 3 son niñas: 3/5. 3/2 compara niñas con niños (parte con parte), no '
+                               'con el total.'}),
+            ('ideas', {'t': 'Parte-parte y parte-todo', 'icono': 'banco-c-emo-pensando',
+                       'p': ['Niñas : niños = 3 : 2 (parte con parte).',
+                             'Niñas : total = 3 : 5 (parte con todo).',
+                             'Para pasar de una a otra, sume las partes.'],
+                       'narra': 'Niñas a niños, tres a dos, compara parte con parte. Niñas al total, tres a cinco, compara parte '
+                                'con todo. Para pasar de una a otra, se suman las partes.'}),
+            ('pregunta', {'q': 'Un premio de $1 200 000 se reparte entre tres grupos en razón 2 : 3 : 5. ¿Cuánto recibe el '
+                               'grupo que más recibe?',
+                          'o': ['$400 000', '$500 000', '$240 000', '$600 000'],
+                          'r': 3,
+                          'e': 'Partes: 2 + 3 + 5 = 10; cada parte vale 120 000. El grupo mayor recibe 5 × 120 000 = 600 000. '
+                               '$400 000 sería repartir en partes iguales.'}),
+            ('pregunta', {'q': 'En un mapa a escala 1 : 50 000, el colegio y el puesto de salud están a 6 cm. ¿Cuál es la '
+                               'distancia real?',
+                          'o': ['3 km', '30 km', '300 m', '0,3 km'],
+                          'r': 0,
+                          'e': '6 × 50 000 = 300 000 cm. Como 100 000 cm son 1 km, la distancia es 3 km.'}),
+            ('cierre', {'p': ['Repartir en a : b: divida entre a + b partes.',
+                              'Parte con parte no es parte con todo.',
+                              'Escala 1 : n: multiplique por n y convierta unidades.'],
+                        'narra': 'Para recordar: para repartir, divida entre la suma de las partes; parte con parte no es parte '
+                                 'con todo; y en una escala, multiplique y convierta unidades. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

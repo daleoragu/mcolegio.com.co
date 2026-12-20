@@ -190,4 +190,66 @@ VIDEOS = [
                                  'respetuosa de la dignidad. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'convivencia', 'tema': 'Manual de convivencia', 'titulo': 'El manual de convivencia', 'guia': 'orientadora',
+        'escenas': [
+            ('portada', {'sub': 'Qué incluye, cómo se construye y cuáles son sus límites',
+                         'narra': 'Hola. El manual de convivencia es la carta de navegación de la vida diaria del colegio. Veamos '
+                                  'qué debe incluir, cómo se construye y hasta dónde puede llegar.'}),
+            ('ideas', {'t': 'Qué es', 'icono': 'banco-c-len-pergamino',
+                       'p': ['Ley 115, art. 87: define derechos y obligaciones de los estudiantes.',
+                             'Al firmar la matrícula, familias y estudiantes lo aceptan.',
+                             'Lo adopta el consejo directivo (Decreto 1860, art. 23).'],
+                       'narra': 'El artículo 87 de la Ley 115 dice que cada establecimiento tendrá un reglamento o manual de '
+                                'convivencia, que define los derechos y obligaciones de los estudiantes, y que al firmar la '
+                                'matrícula se acepta. Lo adopta el consejo directivo, según el artículo 23 del Decreto 1860.'}),
+            ('situacion', {'lugar': 'consejo directivo',
+                           'ctx': 'Proponen agregar al manual una norma que prohíba matricular estudiantes con tatuajes.',
+                           'd': [('padre-piensa', 'Si la mayoría vota a favor, ¿se puede incluir en el manual?'),
+                                 ('orientadora-explica', 'No: el manual no puede ir contra derechos fundamentales, aunque se vote.')],
+                           'narra': 'Veamos esta discusión en el consejo directivo.'}),
+            ('ideas', {'t': 'Qué debe incluir', 'ancho': True,
+                       'p': ['Derechos y deberes de estudiantes, docentes y familias.',
+                             'La ruta de atención integral y sus protocolos (Ley 1620, art. 21).',
+                             'Procedimientos con debido proceso y medidas pedagógicas.',
+                             'Mecanismos de participación y de conciliación.'],
+                       'narra': 'El manual incluye los derechos y deberes de la comunidad; la ruta de atención integral y los '
+                                'protocolos, como exige el artículo 21 de la Ley 1620; los procedimientos con debido proceso y las '
+                                'medidas pedagógicas; y los mecanismos de participación y conciliación.'}),
+            ('pregunta', {'q': '¿Qué órgano del gobierno escolar adopta el manual de convivencia?',
+                          'o': ['El consejo académico.', 'El comité escolar de convivencia.', 'El consejo directivo.',
+                                'El consejo de padres.'],
+                          'r': 2,
+                          'e': 'El art. 23 del Decreto 1860 incluye entre las funciones del consejo directivo adoptar el manual '
+                               'de convivencia y el reglamento de la institución.'}),
+            ('ejemplo', {'t': 'Construirlo con todos',
+                         'p': ['Mesas de trabajo con estudiantes, familias, docentes y directivos.',
+                               'Revisión de la ruta y los protocolos de la Ley 1620.',
+                               'Adopción en el consejo directivo y difusión a toda la comunidad.'],
+                         'res': 'Participativo, actualizado y conocido por todos',
+                         'narra': 'La Ley 1620 dice que el manual es una herramienta construida, evaluada y ajustada por la '
+                                  'comunidad educativa, con participación activa de estudiantes y familias. Se adopta en el '
+                                  'consejo directivo y se da a conocer a todos.'}),
+            ('pregunta', {'q': 'Un consejo directivo quiere incluir en el manual la prohibición de matricular estudiantes con '
+                               'tatuajes. ¿Qué es lo correcto?',
+                          'o': ['Incluirla si la mayoría vota a favor.', 'Incluirla solo para bachillerato.',
+                                'Incluirla si las familias firman la matrícula.',
+                                'No incluirla, porque vulnera derechos fundamentales.'],
+                          'r': 3, 'situacional': True,
+                          'e': 'El manual está por debajo de la Constitución y la ley: no puede negar el derecho a la educación '
+                               'por la apariencia. Ni el voto ni la firma de la matrícula lo hacen válido.'}),
+            ('pregunta', {'q': 'Según el art. 21 de la Ley 1620 de 2013, ¿qué debe incluir el manual de convivencia?',
+                          'o': ['La ruta de atención integral y los protocolos de la ley.', 'Solo la lista de sanciones.',
+                                'El horario de los docentes.', 'El presupuesto del colegio.'],
+                          'r': 0,
+                          'e': 'El art. 21 dice que el manual de convivencia deberá incluir la ruta de atención integral y los '
+                               'protocolos de que trata la ley.'}),
+            ('cierre', {'p': ['Hace parte del PEI y lo adopta el consejo directivo.',
+                              'Incluye la ruta de atención y sus protocolos.',
+                              'No puede vulnerar derechos fundamentales.'],
+                        'narra': 'Para recordar: el manual hace parte del PEI y lo adopta el consejo directivo; incluye la ruta '
+                                 'de atención y sus protocolos; y no puede vulnerar derechos fundamentales. Ahora, haga el reto '
+                                 'del tema.'}),
+        ],
+    },
 ]

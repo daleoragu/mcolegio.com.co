@@ -179,4 +179,61 @@ VIDEOS = [
                                  'es mostrar otra explicación y fortalecer es descartarla. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'lectura', 'tema': 'Función de un enunciado', 'titulo': '¿Para qué está esta frase?', 'guia': 'docente-rural',
+        'escenas': [
+            ('portada', {'sub': 'La función de un enunciado y la pista de los conectores',
+                         'narra': 'Hola. Muchas preguntas no piden qué dice una frase, sino para qué está en el texto. Veamos '
+                                  'cómo reconocer su función.'}),
+            ('ideas', {'t': 'Funciones frecuentes', 'ancho': True,
+                       'p': ['Ejemplificar: por ejemplo, es el caso de…',
+                             'Contrastar u objetar: sin embargo, pero, en cambio…',
+                             'Explicar una causa: porque, ya que, debido a…',
+                             'Concluir: por tanto, en consecuencia, así…'],
+                       'narra': 'Una frase puede ejemplificar, con «por ejemplo» o «es el caso de». Puede contrastar u objetar, '
+                                'con «sin embargo» o «pero». Puede explicar una causa, con «porque» o «ya que». O puede concluir, '
+                                'con «por tanto» o «en consecuencia». También puede plantear el tema o definir un término.'}),
+            ('situacion', {'lugar': 'sala de profesores',
+                           'ctx': 'Dos docentes preparan un taller de lectura crítica.',
+                           'd': [('docente-matematicas-piensa', '«¿Qué función cumple la frase?» ¿No es lo mismo que qué dice?'),
+                                 ('docente-rural-explica', 'No: pregunta qué hace la frase en el texto. Mire los conectores.')],
+                           'narra': 'Escuchemos esta conversación en la sala de profesores.'}),
+            ('ejemplo', {'t': 'Una concesión',
+                         'p': ['«Si bien las tareas en casa refuerzan hábitos,',
+                               'su exceso reduce el tiempo de juego y de descanso.»',
+                               'La primera parte admite una ventaja antes de objetar.'],
+                         'res': 'Función: concesión («si bien…», «aunque…»)',
+                         'narra': 'En esta frase, la primera parte admite una ventaja de las tareas antes de presentar la '
+                                  'objeción. Esa función se llama concesión, y suele empezar con «si bien» o «aunque».'}),
+            ('pregunta', {'q': '«El colegio amplió la jornada de lectura; por tanto, los estudiantes leen más libros al año.» '
+                               '¿Qué función cumple la parte que empieza con «por tanto»?',
+                          'o': ['Ejemplificar.', 'Concluir.', 'Contrastar.', 'Definir.'],
+                          'r': 1,
+                          'e': '«Por tanto» introduce una conclusión a partir de lo anterior.'}),
+            ('ideas', {'t': 'Cómo responder', 'icono': 'banco-c-len-libro',
+                       'p': ['Lea la frase anterior y la siguiente.',
+                             'Busque el conector: es la pista principal.',
+                             'Pregúntese qué hace la frase, no qué dice.'],
+                       'narra': 'Para responder, lea la frase anterior y la siguiente, porque la función se ve en la relación '
+                                'entre ellas. Busque el conector, que es la pista principal. Y pregúntese qué hace la frase, no '
+                                'qué dice.'}),
+            ('pregunta', {'q': '«Muchos creen que repetir el año ayuda a aprender. Sin embargo, varios estudios señalan que '
+                               'aumenta la deserción.» ¿Qué función cumple la segunda oración?',
+                          'o': ['Dar un ejemplo de la primera.', 'Explicar la causa de la primera.', 'Definir un término.',
+                                'Objetar la idea de la primera.'],
+                          'r': 3,
+                          'e': 'El conector «sin embargo» introduce una objeción a lo que «muchos creen».'}),
+            ('pregunta', {'q': '«Las fracciones cuestan a muchos estudiantes. Por ejemplo, creen que 1/4 es mayor que 1/3 '
+                               'porque 4 es mayor que 3.» ¿Qué función cumple la segunda oración?',
+                          'o': ['Ejemplificar la dificultad.', 'Concluir el texto.', 'Objetar la primera oración.',
+                                'Plantear un tema nuevo.'],
+                          'r': 0,
+                          'e': '«Por ejemplo» introduce un caso concreto de la dificultad que plantea la primera oración.'}),
+            ('cierre', {'p': ['Pregunte qué hace la frase, no qué dice.',
+                              'Los conectores son la pista principal.',
+                              'Lea la frase anterior y la siguiente.'],
+                        'narra': 'Para recordar: pregunte qué hace la frase, no qué dice; los conectores son la pista principal; '
+                                 'y lea siempre la frase anterior y la siguiente. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

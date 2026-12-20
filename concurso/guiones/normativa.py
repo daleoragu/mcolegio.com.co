@@ -184,4 +184,62 @@ VIDEOS = [
                                  'una obligación; y ninguna sanción puede maltratar ni humillar. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'normativa', 'tema': 'Ley 715 y Decreto 1075', 'titulo': 'Ley 715: las funciones del rector',
+        'guia': 'coordinadora',
+        'escenas': [
+            ('portada', {'sub': 'El artículo 10 de la Ley 715 de 2001',
+                         'narra': 'Hola. La Ley 715 de 2001 aparece en casi todas las pruebas de directivos. Veamos las '
+                                  'funciones del rector que fija su artículo 10.'}),
+            ('ideas', {'t': 'La Ley 715 en pocas palabras', 'icono': 'banco-c-soc-balanza',
+                       'p': ['Distribuye competencias entre la Nación y las entidades territoriales.',
+                             'Regula el Sistema General de Participaciones (SGP).',
+                             'El art. 10 fija las funciones de rectores y directores.'],
+                       'narra': 'La Ley 715 distribuye competencias entre la Nación y las entidades territoriales, y regula los '
+                                'recursos del Sistema General de Participaciones. Su artículo 10 fija las funciones de los '
+                                'rectores y directores de las instituciones públicas.'}),
+            ('situacion', {'lugar': 'coordinación',
+                           'ctx': 'Un docente pregunta quién decide la asignación académica del próximo año.',
+                           'd': [('docente-matematicas-piensa', '¿La asignación académica la decide la coordinación o la secretaría?'),
+                                 ('coordinadora-explica', 'La distribuye el rector, según el artículo 10 de la Ley 715.')],
+                           'narra': 'Una pregunta frecuente en la sala de profesores.'}),
+            ('ideas', {'t': 'Funciones del rector (art. 10)', 'ancho': True,
+                       'p': ['Dirigir la preparación del PEI con la comunidad (10.1).',
+                             'Presidir el consejo directivo y el consejo académico (10.2).',
+                             'Distribuir las asignaciones académicas (10.9).',
+                             'Evaluar cada año el desempeño del personal a su cargo (10.10).'],
+                       'narra': 'Entre sus funciones están: dirigir la preparación del PEI con la comunidad; presidir el consejo '
+                                'directivo y el consejo académico; distribuir las asignaciones académicas; y realizar la evaluación '
+                                'anual del desempeño de los docentes, directivos docentes y administrativos a su cargo.'}),
+            ('pregunta', {'q': '¿Quién preside el consejo académico de una institución educativa oficial?',
+                          'o': ['El coordinador académico.', 'El rector.', 'El docente más antiguo.', 'El jefe de área.'],
+                          'r': 1,
+                          'e': 'El art. 10.2 de la Ley 715 asigna al rector presidir el consejo directivo y el consejo '
+                               'académico, y coordinar los órganos del gobierno escolar.'}),
+            ('ideas', {'t': 'Más funciones del rector', 'ancho': True,
+                       'p': ['Rendir informe al consejo directivo al menos cada seis meses (10.15).',
+                             'Administrar el Fondo de Servicios Educativos (10.16).',
+                             'Publicar cada semestre los horarios y la carga de cada docente (10.17).'],
+                       'narra': 'El rector también rinde un informe al consejo directivo al menos cada seis meses; administra el '
+                                'Fondo de Servicios Educativos; y publica una vez al semestre los horarios y la carga docente, '
+                                'comunicándolos por escrito a las familias.'}),
+            ('pregunta', {'q': 'Según la Ley 715, ¿cada cuánto debe el rector rendir un informe al consejo directivo?',
+                          'o': ['Cada mes.', 'Cada año.', 'Al menos cada seis meses.', 'Solo cuando se lo pidan.'],
+                          'r': 2,
+                          'e': 'El art. 10.15 dice que el rector rinde un informe al consejo directivo de la institución al menos '
+                               'cada seis meses.'}),
+            ('pregunta', {'q': '¿Quién administra el Fondo de Servicios Educativos de la institución?',
+                          'o': ['El tesorero de la secretaría de educación.', 'El consejo de padres.',
+                                'El contador del municipio.', 'El rector.'],
+                          'r': 3,
+                          'e': 'El art. 10.16 asigna al rector administrar el Fondo de Servicios Educativos y los recursos que '
+                               'por incentivos se le asignen.'}),
+            ('cierre', {'p': ['Art. 10: las funciones del rector.',
+                              'Preside los consejos, distribuye la asignación y evalúa al personal.',
+                              'Informe cada seis meses y administración del FSE.'],
+                        'narra': 'Para recordar: el artículo 10 fija las funciones del rector: preside los consejos, distribuye '
+                                 'la asignación académica y evalúa al personal; rinde informe cada seis meses y administra el '
+                                 'Fondo de Servicios Educativos. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

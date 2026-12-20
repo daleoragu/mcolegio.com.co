@@ -194,4 +194,63 @@ VIDEOS = [
                                  'la meta. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'pedagogica', 'tema': 'Trabajo cooperativo', 'titulo': 'Aprendizaje cooperativo', 'guia': 'docente-rural',
+        'escenas': [
+            ('portada', {'sub': 'Más que poner a los estudiantes juntos',
+                         'narra': 'Hola. Poner a los estudiantes en grupo no basta: muchas veces uno trabaja y los demás miran. '
+                                  'Veamos qué hace que un grupo aprenda de verdad.'}),
+            ('ideas', {'t': 'Dos condiciones clave', 'icono': 'banco-c-tec-engranajes',
+                       'p': ['Interdependencia positiva: la meta exige el aporte de todos.',
+                             'Responsabilidad individual: cada uno responde por lo aprendido.',
+                             'Además: interacción, habilidades sociales y reflexión del grupo.'],
+                       'narra': 'Hay dos condiciones clave. La interdependencia positiva: el grupo solo logra la meta si todos '
+                                'aportan. Y la responsabilidad individual: cada estudiante responde por lo aprendido, no solo el '
+                                'grupo. Se suman la interacción cara a cara, las habilidades sociales y la reflexión del grupo.'}),
+            ('situacion', {'lugar': 'aula de grado octavo',
+                           'ctx': 'En un trabajo en grupo, una estudiante hace todo y los demás miran.',
+                           'd': [('estudiante-mujer-preocupa', 'Siempre termino haciendo el trabajo sola, y la nota es para todos.'),
+                                 ('docente-rural-explica', 'Vamos a cambiarlo: cada uno tendrá una parte necesaria y responderá por ella.')],
+                           'narra': 'Una queja que se escucha en muchos salones.'}),
+            ('ejemplo', {'t': 'El rompecabezas',
+                         'p': ['Cada integrante estudia un tipo de cuadrilátero.',
+                               'Se reúne con los expertos de otros grupos y vuelve a enseñarlo.',
+                               'La evaluación es individual: todos deben saber los cuatro.'],
+                         'res': 'Interdependencia + responsabilidad individual',
+                         'narra': 'En el rompecabezas, cada integrante estudia un tipo de cuadrilátero, se reúne con los '
+                                  'expertos de otros grupos y vuelve a enseñarlo a su grupo. La evaluación es individual: todos '
+                                  'deben saber los cuatro. Hay interdependencia y responsabilidad individual.'}),
+            ('pregunta', {'q': 'Una docente asigna un trabajo en grupo y pone la misma nota a todos según el producto final. '
+                               '¿Qué elemento del aprendizaje cooperativo falta?',
+                          'o': ['La interacción cara a cara.', 'La responsabilidad individual.',
+                                'El uso de material concreto.', 'La competencia entre grupos.'],
+                          'r': 1,
+                          'e': 'Sin evidencia de lo que aprendió cada estudiante, no hay responsabilidad individual: unos pueden '
+                               'aprobar sin haber aprendido.'}),
+            ('ideas', {'t': 'Roles rotativos', 'icono': 'banco-c-esc-reloj',
+                       'p': ['Coordinador, secretario, portavoz y encargado del tiempo.',
+                             'Los roles cambian en cada actividad.',
+                             'Las habilidades sociales también se enseñan.'],
+                       'narra': 'Los roles ayudan: coordinador, secretario, portavoz y encargado del tiempo, y cambian en cada '
+                                'actividad. Escuchar, turnarse y resolver desacuerdos también se enseña.'}),
+            ('pregunta', {'q': 'En la estrategia de rompecabezas, ¿qué hace cada integrante del grupo?',
+                          'o': ['Copia la parte de un compañero.', 'Escoge si participa o no.',
+                                'Se vuelve experto en una parte y la enseña a los demás.', 'Hace todo el trabajo por turnos.'],
+                          'r': 2,
+                          'e': 'Cada integrante se vuelve experto en una parte y la enseña. Así, el grupo necesita a todos.'}),
+            ('pregunta', {'q': 'Al terminar un trabajo cooperativo, ¿qué práctica ayuda más a que el grupo mejore la próxima vez?',
+                          'o': ['Que el grupo revise qué funcionó y qué debe mejorar.',
+                                'Que el docente elija al mejor estudiante del grupo.',
+                                'Cambiar de grupo a quien menos aportó, sin hablarlo.',
+                                'Evitar los desacuerdos para no perder tiempo.'],
+                          'r': 0, 'situacional': True,
+                          'e': 'La reflexión del grupo es uno de los elementos del aprendizaje cooperativo: revisar qué '
+                               'funcionó y qué mejorar.'}),
+            ('cierre', {'p': ['Interdependencia positiva: todos son necesarios.',
+                              'Responsabilidad individual: cada uno responde.',
+                              'Roles, habilidades sociales y reflexión del grupo.'],
+                        'narra': 'Para recordar: interdependencia positiva, responsabilidad individual, y roles, habilidades '
+                                 'sociales y reflexión del grupo. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

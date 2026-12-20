@@ -191,4 +191,65 @@ VIDEOS = [
                                  'Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'gestion', 'tema': 'PEI y currículo', 'titulo': 'El PEI: el proyecto de todos', 'guia': 'rector',
+        'escenas': [
+            ('portada', {'sub': 'Qué es, quién dirige su preparación y quién lo adopta',
+                         'narra': 'Hola. El proyecto educativo institucional orienta todo lo que hace un colegio. Veamos qué es, '
+                                  'cómo se construye y quién decide.'}),
+            ('ideas', {'t': 'El proyecto del colegio', 'icono': 'banco-c-esc-colegio',
+                       'p': ['Ley 115, art. 73: cada colegio debe tener su PEI.',
+                             'Incluye principios, estrategia pedagógica, plan de estudios y manual de convivencia.',
+                             'Se construye con la participación de la comunidad.'],
+                       'narra': 'El artículo 73 de la Ley 115 obliga a cada establecimiento a elaborar y poner en práctica un '
+                                'proyecto educativo institucional. Según el Decreto 1860, incluye, entre otros, los principios, '
+                                'la estrategia pedagógica, los planes de estudio, el manual de convivencia y el gobierno escolar.'}),
+            ('situacion', {'lugar': 'rectoría',
+                           'ctx': 'El colegio debe actualizar su PEI y queda poco tiempo.',
+                           'd': [('coordinador-piensa', 'Que lo escriban los directivos este fin de semana y lo presentamos.'),
+                                 ('rector-explica', 'El PEI es de todos: hagámoslo con estudiantes, familias y docentes.')],
+                           'narra': 'Veamos esta conversación en la rectoría.'}),
+            ('ideas', {'t': '¿Quién hace qué?', 'ancho': True,
+                       'p': ['El rector dirige su preparación con la comunidad (Ley 715, art. 10.1).',
+                             'El consejo directivo lo adopta, en consulta con el consejo académico.',
+                             'Cualquier estamento puede pedir modificaciones al rector.'],
+                       'narra': 'El rector dirige la preparación del PEI con la participación de la comunidad educativa, según '
+                                'el artículo 10 de la Ley 715. El consejo directivo lo adopta, en consulta con el consejo '
+                                'académico. Y cualquier estamento puede solicitar modificaciones al rector, según el artículo 15 '
+                                'del Decreto 1860.'}),
+            ('pregunta', {'q': 'Según la Ley 715 de 2001, ¿quién dirige la preparación del PEI?',
+                          'o': ['El secretario de educación.', 'El consejo de padres.', 'El personero estudiantil.',
+                                'El rector, con la participación de la comunidad educativa.'],
+                          'r': 3,
+                          'e': 'El art. 10.1 de la Ley 715 asigna al rector dirigir la preparación del PEI con la participación '
+                               'de los distintos actores de la comunidad educativa.'}),
+            ('ejemplo', {'t': 'El PEI en la vida diaria',
+                         'p': ['El plan de estudios hace parte del PEI.',
+                             'El manual de convivencia hace parte del PEI.',
+                             'Los criterios de evaluación (SIEE) se incorporan al PEI.'],
+                         'res': 'El PEI orienta todo lo que hace el colegio',
+                         'narra': 'El PEI no es un documento para guardar: el plan de estudios, el manual de convivencia y los '
+                                  'criterios de evaluación del SIEE hacen parte de él. Orienta todo lo que hace el colegio.'}),
+            ('pregunta', {'q': '¿Qué órgano adopta el PEI?',
+                          'o': ['El consejo directivo.', 'El consejo de estudiantes.', 'La asamblea de padres.',
+                                'El comité escolar de convivencia.'],
+                          'r': 0,
+                          'e': 'Según el art. 15 del Decreto 1860, el consejo directivo adopta el PEI, en consulta con el '
+                               'consejo académico.'}),
+            ('pregunta', {'q': 'Un grupo de familias propone incluir en el PEI un proyecto de huerta escolar. ¿Qué debe hacer '
+                               'el colegio?',
+                          'o': ['Rechazarla, porque solo los directivos pueden modificar el PEI.',
+                                'Recibirla y tramitarla, pues cualquier estamento puede pedir modificaciones.',
+                                'Aplicarla de inmediato, sin consultar a nadie.',
+                                'Pedir permiso al Ministerio de Educación.'],
+                          'r': 1, 'situacional': True,
+                          'e': 'Cualquier estamento puede solicitar modificaciones al rector; se discuten con los demás '
+                               'estamentos y decide el consejo directivo, previa consulta con el consejo académico.'}),
+            ('cierre', {'p': ['El PEI es obligatorio (Ley 115, art. 73).',
+                              'El rector dirige su preparación; el consejo directivo lo adopta.',
+                              'Se construye y se modifica con participación.'],
+                        'narra': 'Para recordar: el PEI es obligatorio; el rector dirige su preparación y el consejo directivo '
+                                 'lo adopta; y se construye y se modifica con participación. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]
