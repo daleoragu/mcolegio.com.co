@@ -71,6 +71,15 @@ TEMA_LECCIONES = {
     'Educación para la sexualidad y proyectos pedagógicos': ['n:ley-1620-2013', 'n:ley-115-1994'],
     'Inclusión y PIAR desde la orientación': ['n:decreto-1421-2017'],
     'Familias y escuela para padres': ['n:ley-2025-2020', 'n:decreto-459-2024'],
+    # Saberes de lengua castellana (docente de lenguaje)
+    'Referentes del área de lenguaje': ['m:lineamientos-lenguaje', 'm:estandares-lenguaje', 'm:dba-lenguaje', 'n:ley-115-1994'],
+    'Enfoque y competencias del lenguaje': ['m:lineamientos-lenguaje'],
+    'Comprensión e interpretación textual': ['m:lineamientos-lenguaje', 'm:estandares-lenguaje'],
+    'Producción textual': ['m:estandares-lenguaje', 'm:dba-lenguaje'],
+    'Literatura y formación de lectores': ['m:estandares-lenguaje', 'm:lineamientos-lenguaje'],
+    'Medios de comunicación y otros sistemas simbólicos': ['m:estandares-lenguaje'],
+    'Ética de la comunicación y diversidad': ['m:estandares-lenguaje', 'm:lineamientos-lenguaje'],
+    'Sistemas de significación y metacognición': ['m:lineamientos-lenguaje', 'm:dba-lenguaje'],
 }
 
 
@@ -80,6 +89,10 @@ ORDEN_TEMAS = {
                     'Detección, protocolos y remisión', 'Confidencialidad, registro y seguimiento',
                     'Proyecto de vida y orientación socio-ocupacional', 'Educación para la sexualidad y proyectos pedagógicos',
                     'Inclusión y PIAR desde la orientación', 'Familias y escuela para padres'],
+    'disc_lenguaje': ['Referentes del área de lenguaje', 'Enfoque y competencias del lenguaje',
+                      'Comprensión e interpretación textual', 'Producción textual', 'Literatura y formación de lectores',
+                      'Medios de comunicación y otros sistemas simbólicos', 'Ética de la comunicación y diversidad',
+                      'Sistemas de significación y metacognición'],
 }
 
 

@@ -519,8 +519,8 @@ class PistasYPorQue(TestCase):
         self.assertEqual((p.dificultad, p.lista_pistas(), p.lista_por_que()), (4, ['Pista uno', 'Pista dos'], ['no 1', 'no 2', 'sí 3', 'no 4']))
 
     def test_ampliacion_bien_formada(self):
-        from concurso.banco import AMPLIACION, ORIENTACION
-        datos = json.loads(AMPLIACION.read_text(encoding='utf-8')) + json.loads(ORIENTACION.read_text(encoding='utf-8'))
+        from concurso.banco import AMPLIACION, LENGUAJE, ORIENTACION
+        datos = [p for a in (AMPLIACION, ORIENTACION, LENGUAJE) for p in json.loads(a.read_text(encoding='utf-8'))]
         claves = set()
         for p in datos:
             self.assertNotIn(p['clave'], claves)
@@ -671,6 +671,42 @@ class CapacitacionesPorCargo(TestCase):
         r = self.client.get('/concurso/guias/?ruta=orientador')
         self.assertContains(r, 'El orientador en la convivencia escolar')
         self.assertNotContains(self.client.get('/concurso/guias/?ruta=matematicas'), 'El orientador en la convivencia escolar')
+
+    def test_unidad_de_lenguaje_completa(self):
+        from concurso import lecciones as L
+        from concurso.banco import LENGUAJE, cargar_base, cargar_guias
+        from concurso.models import Guia
+        datos = json.loads(LENGUAJE.read_text(encoding='utf-8'))
+        self.assertGreaterEqual(len(datos), 40)
+        self.assertEqual(cargar_base(archivo=LENGUAJE), 0)                 # la migración ya las cargó
+        self.assertEqual(cargar_guias(), 0)
+        d = self.client.get('/concurso/preguntas/lenguaje/').json()['preguntas']
+        self.assertEqual(len([q for q in d if q['c'] == 'disc_lenguaje']), len(datos))
+        # cada tema tiene su guía y sus lecciones con los referentes del MEN
+        temas = {p['tema'] for p in datos}
+        guias = set(Guia.objects.filter(seccion='disc_lenguaje', rutas__contains='lenguaje').values_list('tema', flat=True))
+        self.assertEqual(temas, guias)
+        self.assertTrue(temas <= set(L.TEMA_LECCIONES))
+        self.assertEqual(set(L.ORDEN_TEMAS['disc_lenguaje']), temas)
+        self.assertIn('m:dba-lenguaje', L.para_inicio()['unidad']['disc_lenguaje'])
+        # las respuestas correctas no se amontonan en una sola letra
+        from collections import Counter
+        self.assertLess(max(Counter(p['correcta'] for p in datos).values()), len(datos) / 2)
+        # no se cuela en otras capacitaciones
+        for otra in ('matematicas', 'ingles', 'orientador'):
+            comps = {q['c'] for q in self.client.get(f'/concurso/preguntas/{otra}/').json()['preguntas']}
+            self.assertNotIn('disc_lenguaje', comps, otra)
+        from concurso.views import _resumen_rutas
+        len_ = next(x for x in _resumen_rutas() if x['id'] == 'lenguaje')
+        self.assertTrue(len_['completa'])
+        temas_u = next(c for c in len_['componentes'] if c['id'] == 'disc_lenguaje')['temas']
+        self.assertEqual(temas_u[0], 'Referentes del área de lenguaje')
+        self.assertEqual(len(temas_u), 8)
+        r = self.client.get('/concurso/curso/lenguaje/')
+        self.assertContains(r, 'Saberes de lengua castellana')
+        r = self.client.get('/concurso/men/dba-lenguaje/presentacion/')
+        self.assertEqual(r.status_code, 200)
+        self.assertNotContains(self.client.get('/concurso/guias/?ruta=matematicas'), 'Sistemas de significación y metacognición')
 
     def test_guias_y_documentos_comunes_llegan_a_las_areas_nuevas(self):
         r = self.client.get('/concurso/guias/?ruta=lenguaje')

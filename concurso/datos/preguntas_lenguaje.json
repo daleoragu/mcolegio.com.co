@@ -1,0 +1,1394 @@
+[
+ {
+  "clave": "le-re-01",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Referentes del área de lenguaje",
+  "contexto": "",
+  "enunciado": "¿Cuáles son los cinco factores de organización de los Estándares Básicos de Competencias del Lenguaje?",
+  "opciones": [
+   "Producción textual; comprensión e interpretación textual; literatura; medios de comunicación y otros sistemas simbólicos; y ética de la comunicación.",
+   "Fonética, morfología, sintaxis, semántica y pragmática.",
+   "Gramática, literatura, redacción, comprensión lectora y expresión oral.",
+   "Lectura, escritura, ortografía, caligrafía y oratoria."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Estándares organizan las competencias del lenguaje en cinco factores, que son las columnas de los cuadros de cada grupo de grados.\n\nFuente: Estándares Básicos de Competencias del Lenguaje (MEN, 2006), pág. 29 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Son los cinco factores que nombran los Estándares.",
+   "Son niveles de análisis de la lengua, no los factores de los Estándares.",
+   "Se parece, pero no es la organización de los Estándares: faltan los medios y la ética de la comunicación.",
+   "Mezcla habilidades y aspectos formales; no corresponde a los factores de los Estándares."
+  ],
+  "pistas": [
+   "Uno de los factores es transversal y tiene que ver con el respeto en la comunicación.",
+   "Otro factor incluye la imagen y los medios masivos."
+  ]
+ },
+ {
+  "clave": "le-re-02",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Referentes del área de lenguaje",
+  "contexto": "",
+  "enunciado": "Según los DBA de Lenguaje (V.2), ¿cuáles son los tres elementos de cada DBA?",
+  "opciones": [
+   "El objetivo, la actividad y la evaluación.",
+   "El enunciado, las evidencias de aprendizaje y el ejemplo.",
+   "El estándar, el logro y el indicador de desempeño.",
+   "El eje, el factor y el subproceso."
+  ],
+  "correcta": 1,
+  "explicacion": "Cada DBA tiene un enunciado, unas evidencias de aprendizaje que lo hacen observable y un ejemplo que lo concreta.\n\nFuente: Derechos Básicos de Aprendizaje de Lenguaje V.2 (MEN, 2016), págs. 6 y 7 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Es la estructura de una clase, no la de un DBA.",
+   "Son los tres elementos que describe el documento.",
+   "Son términos de otros instrumentos de planeación, no la estructura de los DBA.",
+   "Mezcla términos de los Lineamientos (eje) y de los Estándares (factor, subproceso)."
+  ],
+  "pistas": [
+   "Uno de los elementos hace observable el aprendizaje.",
+   "Otro concreta el aprendizaje con un caso."
+  ]
+ },
+ {
+  "clave": "le-re-03",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Referentes del área de lenguaje",
+  "contexto": "En la reunión de área, un docente propone dictar el DBA 1 de lenguaje en el primer periodo, el 2 en el segundo y así sucesivamente, «porque así están numerados».",
+  "enunciado": "¿Qué responde mejor la coordinadora?",
+  "opciones": [
+   "Sí, pero solo en los grados de primaria.",
+   "Sí: los DBA están numerados en el orden en que deben enseñarse.",
+   "No: la numeración no define un orden; se planean experiencias que aporten a varios DBA a lo largo del año.",
+   "No: los DBA no se usan en la planeación de lenguaje."
+  ],
+  "correcta": 2,
+  "explicacion": "Los DBA expresan aprendizajes que se esperan al final del año. El documento aclara que su numeración no define un orden de trabajo en el aula.\n\nFuente: Derechos Básicos de Aprendizaje de Lenguaje V.2 (MEN, 2016), pág. 7 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "La aclaración vale para todos los grados.",
+   "El documento dice lo contrario: «Los DBA están numerados pero esto no define un orden de trabajo en el aula».",
+   "Corresponde a lo que dice el documento.",
+   "Los DBA sí son un referente para planear; lo que no hacen es fijar un orden."
+  ],
+  "pistas": [
+   "¿Qué dice el documento sobre la numeración de los DBA?",
+   "Los DBA son aprendizajes para alcanzar al final del año."
+  ]
+ },
+ {
+  "clave": "le-re-04",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Referentes del área de lenguaje",
+  "contexto": "",
+  "enunciado": "En los Estándares de Lenguaje, cada estándar se presenta con:",
+  "opciones": [
+   "Un enunciado identificador y unos subprocesos.",
+   "Una competencia y una rúbrica de evaluación.",
+   "Un objetivo general y unos objetivos específicos.",
+   "Un tema y una lista de contenidos."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Estándares de Lenguaje tienen un enunciado identificador (lo que se espera) y unos subprocesos que lo desglosan.\n\nFuente: Estándares Básicos de Competencias del Lenguaje (MEN, 2006), pág. 30 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Es la estructura que usan los Estándares de Lenguaje.",
+   "Los Estándares no traen rúbricas.",
+   "Es la forma de redactar objetivos de un proyecto, no la de los Estándares.",
+   "Los Estándares no son listas de temas: describen competencias."
+  ],
+  "pistas": [
+   "Una parte «identifica» el estándar.",
+   "La otra lo desglosa en procesos más pequeños."
+  ]
+ },
+ {
+  "clave": "le-re-05",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Referentes del área de lenguaje",
+  "contexto": "",
+  "enunciado": "La Ley 115 de 1994 (art. 21, lit. c) incluye entre los objetivos de la básica primaria el desarrollo de las habilidades comunicativas para leer, comprender, escribir, escuchar, hablar y expresarse correctamente en lengua castellana. ¿Qué agrega ese mismo literal?",
+  "opciones": [
+   "La memorización de las reglas ortográficas de la RAE.",
+   "La enseñanza obligatoria del latín como base del castellano.",
+   "El estudio de la literatura universal desde primero.",
+   "El fomento de la afición por la lectura."
+  ],
+  "correcta": 3,
+  "explicacion": "El literal c termina con «el fomento de la afición por la lectura». También menciona la lengua materna de los grupos étnicos con tradición lingüística propia.\n\nFuente: Ley 115 de 1994, art. 21, lit. c",
+  "dificultad": 3,
+  "por_que": [
+   "La ley no habla de memorizar reglas.",
+   "La ley no menciona el latín.",
+   "El estudio de la creación literaria aparece en los objetivos de la secundaria (art. 22, lit. b), no en este literal.",
+   "Es lo que dice el lit. c."
+  ],
+  "pistas": [
+   "Tiene que ver con el gusto, no con reglas.",
+   "Piense en formar lectores."
+  ]
+ },
+ {
+  "clave": "le-re-06",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Referentes del área de lenguaje",
+  "contexto": "",
+  "enunciado": "Un docente nuevo pregunta para qué sirven los tres referentes de lenguaje. ¿Qué relación es correcta?",
+  "opciones": [
+   "Los tres dicen lo mismo con distintas palabras, así que basta con usar uno.",
+   "Los Lineamientos reemplazaron a los Estándares, y los DBA reemplazaron a los Lineamientos.",
+   "Los Lineamientos dan la concepción y los ejes del área; los Estándares, lo que se espera por grupo de grados; y los DBA, los aprendizajes estructurantes por grado.",
+   "Los Estándares son por grado; los DBA son por grupo de grados; y los Lineamientos son la lista de temas."
+  ],
+  "correcta": 2,
+  "explicacion": "Los tres se complementan: concepción y ejes (1998), competencias por grupo de grados (2006) y aprendizajes estructurantes por grado (2016).\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998); Estándares Básicos de Competencias del Lenguaje (MEN, 2006), pág. 29; Derechos Básicos de Aprendizaje de Lenguaje V.2 (MEN, 2016), pág. 5 (PDF)",
+  "dificultad": 4,
+  "por_que": [
+   "Cada uno responde a una pregunta distinta; se usan juntos.",
+   "No se reemplazan: los posteriores se construyeron sobre los anteriores.",
+   "Es la relación correcta entre los tres referentes.",
+   "Está al revés: los Estándares son por grupo de grados y los DBA, por grado. Y los Lineamientos no son una lista de temas."
+  ],
+  "pistas": [
+   "Uno es de 1998, otro de 2006 y otro de 2016.",
+   "Fíjese en «por grado» y «por grupo de grados»."
+  ]
+ },
+ {
+  "clave": "le-co-01",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Enfoque y competencias del lenguaje",
+  "contexto": "",
+  "enunciado": "Según los Lineamientos Curriculares de Lengua Castellana, el enfoque semántico-comunicativo es «semántico» porque:",
+  "opciones": [
+   "Atiende a la construcción del significado.",
+   "Clasifica las palabras según su categoría gramatical.",
+   "Estudia el origen histórico de las palabras.",
+   "Se centra en las reglas de la gramática normativa."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Lineamientos explican: «semántico en el sentido de atender a la construcción del significado y comunicativo en el sentido de tomar el acto de comunicación e interacción como unidad de trabajo».\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 25 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Corresponde a lo que dicen los Lineamientos.",
+   "Clasificar palabras es un ejercicio gramatical, no la idea del enfoque.",
+   "Eso es la etimología, no el sentido de «semántico» en este enfoque.",
+   "El enfoque se distancia de centrar la clase en la gramática normativa."
+  ],
+  "pistas": [
+   "La semántica estudia el significado.",
+   "Construir significado, no memorizar reglas."
+  ]
+ },
+ {
+  "clave": "le-co-02",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Enfoque y competencias del lenguaje",
+  "contexto": "Una docente de 7.° revisa con sus estudiantes un texto en el que se repite «el perro» en cada oración. Les pide reemplazar repeticiones con pronombres y unir las ideas con conectores como «sin embargo» y «por eso».",
+  "enunciado": "¿Qué competencia está trabajando principalmente?",
+  "opciones": [
+   "Competencia literaria.",
+   "Competencia poética.",
+   "Competencia enciclopédica.",
+   "Competencia textual."
+  ],
+  "correcta": 3,
+  "explicacion": "La competencia textual se refiere a los mecanismos que garantizan coherencia y cohesión a los enunciados y a los textos, como los conectores y los pronombres.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 28 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "La literaria se apoya en la experiencia de lectura de obras.",
+   "La poética tiene que ver con inventar mundos posibles e innovar en el uso del lenguaje.",
+   "La enciclopédica pone en juego los saberes previos del sujeto.",
+   "Conectores, pronombres y orden de las ideas son mecanismos de coherencia y cohesión: competencia textual."
+  ],
+  "pistas": [
+   "Conectores y pronombres sirven para «tejer» el texto.",
+   "Piense en coherencia y cohesión."
+  ]
+ },
+ {
+  "clave": "le-co-03",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Enfoque y competencias del lenguaje",
+  "contexto": "",
+  "enunciado": "Un estudiante de 10.° escribe una solicitud formal al rector con el mismo tono que usa para chatear con sus amigos. ¿Qué competencia necesita fortalecer sobre todo?",
+  "opciones": [
+   "Gramatical",
+   "Pragmática o sociocultural",
+   "Poética",
+   "Literaria"
+  ],
+  "correcta": 1,
+  "explicacion": "Ajustar el registro y el tono a la situación y al interlocutor es parte de la competencia pragmática: el reconocimiento y el uso de las reglas contextuales de la comunicación.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 28 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "El problema no está en las reglas sintácticas o morfológicas, sino en el uso según la situación.",
+   "Reconocer el contexto y escoger el registro adecuado es competencia pragmática.",
+   "No se trata de inventar mundos posibles ni de un estilo propio.",
+   "No se trata de la experiencia de lectura de obras."
+  ],
+  "pistas": [
+   "El texto puede estar bien escrito y aun así no ser adecuado.",
+   "Piense en el contexto y el interlocutor."
+  ]
+ },
+ {
+  "clave": "le-co-04",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Enfoque y competencias del lenguaje",
+  "contexto": "",
+  "enunciado": "Según los Lineamientos, la competencia poética se entiende como la capacidad de un sujeto para:",
+  "opciones": [
+   "Recitar poemas de memoria con buena entonación.",
+   "Inventar mundos posibles a través de los lenguajes e innovar en el uso de los mismos.",
+   "Identificar la métrica y la rima de un poema.",
+   "Conocer un número significativo de obras literarias."
+  ],
+  "correcta": 1,
+  "explicacion": "La competencia poética tiene que ver con inventar mundos posibles a través de los lenguajes, innovar en su uso y buscar un estilo personal.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 29 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "Recitar puede ser una actividad, pero no es la definición de la competencia.",
+   "Es la definición de los Lineamientos.",
+   "Analizar la métrica es un saber sobre la poesía, no la competencia poética.",
+   "Eso describe la competencia literaria, no la poética."
+  ],
+  "pistas": [
+   "La competencia poética no se limita a la poesía.",
+   "Piense en crear e innovar."
+  ]
+ },
+ {
+  "clave": "le-co-05",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Enfoque y competencias del lenguaje",
+  "contexto": "",
+  "enunciado": "Según los Estándares de Lenguaje, ¿cuáles son los tres campos fundamentales desde los que se propone la formación en lenguaje?",
+  "opciones": [
+   "La lingüística, la filología y la historia de la lengua.",
+   "La lectura en voz alta, la lectura silenciosa y la lectura en casa.",
+   "La pedagogía de la lengua castellana, la pedagogía de la literatura y la pedagogía de otros sistemas simbólicos.",
+   "La ortografía, la caligrafía y la gramática."
+  ],
+  "correcta": 2,
+  "explicacion": "Los Estándares proponen tres campos: una pedagogía de la lengua castellana, una de la literatura y una de otros sistemas simbólicos.\n\nFuente: Estándares Básicos de Competencias del Lenguaje (MEN, 2006), pág. 24 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Son disciplinas académicas, no los campos pedagógicos de los Estándares.",
+   "Son modalidades de lectura, no campos de formación.",
+   "Son los tres campos que nombran los Estándares.",
+   "Son aspectos formales de la lengua, no los campos de los Estándares."
+  ],
+  "pistas": [
+   "Los tres empiezan con la palabra «pedagogía».",
+   "Uno de ellos va más allá de lo verbal."
+  ]
+ },
+ {
+  "clave": "le-co-06",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Enfoque y competencias del lenguaje",
+  "contexto": "",
+  "enunciado": "Un estudiante entiende un texto sobre la siembra de café porque su familia vive del cultivo y conoce el proceso. ¿Qué competencia de las que proponen los Lineamientos se pone en juego?",
+  "opciones": [
+   "Competencia semántica",
+   "Competencia enciclopédica",
+   "Competencia textual",
+   "Competencia gramatical"
+  ],
+  "correcta": 1,
+  "explicacion": "La competencia enciclopédica es la capacidad de poner en juego los saberes que el sujeto ha construido en su cultura, en la escuela y en su entorno local y familiar.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 28 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "La semántica es reconocer y usar los significados y el léxico según el contexto; aquí lo central es el saber previo del entorno.",
+   "Usa saberes de su entorno familiar para comprender: competencia enciclopédica.",
+   "La textual se refiere a la coherencia y la cohesión.",
+   "La gramatical se refiere a las reglas de la lengua."
+  ],
+  "pistas": [
+   "El estudiante trae algo de su casa a la lectura.",
+   "Piense en una enciclopedia personal."
+  ]
+ },
+ {
+  "clave": "le-lc-01",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Comprensión e interpretación textual",
+  "contexto": "",
+  "enunciado": "Según los Lineamientos Curriculares de Lengua Castellana, leer es:",
+  "opciones": [
+   "Un proceso de construcción de significados a partir de la interacción entre el texto, el contexto y el lector.",
+   "Leer en voz alta con fluidez y buena entonación.",
+   "Decodificar correctamente las letras y las palabras de un texto.",
+   "Extraer el único significado que el autor puso en el texto."
+  ],
+  "correcta": 0,
+  "explicacion": "Para los Lineamientos, el significado no está solo en el texto: se construye en la interacción entre texto, contexto y lector.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 47 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Es la definición de los Lineamientos.",
+   "La fluidez es una habilidad, no la definición de lectura.",
+   "Decodificar es necesario, pero no es todo: leer es construir significado.",
+   "El significado no está solo en el texto; depende también del lector y del contexto."
+  ],
+  "pistas": [
+   "Son tres factores los que interactúan.",
+   "El significado no está solo en el texto."
+  ]
+ },
+ {
+  "clave": "le-lc-02",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Comprensión e interpretación textual",
+  "contexto": "",
+  "enunciado": "En un cuento leído en 4.°, la docente pregunta: «¿Qué le regaló el abuelo a Camila?». La respuesta está escrita en el texto. ¿A qué nivel de lectura corresponde?",
+  "opciones": [
+   "Literal",
+   "Inferencial",
+   "Crítico-intertextual",
+   "Metacognitivo"
+  ],
+  "correcta": 0,
+  "explicacion": "La respuesta está dicha en el texto: basta con reconocerla. Es lectura literal, que los Lineamientos describen como la acción de «retener la letra».\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 74 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "La información está explícita en el texto.",
+   "La inferencia exige deducir algo que no está dicho.",
+   "El nivel crítico exige tomar posición o relacionar con otros textos.",
+   "No es un nivel de lectura de los Lineamientos; la metacognición es la regulación del propio proceso."
+  ],
+  "pistas": [
+   "¿La respuesta está escrita en el texto?",
+   "Fíjese en si basta con encontrar la frase en el cuento."
+  ]
+ },
+ {
+  "clave": "le-lc-03",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Comprensión e interpretación textual",
+  "contexto": "",
+  "enunciado": "Después de leer una fábula, la docente pregunta: «¿Por qué crees que la zorra dijo que las uvas estaban verdes?». ¿Qué nivel de lectura trabaja principalmente?",
+  "opciones": [
+   "Literal transcriptivo",
+   "Literal de paráfrasis",
+   "Inferencial",
+   "Crítico-intertextual"
+  ],
+  "correcta": 2,
+  "explicacion": "El texto no dice el motivo: el lector debe relacionar los hechos y deducirlo. Para los Lineamientos, el lector infiere cuando establece relaciones y asociaciones entre los significados.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 75 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "No se trata de reconocer palabras o frases del texto.",
+   "Parafrasear es decir con otras palabras lo que el texto dice; aquí hay que deducir lo que no dice.",
+   "Hay que deducir una intención que no está explícita: nivel inferencial.",
+   "Para el nivel crítico tendría que tomar posición o relacionar con otros textos."
+  ],
+  "pistas": [
+   "La respuesta no está escrita en la fábula.",
+   "Hay que deducir una intención."
+  ]
+ },
+ {
+  "clave": "le-lc-04",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Comprensión e interpretación textual",
+  "contexto": "Un grupo de 9.° lee una noticia sobre el cierre de una fábrica en su municipio.",
+  "enunciado": "¿Qué pregunta lleva a los estudiantes al nivel crítico-intertextual?",
+  "opciones": [
+   "¿Cómo se llama el protagonista de la noticia?",
+   "¿Qué pasó primero y qué pasó después?",
+   "¿Qué quiso decir el periodista con la palabra «insólito»?",
+   "¿Están de acuerdo con el enfoque de la noticia? ¿Cómo la presenta otro medio?"
+  ],
+  "correcta": 3,
+  "explicacion": "El nivel crítico-intertextual exige tomar posición y poner el texto en relación con otros textos y saberes.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 75 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Es una pregunta literal: el nombre está en el texto.",
+   "Ordenar los hechos es comprensión literal o, a lo sumo, de reconstrucción.",
+   "Interpretar el sentido de una palabra en contexto es un trabajo inferencial.",
+   "Valorar el enfoque y compararlo con otro medio es lectura crítica e intertextual."
+  ],
+  "pistas": [
+   "El nivel crítico pide una postura.",
+   "Lo intertextual pide relacionar con otros textos."
+  ]
+ },
+ {
+  "clave": "le-lc-05",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Comprensión e interpretación textual",
+  "contexto": "",
+  "enunciado": "En la literalidad «en el modo de la paráfrasis», según los Lineamientos, el lector:",
+  "opciones": [
+   "Relaciona el texto con otros textos de distintas épocas.",
+   "Reconoce palabras y frases con su significado de diccionario.",
+   "Dice con sus propias palabras lo que leyó, para retener el sentido.",
+   "Deduce información que no está dicha en el texto."
+  ],
+  "correcta": 2,
+  "explicacion": "En la paráfrasis el lector va más allá de transcribir: hace una traducción semántica con palabras semejantes a las del texto, y parafrasea, glosa o resume lo que lee.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), págs. 74 y 75 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "Eso es el nivel crítico-intertextual.",
+   "Eso es la literalidad transcriptiva.",
+   "Es la literalidad en el modo de la paráfrasis.",
+   "Eso es el nivel inferencial."
+  ],
+  "pistas": [
+   "Parafrasear es decir lo mismo con otras palabras.",
+   "Sigue siendo un nivel literal."
+  ]
+ },
+ {
+  "clave": "le-lc-06",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Comprensión e interpretación textual",
+  "contexto": "Un docente de 6.° va a trabajar un artículo de divulgación sobre los murciélagos.",
+  "enunciado": "¿Qué secuencia de trabajo es más coherente con los referentes del área?",
+  "opciones": [
+   "Subrayar todas las palabras desconocidas y buscarlas en el diccionario antes de leer.",
+   "Copiar el texto en el cuaderno para mejorar la ortografía.",
+   "Leer el texto en voz alta y responder un cuestionario de diez preguntas literales.",
+   "Activar saberes previos y propósito, leer verificando hipótesis y luego discutir, inferir y tomar posición."
+  ],
+  "correcta": 3,
+  "explicacion": "La comprensión es un proceso interactivo: se prepara la lectura, se verifica la comprensión mientras se lee y se profundiza después con inferencias y valoración.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), págs. 47, 74 y 75 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Buscar todas las palabras antes de leer fragmenta la lectura; el sentido también se construye por contexto.",
+   "Copiar no desarrolla la comprensión.",
+   "Se queda en el nivel literal.",
+   "Combina antes, durante y después de leer y trabaja varios niveles."
+  ],
+  "pistas": [
+   "La lectura tiene un antes, un durante y un después.",
+   "Busque la opción que no se queda en lo literal."
+  ]
+ },
+ {
+  "clave": "le-pt-01",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Producción textual",
+  "contexto": "",
+  "enunciado": "Según los Estándares de Lenguaje, al producir un texto escrito el estudiante de 1.° a 3.° debe empezar por:",
+  "opciones": [
+   "Revisar la ortografía de cada palabra antes de escribir la siguiente.",
+   "Copiar un modelo hasta memorizarlo.",
+   "Determinar el tema, el posible lector de su texto y el propósito comunicativo.",
+   "Escribir sin preocuparse por quién lo va a leer."
+  ],
+  "correcta": 2,
+  "explicacion": "El primer subproceso del estándar de producción textual de 1.° a 3.° es determinar «el tema, el posible lector de mi texto y el propósito comunicativo que me lleva a producirlo».\n\nFuente: Estándares Básicos de Competencias del Lenguaje (MEN, 2006), pág. 30 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "La revisión viene después del borrador; corregir palabra por palabra bloquea la escritura.",
+   "Copiar un modelo no es producir un texto propio.",
+   "Es el subproceso que proponen los Estándares.",
+   "Los Estándares piden tener en cuenta al posible lector."
+  ],
+  "pistas": [
+   "Todo texto tiene un destinatario y un propósito.",
+   "Piense en lo que se decide antes de escribir."
+  ]
+ },
+ {
+  "clave": "le-pt-02",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Producción textual",
+  "contexto": "",
+  "enunciado": "Un texto tiene oraciones correctas, pero salta de un tema a otro sin una idea global que las una. Según las categorías de los Lineamientos, el problema está sobre todo en:",
+  "opciones": [
+   "La microestructura",
+   "La ortografía",
+   "El nivel intertextual",
+   "La macroestructura"
+  ],
+  "correcta": 3,
+  "explicacion": "La macroestructura es la coherencia global del texto: el tema y los subtemas que le dan unidad.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), págs. 36 y 37 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "La microestructura tiene que ver con la relación entre oraciones; aquí las oraciones están bien.",
+   "El problema no es de ortografía.",
+   "El nivel intertextual tiene que ver con las relaciones con otros textos.",
+   "Falta coherencia global: macroestructura."
+  ],
+  "pistas": [
+   "Las oraciones están bien; lo que falla es el conjunto.",
+   "Piense en el tema global."
+  ]
+ },
+ {
+  "clave": "le-pt-03",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Producción textual",
+  "contexto": "",
+  "enunciado": "Los Lineamientos definen la superestructura como:",
+  "opciones": [
+   "La concordancia entre sujeto y verbo.",
+   "La relación entre el texto y otros textos.",
+   "La forma global como se organizan los componentes de un texto.",
+   "La intención del autor al escribir."
+  ],
+  "correcta": 2,
+  "explicacion": "La superestructura es el esquema de organización del texto, por ejemplo: apertura, conflicto y cierre en el cuento, o tesis y argumentos en el ensayo.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 37 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Eso pertenece a la microestructura.",
+   "Eso es lo intertextual.",
+   "Es la definición de los Lineamientos.",
+   "Eso es del nivel extratextual o pragmático."
+  ],
+  "pistas": [
+   "Piense en el «esqueleto» del texto.",
+   "El cuento y el ensayo tienen estructuras distintas."
+  ]
+ },
+ {
+  "clave": "le-pt-04",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Producción textual",
+  "contexto": "En 8.° los textos tienen muchos errores de ortografía. El docente quiere mejorar la situación.",
+  "enunciado": "¿Qué propuesta es más coherente con los referentes del área?",
+  "opciones": [
+   "Dictar una lista de reglas de acentuación y hacer planas con las palabras mal escritas.",
+   "Escribir con un propósito real, revisar los borradores con criterios acordados y corregir en ellos la ortografía.",
+   "Bajar un punto de la nota por cada error de ortografía.",
+   "Prohibir que los estudiantes escriban hasta que dominen la ortografía."
+  ],
+  "correcta": 1,
+  "explicacion": "Los referentes ponen la escritura en situaciones comunicativas reales; la ortografía se trabaja dentro de la revisión del texto, no aislada.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), págs. 22 y 31; Estándares Básicos de Competencias del Lenguaje (MEN, 2006), pág. 30 (PDF)",
+  "dificultad": 3,
+  "por_que": [
+   "Los ejercicios aislados no se transfieren bien a la escritura real.",
+   "Integra la ortografía a la revisión de textos con propósito.",
+   "Sancionar no enseña; la revisión con criterios sí.",
+   "Postergar la escritura impide aprender a escribir."
+  ],
+  "pistas": [
+   "La ortografía importa, pero dentro del texto.",
+   "Piense en borradores y revisión."
+  ]
+ },
+ {
+  "clave": "le-pt-05",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Producción textual",
+  "contexto": "",
+  "enunciado": "Según los Lineamientos, en la producción textual el nivel de control o metacognitivo se refiere a procesos como:",
+  "opciones": [
+   "La memorización de las partes de la oración.",
+   "La calificación del texto por parte del docente.",
+   "La copia y el dictado de textos modelo.",
+   "La autocorrección y la autoevaluación del proceso escritor."
+  ],
+  "correcta": 3,
+  "explicacion": "El nivel metacognitivo es la regulación consciente del propio uso del lenguaje; en la escritura, la autocorrección y la autoevaluación.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 32 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "Memorizar categorías gramaticales no es regular el propio proceso.",
+   "La calificación externa no es metacognición del estudiante.",
+   "Copiar y dictar no son procesos de regulación propia.",
+   "Es lo que dicen los Lineamientos."
+  ],
+  "pistas": [
+   "«Meta» quiere decir pensar sobre el propio proceso.",
+   "Lo hace el propio estudiante."
+  ]
+ },
+ {
+  "clave": "le-pt-06",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Producción textual",
+  "contexto": "",
+  "enunciado": "Según los Lineamientos, ¿qué se analiza en el nivel extratextual o pragmático de un texto?",
+  "opciones": [
+   "La división en párrafos.",
+   "La situación de comunicación en que se produce, su intención y su uso social.",
+   "Las citas y referencias a otros autores.",
+   "La concordancia entre género y número."
+  ],
+  "correcta": 1,
+  "explicacion": "El nivel extratextual tiene que ver con la reconstrucción del contexto o situación de comunicación, el componente ideológico y el uso social de los textos.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 36 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Eso es del nivel intratextual.",
+   "Es lo que dicen los Lineamientos.",
+   "Eso es del nivel intertextual.",
+   "Eso es del nivel intratextual (microestructura)."
+  ],
+  "pistas": [
+   "«Extra» quiere decir fuera del texto.",
+   "Piense en la situación de comunicación."
+  ]
+ },
+ {
+  "clave": "le-li-01",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Literatura y formación de lectores",
+  "contexto": "",
+  "enunciado": "Según los Estándares de Lenguaje, el factor Literatura supone:",
+  "opciones": [
+   "El análisis gramatical de los textos literarios.",
+   "La lectura exclusiva de obras clásicas españolas.",
+   "Un abordaje de la perspectiva estética del lenguaje.",
+   "La memorización de autores y corrientes literarias."
+  ],
+  "correcta": 2,
+  "explicacion": "Los Estándares aclaran que el factor Literatura supone un abordaje de la perspectiva estética del lenguaje.\n\nFuente: Estándares Básicos de Competencias del Lenguaje (MEN, 2006), pág. 29 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Usar la literatura solo para análisis gramatical la desvirtúa.",
+   "Los Estándares no limitan la literatura a una tradición.",
+   "Es lo que dicen los Estándares.",
+   "Memorizar datos no es la perspectiva estética."
+  ],
+  "pistas": [
+   "Piense en la belleza y la experiencia.",
+   "La palabra clave es «estética»."
+  ]
+ },
+ {
+  "clave": "le-li-02",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Literatura y formación de lectores",
+  "contexto": "",
+  "enunciado": "La pedagogía de la literatura, según los Estándares, busca sobre todo:",
+  "opciones": [
+   "Consolidar una tradición lectora y desarrollar el gusto por la lectura.",
+   "Que los estudiantes aprueben exámenes sobre obras obligatorias.",
+   "Que los estudiantes identifiquen figuras literarias en listas de ejemplos.",
+   "Formar escritores profesionales."
+  ],
+  "correcta": 0,
+  "explicacion": "La pedagogía de la literatura busca consolidar una tradición lectora mediante procesos sistemáticos que aporten al gusto por la lectura.\n\nFuente: Estándares Básicos de Competencias del Lenguaje (MEN, 2006), pág. 25 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Es lo que dicen los Estándares.",
+   "El control de lectura no es la finalidad.",
+   "Identificar figuras puede ser una actividad, no la finalidad.",
+   "La escuela forma lectores y escritores, no necesariamente profesionales."
+  ],
+  "pistas": [
+   "Piense en el placer de leer.",
+   "Se trata de formar lectores."
+  ]
+ },
+ {
+  "clave": "le-li-03",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Literatura y formación de lectores",
+  "contexto": "En 9.° los estudiantes dicen que «odian leer» porque cada novela termina en un cuestionario de control.",
+  "enunciado": "¿Qué estrategia favorece más la formación de lectores?",
+  "opciones": [
+   "Leer en clase solo fragmentos para analizar la gramática.",
+   "Mantener los cuestionarios y bajar la nota a quien no responda.",
+   "Cambiar la novela por un resumen para que la terminen rápido.",
+   "Crear espacios de lectura frecuente, con elección de libros y conversación sobre lo leído."
+  ],
+  "correcta": 3,
+  "explicacion": "Formar lectores exige frecuencia, elección y conversación: procesos sistemáticos que aporten al gusto por la lectura.\n\nFuente: Estándares Básicos de Competencias del Lenguaje (MEN, 2006), pág. 25 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Usar la literatura como pretexto gramatical aleja del gusto por leer.",
+   "Castigar no forma el gusto por leer.",
+   "El resumen reemplaza la experiencia de lectura.",
+   "Construye una tradición lectora con sentido para los estudiantes."
+  ],
+  "pistas": [
+   "¿Qué haría que un estudiante quiera leer?",
+   "Piense en elección y conversación."
+  ]
+ },
+ {
+  "clave": "le-li-04",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Literatura y formación de lectores",
+  "contexto": "",
+  "enunciado": "Según los Lineamientos, ¿qué se entiende por competencia literaria del profesor?",
+  "opciones": [
+   "La capacidad de recitar poemas con buena dicción.",
+   "El conocimiento directo de un número significativo de obras, surgido de la experiencia de leerlas.",
+   "El título profesional en literatura.",
+   "La capacidad de escribir novelas propias."
+  ],
+  "correcta": 1,
+  "explicacion": "Para los Lineamientos, la competencia literaria es el conocimiento directo de un número significativo de obras: un saber surgido de la experiencia de lectura.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 53 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "Recitar no es la definición.",
+   "Es la definición de los Lineamientos.",
+   "El título no garantiza la experiencia de lectura de obras.",
+   "Escribir se relaciona más con la competencia poética."
+  ],
+  "pistas": [
+   "Se trata de haber leído.",
+   "Un saber que viene de la experiencia de lectura."
+  ]
+ },
+ {
+  "clave": "le-li-05",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Literatura y formación de lectores",
+  "contexto": "",
+  "enunciado": "Los Lineamientos proponen tres dimensiones para el estudio de la literatura. ¿Cuál de estas NO es una de ellas?",
+  "opciones": [
+   "La literatura como modelo de corrección gramatical para el habla cotidiana.",
+   "La literatura como lugar de convergencia de las manifestaciones humanas, de la ciencia y de las otras artes.",
+   "La literatura como representación de la cultura y suscitación de lo estético.",
+   "La literatura como ámbito testimonial de tendencias, rasgos de la oralidad, momentos históricos, autores y obras."
+  ],
+  "correcta": 0,
+  "explicacion": "Las tres dimensiones son la representación de la cultura y lo estético, la convergencia con las ciencias y las artes, y el ámbito testimonial.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 51 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "No aparece en los Lineamientos: reduce la literatura a un modelo gramatical.",
+   "Es una de las tres dimensiones.",
+   "Es una de las tres dimensiones.",
+   "Es una de las tres dimensiones."
+  ],
+  "pistas": [
+   "Tres de las opciones hablan de cultura, artes e historia.",
+   "Busque la que reduce la literatura a la gramática."
+  ]
+ },
+ {
+  "clave": "le-li-06",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Literatura y formación de lectores",
+  "contexto": "Una docente de 10.° tiene un mito indígena sobre el origen del agua, un cuento contemporáneo sobre una sequía y una canción sobre un río contaminado.",
+  "enunciado": "¿Qué propuesta trabaja mejor el diálogo entre textos que proponen los Lineamientos?",
+  "opciones": [
+   "Memorizar la fecha de publicación de cada obra.",
+   "Comparar el mito, el cuento y la canción: qué tienen en común, qué cambia y por qué.",
+   "Hacer un resumen de cada texto por separado.",
+   "Elegir el mejor de los tres textos por votación."
+  ],
+  "correcta": 1,
+  "explicacion": "La intertextualidad pone a dialogar textos de diversa clase para construir relaciones y sentido.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 53 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Las fechas son un dato, no un diálogo entre textos.",
+   "Establece relaciones entre textos de distinta clase: diálogo intertextual.",
+   "Resumir por separado no establece relaciones.",
+   "Votar no exige relacionar los textos."
+  ],
+  "pistas": [
+   "Inter-textual: entre textos.",
+   "Busque la opción que compara y relaciona."
+  ]
+ },
+ {
+  "clave": "le-me-01",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Medios de comunicación y otros sistemas simbólicos",
+  "contexto": "",
+  "enunciado": "Según los Estándares de Lenguaje, los sistemas simbólicos tienen que ver con:",
+  "opciones": [
+   "Solo la lengua escrita.",
+   "Solo los signos matemáticos.",
+   "Lo verbal y lo no verbal, como la gestualidad, el cine, la radio, la música o la pintura.",
+   "Los símbolos patrios."
+  ],
+  "correcta": 2,
+  "explicacion": "Los Estándares dicen que estos sistemas tienen que ver con lo verbal y con lo no verbal, y dan ejemplos como la gestualidad, el cine, el video, la radio comunitaria, el grafiti, la música, la pintura y la escultura.\n\nFuente: Estándares Básicos de Competencias del Lenguaje (MEN, 2006), pág. 26 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Lo escrito es solo una parte.",
+   "No se refiere a los signos matemáticos.",
+   "Es lo que dicen los Estándares.",
+   "No se refiere a los símbolos patrios."
+  ],
+  "pistas": [
+   "Más allá de las palabras también hay lenguaje.",
+   "Piense en el cine y la música."
+  ]
+ },
+ {
+  "clave": "le-me-02",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Medios de comunicación y otros sistemas simbólicos",
+  "contexto": "En 9.° circula por el chat del curso una noticia falsa sobre el colegio, y varios estudiantes la creyeron.",
+  "enunciado": "¿Qué actividad desarrolla mejor la lectura crítica de medios?",
+  "opciones": [
+   "Comparar la misma noticia en dos medios, distinguir hechos de opiniones y verificar las fuentes.",
+   "Pedir que no lean noticias de internet porque todas son falsas.",
+   "Copiar la noticia en el cuaderno.",
+   "Prohibir el uso del celular en el colegio."
+  ],
+  "correcta": 0,
+  "explicacion": "Leer críticamente los medios es reconocer intenciones, distinguir hechos de opiniones y contrastar fuentes.\n\nFuente: Estándares Básicos de Competencias del Lenguaje (MEN, 2006), págs. 26 y 29 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Desarrolla la lectura crítica de medios.",
+   "Generalizar no es pensamiento crítico.",
+   "Copiar no desarrolla el pensamiento crítico.",
+   "Prohibir no enseña a leer críticamente."
+  ],
+  "pistas": [
+   "El objetivo es aprender a leer los medios, no evitarlos.",
+   "Piense en contrastar."
+  ]
+ },
+ {
+  "clave": "le-me-03",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Medios de comunicación y otros sistemas simbólicos",
+  "contexto": "Los estudiantes de 7.° producen un podcast sobre las tradiciones de su barrio: escriben el guion, entrevistan a vecinos, citan a quién dijo qué y lo publican en la emisora escolar.",
+  "enunciado": "¿Qué factores de los Estándares de Lenguaje se trabajan principalmente?",
+  "opciones": [
+   "Solo literatura.",
+   "Solo comprensión e interpretación textual.",
+   "Medios de comunicación y otros sistemas simbólicos, producción textual y ética de la comunicación.",
+   "Ninguno, porque es una actividad de tecnología."
+  ],
+  "correcta": 2,
+  "explicacion": "Producir un podcast con guion, destinatario y respeto por las fuentes integra medios, producción textual y ética de la comunicación.\n\nFuente: Estándares Básicos de Competencias del Lenguaje (MEN, 2006), pág. 29 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "No es una actividad centrada en literatura.",
+   "Hay comprensión, pero también producción y medios.",
+   "Integra varios factores, como piden los Estándares.",
+   "Es una actividad de lenguaje que usa la tecnología como medio."
+  ],
+  "pistas": [
+   "Un podcast es un medio y requiere un guion.",
+   "Hay entrevistas: piense en el respeto por el otro."
+  ]
+ },
+ {
+  "clave": "le-me-04",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Medios de comunicación y otros sistemas simbólicos",
+  "contexto": "",
+  "enunciado": "Un estudiante de 5.° interpreta una historieta: explica qué expresan los gestos de los personajes y por qué el último cuadro es más grande. ¿Qué está leyendo?",
+  "opciones": [
+   "Solo el texto verbal de los globos.",
+   "Un texto exclusivamente literario.",
+   "Un texto instructivo.",
+   "Un sistema simbólico que combina lo verbal y lo no verbal."
+  ],
+  "correcta": 3,
+  "explicacion": "La historieta combina palabra, imagen, gesto y composición: leerla exige interpretar lo verbal y lo no verbal.\n\nFuente: Estándares Básicos de Competencias del Lenguaje (MEN, 2006), pág. 26 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "El estudiante también interpreta gestos y tamaños, que no son verbales.",
+   "Puede tener valor literario, pero lo que se destaca aquí es la lectura de imágenes.",
+   "No es un texto para seguir instrucciones.",
+   "Interpreta lo verbal y lo no verbal juntos."
+  ],
+  "pistas": [
+   "Los gestos y el tamaño de los cuadros también «dicen» algo.",
+   "Piense en lo no verbal."
+  ]
+ },
+ {
+  "clave": "le-me-05",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Medios de comunicación y otros sistemas simbólicos",
+  "contexto": "",
+  "enunciado": "Una docente quiere trabajar la publicidad con 6.°. ¿Qué pregunta orienta mejor el análisis?",
+  "opciones": [
+   "¿A quién va dirigido el aviso, qué quiere lograr y qué recursos usa para convencer?",
+   "¿Les gusta o no les gusta el aviso?",
+   "¿El producto es caro o barato?",
+   "¿Cuántos colores tiene el aviso?"
+  ],
+  "correcta": 0,
+  "explicacion": "Analizar un mensaje publicitario es reconocer su destinatario, su intención y sus recursos persuasivos.\n\nFuente: Estándares Básicos de Competencias del Lenguaje (MEN, 2006), págs. 26 y 29 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Analiza destinatario, intención y recursos: lectura crítica del medio.",
+   "El gusto personal puede ser un inicio, pero no analiza el mensaje.",
+   "El precio no es el centro del análisis del lenguaje publicitario.",
+   "Contar colores no analiza la intención."
+  ],
+  "pistas": [
+   "Todo mensaje tiene un destinatario y una intención.",
+   "Piense en los recursos para convencer."
+  ]
+ },
+ {
+  "clave": "le-me-06",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Medios de comunicación y otros sistemas simbólicos",
+  "contexto": "",
+  "enunciado": "El docente de lenguaje propone un noticiero escolar en video. Un colega dice que eso «no es lenguaje, es tecnología». ¿Qué responder desde los referentes?",
+  "opciones": [
+   "Que tiene razón: lenguaje es solo leer y escribir textos impresos.",
+   "Que el noticiero solo sirve si se califica la ortografía de los guiones.",
+   "Que debe hacerse solo en el área de tecnología.",
+   "Que los Estándares incluyen los medios de comunicación y otros sistemas simbólicos como uno de sus cinco factores."
+  ],
+  "correcta": 3,
+  "explicacion": "Los medios y otros sistemas simbólicos son uno de los cinco factores de los Estándares de Lenguaje.\n\nFuente: Estándares Básicos de Competencias del Lenguaje (MEN, 2006), pág. 29 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Los referentes amplían el lenguaje más allá del texto impreso.",
+   "Reduce la actividad a la ortografía.",
+   "Puede articularse con tecnología, pero es propia del área de lenguaje.",
+   "Es lo que dicen los Estándares."
+  ],
+  "pistas": [
+   "Recuerde los cinco factores.",
+   "Uno de ellos incluye los medios."
+  ]
+ },
+ {
+  "clave": "le-et-01",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Ética de la comunicación y diversidad",
+  "contexto": "",
+  "enunciado": "Según los Estándares de Lenguaje, la ética de la comunicación es:",
+  "opciones": [
+   "Un tema que se ve en una unidad al final del año.",
+   "Un aspecto de carácter transversal.",
+   "Un conjunto de normas de ortografía.",
+   "Un contenido exclusivo del área de ética."
+  ],
+  "correcta": 1,
+  "explicacion": "Los Estándares dicen que la ética de la comunicación es un aspecto de carácter transversal, que se trabaja en relación con los demás factores.\n\nFuente: Estándares Básicos de Competencias del Lenguaje (MEN, 2006), pág. 29 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "No es una unidad aparte.",
+   "Es lo que dicen los Estándares.",
+   "No tiene que ver con la ortografía.",
+   "Es un factor de los Estándares de Lenguaje."
+  ],
+  "pistas": [
+   "Atraviesa todo lo que se lee, se escribe y se dice.",
+   "La palabra clave es «transversal»."
+  ]
+ },
+ {
+  "clave": "le-et-02",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Ética de la comunicación y diversidad",
+  "contexto": "Un estudiante que llegó de otra región es objeto de burlas por su acento y sus expresiones.",
+  "enunciado": "¿Cuál es la actuación más coherente con los referentes del área?",
+  "opciones": [
+   "Pedirle que no participe hasta que hable como los demás.",
+   "Corregir al estudiante delante del grupo para que hable «bien».",
+   "Ignorar las burlas porque son normales a esa edad.",
+   "Valorar la variedad del estudiante, frenar las burlas y ampliar su repertorio para usar el registro adecuado en cada situación."
+  ],
+  "correcta": 3,
+  "explicacion": "Una ética de la comunicación propicia la diversidad y el diálogo. Las variedades regionales son legítimas; la escuela amplía el repertorio sin descalificar.\n\nFuente: Estándares Básicos de Competencias del Lenguaje (MEN, 2006), págs. 23 y 29 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Excluye al estudiante.",
+   "Corregir en público descalifica y refuerza la burla.",
+   "Ignorar las burlas permite la discriminación.",
+   "Respeta la diversidad y forma en el uso adecuado según la situación."
+  ],
+  "pistas": [
+   "Las variedades regionales no son errores.",
+   "Piense en respeto y en ampliar, no en reemplazar."
+  ]
+ },
+ {
+  "clave": "le-et-03",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Ética de la comunicación y diversidad",
+  "contexto": "",
+  "enunciado": "Según los Lineamientos (1998), en Colombia la sociedad lingüística indígena es practicante de:",
+  "opciones": [
+   "Más de 500 lenguas.",
+   "64 lenguas y 292 variantes dialectales.",
+   "Una sola lengua con muchas variantes.",
+   "12 lenguas y 30 variantes dialectales."
+  ],
+  "correcta": 1,
+  "explicacion": "Los Lineamientos recogen que la sociedad lingüística indígena es practicante de 64 lenguas y 292 variantes dialectales, según los estudios de la época.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 58 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "No es el dato del documento.",
+   "Es el dato que recogen los Lineamientos.",
+   "Son muchas lenguas distintas, no una.",
+   "No es el dato del documento."
+  ],
+  "pistas": [
+   "Es más de 60 lenguas.",
+   "Las variantes son más de 200."
+  ]
+ },
+ {
+  "clave": "le-et-04",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Ética de la comunicación y diversidad",
+  "contexto": "En un debate de 10.° sobre el uso del celular en el colegio, unos pocos estudiantes acaparan la palabra y otros se burlan.",
+  "enunciado": "¿Qué estrategia es más coherente con la ética de la comunicación?",
+  "opciones": [
+   "Prohibir los debates para evitar conflictos.",
+   "Acordar turnos, escucha atenta y argumentos, y pedir que cada uno retome la idea del otro antes de responder.",
+   "Que la docente dé la conclusión sin dejar opinar.",
+   "Dejar que hable quien tenga la voz más fuerte."
+  ],
+  "correcta": 1,
+  "explicacion": "La ética de la comunicación busca que todos los involucrados puedan expresar sus opiniones, posturas y argumentos y construir acuerdos.\n\nFuente: Estándares Básicos de Competencias del Lenguaje (MEN, 2006), pág. 23 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Evitar el debate impide aprender a dialogar.",
+   "Forma en el diálogo respetuoso y argumentado.",
+   "Silencia a los estudiantes.",
+   "Deja por fuera a quienes hablan menos."
+  ],
+  "pistas": [
+   "Todos deben poder expresar su postura.",
+   "Piense en turnos y escucha."
+  ]
+ },
+ {
+  "clave": "le-et-05",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Ética de la comunicación y diversidad",
+  "contexto": "",
+  "enunciado": "Según los Estándares de Lenguaje, una ética de la comunicación:",
+  "opciones": [
+   "Propicia la diversidad, el encuentro y el diálogo de culturas.",
+   "Limita la comunicación a los temas del currículo.",
+   "Elimina las lenguas distintas del castellano en la escuela.",
+   "Unifica la forma de hablar de todos los estudiantes."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Estándares dicen que una ética de la comunicación propicia la diversidad, el encuentro y el diálogo de culturas, y que es cimiento de la convivencia y el respeto.\n\nFuente: Estándares Básicos de Competencias del Lenguaje (MEN, 2006), pág. 23 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "Es lo que dicen los Estándares.",
+   "No es lo que dicen los Estándares.",
+   "Contradice el respeto por la diversidad lingüística.",
+   "Uniformar va contra la diversidad."
+  ],
+  "pistas": [
+   "Piense en diversidad y diálogo.",
+   "Lo contrario de uniformar."
+  ]
+ },
+ {
+  "clave": "le-et-06",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Ética de la comunicación y diversidad",
+  "contexto": "",
+  "enunciado": "La Ley 115 (art. 21, lit. c) menciona, junto con la lengua castellana, el desarrollo de las habilidades comunicativas en:",
+  "opciones": [
+   "El inglés como segunda lengua obligatoria desde preescolar.",
+   "El latín y el griego.",
+   "El lenguaje de programación.",
+   "La lengua materna, en el caso de los grupos étnicos con tradición lingüística propia."
+  ],
+  "correcta": 3,
+  "explicacion": "El literal c incluye la lengua materna de los grupos étnicos con tradición lingüística propia.\n\nFuente: Ley 115 de 1994, art. 21, lit. c",
+  "dificultad": 3,
+  "por_que": [
+   "La lengua extranjera aparece en otro literal (lit. m, modificado por la Ley 1651 de 2013).",
+   "La ley no las menciona.",
+   "La ley no lo menciona.",
+   "Es lo que dice el lit. c."
+  ],
+  "pistas": [
+   "Piense en los grupos étnicos.",
+   "Tiene que ver con la diversidad lingüística."
+  ]
+ },
+ {
+  "clave": "le-si-01",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Sistemas de significación y metacognición",
+  "contexto": "",
+  "enunciado": "Según los Lineamientos, el manejo del código alfabético convencional en el niño es:",
+  "opciones": [
+   "Un requisito para empezar el grado primero.",
+   "Algo que se logra solo memorizando planas.",
+   "Un punto de llegada y no un punto de partida.",
+   "Un punto de partida: primero las letras y después el sentido."
+  ],
+  "correcta": 2,
+  "explicacion": "Los Lineamientos dicen que el manejo del código alfabético convencional es un punto de llegada y no un punto de partida en el desarrollo de la significación del niño.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 30 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "No es un requisito de ingreso.",
+   "Las planas no generan por sí solas el sentido de la escritura.",
+   "Es lo que dicen los Lineamientos.",
+   "Es lo contrario de lo que dicen los Lineamientos."
+  ],
+  "pistas": [
+   "Primero el sentido, luego el código.",
+   "Es una meta, no el inicio."
+  ]
+ },
+ {
+  "clave": "le-si-02",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Sistemas de significación y metacognición",
+  "contexto": "En transición y primero, una docente nota que los niños escriben «PTO» para «pato» y «MRP» para «mariposa».",
+  "enunciado": "¿Qué propuesta es más coherente con los Lineamientos?",
+  "opciones": [
+   "Corregir con rojo cada letra mal hecha.",
+   "Hacer planas de la letra «m» hasta que la dominen.",
+   "Crear situaciones en que escribir tenga sentido, como una lista para la tienda o una carta, y partir de lo que ya escriben.",
+   "Esperar a que todos reconozcan las vocales antes de escribir palabras."
+  ],
+  "correcta": 2,
+  "explicacion": "Los Lineamientos proponen espacios en los que la escritura tenga sentido social, y advierten que partir del fonema, la sílaba y la palabra sueltos no es pertinente como iniciación.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 30 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Corregir cada letra desconoce las hipótesis de los niños y puede bloquearlos.",
+   "Es un enfoque centrado en la relación sonido-grafía, que los Lineamientos no consideran pertinente para iniciar.",
+   "Da sentido social a la escritura y parte de las hipótesis de los niños.",
+   "Posterga la escritura con sentido."
+  ],
+  "pistas": [
+   "Los niños llegan con hipótesis sobre la escritura.",
+   "La escritura debe tener sentido social."
+  ]
+ },
+ {
+  "clave": "le-si-03",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Sistemas de significación y metacognición",
+  "contexto": "",
+  "enunciado": "En el eje de sistemas de significación de los Lineamientos, analizar en clase cómo funciona un conector y por qué cambia el sentido de una oración corresponde al nivel de:",
+  "opciones": [
+   "Construcción o adquisición",
+   "Uso",
+   "Explicación",
+   "Control"
+  ],
+  "correcta": 2,
+  "explicacion": "El nivel de explicación es la reflexión sistemática sobre el funcionamiento de los sistemas de significación: la lengua como objeto de estudio.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), págs. 31 y 32 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "La adquisición es apropiarse del sistema.",
+   "El uso es emplearlo en situaciones comunicativas.",
+   "Reflexionar sobre cómo funciona la lengua es el nivel de explicación.",
+   "El control es regular conscientemente el propio uso."
+  ],
+  "pistas": [
+   "Aquí se estudia la lengua como objeto.",
+   "Piense en explicar cómo funciona."
+  ]
+ },
+ {
+  "clave": "le-si-04",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Sistemas de significación y metacognición",
+  "contexto": "",
+  "enunciado": "Según los Lineamientos, el nivel de control del eje de sistemas de significación es:",
+  "opciones": [
+   "Un nivel metacognitivo de toma de distancia y regulación consciente de los sistemas de significación.",
+   "El examen final del periodo.",
+   "El control disciplinario de la clase de lenguaje.",
+   "La verificación de la ortografía por parte del docente."
+  ],
+  "correcta": 0,
+  "explicacion": "El nivel de control es metacognitivo: la toma de distancia y la regulación consciente de los sistemas de significación con fines comunicativos.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 32 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "Es la definición de los Lineamientos.",
+   "No es un examen.",
+   "No se refiere a la disciplina.",
+   "Lo hace el propio estudiante, no el docente."
+  ],
+  "pistas": [
+   "«Control» aquí significa regular el propio proceso.",
+   "Es un nivel metacognitivo."
+  ]
+ },
+ {
+  "clave": "le-si-05",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Sistemas de significación y metacognición",
+  "contexto": "Un estudiante de 7.° dice que «lee todo, pero no entiende nada».",
+  "enunciado": "¿Qué estrategia metacognitiva le ayuda más al estudiante?",
+  "opciones": [
+   "Preguntarse para qué lee, detenerse a verificar si entiende y decidir qué hacer cuando no entiende.",
+   "Leer el texto tres veces seguidas en voz alta.",
+   "Leer más rápido para terminar antes.",
+   "Memorizar las palabras difíciles."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Lineamientos presentan las estrategias metacognitivas como una forma eficaz de cualificar la comprensión: el lector planea, supervisa y ajusta su lectura.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 66 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Planea, supervisa y ajusta su lectura: estrategia metacognitiva.",
+   "Repetir la lectura sin un propósito no es regular la comprensión.",
+   "La velocidad no garantiza comprender.",
+   "Memorizar palabras no regula la comprensión."
+  ],
+  "pistas": [
+   "Meta-cognición: pensar sobre cómo se piensa.",
+   "El lector se pregunta si está entendiendo."
+  ]
+ },
+ {
+  "clave": "le-si-06",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Sistemas de significación y metacognición",
+  "contexto": "",
+  "enunciado": "Una docente de 3.° quiere que sus estudiantes usen la escritura para comunicar algo real a la comunidad. Según el eje de sistemas de significación, ¿qué nivel trabaja principalmente?",
+  "opciones": [
+   "Construcción o adquisición",
+   "Uso",
+   "Explicación",
+   "Control"
+  ],
+  "correcta": 1,
+  "explicacion": "El nivel de uso se refiere a emplear los sistemas de significación en contextos comunicativos reales.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 31 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Los estudiantes ya escriben; ahora usan la escritura para comunicar.",
+   "Usar la escritura en un contexto comunicativo real es el nivel de uso.",
+   "No se está reflexionando sobre cómo funciona la lengua.",
+   "No se trata, sobre todo, de regular el propio proceso."
+  ],
+  "pistas": [
+   "La clave es «comunicar algo real».",
+   "Piense en usar el sistema en contexto."
+  ]
+ }
+]
