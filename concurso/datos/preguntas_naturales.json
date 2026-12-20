@@ -1,0 +1,1394 @@
+[
+ {
+  "clave": "nat-rf-01",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Referentes y sentido del área de ciencias naturales",
+  "contexto": "",
+  "enunciado": "Según el artículo 23 de la Ley 115 de 1994, ¿cómo se llama el área obligatoria y fundamental que corresponde a la biología, la química y la física en la educación básica?",
+  "opciones": [
+   "Ciencias experimentales.",
+   "Ciencias de la vida y de la tierra.",
+   "Ciencias naturales y educación ambiental.",
+   "Biología, química y física."
+  ],
+  "correcta": 2,
+  "explicacion": "El numeral 1 del artículo 23 dice «Ciencias naturales y educación ambiental». La educación ambiental hace parte del nombre del área.\n\nFuente: Ley 115 de 1994, art. 23",
+  "dificultad": 2,
+  "por_que": [
+   "La ley no usa ese nombre.",
+   "La ley no usa ese nombre.",
+   "Es el nombre que da la ley.",
+   "En la básica no se separan en tres áreas."
+  ],
+  "pistas": [
+   "El nombre incluye algo más que «ciencias».",
+   "Piense en el ambiente."
+  ]
+ },
+ {
+  "clave": "nat-rf-02",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Referentes y sentido del área de ciencias naturales",
+  "contexto": "",
+  "enunciado": "El literal c del artículo 14 de la Ley 115 obliga a enseñar la protección del ambiente, la ecología y la preservación de los recursos naturales. ¿Cómo debe cumplirse?",
+  "opciones": [
+   "Incorporando esa formación al currículo, sin que se exija una asignatura específica.",
+   "Con una jornada ambiental al año.",
+   "Solo en el área de ciencias naturales de la secundaria.",
+   "Con una asignatura nueva de ecología en cada grado."
+  ],
+  "correcta": 0,
+  "explicacion": "El parágrafo 1 del artículo 14 dice que el estudio de estos temas, salvo los literales a) y b), no exige asignatura específica: se incorpora al currículo. Por eso se trabaja con proyectos como el PRAE.\n\nFuente: Ley 115 de 1994, art. 14, parágrafo 1",
+  "dificultad": 3,
+  "por_que": [
+   "Es lo que dice el parágrafo 1.",
+   "Una jornada aislada no incorpora la formación al currículo.",
+   "Aplica a preescolar, básica y media, y a todo el currículo.",
+   "La ley no exige una asignatura aparte."
+  ],
+  "pistas": [
+   "Lea el parágrafo 1 del artículo 14.",
+   "No hace falta una asignatura."
+  ]
+ },
+ {
+  "clave": "nat-rf-03",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Referentes y sentido del área de ciencias naturales",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos es uno de los fines de la educación del artículo 5 de la Ley 115 relacionado directamente con el área?",
+  "opciones": [
+   "La formación en el respeto a los símbolos patrios.",
+   "La adquisición de una conciencia para la conservación, protección y mejoramiento del medio ambiente y el uso racional de los recursos naturales.",
+   "La práctica del deporte competitivo.",
+   "El aprendizaje obligatorio de una lengua extranjera."
+  ],
+  "correcta": 1,
+  "explicacion": "El fin 10 del artículo 5 habla de la conciencia para la conservación, protección y mejoramiento del ambiente, la calidad de vida, el uso racional de los recursos naturales y la prevención de desastres.\n\nFuente: Ley 115 de 1994, art. 5, num. 10",
+  "dificultad": 2,
+  "por_que": [
+   "Es un fin, pero no del área de ciencias.",
+   "Es el fin 10.",
+   "No es un fin del artículo 5.",
+   "No es un fin del artículo 5."
+  ],
+  "pistas": [
+   "Busque el fin sobre el ambiente.",
+   "Es el numeral 10."
+  ]
+ },
+ {
+  "clave": "nat-rf-04",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Referentes y sentido del área de ciencias naturales",
+  "contexto": "",
+  "enunciado": "Una docente nueva quiere planear solo con los Estándares de ciencias naturales, sin leer los Lineamientos «porque son de 1998». ¿Qué le recomendaría según los Estándares?",
+  "opciones": [
+   "Que planee solo con los DBA, que son más recientes.",
+   "Que use el libro de texto, porque ya incluye los tres documentos.",
+   "Que está bien: los Estándares reemplazaron los Lineamientos.",
+   "Que lea los Estándares con el marco conceptual de los Lineamientos como punto de partida, y que use los DBA para el grado."
+  ],
+  "correcta": 3,
+  "explicacion": "Los Estándares piden no hacer «una lectura descontextualizada de los Estándares Básicos de Competencias sin tener como punto de partida el marco conceptual esbozado en los Lineamientos Curriculares». Los DBA se construyeron en coherencia con ambos.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 113 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Los DBA no son una propuesta curricular completa.",
+   "El libro no reemplaza los referentes.",
+   "Los Estándares no reemplazan los Lineamientos.",
+   "Los tres referentes se complementan."
+  ],
+  "pistas": [
+   "Los Estándares remiten a otro documento.",
+   "Los referentes se complementan."
+  ]
+ },
+ {
+  "clave": "nat-rf-05",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Referentes y sentido del área de ciencias naturales",
+  "contexto": "",
+  "enunciado": "Los estudiantes de 6.° explican muy bien el ciclo del agua en el examen, pero en diciembre arrancan musgo del bosque para el pesebre. Según los Lineamientos, ¿qué falló?",
+  "opciones": [
+   "Faltó una evaluación más difícil.",
+   "Se olvidó el regreso al mundo de la vida: el conocimiento científico no se conectó con las decisiones de la vida cotidiana.",
+   "Faltó dedicar más horas a memorizar el ciclo del agua.",
+   "El tema debió enseñarse en la secundaria."
+  ],
+  "correcta": 1,
+  "explicacion": "Los Lineamientos usan este mismo ejemplo: se parte del mundo de la vida y se vuelve a él desde las teorías científicas. Si se olvida el regreso, el conocimiento no cambia la manera de actuar.\n\nFuente: Lineamientos Curriculares de Ciencias Naturales y Educación Ambiental (MEN, 1998), págs. 6 y 7 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "Un examen más difícil no conecta con la vida.",
+   "Es la explicación de los Lineamientos.",
+   "Ya lo saben de memoria; el problema es otro.",
+   "El grado no es el problema."
+  ],
+  "pistas": [
+   "Piense en «ir y volver».",
+   "El conocimiento no llegó a la vida diaria."
+  ]
+ },
+ {
+  "clave": "nat-rf-06",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Referentes y sentido del área de ciencias naturales",
+  "contexto": "",
+  "enunciado": "Según el artículo 22 de la Ley 115, uno de los objetivos de la básica secundaria es:",
+  "opciones": [
+   "La preparación exclusiva para el examen de Estado.",
+   "La elección de una carrera científica.",
+   "La memorización de las leyes de la física y la química.",
+   "El avance en el conocimiento científico de los fenómenos físicos, químicos y biológicos, mediante la comprensión de las leyes, el planteamiento de problemas y la observación experimental."
+  ],
+  "correcta": 3,
+  "explicacion": "El literal d del artículo 22 fija ese objetivo para los grados 6.° a 9.°: comprensión de las leyes, planteamiento de problemas y observación experimental.\n\nFuente: Ley 115 de 1994, art. 22, lit. d",
+  "dificultad": 3,
+  "por_que": [
+   "No es un objetivo de la secundaria.",
+   "No es un objetivo de la ley.",
+   "La ley habla de comprensión, no de memorización.",
+   "Es el literal d del artículo 22."
+  ],
+  "pistas": [
+   "Busque los tres tipos de fenómenos.",
+   "Incluye la observación experimental."
+  ]
+ },
+ {
+  "clave": "nat-ec-01",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Estándares de ciencias naturales: columnas y entornos",
+  "contexto": "",
+  "enunciado": "¿Cómo se agrupan los grados en los Estándares Básicos de Competencias en Ciencias Naturales?",
+  "opciones": [
+   "De 1.° a 3.°, de 4.° a 5.°, de 6.° a 7.°, de 8.° a 9.° y de 10.° a 11.°.",
+   "Un estándar distinto para cada grado.",
+   "Primaria (1.° a 5.°) y secundaria (6.° a 11.°).",
+   "De 1.° a 4.°, de 5.° a 8.° y de 9.° a 11.°."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Estándares señalan lo que deben saber y saber hacer los estudiantes al finalizar cada grupo de grados: 1 a 3, 4 a 5, 6 a 7, 8 a 9 y 10 a 11.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 113 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Son los cinco grupos de grados.",
+   "Los aprendizajes por grado son los DBA.",
+   "Son cinco grupos, no dos.",
+   "No es la agrupación del documento."
+  ],
+  "pistas": [
+   "Son cinco grupos.",
+   "El primero termina en 3.°."
+  ]
+ },
+ {
+  "clave": "nat-ec-02",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Estándares de ciencias naturales: columnas y entornos",
+  "contexto": "",
+  "enunciado": "¿Cuál de estas NO es una de las tres columnas de acciones de los Estándares de ciencias naturales?",
+  "opciones": [
+   "…desarrollo compromisos personales y sociales.",
+   "…manejo conocimientos propios de las ciencias naturales.",
+   "…me aproximo al conocimiento como científico(a) natural.",
+   "…memorizo las definiciones de las ciencias naturales."
+  ],
+  "correcta": 3,
+  "explicacion": "Las tres columnas son: me aproximo al conocimiento como científico(a) natural, manejo conocimientos propios de las ciencias naturales y desarrollo compromisos personales y sociales.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 114 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Es la tercera columna.",
+   "Es la columna del medio.",
+   "Es la primera columna.",
+   "No es una columna: los estándares hablan de competencias, no de memorizar."
+  ],
+  "pistas": [
+   "Una de las opciones no aparece en el documento.",
+   "Las competencias no son memorizar."
+  ]
+ },
+ {
+  "clave": "nat-ec-03",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Estándares de ciencias naturales: columnas y entornos",
+  "contexto": "",
+  "enunciado": "En la columna «manejo conocimientos propios de las ciencias naturales», ¿qué cambia en el grupo de 10.° y 11.°?",
+  "opciones": [
+   "Se agrega la columna de educación ambiental.",
+   "El entorno vivo se refiere a los procesos biológicos y el entorno físico se divide en procesos químicos y procesos físicos.",
+   "Se elimina la columna de compromisos personales y sociales.",
+   "Desaparece el entorno vivo."
+  ],
+  "correcta": 1,
+  "explicacion": "Hasta 9.° se habla de entorno vivo, entorno físico y ciencia, tecnología y sociedad. En 10.° y 11.° el entorno físico se subdivide en procesos químicos y procesos físicos, porque el saber disciplinar es una meta y no un punto de partida.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 115 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "No se agrega esa columna.",
+   "Es lo que dice el documento.",
+   "Las tres columnas se mantienen.",
+   "El entorno vivo sigue, como procesos biológicos."
+  ],
+  "pistas": [
+   "En la media se diferencian las disciplinas.",
+   "Piense en química y física."
+  ]
+ },
+ {
+  "clave": "nat-ec-04",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Estándares de ciencias naturales: columnas y entornos",
+  "contexto": "",
+  "enunciado": "Las acciones concretas de pensamiento y de producción de los Estándares de ciencias no están numeradas. ¿Por qué?",
+  "opciones": [
+   "Porque ninguna es más importante que otra y no implican un orden: la organización depende del problema que se busca solucionar.",
+   "Porque solo son obligatorias las primeras de cada columna.",
+   "Porque cada colegio debe numerarlas en el orden del libro de texto.",
+   "Por un error de edición del documento."
+  ],
+  "correcta": 0,
+  "explicacion": "El documento dice que las acciones no están numeradas «pues ninguna de ellas es más importante que las otras», y que no implican un orden: en el proceder científico la organización responde al problema.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 113 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Es la razón que da el documento.",
+   "Todas son básicas.",
+   "El libro no define el orden.",
+   "Es una decisión explícita del documento."
+  ],
+  "pistas": [
+   "Ninguna es más importante.",
+   "El orden lo pone el problema."
+  ]
+ },
+ {
+  "clave": "nat-ec-05",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Estándares de ciencias naturales: columnas y entornos",
+  "contexto": "",
+  "enunciado": "Un docente de 8.° dedica el año a explicar los conceptos de cada tema y a evaluar con preguntas de definición; no hace indagaciones ni discute implicaciones sociales. Según los Estándares, ¿qué limita el desarrollo de la competencia?",
+  "opciones": [
+   "Nada: los conceptos son lo único que evalúa la prueba Saber.",
+   "Que debería trabajar los temas de 10.° y 11.°.",
+   "Que solo trabaja una columna: la competencia exige poner en práctica a la vez acciones de las tres columnas.",
+   "Que debería empezar por los compromisos y dejar los conceptos para el final."
+  ],
+  "correcta": 2,
+  "explicacion": "Los Estándares dicen que «solamente al llevar a la práctica simultáneamente acciones concretas de pensamiento y de producción de las tres columnas puede una persona ser competente en ciencias».\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 113 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "Los conceptos solos no hacen la competencia.",
+   "El problema no es el grado.",
+   "Es lo que dicen los Estándares.",
+   "No se trata de cambiar el orden, sino de integrar."
+  ],
+  "pistas": [
+   "Cuente cuántas columnas trabaja.",
+   "La palabra clave es «simultáneamente»."
+  ]
+ },
+ {
+  "clave": "nat-ec-06",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Estándares de ciencias naturales: columnas y entornos",
+  "contexto": "",
+  "enunciado": "¿Cuál de estas acciones de la columna «me aproximo al conocimiento como científico(a) natural» corresponde al grupo de 10.° y 11.°?",
+  "opciones": [
+   "Establezco diferencias entre modelos, teorías, leyes e hipótesis.",
+   "Hago conjeturas para responder mis preguntas.",
+   "Observo mi entorno.",
+   "Diseño y realizo experimentos modificando una sola variable."
+  ],
+  "correcta": 0,
+  "explicacion": "Las acciones crecen en complejidad (coherencia vertical). Hacer conjeturas y observar el entorno son de 1.° a 3.°; modificar una sola variable es de 4.° a 5.°; distinguir modelos, teorías, leyes e hipótesis es de 10.° a 11.°.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), págs. 132, 134 y 140 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "Es de 10.° a 11.°.",
+   "Es de 1.° a 3.°.",
+   "Es de 1.° a 3.°.",
+   "Es de 4.° a 5.°."
+  ],
+  "pistas": [
+   "Busque la acción más abstracta.",
+   "Piense en la coherencia vertical."
+  ]
+ },
+ {
+  "clave": "nat-pc-01",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Pensamiento científico e indagación",
+  "contexto": "",
+  "enunciado": "¿Cuál de estas es una pregunta investigable para una indagación en el aula de 5.°?",
+  "opciones": [
+   "¿Influye la temperatura del agua en el tiempo que tarda en disolverse una cucharada de azúcar?",
+   "¿Por qué existe el universo?",
+   "¿Es bonita la naturaleza?",
+   "¿Qué es la energía?"
+  ],
+  "correcta": 0,
+  "explicacion": "Una pregunta investigable se puede responder con observaciones o experimentos: tiene una variable que se cambia (temperatura) y otra que se mide (tiempo de disolución).\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 134 del PDF (situación de elaboración propia)",
+  "dificultad": 2,
+  "por_que": [
+   "Tiene variables que se pueden medir.",
+   "No se puede responder con una indagación escolar.",
+   "Es una pregunta de valoración, no investigable.",
+   "Es una pregunta de definición, no de investigación escolar."
+  ],
+  "pistas": [
+   "Busque algo que se pueda medir.",
+   "Debe tener una variable que cambia."
+  ]
+ },
+ {
+  "clave": "nat-pc-02",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Pensamiento científico e indagación",
+  "contexto": "",
+  "enunciado": "Un grupo siembra fríjoles iguales, en la misma tierra y con la misma agua; a unos les da sol y a otros los deja en un cuarto oscuro, y mide la altura cada semana. ¿Cuál es la variable independiente?",
+  "opciones": [
+   "El tipo de tierra.",
+   "La cantidad de luz.",
+   "La cantidad de agua.",
+   "La altura de las plantas."
+  ],
+  "correcta": 1,
+  "explicacion": "La variable independiente es la que el investigador cambia a propósito (la luz). La dependiente es la que se mide (la altura). La tierra y el agua son variables controladas: se mantienen iguales.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 134 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Es una variable controlada.",
+   "Es la que se cambia a propósito.",
+   "Es una variable controlada.",
+   "La altura es la variable dependiente: la que se mide."
+  ],
+  "pistas": [
+   "¿Qué cambió el grupo a propósito?",
+   "Lo que se mide es la dependiente."
+  ]
+ },
+ {
+  "clave": "nat-pc-03",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Pensamiento científico e indagación",
+  "contexto": "",
+  "enunciado": "En 7.°, muchos estudiantes creen que «una piedra pesada cae más rápido que una liviana», y siguen pensándolo después de la explicación. ¿Qué estrategia es más coherente con los Estándares?",
+  "opciones": [
+   "Repetir la explicación hasta que la memoricen.",
+   "Pedir que predigan qué pasará, poner a prueba la predicción soltando objetos y discutir por qué el resultado contradice su idea.",
+   "Decirles que su idea es incorrecta y pasar al siguiente tema.",
+   "Evitar el tema porque las ideas previas no se pueden cambiar."
+  ],
+  "correcta": 1,
+  "explicacion": "Las preconcepciones son resistentes al cambio. Los Estándares proponen partir de ellas y enfrentar a los estudiantes a situaciones en las que su idea no les sirva, para construir explicaciones más complejas.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), págs. 104 y 109 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Repetir no cambia la idea previa.",
+   "Parte de la idea y la pone a prueba.",
+   "Ignorar la idea previa no la cambia.",
+   "Las ideas previas sí pueden cambiar, con trabajo."
+  ],
+  "pistas": [
+   "Las ideas previas se ponen a prueba.",
+   "Piense en predecir y comprobar."
+  ]
+ },
+ {
+  "clave": "nat-pc-04",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Pensamiento científico e indagación",
+  "contexto": "",
+  "enunciado": "En una indagación, los resultados de un grupo contradicen su hipótesis. El grupo propone cambiar los datos para que «salga bien». ¿Qué orientación da el docente según los Estándares?",
+  "opciones": [
+   "Dejar el informe sin conclusión.",
+   "Aceptar el cambio para no perder la nota.",
+   "Repetir el experimento hasta obtener el resultado del libro y descartar los primeros datos.",
+   "Registrar los datos sin alterarlos, sacar conclusiones aunque no sean las esperadas y analizar posibles causas."
+  ],
+  "correcta": 3,
+  "explicacion": "Los Estándares piden registrar los resultados «sin alteración alguna» y sacar conclusiones de los experimentos aunque no se obtengan los resultados esperados. Un resultado inesperado es materia de análisis.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), págs. 134 y 136 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "Siempre hay algo que concluir.",
+   "Alterar datos va contra la ética científica.",
+   "Descartar datos que no gustan también los altera.",
+   "Es lo que piden los Estándares."
+  ],
+  "pistas": [
+   "Los datos no se cambian.",
+   "Un resultado inesperado enseña."
+  ]
+ },
+ {
+  "clave": "nat-pc-05",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Pensamiento científico e indagación",
+  "contexto": "",
+  "enunciado": "¿Cuál de estas NO es una de las grandes metas de la formación en ciencias según los Estándares?",
+  "opciones": [
+   "Desarrollar la capacidad de valorar críticamente la ciencia.",
+   "Formar científicos profesionales desde la educación básica y media.",
+   "Desarrollar la capacidad de seguir aprendiendo.",
+   "Favorecer el desarrollo del pensamiento científico."
+  ],
+  "correcta": 1,
+  "explicacion": "Las metas son favorecer el pensamiento científico, seguir aprendiendo, valorar críticamente la ciencia y aportar a la formación de miembros activos de la sociedad. El documento aclara: «Si bien no es meta de la Educación Básica y Media formar científicos».\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), págs. 105 a 107 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Es una de las metas.",
+   "El documento dice expresamente que no es una meta.",
+   "Es una de las metas.",
+   "Es una de las metas."
+  ],
+  "pistas": [
+   "El documento hace una aclaración.",
+   "No se trata de formar profesionales."
+  ]
+ },
+ {
+  "clave": "nat-pc-06",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Pensamiento científico e indagación",
+  "contexto": "",
+  "enunciado": "Un docente de 9.° hace en cada clase una demostración espectacular mientras los estudiantes miran y toman nota. Según los Estándares, ¿cómo debería cambiar su papel?",
+  "opciones": [
+   "Hacer demostraciones más llamativas.",
+   "Reemplazar las demostraciones por dictado.",
+   "Dejar que los estudiantes descubran todo solos, sin orientación.",
+   "Orientar el proceso de investigación de sus estudiantes como un acompañante, para que ellos indaguen."
+  ],
+  "correcta": 3,
+  "explicacion": "Los Estándares piden un docente cuyo papel no se limite a transmitir o demostrar, «sino que oriente el proceso de investigación de sus estudiantes como un acompañante». Tampoco proponen el descubrimiento sin guía.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 111 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "El problema no es el espectáculo, sino que los estudiantes no indagan.",
+   "El dictado tampoco deja indagar.",
+   "El descubrimiento sin guía generó poca rigurosidad.",
+   "Es el papel que describen los Estándares."
+  ],
+  "pistas": [
+   "El estudiante debe ser activo.",
+   "Piense en «acompañante»."
+  ]
+ },
+ {
+  "clave": "nat-ev-01",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Entorno vivo: procesos biológicos",
+  "contexto": "",
+  "enunciado": "En la fotosíntesis, las plantas usan la energía de la luz para transformar:",
+  "opciones": [
+   "Dióxido de carbono y agua en glucosa y oxígeno.",
+   "Agua en hidrógeno y nitrógeno.",
+   "Minerales del suelo en proteínas y dióxido de carbono.",
+   "Oxígeno y glucosa en dióxido de carbono y agua."
+  ],
+  "correcta": 0,
+  "explicacion": "Fotosíntesis: dióxido de carbono + agua + energía luminosa → glucosa + oxígeno. Ocurre en los cloroplastos. La respiración celular hace el proceso inverso.\n\nFuente: contenido disciplinar básico de ciencias naturales",
+  "dificultad": 2,
+  "por_que": [
+   "Es la ecuación general de la fotosíntesis.",
+   "No es lo que ocurre en la fotosíntesis.",
+   "Las plantas no fabrican su materia orgánica a partir de la tierra.",
+   "Esa es la respiración celular."
+  ],
+  "pistas": [
+   "Las plantas toman CO₂ del aire.",
+   "Liberan oxígeno."
+  ]
+ },
+ {
+  "clave": "nat-ev-02",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Entorno vivo: procesos biológicos",
+  "contexto": "",
+  "enunciado": "Un estudiante afirma: «las plantas respiran de noche y hacen fotosíntesis de día». ¿Qué es lo correcto?",
+  "opciones": [
+   "Las plantas hacen fotosíntesis también de noche, con la luz de la luna.",
+   "Las plantas respiran de día y de noche; la fotosíntesis ocurre solo cuando hay luz.",
+   "Las plantas no respiran: solo hacen fotosíntesis.",
+   "Es correcto: nunca hacen los dos procesos al mismo tiempo."
+  ],
+  "correcta": 1,
+  "explicacion": "La respiración celular ocurre todo el tiempo en las células vivas de la planta. De día, la fotosíntesis suele ser mayor que la respiración, por eso la planta libera más oxígeno del que consume.\n\nFuente: contenido disciplinar básico de ciencias naturales",
+  "dificultad": 3,
+  "por_que": [
+   "La luz de la luna no basta para la fotosíntesis.",
+   "Es lo correcto.",
+   "Todos los seres vivos hacen respiración celular.",
+   "Es una idea previa frecuente: de día hace los dos procesos."
+  ],
+  "pistas": [
+   "La respiración no se detiene.",
+   "Todos los seres vivos respiran."
+  ]
+ },
+ {
+  "clave": "nat-ev-03",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Entorno vivo: procesos biológicos",
+  "contexto": "",
+  "enunciado": "Al poner rodajas de pepino en agua con mucha sal, se arrugan después de un rato. ¿Qué lo explica?",
+  "opciones": [
+   "El agua salada disuelve la pared celular.",
+   "El pepino absorbe la sal y se vuelve más pesado.",
+   "Por ósmosis, el agua sale de las células hacia el medio donde hay más concentración de sal.",
+   "La sal entra a las células y las rompe."
+  ],
+  "correcta": 2,
+  "explicacion": "En la ósmosis el agua atraviesa la membrana semipermeable hacia donde hay más solutos. Como afuera hay más sal, las células pierden agua y se arrugan.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 136 del PDF (entorno vivo, 6.° a 7.°: ósmosis y difusión)",
+  "dificultad": 3,
+  "por_que": [
+   "La sal no disuelve la pared celular.",
+   "Pierde agua; no se vuelve más pesado.",
+   "Es la explicación por ósmosis.",
+   "La pérdida de agua, no la entrada de sal, explica el arrugamiento."
+  ],
+  "pistas": [
+   "Piense hacia dónde se mueve el agua.",
+   "El agua va hacia donde hay más solutos."
+  ]
+ },
+ {
+  "clave": "nat-ev-04",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Entorno vivo: procesos biológicos",
+  "contexto": "",
+  "enunciado": "En un ecosistema hay muchas más plantas que herbívoros, y muchos más herbívoros que carnívoros grandes. ¿Por qué?",
+  "opciones": [
+   "Porque en cada nivel trófico solo una parte pequeña de la energía pasa al siguiente; el resto se gasta y se pierde como calor.",
+   "Porque los carnívoros se reproducen menos por decisión propia.",
+   "Porque los carnívoros no necesitan tanta energía.",
+   "Porque la energía se recicla y vuelve a las plantas."
+  ],
+  "correcta": 0,
+  "explicacion": "La energía fluye en una sola dirección: entra como luz y en cada paso se pierde gran parte como calor. Por eso los niveles superiores sostienen menos individuos. La materia sí circula; la energía no.\n\nFuente: Derechos Básicos de Aprendizaje de Ciencias Naturales (MEN, 2016), pág. 25 del PDF (7.°: flujos de materia y energía)",
+  "dificultad": 3,
+  "por_que": [
+   "Es la explicación del flujo de energía.",
+   "No es una decisión de los animales.",
+   "Los carnívoros también necesitan energía.",
+   "La energía no se recicla: fluye."
+  ],
+  "pistas": [
+   "Piense en la energía que se pierde.",
+   "La energía fluye, la materia circula."
+  ]
+ },
+ {
+  "clave": "nat-ev-05",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Entorno vivo: procesos biológicos",
+  "contexto": "",
+  "enunciado": "Tras años de usar el mismo insecticida en un cultivo, la mayoría de los insectos de la plaga ya son resistentes. ¿Cuál es la explicación según la teoría de la selección natural?",
+  "opciones": [
+   "En la población había variación; los pocos insectos resistentes sobrevivieron y se reprodujeron más, y la resistencia se volvió frecuente.",
+   "Llegaron insectos nuevos de otro lugar.",
+   "Los insectos se acostumbraron al veneno porque lo necesitaban para sobrevivir.",
+   "El insecticida produjo en cada insecto los cambios que lo hicieron resistente."
+  ],
+  "correcta": 0,
+  "explicacion": "La selección natural actúa sobre la variación que ya existe en una población: los individuos con rasgos ventajosos dejan más descendencia. Cambia la población, no el individuo por necesidad.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 138 del PDF (8.° a 9.°: selección natural) (situación de elaboración propia)",
+  "dificultad": 4,
+  "por_que": [
+   "Es la explicación de la selección natural.",
+   "No explica por qué aumentó la resistencia.",
+   "Es una idea previa: el individuo no cambia porque lo necesite.",
+   "El insecticida selecciona; no fabrica la resistencia en cada insecto."
+  ],
+  "pistas": [
+   "La selección actúa sobre poblaciones.",
+   "La variación existía antes."
+  ]
+ },
+ {
+  "clave": "nat-ev-06",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Entorno vivo: procesos biológicos",
+  "contexto": "",
+  "enunciado": "En las arvejas, el color amarillo (A) domina sobre el verde (a). Si se cruzan dos plantas Aa, ¿qué proporción de la descendencia se espera que sea verde?",
+  "opciones": [
+   "Ninguna.",
+   "Una de cada cuatro (25 %).",
+   "La mitad (50 %).",
+   "Tres de cada cuatro (75 %)."
+  ],
+  "correcta": 1,
+  "explicacion": "El cruce Aa × Aa da AA, Aa, Aa y aa. Solo aa (una de cuatro) muestra el color verde, que es recesivo. Las otras tres son amarillas.\n\nFuente: contenido disciplinar básico de ciencias naturales",
+  "dificultad": 3,
+  "por_que": [
+   "Los dos padres llevan el alelo a.",
+   "Solo aa es verde: 1 de 4.",
+   "Sería en un cruce Aa × aa.",
+   "Esa es la proporción de amarillas."
+  ],
+  "pistas": [
+   "Haga el cuadro de Punnett.",
+   "El verde necesita dos alelos a."
+  ]
+ },
+ {
+  "clave": "nat-ef-01",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Entorno físico: procesos químicos y físicos",
+  "contexto": "",
+  "enunciado": "¿Qué método permite recuperar la sal disuelta en agua?",
+  "opciones": [
+   "Tamizado.",
+   "Imantación.",
+   "Evaporación.",
+   "Filtración."
+  ],
+  "correcta": 2,
+  "explicacion": "La sal disuelta forma una mezcla homogénea: no queda en el filtro. Al evaporar el agua, la sal queda en el recipiente.\n\nFuente: contenido disciplinar básico de ciencias naturales",
+  "dificultad": 2,
+  "por_que": [
+   "El tamiz separa sólidos de distinto tamaño.",
+   "La sal no es atraída por el imán.",
+   "Es el método adecuado.",
+   "El filtro no retiene una sustancia disuelta."
+  ],
+  "pistas": [
+   "La sal está disuelta.",
+   "Hay que quitar el agua."
+  ]
+ },
+ {
+  "clave": "nat-ef-02",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Entorno físico: procesos químicos y físicos",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos es un cambio químico?",
+  "opciones": [
+   "El azúcar que se disuelve en el tinto.",
+   "Un vidrio que se rompe.",
+   "El papel que se quema.",
+   "El hielo que se derrite."
+  ],
+  "correcta": 2,
+  "explicacion": "En la combustión del papel se forman sustancias nuevas (dióxido de carbono, vapor de agua, cenizas). En los otros casos la sustancia sigue siendo la misma: son cambios físicos.\n\nFuente: contenido disciplinar básico de ciencias naturales",
+  "dificultad": 3,
+  "por_que": [
+   "Es una mezcla: el azúcar sigue siendo azúcar.",
+   "Sigue siendo vidrio.",
+   "Se forman sustancias nuevas.",
+   "Es un cambio de estado: sigue siendo agua."
+  ],
+  "pistas": [
+   "Busque sustancias nuevas.",
+   "Piense en la combustión."
+  ]
+ },
+ {
+  "clave": "nat-ef-03",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Entorno físico: procesos químicos y físicos",
+  "contexto": "",
+  "enunciado": "Una astronauta tiene una masa de 60 kg en la Tierra. ¿Qué pasa con su masa y su peso en la Luna, donde la gravedad es cerca de la sexta parte?",
+  "opciones": [
+   "Su masa sigue siendo 60 kg y su peso es cerca de la sexta parte del que tiene en la Tierra.",
+   "Su masa y su peso no cambian.",
+   "Su masa y su peso se reducen a la sexta parte.",
+   "Su masa se reduce y su peso sigue igual."
+  ],
+  "correcta": 0,
+  "explicacion": "La masa es la cantidad de materia y no cambia de un lugar a otro. El peso es la fuerza de gravedad (P = m · g) y depende de la gravedad del lugar.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 135 del PDF (4.° a 5.°: peso y masa en el sistema solar)",
+  "dificultad": 3,
+  "por_que": [
+   "Es lo correcto.",
+   "El peso sí cambia.",
+   "La masa no cambia.",
+   "Es al revés."
+  ],
+  "pistas": [
+   "Masa y peso no son lo mismo.",
+   "El peso depende de la gravedad."
+  ]
+ },
+ {
+  "clave": "nat-ef-04",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Entorno físico: procesos químicos y físicos",
+  "contexto": "",
+  "enunciado": "Un bloque tiene una masa de 60 g y un volumen de 75 cm³. Si la densidad del agua es 1 g/cm³, ¿qué pasa al ponerlo en agua?",
+  "opciones": [
+   "Se hunde, porque su densidad es 1,25 g/cm³.",
+   "Se hunde, porque tiene más volumen que masa.",
+   "Flota, porque su densidad es 0,8 g/cm³.",
+   "No se puede saber sin conocer su forma."
+  ],
+  "correcta": 2,
+  "explicacion": "Densidad = masa / volumen = 60 / 75 = 0,8 g/cm³. Como es menor que la del agua, flota.\n\nFuente: contenido disciplinar básico de ciencias naturales",
+  "dificultad": 3,
+  "por_que": [
+   "Esa sería volumen / masa.",
+   "Hay que comparar densidades, no masa con volumen.",
+   "Es el cálculo correcto.",
+   "Con masa y volumen basta para la densidad."
+  ],
+  "pistas": [
+   "Calcule masa / volumen.",
+   "Compare con la densidad del agua."
+  ]
+ },
+ {
+  "clave": "nat-ef-05",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Entorno físico: procesos químicos y físicos",
+  "contexto": "",
+  "enunciado": "Un grupo mezcla vinagre y bicarbonato en un vaso abierto sobre una balanza y nota que la masa disminuye. Otro grupo lo hace en una botella cerrada con un globo y la masa no cambia. ¿Qué concluyen?",
+  "opciones": [
+   "Que en el vaso abierto la materia se destruyó.",
+   "Que la balanza del primer grupo estaba dañada.",
+   "Que la masa se conserva: en el vaso abierto escapó un gas (dióxido de carbono) que la balanza ya no mide.",
+   "Que el globo agregó masa a la botella."
+  ],
+  "correcta": 2,
+  "explicacion": "En una reacción química la masa se conserva (ley de Lavoisier). En el sistema abierto, el dióxido de carbono que se forma sale al aire; en el sistema cerrado queda atrapado y la masa total se mantiene.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 139 del PDF (8.° a 9.°: cambios químicos) (situación de elaboración propia)",
+  "dificultad": 4,
+  "por_que": [
+   "La materia no se destruye.",
+   "La diferencia se explica por el gas que escapa.",
+   "Es la explicación correcta.",
+   "El globo ya estaba en la medición inicial."
+  ],
+  "pistas": [
+   "Piense en el gas que se forma.",
+   "Compare sistema abierto y cerrado."
+  ]
+ },
+ {
+  "clave": "nat-ef-06",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Entorno físico: procesos químicos y físicos",
+  "contexto": "",
+  "enunciado": "Un estudiante dice que en el espacio un astronauta escucharía la explosión de una estrella lejana «porque se ve el destello». ¿Qué responde el docente?",
+  "opciones": [
+   "Que no vería ni escucharía nada, porque en el vacío nada viaja.",
+   "Que tiene razón: el sonido y la luz viajan igual.",
+   "Que escucharía el sonido antes de ver la luz.",
+   "Que vería el destello, porque la luz viaja en el vacío, pero no escucharía nada, porque el sonido necesita un medio material."
+  ],
+  "correcta": 3,
+  "explicacion": "El sonido es una onda mecánica: necesita un medio (aire, agua, sólidos) para propagarse. La luz es una onda electromagnética y viaja en el vacío.\n\nFuente: Derechos Básicos de Aprendizaje de Ciencias Naturales (MEN, 2016), pág. 13 del PDF (3.°: el sonido se propaga en distintos medios)",
+  "dificultad": 4,
+  "por_que": [
+   "La luz sí viaja en el vacío.",
+   "Sonido y luz son ondas de naturaleza distinta.",
+   "En el aire la luz llega antes; en el vacío el sonido no llega.",
+   "Es la respuesta correcta."
+  ],
+  "pistas": [
+   "El sonido necesita un medio.",
+   "La luz de las estrellas llega a la Tierra."
+  ]
+ },
+ {
+  "clave": "nat-ct-01",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Ciencia, tecnología y sociedad",
+  "contexto": "",
+  "enunciado": "Según los Lineamientos, ¿qué distingue principalmente al conocimiento científico y al tecnológico del conocimiento común?",
+  "opciones": [
+   "Que no usan representaciones mentales.",
+   "La intención teórica: buscan teorías de gran generalidad que relacionen muchos hechos.",
+   "Que no se construyen en un contexto social.",
+   "Que solo los producen personas privilegiadas."
+  ],
+  "correcta": 1,
+  "explicacion": "Los Lineamientos dicen: «La primera y más importante es la intención teórica del científico y del tecnólogo». Los tres conocimientos se construyen en un contexto social y usan representaciones.\n\nFuente: Lineamientos Curriculares de Ciencias Naturales y Educación Ambiental (MEN, 1998), pág. 11 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Todo conocimiento implica una representación.",
+   "Es lo que señalan los Lineamientos.",
+   "Todo conocimiento se construye en un contexto social.",
+   "Los Lineamientos rechazan esa idea."
+  ],
+  "pistas": [
+   "Piense en las teorías.",
+   "Es una «intención»."
+  ]
+ },
+ {
+  "clave": "nat-ct-02",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Ciencia, tecnología y sociedad",
+  "contexto": "",
+  "enunciado": "Durante siglos se aceptó un modelo y luego nuevas evidencias obligaron a cambiarlo. Según la concepción de ciencia de los Estándares, esto muestra que:",
+  "opciones": [
+   "Solo las teorías actuales son verdaderas para siempre.",
+   "La ciencia falló y no es confiable.",
+   "Las teorías científicas están en constante revisión y reformulación: es un rasgo propio de la ciencia.",
+   "Los científicos anteriores no sabían investigar."
+  ],
+  "correcta": 2,
+  "explicacion": "Los Estándares dicen que «un sello distintivo de las ciencias está justamente en que sus teorías se encuentran en constante revisión y reformulación».\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 97 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Las actuales también pueden revisarse.",
+   "Revisar teorías es una fortaleza de la ciencia.",
+   "Es la concepción de los Estándares.",
+   "Cada modelo respondió a la evidencia de su época."
+  ],
+  "pistas": [
+   "La ciencia es provisional.",
+   "Revisar no es fallar."
+  ]
+ },
+ {
+  "clave": "nat-ct-03",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Ciencia, tecnología y sociedad",
+  "contexto": "",
+  "enunciado": "Un estudiante dice: «la evolución es solo una teoría; cuando se compruebe se volverá ley». ¿Qué es lo correcto?",
+  "opciones": [
+   "Tiene razón: las teorías se convierten en leyes cuando se comprueban.",
+   "Una teoría explica por qué ocurren los fenómenos e integra muchas evidencias; una ley describe una regularidad. No son escalones de la misma escalera.",
+   "Las leyes son más verdaderas que las teorías.",
+   "Las teorías son opiniones de los científicos."
+  ],
+  "correcta": 1,
+  "explicacion": "Ley y teoría cumplen funciones distintas: la ley describe una regularidad (a menudo matemática) y la teoría la explica. Una teoría bien respaldada no «sube» a ley. Por eso los Estándares de 10.° y 11.° piden distinguir modelos, teorías, leyes e hipótesis.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 140 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Es una idea previa frecuente.",
+   "Es la distinción correcta.",
+   "Cumplen funciones distintas.",
+   "Una teoría científica está respaldada por evidencias."
+  ],
+  "pistas": [
+   "Una describe, otra explica.",
+   "No hay escalera entre ellas."
+  ]
+ },
+ {
+  "clave": "nat-ct-04",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Ciencia, tecnología y sociedad",
+  "contexto": "",
+  "enunciado": "Una estudiante cuenta que su abuela cura el dolor de estómago con agua de manzanilla. ¿Qué actitud es coherente con los Estándares de ciencias?",
+  "opciones": [
+   "Pedirle que no traiga saberes de la casa a la clase.",
+   "Decirle que eso no es ciencia y que no vale la pena hablarlo.",
+   "Reconocer el aporte de ese conocimiento, conversar sobre él y proponer cómo podría indagarse con evidencias.",
+   "Aceptar que cura cualquier enfermedad."
+  ],
+  "correcta": 2,
+  "explicacion": "Desde 6.° la columna de compromisos dice «Reconozco los aportes de conocimientos diferentes al científico». El diálogo con esos saberes y la pregunta por la evidencia van juntos.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 137 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "La escuela parte de los saberes de la comunidad.",
+   "Desconoce otros saberes.",
+   "Reconoce y dialoga con evidencias.",
+   "Generaliza sin evidencia."
+  ],
+  "pistas": [
+   "Hay un compromiso sobre otros conocimientos.",
+   "Diálogo y evidencia."
+  ]
+ },
+ {
+  "clave": "nat-ct-05",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Ciencia, tecnología y sociedad",
+  "contexto": "",
+  "enunciado": "Para el estándar de 8.° a 9.° sobre manipulación genética, ¿qué actividad es más adecuada?",
+  "opciones": [
+   "Una consulta en internet sin socialización.",
+   "Un debate en el que los estudiantes investigan casos, argumentan ventajas y desventajas con evidencias y escuchan otras posturas.",
+   "Una exposición del docente sobre por qué la manipulación genética es mala.",
+   "Copiar la definición de transgénico."
+  ],
+  "correcta": 1,
+  "explicacion": "La acción CTS de ese grupo es «Argumento las ventajas y desventajas de la manipulación genética», y la columna de compromisos pide informarse para participar en debates y cambiar de opinión ante argumentos más sólidos.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 139 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "No hay discusión ni argumentos.",
+   "Integra argumentación, evidencias y compromisos.",
+   "Impone una postura sin argumentar.",
+   "No hay argumentación."
+  ],
+  "pistas": [
+   "El verbo del estándar es «argumento».",
+   "Ventajas y desventajas."
+  ]
+ },
+ {
+  "clave": "nat-ct-06",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Ciencia, tecnología y sociedad",
+  "contexto": "",
+  "enunciado": "Un comercial dice que un detergente está «científicamente comprobado». Para desarrollar la capacidad de valorar críticamente la ciencia, ¿qué preguntas deberían hacerse los estudiantes?",
+  "opciones": [
+   "¿Cuál es el más caro?",
+   "Ninguna: si dice «científico», es verdad.",
+   "¿Quién hizo el estudio, con qué método, qué muestra usó y quién lo financió?",
+   "¿Qué famoso lo recomienda?"
+  ],
+  "correcta": 2,
+  "explicacion": "Los Lineamientos critican que se use lo «científicamente comprobado» como argumento comercial vacío, y los Estándares piden evaluar la calidad de la información según sus fuentes y su metodología.\n\nFuente: Lineamientos Curriculares de Ciencias Naturales y Educación Ambiental (MEN, 1998), pág. 7 del PDF; Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 106 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "El precio no es evidencia.",
+   "La palabra «científico» no es una prueba.",
+   "Evalúa fuente, método y financiación.",
+   "La fama no es evidencia."
+  ],
+  "pistas": [
+   "Pregunte por la evidencia.",
+   "Fuente y método."
+  ]
+ },
+ {
+  "clave": "nat-ea-01",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Educación ambiental y PRAE",
+  "contexto": "",
+  "enunciado": "Según el artículo 1 de la Ley 1549 de 2012, la educación ambiental es:",
+  "opciones": [
+   "Una campaña anual del Ministerio de Ambiente.",
+   "Un proceso dinámico y participativo, orientado a la formación de personas críticas y reflexivas, capaces de comprender las problemáticas ambientales de sus contextos.",
+   "Una asignatura obligatoria de la media.",
+   "Un requisito para graduarse."
+  ],
+  "correcta": 1,
+  "explicacion": "El artículo 1 define la educación ambiental como un proceso dinámico y participativo que forma personas críticas y reflexivas, capaces de comprender y transformar las problemáticas ambientales de sus contextos.\n\nFuente: Ley 1549 de 2012, art. 1",
+  "dificultad": 2,
+  "por_que": [
+   "Es un proceso, no una campaña.",
+   "Es la definición de la ley.",
+   "La ley no crea una asignatura.",
+   "La ley no lo define así."
+  ],
+  "pistas": [
+   "Es un «proceso».",
+   "Personas críticas y reflexivas."
+  ]
+ },
+ {
+  "clave": "nat-ea-02",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Educación ambiental y PRAE",
+  "contexto": "",
+  "enunciado": "Un colegio privado de primaria dice que el PRAE «es solo para colegios oficiales». ¿Qué establece el Decreto 1075 de 2015?",
+  "opciones": [
+   "Que es obligatorio solo en la media.",
+   "Que todos los establecimientos de educación formal, oficiales y privados, de preescolar, básica y media, incluyen proyectos ambientales escolares en su PEI.",
+   "Que es voluntario en todos los colegios.",
+   "Que tiene razón: es obligatorio solo en los colegios oficiales."
+  ],
+  "correcta": 1,
+  "explicacion": "El artículo 2.3.3.4.1.1.1 (antes Decreto 1743 de 1994) dice que todos los establecimientos de educación formal, oficiales y privados, de preescolar, básica y media, incluyen proyectos ambientales escolares en su PEI.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.1.1.1",
+  "dificultad": 3,
+  "por_que": [
+   "Incluye preescolar y básica.",
+   "Es lo que dice la norma.",
+   "Es obligatorio.",
+   "La norma incluye a los privados."
+  ],
+  "pistas": [
+   "Lea quiénes están incluidos.",
+   "Oficiales y privados."
+  ]
+ },
+ {
+  "clave": "nat-ea-03",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Educación ambiental y PRAE",
+  "contexto": "",
+  "enunciado": "¿Quiénes tienen la responsabilidad de diseñar y desarrollar el Proyecto Ambiental Escolar?",
+  "opciones": [
+   "Solo el docente de ciencias naturales.",
+   "Solo el rector.",
+   "La secretaría de educación.",
+   "Estudiantes, padres de familia, docentes y comunidad educativa, en una responsabilidad compartida a través del gobierno escolar."
+  ],
+  "correcta": 3,
+  "explicacion": "El artículo 2.3.3.4.1.1.3 dice que estudiantes, padres, docentes y la comunidad educativa tienen una responsabilidad compartida en el diseño y desarrollo del PRAE, que se ejerce a través de los órganos del gobierno escolar.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.1.1.3",
+  "dificultad": 3,
+  "por_que": [
+   "Es un proyecto de toda la comunidad.",
+   "Es un proyecto de toda la comunidad.",
+   "La secretaría asesora y evalúa, no lo diseña.",
+   "Es lo que dice la norma."
+  ],
+  "pistas": [
+   "Es una responsabilidad compartida.",
+   "Piense en el gobierno escolar."
+  ]
+ },
+ {
+  "clave": "nat-ea-04",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Educación ambiental y PRAE",
+  "contexto": "",
+  "enunciado": "¿Con qué frecuencia y quiénes evalúan los proyectos ambientales escolares, según el Decreto 1075?",
+  "opciones": [
+   "Por lo menos una vez al año, los consejos directivos y las secretarías de educación, con participación de la comunidad educativa.",
+   "Cada cinco años, el Ministerio de Ambiente.",
+   "No se evalúan.",
+   "Al final de cada periodo, el docente de ciencias."
+  ],
+  "correcta": 0,
+  "explicacion": "El artículo 2.3.3.4.1.2.3 dice que la evaluación se hace periódicamente, por lo menos una vez al año, por los consejos directivos y las secretarías de educación, y mira el impacto en la calidad de vida y en los problemas del diagnóstico ambiental.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.1.2.3",
+  "dificultad": 3,
+  "por_que": [
+   "Es lo que dice la norma.",
+   "No es lo que dice la norma.",
+   "Sí se evalúan.",
+   "No es solo del docente."
+  ],
+  "pistas": [
+   "Al menos una vez al año.",
+   "Consejo directivo y secretaría."
+  ]
+ },
+ {
+  "clave": "nat-ea-05",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Educación ambiental y PRAE",
+  "contexto": "",
+  "enunciado": "Un colegio rural va a renovar su PRAE. Los docentes proponen copiar el proyecto de reciclaje de un colegio de la ciudad. ¿Qué recomendaría?",
+  "opciones": [
+   "Esperar a que la secretaría envíe un proyecto.",
+   "Copiarlo: el reciclaje sirve en cualquier parte.",
+   "Partir de un diagnóstico ambiental del propio contexto con la comunidad (agua, suelo, residuos, riesgo, biodiversidad) y priorizar un problema real.",
+   "Hacer un proyecto sobre un problema global, como el deshielo de los polos, para que sea más importante."
+  ],
+  "correcta": 2,
+  "explicacion": "La norma pide proyectos en el marco de diagnósticos ambientales locales, regionales o nacionales, y la Ley 1549 pide incorporar problemas relacionados con los diagnósticos de los contextos particulares.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.1.1.1; Ley 1549 de 2012, art. 8",
+  "dificultad": 4,
+  "por_que": [
+   "El colegio diseña su propio PRAE.",
+   "Un proyecto copiado no parte del contexto.",
+   "Parte del diagnóstico del contexto.",
+   "Se parte del contexto propio, sin perder la mirada global."
+  ],
+  "pistas": [
+   "Todo empieza por un diagnóstico.",
+   "El contexto propio."
+  ]
+ },
+ {
+  "clave": "nat-ea-06",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Educación ambiental y PRAE",
+  "contexto": "",
+  "enunciado": "La rectora propone que el PRAE sobre el manejo de residuos lo trabajen también matemáticas (datos), lenguaje (campaña), sociales (historia del barrio) y ética. ¿Qué dicen los Lineamientos?",
+  "opciones": [
+   "Que debe crearse un área nueva de educación ambiental.",
+   "Que no es posible: la educación ambiental es exclusiva de ciencias naturales.",
+   "Que el currículo como un todo asume la educación ambiental con un enfoque interdisciplinar, y el área de ciencias naturales la articula como columna vertebral.",
+   "Que basta con que ciencias lo trabaje en un periodo."
+  ],
+  "correcta": 2,
+  "explicacion": "Los Lineamientos dicen que la educación ambiental no debe ligarse solo a las ciencias naturales: todo el currículo la asume con proyectos interdisciplinarios. Aun así, el área de ciencias debe asumirla como la columna vertebral.\n\nFuente: Lineamientos Curriculares de Ciencias Naturales y Educación Ambiental (MEN, 1998), pág. 24 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "No se crea un área nueva.",
+   "Los Lineamientos piden lo contrario.",
+   "Es lo que dicen los Lineamientos.",
+   "No se reduce a un periodo de un área."
+  ],
+  "pistas": [
+   "Piense en la interdisciplinariedad.",
+   "Hay una «columna vertebral»."
+  ]
+ },
+ {
+  "clave": "nat-di-01",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Didáctica y evaluación en ciencias",
+  "contexto": "",
+  "enunciado": "¿Qué partes tiene cada Derecho Básico de Aprendizaje (DBA) de ciencias naturales?",
+  "opciones": [
+   "Un objetivo, un contenido y una nota.",
+   "Un estándar, un indicador y una actividad.",
+   "Una pregunta, una respuesta y una explicación.",
+   "Un enunciado, unas evidencias de aprendizaje y un ejemplo."
+  ],
+  "correcta": 3,
+  "explicacion": "El enunciado presenta el aprendizaje estructurante, las evidencias muestran si se está alcanzando y el ejemplo las concreta.\n\nFuente: Derechos Básicos de Aprendizaje de Ciencias Naturales (MEN, 2016), pág. 7 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "No es la estructura del DBA.",
+   "No es la estructura del DBA.",
+   "No es la estructura del DBA.",
+   "Es la estructura del DBA."
+  ],
+  "pistas": [
+   "Hay un «ejemplo».",
+   "Las evidencias muestran el aprendizaje."
+  ]
+ },
+ {
+  "clave": "nat-di-02",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Didáctica y evaluación en ciencias",
+  "contexto": "",
+  "enunciado": "Un docente trabaja los DBA de 7.° en el orden de su numeración, uno por mes. ¿Qué dicen los DBA sobre eso?",
+  "opciones": [
+   "Que solo deben trabajarse los tres primeros.",
+   "Que es lo correcto: el número indica el orden.",
+   "Que cada DBA debe trabajarse en un periodo distinto.",
+   "Que están numerados pero eso no define un orden de trabajo, y una misma experiencia puede aportar a varios DBA a la vez."
+  ],
+  "correcta": 3,
+  "explicacion": "Los DBA dicen: «Los DBA están numerados pero esto no define un orden de trabajo en el aula», y que el docente puede diseñar experiencias que aporten a varios aprendizajes simultáneamente.\n\nFuente: Derechos Básicos de Aprendizaje de Ciencias Naturales (MEN, 2016), pág. 7 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Todos son aprendizajes del año.",
+   "El número no indica el orden.",
+   "No hay una regla así.",
+   "Es lo que dicen los DBA."
+  ],
+  "pistas": [
+   "El número no es un orden.",
+   "Una experiencia, varios DBA."
+  ]
+ },
+ {
+  "clave": "nat-di-03",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Didáctica y evaluación en ciencias",
+  "contexto": "",
+  "enunciado": "¿Qué indica, según los Estándares, que un aprendizaje en ciencias fue significativo?",
+  "opciones": [
+   "Que el estudiante obtuvo la nota máxima en el examen.",
+   "Que el estudiante repite la definición exacta del libro.",
+   "Que el tema se vio en varias clases.",
+   "Que el estudiante logra aplicar lo aprendido en un contexto diferente a aquel en el que lo aprendió."
+  ],
+  "correcta": 3,
+  "explicacion": "Los Estándares dicen: «Cuando se logra aplicar un conocimiento aprendido en un contexto a otro contexto diferente, podemos decir que el aprendizaje fue significativo».\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 109 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Una nota no basta como evidencia.",
+   "Repetir no muestra comprensión.",
+   "El tiempo no garantiza el aprendizaje.",
+   "Es lo que dicen los Estándares."
+  ],
+  "pistas": [
+   "Piense en otro contexto.",
+   "Aplicar, no repetir."
+  ]
+ },
+ {
+  "clave": "nat-di-04",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Didáctica y evaluación en ciencias",
+  "contexto": "",
+  "enunciado": "Después de una práctica, el docente devuelve los informes solo con una nota y una lista de errores. ¿Qué cambio propone la evaluación descrita en los Estándares de ciencias?",
+  "opciones": [
+   "Una evaluación orientada a identificar fortalezas que permitan superar las debilidades, con retroalimentación para mejorar.",
+   "Ninguno: la evaluación sirve para detectar errores.",
+   "Calificar solo la presentación del informe.",
+   "Eliminar la nota."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Estándares dicen que ya no es posible una evaluación dirigida a detectar errores: proponen «una evaluación orientada a identificar fortalezas que permitan superar las debilidades».\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 112 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Es lo que proponen los Estándares.",
+   "Los Estándares piden superar esa mirada.",
+   "La presentación es solo una parte.",
+   "El problema no es la nota, sino la falta de retroalimentación."
+  ],
+  "pistas": [
+   "Fortalezas para superar debilidades.",
+   "Piense en la retroalimentación."
+  ]
+ },
+ {
+  "clave": "nat-di-05",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Didáctica y evaluación en ciencias",
+  "contexto": "",
+  "enunciado": "Una docente de 9.° tiene un programa con 40 temas y siente que los ve todos «por encima». ¿Qué orientación dan los Estándares?",
+  "opciones": [
+   "Privilegiar la profundización sobre el cubrimiento: escoger conceptos clave y volver sobre ellos con más herramientas.",
+   "Ver los 40 temas más rápido, con guías para la casa.",
+   "Pasar los temas que falten al año siguiente sin cambios.",
+   "Eliminar las prácticas de laboratorio para ganar tiempo."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Estándares dicen que «hay que privilegiar la profundización sobre el cubrimiento de los contenidos disciplinares», y proponen revisar un concepto varias veces, profundizando cada vez.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 109 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "Es lo que proponen los Estándares.",
+   "Ir más rápido profundiza menos.",
+   "No resuelve el problema de fondo.",
+   "Las prácticas son parte de la competencia."
+  ],
+  "pistas": [
+   "Profundidad antes que cobertura.",
+   "Conceptos clave."
+  ]
+ },
+ {
+  "clave": "nat-di-06",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Didáctica y evaluación en ciencias",
+  "contexto": "",
+  "enunciado": "Un estudiante de 10.° tiene bajo desempeño en las pruebas escritas, pero en el laboratorio formula muy buenas hipótesis y analiza bien los datos. Según el Decreto 1290 y los Estándares, ¿qué debe hacer el docente?",
+  "opciones": [
+   "Ponerle la nota del laboratorio y olvidar las pruebas.",
+   "Remitirlo a orientación por bajo rendimiento.",
+   "Promediar y no tener en cuenta el laboratorio, porque no es una prueba.",
+   "Valorar todos los desempeños, usar la información para identificar sus ritmos y estilos, y diseñar estrategias de apoyo para las pruebas escritas."
+  ],
+  "correcta": 3,
+  "explicacion": "El artículo 3 del Decreto 1290 dice que la evaluación sirve para identificar características, ritmos y estilos de aprendizaje y para implementar estrategias de apoyo. Los Estándares piden evaluar también las formas de proceder científicamente.\n\nFuente: Decreto 1290 de 2009, art. 3; Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2006), pág. 112 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "Ignora las debilidades que debe apoyar.",
+   "No es lo primero: el docente puede apoyarlo desde su clase.",
+   "El laboratorio también es evidencia de aprendizaje.",
+   "Usa la evaluación para orientar y apoyar."
+  ],
+  "pistas": [
+   "La evaluación tiene varios propósitos.",
+   "Valore el proceso de indagación."
+  ]
+ }
+]

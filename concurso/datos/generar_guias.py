@@ -6,11 +6,11 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 import guias_basicas, guias_coordinador, guias_general, guias_lenguaje, guias_matematicas, guias_orientacion, guias_pedagogica  # noqa: E402,E501
-import guias_preescolar, guias_primaria, guias_ingles  # noqa: E402
+import guias_preescolar, guias_primaria, guias_ingles, guias_naturales  # noqa: E402
 
 todas = guias_general.GUIAS + guias_coordinador.GUIAS[:2] + guias_basicas.GUIAS + guias_matematicas.GUIAS + \
     guias_pedagogica.GUIAS + guias_coordinador.GUIAS[2:] + guias_orientacion.GUIAS + guias_lenguaje.GUIAS + \
-    guias_preescolar.GUIAS + guias_primaria.GUIAS + guias_ingles.GUIAS
+    guias_preescolar.GUIAS + guias_primaria.GUIAS + guias_ingles.GUIAS + guias_naturales.GUIAS
 salida = []
 for i, g in enumerate(todas):
     salida.append({'clave': g['clave'], 'rutas': g.get('rutas', []), 'seccion': g['seccion'], 'tema': g.get('tema', ''),

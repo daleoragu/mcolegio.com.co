@@ -107,6 +107,15 @@ TEMA_LECCIONES = {
     'Estándares y DBA de inglés para planear': ['m:dba-ingles-primaria', 'm:estandares-ingles'],
     'Currículo sugerido: ejes, tareas, proyectos y problemas': ['m:curriculo-ingles'],
     'Evaluación y uso del inglés en el aula': ['n:decreto-1290-2009', 'm:curriculo-ingles'],
+    # Saberes de ciencias naturales y educación ambiental (docente de ciencias naturales)
+    'Referentes y sentido del área de ciencias naturales': ['n:ley-115-1994', 'm:lineamientos-naturales'],
+    'Estándares de ciencias naturales: columnas y entornos': ['m:estandares-naturales'],
+    'Pensamiento científico e indagación': ['m:estandares-naturales', 'm:lineamientos-naturales'],
+    'Entorno vivo: procesos biológicos': ['m:dba-naturales', 'm:estandares-naturales'],
+    'Entorno físico: procesos químicos y físicos': ['m:dba-naturales', 'm:estandares-naturales'],
+    'Ciencia, tecnología y sociedad': ['m:lineamientos-naturales', 'm:estandares-naturales'],
+    'Educación ambiental y PRAE': ['n:ley-1549-2012', 'n:d1075-ambiental'],
+    'Didáctica y evaluación en ciencias': ['n:decreto-1290-2009', 'm:dba-naturales'],
 }
 
 
@@ -135,6 +144,10 @@ ORDEN_TEMAS = {
                     'Habilidades de producción: escritura, monólogo y conversación',
                     'Estándares y DBA de inglés para planear',
                     'Currículo sugerido: ejes, tareas, proyectos y problemas', 'Evaluación y uso del inglés en el aula'],
+    'disc_naturales': ['Referentes y sentido del área de ciencias naturales',
+                       'Estándares de ciencias naturales: columnas y entornos', 'Pensamiento científico e indagación',
+                       'Entorno vivo: procesos biológicos', 'Entorno físico: procesos químicos y físicos',
+                       'Ciencia, tecnología y sociedad', 'Educación ambiental y PRAE', 'Didáctica y evaluación en ciencias'],
 }
 
 
