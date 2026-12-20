@@ -1,0 +1,31 @@
+<div class="modal fade" id="mappo-modal-pres" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog"><div class="modal-content">
+    <form method="post" id="mappo-form-pres" action="">{% csrf_token %}
+      <div class="modal-header"><h6 class="modal-title fw-bold"><i class="fas fa-person-chalkboard me-1"></i>Llevar el mapa a una presentación</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+      <div class="modal-body">
+        <p class="small text-muted">El mapa queda en una escena nueva al final. En TrazoVivo la mano lo dibuja idea por idea; en diapositivas y en Presentación Órbita aparece por partes.</p>
+        <label class="form-label small mb-1" for="mappo-pres">Presentación</label>
+        <select class="form-select mb-2" name="presentacion" id="mappo-pres">
+          <option value="nueva">➕ Una presentación nueva</option>
+          {% for p in presentaciones %}<option value="{{ p.pk }}">{{ p.titulo }} ({{ p.get_estilo_display }})</option>{% endfor %}
+        </select>
+        <div id="mappo-estilo-nueva">
+          <label class="form-label small mb-1" for="mappo-estilo">Estilo de la presentación nueva</label>
+          <select class="form-select" name="estilo" id="mappo-estilo">{% for clave, nombre in estilos %}<option value="{{ clave }}">{{ nombre }}</option>{% endfor %}</select>
+        </div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-primary"><i class="fas fa-arrow-right me-1"></i>Llevar</button></div>
+    </form>
+  </div></div>
+</div>
+<script>
+(function () {
+  const modal = document.getElementById('mappo-modal-pres'), sel = document.getElementById('mappo-pres');
+  if (!modal) return;
+  modal.addEventListener('show.bs.modal', ev => { const b = ev.relatedTarget; if (b && b.dataset.accion) document.getElementById('mappo-form-pres').action = b.dataset.accion; });
+  const ver = () => { document.getElementById('mappo-estilo-nueva').hidden = sel.value !== 'nueva'; };
+  sel.addEventListener('change', ver); ver();
+})();
+</script>

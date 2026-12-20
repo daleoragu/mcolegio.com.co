@@ -8,7 +8,8 @@ Contenido (JSON) de una presentación::
      "mano": herramienta de MANOS ("marcador", "lapicero", "tiza"… o "ninguna"), "piel": tono de PIELES,
      "musica": {"audio": <id> | null, "volumen": 0.3},
      "escenas": [{"id", "titulo", "x", "y", "escala", "giro", "fondo", "transicion", "espera", "voz", "notas",
-                  "elementos": [{"id", "tipo": "texto" | "imagen" | "icono" | "forma", "x", "y", "w", "h", "giro",
+                  "elementos": [{"id", "tipo": "texto" | "imagen" | "icono" | "forma" | "personaje" | "organizador",
+                                 "x", "y", "w", "h", "giro",
                                  ... (lo de cada tipo) ...,
                                  "entrada": {"efecto", "dur", "retraso", "junto"}}]}]}
 
@@ -83,7 +84,7 @@ MANOS_IMAGEN = (
 )
 FUENTES = ('Nunito', 'Caveat', 'Patrick Hand', 'Fredoka', 'Bebas Neue', 'Merriweather', 'Kalam', 'Indie Flower',
            'Gloria Hallelujah', 'Shadows Into Light', 'Amatic SC', 'Permanent Marker', 'Dancing Script', 'Schoolbell')
-TIPOS = ('texto', 'imagen', 'icono', 'forma', 'personaje')
+TIPOS = ('texto', 'imagen', 'icono', 'forma', 'personaje', 'organizador')     # organizador: un mapa de Mappo (mappo.py)
 # Personajes que hablan (dibujos en static/materiales/presentaciones/personajes/) y sus bocas.
 PERSONAJES = ('docente-mujer', 'docente-hombre', 'rectora', 'nina-preescolar', 'nino-preescolar', 'nina-primaria',
               'nino-primaria', 'adolescente-mujer', 'adolescente-hombre', 'abuela', 'abuelo', 'campesino', 'medica',
@@ -98,7 +99,8 @@ GESTOS = ('reposo', 'sonrisa')
 LABIOS = ('', 'claro', 'medio', 'oscuro')
 MAX_HABLA = 600
 FORMAS = ('rect', 'redondeado', 'elipse', 'flecha', 'linea', 'estrella', 'triangulo', 'globo')
-EFECTOS = ('dibujar', 'trazo', 'contorno', 'mano', 'revelar', 'maquina', 'aparecer', 'deslizar', 'crecer', 'girar', 'ninguno')
+EFECTOS = ('dibujar', 'trazo', 'contorno', 'mano', 'revelar', 'maquina', 'partes', 'aparecer', 'deslizar', 'crecer', 'girar',
+           'ninguno')         # partes: un organizador aparece idea por idea (sin mano)
 DESDE = ('abajo', 'izquierda', 'derecha', 'arriba')
 PINTADOS = ('liso', 'rayado', 'crayon', 'acuarela')
 TRANSICIONES = ('fundido', 'deslizar', 'zoom', 'empujar', 'borrar', 'corte')
@@ -201,6 +203,11 @@ def _limpiar_elemento(e, k):
             return None
         el.update({'icono': icono, 'color': _color(e.get('color')), 'grosor': _num(e.get('grosor'), 0.5, 20, 3),
                    'relleno': _color(e.get('relleno')), 'pintado': _opcion(e.get('pintado'), PINTADOS, 'liso')})
+    elif tipo == 'organizador':
+        from . import mappo
+        el['mapa'] = mappo.limpiar(e.get('mapa'), FUENTES)
+        if not el['mapa']['nodos']:
+            return None
     elif tipo == 'personaje':
         if e.get('personaje') not in PERSONAJES:
             return None
@@ -543,7 +550,7 @@ def a_pptx(presentacion, leer_imagen, pngs=None):
                 datos = leer_imagen(el['imagen'])
                 if datos:
                     forma = slide.shapes.add_picture(io.BytesIO(datos), x, y, w, h)
-            elif el['tipo'] == 'icono':
+            elif el['tipo'] in ('icono', 'organizador'):
                 datos = pngs.get(f"{esc['id']}/{el['id']}")
                 if datos:
                     forma = slide.shapes.add_picture(io.BytesIO(datos), x, y, w, h)

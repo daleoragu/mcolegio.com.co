@@ -4,11 +4,13 @@
 {% block content %}
 <link rel="stylesheet" href="{% static 'materiales/presentaciones/fuentes.css' %}">
 <link rel="stylesheet" href="{% static 'materiales/presentaciones/editor.css' %}">
+<link rel="stylesheet" href="{% static 'materiales/mappo/mappo.css' %}">
 <div class="pe" id="pe" data-guardar="{% url 'materiales:presentacion_guardar' p.pk %}" data-version="{{ p.version }}"
      data-base="{% url 'materiales:presentacion_editor' p.pk %}" data-subir-imagen="{% url 'materiales:imagen_subir' %}"
      data-subir-audio="{% url 'materiales:presentacion_audio_subir' %}" data-presentar="{% url 'materiales:presentacion_presentar' p.pk %}"
      data-pptx="{% url 'materiales:presentacion_pptx' p.pk %}" data-pdf="{% url 'materiales:presentacion_pdf' p.pk %}"
-     data-compartir="{% url 'materiales:presentacion_compartir' p.pk %}" data-narrar="{% url 'materiales:presentacion_narrar' %}">
+     data-compartir="{% url 'materiales:presentacion_compartir' p.pk %}" data-narrar="{% url 'materiales:presentacion_narrar' %}"
+     data-mappo-lista="{% url 'materiales:mappo_mis_mapas' %}" data-mappo-copia="{% url 'materiales:mappo_copia' %}">
   {% csrf_token %}
   <!-- Barra superior -->
   <div class="pe-barra">
@@ -59,6 +61,7 @@
         <button class="btn btn-sm btn-light" data-bs-toggle="modal" data-bs-target="#pe-modal-imagen" title="Imagen"><i class="far fa-image"></i> <span>Imagen</span></button>
         <button class="btn btn-sm btn-light" data-bs-toggle="modal" data-bs-target="#pe-modal-icono" title="Dibujo"><i class="fas fa-shapes"></i> <span>Dibujo</span></button>
         <button class="btn btn-sm btn-light" data-bs-toggle="modal" data-bs-target="#pe-modal-personaje" title="Personaje que habla"><i class="far fa-face-smile"></i> <span>Personaje</span></button>
+        <button class="btn btn-sm btn-light" id="pe-add-mapa" title="Mapa conceptual u organizador gráfico (Mappo): cuadro sinóptico, red de ideas, DOFA, flujo…"><i class="fas fa-diagram-project" style="color:#0f766e"></i> <span>Mapa</span></button>
         <div class="dropdown d-inline-block">
           <button class="btn btn-sm btn-light dropdown-toggle" data-bs-toggle="dropdown" title="Forma"><i class="far fa-square"></i> <span>Forma</span></button>
           <ul class="dropdown-menu" id="pe-formas">
@@ -270,6 +273,8 @@
 {{ motor|json_script:"pe-datos" }}
 {{ voz_premium|json_script:"pe-voz-premium" }}
 <script src="{% static 'materiales/presentaciones/iconos.js' %}"></script>
+<script src="{% static 'materiales/mappo/nucleo.js' %}"></script>
+<script src="{% static 'materiales/mappo/editor.js' %}"></script>
 <script src="{% static 'materiales/presentaciones/motor.js' %}"></script>
 <script src="{% static 'materiales/presentaciones/voz_equipo.js' %}"></script>
 <script src="{% static 'materiales/presentaciones/voz_gratis.js' %}"></script>

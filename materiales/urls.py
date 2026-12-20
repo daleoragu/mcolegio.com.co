@@ -2,6 +2,7 @@ from django.urls import path
 
 from . import views, views_banco, views_biblioteca as vb, views_equipo as ve, views_ia as vi, views_juegos as vjg
 from . import views_presentaciones as vp
+from . import views_mappo as vm
 
 app_name = 'materiales'
 
@@ -41,6 +42,17 @@ urlpatterns = [
     path('presentaciones/<int:pk>/guion/', vp.guion_subir, name='presentacion_guion'),
     path('presentaciones/<int:pk>/img/<int:img>/', vp.imagen, name='presentacion_imagen'),
     path('presentaciones/<int:pk>/audio/<int:aud>/', vp.audio, name='presentacion_audio'),
+    # Mappo: mapas conceptuales y organizadores gráficos
+    path('mappo/', vm.lista, name='mappo'),
+    path('mappo/crear/', vm.crear, name='mappo_crear'),
+    path('mappo/mis-mapas/', vm.mis_mapas, name='mappo_mis_mapas'),
+    path('mappo/copia/', vm.guardar_copia, name='mappo_copia'),
+    path('mappo/imagen/', vm.imagen_guardar, name='mappo_imagen'),
+    path('mappo/<int:pk>/', vm.editor, name='mappo_editor'),
+    path('mappo/<int:pk>/guardar/', vm.guardar, name='mappo_guardar'),
+    path('mappo/<int:pk>/duplicar/', vm.duplicar, name='mappo_duplicar'),
+    path('mappo/<int:pk>/eliminar/', vm.eliminar, name='mappo_eliminar'),
+    path('mappo/<int:pk>/a-presentacion/', vm.a_presentacion, name='mappo_a_presentacion'),
     path('p/<str:token>/', vp.publica, name='presentacion_publica'),
     path('p/<str:token>/img/<int:img>/', vp.publica_imagen, name='presentacion_publica_imagen'),
     path('p/<str:token>/audio/<int:aud>/', vp.publica_audio, name='presentacion_publica_audio'),

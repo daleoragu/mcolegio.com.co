@@ -2,7 +2,7 @@
 {% load static %}
 {% block page_title %}
 <h3 class="mb-0 fw-bold"><i class="fas fa-person-chalkboard me-2" style="color:#7c3aed"></i>Mis presentaciones</h3>
-<p class="text-muted small mb-0">Diapositivas, TrazoVivo (una mano escribe y dibuja) o Presentación Órbita. Preséntelas en clase, descárguelas en video, PowerPoint o PDF, o envíelas a sus estudiantes.</p>
+<p class="text-muted small mb-0">Diapositivas, TrazoVivo (una mano escribe y dibuja) o Presentación Órbita. Preséntelas en clase, descárguelas en video, PowerPoint o PDF, o envíelas a sus estudiantes. Para mapas conceptuales y organizadores use el botón <b>Mapa</b> del editor o <a href="{% url 'materiales:mappo' %}"><i class="fas fa-diagram-project"></i> Mappo</a>.</p>
 {% endblock %}
 {% block content %}
 {% include 'materiales/_estilos.html' %}
@@ -94,6 +94,7 @@
 </div>
 </div>
 <script src="{% static 'materiales/presentaciones/iconos.js' %}"></script>
+<script src="{% static 'materiales/mappo/nucleo.js' %}"></script>
 <script src="{% static 'materiales/presentaciones/motor.js' %}"></script>
 <script>
 (function () {

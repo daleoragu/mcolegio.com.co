@@ -214,11 +214,16 @@
     // --- Elementos nuevos ----------------------------------------------------------------------------------------
     function efectoInicial(tipo) {
         if (c.estilo === 'pizarra' && tipo !== 'personaje') return 'dibujar';
+        if (tipo === 'organizador' && c.estilo === 'diapositivas') return 'partes';
         if (c.estilo === 'lienzo') return 'ninguno';
         if (tipo === 'personaje') return 'aparecer';
         return tipo === 'icono' || tipo === 'forma' ? 'crecer' : 'aparecer';
     }
     function duracionInicial(el) {
+        if (el.tipo === 'organizador' && window.Mappo && ['dibujar', 'partes', 'trazo', 'contorno'].includes(el.entrada.efecto)) {
+            const n = Mappo.armar(el.mapa).pasos.length;
+            return Math.round(lim(n * (el.entrada.efecto === 'partes' ? 0.4 : 0.75), 2, 30) * 10) / 10;
+        }
         if (el.entrada.efecto !== 'dibujar') return 0.8;
         if (el.tipo === 'texto') return Math.max(1, Math.min(6, (el.texto || '').length * 0.06));
         if (el.tipo === 'imagen') return 3;
@@ -256,6 +261,14 @@
             recargar();
             return el;
         }
+        if (tipo === 'organizador') {
+            // Debajo del título de la escena (si lo tiene), del tamaño que quepa sin deformarse.
+            const caja = Mappo.armar(extra).caja, r = (caja.x1 - caja.x0) / (caja.y1 - caja.y0);
+            const arriba = escena().elementos.filter(o => o.y + o.h <= 300).reduce((m, o) => Math.max(m, o.y + o.h), 0);
+            const y0 = arriba ? arriba + 20 : 50, alto = ALTO - y0 - 30;
+            let w = 1440, h = w / r; if (h > alto) { h = alto; w = h * r; }
+            return agregar({tipo: 'organizador', mapa: extra, x: Math.round((ANCHO - w) / 2), y: Math.round(y0 + (alto - h) / 2), w: Math.round(w), h: Math.round(h)});
+        }
         if (tipo === 'imagen') {
             const r = (extra.ancho && extra.alto) ? extra.ancho / extra.alto : 4 / 3;
             let w = 700, h = w / r; if (h > 560) { h = 560; w = h * r; }
@@ -265,6 +278,37 @@
         }
     }
     $('#pe-add-titulo').addEventListener('click', () => nuevoElemento('titulo'));
+
+    // Mapa u organizador (Mappo): nuevo, editar el que está en la escena o guardar una copia en Mis mapas.
+    function abrirMappo(el) {
+        if (!window.Mappo || !Mappo.abrirVentana) { alert('No cargó Mappo. Recargue la página.'); return; }
+        terminarEscritura(); cerrarRapido();
+        Mappo.abrirVentana(el ? el.mapa : null, {
+            titulo: el ? 'Editar el mapa de la escena' : 'Mapa u organizador para la escena ' + (actual + 1), elegir: !el,
+            textoListo: el ? 'Listo' : 'Insertar en la escena', urlLista: raiz.dataset.mappoLista,
+            alListo: m => {
+                if (!m.nodos.length) throw new Error('El mapa está vacío.');
+                if (!el) { nuevoElemento('organizador', m); return; }
+                const viejo = Mappo.armar(el.mapa).caja, nuevo = Mappo.armar(m).caja;
+                const r0 = (viejo.x1 - viejo.x0) / (viejo.y1 - viejo.y0), r1 = (nuevo.x1 - nuevo.x0) / (nuevo.y1 - nuevo.y0);
+                el.mapa = m;
+                if (Math.abs(r0 - r1) > 0.02) {           // conserva el ancho y ajusta el alto a la nueva proporción
+                    const cy = el.y + el.h / 2;
+                    el.h = Math.round(el.w / r1); if (el.h > 860) { el.h = 860; el.w = Math.round(el.h * r1); }
+                    el.y = Math.round(cy - el.h / 2);
+                }
+                cambio('mapa-' + el.id);
+            },
+        });
+    }
+    async function copiaMappo(el) {
+        const r = await fetch(raiz.dataset.mappoCopia, {method: 'POST', headers: {'X-CSRFToken': csrf, 'Content-Type': 'application/json'},
+            body: JSON.stringify({titulo: (escena().titulo || $('#pe-titulo').value || 'Mapa') + ' (mapa)', datos: el.mapa})});
+        const d = await r.json().catch(() => ({}));
+        if (d.ok) estado('Guardado en Mis mapas (Mappo)'); else alert(d.error || 'No se pudo guardar en Mis mapas.');
+    }
+    const botonMappo = $('#pe-add-mapa');
+    if (botonMappo) botonMappo.addEventListener('click', () => abrirMappo(null));
     $('#pe-add-texto').addEventListener('click', () => nuevoElemento('texto'));
     $$('#pe-formas [data-forma]').forEach(b => b.addEventListener('click', () => nuevoElemento('forma', b.dataset.forma)));
 
@@ -442,6 +486,7 @@
         if (modoMapa) return;
         const el = elemento();
         if (!el) return;
+        if (el.tipo === 'organizador') { abrirMappo(el); return; }
         abrirRapido(el.id, ev.clientX, ev.clientY);
         if (el.tipo === 'texto' || el.tipo === 'forma') empezarEscritura(el);
     });
@@ -542,7 +587,7 @@
 
     // --- Panel del elemento -------------------------------------------------------------------------------------
     const EFECTOS = [['dibujar', 'La mano lo dibuja'], ['trazo', 'La mano dibuja solo el contorno (sin color)'], ['contorno', 'La mano dibuja el contorno y luego lo colorea'], ['revelar', 'La mano lo pinta de lado a lado'],
-        ['mano', 'La mano lo trae (lo mueve a su sitio)'], ['maquina', 'Máquina de escribir (letra por letra)'], ['aparecer', 'Aparecer'], ['deslizar', 'Deslizar'],
+        ['mano', 'La mano lo trae (lo mueve a su sitio)'], ['maquina', 'Máquina de escribir (letra por letra)'], ['partes', 'Por partes: idea por idea (mapas)'], ['aparecer', 'Aparecer'], ['deslizar', 'Deslizar'],
         ['crecer', 'Crecer'], ['girar', 'Girar'], ['ninguno', 'Sin animación (ya está)']];
     const TRANSICIONES = [['borrar', 'La mano borra la página'], ['fundido', 'Fundido'], ['deslizar', 'Deslizar (hoja nueva)'], ['empujar', 'Empujar'], ['zoom', 'Zoom'], ['corte', 'Sin transición']];
     const DESDE = [['abajo', 'Desde abajo'], ['izquierda', 'Desde la izquierda'], ['derecha', 'Desde la derecha'], ['arriba', 'Desde arriba']];
@@ -554,6 +599,7 @@
         contorno: 'Primero el contorno y después la mano colorea el relleno (o la imagen) por encima.',
         mano: 'La mano agarra el elemento y lo trae hasta su sitio. Ideal para fotos e imágenes.',
         maquina: 'Las letras salen una por una, sin mano.',
+        partes: 'En un mapa u organizador, cada idea y cada línea aparece en orden, sin mano. En otros elementos es como «Aparecer».',
     };
     const FUENTES = Object.keys(MotorPresentacion.FAMILIAS);
     const opciones = (lista, valor) => lista.map(([v, t]) => `<option value="${v}"${v === valor ? ' selected' : ''}>${esc(t)}</option>`).join('');
@@ -605,6 +651,13 @@
                 `<div class="col"><label class="form-label small mb-1">Relleno</label>${colorCampo('relleno', el.relleno, 'Quitar')}</div></div>` +
                 `<label class="form-label small mb-1">Cómo se pinta el relleno</label><select class="form-select form-select-sm mb-2" data-prop="pintado">${opciones(PINTADOS, el.pintado || 'liso')}</select>` +
                 `<label class="form-label small mb-1">Grosor del trazo: ${el.grosor}</label><input type="range" class="form-range" min="1" max="12" step="0.5" data-prop="grosor" value="${el.grosor}">`;
+        } else if (el.tipo === 'organizador') {
+            const nombre = window.Mappo && (Mappo.PLANTILLAS[el.mapa.tipo] || {}).t || 'Mapa';
+            h += `<div class="mb-2"><b><i class="fas fa-diagram-project me-1" style="color:#0f766e"></i>${esc(nombre)}</b>` +
+                `<div class="small text-muted">${el.mapa.nodos.length} ideas · ${el.mapa.enlaces.length} líneas</div></div>` +
+                `<button type="button" class="btn btn-sm btn-primary w-100 mb-1" id="pe-editar-mapa" style="background:#0f766e;border-color:#0f766e"><i class="fas fa-pen me-1"></i>Editar el mapa (Mappo)</button>` +
+                `<button type="button" class="btn btn-sm btn-outline-secondary w-100 mb-2" id="pe-mapa-copia"><i class="far fa-floppy-disk me-1"></i>Guardar una copia en Mis mapas</button>` +
+                `<div class="form-text mt-0 mb-2">${c.estilo === 'pizarra' ? 'La mano dibuja cada idea, escribe su texto y traza las líneas, en orden.' : 'Con «Por partes» las ideas aparecen una por una; con «La mano lo dibuja», se dibujan a mano.'}</div>`;
         } else if (el.tipo === 'personaje') {
             const info = MotorPresentacion.PERSONAJES[el.personaje] || {}, def = info.b || [0.5, 0.4, 0.09];
             const conVoz = !!escena().voz;
@@ -634,7 +687,7 @@
             (en.efecto !== 'ninguno' && en.efecto !== 'aparecer' ? htmlManoElemento(el) : '') +
             `<div class="row g-2 mb-2"><div class="col"><label class="form-label small mb-1">Dura (s)</label><input type="number" class="form-control form-control-sm" min="0.1" max="30" step="0.1" data-entrada="dur" value="${en.dur}"></div>` +
             `<div class="col"><label class="form-label small mb-1">Espera antes (s)</label><input type="number" class="form-control form-control-sm" min="0" max="30" step="0.1" data-entrada="retraso" value="${en.retraso || 0}"></div></div>` +
-            (el.tipo !== 'texto' && el.tipo !== 'personaje' && !(dibujoInfo(el.icono) || {}).c ? `<button type="button" class="btn btn-sm btn-outline-primary w-100 mb-2" id="pe-paso-pintar" title="Deja este elemento como contorno y agrega encima una copia que la mano pinta después"><i class="fas fa-paint-roller me-1"></i>Agregar el paso de pintarlo</button>` : '') +
+            (el.tipo !== 'texto' && el.tipo !== 'personaje' && el.tipo !== 'organizador' && !(dibujoInfo(el.icono) || {}).c ? `<button type="button" class="btn btn-sm btn-outline-primary w-100 mb-2" id="pe-paso-pintar" title="Deja este elemento como contorno y agrega encima una copia que la mano pinta después"><i class="fas fa-paint-roller me-1"></i>Agregar el paso de pintarlo</button>` : '') +
             `<div class="form-check mb-2"><label class="form-check-label small"><input class="form-check-input" type="checkbox" data-entrada="junto"${en.junto ? ' checked' : ''}> Al mismo tiempo que el anterior</label></div>` +
             htmlCamara(el) +
             `<div class="d-flex flex-wrap gap-1"><button type="button" class="btn btn-sm btn-outline-secondary" data-orden="-1" title="Aparece antes (y queda detrás)"><i class="fas fa-arrow-up"></i> Antes</button>` +
@@ -706,7 +759,7 @@
         // Orden de aparición de la escena.
         const els = escena() ? escena().elementos : [];
         if (els.length) {
-            const nombres = {texto: 'Texto', imagen: 'Imagen', icono: 'Dibujo', forma: 'Forma', personaje: 'Personaje'};
+            const nombres = {texto: 'Texto', imagen: 'Imagen', icono: 'Dibujo', forma: 'Forma', personaje: 'Personaje', organizador: 'Mapa'};
             h += '<hr class="my-2"><div class="small fw-semibold mb-1">Orden en que aparecen</div><ol class="small ps-3 mb-0">' +
                 els.map(e => `<li><a href="#" data-ir="${e.id}"${e.id === sel ? ' class="fw-bold"' : ''}>${esc(nombres[e.tipo])}${e.habla ? ': ' + esc(e.habla.slice(0, 28)) : e.texto ? ': ' + esc(e.texto.slice(0, 28)) : (e.tipo === 'icono' ? ': ' + esc((dibujoInfo(e.icono) || {}).t || '') : '')}</a></li>`).join('') + '</ol>';
         }
@@ -791,6 +844,8 @@
         else if (b.id === 'pe-cambiar-personaje') { reemplazarPersonaje = true; bootstrap.Modal.getOrCreateInstance('#pe-modal-personaje').show(); }
         else if (b.id === 'pe-boca-original') { delete el.bx; delete el.by; delete el.bw; cambio('boca-original'); }
         else if (b.id === 'pe-cambiar-imagen') { reemplazarImagen = true; bootstrap.Modal.getOrCreateInstance('#pe-modal-imagen').show(); }
+        else if (b.id === 'pe-editar-mapa') abrirMappo(el);
+        else if (b.id === 'pe-mapa-copia') copiaMappo(el);
     }
     [props, rapido].forEach(caja => {
         caja.addEventListener('input', alEntrar);
@@ -827,9 +882,10 @@
 
     // --- Edición rápida (doble clic) ---------------------------------------------------------------------------
     function htmlRapido(el) {
-        const en = el.entrada || {}, nombres = {texto: 'Texto', imagen: 'Imagen', icono: 'Dibujo', forma: 'Forma'};
+        const en = el.entrada || {}, nombres = {texto: 'Texto', imagen: 'Imagen', icono: 'Dibujo', forma: 'Forma', organizador: 'Mapa', personaje: 'Personaje'};
         const estilos = [['dibujar', el.tipo === 'texto' ? 'Escribir' : 'Dibujar', 'fa-pen-nib'], ['revelar', 'Pintar', 'fa-paint-roller'],
             ['mano', 'Colocar con la mano', 'fa-hand'], ...(el.tipo === 'texto' ? [['maquina', 'Máquina', 'fa-keyboard']] : []),
+            ...(el.tipo === 'organizador' ? [['partes', 'Por partes', 'fa-list-ol']] : []),
             ['aparecer', 'Aparecer', 'fa-wand-magic-sparkles'], ['ninguno', 'Ya está', 'fa-thumbtack']];
         let h = `<div class="pe-rapido-cab"><b><i class="fas fa-sliders me-1"></i>${nombres[el.tipo]}${el.texto ? ': ' + esc(el.texto.split('\n')[0].slice(0, 24)) : ''}</b>` +
             `<button type="button" class="btn-close btn-sm" data-cerrar-rapido title="Cerrar (Esc)"></button></div><div class="pe-rapido-cuerpo">` +
@@ -1379,11 +1435,11 @@
     $('#pe-pptx').addEventListener('click', async () => {
         await guardar();
         const fd = new FormData();
-        for (const s of c.escenas) for (const el of s.elementos) if (el.tipo === 'icono') {
+        for (const s of c.escenas) for (const el of s.elementos) if (el.tipo === 'icono' || el.tipo === 'organizador') {
             const cv = document.createElement('canvas'), k = 2;
             cv.width = Math.max(2, Math.round(el.w * k)); cv.height = Math.max(2, Math.round(el.h * k));
             const x = cv.getContext('2d'); x.scale(k, k);
-            motor.pintarIcono(x, s, el, 1);
+            if (el.tipo === 'organizador') motor.pintarOrganizador(x, s, el, 1); else motor.pintarIcono(x, s, el, 1);
             fd.append(`icono_${s.id}__${el.id}`, await comoBlob(cv, 'image/png'), 'icono.png');
         }
         descargar(raiz.dataset.pptx, fd, 'presentacion.pptx');
@@ -1452,7 +1508,7 @@
     const VERBOS = {dibujar: el => el.tipo === 'texto' ? 'escribe' : (el.tipo === 'imagen' ? 'dibuja y colorea' : 'dibuja'),
         trazo: () => 'contorno', contorno: () => 'contorno y color', revelar: () => 'pinta', mano: () => 'la trae', maquina: () => 'escribe',
         aparecer: () => 'aparece', deslizar: () => 'desliza', crecer: () => 'crece', girar: () => 'gira', ninguno: () => 'ya está'};
-    const ICONOS_TIPO = {texto: 'fa-font', imagen: 'fa-image', icono: 'fa-shapes', forma: 'fa-square', personaje: 'fa-face-smile'};
+    const ICONOS_TIPO = {texto: 'fa-font', imagen: 'fa-image', icono: 'fa-shapes', forma: 'fa-square', personaje: 'fa-face-smile', organizador: 'fa-diagram-project'};
     let arrastreLinea = null, cabezal = null;
 
     function motorEscena() {
@@ -1480,7 +1536,7 @@
         if (!els.length) { caja.innerHTML = '<div class="pe-linea-vacia">La línea de tiempo aparece cuando la escena tenga elementos.</div>'; return; }
         const {filas, fin, total} = tiemposEscena();
         const marcas = Array.from({length: total + 1}, (_, k) => `<span style="left:${k / total * 100}%">${k}s</span>`).join('');
-        const nombre = e => e.tipo === 'personaje' ? esc((MotorPresentacion.PERSONAJES[e.personaje] || {}).n || 'Personaje') : e.texto ? esc(e.texto.split('\n')[0].slice(0, 22)) : (e.tipo === 'icono' ? esc((dibujoInfo(e.icono) || {}).t || 'Dibujo') : (e.tipo === 'imagen' ? 'Imagen' : 'Forma'));
+        const nombre = e => e.tipo === 'personaje' ? esc((MotorPresentacion.PERSONAJES[e.personaje] || {}).n || 'Personaje') : e.texto ? esc(e.texto.split('\n')[0].slice(0, 22)) : (e.tipo === 'icono' ? esc((dibujoInfo(e.icono) || {}).t || 'Dibujo') : (e.tipo === 'imagen' ? 'Imagen' : e.tipo === 'organizador' ? 'Mapa: ' + esc(((window.Mappo && Mappo.PLANTILLAS[e.mapa.tipo]) || {}).t || 'organizador') : 'Forma'));
         caja.innerHTML = `<div class="pe-linea-cab"><b><i class="fas fa-clock me-1"></i>Línea de tiempo</b><span class="text-muted">La escena se anima en <b>${seg(fin)}</b>. Arrastre una barra para moverla; su borde derecho cambia cuánto dura. <b>Doble clic</b> para editarla.</span></div>` +
             `<div class="pe-linea-cuerpo"><div class="pe-linea-fila pe-linea-regla"><div class="pe-linea-nom"></div><div class="pe-linea-pista" data-regla="1">${marcas}</div></div>` +
             els.map((e, j) => {
@@ -1654,6 +1710,7 @@
     }
     function todo() { lista(); dibujar(); panel(); panelEscena(); panelTema(); visibles(); }
     if (!c.escenas.length) c.escenas.push({id: uid('s'), titulo: '', x: 0, y: 0, escala: 1, giro: 0, fondo: '', transicion: 'fundido', espera: 2, voz: null, notas: '', elementos: []});
+    try { const n = parseInt(new URLSearchParams(location.search).get('escena'), 10); if (n >= 0 && n < c.escenas.length) actual = n; } catch (e) { /* sin parámetro */ }
     todo();
     motor.cargar().then(() => { dibujar(); miniaturas(); });
 })();

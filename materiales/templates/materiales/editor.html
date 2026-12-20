@@ -222,6 +222,7 @@ window.addEventListener('mm-clave', function (e) {
           <button type="button" class="dropdown-item" data-ins="imagen"><i class="far fa-image"></i>Imagen</button>
           <button type="button" class="dropdown-item" data-ins="grafica"><i class="fas fa-chart-line"></i>Gráfica de funciones o figuras</button>
           <button type="button" class="dropdown-item" data-ins="dibujo"><i class="fas fa-pen-nib"></i>Dibujo a mano alzada</button>
+          <button type="button" class="dropdown-item" data-ins="mapa"><i class="fas fa-diagram-project"></i>Mapa conceptual u organizador (Mappo)</button>
           <button type="button" class="dropdown-item" data-ins="personaje"><i class="fas fa-user-astronaut"></i>Mi personaje con globo</button>
           <button type="button" class="dropdown-item" data-ins="hoja"><i class="far fa-file-pdf"></i>Hoja sobre un PDF o una imagen</button>
         </div>
@@ -258,6 +259,7 @@ window.addEventListener('mm-clave', function (e) {
     </div>
     <button type="button" class="btn btn-sm btn-outline-secondary" id="mm-nav-btn" title="Panel de navegación: secciones, preguntas y páginas"><i class="fas fa-list-ul"></i></button>
     <button type="button" class="btn btn-sm btn-outline-primary" id="mm-grafica-btn" title="Insertar una gráfica de funciones o figuras"><i class="fas fa-chart-line me-1"></i>Gráfica</button>
+    <button type="button" class="btn btn-sm btn-outline-success" data-ins="mapa" title="Mapa conceptual, cuadro sinóptico, red de ideas, DOFA, flujo… (Mappo)"><i class="fas fa-diagram-project me-1"></i>Mapa</button>
     <button type="button" class="btn btn-sm btn-outline-danger" id="mm-anotar-btn" title="Dibujar, calificar y poner chulos donde quiera sobre la hoja"><i class="fas fa-pen-fancy me-1"></i>Marcar a mano</button>
     <button type="button" class="btn btn-sm btn-outline-primary" id="mm-ecuacion-btn" title="Insertar una ecuación (Alt+=)"><span style="font-family:'Times New Roman',serif;font-style:italic;font-weight:700">∑ x²</span> Ecuación</button>
     <div class="btn-group btn-group-sm" role="group" aria-label="Formato del texto">
@@ -490,6 +492,7 @@ window.addEventListener('mm-clave', function (e) {
         <button type="button" class="btn btn-sm btn-outline-secondary" data-nuevo="imagen"><i class="far fa-image me-1"></i>Imagen</button>
         <button type="button" class="btn btn-sm btn-outline-primary" data-nuevo="grafica"><i class="fas fa-chart-line me-1"></i>Gráfica</button>
         <button type="button" class="btn btn-sm btn-outline-primary" data-nuevo="dibujo"><i class="fas fa-pen-nib me-1"></i>Dibujo a mano alzada</button>
+        <button type="button" class="btn btn-sm btn-outline-primary" data-nuevo="mapa"><i class="fas fa-diagram-project me-1"></i>Mapa / organizador</button>
         <button type="button" class="btn btn-sm btn-outline-primary" data-nuevo="personaje"><i class="fas fa-user-astronaut me-1"></i>Mi personaje</button>
         <button type="button" class="btn btn-sm btn-outline-secondary" data-nuevo="pregunta"><i class="fas fa-circle-question me-1"></i>Pregunta</button>
         <button type="button" class="btn btn-sm btn-outline-primary" data-nuevo="banco"><i class="fas fa-box-archive me-1"></i>Del banco</button>
@@ -729,6 +732,7 @@ window.addEventListener('mm-clave', function (e) {
 {{ recortes|json_script:"mm-recortes" }}
 {{ dibujos|json_script:"mm-dibujos" }}
 {{ personajes|json_script:"mm-personajes" }}
+{{ mapas|json_script:"mm-mapas" }}
 {{ personaje_opciones|json_script:"mm-personaje-opciones" }}
 {{ nube_docente|json_script:"mm-nube-config" }}
 {{ modos_pregunta|json_script:"mm-modos" }}
@@ -758,6 +762,7 @@ window.MM = {
     dba: "{% url 'materiales:dba_lista' %}",
     grafica: { vista: "{% url 'materiales:grafica_vista' %}", guardar: "{% url 'materiales:grafica_guardar' %}" },
     dibujo: { guardar: "{% url 'materiales:dibujo_guardar' %}", imagen: "{% url 'materiales:imagen' 0 %}" },
+    mappo: { guardar: "{% url 'materiales:mappo_imagen' %}", lista: "{% url 'materiales:mappo_mis_mapas' %}" },
     marcar: "{% url 'materiales:marcar' doc.pk %}",
     plantilla: "{% url 'materiales:plantilla' doc.pk %}",
     personaje: { guardar: "{% url 'materiales:personaje_guardar' %}", look: {{ mi_personaje_json|safe }},
@@ -772,6 +777,10 @@ window.MM = {
 <script src="{% static 'materiales/tinta.js' %}"></script>
 <script src="{% static 'materiales/dibujo.js' %}"></script>
 <script src="{% static 'materiales/personaje.js' %}"></script>
+<link rel="stylesheet" href="{% static 'materiales/presentaciones/fuentes.css' %}">
+<link rel="stylesheet" href="{% static 'materiales/mappo/mappo.css' %}">
+<script src="{% static 'materiales/mappo/nucleo.js' %}"></script>
+<script src="{% static 'materiales/mappo/editor.js' %}"></script>
 <script src="{% static 'materiales/imagenes.js' %}"></script>
 <script src="{% static 'materiales/impresion.js' %}"></script>
 <script src="{% static 'materiales/editor.js' %}"></script>

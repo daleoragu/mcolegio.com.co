@@ -570,11 +570,12 @@ def editor(request, a, pk):
     graficas = {i.pk: i.grafica for i in usadas if i.grafica and i.propietario_id == request.user.pk}
     dibujos = {i.pk: i.dibujo for i in usadas if i.dibujo and i.propietario_id == request.user.pk}
     personajes = {i.pk: i.personaje for i in usadas if i.personaje and i.propietario_id == request.user.pk}
+    mapas = {i.pk: i.mapa for i in usadas if i.mapa and i.propietario_id == request.user.pk}
     enc = EncabezadoDocente.objects.filter(usuario=request.user).first()
     recortes = {i.pk: dict(i.recorte, url_origen=request.build_absolute_uri(f'/materiales/imagen/{i.recorte["origen"]}/'))
                 for i in usadas if i.recorte and i.recorte.get('origen')}
     return render(request, 'materiales/editor.html', {
-        'graficas': graficas, 'recortes': recortes, 'dibujos': dibujos, 'personajes': personajes,
+        'graficas': graficas, 'recortes': recortes, 'dibujos': dibujos, 'personajes': personajes, 'mapas': mapas,
         'personaje_opciones': personaje_mod.opciones(),
         'mi_personaje_json': json.dumps(personaje_mod.limpiar_look((enc.config or {}).get('personaje')) if enc and (enc.config or {}).get('personaje') else None),
         'rol': rol, 'solo_ver': rol == 'ver', 'dueno_nombre': nombre(doc.propietario),

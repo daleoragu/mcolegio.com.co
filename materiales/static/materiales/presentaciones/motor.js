@@ -1308,6 +1308,9 @@
                 this.pintar(ctx, s, el, 1);
                 ctx.restore();
                 if (conMano && p < 0.95) this.marcarMano(ctx, punta[0], punta[1], 'dibuja');
+            } else if (efecto === 'partes') {
+                if (el.tipo === 'organizador') this.pintarOrganizador(ctx, s, el, p, 'partes');
+                else { ctx.globalAlpha *= salir(p); this.pintar(ctx, s, el, 1); }
             } else if (efecto === 'maquina' && el.tipo === 'texto') {
                 this.pintarTexto(ctx, s, el, p, null, true);
             } else if (efecto === 'maquina') {
@@ -1391,7 +1394,119 @@
             if (el.tipo === 'imagen') return this.pintarImagen(ctx, el, p);
             if (el.tipo === 'icono') return this.pintarIcono(ctx, s, el, p);
             if (el.tipo === 'personaje') return this.pintarPersonaje(ctx, s, el);
+            if (el.tipo === 'organizador') return this.pintarOrganizador(ctx, s, el, p);
             return this.pintarForma(ctx, s, el, p);
+        }
+
+        // --- Organizadores (mapas de Mappo: static/materiales/mappo/nucleo.js) ------------------------------------
+        armadoMappo(el) {
+            const M = typeof window !== 'undefined' && window.Mappo;
+            if (!M || !el.mapa) return null;
+            const fuente = el.mapa.fuente || '', clave = JSON.stringify(el.mapa) + '|' + this.c.tema.fuente;
+            this.mappos = this.mappos || new Map();
+            if (this.mappos.has(clave)) return this.mappos.get(clave);
+            if (this.mappos.size > 40) this.mappos.clear();
+            let medir = null;
+            if (typeof document !== 'undefined') {
+                const x = document.createElement('canvas').getContext('2d');
+                medir = (t, tam, negrita) => { x.font = this.fuenteDe({negrita, fuente}, tam); return x.measureText(t).width; };
+            }
+            const arm = M.armar(el.mapa, {medir, claveFuente: (fuente || this.c.tema.fuente) + '/motor'});
+            this.mappos.set(clave, arm);
+            return arm;
+        }
+        // Dibuja el mapa dentro del elemento (centrado, sin deformar). Con p < 1 lo va armando idea por idea: la mano
+        // dibuja cada forma, escribe su texto y traza cada línea (modo 'partes': cada parte aparece, sin mano).
+        pintarOrganizador(ctx, s, el, p, modo) {
+            const arm = this.armadoMappo(el);
+            if (!arm || !arm.pasos.length) return null;
+            const c = arm.caja, bw = c.x1 - c.x0, bh = c.y1 - c.y0, k = Math.min(el.w / bw, el.h / bh);
+            const ox = (el.w - bw * k) / 2 - c.x0 * k, oy = (el.h - bh * k) / 2 - c.y0 * k;
+            const tinta = this.colorTexto(s), fondo = s.fondo || this.papel().fondo || '#ffffff';
+            ctx.save(); ctx.translate(ox, oy); ctx.scale(k, k);
+            let acc = 0, punta = null;
+            for (const paso of arm.pasos) {
+                const q = p >= 1 ? 1 : lim((p * arm.peso - acc) / paso.peso, 0, 1);
+                acc += paso.peso;
+                if (q <= 0) break;
+                if (modo === 'partes' && q < 1) {
+                    const b = this.cajaPaso(paso), z = 0.6 + 0.4 * salir(q);
+                    ctx.save(); ctx.globalAlpha *= salir(q);
+                    ctx.translate(b[0], b[1]); ctx.scale(z, z); ctx.translate(-b[0], -b[1]);
+                    this.pasoMappo(ctx, s, el, paso, 1, tinta, fondo);
+                    ctx.restore();
+                } else {
+                    const pt = this.pasoMappo(ctx, s, el, paso, q, tinta, fondo);
+                    if (q < 1 && pt) punta = pt;
+                }
+            }
+            ctx.restore();
+            if (!punta || p >= 1 || modo === 'partes') return null;
+            const r = [ox + punta[0] * k, oy + punta[1] * k];
+            if (punta.aire) r.aire = true;
+            return r;
+        }
+        cajaPaso(paso) {
+            if (paso.nodo) return [paso.nodo.x + paso.nodo.w / 2, paso.nodo.y + paso.nodo.h / 2];
+            const t = paso.trazos[0] || [[0, 0]], m = t[Math.floor(t.length / 2)];
+            return [m[0], m[1]];
+        }
+        pasoMappo(ctx, s, el, paso, q, tinta, fondo) {
+            const fuente = el.mapa.fuente || '';
+            let punta = null;
+            ctx.save();
+            ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            const raya = g => ctx.setLineDash(paso.discontinuo ? [g * 3, g * 2.2] : []);
+            if (paso.clase === 'nodo') {
+                const qr = q >= 1 ? 1 : lim((q - 0.35) / 0.3, 0, 1), qs = q >= 1 ? 1 : lim(q / 0.45, 0, 1), qt = q >= 1 ? 1 : lim((q - 0.5) / 0.5, 0, 1);
+                if (paso.cerrado && paso.relleno && qr > 0) {
+                    ctx.save(); ctx.globalAlpha *= paso.opacidad;
+                    const pr = this.rellenar(ctx, [paso.trazos[0]], {relleno: paso.relleno, pintado: 'liso', entrada: el.entrada, id: el.id + paso.id}, qr);
+                    ctx.restore();
+                    if (pr && qr < 1) punta = pr;
+                }
+                if (paso.banda && paso.banda.trazo.length && qr > 0) {
+                    ctx.save(); ctx.globalAlpha *= qr; ctx.fillStyle = paso.banda.color;
+                    ctx.beginPath(); paso.banda.trazo.forEach((z, j) => j ? ctx.lineTo(z[0], z[1]) : ctx.moveTo(z[0], z[1])); ctx.fill();
+                    ctx.restore();
+                }
+                if (paso.grosor > 0 && paso.trazos.length && qs > 0) {
+                    ctx.strokeStyle = paso.borde || tinta; ctx.lineWidth = paso.grosor; raya(paso.grosor);
+                    const pt = this.trazar(ctx, paso.trazos, qs);
+                    ctx.setLineDash([]);
+                    if (qs < 1) punta = pt;
+                }
+                const textos = [paso.titulo, paso.texto].filter(Boolean);
+                textos.forEach((t, j) => {
+                    const parte = textos.length > 1 ? lim(qt * 2 - j, 0, 1) : qt;
+                    if (parte <= 0) return;
+                    const color = t === paso.titulo ? (t.color || tinta) : window.Mappo.colorTextoNodo(paso, tinta);
+                    const pt = this.pintarTexto(ctx, s, {texto: t.lineas.join('\n'), tam: t.tam, fuente, negrita: t.negrita, color, alinear: t.alinear}, parte,
+                        {x: t.x, y: t.y, w: t.w + 2, h: t.h, alinear: t.alinear, centrarV: t.va !== 'arriba', sinFondo: true});
+                    if (parte < 1 && pt) punta = pt;
+                });
+            } else {
+                const color = paso.color || tinta, ql = q >= 1 ? 1 : lim(q / 0.6, 0, 1);
+                ctx.strokeStyle = color; ctx.lineWidth = paso.grosor || 3; raya(paso.grosor || 3);
+                const pt = this.trazar(ctx, paso.trazos, ql);
+                ctx.setLineDash([]);
+                if (ql < 1) punta = pt;
+                if (q >= 0.6 && paso.flechas.length) {
+                    ctx.save(); ctx.globalAlpha *= q >= 1 ? 1 : lim((q - 0.6) / 0.08, 0, 1); ctx.fillStyle = color;
+                    paso.flechas.forEach(f => { ctx.beginPath(); f.forEach((z, j) => j ? ctx.lineTo(z[0], z[1]) : ctx.moveTo(z[0], z[1])); ctx.closePath(); ctx.fill(); });
+                    ctx.restore();
+                }
+                const e = paso.etiqueta, qe = q >= 1 ? 1 : lim((q - 0.62) / 0.38, 0, 1);
+                if (e && qe > 0) {
+                    ctx.save(); ctx.fillStyle = fondo; ctx.globalAlpha *= q >= 1 ? 1 : lim(qe * 4, 0, 1);
+                    ctx.fillRect(e.cx - e.w / 2, e.cy - e.h / 2, e.w, e.h); ctx.restore();
+                    const pe = this.pintarTexto(ctx, s, {texto: e.lineas.join('\n'), tam: e.tam, fuente, negrita: false, color: tinta, alinear: 'center'}, qe,
+                        {x: e.cx - e.w / 2, y: e.cy - e.h / 2, w: e.w + 2, h: e.h, alinear: 'center', centrarV: true, sinFondo: true});
+                    if (qe < 1 && pe) punta = pe;
+                }
+            }
+            ctx.restore();
+            return punta;
         }
 
         fuenteDe(el, tam) {

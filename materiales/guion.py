@@ -472,6 +472,14 @@ def a_word(presentacion, duraciones=None):
                 linea = linea.strip().lstrip('•').strip()
                 if linea:
                     doc.add_paragraph(linea, style='List Bullet')
+        for el in esc.get('elementos', []):
+            if el.get('tipo') == 'organizador' and isinstance(el.get('mapa'), dict):
+                from .mappo import NOMBRES_TIPO, proposiciones
+                ideas = proposiciones(el['mapa'])
+                if ideas:
+                    doc.add_paragraph().add_run(NOMBRES_TIPO.get(el['mapa'].get('tipo'), 'Organizador gráfico')).bold = True
+                    for idea in ideas:
+                        doc.add_paragraph(idea, style='List Bullet')
         if f['guion']:
             par = doc.add_paragraph()
             par.add_run('Guion: ').bold = True
