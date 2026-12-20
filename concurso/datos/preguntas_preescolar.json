@@ -1,0 +1,1394 @@
+[
+ {
+  "clave": "pre-le-01",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "El preescolar en la ley y la educación inicial",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1075 (modificado por el Decreto 1411 de 2022), ¿cuáles son los grados del segundo ciclo de la educación inicial?",
+  "opciones": [
+   "Párvulos, prejardín y jardín.",
+   "Prejardín, jardín y transición.",
+   "Jardín, transición y primero.",
+   "Sala cuna, párvulos y transición."
+  ],
+  "correcta": 1,
+  "explicacion": "El segundo ciclo va de los tres años hasta antes de los seis y corresponde a los tres grados del preescolar: prejardín, jardín y transición.\n\nFuente: Decreto 1075 de 2015, capítulo 2.3.3.2 (modificado por el Decreto 1411 de 2022), art. 2.3.3.2.2.1.2; Ley 115 de 1994, arts. 15 y 18",
+  "dificultad": 2,
+  "por_que": [
+   "Párvulos no es uno de los grados que nombra la norma.",
+   "Son los tres grados que nombra la norma.",
+   "Primero ya es educación básica, no preescolar.",
+   "Sala cuna y párvulos no son grados del segundo ciclo."
+  ],
+  "pistas": [
+   "El último grado del ciclo es el obligatorio.",
+   "Son los tres grados de la Ley 115 (art. 18)."
+  ]
+ },
+ {
+  "clave": "pre-le-02",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "El preescolar en la ley y la educación inicial",
+  "contexto": "Una familia llega en enero a matricular en transición a su hija, que cumple cinco años en abril. Nunca ha estado en un jardín.",
+  "enunciado": "¿Qué debe hacer la institución oficial?",
+  "opciones": [
+   "Negar el cupo hasta que el niño cumpla los cinco años completos.",
+   "Hacerle una prueba de madurez para decidir si entra a transición.",
+   "Exigir el certificado de haber cursado jardín.",
+   "Valorar con la familia su momento de desarrollo y su situación, pues la edad es un referente y no un criterio para restringir el acceso."
+  ],
+  "correcta": 3,
+  "explicacion": "La edad de cinco años es un referente para organizar el grado, pero no un criterio para restringir el acceso. Con menores de cinco años, la institución y la familia valoran el interés superior del niño.\n\nFuente: Decreto 1075 de 2015, capítulo 2.3.3.2 (modificado por el Decreto 1411 de 2022), art. 2.3.3.2.2.2.1",
+  "dificultad": 3,
+  "por_que": [
+   "La norma dice que la edad no debe ser un criterio para restringir el acceso.",
+   "El ingreso no está sujeto a pruebas de admisión.",
+   "No se puede exigir haber cursado prejardín o jardín para entrar a transición.",
+   "Es lo que dice la norma."
+  ],
+  "pistas": [
+   "¿La edad es un requisito o un referente?",
+   "Piense en el interés superior del niño."
+  ]
+ },
+ {
+  "clave": "pre-le-03",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "El preescolar en la ley y la educación inicial",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1075, el ingreso a la educación inicial:",
+  "opciones": [
+   "Solo puede hacerse al comienzo del año escolar.",
+   "No está sujeto a pruebas de admisión ni exámenes psicológicos o de conocimientos, y puede darse en cualquier momento del año.",
+   "Depende de una entrevista psicológica a la familia.",
+   "Requiere un examen de conocimientos básicos."
+  ],
+  "correcta": 1,
+  "explicacion": "El ingreso puede darse en cualquier momento del año, mientras el niño sea menor de seis años, y no está sujeto a pruebas de admisión ni exámenes psicológicos o de conocimientos.\n\nFuente: Decreto 1075 de 2015, capítulo 2.3.3.2 (modificado por el Decreto 1411 de 2022), art. 2.3.3.2.2.1.4",
+  "dificultad": 2,
+  "por_que": [
+   "El ingreso puede darse en cualquier momento del año.",
+   "Es lo que dice la norma.",
+   "La norma tampoco permite condicionar el ingreso a exámenes psicológicos.",
+   "La norma prohíbe las pruebas de admisión y los exámenes de conocimientos."
+  ],
+  "pistas": [
+   "¿Qué dice la norma sobre las pruebas de admisión?",
+   "Piense también en el momento del año."
+  ]
+ },
+ {
+  "clave": "pre-le-04",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "El preescolar en la ley y la educación inicial",
+  "contexto": "",
+  "enunciado": "Una familia no ha traído el carné de vacunación al momento de matricular a su hijo en transición. ¿Qué indica la norma?",
+  "opciones": [
+   "Que el niño puede asistir, pero sin quedar matriculado.",
+   "Que la matrícula se formaliza de todas maneras y la institución gestiona con la familia la consecución del documento.",
+   "Que no se puede matricular hasta que traiga el documento.",
+   "Que se debe informar a la policía de infancia."
+  ],
+  "correcta": 1,
+  "explicacion": "Si la familia no presenta alguno de los documentos, la matrícula se formaliza de todas maneras, y el prestador gestiona su pronta consecución con la familia y las entidades.\n\nFuente: Decreto 1075 de 2015, capítulo 2.3.3.2 (modificado por el Decreto 1411 de 2022), art. 2.3.3.2.2.1.4",
+  "dificultad": 3,
+  "por_que": [
+   "Sí debe quedar matriculado.",
+   "Es lo que dice la norma.",
+   "La norma dice que la matrícula se formaliza de todas maneras.",
+   "La falta de un documento no es, por sí sola, un caso de protección."
+  ],
+  "pistas": [
+   "La falta de un documento no puede ser una barrera de acceso.",
+   "La institución ayuda a conseguirlo."
+  ]
+ },
+ {
+  "clave": "pre-le-05",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "El preescolar en la ley y la educación inicial",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos NO es uno de los principios generales de la educación inicial del Decreto 1075?",
+  "opciones": [
+   "Corresponsabilidad",
+   "Universalidad",
+   "Selectividad",
+   "Inclusión y diversidad"
+  ],
+  "correcta": 2,
+  "explicacion": "Los principios generales son universalidad, equidad, complementariedad, corresponsabilidad, intersectorialidad, e inclusión y diversidad.\n\nFuente: Decreto 1075 de 2015, capítulo 2.3.3.2 (modificado por el Decreto 1411 de 2022), art. 2.3.3.2.1.2",
+  "dificultad": 3,
+  "por_que": [
+   "Es uno de los principios.",
+   "Es uno de los principios.",
+   "No aparece en la norma y contradice la universalidad.",
+   "Es uno de los principios."
+  ],
+  "pistas": [
+   "Busque la que va en contra de que todos accedan.",
+   "Los principios apuntan a garantizar derechos."
+  ]
+ },
+ {
+  "clave": "pre-le-06",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "El preescolar en la ley y la educación inicial",
+  "contexto": "",
+  "enunciado": "Un niño de seis años y medio llega a matricularse. Nunca cursó transición. ¿Qué dice la norma?",
+  "opciones": [
+   "Debe cursar transición obligatoriamente antes de pasar a primero.",
+   "Debe ser admitido en el grado de básica correspondiente, y la institución genera mecanismos de nivelación.",
+   "Debe presentar un examen para saber si puede entrar a primero.",
+   "No puede ingresar al sistema educativo hasta el año siguiente."
+  ],
+  "correcta": 1,
+  "explicacion": "Cuando un niño de seis años o más no ha cursado transición, debe ser admitido en el grado de básica correspondiente, según el PEI, con mecanismos de nivelación para promover su permanencia.\n\nFuente: Decreto 1075 de 2015, capítulo 2.3.3.2 (modificado por el Decreto 1411 de 2022), art. 2.3.3.2.2.2.2",
+  "dificultad": 4,
+  "por_que": [
+   "La norma no obliga a devolverlo a transición.",
+   "Es lo que dice la norma.",
+   "La norma no prevé un examen de ingreso.",
+   "Negar el ingreso vulnera el derecho a la educación."
+  ],
+  "pistas": [
+   "Piense en la permanencia en el sistema educativo.",
+   "La institución se adapta al niño, no al revés."
+  ]
+ },
+ {
+  "clave": "pre-pp-01",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Principios pedagógicos: integralidad, participación y lúdica",
+  "contexto": "",
+  "enunciado": "¿Cuáles son los tres principios de la educación preescolar que recogen los Lineamientos de Preescolar a partir del Decreto 2247 de 1997?",
+  "opciones": [
+   "Integralidad, participación y lúdica.",
+   "Autonomía, evaluación y promoción.",
+   "Lectura, escritura y cálculo.",
+   "Disciplina, orden y obediencia."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Lineamientos recuerdan que el Decreto 2247 de 1997 contempla como principios de la educación preescolar la integralidad, la participación y la lúdica.\n\nFuente: Lineamientos Curriculares de Preescolar (MEN, 1998), pág. 15 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Son los tres principios.",
+   "Mezcla conceptos que no son los principios del preescolar.",
+   "Son contenidos, no principios.",
+   "No son principios del preescolar."
+  ],
+  "pistas": [
+   "Uno de ellos tiene que ver con el juego.",
+   "Otro, con el trabajo en grupo y la familia."
+  ]
+ },
+ {
+  "clave": "pre-pp-02",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Principios pedagógicos: integralidad, participación y lúdica",
+  "contexto": "En un grado de jardín, la docente solo deja jugar a los niños que terminan la plana de la letra «m».",
+  "enunciado": "¿Qué principio está desconociendo la docente?",
+  "opciones": [
+   "Universalidad",
+   "Lúdica",
+   "Integralidad",
+   "Participación"
+  ],
+  "correcta": 1,
+  "explicacion": "El principio de lúdica reconoce el juego como dinamizador de la vida del niño, mediante el cual construye conocimientos. Usarlo como premio lo reduce a un descanso.\n\nFuente: Lineamientos Curriculares de Preescolar (MEN, 1998), pág. 16 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "La universalidad es un principio de acceso, no pedagógico.",
+   "Usar el juego solo como premio desconoce el principio de lúdica.",
+   "La integralidad tiene que ver con abarcar todas las dimensiones.",
+   "La participación tiene que ver con el trabajo en grupo y la vinculación de la familia."
+  ],
+  "pistas": [
+   "¿Qué lugar tiene el juego en la jornada?",
+   "El juego no es un premio."
+  ]
+ },
+ {
+  "clave": "pre-pp-03",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Principios pedagógicos: integralidad, participación y lúdica",
+  "contexto": "",
+  "enunciado": "Una docente organiza una asamblea en la que los niños proponen y votan las normas del salón, y luego invita a las familias a contar cómo se organizan en casa. ¿Qué principio trabaja principalmente?",
+  "opciones": [
+   "Equidad",
+   "Integralidad",
+   "Lúdica",
+   "Participación"
+  ],
+  "correcta": 3,
+  "explicacion": "El principio de participación reconoce el trabajo de grupo como espacio para la aceptación de sí mismo y del otro, la construcción de normas y la vinculación de la familia y la comunidad.\n\nFuente: Lineamientos Curriculares de Preescolar (MEN, 1998), pág. 15 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "La equidad es un principio general de acceso.",
+   "Puede tocar varias dimensiones, pero lo central es la construcción colectiva.",
+   "No es una actividad centrada en el juego.",
+   "Construir normas en grupo e involucrar a las familias es participación."
+  ],
+  "pistas": [
+   "Los niños construyen las normas.",
+   "Las familias también participan."
+  ]
+ },
+ {
+  "clave": "pre-pp-04",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Principios pedagógicos: integralidad, participación y lúdica",
+  "contexto": "",
+  "enunciado": "Según los Lineamientos de Preescolar, el principio de integralidad implica que:",
+  "opciones": [
+   "Toda acción educativa debe abarcar las dimensiones del desarrollo del niño.",
+   "El niño debe ser evaluado en todas las áreas con notas.",
+   "La institución debe ofrecer los tres grados del preescolar.",
+   "Se trabaja una dimensión distinta cada día de la semana."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Lineamientos dicen que la integralidad implica que toda acción educativa debe abarcar las dimensiones del desarrollo: lo socio-afectivo, lo espiritual, lo ético, lo cognitivo, lo comunicativo, lo corporal y lo estético.\n\nFuente: Lineamientos Curriculares de Preescolar (MEN, 1998), pág. 15 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Es lo que dicen los Lineamientos.",
+   "El preescolar no se evalúa con notas.",
+   "Eso tiene que ver con la cobertura, no con el principio pedagógico.",
+   "Dividir las dimensiones por días va contra la integralidad."
+  ],
+  "pistas": [
+   "El niño es un todo.",
+   "Ninguna dimensión se deja por fuera."
+  ]
+ },
+ {
+  "clave": "pre-pp-05",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Principios pedagógicos: integralidad, participación y lúdica",
+  "contexto": "",
+  "enunciado": "¿Qué planeación respeta mejor los tres principios del preescolar?",
+  "opciones": [
+   "Un horario por materias: lunes lenguaje, martes matemáticas, miércoles ciencias.",
+   "Un proyecto sobre la tienda del barrio: los niños juegan a comprar y vender, cuentan monedas, hacen letreros y visitan la tienda con sus familias.",
+   "Fichas individuales de trabajo durante toda la mañana y juego libre al final.",
+   "Repetición diaria de canciones para memorizar los colores y los números."
+  ],
+  "correcta": 1,
+  "explicacion": "El proyecto integra dimensiones (integralidad), parte del juego (lúdica) y vincula a niños y familias (participación).\n\nFuente: Lineamientos Curriculares de Preescolar (MEN, 1998), págs. 15 y 16 del PDF (situación de elaboración propia)",
+  "dificultad": 4,
+  "por_que": [
+   "Fragmenta la jornada por materias.",
+   "Integra, juega y hace participar a las familias.",
+   "Deja el juego solo como cierre.",
+   "La memorización no recoge ninguno de los tres principios."
+  ],
+  "pistas": [
+   "Busque la que reúne los tres principios a la vez.",
+   "Piense en juego, integración y familia."
+  ]
+ },
+ {
+  "clave": "pre-pp-06",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Principios pedagógicos: integralidad, participación y lúdica",
+  "contexto": "",
+  "enunciado": "Según los Lineamientos, el principio de integralidad considera al niño:",
+  "opciones": [
+   "Como un adulto pequeño que debe adaptarse a la escuela.",
+   "Como un sujeto que se desarrolla igual que todos los niños de su edad.",
+   "Como un estudiante que debe dominar los contenidos antes de primero.",
+   "Como ser único y social en interdependencia y reciprocidad permanente con su entorno familiar, natural, social, étnico y cultural."
+  ],
+  "correcta": 3,
+  "explicacion": "Es la definición que recogen los Lineamientos: el niño como ser único y social, en relación permanente con su entorno.\n\nFuente: Lineamientos Curriculares de Preescolar (MEN, 1998), pág. 15 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Contradice la concepción del niño como sujeto con características propias.",
+   "Desconoce que cada niño es único.",
+   "Reduce al niño a los contenidos.",
+   "Es la definición de los Lineamientos."
+  ],
+  "pistas": [
+   "Cada niño es único y también social.",
+   "Piense en la relación con el entorno."
+  ]
+ },
+ {
+  "clave": "pre-di-01",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Dimensiones del desarrollo infantil",
+  "contexto": "",
+  "enunciado": "¿Cuántas dimensiones del desarrollo infantil proponen los Lineamientos Curriculares de Preescolar?",
+  "opciones": [
+   "Tres",
+   "Cinco",
+   "Siete",
+   "Nueve"
+  ],
+  "correcta": 2,
+  "explicacion": "Los Lineamientos describen siete dimensiones: socio-afectiva, corporal, cognitiva, comunicativa, estética, espiritual y ética.\n\nFuente: Lineamientos Curriculares de Preescolar (MEN, 1998), págs. 17 a 21 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Tres son los principios, no las dimensiones.",
+   "No es el número de dimensiones.",
+   "Son siete.",
+   "Nueve son las áreas obligatorias de la básica."
+  ],
+  "pistas": [
+   "Cuente: socio-afectiva, corporal, cognitiva…",
+   "Faltan la comunicativa, la estética, la espiritual y la ética."
+  ]
+ },
+ {
+  "clave": "pre-di-02",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Dimensiones del desarrollo infantil",
+  "contexto": "Durante el juego, Samuel ve que Valentina llora porque se le cayó su torre. Se acerca, la abraza y le ofrece ayuda para construirla otra vez.",
+  "enunciado": "¿Qué dimensión se observa principalmente?",
+  "opciones": [
+   "Cognitiva",
+   "Estética",
+   "Socio-afectiva",
+   "Corporal"
+  ],
+  "correcta": 2,
+  "explicacion": "La dimensión socio-afectiva tiene que ver con la socialización y la afectividad: reconocer emociones, relacionarse con los otros y consolar a un compañero.\n\nFuente: Lineamientos Curriculares de Preescolar (MEN, 1998), pág. 17 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "No se trata principalmente de conocer o razonar.",
+   "No se trata de la sensibilidad artística.",
+   "Reconocer la tristeza del otro y consolarlo es socio-afectivo.",
+   "No se trata del movimiento ni del cuerpo."
+  ],
+  "pistas": [
+   "Piense en las emociones y las relaciones.",
+   "Consolar a otro es un gesto afectivo."
+  ]
+ },
+ {
+  "clave": "pre-di-03",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Dimensiones del desarrollo infantil",
+  "contexto": "",
+  "enunciado": "Según los Lineamientos, la dimensión que brinda la posibilidad de sentir, conmoverse, expresar, valorar y transformar las percepciones con respecto a sí mismo y al entorno es la:",
+  "opciones": [
+   "Dimensión espiritual",
+   "Dimensión estética",
+   "Dimensión comunicativa",
+   "Dimensión ética"
+  ],
+  "correcta": 1,
+  "explicacion": "Así describen los Lineamientos la dimensión estética: la capacidad profundamente humana de sentir, conmoverse, expresar, valorar y transformar las percepciones.\n\nFuente: Lineamientos Curriculares de Preescolar (MEN, 1998), pág. 20 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "La espiritual tiene que ver con la trascendencia.",
+   "Es la definición de la dimensión estética.",
+   "La comunicativa se dirige a expresar ideas y conocimientos sobre la realidad.",
+   "La ética tiene que ver con orientar la propia vida y las relaciones."
+  ],
+  "pistas": [
+   "Piense en el arte y la sensibilidad.",
+   "Conmoverse y expresar."
+  ]
+ },
+ {
+  "clave": "pre-di-04",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Dimensiones del desarrollo infantil",
+  "contexto": "",
+  "enunciado": "Según los Lineamientos, el desarrollo de la dimensión espiritual le corresponde en primera instancia a:",
+  "opciones": [
+   "La familia",
+   "La institución educativa",
+   "El Estado",
+   "La iglesia de la comunidad"
+  ],
+  "correcta": 0,
+  "explicacion": "Los Lineamientos dicen que el desarrollo de esta dimensión le corresponde en primera instancia a la familia y posteriormente a la institución educativa.\n\nFuente: Lineamientos Curriculares de Preescolar (MEN, 1998), pág. 21 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "Es lo que dicen los Lineamientos.",
+   "La institución viene después de la familia.",
+   "No es lo que dicen los Lineamientos.",
+   "Los Lineamientos no se la asignan a una iglesia."
+  ],
+  "pistas": [
+   "Primero en casa, luego en la escuela.",
+   "Piense en el primer espacio de formación."
+  ]
+ },
+ {
+  "clave": "pre-di-05",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Dimensiones del desarrollo infantil",
+  "contexto": "",
+  "enunciado": "Los DBA de Transición dicen que reconocen la mirada por dimensiones, pero proponen:",
+  "opciones": [
+   "Eliminar las dimensiones del preescolar.",
+   "Evaluar cada dimensión con una nota distinta.",
+   "Incluirla y trascenderla, articulando desarrollo y aprendizaje sin fragmentar la realidad del niño.",
+   "Trabajar cada dimensión en un periodo diferente."
+  ],
+  "correcta": 2,
+  "explicacion": "Los DBA reconocen la mirada por dimensiones, pero proponen incluirla y trascenderla, abordando desarrollo y aprendizaje de manera interrelacionada.\n\nFuente: Derechos Básicos de Aprendizaje de Transición (MEN), pág. 6 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "No proponen eliminarlas, sino trascenderlas.",
+   "El preescolar no se califica con notas.",
+   "Es lo que dicen los DBA.",
+   "Repartir las dimensiones por periodos las fragmenta."
+  ],
+  "pistas": [
+   "No se trata de quitar, sino de ir más allá.",
+   "Piense en no fragmentar al niño."
+  ]
+ },
+ {
+  "clave": "pre-di-06",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Dimensiones del desarrollo infantil",
+  "contexto": "Una docente de transición organiza su horario así: 8:00 «dimensión cognitiva», 9:00 «dimensión corporal», 10:00 «dimensión estética».",
+  "enunciado": "¿Qué responde mejor a lo que plantean los referentes?",
+  "opciones": [
+   "Está bien: así se asegura de cubrir todas las dimensiones.",
+   "Debe dedicar más tiempo a la dimensión cognitiva porque es la más importante.",
+   "Conviene planear experiencias integradas: el niño actúa como un todo y una misma experiencia moviliza varias dimensiones.",
+   "Debe agregar una hora de evaluación por dimensión."
+  ],
+  "correcta": 2,
+  "explicacion": "Las dimensiones sirven para mirar el desarrollo, no para fragmentar la jornada. Los Lineamientos recuerdan que el niño actúa como un todo, y los DBA proponen trascender la mirada por dimensiones.\n\nFuente: Lineamientos Curriculares de Preescolar (MEN, 1998), pág. 18; Derechos Básicos de Aprendizaje de Transición (MEN), pág. 6 (PDF) (situación de elaboración propia)",
+  "dificultad": 4,
+  "por_que": [
+   "Dividir la jornada por dimensiones fragmenta al niño.",
+   "Ninguna dimensión es más importante que las otras.",
+   "Integra las dimensiones, como piden los referentes.",
+   "Agrega fragmentación y evaluación innecesaria."
+  ],
+  "pistas": [
+   "El niño no se divide en pedazos.",
+   "Una experiencia puede tocar varias dimensiones."
+  ]
+ },
+ {
+  "clave": "pre-ar-01",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Actividades rectoras: juego, arte, literatura y exploración",
+  "contexto": "",
+  "enunciado": "¿Cuáles son las actividades rectoras de la primera infancia según las Bases Curriculares?",
+  "opciones": [
+   "La disciplina, el orden, el aseo y la puntualidad.",
+   "Las tareas, las fichas, los dictados y las planas.",
+   "La lectura, la escritura, el cálculo y la memorización.",
+   "La exploración del medio, el juego, las expresiones artísticas y la literatura."
+  ],
+  "correcta": 3,
+  "explicacion": "Las Bases Curriculares señalan que la exploración del medio, el juego, las expresiones artísticas y la literatura fundamentan las bases curriculares.\n\nFuente: Bases Curriculares para la Educación Inicial y Preescolar (MEN, 2017), pág. 39 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Son hábitos, no actividades rectoras.",
+   "Son formas de trabajo que no recogen las actividades rectoras.",
+   "Son contenidos escolares, no las actividades rectoras.",
+   "Son las cuatro actividades rectoras."
+  ],
+  "pistas": [
+   "Una de ellas es el juego.",
+   "Otra tiene que ver con los libros y la tradición oral."
+  ]
+ },
+ {
+  "clave": "pre-ar-02",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Actividades rectoras: juego, arte, literatura y exploración",
+  "contexto": "Los niños de jardín visitan la plaza de mercado, preguntan a los vendedores de dónde vienen las frutas y observan cómo se pesan.",
+  "enunciado": "¿Qué actividad rectora se trabaja principalmente?",
+  "opciones": [
+   "El juego",
+   "La literatura",
+   "Las expresiones artísticas",
+   "La exploración del medio"
+  ],
+  "correcta": 3,
+  "explicacion": "Visitar el entorno, preguntar y observar cómo funciona es exploración del medio, que abarca también las experiencias familiares, culturales y sociales.\n\nFuente: Bases Curriculares para la Educación Inicial y Preescolar (MEN, 2017), pág. 47 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Puede haber juego, pero lo central es explorar el entorno.",
+   "No se trata principalmente de libros o tradición oral.",
+   "No es una actividad centrada en la expresión artística.",
+   "Observar y preguntar por el entorno social es exploración del medio."
+  ],
+  "pistas": [
+   "La exploración no es solo de la naturaleza.",
+   "Piense en conocer el entorno."
+  ]
+ },
+ {
+  "clave": "pre-ar-03",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Actividades rectoras: juego, arte, literatura y exploración",
+  "contexto": "",
+  "enunciado": "Según las Bases Curriculares, la exploración del medio:",
+  "opciones": [
+   "Solo puede hacerse con material de laboratorio.",
+   "Es lo mismo que la clase de ciencias naturales.",
+   "No se agota en los objetos o en los espacios naturales, sino que abarca las experiencias familiares, culturales y sociales.",
+   "Se limita a las salidas a espacios naturales."
+  ],
+  "correcta": 2,
+  "explicacion": "Las Bases Curriculares amplían la exploración del medio a las experiencias familiares, culturales y sociales.\n\nFuente: Bases Curriculares para la Educación Inicial y Preescolar (MEN, 2017), pág. 47 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "No requiere material especializado.",
+   "En el preescolar no se trabaja por asignaturas.",
+   "Es lo que dicen las Bases.",
+   "Las Bases dicen que no se limita a lo natural."
+  ],
+  "pistas": [
+   "Va más allá de lo natural.",
+   "Incluye la familia y la cultura."
+  ]
+ },
+ {
+  "clave": "pre-ar-04",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Actividades rectoras: juego, arte, literatura y exploración",
+  "contexto": "",
+  "enunciado": "Una docente lee un cuento cada día y luego pide a los niños que copien en el cuaderno las cinco palabras «nuevas» del cuento. ¿Qué ajuste es más coherente con la literatura como actividad rectora?",
+  "opciones": [
+   "Leer más rápido para que alcance el tiempo de copiar.",
+   "Preguntar solo por la moraleja.",
+   "Cambiar el cuento por una ficha de vocabulario.",
+   "Disfrutar el cuento, conversar sobre lo que sintieron e imaginaron, y dejar que lo dramaticen o dibujen."
+  ],
+  "correcta": 3,
+  "explicacion": "La literatura en la primera infancia es experiencia de disfrute, imaginación y conversación, no un pretexto para ejercicios de vocabulario.\n\nFuente: Bases Curriculares para la Educación Inicial y Preescolar (MEN, 2017), pág. 39 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "No cambia el sentido de la actividad.",
+   "Reduce el cuento a una enseñanza moral.",
+   "Elimina la literatura.",
+   "Recupera la literatura como experiencia."
+  ],
+  "pistas": [
+   "¿Para qué se lee un cuento a los niños?",
+   "Piense en el disfrute y la imaginación."
+  ]
+ },
+ {
+  "clave": "pre-ar-05",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Actividades rectoras: juego, arte, literatura y exploración",
+  "contexto": "",
+  "enunciado": "Según los Lineamientos de Preescolar, en el marco del proyecto lúdico-pedagógico:",
+  "opciones": [
+   "El juego se reserva para el recreo.",
+   "El juego reemplaza toda intencionalidad pedagógica.",
+   "El juego es la actividad rectora.",
+   "El juego se usa como recompensa por el buen comportamiento."
+  ],
+  "correcta": 2,
+  "explicacion": "Los Lineamientos dicen que en esta edad la actividad es la que posibilita aprender y que el juego es la actividad rectora.\n\nFuente: Lineamientos Curriculares de Preescolar (MEN, 1998), pág. 28 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "El juego no es solo para el recreo.",
+   "El proyecto lúdico-pedagógico tiene intención pedagógica.",
+   "Es lo que dicen los Lineamientos.",
+   "Usarlo como premio desconoce su valor."
+  ],
+  "pistas": [
+   "El juego rige la vida del niño en esta edad.",
+   "No es un premio ni un descanso."
+  ]
+ },
+ {
+  "clave": "pre-ar-06",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Actividades rectoras: juego, arte, literatura y exploración",
+  "contexto": "",
+  "enunciado": "En una clase de expresión artística, ¿qué propuesta respeta más la expresión propia de los niños?",
+  "opciones": [
+   "Premiar el dibujo más parecido a la realidad.",
+   "Ofrecer hojas en blanco, varios materiales y música, y conversar con cada niño sobre lo que quiso expresar.",
+   "Mostrar el modelo de la docente y pedir que lo copien igual.",
+   "Entregar un dibujo impreso de una flor para colorear sin salirse de la línea."
+  ],
+  "correcta": 1,
+  "explicacion": "Las expresiones artísticas buscan que el niño explore materiales y exprese a su manera. Las Bases recuerdan que las hojas en blanco son una herramienta para explorar su creatividad.\n\nFuente: Bases Curriculares para la Educación Inicial y Preescolar (MEN, 2017), pág. 101 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Comparar y premiar el realismo desconoce las formas propias de expresión.",
+   "Deja espacio para explorar y expresar.",
+   "Copiar un modelo no es expresión propia.",
+   "Limita la expresión a rellenar un modelo."
+  ],
+  "pistas": [
+   "¿Dónde hay más libertad para expresar?",
+   "Piense en la hoja en blanco."
+  ]
+ },
+ {
+  "clave": "pre-pd-01",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Propósitos de la educación inicial y DBA de transición",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos es uno de los tres propósitos de la educación inicial que recogen las Bases Curriculares y los DBA de Transición?",
+  "opciones": [
+   "Los niños y las niñas dominan las operaciones básicas antes de primero.",
+   "Los niños y las niñas leen y escriben de forma convencional al terminar transición.",
+   "Los niños y las niñas disfrutan aprender; exploran y se relacionan con el mundo para comprenderlo y construirlo.",
+   "Los niños y las niñas permanecen en silencio durante las actividades."
+  ],
+  "correcta": 2,
+  "explicacion": "Los tres propósitos son: construyen su identidad en relación con los otros; son comunicadores activos; y disfrutan aprender, explorando el mundo para comprenderlo y construirlo.\n\nFuente: Bases Curriculares para la Educación Inicial y Preescolar (MEN, 2017), pág. 43; Derechos Básicos de Aprendizaje de Transición (MEN), pág. 5 (PDF)",
+  "dificultad": 2,
+  "por_que": [
+   "No es un propósito de la educación inicial.",
+   "La lectura convencional se formaliza en primero, no es un propósito de transición.",
+   "Es uno de los tres propósitos.",
+   "Contradice el propósito de ser comunicadores activos."
+  ],
+  "pistas": [
+   "Los propósitos hablan de identidad, comunicación y exploración.",
+   "Uno empieza por «disfrutan aprender»."
+  ]
+ },
+ {
+  "clave": "pre-pd-02",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Propósitos de la educación inicial y DBA de transición",
+  "contexto": "",
+  "enunciado": "Según los DBA de Transición, los DBA y sus evidencias:",
+  "opciones": [
+   "No son logros a evaluar: abren posibilidades para diseñar experiencias y ambientes significativos.",
+   "Son un plan de estudios obligatorio con orden fijo.",
+   "Son requisitos para pasar a primero.",
+   "Son logros que se califican al final de cada periodo."
+  ],
+  "correcta": 0,
+  "explicacion": "Los DBA de Transición aclaran que los DBA y sus evidencias no son logros a evaluar, sino que abren posibilidades para que la maestra despliegue experiencias y ambientes significativos.\n\nFuente: Derechos Básicos de Aprendizaje de Transición (MEN), pág. 7 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Es lo que dice el documento.",
+   "Los DBA no son un plan de estudios.",
+   "La promoción de transición a primero es automática.",
+   "El documento dice lo contrario."
+  ],
+  "pistas": [
+   "¿Se califican los DBA?",
+   "Piense en para qué le sirven a la maestra."
+  ]
+ },
+ {
+  "clave": "pre-pd-03",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Propósitos de la educación inicial y DBA de transición",
+  "contexto": "",
+  "enunciado": "¿Cuáles son los tres elementos de cada DBA de transición?",
+  "opciones": [
+   "Un enunciado, unas evidencias y un ejemplo.",
+   "Un objetivo, un contenido y un examen.",
+   "Un tema, una actividad y una tarea.",
+   "Un logro, un indicador y una nota."
+  ],
+  "correcta": 0,
+  "explicacion": "La estructura de los DBA de transición tiene un enunciado de lo que los niños pueden aprender, unas evidencias que muestran posibles manifestaciones del aprendizaje y un ejemplo.\n\nFuente: Derechos Básicos de Aprendizaje de Transición (MEN), pág. 7 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Es la estructura que describe el documento.",
+   "No es la estructura de un DBA.",
+   "Es la estructura de una clase, no de un DBA.",
+   "Los DBA no son logros ni se califican con nota."
+  ],
+  "pistas": [
+   "Uno de los elementos muestra cómo se manifiesta el aprendizaje.",
+   "Otro lo ilustra con una situación."
+  ]
+ },
+ {
+  "clave": "pre-pd-04",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Propósitos de la educación inicial y DBA de transición",
+  "contexto": "Cada niño de transición trae una foto de su familia y una receta típica de su casa. Las presentan al grupo y preparan juntos una de las recetas.",
+  "enunciado": "¿A qué propósito aporta principalmente esta experiencia?",
+  "opciones": [
+   "Los niños y las niñas disfrutan aprender; exploran y se relacionan con el mundo para comprenderlo y construirlo.",
+   "A ninguno: es una actividad social sin intención pedagógica.",
+   "Los niños y las niñas son comunicadores activos de sus ideas, sentimientos y emociones.",
+   "Los niños y las niñas construyen su identidad en relación con los otros; se sienten queridos, y valoran positivamente pertenecer a una familia, cultura y mundo."
+  ],
+  "correcta": 3,
+  "explicacion": "Reconocer la propia familia, sus costumbres y su lugar en la comunidad aporta a la construcción de la identidad y al sentido de pertenencia.\n\nFuente: Bases Curriculares para la Educación Inicial y Preescolar (MEN, 2017), pág. 43; Derechos Básicos de Aprendizaje de Transición (MEN), pág. 8 (PDF) (situación de elaboración propia)",
+  "dificultad": 4,
+  "por_que": [
+   "Hay exploración, pero lo central es la identidad y la pertenencia.",
+   "Tiene una intención pedagógica clara.",
+   "Hay comunicación, pero lo central es la identidad.",
+   "Reconocer la propia familia y su cultura aporta a la identidad."
+  ],
+  "pistas": [
+   "Piense en «quién soy y de dónde vengo».",
+   "La familia y la cultura son la clave."
+  ]
+ },
+ {
+  "clave": "pre-pd-05",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Propósitos de la educación inicial y DBA de transición",
+  "contexto": "",
+  "enunciado": "Según las Bases Curriculares, los campos de experiencia son:",
+  "opciones": [
+   "Los lugares físicos del colegio, como el patio y la biblioteca.",
+   "Las evaluaciones de cada periodo.",
+   "Las asignaturas del preescolar.",
+   "Los espacios de encuentro que resultan de la vivencia de la práctica pedagógica, en los que participan niños, maestras y familias."
+  ],
+  "correcta": 3,
+  "explicacion": "Las Bases definen los campos de experiencia como los espacios de encuentro que resultan de la vivencia de la práctica pedagógica.\n\nFuente: Bases Curriculares para la Educación Inicial y Preescolar (MEN, 2017), pág. 48 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "No se refieren solo a lugares físicos.",
+   "No son evaluaciones.",
+   "El preescolar no se organiza por asignaturas.",
+   "Es la definición de las Bases."
+  ],
+  "pistas": [
+   "Son espacios de encuentro, no materias.",
+   "Participan niños, maestras y familias."
+  ]
+ },
+ {
+  "clave": "pre-pd-06",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Propósitos de la educación inicial y DBA de transición",
+  "contexto": "",
+  "enunciado": "Al planear con los DBA de transición, ¿qué uso es más coherente con el documento?",
+  "opciones": [
+   "Tomar un DBA por semana y calificarlo con una escala de logros.",
+   "Convertir cada evidencia en una ficha de trabajo.",
+   "Diseñar experiencias que integren los intereses de los niños y las características del contexto, sabiendo que los aprendizajes se viven de manera integral.",
+   "Enviar la lista de DBA a las familias para que los trabajen en casa."
+  ],
+  "correcta": 2,
+  "explicacion": "Los DBA están organizados por propósitos, pero los aprendizajes se construyen de manera integral, y es función de la maestra integrar los intereses de los niños y las singularidades del contexto.\n\nFuente: Derechos Básicos de Aprendizaje de Transición (MEN), pág. 7 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "Los DBA no son logros a evaluar.",
+   "Reduce las evidencias a ejercicios.",
+   "Es lo que propone el documento.",
+   "Traslada a la familia la planeación pedagógica."
+  ],
+  "pistas": [
+   "Los aprendizajes se viven de manera integral.",
+   "Piense en los intereses y el contexto."
+  ]
+ },
+ {
+  "clave": "pre-es-01",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Lenguaje, lectura y escritura emergente",
+  "contexto": "",
+  "enunciado": "Según las Bases Curriculares, ¿en qué grado se realiza formalmente la adquisición del código convencional de la escritura?",
+  "opciones": [
+   "En jardín",
+   "En transición",
+   "En primero",
+   "En tercero"
+  ],
+  "correcta": 2,
+  "explicacion": "Las Bases precisan que es en el grado primero en el que se realiza formalmente la adquisición del código convencional y de las reglas ortográficas.\n\nFuente: Bases Curriculares para la Educación Inicial y Preescolar (MEN, 2017), pág. 101 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "En jardín los niños exploran la escritura, pero no se formaliza el código.",
+   "En transición los niños pueden conocer letras, pero la adquisición formal es en primero.",
+   "Es lo que dicen las Bases.",
+   "No es lo que dicen las Bases."
+  ],
+  "pistas": [
+   "Es el primer grado de la básica.",
+   "Transición no es el grado de la alfabetización formal."
+  ]
+ },
+ {
+  "clave": "pre-es-02",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Lenguaje, lectura y escritura emergente",
+  "contexto": "Un niño de transición escribe «MPLT» y dice que dice «mi pelota».",
+  "enunciado": "¿Qué actuación es más coherente con la escritura emergente?",
+  "opciones": [
+   "Pedirle que borre y copie del tablero.",
+   "Pedirle que lea lo que escribió, valorar su intención comunicativa y escribir al lado la forma convencional sin descalificar la suya.",
+   "Decirle que todavía no sabe escribir y que espere a primero.",
+   "Corregir cada letra y pedir que escriban la palabra completa cinco veces."
+  ],
+  "correcta": 1,
+  "explicacion": "Las Bases explican que los niños son productores de sus propios escritos, con sus propias grafías, y que la maestra acompaña la construcción de hipótesis sobre cómo funciona la escritura.\n\nFuente: Bases Curriculares para la Educación Inicial y Preescolar (MEN, 2017), pág. 101 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Copiar no es producir un texto propio.",
+   "Valora su escritura y le muestra la convencional.",
+   "Desconoce que el niño ya escribe a su manera.",
+   "Corregir y repetir desconoce las hipótesis del niño."
+  ],
+  "pistas": [
+   "El niño ya escribe, a su manera.",
+   "Piense en valorar la intención comunicativa."
+  ]
+ },
+ {
+  "clave": "pre-es-03",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Lenguaje, lectura y escritura emergente",
+  "contexto": "",
+  "enunciado": "La Ley 115 (art. 16, lit. b) pide en el preescolar, entre otros aspectos:",
+  "opciones": [
+   "La ortografía y la caligrafía.",
+   "La memorización del abecedario.",
+   "La motricidad, el aprestamiento y la motivación para la lecto-escritura.",
+   "La lectura y escritura convencional al terminar el nivel."
+  ],
+  "correcta": 2,
+  "explicacion": "El literal b habla del crecimiento armónico que facilite la motricidad, el aprestamiento y la motivación para la lecto-escritura.\n\nFuente: Ley 115 de 1994, art. 16, lit. b",
+  "dificultad": 2,
+  "por_que": [
+   "La ley no menciona ortografía ni caligrafía en el preescolar.",
+   "La ley no habla de memorizar el abecedario.",
+   "Es lo que dice la ley.",
+   "La ley habla de motivación, no de lectura convencional."
+  ],
+  "pistas": [
+   "La palabra clave es «motivación».",
+   "No se trata de alfabetizar a la fuerza."
+  ]
+ },
+ {
+  "clave": "pre-es-04",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Lenguaje, lectura y escritura emergente",
+  "contexto": "",
+  "enunciado": "¿Qué práctica favorece mejor el lenguaje y la escritura emergente en transición?",
+  "opciones": [
+   "Hacer con los niños la lista de compras para la tienda del salón: ellos dictan, la maestra escribe y luego cada uno escribe a su manera.",
+   "Planas diarias de cada vocal.",
+   "Dictados de sílabas sueltas.",
+   "Copiar el abecedario del tablero cada mañana."
+  ],
+  "correcta": 0,
+  "explicacion": "La escritura con propósito real, en la que el niño ve escribir al adulto y escribe a su manera, es coherente con la escritura emergente que describen las Bases.\n\nFuente: Bases Curriculares para la Educación Inicial y Preescolar (MEN, 2017), pág. 101 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Tiene un propósito real y respeta la escritura propia.",
+   "Es un ejercicio mecánico sin propósito comunicativo.",
+   "Las sílabas sueltas no tienen sentido para el niño.",
+   "Copiar no es producir."
+  ],
+  "pistas": [
+   "La escritura debe tener un propósito.",
+   "Piense en una lista real."
+  ]
+ },
+ {
+  "clave": "pre-es-05",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Lenguaje, lectura y escritura emergente",
+  "contexto": "",
+  "enunciado": "Según las Bases Curriculares, la escritura en el niño pequeño:",
+  "opciones": [
+   "Debe esperar a que el niño lea con fluidez.",
+   "No se traduce únicamente en el conocimiento de letras y sonidos, sino en la manera como el niño dota de sentido y significado lo que escribe.",
+   "Solo comienza cuando el niño domina el trazo.",
+   "Se reduce al conocimiento de las letras y sus sonidos."
+  ],
+  "correcta": 1,
+  "explicacion": "Las Bases dicen que la escritura no se traduce únicamente en el conocimiento de letras y sonidos, sino en la manera como el niño dota de sentido y significado lo que escribe.\n\nFuente: Bases Curriculares para la Educación Inicial y Preescolar (MEN, 2017), pág. 101 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "La escritura no espera a la lectura fluida.",
+   "Es lo que dicen las Bases.",
+   "El trazo no es requisito para escribir con sentido.",
+   "Las Bases dicen lo contrario."
+  ],
+  "pistas": [
+   "La escritura es más que letras.",
+   "Piense en el sentido."
+  ]
+ },
+ {
+  "clave": "pre-es-06",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Lenguaje, lectura y escritura emergente",
+  "contexto": "",
+  "enunciado": "Una docente de transición juega con los niños a encontrar palabras que riman en una ronda. ¿Qué DBA de transición trabaja principalmente?",
+  "opciones": [
+   "Identifica las relaciones sonoras en el lenguaje oral.",
+   "Toma decisiones frente a algunas situaciones cotidianas.",
+   "Demuestra consideración y respeto al relacionarse con otros.",
+   "Se apropia de hábitos y prácticas para el cuidado personal y de su entorno."
+  ],
+  "correcta": 0,
+  "explicacion": "Jugar con las rimas y los sonidos de las palabras corresponde al DBA «Identifica las relaciones sonoras en el lenguaje oral».\n\nFuente: Derechos Básicos de Aprendizaje de Transición (MEN), págs. 8 y 14 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Las rimas trabajan las relaciones sonoras.",
+   "No se trata de tomar decisiones.",
+   "No se trata principalmente de la convivencia.",
+   "No se trata del cuidado personal."
+  ],
+  "pistas": [
+   "Las rimas tienen que ver con los sonidos.",
+   "Piense en el lenguaje oral."
+  ]
+ },
+ {
+  "clave": "pre-pl-01",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Planear en preescolar: indagar, proyectar, vivir y valorar",
+  "contexto": "",
+  "enunciado": "¿Cuáles son los cuatro momentos de la organización pedagógica que proponen las Bases Curriculares?",
+  "opciones": [
+   "Indagar, proyectar, vivir la experiencia y valorar el proceso.",
+   "Planear, ejecutar, calificar y reportar.",
+   "Saludar, trabajar, jugar y despedirse.",
+   "Motivar, explicar, practicar y evaluar."
+  ],
+  "correcta": 0,
+  "explicacion": "Las Bases organizan la práctica pedagógica en cuatro momentos que forman un ciclo: indagar, proyectar, vivir la experiencia y valorar el proceso.\n\nFuente: Bases Curriculares para la Educación Inicial y Preescolar (MEN, 2017), pág. 23 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Son los cuatro momentos de las Bases.",
+   "No son los momentos de las Bases.",
+   "Son rutinas, no momentos de la organización pedagógica.",
+   "Es la estructura de una clase tradicional."
+  ],
+  "pistas": [
+   "El primer momento es escuchar y observar.",
+   "El último es reflexionar sobre lo vivido."
+  ]
+ },
+ {
+  "clave": "pre-pl-02",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Planear en preescolar: indagar, proyectar, vivir y valorar",
+  "contexto": "Durante la primera semana, una docente de jardín anota a qué juegan los niños, qué preguntan y qué cuentan de sus casas, y conversa con las familias sobre sus intereses.",
+  "enunciado": "¿Qué momento de la organización pedagógica está realizando?",
+  "opciones": [
+   "Indagar",
+   "Proyectar",
+   "Vivir la experiencia",
+   "Valorar el proceso"
+  ],
+  "correcta": 0,
+  "explicacion": "Escuchar, observar y recoger las inquietudes, intereses y preguntas de los niños y sus familias es indagar.\n\nFuente: Bases Curriculares para la Educación Inicial y Preescolar (MEN, 2017), pág. 111 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Escuchar y recoger las preguntas de los niños es indagar.",
+   "Proyectar viene después: organizar a partir de lo indagado.",
+   "Todavía no está desarrollando una propuesta.",
+   "Valorar es reflexionar sobre lo vivido."
+  ],
+  "pistas": [
+   "Está recogiendo información.",
+   "Primero se escucha, luego se planea."
+  ]
+ },
+ {
+  "clave": "pre-pl-03",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Planear en preescolar: indagar, proyectar, vivir y valorar",
+  "contexto": "",
+  "enunciado": "Según las Bases Curriculares, sobre la planeación pedagógica:",
+  "opciones": [
+   "No existen formas ni formatos únicos para proyectarla: obedece a la experiencia de cada maestra y se articula con el PEI.",
+   "Se planea al comienzo del año y no se modifica.",
+   "La planeación la hace el coordinador y la maestra la ejecuta.",
+   "Hay un formato único que todas las maestras deben seguir."
+  ],
+  "correcta": 0,
+  "explicacion": "Las Bases dicen que no existen formas ni formatos únicos para proyectar la planeación pedagógica, y que es un proceso flexible y abierto.\n\nFuente: Bases Curriculares para la Educación Inicial y Preescolar (MEN, 2017), pág. 116 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Es lo que dicen las Bases.",
+   "La proyección es flexible y se ajusta en la acción.",
+   "La maestra proyecta su propia práctica.",
+   "Las Bases dicen lo contrario."
+  ],
+  "pistas": [
+   "¿Hay un formato obligatorio?",
+   "Piense en flexibilidad."
+  ]
+ },
+ {
+  "clave": "pre-pl-04",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Planear en preescolar: indagar, proyectar, vivir y valorar",
+  "contexto": "En medio de una actividad de conteo, un niño encuentra un caracol en el patio y todo el grupo quiere saber qué come y dónde vive.",
+  "enunciado": "¿Qué hace mejor la docente con lo que surgió?",
+  "opciones": [
+   "Continuar con lo planeado y prohibir hablar del caracol.",
+   "Llevar el caracol a la rectoría.",
+   "Prometer que lo verán cuando lleguen al tema en primaria.",
+   "Aprovechar el interés: escuchar las preguntas de los niños y proponer con ellos un proyecto para descubrir cómo viven los caracoles."
+  ],
+  "correcta": 3,
+  "explicacion": "El proyecto lúdico-pedagógico nace de lo que inquieta a los niños. Los Lineamientos señalan que es una de las formas más acertadas para integrar las áreas del conocimiento.\n\nFuente: Lineamientos Curriculares de Preescolar (MEN, 1998), pág. 28 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Desperdicia el interés de los niños.",
+   "No tiene sentido pedagógico.",
+   "Posterga sin razón lo que les interesa ahora.",
+   "Convierte el interés en un proyecto integrador."
+  ],
+  "pistas": [
+   "Los proyectos nacen del interés de los niños.",
+   "Piense en lo que les inquieta."
+  ]
+ },
+ {
+  "clave": "pre-pl-05",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Planear en preescolar: indagar, proyectar, vivir y valorar",
+  "contexto": "",
+  "enunciado": "Según los Lineamientos, en el proyecto lúdico-pedagógico, ¿cómo se entiende el error del niño?",
+  "opciones": [
+   "Como señal de que el niño no está preparado.",
+   "Como una falta que se debe corregir de inmediato.",
+   "Como algo que se debe informar a la familia.",
+   "Como un error constructivo, posibilitador de conocimiento."
+  ],
+  "correcta": 3,
+  "explicacion": "Los Lineamientos hablan del valor del error constructivo como posibilitador de conocimiento, en un ambiente cálido de goce y diálogo.\n\nFuente: Lineamientos Curriculares de Preescolar (MEN, 1998), pág. 28 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "El error es parte del aprendizaje, no una señal de incapacidad.",
+   "Los Lineamientos no lo ven como una falta.",
+   "No es un asunto disciplinario.",
+   "Es lo que dicen los Lineamientos."
+  ],
+  "pistas": [
+   "El error también enseña.",
+   "Piense en construir conocimiento."
+  ]
+ },
+ {
+  "clave": "pre-pl-06",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Planear en preescolar: indagar, proyectar, vivir y valorar",
+  "contexto": "",
+  "enunciado": "Al terminar un proyecto, la docente revisa con las fotos, los dibujos y sus notas qué aprendieron los niños, qué funcionó y qué cambiaría. ¿Qué momento de la organización pedagógica es?",
+  "opciones": [
+   "Indagar",
+   "Proyectar",
+   "Vivir la experiencia",
+   "Valorar el proceso"
+  ],
+  "correcta": 3,
+  "explicacion": "Valorar el proceso tiene que ver con observar, escuchar y reflexionar sobre lo que se indaga, se proyecta y se vive en la práctica pedagógica.\n\nFuente: Bases Curriculares para la Educación Inicial y Preescolar (MEN, 2017), pág. 138 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Indagar es el momento inicial de escucha.",
+   "Proyectar es organizar la propuesta.",
+   "La experiencia ya terminó.",
+   "Reflexionar sobre lo vivido es valorar el proceso."
+  ],
+  "pistas": [
+   "El proyecto ya terminó.",
+   "Está reflexionando sobre lo que pasó."
+  ]
+ },
+ {
+  "clave": "pre-va-01",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Valoración del desarrollo, transiciones y familia",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1075, ¿cómo se expresa el resultado de la valoración y el seguimiento en la educación inicial?",
+  "opciones": [
+   "En informes descriptivos y periódicos de corte cualitativo.",
+   "Con la escala de desempeño superior, alto, básico y bajo.",
+   "Con notas numéricas de 1 a 5.",
+   "Con un examen de salida al terminar transición."
+  ],
+  "correcta": 0,
+  "explicacion": "El resultado de la valoración y el seguimiento se expresa en informes descriptivos y periódicos de corte cualitativo.\n\nFuente: Decreto 1075 de 2015, capítulo 2.3.3.2 (modificado por el Decreto 1411 de 2022), art. 2.3.3.2.2.3.4",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo que dice la norma.",
+   "Esa escala es del Decreto 1290 para la básica y la media.",
+   "La norma pide informes cualitativos, no notas.",
+   "La norma no prevé exámenes de salida."
+  ],
+  "pistas": [
+   "La palabra clave es «cualitativo».",
+   "Piense en describir, no en calificar."
+  ]
+ },
+ {
+  "clave": "pre-va-02",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Valoración del desarrollo, transiciones y familia",
+  "contexto": "En noviembre, una docente de transición dice que un niño «no está listo» para primero porque todavía no lee.",
+  "enunciado": "¿Qué indica la norma?",
+  "opciones": [
+   "Que el niño pasa a primero solo si la familia firma un compromiso.",
+   "Que el niño debe repetir transición.",
+   "Que la promoción de transición a primero es automática; la docente comparte su valoración con la maestra de primero y con la familia para acompañar la transición.",
+   "Que se le debe hacer un examen de lectura antes de decidir."
+  ],
+  "correcta": 2,
+  "explicacion": "En la educación inicial no se reprueban grados ni actividades, y la promoción de transición a primero es automática.\n\nFuente: Decreto 1075 de 2015, capítulo 2.3.3.2 (modificado por el Decreto 1411 de 2022), art. 2.3.3.2.2.3.4",
+  "dificultad": 3,
+  "por_que": [
+   "La promoción no depende de compromisos.",
+   "En la educación inicial no se reprueban grados.",
+   "Es lo que dice la norma, y además acompaña la transición.",
+   "No se condiciona la promoción a un examen."
+  ],
+  "pistas": [
+   "¿Se reprueba en la educación inicial?",
+   "Piense en la palabra «automática»."
+  ]
+ },
+ {
+  "clave": "pre-va-03",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Valoración del desarrollo, transiciones y familia",
+  "contexto": "",
+  "enunciado": "¿Qué instrumento es más coherente con la valoración en el preescolar?",
+  "opciones": [
+   "Un portafolio con producciones del niño, registros de observación y fotos, que la maestra comenta con la familia.",
+   "Un ranking de los niños del curso.",
+   "Un examen escrito trimestral.",
+   "Una lista de logros marcados como alcanzados o no alcanzados."
+  ],
+  "correcta": 0,
+  "explicacion": "La valoración en la educación inicial es cualitativa y se basa en la observación y la escucha pedagógica para documentar el proceso de cada niño.\n\nFuente: Decreto 1075 de 2015, capítulo 2.3.3.2 (modificado por el Decreto 1411 de 2022), art. 2.3.3.2.2.3.4 (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Documenta el proceso y lo comparte con la familia.",
+   "Comparar a los niños no es valoración del desarrollo.",
+   "Un examen escrito no es coherente con la valoración cualitativa.",
+   "Los DBA de transición no son logros a evaluar."
+  ],
+  "pistas": [
+   "Piense en documentar el proceso.",
+   "La observación es la clave."
+  ]
+ },
+ {
+  "clave": "pre-va-04",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Valoración del desarrollo, transiciones y familia",
+  "contexto": "",
+  "enunciado": "La documentación pedagógica de la valoración en la educación inicial, según el Decreto 1075, debe prestar especial atención a:",
+  "opciones": [
+   "El nivel socioeconómico de las familias.",
+   "Las notas de cada periodo.",
+   "Las alertas del desarrollo de los niños, en articulación con las acciones del sector salud.",
+   "El comportamiento disciplinario."
+  ],
+  "correcta": 2,
+  "explicacion": "El parágrafo del artículo pide prestar especial atención a las alertas del desarrollo, en articulación con las acciones del sector salud.\n\nFuente: Decreto 1075 de 2015, capítulo 2.3.3.2 (modificado por el Decreto 1411 de 2022), art. 2.3.3.2.2.3.4, parágrafo",
+  "dificultad": 4,
+  "por_que": [
+   "No es lo que dice la norma.",
+   "La educación inicial no usa notas.",
+   "Es lo que dice la norma.",
+   "No es el foco de la documentación pedagógica."
+  ],
+  "pistas": [
+   "Piense en la detección temprana.",
+   "Se articula con el sector salud."
+  ]
+ },
+ {
+  "clave": "pre-va-05",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Valoración del desarrollo, transiciones y familia",
+  "contexto": "",
+  "enunciado": "Según los Lineamientos de Preescolar, la evaluación en este nivel está dirigida a que:",
+  "opciones": [
+   "La institución cumpla con los reportes de notas.",
+   "La docente seleccione a los mejores para primero.",
+   "Los niños aprendan a presentar exámenes.",
+   "Docentes, padres y comunidad identifiquen cualitativamente los aspectos que facilitan o dificultan los procesos."
+  ],
+  "correcta": 3,
+  "explicacion": "Los Lineamientos proponen que la evaluación permita que conjuntamente docentes, padres y comunidad identifiquen cualitativamente lo que facilita o dificulta los procesos.\n\nFuente: Lineamientos Curriculares de Preescolar (MEN, 1998), pág. 29 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "El preescolar no reporta notas.",
+   "La evaluación no es para seleccionar.",
+   "No es la finalidad de la evaluación en el preescolar.",
+   "Es lo que dicen los Lineamientos."
+  ],
+  "pistas": [
+   "Es un trabajo conjunto.",
+   "Piense en lo cualitativo."
+  ]
+ },
+ {
+  "clave": "pre-va-06",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Valoración del desarrollo, transiciones y familia",
+  "contexto": "",
+  "enunciado": "¿Qué estrategia acompaña mejor la transición de los niños de transición a primero?",
+  "opciones": [
+   "Que en primero empiecen desde el primer día con jornadas completas de cuaderno.",
+   "Visitas previas al salón de primero, diálogo entre las dos maestras sobre cada niño y mantener juegos y rutinas conocidas las primeras semanas.",
+   "Un examen de ingreso a primero para organizar los grupos.",
+   "Separar a los niños de sus compañeros de transición."
+  ],
+  "correcta": 1,
+  "explicacion": "Las instituciones deben facilitar la continuidad de la trayectoria educativa de los niños que vienen de la educación inicial. Las Bases mencionan estrategias para acompañar las transiciones.\n\nFuente: Decreto 1075 de 2015, capítulo 2.3.3.2 (modificado por el Decreto 1411 de 2022), art. 2.3.3.2.2.2.3; Bases Curriculares para la Educación Inicial y Preescolar (MEN, 2017), pág. 113 (PDF) (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Un cambio brusco dificulta la transición.",
+   "Da continuidad y acompaña el cambio.",
+   "No hay exámenes de ingreso.",
+   "Romper los vínculos dificulta la transición."
+  ],
+  "pistas": [
+   "Piense en la continuidad.",
+   "Las dos maestras pueden conversar."
+  ]
+ }
+]

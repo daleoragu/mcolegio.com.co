@@ -1,0 +1,1394 @@
+[
+ {
+  "clave": "ing-rf-01",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Referentes y política de bilingüismo",
+  "contexto": "",
+  "enunciado": "La Ley 1651 de 2013, conocida como ley de bilingüismo, modificó la Ley 115 para que la primaria (art. 21, lit. m) incluyera:",
+  "opciones": [
+   "El desarrollo de habilidades de conversación, lectura y escritura al menos en una lengua extranjera.",
+   "El inglés como lengua oficial de la escuela.",
+   "La enseñanza obligatoria de dos lenguas extranjeras.",
+   "La certificación internacional de todos los estudiantes en inglés."
+  ],
+  "correcta": 0,
+  "explicacion": "El artículo 3 de la Ley 1651 dejó así el literal m del artículo 21: «El desarrollo de habilidades de conversación, lectura y escritura al menos en una lengua extranjera».\n\nFuente: Ley 1651 de 2013, art. 3",
+  "dificultad": 2,
+  "por_que": [
+   "Es el texto que dejó la ley.",
+   "El inglés no es lengua oficial.",
+   "La ley dice «al menos en una», no dos.",
+   "La ley no exige certificar a los estudiantes."
+  ],
+  "pistas": [
+   "Fíjese en «al menos».",
+   "Piense en tres habilidades."
+  ]
+ },
+ {
+  "clave": "ing-rf-02",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Referentes y política de bilingüismo",
+  "contexto": "",
+  "enunciado": "Según el artículo 8 de la Ley 1651, el Gobierno debe reglamentarla dando prelación:",
+  "opciones": [
+   "A la contratación de docentes extranjeros.",
+   "A la enseñanza del francés en los colegios privados.",
+   "Al fomento de la lengua inglesa en los establecimientos educativos oficiales, sin perjuicio de la educación de los pueblos indígenas y tribales.",
+   "A eliminar la enseñanza de lenguas nativas."
+  ],
+  "correcta": 2,
+  "explicacion": "El artículo 8 da prelación al inglés en los colegios oficiales, pero deja a salvo la educación que debe garantizarse a los pueblos indígenas y tribales.\n\nFuente: Ley 1651 de 2013, art. 8",
+  "dificultad": 3,
+  "por_que": [
+   "La ley no lo plantea.",
+   "La ley no habla del francés.",
+   "Es lo que dice el artículo 8.",
+   "La ley protege la educación de los pueblos indígenas y tribales."
+  ],
+  "pistas": [
+   "Es una lengua concreta.",
+   "Hay una salvedad para ciertos pueblos."
+  ]
+ },
+ {
+  "clave": "ing-rf-03",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Referentes y política de bilingüismo",
+  "contexto": "Una secretaría de educación quiere contratar un curso de inglés para sus docentes con un instituto de idiomas.",
+  "enunciado": "¿Qué responde la coordinación según la Ley 1651?",
+  "opciones": [
+   "Que puede contratar con cualquier instituto.",
+   "Que las entidades del Estado solo pueden contratar la enseñanza de idiomas con organizaciones que tengan los certificados de calidad previstos en la ley.",
+   "Que solo puede contratar con universidades extranjeras.",
+   "Que está prohibido contratar cursos de idiomas."
+  ],
+  "correcta": 1,
+  "explicacion": "El artículo 6 adicionó al artículo 38 de la Ley 115 que todas las entidades del Estado solo pueden contratar la enseñanza de idiomas con organizaciones certificadas en calidad.\n\nFuente: Ley 1651 de 2013, art. 6",
+  "dificultad": 3,
+  "por_que": [
+   "La ley exige certificación de calidad.",
+   "Es lo que dice el artículo 6.",
+   "La ley no lo restringe así.",
+   "No está prohibido."
+  ],
+  "pistas": [
+   "Piense en la certificación.",
+   "Es una regla para todas las entidades del Estado."
+  ]
+ },
+ {
+  "clave": "ing-rf-04",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Referentes y política de bilingüismo",
+  "contexto": "",
+  "enunciado": "¿Cuál es el propósito del Programa Nacional de Bilingüismo según la Guía 22?",
+  "opciones": [
+   "Lograr ciudadanos y ciudadanas capaces de comunicarse en inglés, con estándares internacionalmente comparables.",
+   "Que todos los estudiantes viajen al exterior.",
+   "Reemplazar el español por el inglés en las clases.",
+   "Formar traductores profesionales."
+  ],
+  "correcta": 0,
+  "explicacion": "La Guía 22 cita el propósito del programa: «lograr ciudadanos y ciudadanas capaces de comunicarse en inglés», con estándares internacionalmente comparables.\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), pág. 6 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo que cita la guía.",
+   "No es el propósito.",
+   "El programa también favorece la lengua materna y las lenguas indígenas y criollas.",
+   "No es el propósito."
+  ],
+  "pistas": [
+   "Piense en comunicarse.",
+   "Es para todos los ciudadanos."
+  ]
+ },
+ {
+  "clave": "ing-rf-05",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Referentes y política de bilingüismo",
+  "contexto": "",
+  "enunciado": "¿Qué documento del MEN presenta ejes temáticos, metas, funciones de la lengua y rutas metodológicas para 6.° a 11.°?",
+  "opciones": [
+   "El currículo sugerido de inglés (esquema curricular) de 6.° a 11.°.",
+   "La Ley 1651 de 2013.",
+   "Los DBA de inglés de transición a 5.°.",
+   "La Guía 22 de Estándares de inglés."
+  ],
+  "correcta": 0,
+  "explicacion": "El esquema curricular sugerido de 6.° a 11.° organiza los ejes (salud, democracia y paz, sostenibilidad y globalización), las metas, las funciones de la lengua y las rutas metodológicas, con los DBA de esos grados.\n\nFuente: Esquema Curricular Sugerido de Inglés, 6.° a 11.° (MEN), págs. 14 y 20 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Es el documento que las trae.",
+   "La ley no tiene contenidos curriculares.",
+   "Esos DBA son para primaria.",
+   "Los estándares no traen rutas metodológicas."
+  ],
+  "pistas": [
+   "Es una propuesta curricular.",
+   "Es para secundaria y media."
+  ]
+ },
+ {
+  "clave": "ing-rf-06",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Referentes y política de bilingüismo",
+  "contexto": "",
+  "enunciado": "Un rector dice: «Como el inglés tiene prelación, en la escuela indígena del resguardo también debemos dejar de enseñar la lengua propia». ¿Qué es lo correcto?",
+  "opciones": [
+   "Tiene razón: la ley obliga a priorizar el inglés en todas partes.",
+   "Debe enseñar la lengua propia solo en jornada contraria.",
+   "Debe consultar al MEN si puede seguir con la lengua propia.",
+   "No: la prelación del inglés es sin perjuicio de la educación que debe garantizarse a los pueblos indígenas y tribales."
+  ],
+  "correcta": 3,
+  "explicacion": "El artículo 8 de la Ley 1651 da prelación al inglés «sin perjuicio» de la educación especial que debe garantizarse a los pueblos indígenas y tribales.\n\nFuente: Ley 1651 de 2013, art. 8",
+  "dificultad": 4,
+  "por_que": [
+   "La ley dice lo contrario.",
+   "La ley no lo exige.",
+   "La ley ya lo resuelve.",
+   "Es lo que dice la ley."
+  ],
+  "pistas": [
+   "Busque la salvedad del artículo 8.",
+   "La prelación no borra otros derechos."
+  ]
+ },
+ {
+  "clave": "ing-mc-01",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Bilingüismo, lengua extranjera y niveles del MCER",
+  "contexto": "",
+  "enunciado": "Según la Guía 22, en el contexto colombiano el inglés tiene carácter de:",
+  "opciones": [
+   "Segunda lengua",
+   "Lengua extranjera",
+   "Lengua oficial",
+   "Lengua materna"
+  ],
+  "correcta": 1,
+  "explicacion": "La Guía 22 lo dice expresamente: en el contexto colombiano, el inglés tiene carácter de lengua extranjera, porque no se habla en el ambiente inmediato y local.\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), pág. 5 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "La segunda lengua es imprescindible para la vida oficial y social; no es el caso.",
+   "Es lo que dice la guía.",
+   "El inglés no es oficial en Colombia.",
+   "No es la lengua materna de la mayoría."
+  ],
+  "pistas": [
+   "¿Se habla en el ambiente inmediato?",
+   "Se aprende sobre todo en el aula."
+  ]
+ },
+ {
+  "clave": "ing-mc-02",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Bilingüismo, lengua extranjera y niveles del MCER",
+  "contexto": "",
+  "enunciado": "¿Cuál es la diferencia entre segunda lengua y lengua extranjera según la Guía 22?",
+  "opciones": [
+   "No hay diferencia: son sinónimos.",
+   "La segunda lengua es imprescindible para actividades oficiales, comerciales, sociales y educativas; la extranjera no se habla en el ambiente inmediato y local.",
+   "La segunda lengua es siempre el inglés.",
+   "La lengua extranjera se aprende en la calle y la segunda en el aula."
+  ],
+  "correcta": 1,
+  "explicacion": "La guía distingue: la segunda lengua resulta imprescindible en la vida oficial y social; la lengua extranjera no se habla en el ambiente inmediato y se aprende principalmente en el aula.\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), pág. 5 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "La guía las distingue.",
+   "Es la distinción de la guía.",
+   "No depende del idioma, sino del contexto.",
+   "Es al revés."
+  ],
+  "pistas": [
+   "Piense en el ambiente inmediato.",
+   "Una se necesita en la vida diaria."
+  ]
+ },
+ {
+  "clave": "ing-mc-03",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Bilingüismo, lengua extranjera y niveles del MCER",
+  "contexto": "",
+  "enunciado": "¿Qué nivel de inglés se espera para los estudiantes al terminar el colegio según la Guía 22?",
+  "opciones": [
+   "A2 (Básico)",
+   "B1 (Pre intermedio)",
+   "B2 (Intermedio)",
+   "C1 (Pre avanzado)"
+  ],
+  "correcta": 1,
+  "explicacion": "La guía dice que se pretende que los estudiantes, al egresar del sistema escolar, logren un nivel B1 (Pre intermedio).\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), págs. 5 y 6 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Es la meta de 4.° a 7.°.",
+   "Es la meta al egresar.",
+   "Es el nivel mínimo para docentes y profesionales.",
+   "No es la meta escolar."
+  ],
+  "pistas": [
+   "Es el nivel «pre intermedio».",
+   "La B es para la media."
+  ]
+ },
+ {
+  "clave": "ing-mc-04",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Bilingüismo, lengua extranjera y niveles del MCER",
+  "contexto": "",
+  "enunciado": "¿Qué nivel del MCER corresponde a los grados 6.° y 7.° en la Guía 22?",
+  "opciones": [
+   "A1",
+   "A2.1",
+   "A2.2",
+   "B1.1"
+  ],
+  "correcta": 2,
+  "explicacion": "La Guía 22 asigna A1 a 1.°-3.°, A2.1 a 4.°-5.°, A2.2 a 6.°-7.°, B1.1 a 8.°-9.° y B1.2 a 10.°-11.°.\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), págs. 10 y 14 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "A1 es de 1.° a 3.°.",
+   "A2.1 es de 4.° a 5.°.",
+   "Es el nivel de 6.° a 7.° (Básico 2).",
+   "B1.1 es de 8.° a 9.°."
+  ],
+  "pistas": [
+   "Es el segundo subnivel de A2.",
+   "Se llama «Básico 2»."
+  ]
+ },
+ {
+  "clave": "ing-mc-05",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Bilingüismo, lengua extranjera y niveles del MCER",
+  "contexto": "",
+  "enunciado": "Según la tabla de metas de la Guía 22, ¿cuál es el nivel mínimo para docentes de inglés?",
+  "opciones": [
+   "A2",
+   "B1",
+   "B2",
+   "C2"
+  ],
+  "correcta": 2,
+  "explicacion": "En la tabla 1, B2 (Intermedio) aparece como nivel mínimo para docentes de inglés.\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), pág. 6 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Es demasiado bajo.",
+   "Es la meta de los egresados de la media.",
+   "Es el nivel mínimo para docentes de inglés.",
+   "No es el mínimo."
+  ],
+  "pistas": [
+   "Es un nivel más alto que el de los egresados.",
+   "Es «intermedio»."
+  ]
+ },
+ {
+  "clave": "ing-mc-06",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Bilingüismo, lengua extranjera y niveles del MCER",
+  "contexto": "",
+  "enunciado": "Un colegio con intensificación en inglés quiere que sus estudiantes de 9.° alcancen B1.2. ¿Qué dice la Guía 22?",
+  "opciones": [
+   "Que no puede: los niveles por grupo de grados son un máximo.",
+   "Que solo puede si es un colegio privado.",
+   "Que puede: la organización es un punto de referencia y es posible superar los niveles en cada grupo de grados.",
+   "Que necesita autorización del MEN."
+  ],
+  "correcta": 2,
+  "explicacion": "La guía insiste en que la organización por niveles constituye un punto de referencia y que es posible superar los niveles en cada grupo de grados.\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), pág. 11 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "La guía dice lo contrario.",
+   "No distingue entre oficial y privado.",
+   "Es lo que dice la guía.",
+   "No lo exige."
+  ],
+  "pistas": [
+   "¿Es un techo o un punto de partida?",
+   "Los niveles se pueden superar."
+  ]
+ },
+ {
+  "clave": "ing-cc-01",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Competencia comunicativa en inglés",
+  "contexto": "",
+  "enunciado": "¿Cuáles son los tres componentes de la competencia comunicativa en la Guía 22?",
+  "opciones": [
+   "Gramática, vocabulario y pronunciación.",
+   "Lingüística, pragmática y sociolingüística.",
+   "Lectura, escritura y oralidad.",
+   "Interpretativa, argumentativa y propositiva."
+  ],
+  "correcta": 1,
+  "explicacion": "La competencia comunicativa incluye la competencia lingüística (1), la pragmática (2) y la sociolingüística (3), que aparecen numeradas en las tablas de estándares.\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), págs. 11, 12 y 17 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Son parte de la competencia lingüística.",
+   "Son los tres componentes.",
+   "Son habilidades, no componentes de la competencia.",
+   "Son competencias de otras evaluaciones."
+  ],
+  "pistas": [
+   "Una tiene que ver con lo social y cultural.",
+   "Aparecen con los números 1, 2 y 3."
+  ]
+ },
+ {
+  "clave": "ing-cc-02",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Competencia comunicativa en inglés",
+  "contexto": "Una docente pide a sus estudiantes comparar «Give me the book» con «Could you pass me the book, please?» y decidir cuál usar con el rector y cuál con un amigo cercano.",
+  "enunciado": "¿Qué competencia trabaja principalmente?",
+  "opciones": [
+   "Lingüística",
+   "Pragmática",
+   "Sociolingüística",
+   "Ninguna, porque no hay gramática"
+  ],
+  "correcta": 2,
+  "explicacion": "Elegir la forma según la persona y la situación (cortesía, registro) es competencia sociolingüística: el conocimiento de las condiciones sociales y culturales implícitas en el uso de la lengua.\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), pág. 12 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "No se centra en las formas gramaticales.",
+   "No se centra en organizar el discurso.",
+   "Las normas de cortesía y el registro son sociolingüísticos.",
+   "También es competencia comunicativa."
+  ],
+  "pistas": [
+   "Piense en la cortesía.",
+   "Depende de a quién se le habla."
+  ]
+ },
+ {
+  "clave": "ing-cc-03",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Competencia comunicativa en inglés",
+  "contexto": "",
+  "enunciado": "Un estudiante escribe un relato sin errores gramaticales, pero las oraciones están en desorden y no se entiende la secuencia. ¿Qué competencia necesita fortalecer?",
+  "opciones": [
+   "Lingüística",
+   "Pragmática (discursiva)",
+   "Sociolingüística",
+   "Conocimiento personal"
+  ],
+  "correcta": 1,
+  "explicacion": "La competencia pragmática incluye la discursiva: la capacidad de organizar las oraciones en secuencias para producir fragmentos textuales. Los conectores (first, then, after that, finally) la apoyan.\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), pág. 12 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "La gramática está bien.",
+   "Organizar las oraciones en secuencias es discursivo.",
+   "No es un problema de cortesía o registro.",
+   "No es un asunto de personalidad."
+  ],
+  "pistas": [
+   "Las oraciones están bien, el texto no.",
+   "Piense en la secuencia."
+  ]
+ },
+ {
+  "clave": "ing-cc-04",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Competencia comunicativa en inglés",
+  "contexto": "",
+  "enunciado": "Choose the correct sentence.",
+  "opciones": [
+   "She doesn't like vegetables.",
+   "She not like vegetables.",
+   "She don't like vegetables.",
+   "She doesn't likes vegetables."
+  ],
+  "correcta": 0,
+  "explicacion": "En presente simple, con he/she/it la negación usa «doesn't» y el verbo va en forma base: «She doesn't like…». Es un ejemplo de competencia lingüística.\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), pág. 11 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Es la forma correcta.",
+   "Falta el auxiliar.",
+   "Con «she» el auxiliar es «does».",
+   "Después de «doesn't» el verbo va sin -s."
+  ],
+  "pistas": [
+   "Tercera persona singular.",
+   "La -s pasa al auxiliar."
+  ]
+ },
+ {
+  "clave": "ing-cc-05",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Competencia comunicativa en inglés",
+  "contexto": "",
+  "enunciado": "Según la Guía 22, la competencia comunicativa:",
+  "opciones": [
+   "Solo se desarrolla con hablantes nativos.",
+   "No se puede trabajar aisladamente: implica un saber/hacer flexible que se actualiza en contextos significativos.",
+   "Se trabaja por partes: primero gramática, luego vocabulario y al final la conversación.",
+   "Se limita al dominio de las reglas gramaticales."
+  ],
+  "correcta": 1,
+  "explicacion": "La guía dice que la competencia comunicativa no se puede trabajar aisladamente, pues implica un saber/hacer flexible que se actualiza en contextos significativos.\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), pág. 12 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "No lo plantea así.",
+   "Es lo que dice la guía.",
+   "La guía dice lo contrario.",
+   "La gramática es solo una parte."
+  ],
+  "pistas": [
+   "¿Se trabaja por pedazos?",
+   "Piense en contextos significativos."
+  ]
+ },
+ {
+  "clave": "ing-cc-06",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Competencia comunicativa en inglés",
+  "contexto": "",
+  "enunciado": "Un estudiante no recuerda cómo se dice «destornillador» y hace el gesto de atornillar mientras dice «the thing for… you know». Según la Guía 22, ¿qué está usando?",
+  "opciones": [
+   "Falta de competencia comunicativa.",
+   "Un error que se debe corregir de inmediato.",
+   "Interferencia de la lengua materna.",
+   "Una estrategia heurística: buscar apoyo en el lenguaje gestual cuando no sabe cómo decir algo."
+  ],
+  "correcta": 3,
+  "explicacion": "La guía menciona como estrategia heurística: «Si no se sabe cómo decir algo, se busca apoyo en el lenguaje gestual.» Es una habilidad para aprender y comunicarse.\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), pág. 13 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Al contrario: está resolviendo la comunicación.",
+   "Es una estrategia valiosa, no un error.",
+   "No usa el español.",
+   "Es lo que describe la guía."
+  ],
+  "pistas": [
+   "Piense en cómo resuelve el problema.",
+   "La guía habla de estrategias para descubrir."
+  ]
+ },
+ {
+  "clave": "ing-co-01",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Habilidades de comprensión: escucha y lectura",
+  "contexto": "",
+  "enunciado": "Antes de escuchar un audio sobre un festival, la docente muestra fotos y pregunta: «What do you think people do at this festival?». ¿Qué está haciendo?",
+  "opciones": [
+   "Una actividad de post-escucha.",
+   "Una corrección de pronunciación.",
+   "Una actividad de pre-escucha: activa saberes previos y anticipa el contenido.",
+   "Evaluando la comprensión final."
+  ],
+  "correcta": 2,
+  "explicacion": "Antes de escuchar conviene activar lo que saben, anticipar y dar un propósito. Así la escucha posterior es más eficaz.\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), pág. 15 del PDF (situación de elaboración propia)",
+  "dificultad": 2,
+  "por_que": [
+   "La post-escucha viene después del audio.",
+   "No hay corrección.",
+   "Es pre-escucha.",
+   "Todavía no han escuchado."
+  ],
+  "pistas": [
+   "¿Ya escucharon el audio?",
+   "Piense en anticipar."
+  ]
+ },
+ {
+  "clave": "ing-co-02",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Habilidades de comprensión: escucha y lectura",
+  "contexto": "Sofía lives in a small town near the sea. Every Saturday she helps her father at the fish market. She wants to be a marine biologist because she loves the ocean.\n\nWhere does Sofía work on Saturdays?",
+  "enunciado": "Read the text and answer.",
+  "opciones": [
+   "At the beach.",
+   "At the fish market.",
+   "At a hospital.",
+   "At school."
+  ],
+  "correcta": 1,
+  "explicacion": "La respuesta está explícita en el texto: «she helps her father at the fish market». Es una pregunta de información específica (scanning).\n\nFuente: situación de elaboración propia",
+  "dificultad": 3,
+  "por_que": [
+   "El texto dice que vive cerca del mar, no que trabaje en la playa.",
+   "Está dicho en el texto.",
+   "El texto no lo menciona.",
+   "El texto no menciona la escuela."
+  ],
+  "pistas": [
+   "Busque «Saturday» en el texto.",
+   "Es un dato explícito."
+  ]
+ },
+ {
+  "clave": "ing-co-03",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Habilidades de comprensión: escucha y lectura",
+  "contexto": "Sofía lives in a small town near the sea. Every Saturday she helps her father at the fish market. She wants to be a marine biologist because she loves the ocean.",
+  "enunciado": "Read the text and answer: Why does Sofía want to be a marine biologist?",
+  "opciones": [
+   "Because she loves the ocean.",
+   "Because her father is a biologist.",
+   "Because she doesn't like fish.",
+   "Because she lives in a big city."
+  ],
+  "correcta": 0,
+  "explicacion": "El texto lo dice con «because»: «because she loves the ocean». Identificar causas en un texto es parte de la comprensión de lectura.\n\nFuente: situación de elaboración propia",
+  "dificultad": 3,
+  "por_que": [
+   "Es lo que dice el texto.",
+   "El texto no dice que su padre sea biólogo.",
+   "El texto no lo dice.",
+   "Vive en un pueblo pequeño."
+  ],
+  "pistas": [
+   "Busque la palabra «because».",
+   "Relea la última oración."
+  ]
+ },
+ {
+  "clave": "ing-co-04",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Habilidades de comprensión: escucha y lectura",
+  "contexto": "Mateo expected a good grade on his math test. When the teacher gave it back, he saw a 2.5. He didn't say a word and looked out of the window for the rest of the class.",
+  "enunciado": "What can we infer about Mateo?",
+  "opciones": [
+   "He was happy with his grade.",
+   "He was disappointed with his result.",
+   "He did not take the test.",
+   "He studied a lot for the test."
+  ],
+  "correcta": 1,
+  "explicacion": "El texto no dice «disappointed», pero se infiere: esperaba una buena nota, recibió una baja, no dijo nada y miró por la ventana. La inferencia exige relacionar pistas del texto.\n\nFuente: situación de elaboración propia",
+  "dificultad": 3,
+  "por_que": [
+   "Las pistas indican lo contrario.",
+   "Se infiere de las pistas.",
+   "El texto dice que recibió la nota.",
+   "El texto no lo dice; dice que esperaba una buena nota."
+  ],
+  "pistas": [
+   "La respuesta no está escrita.",
+   "Fíjese en lo que hace después de recibir la nota."
+  ]
+ },
+ {
+  "clave": "ing-co-05",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Habilidades de comprensión: escucha y lectura",
+  "contexto": "",
+  "enunciado": "Un docente de 8.° pone un audio una sola vez y luego pregunta 10 detalles. Los estudiantes se frustran. ¿Qué ajuste es más adecuado?",
+  "opciones": [
+   "Cambiar el audio por una lectura en español.",
+   "Reducir la actividad a repetir el audio en coro.",
+   "Dar la transcripción para que la lean mientras escuchan.",
+   "Escuchar más de una vez con propósitos distintos: primero la idea general y luego los detalles, después de preparar el tema y el vocabulario clave."
+  ],
+  "correcta": 3,
+  "explicacion": "La comprensión mejora con una secuencia: preparar (pre), escuchar primero para la idea general y luego para los detalles (while), y usar lo comprendido (post).\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), pág. 15 del PDF (situación de elaboración propia)",
+  "dificultad": 4,
+  "por_que": [
+   "Elimina la escucha en inglés.",
+   "Repetir no es comprender.",
+   "La transcripción convierte la escucha en lectura.",
+   "Es la secuencia adecuada."
+  ],
+  "pistas": [
+   "Piense en escuchar más de una vez.",
+   "Primero lo general, luego lo específico."
+  ]
+ },
+ {
+  "clave": "ing-co-06",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Habilidades de comprensión: escucha y lectura",
+  "contexto": "",
+  "enunciado": "En la frase «The village was isolated: there were no roads, no phones and no internet», un estudiante no conoce la palabra «isolated». ¿Qué le aconseja la Guía 22?",
+  "opciones": [
+   "Saltarse el texto.",
+   "Deducirla por el contexto.",
+   "Buscarla siempre en el diccionario antes de seguir.",
+   "Pedir al docente la traducción de todo el párrafo."
+  ],
+  "correcta": 1,
+  "explicacion": "La guía propone como estrategia heurística: «Si no se entiende una palabra, es posible deducirla por el contexto.» Aquí, «no roads, no phones, no internet» explica «isolated».\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), pág. 13 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "No es una estrategia.",
+   "Es lo que propone la guía.",
+   "El diccionario ayuda, pero la guía propone primero deducir.",
+   "No desarrolla autonomía."
+  ],
+  "pistas": [
+   "Mire lo que viene después de los dos puntos.",
+   "El contexto explica la palabra."
+  ]
+ },
+ {
+  "clave": "ing-pr-01",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Habilidades de producción: escritura, monólogo y conversación",
+  "contexto": "",
+  "enunciado": "Según la Guía 22, las habilidades de producción se subdividen en:",
+  "opciones": [
+   "Escritura, monólogos y conversación.",
+   "Lectura literal, inferencial y crítica.",
+   "Gramática, vocabulario y pronunciación.",
+   "Escucha, lectura y escritura."
+  ],
+  "correcta": 0,
+  "explicacion": "Las de producción se subdividen en escritura y lenguaje oral, tanto en monólogos como en conversación. Las de comprensión son escucha y lectura.\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), pág. 15 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Son las tres columnas de producción.",
+   "Son niveles de lectura.",
+   "Son componentes de la lengua, no columnas.",
+   "Escucha y lectura son de comprensión."
+  ],
+  "pistas": [
+   "Hay tres columnas de producción.",
+   "Una es oral sin interlocutor."
+  ]
+ },
+ {
+  "clave": "ing-pr-02",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Habilidades de producción: escritura, monólogo y conversación",
+  "contexto": "",
+  "enunciado": "A student says: «Yesterday I go to the park with my cousins.» Which teacher response is a recast?",
+  "opciones": [
+   "«Write the past tense of \"go\" ten times.»",
+   "«Oh, you went to the park yesterday? Who did you go with?»",
+   "«Wrong! Say \"went\".»",
+   "«Don't speak until you know the grammar.»"
+  ],
+  "correcta": 1,
+  "explicacion": "La reformulación (recast) devuelve la forma correcta dentro de la conversación, sin interrumpir la comunicación. Las otras opciones bloquean o castigan.\n\nFuente: situación de elaboración propia",
+  "dificultad": 3,
+  "por_que": [
+   "Es un castigo mecánico.",
+   "Es una reformulación natural.",
+   "Es una corrección explícita y brusca.",
+   "Bloquea la participación."
+  ],
+  "pistas": [
+   "La corrección va dentro de la conversación.",
+   "El docente sigue hablando del tema."
+  ]
+ },
+ {
+  "clave": "ing-pr-03",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Habilidades de producción: escritura, monólogo y conversación",
+  "contexto": "",
+  "enunciado": "¿Qué secuencia de escritura es más adecuada para que estudiantes de 9.° escriban un correo formal?",
+  "opciones": [
+   "Pedir el correo para el día siguiente sin explicación.",
+   "Analizar un modelo, planear las ideas, escribir un borrador, revisarlo con una lista de chequeo o un compañero y luego editar la versión final.",
+   "Traducir al inglés un correo escrito en español.",
+   "Dictar el correo y pedir que lo copien."
+  ],
+  "correcta": 1,
+  "explicacion": "Escribir es un proceso: planear, escribir un borrador, revisar y editar. El modelo y la revisión entre pares apoyan al estudiante.\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), pág. 15 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "No hay acompañamiento.",
+   "Sigue el proceso de escritura.",
+   "La traducción no desarrolla la escritura en inglés.",
+   "Copiar no es escribir."
+  ],
+  "pistas": [
+   "La escritura es un proceso.",
+   "Hay borradores y revisión."
+  ]
+ },
+ {
+  "clave": "ing-pr-04",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Habilidades de producción: escritura, monólogo y conversación",
+  "contexto": "A: The meeting point is next to the old train station, behind the bakery.\nB: Sorry, ___ I didn't catch that.",
+  "enunciado": "Choose the best option to complete the conversation.",
+  "opciones": [
+   "Goodbye!",
+   "I'm fine, thanks.",
+   "Yes, I do.",
+   "Could you repeat that, please?"
+  ],
+  "correcta": 3,
+  "explicacion": "Cuando no se entiende, pedir que repitan es una estrategia de interacción que mantiene la conversación.\n\nFuente: situación de elaboración propia",
+  "dificultad": 3,
+  "por_que": [
+   "Corta la conversación.",
+   "No responde a lo que no entendió.",
+   "No hay pregunta de sí o no.",
+   "Pide aclaración y mantiene la conversación."
+  ],
+  "pistas": [
+   "B no entendió lo que dijo A.",
+   "Piense en una estrategia para seguir conversando."
+  ]
+ },
+ {
+  "clave": "ing-pr-05",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Habilidades de producción: escritura, monólogo y conversación",
+  "contexto": "",
+  "enunciado": "En una actividad de fluidez, los estudiantes conversan en parejas sobre sus planes de vacaciones. ¿Cuándo y cómo conviene corregir los errores?",
+  "opciones": [
+   "No corregir nunca.",
+   "Interrumpir cada error para que no se fosilice.",
+   "Anotar los errores frecuentes mientras hablan y trabajarlos con el grupo al final de la actividad.",
+   "Pedir que escriban la conversación antes de hablar."
+  ],
+  "correcta": 2,
+  "explicacion": "En las actividades de fluidez se corrige poco y después (corrección diferida), para no interrumpir la comunicación. En las de precisión se corrige más y en el momento.\n\nFuente: situación de elaboración propia",
+  "dificultad": 4,
+  "por_que": [
+   "Sin retroalimentación no se mejora.",
+   "Interrumpir rompe la fluidez.",
+   "Es la corrección diferida.",
+   "Convierte la fluidez en lectura."
+  ],
+  "pistas": [
+   "Piense en no interrumpir.",
+   "La corrección puede esperar."
+  ]
+ },
+ {
+  "clave": "ing-pr-06",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Habilidades de producción: escritura, monólogo y conversación",
+  "contexto": "",
+  "enunciado": "¿Cuál de estas tareas corresponde a la habilidad de monólogo?",
+  "opciones": [
+   "Escribir una carta.",
+   "Presentar en un minuto su barrio ante el curso.",
+   "Una entrevista entre dos estudiantes.",
+   "Escuchar una canción y completar la letra."
+  ],
+  "correcta": 1,
+  "explicacion": "El monólogo es producción oral sin intervención de otro: describir, narrar o exponer.\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), pág. 15 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Es escritura.",
+   "Es un monólogo.",
+   "La entrevista es conversación.",
+   "Es escucha."
+  ],
+  "pistas": [
+   "Habla una sola persona.",
+   "Es oral."
+  ]
+ },
+ {
+  "clave": "ing-ed-01",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Estándares y DBA de inglés para planear",
+  "contexto": "",
+  "enunciado": "Según la Guía 22, ¿cuál es la función del estándar general que encabeza cada tabla?",
+  "opciones": [
+   "Definir el nivel de desempeño en el idioma.",
+   "Indicar los libros de texto recomendados.",
+   "Fijar la nota mínima para aprobar.",
+   "Listar los temas gramaticales del grado."
+  ],
+  "correcta": 0,
+  "explicacion": "La guía dice que la función del estándar general es definir el nivel de desempeño en el idioma.\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), pág. 14 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo que dice la guía.",
+   "No recomienda textos.",
+   "No fija notas.",
+   "No es una lista de temas."
+  ],
+  "pistas": [
+   "Encabeza cada grupo de grados.",
+   "Piense en el nivel."
+  ]
+ },
+ {
+  "clave": "ing-ed-02",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Estándares y DBA de inglés para planear",
+  "contexto": "En el plan de área, un docente reparte los estándares de 6.° y 7.° por mitades: la mitad en 6.° y la otra mitad en 7.°.",
+  "enunciado": "¿Qué dice la Guía 22?",
+  "opciones": [
+   "Que solo se deben trabajar en el último grado del grupo.",
+   "Que cada estándar se trabaja una sola vez.",
+   "Que el número de estándares de un grupo de grados no puede dividirse por partes iguales: se alcanzan gradual e integradamente, como en espiral.",
+   "Que es lo correcto."
+  ],
+  "correcta": 2,
+  "explicacion": "La guía advierte que los estándares no se dividen por partes iguales ni por periodos delimitados: se desarrollan e interrelacionan poco a poco, como en una espiral.\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), págs. 16 y 17 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Se trabajan en todo el grupo de grados.",
+   "Se repiten y profundizan.",
+   "Es lo que dice la guía.",
+   "La guía dice lo contrario."
+  ],
+  "pistas": [
+   "Piense en una espiral.",
+   "No se reparten."
+  ]
+ },
+ {
+  "clave": "ing-ed-03",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Estándares y DBA de inglés para planear",
+  "contexto": "",
+  "enunciado": "¿Qué significan los números 1, 2 y 3 que acompañan a los estándares específicos?",
+  "opciones": [
+   "El periodo académico.",
+   "La dificultad del estándar.",
+   "El grado en que se trabaja cada estándar.",
+   "Las competencias lingüística, pragmática y sociolingüística."
+  ],
+  "correcta": 3,
+  "explicacion": "Los números aluden a las competencias comunicativas: 1 lingüística, 2 pragmática y 3 sociolingüística.\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), pág. 17 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "No indican periodos.",
+   "No indican dificultad.",
+   "No indican grados.",
+   "Es lo que significan."
+  ],
+  "pistas": [
+   "Hay tres números.",
+   "Se relacionan con la competencia comunicativa."
+  ]
+ },
+ {
+  "clave": "ing-ed-04",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Estándares y DBA de inglés para planear",
+  "contexto": "",
+  "enunciado": "Según los DBA de Inglés de transición a 5.°, ¿qué afirmación es correcta?",
+  "opciones": [
+   "Los DBA deben trabajarse en el orden de su numeración.",
+   "Los DBA reemplazan el currículo.",
+   "Las actividades pueden, e idealmente deben, involucrar varios DBA de un mismo grado.",
+   "Cada DBA corresponde a una clase."
+  ],
+  "correcta": 2,
+  "explicacion": "El documento dice que los DBA son referente para la planeación de aula, que las actividades pueden e idealmente deben involucrar varios DBA del grado, que no corresponden a una actividad ni a una clase y que no están en un orden particular.\n\nFuente: Derechos Básicos de Aprendizaje de Inglés, transición a 5.° (MEN, 2016), pág. 6 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "La numeración no es un orden.",
+   "No pretenden reemplazar el currículo.",
+   "Es lo que dice el documento.",
+   "El documento dice que no corresponden a una clase."
+  ],
+  "pistas": [
+   "Piense en integrar.",
+   "Una actividad puede servir a varios."
+  ]
+ },
+ {
+  "clave": "ing-ed-05",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Estándares y DBA de inglés para planear",
+  "contexto": "",
+  "enunciado": "¿Cuáles son los elementos de cada DBA de Inglés de transición a 5.°?",
+  "opciones": [
+   "Un logro, un indicador y una nota.",
+   "Un tema gramatical y una lista de vocabulario.",
+   "Un ícono de la habilidad, un enunciado, ideas secundarias y un ejemplo.",
+   "Un objetivo, una actividad y una evaluación."
+  ],
+  "correcta": 2,
+  "explicacion": "Cada DBA tiene un ícono que representa la habilidad, un enunciado con el aprendizaje básico, ideas secundarias que lo aclaran y un ejemplo.\n\nFuente: Derechos Básicos de Aprendizaje de Inglés, transición a 5.° (MEN, 2016), pág. 7 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "No es la estructura de un DBA.",
+   "No es la estructura.",
+   "Es la estructura del documento.",
+   "Es la estructura de una clase."
+  ],
+  "pistas": [
+   "Uno de los elementos es un dibujo.",
+   "También hay un ejemplo."
+  ]
+ },
+ {
+  "clave": "ing-ed-06",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Estándares y DBA de inglés para planear",
+  "contexto": "",
+  "enunciado": "Un docente de 4.° usa el ejemplo de un DBA como única actividad del año para ese aprendizaje. ¿Qué dice el documento de los DBA?",
+  "opciones": [
+   "Que es lo correcto, porque el ejemplo es la actividad oficial.",
+   "Que el ejemplo no se plantea como la única actividad: es solo una muestra de lo mínimo que el estudiante puede desarrollar.",
+   "Que los ejemplos no se deben usar.",
+   "Que el ejemplo es la prueba de evaluación del DBA."
+  ],
+  "correcta": 1,
+  "explicacion": "El documento aclara que el ejemplo no se plantea como la única actividad que el docente debe realizar en clase; es una muestra de lo mínimo.\n\nFuente: Derechos Básicos de Aprendizaje de Inglés, transición a 5.° (MEN, 2016), pág. 7 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "El documento dice lo contrario.",
+   "Es lo que dice el documento.",
+   "Sí se pueden usar como ilustración.",
+   "No es una prueba."
+  ],
+  "pistas": [
+   "¿El ejemplo es todo lo que implica el DBA?",
+   "Es una muestra."
+  ]
+ },
+ {
+  "clave": "ing-cs-01",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Currículo sugerido: ejes, tareas, proyectos y problemas",
+  "contexto": "",
+  "enunciado": "¿Cuáles son los cuatro ejes temáticos del currículo sugerido de inglés de 6.° a 11.°?",
+  "opciones": [
+   "Ciencia, tecnología, arte y deporte.",
+   "Familia, escuela, ciudad y país.",
+   "Salud, democracia y paz, sostenibilidad y globalización.",
+   "Gramática, vocabulario, lectura y escritura."
+  ],
+  "correcta": 2,
+  "explicacion": "El esquema curricular propone cuatro ejes temáticos que se trabajan de manera transversal en todos los grados: salud, democracia y paz, sostenibilidad y globalización.\n\nFuente: Esquema Curricular Sugerido de Inglés, 6.° a 11.° (MEN), pág. 14 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "No son los ejes.",
+   "No son los ejes del currículo.",
+   "Son los cuatro ejes.",
+   "Son componentes de la lengua."
+  ],
+  "pistas": [
+   "Uno tiene que ver con el medio ambiente.",
+   "Otro con la convivencia."
+  ]
+ },
+ {
+  "clave": "ing-cs-02",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Currículo sugerido: ejes, tareas, proyectos y problemas",
+  "contexto": "",
+  "enunciado": "Según el currículo sugerido, ¿qué metodología se propone con énfasis en 6.° y 7.°?",
+  "opciones": [
+   "Basada en problemas.",
+   "Basada en tareas.",
+   "Basada en proyectos.",
+   "Gramática-traducción."
+  ],
+  "correcta": 1,
+  "explicacion": "Las rutas metodológicas sugieren empezar con tareas en 6.° y 7.°, pasar a proyectos en los grados medios y terminar con problemas en 10.° y 11.°.\n\nFuente: Esquema Curricular Sugerido de Inglés, 6.° a 11.° (MEN), pág. 20 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Los problemas son para 10.° y 11.°.",
+   "Es el énfasis de 6.° y 7.°.",
+   "Los proyectos son para 8.° y 9.°.",
+   "No es una de las metodologías del currículo."
+  ],
+  "pistas": [
+   "La progresión va de lo más corto a lo más complejo.",
+   "Empieza por lo que se resuelve en una secuencia corta."
+  ]
+ },
+ {
+  "clave": "ing-cs-03",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Currículo sugerido: ejes, tareas, proyectos y problemas",
+  "contexto": "En 7.°, dentro del eje de salud, los estudiantes hacen una encuesta en inglés sobre los hábitos de alimentación del curso, organizan los resultados en una tabla y proponen tres recomendaciones para la cafetería.",
+  "enunciado": "¿Qué tipo de actividad es, según el currículo sugerido?",
+  "opciones": [
+   "Un proyecto de investigación de 10.°.",
+   "Un examen.",
+   "Una actividad de gramática.",
+   "Una tarea: tiene un propósito comunicativo real, un resultado visible y prepara la lengua necesaria en el camino."
+  ],
+  "correcta": 3,
+  "explicacion": "Las metodologías basadas en tareas proponen una tarea final con propósito real y tareas previas que preparan la lengua.\n\nFuente: Esquema Curricular Sugerido de Inglés, 6.° a 11.° (MEN), pág. 20 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "No es un problema de investigación de la media.",
+   "No es un examen.",
+   "La gramática se trabaja dentro de la tarea, no es el fin.",
+   "Es una tarea."
+  ],
+  "pistas": [
+   "Hay un propósito real: decidir algo.",
+   "Es de 7.°."
+  ]
+ },
+ {
+  "clave": "ing-cs-04",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Currículo sugerido: ejes, tareas, proyectos y problemas",
+  "contexto": "",
+  "enunciado": "Según el currículo sugerido, ¿cuántos módulos se desarrollan en cada grado?",
+  "opciones": [
+   "Dos",
+   "Tres",
+   "Cuatro",
+   "Seis"
+  ],
+  "correcta": 2,
+  "explicacion": "En cada grado se desarrollan cuatro módulos, relacionados con los cuatro ejes temáticos.\n\nFuente: Esquema Curricular Sugerido de Inglés, 6.° a 11.° (MEN), pág. 14 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Son más.",
+   "Son más.",
+   "Son cuatro, uno por eje.",
+   "Son menos."
+  ],
+  "pistas": [
+   "Hay un módulo por cada eje.",
+   "Cuente los ejes."
+  ]
+ },
+ {
+  "clave": "ing-cs-05",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Currículo sugerido: ejes, tareas, proyectos y problemas",
+  "contexto": "",
+  "enunciado": "Una institución considera que en 8.° sus estudiantes todavía necesitan trabajar con tareas, no con proyectos. ¿Qué dice el currículo sugerido?",
+  "opciones": [
+   "Que debe abandonar el currículo sugerido.",
+   "Que debe pedir permiso a la secretaría de educación.",
+   "Que debe seguir la progresión exacta: proyectos en 8.°.",
+   "Que cada institución, en su autonomía, escoge la metodología y la progresión más conveniente para su contexto."
+  ],
+  "correcta": 3,
+  "explicacion": "El documento dice que cada institución educativa, dentro de su autonomía, escogerá la metodología y la progresión más conveniente para su contexto.\n\nFuente: Esquema Curricular Sugerido de Inglés, 6.° a 11.° (MEN), pág. 20 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "Puede adaptarlo.",
+   "No lo exige.",
+   "El documento no es prescriptivo.",
+   "Es lo que dice el documento."
+  ],
+  "pistas": [
+   "¿El currículo es obligatorio o sugerido?",
+   "Piense en autonomía."
+  ]
+ },
+ {
+  "clave": "ing-cs-06",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Currículo sugerido: ejes, tareas, proyectos y problemas",
+  "contexto": "",
+  "enunciado": "¿Cuál de estas propuestas para 11.° corresponde mejor al aprendizaje basado en problemas del currículo sugerido?",
+  "opciones": [
+   "Investigar en fuentes en inglés por qué se contamina la quebrada del municipio, y presentar soluciones a la junta de acción comunal en un informe y una exposición.",
+   "Ver una película sin actividad.",
+   "Completar fichas de vocabulario sobre el medio ambiente.",
+   "Memorizar una lista de verbos irregulares."
+  ],
+  "correcta": 0,
+  "explicacion": "El aprendizaje basado en problemas parte de un problema auténtico de la comunidad, que se investiga y para el que se proponen soluciones, usando la lengua con un propósito real.\n\nFuente: Esquema Curricular Sugerido de Inglés, 6.° a 11.° (MEN), pág. 20 del PDF (situación de elaboración propia)",
+  "dificultad": 4,
+  "por_que": [
+   "Es un problema auténtico con producto real.",
+   "No hay tarea.",
+   "Es vocabulario aislado.",
+   "Es memorización."
+  ],
+  "pistas": [
+   "Busque un problema real de la comunidad.",
+   "Hay investigación y propuesta."
+  ]
+ },
+ {
+  "clave": "ing-ev-01",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Evaluación y uso del inglés en el aula",
+  "contexto": "",
+  "enunciado": "Según el currículo sugerido de inglés, ¿qué ventaja tiene usar rúbricas?",
+  "opciones": [
+   "Reemplazan toda otra forma de evaluación.",
+   "Permiten evaluar sin observar al estudiante.",
+   "Dan a conocer a los estudiantes los criterios con los que el docente valorará su desempeño.",
+   "Sirven solo para la escritura."
+  ],
+  "correcta": 2,
+  "explicacion": "El documento propone rúbricas en las que se den a conocer a los estudiantes los criterios que el docente tendrá en cuenta para valorar su desempeño. Son un complemento de quices, exámenes y portafolios.\n\nFuente: Esquema Curricular Sugerido de Inglés, 6.° a 11.° (MEN), pág. 25 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Son un complemento, no un reemplazo.",
+   "Hay que observar el desempeño.",
+   "Es lo que dice el documento.",
+   "Sirven para todas las habilidades."
+  ],
+  "pistas": [
+   "Piense en lo que el estudiante sabe de antemano.",
+   "Los criterios son públicos."
+  ]
+ },
+ {
+  "clave": "ing-ev-02",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Evaluación y uso del inglés en el aula",
+  "contexto": "",
+  "enunciado": "¿Qué diferencia hay entre la evaluación del aprendizaje y la evaluación para el aprendizaje?",
+  "opciones": [
+   "Ninguna.",
+   "La primera la hace el estudiante y la segunda el docente.",
+   "La segunda solo se usa en primaria.",
+   "La primera comprueba si se alcanzó la meta; la segunda usa la información, con retroalimentación constante, para mejorar mientras se aprende."
+  ],
+  "correcta": 3,
+  "explicacion": "El currículo sugerido incluye ambos principios. En la evaluación para el aprendizaje, el docente da retroalimentación constante y el estudiante revisa su proceso y el de sus compañeros.\n\nFuente: Esquema Curricular Sugerido de Inglés, 6.° a 11.° (MEN), págs. 25 y 27 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "El documento las distingue.",
+   "No es así.",
+   "No es así.",
+   "Es la diferencia."
+  ],
+  "pistas": [
+   "Una mira el resultado.",
+   "La otra acompaña el proceso."
+  ]
+ },
+ {
+  "clave": "ing-ev-03",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Evaluación y uso del inglés en el aula",
+  "contexto": "",
+  "enunciado": "Para comprobar que los estudiantes entendieron las instrucciones de una actividad, ¿qué pregunta es mejor?",
+  "opciones": [
+   "«What do you do first? And then?»",
+   "«Do you understand?»",
+   "«Any questions?»",
+   "«Is it clear?»"
+  ],
+  "correcta": 0,
+  "explicacion": "Una pregunta concreta sobre los pasos muestra si entendieron. A «Do you understand?» casi todos responden «yes», aunque no hayan entendido.\n\nFuente: situación de elaboración propia",
+  "dificultad": 3,
+  "por_que": [
+   "Pide demostrar lo entendido.",
+   "Casi siempre responden «yes».",
+   "Muchos no se atreven a preguntar.",
+   "Tiene el mismo problema."
+  ],
+  "pistas": [
+   "Pida que muestren lo que entendieron.",
+   "Pregunte por los pasos."
+  ]
+ },
+ {
+  "clave": "ing-ev-04",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Evaluación y uso del inglés en el aula",
+  "contexto": "",
+  "enunciado": "La institución usa la escala del Decreto 1290. Un docente de inglés diseña una rúbrica con cuatro niveles. ¿Qué debe asegurar?",
+  "opciones": [
+   "Que la rúbrica la apruebe el MEN.",
+   "Que solo evalúe la gramática.",
+   "Que la rúbrica use números de 1 a 100 sin relación con la escala nacional.",
+   "Que los niveles de su rúbrica tengan equivalencia con la escala nacional (superior, alto, básico y bajo), según el SIEE."
+  ],
+  "correcta": 3,
+  "explicacion": "Cada institución define su escala, pero debe expresar su equivalencia con la escala nacional del Decreto 1290. Los instrumentos del docente se ajustan al SIEE.\n\nFuente: Decreto 1290 de 2009, arts. 4 y 5 (situación de elaboración propia)",
+  "dificultad": 4,
+  "por_que": [
+   "No requiere aprobación del MEN.",
+   "La rúbrica valora la tarea comunicativa completa.",
+   "Debe haber equivalencia con la escala nacional.",
+   "Es lo que corresponde."
+  ],
+  "pistas": [
+   "Piense en el SIEE.",
+   "La escala nacional tiene cuatro niveles."
+  ]
+ },
+ {
+  "clave": "ing-ev-05",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Evaluación y uso del inglés en el aula",
+  "contexto": "",
+  "enunciado": "Una docente de 6.° quiere usar más el inglés como lengua de la clase. ¿Qué estrategia es más adecuada?",
+  "opciones": [
+   "Usar el inglés solo para los exámenes.",
+   "Traducir al español todo lo que dice.",
+   "Establecer rutinas en inglés (saludo, instrucciones, classroom language), apoyarse en gestos, imágenes y ejemplos, y usar el español solo en momentos puntuales.",
+   "Hablar solo en inglés y no apoyar nunca con nada más."
+  ],
+  "correcta": 2,
+  "explicacion": "Las rutinas y los apoyos visuales y gestuales permiten comprender sin traducir todo. El español puede ayudar puntualmente, sin reemplazar la exposición al inglés.\n\nFuente: Guía 22: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, 2006), pág. 13 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Desaprovecha la clase.",
+   "Si se traduce todo, no se escucha el inglés.",
+   "Equilibra exposición y apoyo.",
+   "Sin apoyos, muchos estudiantes se pierden."
+  ],
+  "pistas": [
+   "Piense en rutinas y apoyos.",
+   "El español puede ayudar en momentos puntuales."
+  ]
+ },
+ {
+  "clave": "ing-ev-06",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Evaluación y uso del inglés en el aula",
+  "contexto": "",
+  "enunciado": "En una presentación oral de 10.°, un estudiante logra el propósito comunicativo, con pocas pausas, aunque comete errores de gramática que no impiden entender. Con la rúbrica de cuatro criterios (tarea, fluidez, precisión, pronunciación), ¿qué valoración es más justa?",
+  "opciones": [
+   "Alto en tarea y fluidez, y un nivel menor en precisión según la descripción de la rúbrica, con retroalimentación sobre los errores frecuentes.",
+   "Superior en todo, porque se entendió.",
+   "No se puede valorar si hay errores.",
+   "Bajo en todo, porque tiene errores."
+  ],
+  "correcta": 0,
+  "explicacion": "Una rúbrica analítica permite valorar cada criterio por separado y dar retroalimentación precisa: el error gramatical no anula el logro comunicativo.\n\nFuente: Esquema Curricular Sugerido de Inglés, 6.° a 11.° (MEN), pág. 25 del PDF (situación de elaboración propia)",
+  "dificultad": 4,
+  "por_que": [
+   "Valora cada criterio y retroalimenta.",
+   "Desconoce los errores de precisión.",
+   "Siempre se puede valorar.",
+   "Desconoce lo que sí logró."
+  ],
+  "pistas": [
+   "Cada criterio se valora aparte.",
+   "Los errores no anulan el logro."
+  ]
+ }
+]

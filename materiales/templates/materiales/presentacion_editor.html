@@ -17,7 +17,7 @@
     <div class="btn-group btn-group-sm pe-estilos" role="group" aria-label="Estilo">
       {% for clave, nombre in estilos %}
       <input type="radio" class="btn-check" name="pe-estilo" id="pe-estilo-{{ clave }}" value="{{ clave }}" {% if p.estilo == clave %}checked{% endif %}>
-      <label class="btn btn-outline-primary" for="pe-estilo-{{ clave }}">{% if clave == 'diapositivas' %}<i class="fas fa-display me-1"></i>{% elif clave == 'pizarra' %}<i class="fas fa-pen-nib me-1"></i>{% else %}<i class="fas fa-magnifying-glass-plus me-1"></i>{% endif %}<span class="pe-oculto-movil">{{ nombre }}</span></label>
+      <label class="btn btn-outline-primary" for="pe-estilo-{{ clave }}">{% if clave == 'diapositivas' %}<i class="fas fa-display me-1"></i>{% elif clave == 'pizarra' %}<i class="fas fa-pen-nib me-1"></i>{% else %}<i class="fas fa-atom me-1"></i>{% endif %}<span class="pe-oculto-movil">{{ nombre }}</span></label>
       {% endfor %}
     </div>
     <span class="pe-estado small text-muted" id="pe-estado">Guardado</span>
@@ -117,12 +117,16 @@
             <div class="col"><label class="form-label small mb-1">Color de acento</label><input type="color" class="form-control form-control-color w-100" data-tema="acento"></div>
           </div>
           <div class="pe-solo-pizarra">
-            <label class="form-label small mb-1">La pizarra</label>
+            <label class="form-label small mb-1">El tablero de TrazoVivo</label>
             <select class="form-select form-select-sm mb-1" data-raiz="pizarra_modo">
-              <option value="infinita">Pizarra infinita (la cámara recorre un tablero grande)</option>
+              <option value="infinita">Tablero infinito (la cámara recorre todo en un solo plano)</option>
               <option value="paginas">Página por página (cada escena en su hoja)</option>
             </select>
             <div class="form-text mt-0 mb-2">En «página por página» puede elegir en cada escena cómo cambia la hoja, por ejemplo «La mano borra la página».</div>
+            <div class="pe-solo-infinita">
+              <div class="form-check form-switch small mb-1"><input class="form-check-input" type="checkbox" id="pe-secuencia" data-raiz-si="secuencia"><label class="form-check-label" for="pe-secuencia">Plano secuencia: la cámara nunca se detiene y se desliza de una idea a la siguiente</label></div>
+              <div class="form-check form-switch small mb-2"><input class="form-check-input" type="checkbox" id="pe-panoramica" data-raiz-si="panoramica"><label class="form-check-label" for="pe-panoramica">Panorámica final: al terminar se aleja y muestra todo lo escrito</label></div>
+            </div>
           </div>
           <label class="form-label small mb-1">Cómo se mueve la mano</label>
           <select class="form-select form-select-sm mb-2" data-raiz="movimiento">
@@ -142,7 +146,7 @@
             <img id="pe-mano-muestra" alt="" width="54" height="54" style="flex:none;object-fit:contain">
           </div>
           <div id="pe-mano-dibujada">
-          <label class="form-label small mb-1">Con qué dibuja la mano (pizarra)</label>
+          <label class="form-label small mb-1">Con qué dibuja la mano (TrazoVivo)</label>
           <select class="form-select form-select-sm mb-2" data-raiz="mano">
             <option value="marcador">Marcador</option><option value="lapicero">Lapicero</option><option value="boligrafo">Bolígrafo transparente</option>
             <option value="pluma">Pluma estilográfica</option><option value="resaltador">Resaltador</option><option value="tiza">Tiza</option>
@@ -174,9 +178,9 @@
       <div class="alert alert-info small py-2 px-3 mt-2 mb-2">
         <b>¿Qué imágenes usar?</b>
         <ul class="mb-0 ps-3">
-          <li>Para la <b>pizarra animada</b>, lo mejor son los <b>Dibujos</b> (botón «Dibujo»): son SVG de líneas y la mano los traza de verdad, nítidos a cualquier tamaño.</li>
-          <li>Si sube una imagen propia para la pizarra, que sea un <b>dibujo sencillo de líneas oscuras sobre fondo blanco</b> (PNG o JPG): la mano lo dibuja como un boceto.</li>
-          <li>Las <b>fotos</b> quedan mejor en diapositivas y en el lienzo con el efecto «Aparecer»; en la pizarra se ven como boceto.</li>
+          <li>Para <b>TrazoVivo</b>, lo mejor son los <b>Dibujos</b> (botón «Dibujo»): son SVG de líneas y la mano los traza de verdad, nítidos a cualquier tamaño.</li>
+          <li>Si sube una imagen propia para TrazoVivo, que sea un <b>dibujo sencillo de líneas oscuras sobre fondo blanco</b> (PNG o JPG): la mano lo dibuja como un boceto.</li>
+          <li>Las <b>fotos</b> quedan mejor en diapositivas y en la Órbita con el efecto «Aparecer»; en TrazoVivo se ven como boceto.</li>
           <li>Use imágenes propias o con permiso de uso (libres de derechos).</li>
         </ul>
       </div>
@@ -189,9 +193,9 @@
 
   <!-- Modal: dibujos (íconos) -->
   <div class="modal fade" id="pe-modal-icono" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
-    <div class="modal-header"><h6 class="modal-title"><i class="fas fa-shapes me-1"></i>Dibujos para la pizarra</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-header"><h6 class="modal-title"><i class="fas fa-shapes me-1"></i>Dibujos para TrazoVivo</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body">
-      <div class="alert alert-success small py-2 px-3 mb-2"><i class="fas fa-pen-nib me-1"></i>Todos están hechos para la pizarra. Los <b>ilustrados a color</b> los dibuja la mano en boceto y después los colorea. Los <b>ilustrados en tinta</b> toman el color que usted elija. Los <b>de líneas</b> (al final) se trazan línea por línea y les puede cambiar el color, el grosor y el relleno.</div>
+      <div class="alert alert-success small py-2 px-3 mb-2"><i class="fas fa-pen-nib me-1"></i>Todos están hechos para TrazoVivo. Los <b>ilustrados a color</b> los dibuja la mano en boceto y después los colorea. Los <b>ilustrados en tinta</b> toman el color que usted elija. Los <b>de líneas</b> (al final) se trazan línea por línea y les puede cambiar el color, el grosor y el relleno.</div>
       <input class="form-control form-control-sm mb-2" id="pe-buscar-icono" placeholder="Buscar: libro, regla, célula, mapa, caballo…">
       <div id="pe-iconos"></div>
     </div>

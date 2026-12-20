@@ -942,7 +942,7 @@
                 : `<button type="button" class="btn btn-sm btn-outline-danger" id="pe-grabar"><i class="fas fa-circle me-1"></i>Grabar</button><label class="btn btn-sm btn-outline-secondary mb-0">Subir audio<input type="file" accept="audio/*" hidden id="pe-voz-archivo"></label>`) +
             `</div><p class="small text-muted">La escena dura por lo menos lo que dura la voz.</p>` +
             `<label class="form-label small mb-1">Notas para usted (salen en el PowerPoint)</label><textarea class="form-control form-control-sm mb-2" rows="3" data-esc="notas">${esc(s.notas)}</textarea>`;
-        if (mundo()) h += `<div class="small fw-semibold mb-1">Ubicación en el ${c.estilo === 'lienzo' ? 'lienzo' : 'tablero'}</div><div class="row g-1 mb-1">` +
+        if (mundo()) h += `<div class="small fw-semibold mb-1">Ubicación en la ${c.estilo === 'lienzo' ? 'Órbita' : 'pizarra'}</div><div class="row g-1 mb-1">` +
             [['x', 'X', 10], ['y', 'Y', 10], ['escala', 'Tamaño', 0.1], ['giro', 'Giro', 1]].map(([k, t, paso]) =>
                 `<div class="col-6"><label class="form-label small mb-0">${t}</label><input type="number" class="form-control form-control-sm" step="${paso}" data-esc="${k}" value="${s[k]}"></div>`).join('') + '</div>';
         caja.innerHTML = h;
@@ -1020,6 +1020,7 @@
     function panelTema() {
         $$('[data-tema]').forEach(n => { n.value = c.tema[n.dataset.tema] || (n.type === 'color' ? '#ffffff' : ''); });
         $$('[data-raiz]').forEach(n => { n.value = c[n.dataset.raiz] || (n.dataset.raiz === 'mano_img' ? '' : n.options[0].value); });
+        $$('[data-raiz-si]').forEach(n => { n.checked = c[n.dataset.raizSi] !== false; });
         muestraMano();
         $$('.pe-si-color').forEach(n => { n.style.display = c.tema.papel === 'color' ? '' : 'none'; });
         const m = c.musica || {};
@@ -1038,6 +1039,7 @@
             }
             cambio('raiz-' + t.dataset.raiz); motor.mano(); muestraMano(); visibles(); panelEscena();
         }
+        else if (t.dataset.raizSi) { c[t.dataset.raizSi] = t.checked; cambio('raiz-' + t.dataset.raizSi); }
         else if (t.id === 'pe-musica-vol') { c.musica.volumen = parseFloat(t.value); cambio('musica-vol', {sinDibujar: true, sinPanel: true}); }
     });
     $('#pe-tab-tema').addEventListener('change', ev => {
@@ -1479,6 +1481,7 @@
     function visibles() {
         $$('.pe-solo-mundo').forEach(n => { n.style.display = mundo() ? '' : 'none'; });
         $$('.pe-solo-pizarra').forEach(n => { n.style.display = c.estilo === 'pizarra' ? '' : 'none'; });
+        $$('.pe-solo-infinita').forEach(n => { n.style.display = c.estilo === 'pizarra' && c.pizarra_modo !== 'paginas' ? '' : 'none'; });
     }
     function todo() { lista(); dibujar(); panel(); panelEscena(); panelTema(); visibles(); }
     if (!c.escenas.length) c.escenas.push({id: uid('s'), titulo: '', x: 0, y: 0, escala: 1, giro: 0, fondo: '', transicion: 'fundido', espera: 2, voz: null, notas: '', elementos: []});

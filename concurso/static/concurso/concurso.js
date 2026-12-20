@@ -12,6 +12,7 @@
     const NORMAS_U = JSON.parse((document.getElementById('cd-normas-unidad') || {}).textContent || '{}');
     const MEN_U = JSON.parse((document.getElementById('cd-men-unidad') || {}).textContent || '{}');
     const LEC = JSON.parse((document.getElementById('cd-lecciones') || {}).textContent || 'null') || {tema: {}, unidad: {}, fichas: {}};
+    const MAT = JSON.parse((document.getElementById('cd-material-datos') || {}).textContent || 'null') || {guias: {}, docs: []};
     const guiaDe = q => q && q.t && GUIAS[q.c + '|' + q.t] ? GUIAS[q.c + '|' + q.t].u : null;
     const prog = JSON.parse(document.getElementById('cd-progreso').textContent || '{}');
     prog.p = prog.p || {}; prog.sim = prog.sim || []; prog.dias = prog.dias || {};
@@ -411,6 +412,7 @@
         const sims = prog.sim.filter(s => s.r === ruta), ult = sims[sims.length - 1];
         $('#cd-dom-pct').innerHTML = `Dominio del curso: <b>${D.pct}%</b> <span class="text-muted">· ${D.cuenta[4]} de ${D.ts.length} temas dominados</span>`;
         $('#cd-leyenda').innerHTML = leyenda();
+        $('#cd-material').innerHTML = materialCurso(r);
         // «A continuación para usted»: la primera unidad, en orden, que aún no está dominada.
         const rec = r.componentes.find(c => temasC(c).length && pctComp(c) < 100);
         $('#cd-comps').innerHTML = r.componentes.map((c, i) => {
@@ -451,6 +453,7 @@
         const f = LEC.fichas[k], l = [];
         if (!f) return l;
         if (f.p) l.push({ic: 'fa-person-chalkboard', nom: 'Presentación', sub: f.t, href: f.p, hecho: k in prog.pr, det: k in prog.pr ? `Hecha · ${prog.pr[k]}%` : 'Interactiva'});
+        if (f.p) l.push({ic: 'fa-atom', nom: 'Presentación Órbita', sub: f.t, href: orbitaDe(f.p), opcional: true, det: 'Estilo Prezi: la cámara vuela entre las ideas'});
         return l;
     }
     function pasosTexto(k) {
@@ -473,6 +476,7 @@
         return l;
     }
     const cuenta = p => !p.nd && !p.opcional;
+    function orbitaDe(u) { return String(u).replace(/presentacion\/$/, 'orbita/'); }
     const apHtml = p => enlacePaso(p, p === sigPaso ? 'sig' : '',
         `${iconoPaso(p, 'cd-ap-ic')}<span class="cd-ap-txt"><b>${esc(p.nom)}</b>${p.sub ? `<small class="sub">${esc(p.sub)}</small>` : ''}<small>${p.hecho ? '<i class="fas fa-circle-check text-success me-1"></i>' : ''}${esc(p.det)}</small></span>`);
     function lecHtml(l, j) {
@@ -491,6 +495,78 @@
               ${reto ? `<div class="cd-lk-col"><h4>Practica</h4>${practica}</div>` : ''}
             </div></section>`;
     }
+    // --- Material al inicio del curso y de cada unidad: guías de estudio, normas y documentos del MEN, convocatoria ---
+    const matTabs = {};
+    const conRuta = u => { const [b, h] = String(u).split('#'); return b + (b.includes('?') ? '&' : '?') + 'ruta=' + encodeURIComponent(ruta) + (h ? '#' + h : ''); };
+    const deRuta = l => (l || []).filter(x => (x.rutas || []).includes(ruta));
+    const fichaDe = {};
+    Object.entries(LEC.fichas || {}).forEach(([k, f]) => { if (f.p) fichaDe[f.p] = k; });
+    const abre = o => o.ext ? ' target="_blank" rel="noopener"' : '';
+    const matItem = (o, extra) => `<li${extra ? ' class="extra"' : ''}><a class="cd-mat-a" href="${esc(o.href)}"${abre(o)}><span class="cd-mat-ic${o.hecho ? ' hecho' : ''}"><i class="fas ${o.hecho ? 'fa-check' : o.ic}"></i></span>
+          <span class="cd-mat-txt"><b>${esc(o.t)}</b>${o.sub ? `<small>${esc(o.sub)}</small>` : ''}${o.r ? `<small class="r">${esc(o.r)}</small>` : ''}</span></a>
+        ${(o.extras || []).map(x => `<a class="cd-mat-2" href="${esc(x.href)}"${abre(x)} title="${esc(x.t + ': ' + o.t)}"><i class="fas ${x.ic}"></i><span>${esc(x.t)}</span></a>`).join('')}</li>`;
+    const VISIBLES = 6;   // en listas largas se ven las primeras y un botón muestra el resto
+    const matLista = (items, desde) => `<ul class="cd-mat-lista">${items.map((o, j) => matItem(o, desde + j >= VISIBLES)).join('')}</ul>`;
+    function matPanel(p) {
+        let k = 0;
+        const cuerpo = p.grupos.map(g => { const h = (p.grupos.length > 1 ? `<h4>${esc(g.nom)}</h4>` : '') + matLista(g.items, k); k += g.items.length; return h; }).join('');
+        const largo = p.n > VISIBLES + 2;
+        return `<div class="${largo ? 'cd-mat-corto' : ''}">${cuerpo}</div>
+            <div class="cd-mat-pie">${largo ? `<button type="button" class="btn btn-sm btn-outline-primary" data-accion="mat-todo" aria-expanded="false"><i class="fas fa-chevron-down me-1"></i>Mostrar las ${p.n}</button>` : ''}
+              <a class="cd-mat-mas" href="${esc(p.mas.href)}">${esc(p.mas.t)}<i class="fas fa-arrow-right ms-1"></i></a></div>`;
+    }
+    function matHtml(clave, titulo, intro, pestanas) {
+        const ps = pestanas.filter(p => p.n);
+        if (!ps.length) return '';
+        const act = ps.find(p => p.id === matTabs[clave]) || ps[0];
+        return `<section class="cd-mat" aria-label="${esc(titulo)}">
+            <div class="cd-mat-cab"><div class="min-w-0"><h3><i class="fas fa-folder-open"></i>${esc(titulo)}</h3><small>${esc(intro)}</small></div>
+              <div class="cd-mat-tabs" role="tablist" aria-label="${esc(titulo)}">${ps.map(p => `<button type="button" role="tab" id="cd-mt-${clave}-${p.id}" aria-controls="cd-mp-${clave}-${p.id}" aria-selected="${p === act}" data-accion="mat-tab" data-mat="${clave}" data-tab="${p.id}"><i class="fas ${p.ic}"></i><span>${esc(p.nom)}</span><b>${p.n}</b></button>`).join('')}</div></div>
+            ${ps.map(p => `<div class="cd-mat-panel" role="tabpanel" id="cd-mp-${clave}-${p.id}" aria-labelledby="cd-mt-${clave}-${p.id}"${p === act ? '' : ' hidden'}>${matPanel(p)}</div>`).join('')}
+          </section>`;
+    }
+    function guiasMat(secciones, temas) {
+        const orden = (temas || []).map(x => x.t), pos = g => { const i = orden.indexOf(g.tema); return i < 0 ? 999 : i; };
+        return secciones.flatMap(s => deRuta(MAT.guias[s])).map((g, k) => ({g, k})).sort((a, b) => pos(a.g) - pos(b.g) || a.k - b.k)
+            .map(({g}) => { const i = orden.indexOf(g.tema), leida = !!prog.g[g.id];
+                return {href: conRuta(g.u), ic: 'fa-book-open', t: g.t, hecho: leida, r: g.r,
+                    sub: [i >= 0 ? `Lección ${i + 1}` : (temas ? 'Lectura de la unidad' : ''), leida ? 'Leída' : ''].filter(Boolean).join(' · ')}; });
+    }
+    function normasMat(comps) {
+        const vistos = new Set(), normas = [], men = [];
+        const poner = (lista, n, ic, oficial) => {
+            if (vistos.has(n.p)) return;
+            vistos.add(n.p);
+            const k = fichaDe[n.p], hecha = !!(k && k in prog.pr);
+            lista.push({href: n.p, ic, t: n.t, sub: n.n + (hecha ? ` · Presentación hecha (${prog.pr[k]}%)` : ''), hecho: hecha,
+                extras: [{href: orbitaDe(n.p), ic: 'fa-atom', t: 'Órbita'}, oficial]});
+        };
+        comps.forEach(c => (NORMAS_U[c] || []).forEach(n => poner(normas, n, 'fa-scale-balanced', {href: n.x, ic: 'fa-scroll', t: 'Texto oficial'})));
+        comps.forEach(c => (MEN_U[c] || []).forEach(n => poner(men, n, 'fa-landmark', {href: n.x, ic: 'fa-file-pdf', t: 'PDF oficial', ext: true})));
+        return [{nom: 'Normas (presentación interactiva y texto oficial)', items: normas}, {nom: 'Documentos del MEN (presentación y PDF oficial)', items: men}].filter(g => g.items.length);
+    }
+    function docsMat() {
+        const grupos = [];
+        deRuta(MAT.docs).forEach(d => {
+            let g = grupos.find(x => x.nom === d.cat);
+            if (!g) grupos.push(g = {nom: d.cat, items: []});
+            g.items.push({href: conRuta(d.u), ic: 'fa-file-lines', t: d.t, sub: 'Con explicación en palabras sencillas'});
+        });
+        return grupos;
+    }
+    function pestanasMat(guias, comps, guiasMas) {
+        const n = gs => gs.reduce((a, g) => a + g.items.length, 0), gN = normasMat(comps), gD = docsMat();
+        return [
+            {id: 'guias', nom: 'Guías de estudio', ic: 'fa-book-open', n: guias.length, grupos: [{nom: '', items: guias}], mas: guiasMas},
+            {id: 'normas', nom: 'Normas y MEN', ic: 'fa-scale-balanced', n: n(gN), grupos: gN, mas: {href: conRuta(raiz.dataset.urlNormas), t: 'Ver todas las normas del curso'}},
+            {id: 'docs', nom: 'Documentos y manuales', ic: 'fa-folder-open', n: n(gD), grupos: gD, mas: {href: conRuta(raiz.dataset.urlDocumentos), t: 'Ver todos los documentos con su explicación'}},
+        ];
+    }
+    const materialUnidad = c => matHtml(c.id, 'Material de la unidad', 'Las guías de estudio, las normas y los documentos de esta unidad, a la mano antes de empezar.',
+        pestanasMat(guiasMat([c.id], temasC(c)), [c.id], {href: conRuta(raiz.dataset.urlGuias) + '#sec-' + c.id, t: 'Ver todas las guías del curso'}));
+    const materialCurso = r => matHtml('curso', 'Material del curso', 'Cómo es el concurso, las normas de todas las unidades y los documentos de la convocatoria.',
+        pestanasMat(guiasMat(['general']), r.componentes.map(c => c.id), {href: conRuta(raiz.dataset.urlGuias), t: 'Ver las guías de todas las unidades'}));
+
     async function pintarUnidad() {
         const r = rutaAct(), i = r.componentes.findIndex(c => c.id === unidad), caja = $('#cd-unidad');
         if (i < 0) { unidad = null; return mostrar(); }
@@ -518,6 +594,7 @@
             const otra = r.componentes.find(x => !enPrep(x));
             caja.innerHTML = `<nav class="cd-k-migas" aria-label="Ubicación"><a href="${urlCurso()}" data-accion="modulo">Concurso docente: ${esc(r.nombre)}</a><i class="fas fa-chevron-right"></i><span>Unidad ${i + 1}</span></nav>
                 <h2 class="cd-k-h">Unidad ${i + 1}: ${esc(c.nombre)}</h2>
+                ${materialUnidad(c)}
                 <div class="cd-u-prep"><i class="fas fa-person-digging"></i><div><h3>Esta unidad está en preparación</h3>
                   <p>Estamos escribiendo sus guías, videos y preguntas. Mientras tanto, avance en las demás unidades de su capacitación: razonamiento cuantitativo, lectura crítica, normas y juicio situacional son comunes a todos los cargos y también cuentan en la prueba escrita.</p>
                   ${otra ? `<a class="btn btn-primary btn-sm" href="${urlUnidad(otra.id)}" data-unidad="${esc(otra.id)}">Ir a la unidad ${r.componentes.indexOf(otra) + 1}: ${esc(otra.nombre)}<i class="fas fa-chevron-right ms-1"></i></a>` : ''}
@@ -529,6 +606,7 @@
             <h2 class="cd-k-h">Unidad ${i + 1}: ${esc(c.nombre)}</h2>
             <div class="cd-k-dom">Dominio de la unidad: <b>${pctComp(c)}%</b> <span class="text-muted">· ${hechos} de ${todos.length} pasos hechos · ${nqU} preguntas</span></div>
             ${c.nota ? `<div class="cd-u-nota"><i class="fas fa-circle-info mt-1"></i><span>${esc(c.nota)}</span></div>` : ''}
+            ${materialUnidad(c)}
             ${leyenda()}
             <div class="cd-uk-fila grande">${ts.map(cuadro).join('')}${estrella(c, nqU)}</div>
             ${sig ? `<div class="cd-sigk"><span class="cd-sigk-ic"><i class="fas ${sig.p.ic}"></i></span>
@@ -835,6 +913,20 @@
             e.preventDefault();
             if (unidad || prueba) await irA(null);
             const d = $('#cd-desafio'); if (d) d.scrollIntoView({behavior: 'smooth', block: 'center'});
+            return;
+        }
+        if (b.dataset.accion === 'mat-tab') {
+            const caja = b.closest('.cd-mat');
+            matTabs[b.dataset.mat] = b.dataset.tab;
+            caja.querySelectorAll('[role=tab]').forEach(t => t.setAttribute('aria-selected', String(t === b)));
+            caja.querySelectorAll('[role=tabpanel]').forEach(p => { p.hidden = p.id !== b.getAttribute('aria-controls'); });
+            return;
+        }
+        if (b.dataset.accion === 'mat-todo') {
+            const caja = b.closest('.cd-mat-panel').firstElementChild, abrir = caja.classList.contains('cd-mat-corto');
+            caja.classList.toggle('cd-mat-corto', !abrir);
+            b.setAttribute('aria-expanded', String(abrir));
+            b.innerHTML = abrir ? '<i class="fas fa-chevron-up me-1"></i>Mostrar menos' : `<i class="fas fa-chevron-down me-1"></i>Mostrar las ${caja.querySelectorAll('li').length}`;
             return;
         }
         if (b.dataset.accion === 'continuar' && sigPaso) {

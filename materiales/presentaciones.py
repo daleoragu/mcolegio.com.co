@@ -274,6 +274,8 @@ def limpiar(datos, estilo=None):
         'mano_img': _opcion(datos.get('mano_img'), MANOS_IMAGEN, ''),
         'movimiento': _opcion(datos.get('movimiento'), MOVIMIENTOS, 'natural'),
         'pizarra_modo': _opcion(datos.get('pizarra_modo'), MODOS_PIZARRA, 'infinita'),
+        # TrazoVivo en tablero infinito: plano secuencia (la cámara no se detiene) y panorámica final con todo lo escrito.
+        'secuencia': datos.get('secuencia') is not False, 'panoramica': datos.get('panoramica') is not False,
         'musica': {'audio': _entero(musica.get('audio')), 'volumen': _num(musica.get('volumen'), 0, 1, 0.3)},
         'escenas': escenas,
     }

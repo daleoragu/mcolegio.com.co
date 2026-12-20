@@ -80,6 +80,33 @@ TEMA_LECCIONES = {
     'Medios de comunicación y otros sistemas simbólicos': ['m:estandares-lenguaje'],
     'Ética de la comunicación y diversidad': ['m:estandares-lenguaje', 'm:lineamientos-lenguaje'],
     'Sistemas de significación y metacognición': ['m:lineamientos-lenguaje', 'm:dba-lenguaje'],
+    # Saberes de educación preescolar (docente de preescolar)
+    'El preescolar en la ley y la educación inicial': ['n:d1075-preescolar', 'n:ley-115-1994'],
+    'Principios pedagógicos: integralidad, participación y lúdica': ['m:lineamientos-preescolar'],
+    'Dimensiones del desarrollo infantil': ['m:lineamientos-preescolar', 'm:dba-transicion'],
+    'Actividades rectoras: juego, arte, literatura y exploración': ['m:bases-curriculares'],
+    'Propósitos de la educación inicial y DBA de transición': ['m:dba-transicion', 'm:bases-curriculares'],
+    'Lenguaje, lectura y escritura emergente': ['m:bases-curriculares', 'm:dba-transicion'],
+    'Planear en preescolar: indagar, proyectar, vivir y valorar': ['m:bases-curriculares', 'm:lineamientos-preescolar'],
+    'Valoración del desarrollo, transiciones y familia': ['n:d1075-preescolar', 'n:ley-2025-2020'],
+    # Saberes de básica primaria (docente de primaria)
+    'La básica primaria en la Ley General de Educación': ['n:ley-115-1994'],
+    'Estándares y DBA para planear en primaria': ['m:estandares-basicos', 'm:dba-matematicas', 'm:dba-lenguaje'],
+    'Alfabetización inicial y lectura en primaria': ['m:lineamientos-lenguaje', 'm:dba-lenguaje'],
+    'Pensamiento matemático en primaria': ['m:estandares-matematicas', 'm:dba-matematicas'],
+    'Ciencias naturales y sociales en primaria': ['m:dba-naturales', 'm:estandares-basicos'],
+    'Proyectos pedagógicos e integración curricular': ['n:decreto-1860-1994'],
+    'Evaluación formativa y promoción en primaria': ['n:decreto-1290-2009'],
+    'Inclusión, convivencia y ciudadanía en primaria': ['n:decreto-1421-2017', 'm:competencias-ciudadanas'],
+    # Saberes de inglés (docente de inglés)
+    'Referentes y política de bilingüismo': ['n:ley-1651-2013', 'n:ley-115-1994'],
+    'Bilingüismo, lengua extranjera y niveles del MCER': ['m:estandares-ingles'],
+    'Competencia comunicativa en inglés': ['m:estandares-ingles'],
+    'Habilidades de comprensión: escucha y lectura': ['m:estandares-ingles', 'm:dba-ingles-primaria'],
+    'Habilidades de producción: escritura, monólogo y conversación': ['m:dba-ingles-primaria', 'm:curriculo-ingles'],
+    'Estándares y DBA de inglés para planear': ['m:dba-ingles-primaria', 'm:estandares-ingles'],
+    'Currículo sugerido: ejes, tareas, proyectos y problemas': ['m:curriculo-ingles'],
+    'Evaluación y uso del inglés en el aula': ['n:decreto-1290-2009', 'm:curriculo-ingles'],
 }
 
 
@@ -93,6 +120,21 @@ ORDEN_TEMAS = {
                       'Comprensión e interpretación textual', 'Producción textual', 'Literatura y formación de lectores',
                       'Medios de comunicación y otros sistemas simbólicos', 'Ética de la comunicación y diversidad',
                       'Sistemas de significación y metacognición'],
+    'disc_preescolar': ['El preescolar en la ley y la educación inicial',
+                        'Principios pedagógicos: integralidad, participación y lúdica', 'Dimensiones del desarrollo infantil',
+                        'Actividades rectoras: juego, arte, literatura y exploración',
+                        'Propósitos de la educación inicial y DBA de transición', 'Lenguaje, lectura y escritura emergente',
+                        'Planear en preescolar: indagar, proyectar, vivir y valorar',
+                        'Valoración del desarrollo, transiciones y familia'],
+    'disc_primaria': ['La básica primaria en la Ley General de Educación', 'Estándares y DBA para planear en primaria',
+                      'Alfabetización inicial y lectura en primaria', 'Pensamiento matemático en primaria',
+                      'Ciencias naturales y sociales en primaria', 'Proyectos pedagógicos e integración curricular',
+                      'Evaluación formativa y promoción en primaria', 'Inclusión, convivencia y ciudadanía en primaria'],
+    'disc_ingles': ['Referentes y política de bilingüismo', 'Bilingüismo, lengua extranjera y niveles del MCER',
+                    'Competencia comunicativa en inglés', 'Habilidades de comprensión: escucha y lectura',
+                    'Habilidades de producción: escritura, monólogo y conversación',
+                    'Estándares y DBA de inglés para planear',
+                    'Currículo sugerido: ejes, tareas, proyectos y problemas', 'Evaluación y uso del inglés en el aula'],
 }
 
 

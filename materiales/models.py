@@ -426,7 +426,7 @@ class JuegoMaterial(models.Model):
 
 
 # ---------------------------------------------------------------------------
-# Mis presentaciones: diapositivas, pizarra animada a mano y lienzo con zoom
+# Mis presentaciones: diapositivas, TrazoVivo (pizarra animada a mano) y Presentación Órbita
 # ---------------------------------------------------------------------------
 def _ruta_audio(instancia, nombre):
     ext = os.path.splitext(nombre or '')[1].lower()[:6] or '.webm'
@@ -439,9 +439,9 @@ class Presentacion(models.Model):
 
     - diapositivas: una tras otra, con transiciones, como las de siempre;
     - pizarra: una mano dibuja cada elemento y la cámara recorre el tablero;
-    - lienzo: todas las ideas en un lienzo grande y la cámara vuela de una a otra con zoom.
+    - lienzo («Presentación Órbita»): todas las ideas en un lienzo grande y la cámara vuela de una a otra con zoom.
     """
-    ESTILOS = [('diapositivas', 'Diapositivas'), ('pizarra', 'Pizarra animada'), ('lienzo', 'Lienzo con zoom')]
+    ESTILOS = [('diapositivas', 'Diapositivas'), ('pizarra', 'TrazoVivo'), ('lienzo', 'Presentación Órbita')]
     propietario = models.ForeignKey(User, on_delete=models.CASCADE, related_name='presentaciones')
     colegio = models.ForeignKey('notas.Colegio', on_delete=models.CASCADE, null=True, blank=True,
                                 related_name='presentaciones')

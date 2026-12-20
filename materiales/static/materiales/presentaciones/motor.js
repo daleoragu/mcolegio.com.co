@@ -828,6 +828,10 @@
         // --- Línea de tiempo -----------------------------------------------------------------------------------
         armarLinea() {
             const pasos = [], esLienzo = this.estilo === 'lienzo', diap = this.porPaginas;
+            // TrazoVivo en tablero infinito: plano secuencia (la cámara nunca se queda quieta y se desliza de una idea
+            // a la siguiente) y, al final, una panorámica que se aleja y muestra todo lo escrito.
+            const trazo = this.estilo === 'pizarra' && !diap;
+            this.secuencia = trazo && this.c.secuencia !== false;
             let t = 0;
             if (esLienzo && this.c.escenas.length) { pasos.push({tipo: 'general', ini: 0, fin: 1.6}); t = 1.6; }
             this.c.escenas.forEach((s, i) => {
@@ -851,6 +855,9 @@
                 t = finEscena;
             });
             if (esLienzo && this.c.escenas.length) { pasos.push({tipo: 'general', ini: t, fin: t + 2.4, final: true}); t += 2.4; }
+            if (trazo && this.c.panoramica !== false && this.c.escenas.length > 1) {
+                pasos.push({tipo: 'general', ini: t, fin: t + 4.6, final: true, vuelo: 2.8}); t += 4.6;
+            }
             this.pasos = pasos;
             this.duracion = t;
         }
@@ -887,11 +894,26 @@
             return {cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, ancho, giro: 0};
         }
 
+        // Plano secuencia: mientras la mano escribe, la cámara se abre apenas y se adelanta un poco hacia la idea
+        // siguiente, así nunca queda quieta y el vuelo arranca sin salto (lo escrito no se corta: se abre más de lo que
+        // se corre).
+        camaraEscenaEn(p, t) {
+            const s = this.c.escenas[p.i], base = this.camaraEscena(s);
+            if (!this.secuencia || p.fin <= p.anim) return base;
+            const q = suave(lim((t - p.anim) / (p.fin - p.anim), 0, 1));
+            const sig = this.c.escenas[p.i + 1], nb = sig ? this.camaraEscena(sig) : null;
+            const corre = nb ? 0.04 * q : 0;
+            return {cx: base.cx + (nb ? (nb.cx - base.cx) * corre : 0), cy: base.cy + (nb ? (nb.cy - base.cy) * corre : 0),
+                    ancho: base.ancho * (1 + 0.06 * q), giro: base.giro};
+        }
+
         volar(a, b, t) {
             const q = suave(lim(t, 0, 1));
             const dist = Math.hypot(b.cx - a.cx, b.cy - a.cy);
             const base = Math.max(a.ancho, b.ancho);
-            const alejar = dist > base * 0.3 ? 1 + Math.min(1.6, dist / base) * 0.55 : 1;     // se aleja en el camino
+            // Se aleja en el camino; en plano secuencia apenas (se desliza por el tablero, como una sola toma).
+            const alejar = dist <= base * 0.3 ? 1 : this.secuencia ? 1 + Math.min(0.5, dist / base * 0.25)
+                : 1 + Math.min(1.6, dist / base) * 0.55;
             const ancho = Math.exp(lerp(Math.log(a.ancho), Math.log(b.ancho), q)) * (1 + (alejar - 1) * Math.sin(Math.PI * q));
             let dg = ((b.giro - a.giro + 540) % 360) - 180;
             return {cx: lerp(a.cx, b.cx, q), cy: lerp(a.cy, b.cy, q), ancho, giro: a.giro + dg * q};
@@ -957,13 +979,16 @@
             if (!p) return {cx: ANCHO / 2, cy: ALTO / 2, ancho: ANCHO, giro: 0};
             if (p.tipo === 'escena' && t >= p.anim) {
                 const f = this.focoEn(p, t), s = this.c.escenas[p.i];
-                if (f) return f.q >= 1 ? this.camaraDeCuadro(s, f.r) : this.volar(this.camaraDeCuadro(s, f.previo), this.camaraDeCuadro(s, f.r), f.q);
+                // Sin acercamiento («escena completa») vale la cámara del plano secuencia, para que no salte.
+                const cuadro = r => r ? this.camaraDeCuadro(s, r) : this.camaraEscenaEn(p, t);
+                if (f) return f.q >= 1 ? cuadro(f.r) : this.volar(cuadro(f.previo), cuadro(f.r), f.q);
+                return this.camaraEscenaEn(p, t);
             }
             const destino = p.tipo === 'general' ? this.camaraGeneral() : this.camaraEscena(this.c.escenas[p.i]);
             const pa = k === 0 ? null : this.pasos[k - 1];
-            let anterior = !pa ? null : (pa.tipo === 'general' ? this.camaraGeneral() : this.camaraEscena(this.c.escenas[pa.i]));
+            let anterior = !pa ? null : (pa.tipo === 'general' ? this.camaraGeneral() : this.camaraEscenaEn(pa, pa.fin));
             if (pa && pa.tipo === 'escena') { const f = this.focoEn(pa, pa.fin); if (f && f.r) anterior = this.camaraDeCuadro(this.c.escenas[pa.i], f.r); }
-            const vuelo = p.tipo === 'general' ? (p.final ? 1.8 : 0) : (p.anim - p.ini);
+            const vuelo = p.tipo === 'general' ? (p.final ? (p.vuelo || 1.8) : 0) : (p.anim - p.ini);
             if (!anterior || vuelo <= 0 || t >= p.ini + vuelo) return destino;
             return this.volar(anterior, destino, (t - p.ini) / vuelo);
         }
