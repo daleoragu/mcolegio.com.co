@@ -1,36 +1,30 @@
-PAQUETE 0195 · CAPACITACIONES, BANCO AMPLIADO (LOTE 2) Y PERSONAJES DEL CONCURSO
-===============================================================================
+PAQUETE 0196 · ARREGLO DEL «SERVER ERROR 500»
+=============================================
 
-ANTES QUE NADA: si /concurso/ le muestra «Not Found»
-  A su config de GitHub le faltan unas líneas. Instale primero el archivo
-  config-mcolegio.zip que le envié aparte (trae config/settings.py y
-  config/urls.py: su versión de master con esas líneas agregadas). Sin eso,
-  el módulo del concurso no carga, no salen sus migraciones y los enlaces
-  del menú no aparecen.
+POR QUÉ SALÍA EL ERROR
+  Su GitHub ya tiene todo el paquete 0195, pero config/ seguía sin las líneas
+  del concurso. El menú nuevo de Mi Salón buscaba la dirección del concurso,
+  no la encontraba y la página se caía. Fue un fallo mío: ahora, si un módulo
+  no está en la configuración, su enlace simplemente no sale.
 
-QUÉ TRAE
-1. Espacio «Capacitaciones»
-   - Mi Salón Virtual: nuevo espacio en el menú de arriba (y «Capacitar» en
-     la barra de abajo del celular) que lleva al concurso docente.
-   - Cuenta de colegio: sección «Capacitaciones» en el menú, con Concurso
-     docente, Guías de estudio, Documentos y Normas.
-   - Inicio de Mi Salón: la tarjeta ahora se llama «Capacitaciones».
-2. Banco ampliado, lote 2: 80 preguntas nuevas (en total 185 nuevas), con
-   pistas y el porqué de cada opción. Gestión escolar (Guía 34), saberes de
-   matemáticas, didáctica (Van Hiele, Duval, Brousseau, Pólya), evaluación
-   (Decreto 1290) e inclusión (Decreto 1421).
-3. Mis presentaciones: 13 personajes nuevos del concurso con 4 expresiones
-   cada uno (explica, piensa, sorpresa y preocupación): rector, coordinador,
-   coordinadora, docente de matemáticas, orientadora, docente rural,
-   secretaria, padre, madre, estudiante (mujer y hombre), estudiante en silla
-   de ruedas y personera. En «Personaje» sale un botón por personaje; la
-   expresión se cambia en sus propiedades, y cada una trae su boca ubicada.
+QUÉ TRAE (archivos completos, para reemplazar)
+  config/settings.py         Su versión de master + 'concurso' en INSTALLED_APPS
+                             + CSRF_TRUSTED_ORIGINS (evita el 403 al ingresar).
+  config/urls.py             Su versión de master + la ruta 'concurso/'.
+  salon_digital/espacios.py  El menú ya no se cae si falta un módulo.
+
+  En los dos de config/ no se quitó ni se cambió ninguna línea suya: solo se
+  agregaron las que faltaban.
 
 CÓMO INSTALAR
-  1. (Si no lo ha hecho) instale config-mcolegio.zip.
-  2. Copie las carpetas de este paquete encima de su proyecto.
-  3. Suba a GitHub. Al desplegar deben correr las migraciones del concurso,
-     hasta «concurso.0013_banco_ampliado_lote2».
-  4. collectstatic y reinicio (DigitalOcean lo hace al desplegar).
+  1. Reemplace esos tres archivos en su proyecto.
+  2. Revise en GitHub, antes de desplegar, que config/settings.py tenga la
+     línea 'concurso', y config/urls.py la línea path('concurso/', ...).
+  3. Suba a master. En el registro del despliegue deben salir:
+         Applying concurso.0001_initial... OK
+         ...
+         Applying concurso.0013_banco_ampliado_lote2... OK
+  4. Abra https://mcolegio.com.co/concurso/ y busque «Capacitaciones» en el menú.
 
-No trae cambios de config/ (van en config-mcolegio.zip).
+Si sigue el error 500, envíeme las últimas líneas del registro de la
+aplicación en DigitalOcean (pestaña Runtime Logs): ahí sale el motivo exacto.

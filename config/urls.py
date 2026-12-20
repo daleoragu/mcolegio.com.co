@@ -55,6 +55,7 @@ urlpatterns = [
     path('aula/', include('aula.urls', namespace='aula')),
     path('materiales/', include('materiales.urls', namespace='materiales')),
     path('ajedrez/', include('ajedrez.urls', namespace='ajedrez')),
+    path('concurso/', include('concurso.urls', namespace='concurso')),
 
     # 5. RUTAS DE TU APLICACIÓN "NOTAS"
     #    Esta línea incluye todas las URLs de tu archivo 'notas/urls.py'.

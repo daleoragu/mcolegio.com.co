@@ -52,12 +52,24 @@ INSTALLED_APPS = [
     'votaciones',      # <--- Elecciones escolares (gobierno escolar)
     'aula',            # <--- Aula virtual (mcolegio por asignación y Salón Digital por grupo)
     'ajedrez',         # <--- Entrenador de ajedrez (aperturas, defensas y ejercicios)
+    'concurso',        # <--- Concurso docente (práctica y simulacros para el concurso de méritos)
 ]
 
 # YouTube exige saber desde qué sitio se reproduce un video insertado (si no, muestra «Error 153»).
 # Django, por defecto, no manda esa información a otros sitios ('same-origin'); así se manda solo el dominio
 # (https://colegio.mcolegio.com.co), nunca la ruta ni los datos de la página.
 SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
+
+# Formularios (ingresar, guardar…): de qué direcciones https se aceptan. Hace falta el dominio principal
+# (donde está Mi Salón Virtual) además de los subdominios de los colegios; si falta, ingresar da «403».
+CSRF_TRUSTED_ORIGINS = [
+    'https://mcolegio.com.co',
+    'https://www.mcolegio.com.co',
+    'https://*.mcolegio.com.co',
+    'https://integradoapr.edu.co',
+]
+# Si el formulario se rechaza, una página que explica qué hacer (y deja el motivo en el registro).
+CSRF_FAILURE_VIEW = 'notas.views.errores.csrf_fallo'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
