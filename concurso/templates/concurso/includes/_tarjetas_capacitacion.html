@@ -1,0 +1,28 @@
+{# Tarjetas de «Escoja qué capacitación quiere tomar»: cada curso con su enlace propio. Recibe catalogo, lista y actual. #}
+{% for g in catalogo %}
+<section class="cd-esc-grupo">
+  <h2 class="cd-esc-gtit"><i class="fas {{ g.icono }}"></i>{{ g.nombre }}</h2>
+  {% for c in g.cursos %}
+  <div class="cd-esc-curso">
+    <div class="cd-exp-curso-tit"><i class="fas {{ c.icono }}"></i><div><b>{{ c.nombre }}</b><small>{{ c.descripcion }}</small></div></div>
+    <div class="cd-esc-grid">
+      {% for r in lista %}{% if r.id in c.modulos %}
+      <article class="cd-esc-card{% if r.id == actual %} actual{% endif %}">
+        <div class="cd-esc-cab">
+          <span class="cd-esc-ic"><i class="fas {{ r.icono }}"></i></span>
+          <div><h3><a href="{{ r.url }}" data-ruta="{{ r.id }}">{{ r.nombre }}</a></h3><small>{{ r.unidades|length }} unidades · {{ r.n }} preguntas de práctica</small></div>
+          {% if r.id == actual %}<span class="cd-esc-chip"><i class="fas fa-check me-1"></i>La que está tomando</span>{% endif %}
+        </div>
+        <ol class="cd-esc-unidades">{% for u in r.unidades %}<li>{{ u }}</li>{% endfor %}</ol>
+        <div class="cd-esc-enlace" title="Enlace de esta capacitación"><i class="fas fa-link"></i><a href="{{ r.url }}" data-ruta="{{ r.id }}">{{ r.enlace }}</a></div>
+        <div class="cd-esc-acc">
+          <a class="btn btn-primary btn-sm" href="{{ r.url }}" data-ruta="{{ r.id }}">{% if r.id == actual %}Continuar esta capacitación{% else %}Tomar esta capacitación{% endif %}<i class="fas fa-chevron-right ms-1"></i></a>
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-copiar="{{ r.url }}" aria-label="Copiar el enlace de {{ r.nombre }}"><i class="fas fa-copy me-1"></i><span>Copiar enlace</span></button>
+        </div>
+      </article>
+      {% endif %}{% endfor %}
+    </div>
+  </div>
+  {% empty %}<div class="cd-vacio"><i class="fas fa-seedling d-block"></i><b>{{ g.pronto }}</b><div class="small text-muted mt-1">Usarán la misma barra de dominio, las metas diarias y el contador de tiempo.</div></div>{% endfor %}
+</section>
+{% endfor %}

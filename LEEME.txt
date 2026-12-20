@@ -1,27 +1,35 @@
-MEJORAS MCOLEGIO — PAQUETE 0200
-================================
+mejoras-mcolegio 0201 — Capacitaciones: «Escoja qué capacitación quiere tomar»
+===============================================================================
 
-Qué trae
---------
-1. Seis guiones nuevos de video del concurso docente (tanda 6), con su
-   pregunta en pausa y su explicación:
-   - Básicas: Secuencias
-   - Disciplinar: Álgebra
-   - Pedagógica: Motivación y Comunicación con las familias
-   - Gestión: Permanencia escolar
-   - Convivencia: Prevención
-   - Normativa: Jornada y asignación académica
-   Con esto quedan 44 videos en total.
+QUÉ TRAE
+- Página nueva para escoger la capacitación: /concurso/capacitaciones/
+  Cada curso (Docente de matemáticas, Directivo docente: coordinador, Directivo docente: rector)
+  sale en una tarjeta con sus 6 unidades, el número de preguntas, su enlace visible y los botones
+  «Tomar esta capacitación» y «Copiar enlace». «Colegio» queda como «Muy pronto».
+- Enlace propio de cada curso, para abrirlo directo o compartirlo:
+    /concurso/curso/matematicas/
+    /concurso/curso/coordinador/
+    /concurso/curso/rector/
+  Al abrir un enlace, esa capacitación queda como la elegida.
+- En la página de práctica, el botón que decía «Explorar cursos» ahora dice
+  «Escoja qué capacitación quiere tomar» y debajo muestra el curso que tiene abierto.
+  El menú trae cada curso como enlace (Ctrl+clic lo abre en otra pestaña) con un botón para copiarlo
+  y el enlace «Ver todas con su enlace».
+- Quien entra por primera vez (sin curso escogido) ve primero el selector; después entra directo a su curso.
+- La miga «Capacitaciones» (arriba del título) y el menú superior («Escoger capacitación») llevan al selector.
 
-2. Exportador de videos (concurso/herramientas/exportar_video.js):
-   los subtítulos muy cortos («Hola.») ahora se unen con la frase
-   siguiente para que no pasen en un instante.
+CÓMO INSTALAR
+1. Copie el contenido de esta carpeta sobre la raíz del repositorio (reemplace los archivos).
+   NO trae config/settings.py ni config/urls.py: no los toque.
+2. No hay migraciones nuevas.
+3. Suba a GitHub (master) y deje que DigitalOcean despliegue. collectstatic se ejecuta solo
+   (hay un archivo nuevo: concurso/static/concurso/copiar.js).
 
-Cómo instalar
--------------
-- Copie las carpetas de este zip sobre el proyecto, reemplazando los
-  archivos con el mismo nombre.
-- NO hay migraciones nuevas: no necesita correr migrate.
-- No cambia config/settings.py.
-
-Los videos con voz (MP4 para YouTube) van aparte, en sus propios zips.
+ARCHIVOS
+concurso/views.py, concurso/urls.py
+concurso/templates/concurso/escoger.html (nuevo)
+concurso/templates/concurso/includes/_tarjetas_capacitacion.html (nuevo)
+concurso/templates/concurso/includes/_cabeza.html, concurso/templates/concurso/inicio.html
+concurso/static/concurso/concurso.css, concurso/static/concurso/concurso.js
+concurso/static/concurso/copiar.js (nuevo)
+notas/templates/notas/includes/_topbar.html

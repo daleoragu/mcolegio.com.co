@@ -125,10 +125,56 @@ def unidad(request, ruta, comp):
     return _inicio(request, ruta, comp)
 
 
+@login_required
+def curso(request, ruta):
+    """Enlace propio de cada capacitación (p. ej. /concurso/curso/matematicas/): la abre y la deja como la elegida."""
+    if ruta not in RUTAS or not puede_entrar(request.user):
+        raise Http404
+    progreso, _ = ProgresoConcurso.objects.get_or_create(usuario=request.user)
+    datos = progreso.datos if isinstance(progreso.datos, dict) else {}
+    if datos.get('ruta') != ruta:
+        datos['ruta'] = ruta
+        progreso.datos = datos
+        progreso.save()
+    return _inicio(request, ruta)
+
+
+def _resumen_rutas():
+    """Cada capacitación con sus unidades y el número de preguntas activas (para escoger cuál tomar)."""
+    activas = list(Pregunta.objects.filter(activa=True).values_list('rutas', flat=True))
+    salida = []
+    for k, v in RUTAS.items():
+        salida.append({'id': k, 'nombre': v['nombre'], 'icono': v['icono'],
+                       'unidades': [COMPONENTES[c] for c in v['componentes']],
+                       'n': sum(1 for rs in activas if k in rs.split())})
+    return salida
+
+
+@login_required
+def escoger(request):
+    """«Escoja qué capacitación quiere tomar»: el catálogo con el enlace de cada curso."""
+    if not puede_entrar(request.user):
+        raise Http404
+    progreso = ProgresoConcurso.objects.filter(usuario=request.user).first()
+    actual = limpiar(progreso.datos if progreso else {})['ruta']
+    return render(request, 'concurso/escoger.html', {
+        'base': _base(request), 'catalogo': CATALOGO, 'lista': _enlaces(request, _resumen_rutas()), 'actual': actual,
+    })
+
+
+def _enlaces(request, lista):
+    """Le pone a cada capacitación su enlace propio (relativo y completo, para copiarlo o compartirlo)."""
+    for r in lista:
+        r['url'] = reverse('concurso:curso', args=[r['id']])
+        r['enlace'] = request.build_absolute_uri(r['url'])
+    return lista
+
+
 def _inicio(request, ruta_ini='', unidad_ini=''):
     if not puede_entrar(request.user):
         raise Http404
     progreso = ProgresoConcurso.objects.filter(usuario=request.user).first()
+    prog = limpiar(progreso.datos if progreso else {})
     activas = Pregunta.objects.filter(activa=True)
     # Temas de cada componente por ruta (para la barra de dominio y las unidades), en orden alfabético.
     pares = {}
@@ -165,11 +211,18 @@ def _inicio(request, ruta_ini='', unidad_ini=''):
     men_unidad = {c: [{'t': R.REFERENTES[sl]['titulo'], 'n': R.REFERENTES[sl]['nombre'],
                        'p': reverse('concurso:referente_presentacion', args=[sl]), 'x': R.REFERENTES[sl]['pdf']}
                       for sl in lista] for c, lista in R.por_componente().items()}
+    # Sin curso elegido todavía (ni guardado ni en el enlace): primero «Escoja qué capacitación quiere tomar».
+    elegida = bool(ruta_ini or request.GET or prog['ruta'])
+    escoger_lista = [] if elegida else _enlaces(request, [
+        {'id': r['id'], 'nombre': r['nombre'], 'icono': r['icono'], 'n': r['n'],
+         'unidades': [c['nombre'] for c in r['componentes']]} for r in rutas])
     return render(request, 'concurso/inicio.html', {
-        'base': _base(request), 'rutas': rutas, 'normas_unidad': normas_unidad, 'men_unidad': men_unidad, 'progreso': limpiar(progreso.datos if progreso else {}),
+        'base': _base(request), 'rutas': rutas, 'normas_unidad': normas_unidad, 'men_unidad': men_unidad, 'progreso': prog,
         'lecciones': L.para_inicio(), 'ruta_ini': ruta_ini, 'unidad_ini': unidad_ini,
         'hoy': datetime.date.today().isoformat(), 'es_admin': request.user.is_superuser, 'guias': guias,
         'catalogo': CATALOGO, 'pestana': 'practicar',
+        'ruta_elegida': elegida, 'escoger_lista': escoger_lista, 'actual': prog['ruta'],
+        'ruta_nombre': RUTAS[ruta_ini or prog['ruta'] or next(iter(RUTAS))]['nombre'],
     })
 
 

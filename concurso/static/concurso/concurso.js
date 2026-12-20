@@ -319,7 +319,8 @@
     const temasC = c => (c.temas || []).map(t => ({c: c.id, t, k: c.id + '|' + t}));
     const pctComp = c => { const ts = temasC(c); return ts.length ? Math.round(ts.reduce((s, y) => s + PUNTOS[nivel(y.k)], 0) / ts.length) : 0; };
     const ultimo = l => l && l.length ? l[l.length - 1] : null;
-    const urlCurso = () => raiz.dataset.urlInicio + '?ruta=' + ruta;
+    // Cada capacitación tiene su enlace propio: /concurso/curso/<ruta>/.
+    const urlCurso = () => raiz.dataset.urlCurso.replace('RUTA', ruta);
     // Un cuadro por tema, del color de su nivel: al hacer clic empieza el reto del tema.
     function cuadro(x) {
         const n = nivel(x.k), h = ultimo((prog.t[x.k] || {}).h);
@@ -533,6 +534,7 @@
     }
     function mostrar() {
         raiz.classList.toggle('en-unidad', !!unidad);
+        const act = $('#cd-exp-actual'); if (act) act.textContent = rutaAct().nombre;
         $('#cd-prueba').classList.add('d-none');
         $('#cd-panel').classList.toggle('d-none', !!unidad);
         $('#cd-unidad').classList.toggle('d-none', !unidad);
@@ -551,10 +553,12 @@
         const m = location.pathname.match(/\/unidad\/([^/]+)\/([^/]+)\/?$/);
         if (prueba && prueba.reloj) clearInterval(prueba.reloj);
         prueba = null;
+        const mc = location.pathname.match(/\/curso\/([^/]+)\/?$/);
         if (m && RUTAS.some(x => x.id === m[1])) { ruta = m[1]; unidad = decodeURIComponent(m[2]); } else unidad = null;
+        if (mc && RUTAS.some(x => x.id === mc[1])) ruta = mc[1];
         mostrar();
     });
-    // Menú «Explorar cursos» y barra lateral plegable.
+    // Menú «Escoja qué capacitación quiere tomar» y barra lateral plegable.
     const menuExp = () => $('#cd-explorar-menu'), botonExp = () => $('[data-accion="explorar"]');
     function cerrarExplorar() { const m = menuExp(); if (m && !m.hidden) { m.hidden = true; botonExp().setAttribute('aria-expanded', 'false'); } }
     let plegado = false;
@@ -774,7 +778,14 @@
         const un = e.target.closest('[data-unidad]');
         if (un && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); return irA(un.dataset.unidad); }
         const r = e.target.closest('[data-ruta]');
-        if (r) { cerrarExplorar(); ruta = r.dataset.ruta; prog.ruta = ruta; guardar(); return irA(null); }
+        // Escoger una capacitación: con Ctrl, Cmd o Mayús el enlace se abre en otra pestaña, como cualquier enlace.
+        if (r) {
+            if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+            e.preventDefault(); cerrarExplorar();
+            const el = $('#cd-elegir'); if (el) el.remove();
+            raiz.classList.remove('sin-elegir');
+            ruta = r.dataset.ruta; prog.ruta = ruta; guardar(); return irA(null);
+        }
         const op = e.target.closest('[data-op]');
         if (op && prueba && prueba.items) return responder(+op.dataset.op);
         const ir = e.target.closest('[data-ir]');
