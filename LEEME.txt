@@ -1,37 +1,36 @@
-MEJORAS MCOLEGIO 0194 - Concurso docente: pistas, por qué de cada opción, nivel experto y banco ampliado
-==========================================================================================================
+PAQUETE 0195 · CAPACITACIONES, BANCO AMPLIADO (LOTE 2) Y PERSONAJES DEL CONCURSO
+===============================================================================
+
+ANTES QUE NADA: si /concurso/ le muestra «Not Found»
+  A su config de GitHub le faltan unas líneas. Instale primero el archivo
+  config-mcolegio.zip que le envié aparte (trae config/settings.py y
+  config/urls.py: su versión de master con esas líneas agregadas). Sin eso,
+  el módulo del concurso no carga, no salen sus migraciones y los enlaces
+  del menú no aparecen.
 
 QUÉ TRAE
-1. Pistas tipo Khan en la práctica: botón «Pedir una pista» (hasta 3). Las pistas
-   automáticas descartan opciones incorrectas y las tachan. Un acierto con pista
-   cuenta menos para el dominio y vuelve a repaso al día siguiente.
-2. Después de responder, la retroalimentación explica la opción elegida, por qué
-   la correcta sí lo es y, en un desplegable, por qué no las otras, con la fuente.
-3. Nivel de complejidad por ruta (Básico, Intermedio, Avanzado, Experto): sube solo
-   según las preguntas respondidas y el porcentaje de aciertos, o se elige a mano.
-   En Experto aparecen preguntas cuyas opciones se parecen y cambian por un verbo
-   o un detalle clave (adoptar / aprobar / proponer / recomendar, etc.).
-4. Banco ampliado, lote 1: 105 preguntas nuevas (60 de nivel experto) con pistas y
-   explicación por opción: gobierno escolar y participación, Decreto 1290,
-   convivencia (Ley 1620 y Decreto 1965), razonamiento cuantitativo y lectura
-   crítica con textos propios. Cada dato normativo se verificó contra el texto de
-   la norma. Ahora hay unas 430 preguntas por ruta; siguen más lotes hasta ~1000.
-5. Banco de preguntas (superusuario): el editor y la plantilla Excel traen los
-   campos nuevos (Pista 1-3 y Por qué A-D) y la dificultad 4 «Experto».
-6. Las 605 preguntas de los planes de estudio ya tenían «Por qué no las otras»
-   dentro de la explicación: la migración 0011 lo pasa a la explicación por opción.
+1. Espacio «Capacitaciones»
+   - Mi Salón Virtual: nuevo espacio en el menú de arriba (y «Capacitar» en
+     la barra de abajo del celular) que lleva al concurso docente.
+   - Cuenta de colegio: sección «Capacitaciones» en el menú, con Concurso
+     docente, Guías de estudio, Documentos y Normas.
+   - Inicio de Mi Salón: la tarjeta ahora se llama «Capacitaciones».
+2. Banco ampliado, lote 2: 80 preguntas nuevas (en total 185 nuevas), con
+   pistas y el porqué de cada opción. Gestión escolar (Guía 34), saberes de
+   matemáticas, didáctica (Van Hiele, Duval, Brousseau, Pólya), evaluación
+   (Decreto 1290) e inclusión (Decreto 1421).
+3. Mis presentaciones: 13 personajes nuevos del concurso con 4 expresiones
+   cada uno (explica, piensa, sorpresa y preocupación): rector, coordinador,
+   coordinadora, docente de matemáticas, orientadora, docente rural,
+   secretaria, padre, madre, estudiante (mujer y hombre), estudiante en silla
+   de ruedas y personera. En «Personaje» sale un botón por personaje; la
+   expresión se cambia en sus propiedades, y cada una trae su boca ubicada.
 
 CÓMO INSTALAR
-1. Copie las carpetas de este zip sobre el proyecto (reemplazan archivos de la app
-   concurso; no toca config/).
-2. Ejecute:  python manage.py migrate
-   (aplica 0011 y 0012: campos nuevos, separación del «por qué» y carga del banco).
-3. Ejecute:  python manage.py collectstatic --noinput
-4. Reinicie el servidor (o redespliegue en DigitalOcean).
+  1. (Si no lo ha hecho) instale config-mcolegio.zip.
+  2. Copie las carpetas de este paquete encima de su proyecto.
+  3. Suba a GitHub. Al desplegar deben correr las migraciones del concurso,
+     hasta «concurso.0013_banco_ampliado_lote2».
+  4. collectstatic y reinicio (DigitalOcean lo hace al desplegar).
 
-ARCHIVOS
-concurso/models.py, banco.py, views.py
-concurso/datos/preguntas_ampliacion.json (nuevo)
-concurso/migrations/0011_pistas_por_que_experto.py y 0012_banco_ampliado_lote1.py (nuevos)
-concurso/static/concurso/concurso.js y concurso.css
-concurso/templates/concurso/inicio.html y editar.html
+No trae cambios de config/ (van en config-mcolegio.zip).

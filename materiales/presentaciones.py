@@ -87,7 +87,10 @@ TIPOS = ('texto', 'imagen', 'icono', 'forma', 'personaje')
 # Personajes que hablan (dibujos en static/materiales/presentaciones/personajes/) y sus bocas.
 PERSONAJES = ('docente-mujer', 'docente-hombre', 'rectora', 'nina-preescolar', 'nino-preescolar', 'nina-primaria',
               'nino-primaria', 'adolescente-mujer', 'adolescente-hombre', 'abuela', 'abuelo', 'campesino', 'medica',
-              'cientifica', 'deportista', 'buho-profesor', 'gata', 'perro', 'guacamaya', 'robot')
+              'cientifica', 'deportista', 'buho-profesor', 'gata', 'perro', 'guacamaya', 'robot') + tuple(
+    f'{g}-{e}' for g in ('rector', 'coordinador', 'coordinadora', 'docente-matematicas', 'orientadora', 'docente-rural',
+                        'secretaria', 'padre', 'madre', 'estudiante-mujer', 'estudiante-hombre', 'estudiante-silla', 'personera')
+    for e in ('explica', 'piensa', 'sorpresa', 'preocupa'))
 TONOS_VOZ = ('normal', 'grave', 'aguda', 'nino')
 BOCAS = ('caricatura', 'ilustrada')
 VISEMAS = ('reposo', 'mbp', 'a', 'e', 'i', 'o', 'u', 'fv', 'l', 'sonrisa')
@@ -409,6 +412,32 @@ BOCA_PERSONAJE = {
     'medica': (0.5, 0.325, 0.095), 'cientifica': (0.5, 0.45, 0.108), 'deportista': (0.5, 0.29, 0.108),
     'buho-profesor': (0.5, 0.4, 0.135), 'gata': (0.5, 0.515, 0.162), 'perro': (0.5, 0.36, 0.162),
     'guacamaya': (0.5, 0.51, 0.135), 'robot': (0.5, 0.43, 0.135),
+    'rector-explica': (0.5, 0.299, 0.085), 'rector-piensa': (0.491, 0.295, 0.088),
+    'rector-sorpresa': (0.5, 0.299, 0.087), 'rector-preocupa': (0.5, 0.299, 0.084),
+    'coordinador-explica': (0.499, 0.321, 0.089), 'coordinador-piensa': (0.491, 0.288, 0.088),
+    'coordinador-sorpresa': (0.5, 0.302, 0.088), 'coordinador-preocupa': (0.5, 0.301, 0.092),
+    'coordinadora-explica': (0.501, 0.303, 0.08), 'coordinadora-piensa': (0.509, 0.293, 0.087),
+    'coordinadora-sorpresa': (0.501, 0.301, 0.087), 'coordinadora-preocupa': (0.501, 0.304, 0.088),
+    'docente-matematicas-explica': (0.501, 0.32, 0.074), 'docente-matematicas-piensa': (0.49, 0.319, 0.088),
+    'docente-matematicas-sorpresa': (0.502, 0.317, 0.087), 'docente-matematicas-preocupa': (0.502, 0.32, 0.072),
+    'orientadora-explica': (0.499, 0.407, 0.076), 'orientadora-piensa': (0.489, 0.403, 0.084),
+    'orientadora-sorpresa': (0.499, 0.407, 0.084), 'orientadora-preocupa': (0.499, 0.407, 0.077),
+    'docente-rural-explica': (0.5, 0.332, 0.106), 'docente-rural-piensa': (0.489, 0.321, 0.102),
+    'docente-rural-sorpresa': (0.5, 0.33, 0.102), 'docente-rural-preocupa': (0.5, 0.332, 0.106),
+    'secretaria-explica': (0.5, 0.299, 0.08), 'secretaria-piensa': (0.489, 0.295, 0.086),
+    'secretaria-sorpresa': (0.5, 0.3, 0.082), 'secretaria-preocupa': (0.5, 0.299, 0.08),
+    'padre-explica': (0.49, 0.36, 0.1), 'padre-piensa': (0.499, 0.339, 0.102),
+    'padre-sorpresa': (0.491, 0.352, 0.102), 'padre-preocupa': (0.49, 0.352, 0.102),
+    'madre-explica': (0.5, 0.349, 0.098), 'madre-piensa': (0.487, 0.342, 0.104),
+    'madre-sorpresa': (0.5, 0.348, 0.104), 'madre-preocupa': (0.499, 0.35, 0.103),
+    'estudiante-mujer-explica': (0.5, 0.355, 0.089), 'estudiante-mujer-piensa': (0.508, 0.333, 0.098),
+    'estudiante-mujer-sorpresa': (0.5, 0.341, 0.098), 'estudiante-mujer-preocupa': (0.5, 0.342, 0.091),
+    'estudiante-hombre-explica': (0.495, 0.29, 0.076), 'estudiante-hombre-piensa': (0.495, 0.29, 0.076),
+    'estudiante-hombre-sorpresa': (0.495, 0.29, 0.076), 'estudiante-hombre-preocupa': (0.495, 0.29, 0.076),
+    'estudiante-silla-explica': (0.499, 0.323, 0.094), 'estudiante-silla-piensa': (0.512, 0.324, 0.094),
+    'estudiante-silla-sorpresa': (0.499, 0.323, 0.094), 'estudiante-silla-preocupa': (0.499, 0.323, 0.094),
+    'personera-explica': (0.501, 0.31, 0.089), 'personera-piensa': (0.511, 0.302, 0.09),
+    'personera-sorpresa': (0.501, 0.308, 0.09), 'personera-preocupa': (0.501, 0.309, 0.085),
 }
 
 

@@ -1,4 +1,5 @@
-"""Los espacios de Mi Salón Virtual: Inicio, Sala de Profesores, Mi Espacio, Mis Estudiantes, Planeación y Evaluaciones.
+"""Los espacios de Mi Salón Virtual: Inicio, Sala de Profesores, Mi Espacio, Mis Estudiantes, Planeación, Evaluaciones
+y Capacitaciones.
 
 Cada página de la plataforma pertenece a uno de ellos; el menú de arriba (y la barra de abajo en el celular)
 marca el espacio y, debajo, salen sus secciones como pestañas."""
@@ -12,6 +13,7 @@ ESPACIOS = [
     ('estudiantes', 'Mis Estudiantes', 'fa-users', 'aula:inicio'),
     ('planeacion', 'Planeación', 'fa-wand-magic-sparkles', 'materiales:lista'),
     ('evaluaciones', 'Evaluaciones', 'fa-clipboard-check', 'puntoexacto:lista'),
+    ('capacitaciones', 'Capacitaciones', 'fa-graduation-cap', 'concurso:inicio'),
 ]
 
 SECCIONES = {
@@ -35,6 +37,8 @@ SECCIONES = {
     # Evaluaciones no lleva pestañas: la lista de PuntoExacto ya tiene sus botones (Nuevo examen, Unir exámenes,
     # Ver archivados) y cada página interna su botón «Mis exámenes»; las pestañas los repetían.
     'evaluaciones': [],
+    # Capacitaciones (concurso docente y, después, los cursos del colegio) trae sus propias pestañas.
+    'capacitaciones': [],
 }
 
 _PLANEACION_AULA = {'instrumentos': 'rubricas', 'instrumento': 'rubricas', 'instrumento_accion': 'rubricas',
@@ -82,6 +86,8 @@ def ubicar(request):
         if nombre == 'lista' and request.GET.get('archivados') == '1':
             return 'evaluaciones', 'archivados'
         return 'evaluaciones', 'examenes'
+    if app == 'concurso':
+        return 'capacitaciones', ''
     if app == 'aula':
         if nombre and nombre.startswith('evento'):
             return 'sala', 'eventos'

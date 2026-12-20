@@ -347,8 +347,10 @@
     // Personajes que hablan.
     function recargar() { motor.cargar().then(() => { dibujar(); miniaturas(); }); }
     let reemplazarPersonaje = false;
-    $('#pe-personajes').innerHTML = Object.entries(MotorPresentacion.PERSONAJES).map(([k, v]) =>
-        `<button type="button" data-personaje="${k}"><img src="${MotorPresentacion.urlPersonaje(k)}" alt="" loading="lazy">${esc(v.n)}</button>`).join('');
+    // Un botón por personaje: de los que tienen varias expresiones se muestra la primera y la expresión se cambia en sus propiedades.
+    const gruposVistos = new Set();
+    $('#pe-personajes').innerHTML = Object.entries(MotorPresentacion.PERSONAJES).filter(([k, v]) => !v.g || (!gruposVistos.has(v.g) && gruposVistos.add(v.g)))
+        .map(([k, v]) => `<button type="button" data-personaje="${k}"><img src="${MotorPresentacion.urlPersonaje(k)}" alt="" loading="lazy">${esc(v.n)}${v.g ? '<small class="d-block text-muted">4 expresiones</small>' : ''}</button>`).join('');
     $('#pe-personajes').addEventListener('click', ev => {
         const b = ev.target.closest('[data-personaje]');
         if (!b) return;
@@ -608,7 +610,9 @@
             const conVoz = !!escena().voz;
             const deslizador = (prop, txt, min, max, paso) => `<div class="col-4"><label class="form-label small mb-0">${txt}</label>` +
                 `<input type="range" class="form-range" min="${min}" max="${max}" step="${paso}" data-prop="${prop}" value="${el[prop] == null ? def[{bx: 0, by: 1, bw: 2}[prop]] : el[prop]}"></div>`;
+            const expresiones = info.g ? Object.entries(MotorPresentacion.PERSONAJES).filter(([, v]) => v.g === info.g).map(([k, v]) => [k, v.e]) : [];
             h += `<div class="mb-2"><b>${esc(info.n || el.personaje)}</b> <button type="button" class="btn btn-sm btn-link" id="pe-cambiar-personaje">Cambiar personaje</button></div>` +
+                (expresiones.length > 1 ? `<label class="form-label small mb-1">Expresión</label><select class="form-select form-select-sm mb-2" id="pe-expresion">${opciones(expresiones, el.personaje)}</select>` : '') +
                 `<label class="form-label small mb-1">Lo que dice</label><textarea class="form-control form-control-sm mb-1" rows="3" maxlength="600" data-prop="habla">${esc(el.habla)}</textarea>` +
                 `<div class="form-text mt-0 mb-2">${conVoz ? 'Esta escena tiene voz: la boca se mueve con la voz y este texto ayuda a formar cada sílaba.' : 'Habla a ritmo de lectura (unas 13 letras por segundo) después de aparecer.'}</div>` +
                 (conVoz ? `<div class="form-check mb-1"><label class="form-check-label small"><input class="form-check-input" type="checkbox" data-prop="voz_escena"${el.voz_escena !== false ? ' checked' : ''}> Mover la boca con la voz de la escena</label></div>` : '') +
@@ -752,7 +756,17 @@
         // El otro lugar donde se edita el mismo elemento se pone al día (sin quitarle el cursor a este).
         if (desdeRapido) panel({sinRapido: true}); else actualizarRapido();
     }
-    function alCambiar(ev) { if (ev.target.dataset.entrada === 'efecto' || ev.target.dataset.prop === 'forma') panel(); }
+    function alCambiar(ev) {
+        if (ev.target.id === 'pe-expresion') {          // mismo personaje con otra expresión (cada dibujo trae su boca)
+            const el = elemento();
+            if (el && el.tipo === 'personaje' && MotorPresentacion.PERSONAJES[ev.target.value]) {
+                el.personaje = ev.target.value; delete el.bx; delete el.by; delete el.bw;
+                cambio('personaje'); recargar();
+            }
+            return;
+        }
+        if (ev.target.dataset.entrada === 'efecto' || ev.target.dataset.prop === 'forma') panel();
+    }
     function alClic(ev) {
         const el = elemento(), b = ev.target.closest('button,a');
         if (!b) return;
