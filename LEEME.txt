@@ -1,35 +1,33 @@
-MEJORAS MCOLEGIO 0203b: CORRIGE «cannot import name 'MENU_RUTAS'»
-=================================================================
+mejoras-mcolegio 0204 — Unidad «Saberes de lengua castellana» (Docente de lengua castellana)
+==========================================================================================
 
-POR QUÉ SALIÓ EL ERROR
-En su computador, concurso/views.py ya es el nuevo (zip 0203), pero
-concurso/models.py es de antes del zip 0202. MENU_RUTAS se agregó en el 0202, y
-como models.py no cambió en el 0203, ese zip no lo traía.
-El error salió antes de llegar a la base de datos: no se cambió nada en ella.
+Qué trae
+- 8 guías propias de la unidad, con citas breves verificadas de los Lineamientos Curriculares
+  de Lengua Castellana (1998), los Estándares Básicos de Competencias del Lenguaje (2006) y los
+  DBA de Lenguaje V.2 (2016), con enlace a los PDF oficiales del MEN.
+- 48 preguntas propias (6 por tema), con pistas, el porqué de cada opción y la fuente.
+- Tres presentaciones interactivas nuevas (Lineamientos, Estándares y DBA de lenguaje) que
+  salen como lecciones dentro de cada tema de la unidad.
+- Con esto, el curso «Docente de lengua castellana» queda con sus 6 unidades completas.
 
-QUÉ TRAE ESTE ZIP
-La carpeta «concurso» COMPLETA, tal como está hoy (zips 0201, 0202 y 0203
-juntos), más dos plantillas fuera de ella:
-  notas/templates/notas/includes/_topbar.html
-  salon_digital/templates/salon_digital/inicio.html
-Así ya no puede quedar ninguna pieza vieja mezclada con una nueva.
-No toca config/settings.py ni config/urls.py.
+Archivos (copie la carpeta encima del proyecto, respetando las rutas)
+- concurso/banco.py
+- concurso/lecciones.py
+- concurso/referentes.py
+- concurso/datos/generar_guias.py
+- concurso/datos/guias_base.json
+- concurso/datos/guias_lenguaje.py            (nuevo)
+- concurso/datos/preguntas_lenguaje.json      (nuevo)
+- concurso/migrations/0016_unidad_lenguaje.py (nueva migración)
 
-CÓMO INSTALAR
-1. Copie el contenido de «mejoras-mcolegio» encima del proyecto y acepte
-   reemplazar todos los archivos.
-2. (Opcional) Si existe, borre este archivo, que ya no se usa:
-     concurso/templates/concurso/includes/_tarjetas_capacitacion.html
-3. Corra:
-     python manage.py migrate
-   Debe aplicar las que falten de estas dos:
-     concurso.0014_capacitaciones_por_cargo
-     concurso.0015_unidad_orientacion
-4. Suba los cambios a GitHub (master) y, después del despliegue, corra también
-   migrate en DigitalOcean.
+Este paquete no borra ningún archivo y no toca config/settings.py.
 
-CÓMO PROBAR
-- /concurso/capacitaciones/ : pestañas Docente de aula, Docente orientador y
-  Directivos docentes.
-- /concurso/curso/orientador/ : la «Unidad 3: Saberes de orientación escolar»
-  debe mostrar 8 lecciones.
+IMPORTANTE: después de copiar, ejecute la migración (primero en su equipo y luego en DigitalOcean):
+
+    python manage.py migrate
+
+Debe aparecer «Applying concurso.0016_unidad_lenguaje... OK». Esa migración carga las guías y las
+preguntas nuevas; sin ella la unidad sale vacía.
+
+Si aparece un error de importación, casi siempre es porque falta alguno de los archivos de la lista
+(por ejemplo banco.py o lecciones.py). Vuelva a copiar la carpeta completa del paquete.

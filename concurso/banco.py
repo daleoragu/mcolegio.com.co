@@ -13,6 +13,7 @@ COLUMNAS = ['Rutas', 'Componente', 'Tema', 'Contexto', 'Enunciado', 'A', 'B', 'C
 AMPLIACION = BASE.parent / 'preguntas_ampliacion.json'
 # Unidad «Saberes de orientación escolar» del docente orientador (preguntas propias).
 ORIENTACION = BASE.parent / 'preguntas_orientacion.json'
+LENGUAJE = BASE.parent / 'preguntas_lenguaje.json'
 
 
 def separar_por_que(explicacion, opciones):
@@ -113,7 +114,7 @@ def cargar_base(modelo=Pregunta, archivo=None):
 
 def cargar_todo(modelo=Pregunta):
     """Todas las preguntas que trae la plataforma (base, planes de estudio, banco ampliado y orientación) que falten."""
-    return sum(cargar_base(modelo, archivo=a) for a in (BASE, ESTUDIO_PREGUNTAS, AMPLIACION, ORIENTACION) if a.exists())
+    return sum(cargar_base(modelo, archivo=a) for a in (BASE, ESTUDIO_PREGUNTAS, AMPLIACION, ORIENTACION, LENGUAJE) if a.exists())
 
 
 def _codigo(valor, opciones):
