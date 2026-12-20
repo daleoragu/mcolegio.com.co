@@ -453,6 +453,7 @@
         const f = LEC.fichas[k], l = [];
         if (!f) return l;
         if (f.p) l.push({ic: 'fa-person-chalkboard', nom: 'Presentación', sub: f.t, href: f.p, hecho: k in prog.pr, det: k in prog.pr ? `Hecha · ${prog.pr[k]}%` : 'Interactiva'});
+        if (f.p) l.push({ic: 'fa-atom', nom: 'Presentación Órbita', sub: f.t, href: orbitaDe(f.p), opcional: true, det: 'Estilo Prezi: la cámara vuela entre las ideas'});
         return l;
     }
     function pasosTexto(k) {
@@ -475,6 +476,7 @@
         return l;
     }
     const cuenta = p => !p.nd && !p.opcional;
+    function orbitaDe(u) { return String(u).replace(/presentacion\/$/, 'orbita/'); }
     const apHtml = p => enlacePaso(p, p === sigPaso ? 'sig' : '',
         `${iconoPaso(p, 'cd-ap-ic')}<span class="cd-ap-txt"><b>${esc(p.nom)}</b>${p.sub ? `<small class="sub">${esc(p.sub)}</small>` : ''}<small>${p.hecho ? '<i class="fas fa-circle-check text-success me-1"></i>' : ''}${esc(p.det)}</small></span>`);
     function lecHtml(l, j) {
@@ -502,7 +504,7 @@
     const abre = o => o.ext ? ' target="_blank" rel="noopener"' : '';
     const matItem = (o, extra) => `<li${extra ? ' class="extra"' : ''}><a class="cd-mat-a" href="${esc(o.href)}"${abre(o)}><span class="cd-mat-ic${o.hecho ? ' hecho' : ''}"><i class="fas ${o.hecho ? 'fa-check' : o.ic}"></i></span>
           <span class="cd-mat-txt"><b>${esc(o.t)}</b>${o.sub ? `<small>${esc(o.sub)}</small>` : ''}${o.r ? `<small class="r">${esc(o.r)}</small>` : ''}</span></a>
-        ${o.extra ? `<a class="cd-mat-2" href="${esc(o.extra.href)}"${abre(o.extra)} title="${esc(o.extra.t + ': ' + o.t)}"><i class="fas ${o.extra.ic}"></i><span>${esc(o.extra.t)}</span></a>` : ''}</li>`;
+        ${(o.extras || []).map(x => `<a class="cd-mat-2" href="${esc(x.href)}"${abre(x)} title="${esc(x.t + ': ' + o.t)}"><i class="fas ${x.ic}"></i><span>${esc(x.t)}</span></a>`).join('')}</li>`;
     const VISIBLES = 6;   // en listas largas se ven las primeras y un botón muestra el resto
     const matLista = (items, desde) => `<ul class="cd-mat-lista">${items.map((o, j) => matItem(o, desde + j >= VISIBLES)).join('')}</ul>`;
     function matPanel(p) {
@@ -532,11 +534,12 @@
     }
     function normasMat(comps) {
         const vistos = new Set(), normas = [], men = [];
-        const poner = (lista, n, ic, extra) => {
+        const poner = (lista, n, ic, oficial) => {
             if (vistos.has(n.p)) return;
             vistos.add(n.p);
             const k = fichaDe[n.p], hecha = !!(k && k in prog.pr);
-            lista.push({href: n.p, ic, t: n.t, sub: n.n + (hecha ? ` · Presentación hecha (${prog.pr[k]}%)` : ''), hecho: hecha, extra});
+            lista.push({href: n.p, ic, t: n.t, sub: n.n + (hecha ? ` · Presentación hecha (${prog.pr[k]}%)` : ''), hecho: hecha,
+                extras: [{href: orbitaDe(n.p), ic: 'fa-atom', t: 'Órbita'}, oficial]});
         };
         comps.forEach(c => (NORMAS_U[c] || []).forEach(n => poner(normas, n, 'fa-scale-balanced', {href: n.x, ic: 'fa-scroll', t: 'Texto oficial'})));
         comps.forEach(c => (MEN_U[c] || []).forEach(n => poner(men, n, 'fa-landmark', {href: n.x, ic: 'fa-file-pdf', t: 'PDF oficial', ext: true})));

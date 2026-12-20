@@ -20,7 +20,7 @@ urlpatterns = [
     path('juegos/ejemplo/<str:tipo>/', vjg.juego_ejemplo, name='juego_ejemplo'),
     path('juegos/ejemplo/<str:tipo>/<str:banco>/', vjg.juego_ejemplo, name='juego_ejemplo_banco'),
     path('juegos/logica/<slug:juego>/', vjg.logica_probar, name='logica_probar'),
-    # Mis presentaciones: diapositivas, pizarra animada y lienzo con zoom
+    # Mis presentaciones: diapositivas, TrazoVivo y Presentación Órbita
     path('presentaciones/', vp.lista, name='presentaciones'),
     path('presentaciones/crear/', vp.crear, name='presentacion_crear'),
     path('presentaciones/audio/', vp.audio_subir, name='presentacion_audio_subir'),

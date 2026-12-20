@@ -671,15 +671,37 @@ def norma_presentacion(request, slug):
         raise Http404
     return render(request, 'concurso/norma_presentacion.html', {
         'n': N.info(slug), 'diapos': diapos, 'url_texto': reverse('concurso:norma', args=[slug]),
+        'url_orbita': reverse('concurso:norma_orbita', args=[slug]),
         'texto_label': 'Texto oficial', 'que': 'la norma', 'url_copiar': reverse('concurso:norma_copiar', args=[slug]),
         'clave': f'n:{slug}',
+    })
+
+
+@login_required
+def norma_orbita(request, slug):
+    """La misma presentación como «Presentación Órbita» (estilo Prezi): el tema al centro y las ideas a su alrededor."""
+    if not puede_entrar(request.user):
+        raise Http404
+    N = _norma_o_404(slug)
+    diapos = N.presentacion(slug)
+    if diapos is None:
+        raise Http404
+    return _orbita(request, N.info(slug)['titulo'], diapos, reverse('concurso:norma_presentacion', args=[slug]))
+
+
+def _orbita(request, titulo, diapos, volver):
+    """Se ve con el reproductor de «Mis presentaciones», sin copiarla: solo verla (sin editar ni grabar)."""
+    from .normas_a_presentacion import contenido
+    return render(request, 'materiales/presentacion_ver.html', {
+        'p': {'titulo': titulo}, 'motor': {'contenido': contenido(diapos, 'lienzo'), 'base': volver, 'audios': {}},
+        'es_docente': False, 'volver': volver, 'volver_txt': 'Volver', 'volver_titulo': 'Volver a la presentación',
     })
 
 
 @require_POST
 @login_required
 def norma_copiar(request, slug):
-    """Copia la presentación de la norma a «Mis presentaciones» para volverla pizarra animada, video, etc."""
+    """Copia la presentación de la norma a «Mis presentaciones» para volverla TrazoVivo, video, etc."""
     if not puede_entrar(request.user):
         raise Http404
     N = _norma_o_404(slug)
@@ -723,7 +745,17 @@ def referente_presentacion(request, slug):
         'n': R.info(slug), 'diapos': R.presentacion(slug), 'url_texto': R.REFERENTES[slug]['pdf'],
         'texto_label': 'Documento oficial (PDF)', 'que': 'el documento', 'externo': True,
         'url_copiar': reverse('concurso:referente_copiar', args=[slug]), 'clave': f'm:{slug}',
+        'url_orbita': reverse('concurso:referente_orbita', args=[slug]),
     })
+
+
+@login_required
+def referente_orbita(request, slug):
+    if not puede_entrar(request.user):
+        raise Http404
+    R = _referente_o_404(slug)
+    return _orbita(request, R.REFERENTES[slug]['titulo'], R.presentacion(slug),
+                   reverse('concurso:referente_presentacion', args=[slug]))
 
 
 @require_POST

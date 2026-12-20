@@ -1,4 +1,4 @@
-"""Mis presentaciones: diapositivas, pizarra animada y lienzo con zoom (crear, guardar, compartir, enviar, exportar)."""
+"""Mis presentaciones: diapositivas, TrazoVivo y Presentación Órbita (crear, guardar, compartir, enviar, exportar)."""
 import io
 import json
 
@@ -93,6 +93,10 @@ class Limpiar(SimpleTestCase):
         modos = P.limpiar({'movimiento': 'loco', 'pizarra_modo': 'paginas', 'escenas': [{'transicion': 'borrar'}]})
         self.assertEqual((modos['movimiento'], modos['pizarra_modo']), ('natural', 'paginas'))
         self.assertEqual(modos['escenas'][0]['transicion'], 'borrar')
+        # TrazoVivo: plano secuencia y panorámica final vienen encendidos y se pueden apagar.
+        self.assertEqual((modos['secuencia'], modos['panoramica']), (True, True))
+        apagado = P.limpiar({'secuencia': False, 'panoramica': False})
+        self.assertEqual((apagado['secuencia'], apagado['panoramica']), (False, False))
         self.assertEqual(P.limpiar({'mano_img': 'gatico-naranja-marcador'})['mano_img'], 'gatico-naranja-marcador')
         self.assertEqual(P.limpiar({'mano_img': '../../etc/passwd'})['mano_img'], '')
         import os

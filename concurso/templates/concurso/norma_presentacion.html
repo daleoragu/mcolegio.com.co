@@ -75,6 +75,7 @@
     <a class="np-btn" href="{% url 'concurso:normas' %}" title="Volver a las normas"><i class="fas fa-arrow-left"></i><span>Normas</span></a>
     <span class="tit">{{ n.titulo }}</span>
     <a class="np-btn" href="{{ url_texto }}"{% if externo %} target="_blank" rel="noopener"{% endif %} title="{{ texto_label }}"><i class="fas {% if externo %}fa-file-pdf{% else %}fa-scroll{% endif %}"></i><span>{{ texto_label }}</span></a>
+    {% if url_orbita %}<a class="np-btn" href="{{ url_orbita }}" title="Ver como Presentación Órbita (la cámara vuela entre las ideas)"><i class="fas fa-atom"></i><span>Órbita</span></a>{% endif %}
     <button class="np-btn" type="button" id="np-copiar" title="Copiar a Mis presentaciones"><i class="fas fa-wand-magic-sparkles"></i><span>Llevar a Mis presentaciones</span></button>
     <button class="np-btn np-voz" type="button" id="np-voz" title="Narrar en voz alta"><i class="fas fa-volume-high"></i><span>Narrar</span></button>
     <button class="np-btn" type="button" id="np-pantalla" title="Pantalla completa"><i class="fas fa-expand"></i></button>
@@ -92,9 +93,9 @@
   <form method="post" action="{{ url_copiar }}">{% csrf_token %}
     <h2>Llevar a Mis presentaciones</h2>
     <p>Se crea una copia suya para editar: puede agregar personajes que hablan, grabar su voz y descargarla como video.</p>
-    <label><input type="radio" name="estilo" value="pizarra" checked> Pizarra animada (una mano dibuja)</label>
+    <label><input type="radio" name="estilo" value="pizarra" checked> TrazoVivo (una mano escribe y dibuja, en plano secuencia)</label>
     <label><input type="radio" name="estilo" value="diapositivas"> Diapositivas</label>
-    <label><input type="radio" name="estilo" value="lienzo"> Lienzo con zoom</label>
+    <label><input type="radio" name="estilo" value="lienzo"> Presentación Órbita (estilo Prezi: la cámara vuela entre las ideas)</label>
     <div class="fila"><button type="button" class="b sec" id="np-cancelar">Cancelar</button><button class="b">Crear copia</button></div>
   </form>
 </dialog>

@@ -2,7 +2,7 @@
 {% load static %}
 {% block page_title %}
 <h3 class="mb-0 fw-bold"><i class="fas fa-person-chalkboard me-2" style="color:#7c3aed"></i>Mis presentaciones</h3>
-<p class="text-muted small mb-0">Diapositivas, pizarra animada con una mano que dibuja o un lienzo con zoom. Preséntelas en clase, descárguelas en video, PowerPoint o PDF, o envíelas a sus estudiantes.</p>
+<p class="text-muted small mb-0">Diapositivas, TrazoVivo (una mano escribe y dibuja) o Presentación Órbita. Preséntelas en clase, descárguelas en video, PowerPoint o PDF, o envíelas a sus estudiantes.</p>
 {% endblock %}
 {% block content %}
 {% include 'materiales/_estilos.html' %}
@@ -36,10 +36,10 @@
           <div class="mp-texto"><b>Diapositivas</b><small>Una tras otra, con transiciones. Como las de siempre.</small></div></label>
         <label class="mp-estilo position-relative"><input type="radio" name="estilo" value="pizarra">
           <div class="mp-dibujo mp-d2"><i class="fas fa-hand-pointer fa-rotate-90"></i></div>
-          <div class="mp-texto"><b>Pizarra animada</b><small>Una mano dibuja y escribe cada idea; la cámara recorre el tablero.</small></div></label>
+          <div class="mp-texto"><b>TrazoVivo</b><small>Una mano escribe y dibuja cada idea; la cámara recorre el tablero en un solo plano y al final muestra todo.</small></div></label>
         <label class="mp-estilo position-relative"><input type="radio" name="estilo" value="lienzo">
-          <div class="mp-dibujo mp-d3"><i class="fas fa-magnifying-glass-plus"></i></div>
-          <div class="mp-texto"><b>Lienzo con zoom</b><small>Todas las ideas en un lienzo grande; la cámara vuela de una a otra.</small></div></label>
+          <div class="mp-dibujo mp-d3"><i class="fas fa-atom"></i></div>
+          <div class="mp-texto"><b>Presentación Órbita</b><small>Las ideas giran alrededor del tema central; la cámara vuela de una a otra con zoom.</small></div></label>
       </div>
       <label class="form-label small mb-1" for="mp-plantilla">Empezar con</label>
       <select class="form-select mb-3" name="plantilla" id="mp-plantilla">

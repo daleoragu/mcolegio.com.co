@@ -1,5 +1,5 @@
 """Convierte la presentación de una norma (concurso/normas.py) en el contenido de «Mis presentaciones»
-(materiales/presentaciones.py), para que el docente la vuelva pizarra animada, la narre y la exporte a video."""
+(materiales/presentaciones.py), para que el docente la vuelva TrazoVivo (pizarra a mano), la narre y la exporte a video."""
 import math
 
 from materiales import presentaciones as P
@@ -14,6 +14,11 @@ def _escena(k, titulo, elementos, notas=''):
 
 def _ref(d):
     return d.get('ref') or f'Art. {d.get("art", "")}'
+
+
+def _alto_cita(texto, maximo=250):
+    """Alto del recuadro de la cita según lo largo del texto (unos 88 caracteres por renglón a 30 px)."""
+    return min(maximo, 50 + 40 * math.ceil(len(texto) / 88))
 
 
 def contenido(diapos, estilo):
@@ -35,7 +40,8 @@ def contenido(diapos, estilo):
             alto_p = 360 if d.get('cita') else 640
             els.append(P._t(1, 110, 210, 1380, alto_p, puntos, 40, efecto=efecto, dur=2.4))
             if d.get('cita'):
-                els.append(P._t(2, 110, 600, 1380, 250, f'«{d["cita"]}»  ({_ref(d)})'[:P.MAX_TEXTO], 30,
+                cita = f'«{d["cita"]}»  ({_ref(d)})'[:P.MAX_TEXTO]
+                els.append(P._t(2, 110, 600, 1380, _alto_cita(cita), cita, 30,
                                 cursiva=True, fondo='#eff6ff', color='#1e3a8a', efecto=efecto, dur=2.0))
             escenas.append(_escena(k, d['t'], els))
         else:
@@ -48,7 +54,8 @@ def contenido(diapos, estilo):
             escenas.append(_escena(len(diapos) + k, 'Respuesta', [
                 P._t(0, 90, 60, 1420, 120, f'Respuesta: {LETRAS[d["r"]]}', 80, fuente=ft, negrita=True, efecto=efecto),
                 P._t(1, 110, 220, 1380, 300, d.get('e', ''), 42, efecto=efecto, dur=2.2),
-            ] + ([P._t(2, 110, 560, 1380, 280, f'«{d["cita"]}»  ({_ref(d)})'[:P.MAX_TEXTO], 30, cursiva=True,
+            ] + ([P._t(2, 110, 560, 1380, _alto_cita(f'«{d["cita"]}»  ({_ref(d)})', 280),
+                       f'«{d["cita"]}»  ({_ref(d)})'[:P.MAX_TEXTO], 30, cursiva=True,
                        fondo='#eff6ff', color='#1e3a8a', efecto=efecto)] if d.get('cita') else [])))
     if estilo == 'pizarra':
         for k, esc in enumerate(escenas):

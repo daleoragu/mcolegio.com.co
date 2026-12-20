@@ -786,6 +786,28 @@ class CapacitacionesPorCargo(TestCase):
         self.assertContains(self.client.get('/concurso/documentos/?ruta=ingles&doc=999999'), 'open>', count=1)
         self.assertContains(self.client.get('/concurso/guias/?ruta=ingles'), 'id="sec-disc_ingles"')
 
+    def test_presentacion_orbita_de_normas_y_documentos_men(self):
+        # La misma presentación, vista como «Presentación Órbita» (estilo Prezi) con el reproductor de Mis presentaciones.
+        r = self.client.get('/concurso/normas/ley-1651-2013/presentacion/')
+        self.assertContains(r, 'href="/concurso/normas/ley-1651-2013/orbita/"')
+        r = self.client.get('/concurso/normas/ley-1651-2013/orbita/')
+        self.assertEqual(r.status_code, 200)
+        motor = r.context['motor']
+        self.assertEqual(motor['contenido']['estilo'], 'lienzo')
+        self.assertGreater(len(motor['contenido']['escenas']), 5)
+        self.assertContains(r, 'href="/concurso/normas/ley-1651-2013/presentacion/"')
+        self.assertNotContains(r, 'id="abrir-grabar"')                 # solo verla: sin grabar ni editar
+        r = self.client.get('/concurso/men/estandares-ingles/orbita/')
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(self.client.get('/concurso/men/estandares-ingles/presentacion/'), '/concurso/men/estandares-ingles/orbita/')
+        self.assertEqual(self.client.get('/concurso/normas/no-existe/orbita/').status_code, 404)
+        self.assertEqual(self.client.get('/concurso/men/no-existe/orbita/').status_code, 404)
+        self.assertContains(self.client.get('/concurso/normas/ley-1651-2013/presentacion/'), 'Presentación Órbita')
+        from materiales.models import Presentacion
+        self.assertEqual(dict(Presentacion.ESTILOS)['lienzo'], 'Presentación Órbita')
+        self.assertEqual(dict(Presentacion.ESTILOS)['pizarra'], 'TrazoVivo')
+        self.assertContains(self.client.get('/concurso/normas/ley-1651-2013/presentacion/'), 'TrazoVivo')
+
     def test_guias_y_documentos_comunes_llegan_a_las_areas_nuevas(self):
         r = self.client.get('/concurso/guias/?ruta=lenguaje')
         self.assertContains(r, 'Competencias básicas: lectura crítica')

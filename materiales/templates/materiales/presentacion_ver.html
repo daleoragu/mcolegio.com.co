@@ -51,7 +51,7 @@
 <div id="escena"><canvas id="lienzo" width="1600" height="900" aria-label="{{ p.titulo }}"></canvas></div>
 
 <div class="arriba">
-  {% if volver %}<a href="{{ volver }}" title="Volver al editor"><svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg><span class="ocultable">Editor</span></a>{% endif %}
+  {% if volver %}<a href="{{ volver }}" title="{{ volver_titulo|default:'Volver al editor' }}"><svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg><span class="ocultable">{{ volver_txt|default:'Editor' }}</span></a>{% endif %}
   <span class="titulo">{{ p.titulo }}</span>
   {% if es_docente %}<button type="button" id="abrir-grabar" title="Descargar como video"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg>Video</button>{% endif %}
 </div>

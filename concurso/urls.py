@@ -29,7 +29,9 @@ urlpatterns = [
     path('normas/', views.normas, name='normas'),
     path('normas/<slug:slug>/', views.norma, name='norma'),
     path('normas/<slug:slug>/presentacion/', views.norma_presentacion, name='norma_presentacion'),
+    path('normas/<slug:slug>/orbita/', views.norma_orbita, name='norma_orbita'),
     path('normas/<slug:slug>/copiar/', views.norma_copiar, name='norma_copiar'),
     path('men/<slug:slug>/presentacion/', views.referente_presentacion, name='referente_presentacion'),
+    path('men/<slug:slug>/orbita/', views.referente_orbita, name='referente_orbita'),
     path('men/<slug:slug>/copiar/', views.referente_copiar, name='referente_copiar'),
 ]
