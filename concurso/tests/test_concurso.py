@@ -419,3 +419,25 @@ class PaginaDeUnidad(TestCase):
         # La guía enlaza de vuelta a su unidad.
         r = self.client.get(f'/concurso/guias/{g.pk}/?ruta=matematicas')
         self.assertContains(r, '/concurso/unidad/matematicas/normativa/')
+
+
+class PlanDeCuestionarios(TestCase):
+    """Plan progresivo (sugerido: 10 diarias, 30 el día 6, ×1,5 cada dos semanas) o programado por cada docente."""
+
+    def test_limpiar_plan(self):
+        d = limpiar({'plan': {
+            'matematicas': {'ini': '2026-12-01', 'base': 999, 'f': 9, 'cada': 0, 'dl': 6, 'xl': 3, 'des': 7, 'sl': 120,
+                            'h': {'2026-12-01': [12, 10], 'malo': [1, 2], '2026-12-02': 'x'}},
+            'inventada': {'ini': '2026-12-01'},
+            'coordinador': {'ini': 'ayer'},
+        }})
+        pl = d['plan']['matematicas']
+        self.assertEqual(list(d['plan']), ['matematicas'])
+        self.assertEqual((pl['base'], pl['f'], pl['cada'], pl['dl'], pl['des'], pl['sl']), (100, 3.0, 2, 6, 7, 120))
+        self.assertEqual(pl['h'], {'2026-12-01': [10, 10]})
+        # Plan sin datos de programación: queda el sugerido.
+        pl = limpiar({'plan': {'rector': {'ini': '2026-12-01'}}})['plan']['rector']
+        self.assertEqual((pl['base'], pl['f'], pl['cada'], pl['dl'], pl['xl'], pl['des'], pl['tope']), (10, 1.5, 2, 6, 3, 7, 0))
+        # Sin cuestionario largo ni descanso.
+        pl = limpiar({'plan': {'rector': {'ini': '2026-12-01', 'dl': 0, 'des': 0}}})['plan']['rector']
+        self.assertEqual((pl['dl'], pl['des']), (0, 0))

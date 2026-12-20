@@ -86,6 +86,27 @@ def limpiar(d):
                     if isinstance(k, str) and len(k) < 80 and L.existe(k)}
     salida['u'] = {c: [_entero(x, 0, 100) for x in v[-6:] if isinstance(x, (int, float))]
                    for c, v in list((d.get('u') or {}).items())[:40] if c in COMPONENTES and isinstance(v, list)}
+    # Plan de cuestionarios progresivo por módulo: fecha de inicio, preguntas diarias de las dos primeras semanas,
+    # cuánto se multiplica cada dos semanas, tope opcional y el resultado de cada día ([correctas, preguntas]).
+    salida['plan'] = {}
+    for r, pl in list((d.get('plan') or {}).items())[:10]:
+        if r not in RUTAS or not isinstance(pl, dict) or not (isinstance(pl.get('ini'), str) and _FECHA.match(pl['ini'])):
+            continue
+        try:
+            factor = round(min(3.0, max(1.0, float(pl.get('f', 1.5)))), 2)
+        except (TypeError, ValueError):
+            factor = 1.5
+        h = {}
+        for fch, par in sorted((pl.get('h') or {}).items())[-400:]:
+            if isinstance(fch, str) and _FECHA.match(fch) and isinstance(par, list) and len(par) == 2:
+                n = _entero(par[1], 1, 500)
+                h[fch] = [min(n, _entero(par[0], 0, 500)), n]
+        # cada: semanas entre aumentos; dl: día del cuestionario largo (0 = ninguno); xl: cuántas veces más largo;
+        # des: día de descanso (0 = ninguno); sl: segundos por pregunta en el largo (0 = sin tiempo).
+        salida['plan'][r] = {'ini': pl['ini'], 'base': _entero(pl.get('base') or 10, 1, 100), 'f': factor,
+                             'tope': _entero(pl.get('tope'), 0, 500), 'cada': _entero(pl.get('cada') or 2, 1, 8),
+                             'dl': _entero(pl.get('dl', 6), 0, 7), 'xl': _entero(pl.get('xl') or 3, 2, 5),
+                             'des': _entero(pl.get('des', 7), 0, 7), 'sl': _entero(pl.get('sl', 120), 0, 600), 'h': h}
     return salida
 
 

@@ -279,3 +279,37 @@ a.cd-ruta{text-decoration:none;color:inherit}
 .cd-chip.bien{background:#dcfce7;color:#166534}.cd-chip.medio{background:#dbeafe;color:#1e40af}.cd-chip.bajo{background:#fee2e2;color:#991b1b}
 .cd-u-sigant{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:4px}
 @media (max-width:480px){.cd-pasos-l{grid-template-columns:1fr 1fr}.cd-paso-ic{width:26px;height:26px}}
+
+/* Plan de cuestionarios progresivo */
+.cd-plan{background:var(--bs-body-bg);border:1px solid var(--bs-border-color);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.cd-plan-cab{display:flex;gap:12px;align-items:flex-start}
+.cd-plan-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#ecfdf5;color:#059669;font-size:1.15rem}
+.cd-plan-datos{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:#475569;margin-top:2px}
+.cd-plan-datos i{color:#059669;margin-right:3px}
+.cd-plan-form{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;margin-top:10px}
+.cd-plan-form label{display:flex;flex-direction:column;font-size:.75rem;font-weight:600;color:#475569;gap:2px}
+.cd-plan-form input[type=number]{width:90px}
+.cd-plan-hoy{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;border:1px solid #c7d2fe;background:#eef2ff;border-radius:12px;padding:10px 12px;margin-top:10px}
+.cd-plan-hoy.largo{border-color:#a7f3d0;background:#ecfdf5}
+.cd-plan-hoy.hecho{border-color:#bbf7d0;background:#f0fdf4}
+.cd-plan-hoy.hecho b i{color:#16a34a}
+.cd-plan-hoy.descanso{border-color:#fde68a;background:#fffbeb}
+.cd-plan-semana{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.cd-plan-semana>div{border:1px solid #e2e8f0;border-radius:10px;padding:5px 2px;text-align:center;display:flex;flex-direction:column;line-height:1.15;background:#fff}
+.cd-plan-semana small{font-size:.66rem;color:#64748b}
+.cd-plan-semana b{font-size:1rem;margin:2px 0}
+.cd-plan-semana .largo{background:#f0fdf4}
+.cd-plan-semana .hecho{background:#16a34a;border-color:#16a34a}
+.cd-plan-semana .hecho small,.cd-plan-semana .hecho b{color:#fff}
+.cd-plan-semana .perdido b{color:#dc2626}
+.cd-plan-semana .descanso{background:#fffbeb;border-style:dashed}
+.cd-plan-semana .descanso b{color:#d97706}
+.cd-plan-semana .es-hoy{outline:2px solid #4f46e5;outline-offset:1px}
+.cd-plan-mas{margin-top:10px;font-size:.88rem}
+.cd-plan-mas summary{cursor:pointer;font-weight:600;color:#334155}
+.cd-plan-etapas{margin:8px 0 0;max-width:520px}
+.cd-plan-etapas tr.actual td{background:#eef2ff;font-weight:700}
+
+.cd-plan-form-acc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}
+.cd-plan-form{border-top:1px dashed #cbd5e1;padding-top:10px}
+.cd-plan-form select{min-width:120px}

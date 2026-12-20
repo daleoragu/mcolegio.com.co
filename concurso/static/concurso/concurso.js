@@ -122,6 +122,152 @@
               <button class="btn btn-link btn-sm p-0" data-accion="consejo" title="Otro consejo" aria-label="Otro consejo"><i class="fas fa-rotate"></i></button></div>`;
     }
 
+    // --- Plan de cuestionarios progresivo ------------------------------------------------------------------------------
+    // Plan sugerido: semanas 1 y 2, 10 preguntas diarias y 30 el día 6 (cuestionario largo con tiempo); el día 7 es de
+    // descanso. Cada dos semanas las cantidades se multiplican por 1,5. Cada persona puede programar el suyo.
+    prog.plan = prog.plan || {};
+    const SUGERIDO = {base: 10, f: 1.5, cada: 2, dl: 6, xl: 3, des: 7, sl: 120, tope: 0};
+    const conDef = pl => Object.assign({}, SUGERIDO, pl);
+    const difDias = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000);
+    const fechaCorta = f => f.split('-').reverse().slice(0, 2).join('/');
+    const coma = v => String(v).replace('.', ',');
+    function planDia(pl, fecha, max) {
+        pl = conDef(pl);
+        const d = difDias(pl.ini, fecha);
+        if (d < 0) return null;
+        const sem = Math.floor(d / 7), dia = d % 7 + 1, etapa = Math.floor(sem / pl.cada), m = Math.pow(pl.f, etapa);
+        const descanso = dia === pl.des, largo = !descanso && dia === pl.dl;
+        let n = descanso ? 0 : Math.round(pl.base * (largo ? pl.xl : 1) * m);
+        if (pl.tope) n = Math.min(n, pl.tope);
+        if (max) n = Math.min(n, max);
+        return {d, sem: sem + 1, dia, etapa, n, largo, descanso};
+    }
+    function etapasPlan(pl, max) {
+        pl = conDef(pl);
+        const l = [], tope = x => Math.min(pl.tope || Infinity, max || Infinity, x);
+        for (let e = 0; e < 6; e++) {
+            const m = Math.pow(pl.f, e);
+            l.push({e, desde: e * pl.cada + 1, hasta: (e + 1) * pl.cada, a: tope(Math.round(pl.base * m)), b: tope(Math.round(pl.base * pl.xl * m))});
+            if (pl.f === 1) break;
+        }
+        return l;
+    }
+    const semanasTxt = e => e.desde === e.hasta ? `Semana ${e.desde}` : `Semanas ${e.desde} ${e.hasta - e.desde === 1 ? 'y' : 'a'} ${e.hasta}`;
+    function resumenPlan(pl) {
+        pl = conDef(pl);
+        const et = etapasPlan(pl), e0 = et[0];
+        return `${semanasTxt(e0)}: <b>${e0.a} preguntas</b> cada día${pl.dl ? ` y <b>${e0.b}</b> el día ${pl.dl}${pl.sl ? ' (con tiempo, como la prueba)' : ''}` : ''}.`
+            + (pl.f > 1 ? ` Cada ${pl.cada === 1 ? 'semana' : pl.cada + ' semanas'} la cantidad se multiplica por <b>${coma(pl.f)}</b>${et[1] ? `: ${et[1].a}${pl.dl ? ' y ' + et[1].b : ''}` : ''}${et[2] ? `, luego ${et[2].a}${pl.dl ? ' y ' + et[2].b : ''}…` : '.'}` : ' La cantidad no cambia.')
+            + (pl.des ? ` El día ${pl.des} es de descanso.` : '');
+    }
+    function rachaPlan(pl) {   // días de cuestionario cumplidos seguidos (el descanso no corta la racha)
+        let n = 0, f = pl.h[HOY] ? HOY : sumarDias(HOY, -1);
+        while (difDias(pl.ini, f) >= 0) {
+            if (planDia(pl, f).descanso) { f = sumarDias(f, -1); continue; }
+            if (!pl.h[f]) break;
+            n++; f = sumarDias(f, -1);
+        }
+        return n;
+    }
+    const priorizarQs = l => mezclar(l).sort((x, y) => { const sx = prog.p[x.id], sy = prog.p[y.id]; return (sx ? sx.a / sx.i + 1 : 0) - (sy ? sy.a / sy.i + 1 : 0); });
+    function seleccionPlan(qs, n) {
+        // Hasta un 30 % son repasos que tocan hoy; el resto, equilibrado entre componentes y primero lo no visto o fallado.
+        n = Math.min(n, qs.length);
+        const toca = mezclar(qs.filter(q => { const s = prog.p[q.id]; return s && s.c < 5 && s.n && s.n <= HOY && s.a < s.i; })).slice(0, Math.round(n * 0.3));
+        const usadas = new Set(toca.map(q => q.id)), porC = {};
+        priorizarQs(qs.filter(q => !usadas.has(q.id))).forEach(q => (porC[q.c] = porC[q.c] || []).push(q));
+        const sel = toca.slice(), cs = Object.keys(porC);
+        while (sel.length < n && cs.some(c => porC[c].length)) for (const c of cs) { if (porC[c].length && sel.length < n) sel.push(porC[c].shift()); }
+        return mezclar(sel);
+    }
+    const opciones = (lista, actual, txt) => lista.map(v => `<option value="${v}" ${v === actual ? 'selected' : ''}>${txt(v)}</option>`).join('');
+    function formPlan(pl, nuevo) {
+        pl = conDef(pl);
+        const dias = [1, 2, 3, 4, 5, 6, 7];
+        return `<div class="cd-plan-form" id="cd-plan-form">
+              <label>${nuevo ? 'Empieza' : 'Empezó'} <input type="date" class="form-control form-control-sm" id="cd-plan-ini" value="${pl.ini || HOY}"></label>
+              <label>Preguntas diarias <input type="number" class="form-control form-control-sm" id="cd-plan-base" min="1" max="100" value="${pl.base}"></label>
+              <label>Cuestionario largo <select class="form-select form-select-sm" id="cd-plan-dl">${opciones([0, ...dias], pl.dl, v => v ? 'El día ' + v : 'Ninguno')}</select></label>
+              <label>Largo = diarias × <select class="form-select form-select-sm" id="cd-plan-xl">${opciones([2, 3, 4, 5], pl.xl, v => v)}</select></label>
+              <label>Tiempo en el largo <select class="form-select form-select-sm" id="cd-plan-sl">${opciones([0, 90, 120, 180], pl.sl, v => v ? coma(v / 60) + ' min por pregunta' : 'Sin tiempo')}</select></label>
+              <label>Descanso <select class="form-select form-select-sm" id="cd-plan-des">${opciones([0, ...dias], pl.des, v => v ? 'El día ' + v : 'Sin descanso')}</select></label>
+              <label>Aumenta cada <select class="form-select form-select-sm" id="cd-plan-cada">${opciones([1, 2, 3, 4], pl.cada, v => v === 1 ? '1 semana' : v + ' semanas')}</select></label>
+              <label>Multiplicar por <select class="form-select form-select-sm" id="cd-plan-f">${opciones([1, 1.25, 1.5, 2], pl.f, v => v === 1 ? '1 (no aumenta)' : coma(v))}</select></label>
+              <label>Máximo por día <select class="form-select form-select-sm" id="cd-plan-tope">${opciones([0, 30, 50, 80, 100, 150], pl.tope, v => v ? v + ' preguntas' : 'Sin máximo')}</select></label>
+              <div class="cd-plan-form-acc">
+                <button class="btn btn-success btn-sm" data-accion="plan-guardar"><i class="fas fa-floppy-disk me-1"></i>${nuevo ? 'Empezar con mi programación' : 'Guardar mi programación'}</button>
+                <button class="btn btn-outline-secondary btn-sm" data-accion="plan-sugerido"><i class="fas fa-wand-magic-sparkles me-1"></i>${nuevo ? 'Ver el sugerido' : 'Volver al plan sugerido'}</button>
+                ${nuevo ? '' : '<button class="btn btn-link btn-sm text-danger" data-accion="plan-quitar">Quitar el plan</button>'}
+              </div>
+            </div>`;
+    }
+    let planProgramando = false;
+    function pintarPlan(qs) {
+        const caja = $('#cd-plan'); if (!caja) return;
+        const pl0 = prog.plan[ruta], r = rutaAct(), max = qs.length;
+        if (!pl0) {
+            caja.innerHTML = `<div class="cd-plan-cab"><span class="cd-plan-ic"><i class="fas fa-calendar-check"></i></span><div class="flex-grow-1">
+                  <b>Plan de cuestionarios</b> <span class="badge text-bg-success">Sugerido</span>
+                  <div class="small text-muted">${resumenPlan(SUGERIDO)}</div></div></div>
+                <div class="cd-plan-form-acc mt-2">
+                  <button class="btn btn-success btn-sm" data-accion="plan-usar-sugerido"><i class="fas fa-play me-1"></i>Usar el plan sugerido desde hoy</button>
+                  <button class="btn btn-outline-primary btn-sm" data-accion="plan-programar"><i class="fas fa-sliders me-1"></i>Programar mi plan</button>
+                </div>
+                ${planProgramando ? formPlan(SUGERIDO, true) : ''}`;
+            return;
+        }
+        const pl = conDef(pl0), x = planDia(pl, HOY, max), et = etapasPlan(pl, max);
+        const esSugerido = Object.keys(SUGERIDO).every(k => pl[k] === SUGERIDO[k]);
+        let hoy;
+        if (!x) hoy = `<div class="cd-plan-hoy"><div><b>Su plan empieza el ${fechaCorta(pl.ini)}.</b><div class="small text-muted">Ese día: ${planDia(pl, pl.ini, max).n} preguntas.</div></div></div>`;
+        else if (x.descanso) hoy = `<div class="cd-plan-hoy descanso"><div><b><i class="fas fa-mug-hot me-1"></i>Semana ${x.sem} · Día ${x.dia}: descanso</b><div class="small text-muted">Si quiere, repase las preguntas falladas.</div></div>
+                <button class="btn btn-outline-warning btn-sm" data-accion="repaso"><i class="fas fa-rotate me-1"></i>Repasar falladas</button></div>`;
+        else {
+            const h = pl.h[HOY];
+            hoy = `<div class="cd-plan-hoy ${h ? 'hecho' : ''} ${x.largo ? 'largo' : ''}"><div>
+                  <b>${h ? '<i class="fas fa-circle-check me-1"></i>' : ''}Semana ${x.sem} · Día ${x.dia}: ${x.largo ? 'cuestionario largo de' : 'cuestionario de'} ${x.n} preguntas</b>
+                  <div class="small text-muted">${h ? `Hecho: ${h[0]} de ${h[1]} correctas (${Math.round(h[0] / h[1] * 100)}%). Puede repetirlo para mejorar.`
+                    : x.largo && pl.sl ? `Con tiempo: ${coma(pl.sl / 60)} min por pregunta (${Math.round(x.n * pl.sl / 60)} min). Las respuestas se ven al final, como en la prueba.`
+                    : x.largo ? 'Las respuestas se ven al final, como en la prueba.' : 'Con la respuesta y la explicación después de cada pregunta.'}</div></div>
+                <button class="btn ${h ? 'btn-outline-primary' : x.largo ? 'btn-success' : 'btn-primary'} btn-sm" data-accion="plan-hoy" ${x.n ? '' : 'disabled'}><i class="fas ${x.largo ? 'fa-stopwatch' : 'fa-list-check'} me-1"></i>${h ? 'Repetir' : 'Hacer el cuestionario de hoy'}</button></div>`;
+        }
+        // La semana del plan: siete casillas con lo que toca cada día y si se hizo.
+        let semana = '';
+        if (x) {
+            const ini = sumarDias(HOY, -(x.dia - 1));
+            semana = `<div class="cd-plan-semana">${[0, 1, 2, 3, 4, 5, 6].map(i => {
+                const f = sumarDias(ini, i), px = planDia(pl, f, max), h = pl.h[f];
+                const est = px.descanso ? 'descanso' : h ? 'hecho' : f < HOY ? 'perdido' : f === HOY ? 'hoy' : '';
+                return `<div class="${est} ${f === HOY ? 'es-hoy' : ''} ${px.largo ? 'largo' : ''}" title="${fechaCorta(f)}${px.descanso ? ' · descanso' : ` · ${px.n} preguntas${h ? ` · ${h[0]}/${h[1]}` : ''}`}">
+                    <small>Día ${px.dia}</small><b>${px.descanso ? '<i class="fas fa-mug-hot"></i>' : h ? '<i class="fas fa-check"></i>' : est === 'perdido' ? '<i class="fas fa-xmark"></i>' : px.n}</b><small>${fechaCorta(f)}</small></div>`;
+            }).join('')}</div>`;
+        }
+        const pasados = [];
+        for (let f = pl.ini; f <= HOY && pasados.length < 400; f = sumarDias(f, 1)) { const px = planDia(pl, f); if (!px.descanso && (f < HOY || pl.h[f])) pasados.push(f); }
+        const cumplidos = pasados.filter(f => pl.h[f]).length;
+        const resp = Object.values(pl.h).reduce((s, v) => s + v[1], 0);
+        caja.innerHTML = `<div class="cd-plan-cab"><span class="cd-plan-ic"><i class="fas fa-calendar-check"></i></span>
+              <div class="flex-grow-1"><b>Mi plan de cuestionarios · ${esc(r.nombre)}</b> <span class="badge ${esSugerido ? 'text-bg-success' : 'text-bg-primary'}">${esSugerido ? 'Sugerido' : 'Programado por mí'}</span>
+                <div class="cd-plan-datos"><span><i class="fas fa-fire"></i><b>${rachaPlan(pl)}</b> ${rachaPlan(pl) === 1 ? 'día seguido' : 'días seguidos'}</span><span><i class="fas fa-calendar-day"></i><b>${cumplidos}</b> de ${pasados.length} días cumplidos</span><span><i class="fas fa-circle-question"></i><b>${resp}</b> preguntas respondidas</span></div></div>
+              <button class="btn btn-sm btn-outline-primary" data-accion="plan-programar" title="Programar mi plan"><i class="fas fa-sliders"></i><span class="d-none d-sm-inline ms-1">Programar</span></button></div>
+            ${hoy}${semana}
+            <details class="cd-plan-mas"><summary><i class="fas fa-chart-line me-1"></i>Cómo crece mi plan</summary>
+              <table class="table table-sm cd-plan-etapas"><thead><tr><th>Semanas</th><th>Cada día</th>${pl.dl ? `<th>Día ${pl.dl} (largo)</th>` : ''}</tr></thead><tbody>
+                ${et.map(e => `<tr class="${x && x.etapa === e.e ? 'actual' : ''}"><td>${semanasTxt(e).replace(/^Semanas? /, '')}</td><td>${e.a} preguntas</td>${pl.dl ? `<td>${e.b} preguntas</td>` : ''}</tr>`).join('')}
+                <tr><td colspan="3" class="small text-muted">${pl.f > 1 ? `Y así sucesivamente: cada ${pl.cada === 1 ? 'semana' : pl.cada + ' semanas'} × ${coma(pl.f)}${pl.tope ? `, hasta ${pl.tope} por día` : ''}. ` : ''}Nunca más de las ${max} preguntas del banco de este módulo.</td></tr></tbody></table>
+            </details>
+            ${planProgramando ? formPlan(pl, false) : ''}`;
+    }
+    function leerPlanForm(pl) {
+        const v = id => (raiz.querySelector('#' + id) || {}).value, num = (id, lista, def) => lista.includes(+v(id)) ? +v(id) : def;
+        const ini = /^\d{4}-\d{2}-\d{2}$/.test(v('cd-plan-ini') || '') ? v('cd-plan-ini') : HOY;
+        const dias = [0, 1, 2, 3, 4, 5, 6, 7];
+        return Object.assign(pl, {ini, base: Math.max(1, Math.min(100, Math.round(+v('cd-plan-base') || 10))),
+            f: num('cd-plan-f', [1, 1.25, 1.5, 2], 1.5), cada: num('cd-plan-cada', [1, 2, 3, 4], 2), dl: num('cd-plan-dl', dias, 6),
+            xl: num('cd-plan-xl', [2, 3, 4, 5], 3), des: num('cd-plan-des', dias, 7), sl: num('cd-plan-sl', [0, 90, 120, 180], 120),
+            tope: num('cd-plan-tope', [0, 30, 50, 80, 100, 150], 0)});
+    }
+
     // --- Panel de inicio ---------------------------------------------------------------------------------------------
     function estad(qs) {
         const porComp = {};
@@ -178,6 +324,7 @@
         pintarHoy();
         $('#cd-comps').innerHTML = '<div class="text-muted small"><i class="fas fa-spinner fa-spin me-1"></i>Cargando preguntas…</div>';
         const qs = await cargar(ruta), e = estad(qs), r = rutaAct(), D = dominio(r);
+        pintarPlan(qs);
         const sims = prog.sim.filter(s => s.r === ruta), ult = sims[sims.length - 1];
         // Barra de dominio: un segmento por tema, del color de su nivel.
         $('#cd-dom-titulo').textContent = 'Dominio del módulo: ' + r.nombre;
@@ -343,7 +490,7 @@
     function empezar(modo, qs, opc = {}) {
         if (!qs.length) return;
         prueba = {modo, idx: 0, inicio: Date.now(), hasta: opc.seg ? Date.now() + opc.seg * 1000 * qs.length : 0, titulo: opc.titulo || '',
-            reto: opc.reto || '', comp: opc.comp || '', dominio: opc.dominio || (opc.reto ? 'reto' : modo === 'simulacro' ? 'sim' : ''),
+            reto: opc.reto || '', comp: opc.comp || '', plan: !!opc.plan, dominio: opc.dominio || (opc.reto ? 'reto' : modo === 'simulacro' ? 'sim' : ''),
             items: qs.map(q => ({q, orden: mezclar([0, 1, 2, 3]), resp: null}))};
         $('#cd-panel').classList.add('d-none'); $('#cd-unidad').classList.add('d-none'); $('#cd-prueba').classList.remove('d-none');
         if (prueba.hasta) prueba.reloj = setInterval(() => { if (Date.now() >= prueba.hasta) terminar(); else pintarReloj(); }, 1000);
@@ -425,6 +572,11 @@
         }
         const pct = Math.round(bien / P.items.length * 100);
         if (P.dominio === 'unidad' && P.comp) prog.u[P.comp] = (prog.u[P.comp] || []).concat([pct]).slice(-6);
+        // Plan de cuestionarios: queda el mejor resultado del día.
+        if (P.plan && prog.plan[ruta]) {
+            const h = prog.plan[ruta].h = prog.plan[ruta].h || {}, antes = h[HOY];
+            if (!antes || bien / P.items.length >= antes[0] / antes[1]) h[HOY] = [bien, P.items.length];
+        }
         guardar();
         const malas = P.items.filter(x => x.resp !== x.q.k);
         const letras = 'ABCD';
@@ -480,7 +632,26 @@
         }
         const a = b.dataset.accion, qs = banco[ruta] || await cargar(ruta);
         // Se prefieren las que aún no ha visto o que falló; luego las demás.
-        const priorizar = l => mezclar(l).sort((x, y) => { const sx = prog.p[x.id], sy = prog.p[y.id]; return (sx ? sx.a / sx.i + 1 : 0) - (sy ? sy.a / sy.i + 1 : 0); });
+        const priorizar = priorizarQs;
+        if (a === 'plan-programar') { planProgramando = !planProgramando; pintarPlan(qs); const fm = $('#cd-plan-form'); if (fm) fm.scrollIntoView({behavior: 'smooth', block: 'nearest'}); return; }
+        if (a === 'plan-usar-sugerido') { prog.plan[ruta] = Object.assign({}, SUGERIDO, {ini: HOY, h: {}}); planProgramando = false; guardar(); return pintarPanel(); }
+        if (a === 'plan-guardar') { prog.plan[ruta] = leerPlanForm(prog.plan[ruta] || {h: {}}); planProgramando = false; guardar(); return pintarPanel(); }
+        if (a === 'plan-sugerido') {
+            if (!prog.plan[ruta]) { planProgramando = false; return pintarPlan(qs); }
+            prog.plan[ruta] = Object.assign(prog.plan[ruta], SUGERIDO); planProgramando = false; guardar(); return pintarPanel();
+        }
+        if (a === 'plan-quitar') {
+            if (!confirm('¿Quitar el plan de cuestionarios de este módulo? Se borra el registro de días cumplidos.')) return;
+            delete prog.plan[ruta]; guardar(); return pintarPanel();
+        }
+        if (a === 'plan-hoy') {
+            const pl = prog.plan[ruta], x = pl && planDia(pl, HOY, qs.length);
+            if (!x || !x.n) return;
+            const sel = seleccionPlan(qs, x.n), tit = `Plan · Semana ${x.sem} · Día ${x.dia}`;
+            if (x.largo) empezar('simulacro', sel, {seg: conDef(pl).sl, titulo: tit + ' (largo)', plan: true});
+            else empezar('practica', sel, {titulo: tit, plan: true, dominio: 'plan'});
+            return;
+        }
         if (a === 'mixta') empezar('practica', priorizar(qs).slice(0, 10), {titulo: 'Práctica rápida'});
         else if (a === 'reto') {
             const comp = b.dataset.comp, tema = b.dataset.tema;
