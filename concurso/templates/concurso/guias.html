@@ -8,7 +8,7 @@
   {% include 'concurso/includes/_rutas_enlaces.html' %}
   {% if es_admin %}<div class="text-end mb-2"><a class="btn btn-sm btn-outline-primary" href="{% url 'concurso:guia_nueva' %}"><i class="fas fa-plus me-1"></i>Nueva guía</a></div>{% endif %}
   {% for gr in grupos %}
-  <section class="cd-seccion">
+  <section class="cd-seccion" id="sec-{{ gr.id }}">
     <h2 class="h6 fw-bold mb-2">{% if gr.id == 'general' %}<i class="fas fa-compass me-1 text-primary"></i>{% endif %}{{ gr.nombre }}</h2>
     <div class="cd-guias">
       {% for g in gr.guias %}<a class="cd-guia-tarjeta" href="{% url 'concurso:guia' g.pk %}?ruta={{ ruta }}">

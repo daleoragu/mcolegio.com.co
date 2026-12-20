@@ -3,7 +3,7 @@
 {% block page_title %}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'concurso/concurso.css' %}">
-<div class="cd{% if not ruta_elegida %} sin-elegir{% endif %}" id="cd" data-preguntas="{% url 'concurso:preguntas' 'RUTA' %}" data-guardar="{% url 'concurso:guardar' %}" data-hoy="{{ hoy }}" data-url-inicio="{% url 'concurso:inicio' %}" data-url-unidad="{% url 'concurso:unidad' 'RUTA' 'COMP' %}" data-url-curso="{% url 'concurso:curso' 'RUTA' %}" data-ruta-ini="{{ ruta_ini }}" data-unidad-ini="{{ unidad_ini }}" data-personajes="{% static 'materiales/presentaciones/personajes/' %}">
+<div class="cd{% if not ruta_elegida %} sin-elegir{% endif %}" id="cd" data-preguntas="{% url 'concurso:preguntas' 'RUTA' %}" data-guardar="{% url 'concurso:guardar' %}" data-hoy="{{ hoy }}" data-url-inicio="{% url 'concurso:inicio' %}" data-url-unidad="{% url 'concurso:unidad' 'RUTA' 'COMP' %}" data-url-curso="{% url 'concurso:curso' 'RUTA' %}" data-url-guias="{% url 'concurso:guias' %}" data-url-documentos="{% url 'concurso:documentos' %}" data-url-normas="{% url 'concurso:normas' %}" data-ruta-ini="{{ ruta_ini }}" data-unidad-ini="{{ unidad_ini }}" data-personajes="{% static 'materiales/presentaciones/personajes/' %}">
   {% csrf_token %}
   {% include 'concurso/includes/_cabeza.html' %}
 
@@ -44,6 +44,7 @@
           <h2 class="cd-k-h" id="cd-curso-tit"></h2>
           <div class="cd-k-dom" id="cd-dom-pct"></div>
         </header>
+        <div id="cd-material"></div>
         <div id="cd-leyenda"></div>
         <div class="cd-uk-grid" id="cd-comps"></div>
 
@@ -89,6 +90,7 @@
 {{ normas_unidad|json_script:"cd-normas-unidad" }}
 {{ men_unidad|json_script:"cd-men-unidad" }}
 {{ lecciones|json_script:"cd-lecciones" }}
+{{ material|json_script:"cd-material-datos" }}
 <script src="{% static 'concurso/tiempo.js' %}" data-url="{% url 'concurso:tiempo' %}" data-csrf="{{ csrf_token }}"></script>
 <script src="{% static 'concurso/copiar.js' %}"></script>
 <script src="{% static 'concurso/escoger.js' %}"></script>

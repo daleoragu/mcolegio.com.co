@@ -194,6 +194,23 @@ def _enlaces(request, lista):
     return lista
 
 
+def _material():
+    """El material que va al inicio del curso y de cada unidad: las guías de estudio de cada sección y los documentos
+    de la convocatoria, cada uno con las capacitaciones a las que sirve (la página filtra por el curso abierto)."""
+    guias = {}
+    for g in Guia.objects.filter(activa=True).only('id', 'titulo', 'resumen', 'tema', 'seccion', 'rutas', 'orden').order_by('orden', 'pk'):
+        rs = [k for k, v in RUTAS.items() if (g.seccion == 'general' or g.seccion in v['componentes']) and _sirve(g, k, g.seccion)]
+        if rs:
+            guias.setdefault(g.seccion, []).append({'id': g.pk, 'u': reverse('concurso:guia', args=[g.pk]), 't': g.titulo,
+                                                    'r': g.resumen, 'tema': g.tema, 'rutas': rs})
+    orden_cat = list(CATEGORIAS_DOC)
+    docs = sorted(Documento.objects.filter(activo=True),
+                  key=lambda d: (orden_cat.index(d.categoria) if d.categoria in orden_cat else 99, d.orden, d.titulo))
+    url_docs = reverse('concurso:documentos')
+    return {'guias': guias, 'docs': [{'id': d.pk, 't': d.titulo, 'cat': CATEGORIAS_DOC.get(d.categoria, ''),
+                                      'u': f'{url_docs}?doc={d.pk}#doc-{d.pk}', 'rutas': d.lista_rutas()} for d in docs]}
+
+
 def _inicio(request, ruta_ini='', unidad_ini=''):
     if not puede_entrar(request.user):
         raise Http404
@@ -231,7 +248,7 @@ def _inicio(request, ruta_ini='', unidad_ini=''):
         'base': _base(request), 'rutas': rutas, 'normas_unidad': normas_unidad, 'men_unidad': men_unidad, 'progreso': prog,
         'lecciones': L.para_inicio(), 'ruta_ini': ruta_ini, 'unidad_ini': unidad_ini,
         'hoy': datetime.date.today().isoformat(), 'es_admin': request.user.is_superuser, 'guias': guias,
-        'catalogo': catalogo, 'pestana': 'practicar', 'ruta_elegida': elegida, 'actual': prog['ruta'],
+        'catalogo': catalogo, 'pestana': 'practicar', 'ruta_elegida': elegida, 'actual': prog['ruta'], 'material': _material(),
         'ruta_nombre': RUTAS[ruta_ini or prog['ruta'] or RUTA_INICIAL]['nombre'],
     })
 
@@ -525,8 +542,10 @@ def documentos(request):
     for d in docs:
         d.html = a_html(d.explicacion)
     grupos = [{'id': k, 'nombre': v, 'docs': [d for d in docs if d.categoria == k]} for k, v in CATEGORIAS_DOC.items()]
+    abierto = _entero(request.GET.get('doc'), 0, 10 ** 9)   # el que se pidió desde una unidad llega abierto
     return render(request, 'concurso/documentos.html', {
         'base': _base(request), 'ruta': ruta, 'rutas': RUTAS, 'menu_rutas': MENU_RUTAS, 'grupos': [g for g in grupos if g['docs']],
+        'abierto': abierto if any(d.pk == abierto for d in docs) else 0,
         'es_admin': request.user.is_superuser, 'pestana': 'documentos',
     })
 

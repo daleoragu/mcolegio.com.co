@@ -11,7 +11,7 @@
   <section class="cd-seccion">
     <h2 class="h6 fw-bold mb-2">{{ gr.nombre }}</h2>
     {% for d in gr.docs %}
-    <details class="cd-doc" {% if forloop.parentloop.first and forloop.first %}open{% endif %}>
+    <details class="cd-doc" id="doc-{{ d.pk }}" {% if abierto %}{% if d.pk == abierto %}open{% endif %}{% elif forloop.parentloop.first and forloop.first %}open{% endif %}>
       <summary>
         <i class="fas {% if d.nombre_archivo|lower|slice:'-4:' == '.pdf' %}fa-file-pdf{% elif d.archivo %}fa-file-lines{% else %}fa-link{% endif %} cd-doc-icono"></i>
         <span class="flex-grow-1"><b>{{ d.titulo }}</b>{% if d.fecha %}<small>{{ d.fecha|date:"j \d\e F \d\e Y" }}</small>{% endif %}</span>

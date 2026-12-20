@@ -616,3 +616,35 @@ span.cd-estrella{cursor:default}
 @media (max-width:767px){.cd-esc-cargos{grid-template-columns:1fr;gap:8px}.cd-esc-cargo{flex-direction:row;align-items:center;flex-wrap:wrap;padding:10px 12px;gap:6px 10px}.cd-esc-cargo-ic{width:40px;height:40px;font-size:1.05rem}.cd-esc-cargo-txt{flex:1 1 150px}.cd-esc-cargo-txt small{display:none}.cd-esc-cargo.activa .cd-esc-cargo-txt small{display:block}.cd-esc-cuenta{margin-top:0}.cd-esc-panel{padding:10px}}
 @media (max-width:600px){.cd-exp-grupos{overflow-x:auto}.cd-exp-grupos .cd-grupo{width:auto;white-space:nowrap;flex:none}}
 @media (max-width:600px){.cd-elegir{padding:12px}.cd-explorar{flex:1 1 100%;min-width:0}.cd-explorar-btn{width:100%}.cd-exp-txt{flex:1}}
+/* Material al inicio del curso y de cada unidad: guías de estudio, normas y documentos (pestañas). */
+.cd-mat{border:1px solid #c7d2fe;border-radius:16px;background:#fff;margin:12px 0 16px;overflow:hidden}
+.cd-mat-cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 16px;background:#eef2ff;border-bottom:1px solid #c7d2fe}
+.cd-mat-cab>div{flex:1 1 240px}
+.cd-mat-cab h3{font-size:1rem;font-weight:800;margin:0;color:#1e3a8a;display:flex;align-items:center;gap:8px}
+.cd-mat-cab small{display:block;color:#475569;font-size:.78rem;margin-top:2px}
+.cd-mat-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.cd-mat-tabs button{display:inline-flex;align-items:center;gap:6px;border:1px solid #c7d2fe;background:#fff;color:#3730a3;border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:700;cursor:pointer}
+.cd-mat-tabs button b{background:#e0e7ff;color:#3730a3;border-radius:999px;padding:0 7px;font-size:.72rem}
+.cd-mat-tabs button[aria-selected=true]{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.cd-mat-tabs button[aria-selected=true] b{background:#fff;color:#4f46e5}
+.cd-mat-tabs button:focus-visible{outline:2px solid #4f46e5;outline-offset:2px}
+.cd-mat-panel{padding:12px 16px}
+.cd-mat-panel h4{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#64748b;margin:4px 0 8px}
+.cd-mat-lista{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.cd-mat-lista li{display:flex;align-items:stretch;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;min-width:0}
+.cd-mat-lista li:hover{border-color:#a5b4fc;background:#fff}
+.cd-mat-a{flex:1;display:flex;gap:10px;align-items:flex-start;padding:9px 10px;color:inherit;text-decoration:none;min-width:0}
+.cd-mat-ic{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#e0e7ff;color:#4f46e5;font-size:.9rem}
+.cd-mat-ic.hecho{background:#dcfce7;color:#15803d}
+.cd-mat-txt{min-width:0}
+.cd-mat-txt b{display:block;font-size:.88rem;line-height:1.25;color:#0f172a;overflow-wrap:anywhere}
+.cd-mat-txt small{display:block;font-size:.74rem;color:#4f46e5;font-weight:600;margin-top:2px}
+.cd-mat-txt small.r{color:#64748b;font-weight:400;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cd-mat-2{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:64px;border-left:1px solid #e2e8f0;color:#475569;font-size:.68rem;font-weight:700;text-align:center;text-decoration:none;padding:6px 4px}
+.cd-mat-2 i{font-size:.95rem;color:#4f46e5}
+.cd-mat-2:hover{background:#eef2ff;color:#3730a3}
+.cd-mat-corto li.extra{display:none}
+.cd-mat-pie{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.cd-mat-mas{display:inline-block;font-size:.82rem;font-weight:700;color:#4f46e5;text-decoration:none}
+.cd-mat-mas:hover{text-decoration:underline}
+@media (max-width:600px){.cd-mat-cab,.cd-mat-panel{padding:10px 12px}.cd-mat-tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}.cd-mat-tabs button{flex:none}.cd-mat-lista{grid-template-columns:1fr}.cd-mat-txt small.r{display:none}}

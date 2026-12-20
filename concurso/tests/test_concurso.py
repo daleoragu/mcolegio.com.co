@@ -766,6 +766,26 @@ class CapacitacionesPorCargo(TestCase):
             self.assertEqual(self.client.get(f'/concurso/men/{slug}/presentacion/').status_code, 200, slug)
         self.assertNotContains(self.client.get('/concurso/guias/?ruta=matematicas'), 'bilingüismo')
 
+    def test_material_al_inicio_del_curso_y_de_cada_unidad(self):
+        # Guías de estudio, normas y documentos a la mano al abrir la unidad (no solo en las pestañas de arriba).
+        from concurso.models import Documento
+        r = self.client.get('/concurso/unidad/ingles/disc_ingles/')
+        self.assertContains(r, 'id="cd-material-datos"')
+        self.assertContains(r, 'data-url-documentos="/concurso/documentos/"')
+        m = r.context['material']
+        guias_ing = [g for g in m['guias']['disc_ingles'] if 'ingles' in g['rutas']]
+        self.assertEqual(len(guias_ing), 8)
+        self.assertTrue(all(g['u'].startswith('/concurso/guias/') and g['t'] for g in guias_ing))
+        self.assertFalse(any('matematicas' in g['rutas'] for g in m['guias']['disc_ingles']))   # no se cruzan
+        self.assertTrue(any('ingles' in g['rutas'] for g in m['guias']['general']))            # «Cómo es el concurso»
+        self.assertTrue(m['docs'] and all('ingles' in d['rutas'] for d in m['docs']))          # documentos para todas
+        # el documento pedido desde la unidad llega abierto en la página de documentos
+        d = Documento.objects.filter(activo=True).order_by('-pk').first()
+        r = self.client.get(f'/concurso/documentos/?ruta=ingles&doc={d.pk}')
+        self.assertContains(r, f'id="doc-{d.pk}" open')
+        self.assertContains(self.client.get('/concurso/documentos/?ruta=ingles&doc=999999'), 'open>', count=1)
+        self.assertContains(self.client.get('/concurso/guias/?ruta=ingles'), 'id="sec-disc_ingles"')
+
     def test_guias_y_documentos_comunes_llegan_a_las_areas_nuevas(self):
         r = self.client.get('/concurso/guias/?ruta=lenguaje')
         self.assertContains(r, 'Competencias básicas: lectura crítica')
