@@ -98,6 +98,15 @@ TEMA_LECCIONES = {
     'Proyectos pedagógicos e integración curricular': ['n:decreto-1860-1994'],
     'Evaluación formativa y promoción en primaria': ['n:decreto-1290-2009'],
     'Inclusión, convivencia y ciudadanía en primaria': ['n:decreto-1421-2017', 'm:competencias-ciudadanas'],
+    # Saberes de inglés (docente de inglés)
+    'Referentes y política de bilingüismo': ['n:ley-1651-2013', 'n:ley-115-1994'],
+    'Bilingüismo, lengua extranjera y niveles del MCER': ['m:estandares-ingles'],
+    'Competencia comunicativa en inglés': ['m:estandares-ingles'],
+    'Habilidades de comprensión: escucha y lectura': ['m:estandares-ingles', 'm:dba-ingles-primaria'],
+    'Habilidades de producción: escritura, monólogo y conversación': ['m:dba-ingles-primaria', 'm:curriculo-ingles'],
+    'Estándares y DBA de inglés para planear': ['m:dba-ingles-primaria', 'm:estandares-ingles'],
+    'Currículo sugerido: ejes, tareas, proyectos y problemas': ['m:curriculo-ingles'],
+    'Evaluación y uso del inglés en el aula': ['n:decreto-1290-2009', 'm:curriculo-ingles'],
 }
 
 
@@ -121,6 +130,11 @@ ORDEN_TEMAS = {
                       'Alfabetización inicial y lectura en primaria', 'Pensamiento matemático en primaria',
                       'Ciencias naturales y sociales en primaria', 'Proyectos pedagógicos e integración curricular',
                       'Evaluación formativa y promoción en primaria', 'Inclusión, convivencia y ciudadanía en primaria'],
+    'disc_ingles': ['Referentes y política de bilingüismo', 'Bilingüismo, lengua extranjera y niveles del MCER',
+                    'Competencia comunicativa en inglés', 'Habilidades de comprensión: escucha y lectura',
+                    'Habilidades de producción: escritura, monólogo y conversación',
+                    'Estándares y DBA de inglés para planear',
+                    'Currículo sugerido: ejes, tareas, proyectos y problemas', 'Evaluación y uso del inglés en el aula'],
 }
 
 

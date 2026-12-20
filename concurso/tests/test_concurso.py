@@ -348,7 +348,8 @@ class ReferentesMEN(TestCase):
     def test_datos(self):
         from concurso import referentes as R
         for slug, r in R.REFERENTES.items():
-            self.assertTrue(r['pdf'].startswith(('https://www.mineducacion.gov.co/', 'https://www.colombiaaprende.edu.co/')), slug)
+            self.assertTrue(r['pdf'].startswith(('https://www.mineducacion.gov.co/', 'https://www.colombiaaprende.edu.co/',
+                                                 'https://eco.colombiaaprende.edu.co/')), slug)
             self.assertIn(slug, R.PRESENTACIONES)
             for x in R.PRESENTACIONES[slug]:
                 if x.get('cita'):
@@ -519,8 +520,8 @@ class PistasYPorQue(TestCase):
         self.assertEqual((p.dificultad, p.lista_pistas(), p.lista_por_que()), (4, ['Pista uno', 'Pista dos'], ['no 1', 'no 2', 'sí 3', 'no 4']))
 
     def test_ampliacion_bien_formada(self):
-        from concurso.banco import AMPLIACION, LENGUAJE, ORIENTACION, PREESCOLAR, PRIMARIA
-        datos = [p for a in (AMPLIACION, ORIENTACION, LENGUAJE, PREESCOLAR, PRIMARIA)
+        from concurso.banco import AMPLIACION, INGLES, LENGUAJE, ORIENTACION, PREESCOLAR, PRIMARIA
+        datos = [p for a in (AMPLIACION, ORIENTACION, LENGUAJE, PREESCOLAR, PRIMARIA, INGLES)
                  for p in json.loads(a.read_text(encoding='utf-8'))]
         claves = set()
         for p in datos:
@@ -621,13 +622,13 @@ class CapacitacionesPorCargo(TestCase):
             self.assertTrue(all(c in COMPONENTES for c in r['componentes']))
 
     def test_un_area_nueva_ya_trae_las_unidades_comunes(self):
-        d = self.client.get('/concurso/preguntas/ingles/').json()['preguntas']
+        d = self.client.get('/concurso/preguntas/naturales/').json()['preguntas']
         comps = {q['c'] for q in d}
         self.assertEqual(comps, {'basicas', 'lectura', 'pedagogica', 'normativa', 'situacional'})
         mat = self.client.get('/concurso/preguntas/matematicas/').json()['preguntas']
         self.assertEqual(len(d), len([q for q in mat if q['c'] != 'disciplinar']))
-        r = self.client.get('/concurso/curso/ingles/')
-        self.assertContains(r, 'Saberes de ingl')
+        r = self.client.get('/concurso/curso/naturales/')
+        self.assertContains(r, 'Saberes de ciencias naturales')
         self.assertContains(r, 'muchos ejemplos de esta unidad son de clases de matem')   # nota honesta en pedagogía
         self.assertContains(r, '5 de 6 listas')
 
@@ -709,17 +710,19 @@ class CapacitacionesPorCargo(TestCase):
         self.assertEqual(r.status_code, 200)
         self.assertNotContains(self.client.get('/concurso/guias/?ruta=matematicas'), 'Sistemas de significación y metacognición')
 
-    def test_unidades_de_preescolar_y_primaria_completas(self):
+    def test_unidades_de_preescolar_primaria_e_ingles_completas(self):
         from collections import Counter
         from concurso import lecciones as L
         from concurso import normas as N
-        from concurso.banco import PREESCOLAR, PRIMARIA, cargar_base
+        from concurso import referentes as R
+        from concurso.banco import INGLES, PREESCOLAR, PRIMARIA, cargar_base
         from concurso.models import COMPONENTES, Guia
         from concurso.views import _resumen_rutas
         resumen = {x['id']: x for x in _resumen_rutas()}
         for ruta, comp, archivo, primero in (
                 ('preescolar', 'disc_preescolar', PREESCOLAR, 'El preescolar en la ley y la educación inicial'),
-                ('primaria', 'disc_primaria', PRIMARIA, 'La básica primaria en la Ley General de Educación')):
+                ('primaria', 'disc_primaria', PRIMARIA, 'La básica primaria en la Ley General de Educación'),
+                ('ingles', 'disc_ingles', INGLES, 'Referentes y política de bilingüismo')):
             datos = json.loads(archivo.read_text(encoding='utf-8'))
             self.assertGreaterEqual(len(datos), 40, ruta)
             self.assertEqual(cargar_base(archivo=archivo), 0)               # la migración ya las cargó
@@ -751,6 +754,17 @@ class CapacitacionesPorCargo(TestCase):
         for slug in ('lineamientos-preescolar', 'bases-curriculares', 'dba-transicion', 'dba-naturales'):
             self.assertEqual(self.client.get(f'/concurso/men/{slug}/presentacion/').status_code, 200, slug)
         self.assertNotContains(self.client.get('/concurso/guias/?ruta=matematicas'), 'Actividades rectoras')
+        # inglés: la Ley 1651 de 2013 (bilingüismo) y los referentes MEN de inglés
+        self.assertIn('ley-1651-2013', N.por_componente()['disc_ingles'])
+        for d in N.PRESENTACIONES['ley-1651-2013']:
+            if d.get('cita'):
+                self.assertTrue(N.cita('ley-1651-2013', d['art'], d['cita']), d['cita'])
+        self.assertEqual(self.client.get('/concurso/normas/ley-1651-2013/presentacion/').status_code, 200)
+        self.assertContains(self.client.get('/concurso/normas/ley-1651-2013/'), 'pueblos indígenas y tribales')
+        for slug in ('estandares-ingles', 'dba-ingles-primaria', 'curriculo-ingles'):
+            self.assertIn('disc_ingles', R.REFERENTES[slug]['comps'])
+            self.assertEqual(self.client.get(f'/concurso/men/{slug}/presentacion/').status_code, 200, slug)
+        self.assertNotContains(self.client.get('/concurso/guias/?ruta=matematicas'), 'bilingüismo')
 
     def test_guias_y_documentos_comunes_llegan_a_las_areas_nuevas(self):
         r = self.client.get('/concurso/guias/?ruta=lenguaje')
