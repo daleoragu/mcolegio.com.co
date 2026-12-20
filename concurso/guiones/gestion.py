@@ -252,4 +252,65 @@ VIDEOS = [
                                  'lo adopta; y se construye y se modifica con participación. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'gestion', 'tema': 'Liderazgo pedagógico', 'titulo': 'Liderazgo pedagógico', 'guia': 'rector',
+        'escenas': [
+            ('portada', {'sub': 'El aprendizaje en el centro de las decisiones',
+                         'narra': 'Hola. Un directivo puede pasar el día apagando incendios o liderar el aprendizaje del colegio. '
+                                  'Veamos qué caracteriza al liderazgo pedagógico.'}),
+            ('ideas', {'t': 'Rasgos del liderazgo pedagógico', 'ancho': True,
+                       'p': ['Visión compartida: metas de aprendizaje claras y conocidas.',
+                             'Liderazgo distribuido: forma líderes entre los docentes.',
+                             'Acompaña la enseñanza: está en las aulas y retroalimenta.',
+                             'Decide con evidencia y cuida un clima de confianza.'],
+                       'narra': 'El liderazgo pedagógico construye una visión compartida con metas de aprendizaje claras; '
+                                'distribuye el liderazgo y forma líderes entre los docentes; acompaña la enseñanza en las aulas; '
+                                'decide con evidencia; y cuida un clima de confianza donde el error es oportunidad de mejora.'}),
+            ('situacion', {'lugar': 'sala de profesores',
+                           'ctx': 'Varios docentes proponen cambiar la forma de evaluar en el colegio.',
+                           'd': [('coordinadora-piensa', '¿Lo aprobamos ya para todo el colegio o lo dejamos como está?'),
+                                 ('rector-explica', 'Ni lo uno ni lo otro: lo analizamos juntos, lo probamos en un área y revisamos.')],
+                           'narra': 'Veamos esta conversación en la sala de profesores.'}),
+            ('ideas', {'t': 'Tres estilos', 'icono': 'banco-c-emo-pensando',
+                       'p': ['Autoritario: decide solo e impone.',
+                             'Dejar hacer: no orienta ni acompaña.',
+                             'Transformacional: inspira, desarrolla a las personas y promueve el cambio.'],
+                       'narra': 'Conviene distinguir tres estilos. El autoritario decide solo e impone: logra cumplimiento, no '
+                                'compromiso. El de dejar hacer no orienta ni acompaña. Y el transformacional inspira, desarrolla '
+                                'a las personas y promueve el cambio: es el que mejor se asocia con el liderazgo pedagógico.'}),
+            ('pregunta', {'q': '¿Qué estilo de liderazgo se asocia mejor con el liderazgo pedagógico?',
+                          'o': ['Autoritario.', 'De dejar hacer.', 'Transformacional.', 'Burocrático.'],
+                          'r': 2,
+                          'e': 'El liderazgo transformacional inspira, desarrolla a las personas y promueve el cambio, rasgos '
+                               'propios del liderazgo pedagógico.'}),
+            ('ejemplo', {'t': 'Un cambio con evidencia',
+                         'p': ['1. Abrir un espacio para que los docentes analicen la propuesta.',
+                               '2. Probarla primero en un área.',
+                               '3. Revisar resultados antes de extenderla.'],
+                         'res': 'Participativo y basado en evidencia',
+                         'narra': 'Ante la propuesta de cambiar la evaluación, el directivo abre un espacio de análisis, la prueba '
+                                  'en un área y revisa los resultados antes de extenderla. Es un liderazgo participativo y basado '
+                                  'en evidencia.'}),
+            ('pregunta', {'q': 'Los resultados de lectura bajaron en primaria. ¿Qué haría un directivo con liderazgo pedagógico?',
+                          'o': ['Analizar con los docentes los datos y las prácticas, y acordar un plan con seguimiento.',
+                                'Señalar a los docentes en la reunión general.',
+                                'Esperar los resultados del próximo año.',
+                                'Cambiar a todos los docentes de grado sin consultarlos.'],
+                          'r': 0, 'situacional': True,
+                          'e': 'El liderazgo pedagógico decide con evidencia y con los docentes, y hace seguimiento. Culpar o '
+                               'esperar no mejora el aprendizaje.'}),
+            ('pregunta', {'q': '¿Qué es el liderazgo distribuido?',
+                          'o': ['Que el rector delegue todo y no participe.', 'Repartir los recursos en partes iguales.',
+                                'Rotar el cargo de rector cada año.',
+                                'Formar líderes entre los docentes y compartir responsabilidades.'],
+                          'r': 3,
+                          'e': 'Distribuir el liderazgo es formar líderes entre los docentes, como jefes de área o responsables '
+                               'de proyectos, sin que el directivo deje de orientar.'}),
+            ('cierre', {'p': ['El aprendizaje en el centro de las decisiones.',
+                              'Liderazgo distribuido y acompañamiento en el aula.',
+                              'Decisiones con evidencia y clima de confianza.'],
+                        'narra': 'Para recordar: el aprendizaje en el centro; liderazgo distribuido y acompañamiento en el aula; '
+                                 'y decisiones con evidencia en un clima de confianza. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

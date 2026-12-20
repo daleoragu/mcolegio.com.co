@@ -227,4 +227,71 @@ VIDEOS = [
                                  'media no significa la misma dispersión. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'disciplinar', 'tema': 'Didáctica de las matemáticas', 'titulo': 'Didáctica de las matemáticas',
+        'guia': 'docente-matematicas',
+        'escenas': [
+            ('portada', {'sub': 'Pensamientos, procesos y el error como información',
+                         'narra': 'Hola. En el concurso, la didáctica aparece en situaciones: un estudiante se equivoca, un grupo '
+                                  'no entiende, hay que diseñar una actividad. Veamos las ideas que ayudan a responder.'}),
+            ('ideas', {'t': 'Cinco pensamientos (Estándares 2006)', 'ancho': True,
+                       'p': ['Numérico y sistemas numéricos.',
+                             'Espacial y sistemas geométricos.',
+                             'Métrico y sistemas de medidas.',
+                             'Aleatorio y sistemas de datos.',
+                             'Variacional y sistemas algebraicos y analíticos.'],
+                       'narra': 'Los Estándares Básicos de Competencias en Matemáticas organizan el área en cinco pensamientos: '
+                                'numérico, espacial, métrico, aleatorio y variacional, cada uno con sus sistemas. Los Derechos '
+                                'Básicos de Aprendizaje detallan los aprendizajes por grado.'}),
+            ('situacion', {'lugar': 'aula de grado quinto',
+                           'ctx': 'Un estudiante afirma que 0,25 es mayor que 0,3.',
+                           'd': [('estudiante-hombre-explica', '¡Claro! 25 es mayor que 3.'),
+                                 ('docente-matematicas-piensa', 'Interesante. Representemos los dos números en una cuadrícula de 100.')],
+                           'narra': 'Un error muy frecuente en quinto grado.'}),
+            ('ejemplo', {'t': 'El error es información',
+                         'p': ['0,25 → 25 cuadritos de 100.',
+                               '0,3 → 30 cuadritos de 100.',
+                               'Al compararlos, el estudiante ve la contradicción.'],
+                         'res': 'Indagar el razonamiento antes que repetir la regla',
+                         'narra': 'El error muestra cómo está pensando el estudiante: compara las cifras como números enteros. En '
+                                  'una cuadrícula de cien, cero coma veinticinco son veinticinco cuadritos y cero coma tres son '
+                                  'treinta. Al verlo, él mismo descubre la contradicción.'}),
+            ('pregunta', {'q': 'Un estudiante dice que 0,25 > 0,3 «porque 25 es mayor que 3». ¿Cuál es la intervención más '
+                               'adecuada?',
+                          'o': ['Dictarle la regla de igualar cifras decimales y ponerle diez ejercicios.',
+                                'Decirle que está mal y pasar al siguiente tema.',
+                                'Representar ambos números en una cuadrícula o en la recta numérica y compararlos.',
+                                'Pedirle que memorice una tabla de decimales.'],
+                          'r': 2, 'situacional': True,
+                          'e': 'El problema es conceptual: la representación le muestra la contradicción y construye el '
+                               'significado. Más ejercicios iguales no cambian su forma de pensar.'}),
+            ('ideas', {'t': 'Cinco procesos generales', 'ancho': True,
+                       'p': ['Formular y resolver problemas.',
+                             'Modelar.',
+                             'Comunicar.',
+                             'Razonar.',
+                             'Formular, comparar y ejercitar procedimientos.'],
+                       'narra': 'Los Estándares también proponen cinco procesos generales: formular y resolver problemas; '
+                                'modelar; comunicar; razonar; y formular, comparar y ejercitar procedimientos.'}),
+            ('pregunta', {'q': 'Según los Estándares Básicos de Competencias en Matemáticas, ¿cuál de estos NO es uno de los cinco '
+                               'pensamientos?',
+                          'o': ['Pensamiento financiero.', 'Pensamiento variacional.', 'Pensamiento métrico.',
+                                'Pensamiento aleatorio.'],
+                          'r': 0,
+                          'e': 'Los cinco pensamientos son numérico, espacial, métrico, aleatorio y variacional.'}),
+            ('pregunta', {'q': 'Para introducir las fracciones en tercero, ¿qué secuencia es más adecuada?',
+                          'o': ['Símbolos primero, luego dibujos y al final material concreto.',
+                                'De lo concreto, repartiendo objetos, a lo gráfico y luego a lo simbólico.',
+                                'Solo ejercicios escritos para automatizar.',
+                                'Empezar por la definición formal de número racional.'],
+                          'r': 1,
+                          'e': 'Se va de lo concreto a lo abstracto: material manipulable y representaciones gráficas antes de '
+                               'los símbolos.'}),
+            ('cierre', {'p': ['Cinco pensamientos y cinco procesos.',
+                              'De lo concreto a lo abstracto, con varias representaciones.',
+                              'El error muestra cómo piensa el estudiante.'],
+                        'narra': 'Para recordar: cinco pensamientos y cinco procesos; de lo concreto a lo abstracto, con varias '
+                                 'representaciones; y el error como información. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

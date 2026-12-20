@@ -252,4 +252,64 @@ VIDEOS = [
                                  'del tema.'}),
         ],
     },
+    {
+        'seccion': 'convivencia', 'tema': 'Enfoque restaurativo', 'titulo': 'Prácticas restaurativas', 'guia': 'orientadora',
+        'escenas': [
+            ('portada', {'sub': 'Reparar el daño, no solo castigar',
+                         'narra': 'Hola. Cuando algo sale mal en la convivencia, el castigo solo rara vez enseña. El enfoque '
+                                  'restaurativo propone otra pregunta. Veámosla.'}),
+            ('ideas', {'t': 'Otra pregunta', 'icono': 'banco-c-len-globo-dialogo',
+                       'p': ['¿Qué daño se causó y a quién?',
+                             '¿Cómo se repara?',
+                             'En lugar de solo: ¿qué norma se violó y qué castigo corresponde?'],
+                       'narra': 'El enfoque restaurativo pregunta qué daño se causó, a quién, y cómo se repara, en lugar de '
+                                'preguntar solo qué norma se violó y qué castigo corresponde.'}),
+            ('situacion', {'lugar': 'pasillo',
+                           'ctx': 'Un estudiante rayó la cartelera que preparó otro curso.',
+                           'd': [('estudiante-hombre-preocupa', 'Fue una broma. ¿Me van a anotar en el observador?'),
+                                 ('orientadora-explica', 'Primero hablemos con ese curso: escuchemos cómo se sintieron y veamos cómo reparar.')],
+                           'narra': 'Veamos esta situación en el pasillo.'}),
+            ('ideas', {'t': 'Preguntas restaurativas', 'ancho': True,
+                       'p': ['¿Qué pasó?',
+                             '¿Qué estabas pensando en ese momento?',
+                             '¿A quién afectó lo que hiciste y de qué manera?',
+                             '¿Qué necesitas hacer para reparar el daño?'],
+                       'narra': 'Estas son las preguntas restaurativas: qué pasó; qué estabas pensando en ese momento; a quién '
+                                'afectó lo que hiciste y de qué manera; y qué necesitas hacer para reparar el daño.'}),
+            ('pregunta', {'q': 'Un estudiante rayó la cartelera de otro curso. ¿Cuál es una respuesta restaurativa?',
+                          'o': ['Anotarlo en el observador y no hablar más del tema.', 'Suspenderlo un día.',
+                                'Que escuche al curso afectado y acuerde ayudar a rehacer la cartelera.',
+                                'Pedirle que escriba cien veces «no debo rayar».'],
+                          'r': 2, 'situacional': True,
+                          'e': 'La respuesta restaurativa reconoce el daño, escucha a los afectados y acuerda una reparación '
+                               'concreta. Las otras opciones castigan, pero no reparan.'}),
+            ('ejemplo', {'t': 'Prácticas restaurativas',
+                         'p': ['Círculos de diálogo, para prevenir y para resolver.',
+                               'Mediación escolar, también entre pares.',
+                               'Acuerdos de reparación concretos, verificables y con seguimiento.'],
+                         'res': 'Acuerdos que se cumplen y se revisan',
+                         'narra': 'Las prácticas más usadas son los círculos de diálogo, la mediación escolar, también entre '
+                                  'pares, y los acuerdos de reparación, que deben ser concretos, verificables y con seguimiento.'}),
+            ('pregunta', {'q': 'En un caso de acoso escolar, ¿por qué no se pone a la víctima a negociar directamente con el '
+                               'agresor?',
+                          'o': ['Porque hay desequilibrio de poder: primero se protege y se aplica el protocolo.',
+                                'Porque la mediación está prohibida en los colegios.',
+                                'Porque el agresor siempre debe ser expulsado.',
+                                'Porque la víctima no tiene nada que decir.'],
+                          'r': 0,
+                          'e': 'La mediación supone condiciones parecidas entre las partes. En el acoso hay desequilibrio de '
+                               'poder: primero se protege a la víctima y se aplica el protocolo.'}),
+            ('pregunta', {'q': '¿Cuál de estos es un buen acuerdo de reparación?',
+                          'o': ['«Me voy a portar bien».', '«No vuelvo a hacerlo nunca».', '«Pido perdón y ya».',
+                                '«Esta semana ayudo a rehacer la cartelera y el viernes lo revisamos con orientación».'],
+                          'r': 3,
+                          'e': 'Un buen acuerdo es concreto, verificable y tiene seguimiento. Las otras opciones son promesas '
+                               'generales que no se pueden comprobar.'}),
+            ('cierre', {'p': ['Pregunte qué daño se causó y cómo se repara.',
+                              'Círculos, mediación y acuerdos con seguimiento.',
+                              'En acoso, primero proteger: no se negocia con la víctima.'],
+                        'narra': 'Para recordar: pregunte qué daño se causó y cómo se repara; use círculos, mediación y acuerdos '
+                                 'con seguimiento; y en el acoso, primero proteja. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

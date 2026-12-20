@@ -253,4 +253,67 @@ VIDEOS = [
                                  'sociales y reflexión del grupo. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'pedagogica', 'tema': 'Aprendizaje', 'titulo': 'Cómo se aprende', 'guia': 'docente-rural',
+        'escenas': [
+            ('portada', {'sub': 'Saberes previos, zona de desarrollo próximo y andamiaje',
+                         'narra': 'Hola. Para enseñar bien hay que saber cómo se aprende. Veamos los enfoques que más aparecen '
+                                  'en las preguntas y cómo se ven en el aula.'}),
+            ('ideas', {'t': 'Enfoques que conviene distinguir', 'ancho': True,
+                       'p': ['Conductismo: estímulos, refuerzos y práctica.',
+                             'Constructivismo (Piaget): construir a partir de lo que se sabe.',
+                             'Aprendizaje significativo (Ausubel): conectar lo nuevo con los saberes previos.',
+                             'Sociocultural (Vygotsky): se aprende con otros.'],
+                       'narra': 'El conductismo explica el aprendizaje por estímulos, refuerzos y práctica. El constructivismo de '
+                                'Piaget dice que el estudiante construye el conocimiento a partir de lo que ya sabe. Ausubel '
+                                'habla de aprendizaje significativo: lo nuevo se conecta con los saberes previos. Y Vygotsky '
+                                'destaca que se aprende con otros.'}),
+            ('situacion', {'lugar': 'aula de grado sexto',
+                           'ctx': 'La docente va a empezar el tema de porcentajes.',
+                           'd': [('docente-rural-explica', '¿Dónde han visto porcentajes? ¿En la tienda? ¿En el celular?'),
+                                 ('estudiante-hombre-explica', '¡En la batería del celular! Y en los descuentos del mercado.')],
+                           'narra': 'Veamos cómo empieza esta clase.'}),
+            ('ideas', {'t': 'Zona de desarrollo próximo', 'icono': 'banco-c-tec-bombillo',
+                       'p': ['Lo que el estudiante hace solo…',
+                             '…y lo que logra con ayuda.',
+                             'Andamiaje: apoyos que se retiran poco a poco.'],
+                       'narra': 'La zona de desarrollo próximo es la distancia entre lo que el estudiante hace solo y lo que logra '
+                                'con ayuda. Ahí conviene enseñar, con un andamiaje: apoyos que se retiran poco a poco.'}),
+            ('pregunta', {'q': 'Antes de enseñar porcentajes, la docente pregunta dónde los han visto y parte de esos ejemplos. '
+                               '¿Qué está haciendo?',
+                          'o': ['Aplicando refuerzo positivo.', 'Activando saberes previos para un aprendizaje significativo.',
+                                'Evaluando de forma sumativa.', 'Evitando que los estudiantes se equivoquen.'],
+                          'r': 1,
+                          'e': 'Al partir de lo que los estudiantes ya conocen, conecta lo nuevo con sus saberes previos: es el '
+                               'aprendizaje significativo de Ausubel.'}),
+            ('ejemplo', {'t': 'Andamiaje en acción',
+                         'p': ['Primero: la docente resuelve un problema pensando en voz alta.',
+                               'Luego: lo resuelven juntos, con preguntas guía.',
+                               'Al final: el estudiante lo resuelve solo y explica cómo.'],
+                         'res': 'El apoyo se retira a medida que el estudiante avanza',
+                         'narra': 'Así se ve el andamiaje: la docente modela pensando en voz alta, luego resuelven juntos con '
+                                  'preguntas guía y, al final, el estudiante lo hace solo y explica cómo. El apoyo se retira a '
+                                  'medida que avanza.'}),
+            ('pregunta', {'q': 'Según Vygotsky, ¿dónde conviene situar la enseñanza?',
+                          'o': ['En lo que el estudiante ya domina solo.', 'En tareas imposibles, para retarlo.',
+                                'En la zona de desarrollo próximo: lo que logra con ayuda.',
+                                'En la memorización de definiciones.'],
+                          'r': 2,
+                          'e': 'La enseñanza rinde más en la zona de desarrollo próximo: retos que el estudiante aún no logra '
+                               'solo, pero sí con apoyo.'}),
+            ('pregunta', {'q': 'Un estudiante resuelve ecuaciones siguiendo pasos, pero no sabe explicar por qué funcionan. ¿Qué '
+                               'actividad favorece mejor la comprensión?',
+                          'o': ['Darle veinte ecuaciones más del mismo tipo.', 'Premiarlo por la rapidez.',
+                                'Pedirle que copie los pasos en el cuaderno.',
+                                'Pedirle que explique su procedimiento con una balanza o un modelo.'],
+                          'r': 3, 'situacional': True,
+                          'e': 'Explicar con un modelo lo obliga a darle sentido a cada paso. Repetir más ejercicios iguales '
+                               'automatiza, pero no construye comprensión.'}),
+            ('cierre', {'p': ['Parta de los saberes previos.',
+                              'Enseñe en la zona de desarrollo próximo, con andamiaje.',
+                              'Que el estudiante haga, explique y reflexione.'],
+                        'narra': 'Para recordar: parta de los saberes previos; enseñe en la zona de desarrollo próximo, con '
+                                 'andamiaje; y que el estudiante haga, explique y reflexione. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

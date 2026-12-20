@@ -242,4 +242,57 @@ VIDEOS = [
                                  'Fondo de Servicios Educativos. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'normativa', 'tema': 'Participación de las familias', 'titulo': 'Las familias en el gobierno escolar',
+        'guia': 'coordinadora',
+        'escenas': [
+            ('portada', {'sub': 'Asamblea, consejo de padres y representantes (Decreto 1286 de 2005)',
+                         'narra': 'Hola. Las familias tienen espacios propios de participación en el colegio. Veamos cuáles son, '
+                                  'cuándo se conforman y quién puede integrarlos, según el Decreto 1286 de 2005.'}),
+            ('ideas', {'t': 'Tres instancias', 'ancho': True,
+                       'p': ['Asamblea general: todos los padres; mínimo dos reuniones al año.',
+                             'Consejo de padres: de 1 a 3 padres por grado; mínimo tres reuniones al año.',
+                             'Consejo directivo: dos representantes de los padres.'],
+                       'narra': 'La asamblea general la forman todos los padres y se reúne mínimo dos veces al año, convocada por '
+                                'el rector. El consejo de padres tiene de uno a tres padres por grado, según el PEI, y se reúne '
+                                'mínimo tres veces al año. Y en el consejo directivo hay dos representantes de los padres.'}),
+            ('situacion', {'lugar': 'rectoría',
+                           'ctx': 'Empieza el año escolar y hay que conformar el consejo de padres.',
+                           'd': [('madre-piensa', '¿Hay que pagar una cuota para hacer parte del consejo de padres?'),
+                                 ('coordinadora-explica', 'No: no se pueden cobrar cuotas, y no se registra ante ninguna autoridad.')],
+                           'narra': 'Una pregunta frecuente al inicio del año.'}),
+            ('ideas', {'t': 'Plazos y requisitos', 'ancho': True,
+                       'p': ['Primer mes del año escolar: el rector convoca a elegir el consejo de padres.',
+                             'Primeros 30 días del año lectivo: se eligen los representantes al consejo directivo.',
+                             'Los docentes del colegio no pueden representar a los padres en él.'],
+                       'narra': 'Durante el primer mes del año escolar, el rector convoca a elegir el consejo de padres. Dentro de '
+                                'los primeros treinta días del año lectivo, el consejo de padres elige a los dos representantes '
+                                'en el consejo directivo. Y los docentes, directivos o administrativos del colegio no pueden ser '
+                                'representantes de los padres en ese consejo.'}),
+            ('pregunta', {'q': '¿Cuántas veces al año debe reunirse, como mínimo, el consejo de padres?',
+                          'o': ['Una vez.', 'Dos veces.', 'Tres veces.', 'Cada mes.'],
+                          'r': 2,
+                          'e': 'El art. 6 del Decreto 1286 dice que el consejo de padres se reúne como mínimo tres veces al año. '
+                               'Dos veces es el mínimo de la asamblea general.'}),
+            ('pregunta', {'q': 'Una docente del colegio, que también es madre de un estudiante, quiere ser representante de los '
+                               'padres en el consejo directivo. ¿Qué dice el Decreto 1286?',
+                          'o': ['No puede: los docentes del colegio no pueden representar a los padres en su consejo directivo.',
+                                'Puede, porque es madre de un estudiante.', 'Puede, si el rector lo autoriza.',
+                                'Puede, si la asamblea vota a favor.'],
+                          'r': 0, 'situacional': True,
+                          'e': 'El art. 8 dice que los docentes, directivos o administrativos del establecimiento no pueden ser '
+                               'representantes de los padres en el consejo directivo del colegio donde trabajan.'}),
+            ('pregunta', {'q': 'Según el Decreto 1286, ¿cuántos padres por grado integran el consejo de padres?',
+                          'o': ['Exactamente uno.', 'Dos.', 'Cinco.', 'De uno a tres, según el PEI.'],
+                          'r': 3,
+                          'e': 'El art. 5 dice que el consejo de padres tiene mínimo uno y máximo tres padres por cada grado, '
+                               'según lo que establezca el PEI.'}),
+            ('cierre', {'p': ['Asamblea: mínimo dos reuniones; consejo de padres: mínimo tres.',
+                              'Consejo de padres sin cuotas ni registro.',
+                              'Dos representantes al consejo directivo, que no trabajen en el colegio.'],
+                        'narra': 'Para recordar: la asamblea se reúne mínimo dos veces y el consejo de padres mínimo tres; el '
+                                 'consejo de padres no cobra cuotas ni se registra; y hay dos representantes al consejo directivo, '
+                                 'que no pueden trabajar en el colegio. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

@@ -224,4 +224,59 @@ VIDEOS = [
                                  'con todo; y en una escala, multiplique y convierta unidades. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'basicas', 'tema': 'Lógica', 'titulo': 'Razonamiento lógico', 'guia': 'docente-matematicas',
+        'escenas': [
+            ('portada', {'sub': 'Condicionales, negaciones y tablas de pistas',
+                         'narra': 'Hola. Las preguntas de lógica premian a quien lee con cuidado. Veamos los errores más '
+                                  'comunes y cómo evitarlos.'}),
+            ('ideas', {'t': 'El condicional «si P, entonces Q»', 'icono': 'banco-c-tec-engranajes',
+                       'p': ['Solo es falso si P es verdadero y Q es falso.',
+                             'Equivale a «si no Q, entonces no P».',
+                             'No equivale a «si Q, entonces P».'],
+                       'narra': 'Un condicional, si P entonces Q, solo es falso cuando P es verdadero y Q es falso. Equivale a su '
+                                'contrarrecíproco: si no Q, entonces no P. Pero no equivale a su recíproco: si Q, entonces P.'}),
+            ('situacion', {'lugar': 'patio',
+                           'ctx': 'Regla del colegio: «Si llueve, el descanso es en el salón».',
+                           'd': [('estudiante-hombre-explica', 'Hoy el descanso fue en el salón, así que llovió.'),
+                                 ('docente-matematicas-piensa', '¿Seguro? Pudo haber otra razón, como una reunión en el patio.')],
+                           'narra': 'Veamos este razonamiento en el patio.'}),
+            ('ejemplo', {'t': 'Qué se puede concluir',
+                         'p': ['Regla: si llueve, el patio se moja.',
+                               'El patio está seco → no llovió.',
+                               'El patio está mojado → no se sabe: pudieron lavarlo.'],
+                         'res': 'Concluir el recíproco es un error',
+                         'narra': 'Si llueve, el patio se moja. Si el patio está seco, podemos concluir que no llovió. Pero si '
+                                  'está mojado, no sabemos: pudieron lavarlo. Concluir el recíproco es un error muy frecuente.'}),
+            ('pregunta', {'q': 'Regla: «Si un estudiante tiene todas las tareas al día, puede presentar la recuperación». Pedro '
+                               'no puede presentar la recuperación. ¿Qué se concluye?',
+                          'o': ['Pedro tiene todas las tareas al día.', 'Pedro no tiene todas las tareas al día.',
+                                'Pedro no estudió.', 'No se puede concluir nada.'],
+                          'r': 1,
+                          'e': 'Es el contrarrecíproco: si no puede presentar la recuperación, no tiene todas las tareas al día.'}),
+            ('ideas', {'t': 'Negar bien', 'icono': 'banco-c-emo-pensando',
+                       'p': ['«Todos aprobaron» se niega con «al menos uno no aprobó».',
+                             '«P y Q» se niega con «no P o no Q».',
+                             '«P o Q» se niega con «no P y no Q».'],
+                       'narra': 'La negación de «todos aprobaron» no es «ninguno aprobó», sino «al menos uno no aprobó». La '
+                                'negación de «P y Q» es «no P o no Q». Y la de «P o Q» es «no P y no Q».'}),
+            ('pregunta', {'q': '¿Cuál es la negación de «Todos los docentes entregaron la planilla»?',
+                          'o': ['Ningún docente entregó la planilla.', 'Algunos docentes entregaron la planilla.',
+                                'Todos los docentes dejaron de entregar la planilla.',
+                                'Al menos un docente no entregó la planilla.'],
+                          'r': 3,
+                          'e': 'Basta con que uno no la haya entregado para que «todos la entregaron» sea falso.'}),
+            ('pregunta', {'q': 'Ana, Beto y Carla dictan matemáticas, ciencias y artes, una materia cada uno. Ana no dicta artes. '
+                               'Beto no dicta matemáticas ni artes. ¿Qué dicta Carla?',
+                          'o': ['Artes', 'Matemáticas', 'Ciencias', 'No se puede saber.'],
+                          'r': 0,
+                          'e': 'Beto dicta ciencias. Ana no dicta artes y ciencias ya es de Beto: dicta matemáticas. A Carla le '
+                               'queda artes. Empiece por la pista que más descarta.'}),
+            ('cierre', {'p': ['«Si P, entonces Q» equivale a «si no Q, entonces no P».',
+                              '«Todos» se niega con «al menos uno no».',
+                              'Con pistas: tabla y empezar por la que más descarta.'],
+                        'narra': 'Para recordar: si P entonces Q equivale a si no Q entonces no P; «todos» se niega con «al menos '
+                                 'uno no»; y con pistas, haga una tabla. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]

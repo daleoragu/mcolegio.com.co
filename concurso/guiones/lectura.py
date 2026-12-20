@@ -236,4 +236,64 @@ VIDEOS = [
                                  'y lea siempre la frase anterior y la siguiente. Ahora, haga el reto del tema.'}),
         ],
     },
+    {
+        'seccion': 'lectura', 'tema': 'Lectura de textos educativos', 'titulo': 'Leer textos educativos con datos',
+        'guia': 'docente-rural',
+        'escenas': [
+            ('portada', {'sub': 'Puntos porcentuales, causas y supuestos',
+                         'narra': 'Hola. Los textos educativos suelen traer datos: porcentajes, promedios, resultados. Veamos '
+                                  'cómo leerlos con ojo crítico.'}),
+            ('ideas', {'t': 'Tres cosas que se evalúan', 'icono': 'banco-c-len-libro',
+                       'p': ['Entender lo que dice el texto.',
+                             'Comprender cómo se articulan sus partes.',
+                             'Reflexionar sobre el texto y evaluar su contenido.'],
+                       'narra': 'En lectura crítica se evalúan tres cosas: entender lo que dice el texto, comprender cómo se '
+                                'articulan sus partes para darle sentido, y reflexionar sobre el texto y evaluar su contenido.'}),
+            ('situacion', {'lugar': 'consejo académico',
+                           'ctx': 'Un informe dice: «La aprobación pasó de 40 % a 50 %: subió un 10 %».',
+                           'd': [('rector-piensa', 'Subió diez por ciento. ¿Está bien dicho?'),
+                                 ('docente-rural-explica', 'Subió 10 puntos porcentuales; en términos relativos, un 25 %.')],
+                           'narra': 'Veamos este informe en el consejo académico.'}),
+            ('ejemplo', {'t': 'Puntos porcentuales y porcentaje',
+                         'p': ['De 40 % a 50 %: 50 − 40 = 10 puntos porcentuales.',
+                               'Aumento relativo: 10 ÷ 40 = 0,25 → 25 %.',
+                               'Los dos datos son ciertos, pero dicen cosas distintas.'],
+                         'res': 'Puntos porcentuales no es lo mismo que porcentaje de cambio',
+                         'narra': 'De cuarenta a cincuenta por ciento hay diez puntos porcentuales. Pero, en términos relativos, '
+                                  'diez sobre cuarenta es un aumento del veinticinco por ciento. Los dos datos son ciertos, pero '
+                                  'dicen cosas distintas.'}),
+            ('pregunta', {'q': 'La asistencia a la escuela de padres pasó de 20 % a 30 %. ¿Qué afirmación es correcta?',
+                          'o': ['Aumentó 10 %.', 'Aumentó 10 puntos porcentuales, es decir, un 50 % relativo.',
+                                'Aumentó 30 %.', 'Aumentó 1,5 puntos porcentuales.'],
+                          'r': 1,
+                          'e': '30 − 20 = 10 puntos porcentuales, y 10 ÷ 20 = 0,5: un aumento relativo del 50 %.'}),
+            ('ideas', {'t': 'Correlación no es causalidad', 'icono': 'banco-c-mat-grafica',
+                       'p': ['Que dos cosas cambien juntas no prueba que una cause la otra.',
+                             'Hace falta comparar con un grupo parecido.',
+                             'Supuesto implícito: idea no escrita que el argumento necesita.'],
+                       'narra': 'Que dos cosas cambien juntas no prueba que una cause la otra. Para concluirlo hace falta un grupo '
+                                'de comparación y controlar otras variables. Y conviene buscar el supuesto implícito: la idea no '
+                                'escrita que debe ser cierta para que el argumento funcione.'}),
+            ('pregunta', {'q': '«Este año usamos tabletas en clase y el promedio subió; las tabletas mejoraron el aprendizaje.» '
+                               '¿Qué supuesto implícito tiene el argumento?',
+                          'o': ['Que ningún otro factor explica la subida del promedio.', 'Que las tabletas son costosas.',
+                                'Que los estudiantes prefieren las tabletas.', 'Que el año escolar fue más corto.'],
+                          'r': 0,
+                          'e': 'Para que la conclusión funcione, hay que suponer que nada más cambió: otros docentes, otra prueba '
+                               'u otro grupo. Ese es el supuesto que hay que revisar.'}),
+            ('pregunta', {'q': 'Un colegio quiere saber si su programa de lectura funcionó. ¿Qué dato permite una conclusión más '
+                               'sólida?',
+                          'o': ['La opinión del docente que lo diseñó.', 'El promedio del grupo que participó, sin comparar.',
+                                'El testimonio de un estudiante que mejoró.',
+                                'La comparación con un grupo parecido que no participó.'],
+                          'r': 3, 'situacional': True,
+                          'e': 'Comparar con un grupo parecido que no participó ayuda a descartar otras explicaciones. Las demás '
+                               'opciones son útiles, pero no permiten concluir que el programa causó la mejora.'}),
+            ('cierre', {'p': ['Puntos porcentuales no son porcentaje de cambio.',
+                              'Correlación no es causalidad: busque la comparación.',
+                              'Identifique el supuesto que el argumento necesita.'],
+                        'narra': 'Para recordar: puntos porcentuales no son porcentaje de cambio; correlación no es causalidad; '
+                                 'e identifique el supuesto implícito. Ahora, haga el reto del tema.'}),
+        ],
+    },
 ]
