@@ -1,0 +1,1394 @@
+[
+ {
+  "clave": "pri-ly-01",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "La básica primaria en la Ley General de Educación",
+  "contexto": "",
+  "enunciado": "Según la Ley 115 de 1994, ¿cuántos grados forman el ciclo de primaria de la educación básica?",
+  "opciones": [
+   "Cuatro",
+   "Cinco",
+   "Seis",
+   "Nueve"
+  ],
+  "correcta": 1,
+  "explicacion": "Los cinco primeros grados de la educación básica constituyen el ciclo de primaria.\n\nFuente: Ley 115 de 1994, art. 21",
+  "dificultad": 2,
+  "por_que": [
+   "No es el número de grados.",
+   "Son cinco.",
+   "No es el número de grados.",
+   "Nueve son los grados de toda la básica (primaria y secundaria)."
+  ],
+  "pistas": [
+   "La básica completa tiene nueve grados.",
+   "Primaria va de primero a quinto."
+  ]
+ },
+ {
+  "clave": "pri-ly-02",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "La básica primaria en la Ley General de Educación",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos es un objetivo específico de la básica primaria según el artículo 21 de la Ley 115?",
+  "opciones": [
+   "La capacitación para el trabajo en un oficio.",
+   "La preparación para el ingreso a la educación superior.",
+   "La profundización en un campo del conocimiento.",
+   "El fomento del deseo de saber, de la iniciativa personal frente al conocimiento y del espíritu crítico."
+  ],
+  "correcta": 3,
+  "explicacion": "El literal b del artículo 21 incluye el fomento del deseo de saber, de la iniciativa personal frente al conocimiento y frente a la realidad social, y del espíritu crítico.\n\nFuente: Ley 115 de 1994, art. 21, lit. b",
+  "dificultad": 3,
+  "por_que": [
+   "Es propio de la media técnica.",
+   "Es un propósito de la media, no de la primaria.",
+   "Es propio de la media académica.",
+   "Es uno de los objetivos del art. 21."
+  ],
+  "pistas": [
+   "Piense en niños de 6 a 11 años.",
+   "Tiene que ver con la curiosidad."
+  ]
+ },
+ {
+  "clave": "pri-ly-03",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "La básica primaria en la Ley General de Educación",
+  "contexto": "",
+  "enunciado": "¿Cuántas áreas obligatorias y fundamentales establece el artículo 23 de la Ley 115 para la educación básica?",
+  "opciones": [
+   "Siete",
+   "Ocho",
+   "Nueve",
+   "Diez"
+  ],
+  "correcta": 2,
+  "explicacion": "El artículo 23 establece nueve áreas obligatorias y fundamentales, desde ciencias naturales hasta tecnología e informática.\n\nFuente: Ley 115 de 1994, art. 23",
+  "dificultad": 2,
+  "por_que": [
+   "Son más.",
+   "Son más.",
+   "Son nueve.",
+   "Son menos."
+  ],
+  "pistas": [
+   "Cuente: naturales, sociales, artística, ética, física, religiosa…",
+   "Faltan humanidades, matemáticas y tecnología."
+  ]
+ },
+ {
+  "clave": "pri-ly-04",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "La básica primaria en la Ley General de Educación",
+  "contexto": "En la reunión de primaria, una docente propone crear la asignatura «Medio ambiente» con nota propia para cumplir el artículo 14 de la Ley 115.",
+  "enunciado": "¿Qué responde mejor la coordinación según la Ley 115?",
+  "opciones": [
+   "Que el tema ambiental solo se ve en ciencias naturales.",
+   "Que debe crearse una asignatura de medio ambiente con su propia nota.",
+   "Que es un tema opcional que depende del docente.",
+   "Que esa formación no exige asignatura específica: debe incorporarse al currículo y desarrollarse a través de todo el plan de estudios."
+  ],
+  "correcta": 3,
+  "explicacion": "El parágrafo 1 del artículo 14 dice que, salvo los literales a) y b), esos temas no exigen asignatura específica y deben incorporarse al currículo y desarrollarse en todo el plan de estudios.\n\nFuente: Ley 115 de 1994, art. 14, parágrafo 1",
+  "dificultad": 3,
+  "por_que": [
+   "La ley pide desarrollarlo en todo el plan de estudios.",
+   "La ley no exige una asignatura para ese tema.",
+   "Es enseñanza obligatoria.",
+   "Es lo que dice la ley."
+  ],
+  "pistas": [
+   "Es enseñanza obligatoria, pero transversal.",
+   "Lea el parágrafo 1 del art. 14."
+  ]
+ },
+ {
+  "clave": "pri-ly-05",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "La básica primaria en la Ley General de Educación",
+  "contexto": "",
+  "enunciado": "El artículo 21 de la Ley 115 incluye, entre los objetivos de la primaria, la formación artística mediante:",
+  "opciones": [
+   "La interpretación de un instrumento musical obligatorio.",
+   "La expresión corporal, la representación, la música, la plástica y la literatura.",
+   "El dibujo técnico.",
+   "La historia del arte universal."
+  ],
+  "correcta": 1,
+  "explicacion": "El literal l del artículo 21 habla de la formación artística mediante la expresión corporal, la representación, la música, la plástica y la literatura.\n\nFuente: Ley 115 de 1994, art. 21, lit. l",
+  "dificultad": 3,
+  "por_que": [
+   "La ley no obliga a un instrumento.",
+   "Es lo que dice la ley.",
+   "La ley no menciona el dibujo técnico.",
+   "La ley no lo plantea así para la primaria."
+  ],
+  "pistas": [
+   "Son varias formas de expresión.",
+   "Incluye la literatura."
+  ]
+ },
+ {
+  "clave": "pri-ly-06",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "La básica primaria en la Ley General de Educación",
+  "contexto": "",
+  "enunciado": "Un docente de primaria tiene a su cargo todas las áreas de tercero. Según el enfoque de la Ley 115 y los referentes del MEN, ¿qué ventaja pedagógica debería aprovechar?",
+  "opciones": [
+   "Dar más horas a matemáticas y lenguaje y suprimir las demás áreas.",
+   "Integrar áreas alrededor de problemas y proyectos, porque conoce a sus estudiantes y maneja todo el plan de estudios del grado.",
+   "Dejar las áreas transversales para el final del año.",
+   "Cambiar de área cada 45 minutos como en secundaria."
+  ],
+  "correcta": 1,
+  "explicacion": "Tener todas las áreas del grado permite integrar y aprovechar los proyectos pedagógicos, que correlacionan e integran lo aprendido en diversas áreas.\n\nFuente: Ley 115 de 1994, arts. 14 y 23; Decreto 1860 de 1994, art. 36 (situación de elaboración propia)",
+  "dificultad": 4,
+  "por_que": [
+   "Las nueve áreas son obligatorias.",
+   "Aprovecha la posibilidad de integrar.",
+   "Lo transversal se desarrolla a lo largo del plan de estudios.",
+   "Desaprovecha la ventaja de tener todo el grado."
+  ],
+  "pistas": [
+   "Piense en integrar.",
+   "Las áreas obligatorias no se suprimen."
+  ]
+ },
+ {
+  "clave": "pri-ed-01",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Estándares y DBA para planear en primaria",
+  "contexto": "",
+  "enunciado": "Según los Estándares Básicos de Competencias, un estándar es:",
+  "opciones": [
+   "Un listado de temas por grado.",
+   "Un logro mínimo que todos deben alcanzar para aprobar.",
+   "Un criterio claro y público que permite juzgar si un estudiante, una institución o el sistema educativo cumplen con unas expectativas comunes de calidad.",
+   "Un objetivo que cada docente se propone en su clase."
+  ],
+  "correcta": 2,
+  "explicacion": "Es la definición de los Estándares: un criterio claro y público que permite juzgar si se cumplen unas expectativas comunes de calidad.\n\nFuente: Estándares Básicos de Competencias (MEN, 2006), pág. 11 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "No son listas de temas.",
+   "Los Estándares aclaran que no son criterios mínimos ni logros.",
+   "Es la definición de los Estándares.",
+   "Un estándar no es un objetivo."
+  ],
+  "pistas": [
+   "Es «claro y público».",
+   "Tiene que ver con expectativas de calidad."
+  ]
+ },
+ {
+  "clave": "pri-ed-02",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Estándares y DBA para planear en primaria",
+  "contexto": "",
+  "enunciado": "¿Qué afirman los Estándares sobre sí mismos?",
+  "opciones": [
+   "Que son criterios mínimos que marcan el límite inferior.",
+   "Que no son criterios mínimos ni promedios, y que un estándar no es un objetivo, una meta ni un logro.",
+   "Que son metas que cada institución puede cambiar.",
+   "Que son los logros que se califican en el boletín."
+  ],
+  "correcta": 1,
+  "explicacion": "Los Estándares aclaran que no son criterios mínimos ni promedios, y que un estándar no es un objetivo, una meta o un propósito, ni tampoco un logro.\n\nFuente: Estándares Básicos de Competencias (MEN, 2006), pág. 13 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "El documento dice lo contrario.",
+   "Es lo que dice el documento.",
+   "No son metas: proponerse alcanzarlos sí lo es.",
+   "Un estándar no es un logro."
+  ],
+  "pistas": [
+   "¿Son mínimos?",
+   "Piense en lo que no son."
+  ]
+ },
+ {
+  "clave": "pri-ed-03",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Estándares y DBA para planear en primaria",
+  "contexto": "",
+  "enunciado": "¿Qué grupos de grados de los Estándares corresponden a la básica primaria?",
+  "opciones": [
+   "De primero a tercero y de cuarto a quinto.",
+   "De primero a segundo y de tercero a quinto.",
+   "De primero a quinto, en un solo grupo.",
+   "Cada grado por separado."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Estándares se organizan por grupos de grados: 1 a 3, 4 a 5, 6 a 7, 8 a 9 y 10 a 11. En primaria hay dos grupos.\n\nFuente: Estándares Básicos de Competencias (MEN, 2006), pág. 15 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Son los dos grupos de primaria.",
+   "No es la división de los Estándares.",
+   "Primaria tiene dos grupos.",
+   "Los Estándares no van grado a grado."
+  ],
+  "pistas": [
+   "Primaria tiene dos grupos.",
+   "El primero termina en tercero."
+  ]
+ },
+ {
+  "clave": "pri-ed-04",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Estándares y DBA para planear en primaria",
+  "contexto": "",
+  "enunciado": "Según el documento de los DBA de Ciencias Naturales, los DBA:",
+  "opciones": [
+   "Son iguales para todos los grados de primaria.",
+   "Explicitan los aprendizajes estructurantes para un grado y un área, y deben articularse con el PEI, porque por sí solos no constituyen una propuesta curricular.",
+   "Reemplazan a los Estándares Básicos de Competencias.",
+   "Son, por sí solos, la propuesta curricular de la institución."
+  ],
+  "correcta": 1,
+  "explicacion": "Los DBA explicitan los aprendizajes estructurantes de cada grado y área, pero por sí solos no constituyen una propuesta curricular.\n\nFuente: Derechos Básicos de Aprendizaje de Ciencias Naturales V.1 (MEN, 2016), pág. 6 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Son por grado.",
+   "Es lo que dice el documento.",
+   "Se construyen en coherencia con los Estándares, no los reemplazan.",
+   "El documento dice lo contrario."
+  ],
+  "pistas": [
+   "¿Son una propuesta curricular completa?",
+   "Se articulan con el PEI."
+  ]
+ },
+ {
+  "clave": "pri-ed-05",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Estándares y DBA para planear en primaria",
+  "contexto": "El equipo de primaria revisa el plan de área de matemáticas para primero, segundo y tercero.",
+  "enunciado": "¿Qué planeación es más coherente con los Estándares y los DBA?",
+  "opciones": [
+   "Repartir los estándares de 1.° a 3.° en partes iguales: un tercio en cada grado.",
+   "Dictar los DBA en el orden en que están numerados.",
+   "Ubicar el estándar del grupo de grados, leer los DBA del grado que lo concretan y diseñar secuencias que aporten a varios aprendizajes, usando las evidencias para evaluar.",
+   "Copiar los temas del libro de texto del grado."
+  ],
+  "correcta": 2,
+  "explicacion": "Los estándares se desarrollan en niveles de complejidad creciente y no son una suma de contenidos; los DBA ayudan a construir rutas año a año.\n\nFuente: Estándares Básicos de Competencias (MEN, 2006), pág. 15; Derechos Básicos de Aprendizaje de Ciencias Naturales V.1 (MEN, 2016), pág. 6 (PDF) (situación de elaboración propia)",
+  "dificultad": 4,
+  "por_que": [
+   "Los estándares no son una suma de contenidos que se reparten.",
+   "La numeración de los DBA no es un orden de trabajo.",
+   "Usa ambos referentes como proponen.",
+   "El libro no reemplaza los referentes."
+  ],
+  "pistas": [
+   "Los estándares no se reparten como pastel.",
+   "Los DBA concretan el grado."
+  ]
+ },
+ {
+  "clave": "pri-ed-06",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Estándares y DBA para planear en primaria",
+  "contexto": "",
+  "enunciado": "Los Estándares asumen una noción amplia de competencia. ¿Cuál la describe mejor?",
+  "opciones": [
+   "Un conjunto de conocimientos, habilidades, actitudes, comprensiones y disposiciones relacionadas entre sí para desempeñarse de forma flexible, eficaz y con sentido en contextos nuevos y retadores.",
+   "Saber de memoria los contenidos del grado.",
+   "La capacidad de responder bien un examen.",
+   "Una habilidad que se tiene o no se tiene desde el nacimiento."
+  ],
+  "correcta": 0,
+  "explicacion": "Es la noción amplia de competencia de los Estándares, que supera la de «saber hacer en contexto».\n\nFuente: Estándares Básicos de Competencias (MEN, 2006), pág. 49 del PDF",
+  "dificultad": 4,
+  "por_que": [
+   "Es la noción de los Estándares.",
+   "Memorizar no es ser competente.",
+   "Un examen es solo una situación.",
+   "Las competencias se desarrollan."
+  ],
+  "pistas": [
+   "Incluye actitudes y disposiciones.",
+   "Piense en contextos nuevos."
+  ]
+ },
+ {
+  "clave": "pri-al-01",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Alfabetización inicial y lectura en primaria",
+  "contexto": "",
+  "enunciado": "Según los Lineamientos de Lengua Castellana, el manejo del código alfabético convencional es:",
+  "opciones": [
+   "Un punto de partida: primero las letras, después el sentido.",
+   "Un requisito para entrar a primero.",
+   "Algo que se logra solo con planas.",
+   "Un punto de llegada y no un punto de partida."
+  ],
+  "correcta": 3,
+  "explicacion": "Los Lineamientos dicen que el manejo del código alfabético convencional es un punto de llegada y no un punto de partida.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 30 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Es lo contrario de lo que dicen los Lineamientos.",
+   "No es requisito de ingreso.",
+   "Las planas no dan sentido a la escritura.",
+   "Es lo que dicen los Lineamientos."
+  ],
+  "pistas": [
+   "Es una meta.",
+   "Primero el sentido."
+  ]
+ },
+ {
+  "clave": "pri-al-02",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Alfabetización inicial y lectura en primaria",
+  "contexto": "Los niños de primero llegan con distintos niveles: unos escriben su nombre, otros usan letras sin relación con los sonidos y unos pocos ya leen palabras.",
+  "enunciado": "¿Qué propuesta es más coherente con los referentes del MEN?",
+  "opciones": [
+   "Partir de lo que ya saben, leer y escribir textos con sentido (nombres, listas, cuentos, mensajes) y trabajar el código dentro de esas situaciones.",
+   "Pedir a las familias que les enseñen las letras en casa.",
+   "Retomar el método silábico desde la «a» y prohibir que escriban palabras hasta dominar las sílabas.",
+   "Esperar a segundo para empezar a escribir."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Lineamientos no consideran pertinente iniciar la escritura desde el fonema, la sílaba y la palabra sueltos, con el énfasis en la relación sonido-grafía, y proponen situaciones con sentido.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 30 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Une código y sentido desde lo que los niños saben.",
+   "Traslada a la familia la responsabilidad de la escuela.",
+   "Es el enfoque que los Lineamientos no consideran pertinente para iniciar.",
+   "Posterga sin razón la escritura."
+  ],
+  "pistas": [
+   "Los niños llegan con hipótesis sobre la escritura.",
+   "Busque la opción con sentido comunicativo."
+  ]
+ },
+ {
+  "clave": "pri-al-03",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Alfabetización inicial y lectura en primaria",
+  "contexto": "",
+  "enunciado": "Según los Estándares de Lenguaje, ¿qué se agrega en el enunciado de producción textual de cuarto a quinto, frente al de primero a tercero?",
+  "opciones": [
+   "Que los textos sean solo literarios.",
+   "Que los textos se escriban en letra cursiva.",
+   "Que los textos sigan un procedimiento estratégico para su elaboración.",
+   "Que los textos tengan mínimo dos páginas."
+  ],
+  "correcta": 2,
+  "explicacion": "De 1.° a 3.°: «Produzco textos escritos que responden a diversas necesidades comunicativas». De 4.° a 5.° se agrega: «y que siguen un procedimiento estratégico para su elaboración».\n\nFuente: Estándares Básicos de Competencias (MEN, 2006), págs. 30 y 31 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "Los Estándares no los limitan a lo literario.",
+   "No dicen nada sobre el tipo de letra.",
+   "Es lo que agrega el estándar de 4.° a 5.°.",
+   "No fijan una extensión."
+  ],
+  "pistas": [
+   "Piense en planear, escribir y revisar.",
+   "Se agrega un «procedimiento»."
+  ]
+ },
+ {
+  "clave": "pri-al-04",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Alfabetización inicial y lectura en primaria",
+  "contexto": "",
+  "enunciado": "La Ley 115 (art. 21, lit. c) incluye entre los objetivos de la primaria, además de las habilidades comunicativas básicas:",
+  "opciones": [
+   "La caligrafía.",
+   "La memorización de poemas.",
+   "El estudio de la gramática normativa.",
+   "El fomento de la afición por la lectura."
+  ],
+  "correcta": 3,
+  "explicacion": "El literal c termina con «el fomento de la afición por la lectura».\n\nFuente: Ley 115 de 1994, art. 21, lit. c",
+  "dificultad": 2,
+  "por_que": [
+   "La ley no la menciona.",
+   "La ley no la menciona.",
+   "La ley no lo plantea así.",
+   "Es lo que dice la ley."
+  ],
+  "pistas": [
+   "Tiene que ver con el gusto.",
+   "Piense en formar lectores."
+  ]
+ },
+ {
+  "clave": "pri-al-05",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Alfabetización inicial y lectura en primaria",
+  "contexto": "",
+  "enunciado": "Un docente de primero lee un cuento y pregunta: «¿Por qué crees que el lobo se escondió detrás del árbol?». La respuesta no está escrita en el texto. ¿Qué nivel de lectura trabaja?",
+  "opciones": [
+   "Literal",
+   "Inferencial",
+   "Crítico-intertextual",
+   "Ninguno, porque los niños de primero todavía no leen"
+  ],
+  "correcta": 1,
+  "explicacion": "Deducir lo que no está dicho es lectura inferencial. Los niveles de comprensión pueden trabajarse desde primero, incluso con lectura en voz alta del docente.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 75 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "La respuesta no está explícita.",
+   "Hay que deducir: nivel inferencial.",
+   "No se pide tomar posición ni relacionar con otros textos.",
+   "La comprensión se trabaja desde antes de leer de forma convencional."
+  ],
+  "pistas": [
+   "La respuesta no está escrita.",
+   "Hay que deducir."
+  ]
+ },
+ {
+  "clave": "pri-al-06",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Alfabetización inicial y lectura en primaria",
+  "contexto": "",
+  "enunciado": "En cuarto, varios estudiantes leen con fluidez pero no comprenden lo que leen. ¿Qué estrategia es más pertinente?",
+  "opciones": [
+   "Trabajar la comprensión antes, durante y después de leer: propósito y saberes previos, verificación de hipótesis, inferencias y conversación sobre lo leído.",
+   "Aumentar la velocidad de lectura con cronómetro.",
+   "Pedir que copien el texto para que lo memoricen.",
+   "Reemplazar los textos por fichas de vocabulario."
+  ],
+  "correcta": 0,
+  "explicacion": "Para los Lineamientos, la comprensión es un proceso interactivo en el que el lector construye una representación organizada y coherente del contenido, relacionándolo con sus conocimientos previos. La fluidez no garantiza la comprensión.\n\nFuente: Lineamientos Curriculares de Lengua Castellana (MEN, 1998), pág. 47 del PDF (situación de elaboración propia)",
+  "dificultad": 4,
+  "por_que": [
+   "Trabaja la comprensión de manera estratégica.",
+   "La velocidad no garantiza comprender.",
+   "Copiar no desarrolla la comprensión.",
+   "Fragmenta la lectura."
+  ],
+  "pistas": [
+   "Leer rápido no es comprender.",
+   "Piense en antes, durante y después."
+  ]
+ },
+ {
+  "clave": "pri-ma-01",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Pensamiento matemático en primaria",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos NO es uno de los cinco procesos generales de la actividad matemática según los Estándares?",
+  "opciones": [
+   "Formular y resolver problemas",
+   "Comunicar",
+   "Copiar algoritmos del tablero",
+   "Razonar"
+  ],
+  "correcta": 2,
+  "explicacion": "Los cinco procesos son formular y resolver problemas; modelar procesos y fenómenos de la realidad; comunicar; razonar; y formular, comparar y ejercitar procedimientos y algoritmos.\n\nFuente: Estándares Básicos de Competencias (MEN, 2006), pág. 51 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Es uno de los procesos.",
+   "Es uno de los procesos.",
+   "Copiar no es un proceso matemático.",
+   "Es uno de los procesos."
+  ],
+  "pistas": [
+   "Busque la que no implica pensar.",
+   "Los procesos implican actividad del estudiante."
+  ]
+ },
+ {
+  "clave": "pri-ma-02",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Pensamiento matemático en primaria",
+  "contexto": "Los niños de segundo preguntan a sus compañeros cuál es su fruta favorita, hacen una tabla de conteo y una gráfica de barras, y deciden qué fruta pedir para el refrigerio.",
+  "enunciado": "¿Qué pensamiento matemático se trabaja principalmente?",
+  "opciones": [
+   "Pensamiento espacial",
+   "Pensamiento aleatorio",
+   "Pensamiento métrico",
+   "Pensamiento variacional"
+  ],
+  "correcta": 1,
+  "explicacion": "Recoger datos, organizarlos en tablas y gráficas e interpretarlos corresponde al pensamiento aleatorio y los sistemas de datos.\n\nFuente: Estándares Básicos de Competencias (MEN, 2006), pág. 64 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "No se trabaja con formas ni ubicación.",
+   "Recoger y organizar datos es pensamiento aleatorio.",
+   "No se trata de medir magnitudes.",
+   "No se trata de patrones ni de cambio."
+  ],
+  "pistas": [
+   "Piense en los datos.",
+   "Tablas y gráficas de barras."
+  ]
+ },
+ {
+  "clave": "pri-ma-03",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Pensamiento matemático en primaria",
+  "contexto": "",
+  "enunciado": "Para enseñar el valor posicional en segundo, ¿qué secuencia es más adecuada?",
+  "opciones": [
+   "Usar la calculadora desde el comienzo.",
+   "Agrupar objetos de a diez con material concreto, representar los grupos con dibujos y luego escribir los números con cifras.",
+   "Memorizar la tabla de unidades, decenas y centenas.",
+   "Explicar la regla en el tablero y hacer veinte ejercicios escritos."
+  ],
+  "correcta": 1,
+  "explicacion": "En los primeros grados conviene pasar de lo concreto a la representación y luego al símbolo, para construir el sentido del sistema de numeración.\n\nFuente: Estándares Básicos de Competencias (MEN, 2006), pág. 58 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "La calculadora no construye el concepto.",
+   "Va de lo concreto a lo simbólico.",
+   "Memorizar no construye el sentido.",
+   "Empieza por el símbolo sin comprensión."
+  ],
+  "pistas": [
+   "Primero manipular.",
+   "Luego representar y simbolizar."
+  ]
+ },
+ {
+  "clave": "pri-ma-04",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Pensamiento matemático en primaria",
+  "contexto": "",
+  "enunciado": "Los niños de tercero miden el largo del salón con sus pasos y obtienen resultados distintos. ¿Qué aprovechamiento pedagógico es mejor?",
+  "opciones": [
+   "Discutir por qué los resultados son distintos y llegar a la necesidad de una unidad de medida común.",
+   "Pasar al siguiente tema.",
+   "Decirles que se equivocaron y darles la medida correcta.",
+   "Pedir que repitan hasta que todos den igual."
+  ],
+  "correcta": 0,
+  "explicacion": "La diferencia entre las medidas permite construir la necesidad de unidades estandarizadas, propia del pensamiento métrico.\n\nFuente: Estándares Básicos de Competencias (MEN, 2006), pág. 63 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Convierte la diferencia en un problema para pensar.",
+   "Desperdicia la situación.",
+   "Desaprovecha la oportunidad de razonar.",
+   "Ignora la razón de la diferencia."
+  ],
+  "pistas": [
+   "La diferencia es una oportunidad.",
+   "Piense en la unidad común."
+  ]
+ },
+ {
+  "clave": "pri-ma-05",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Pensamiento matemático en primaria",
+  "contexto": "",
+  "enunciado": "La Ley 115 (art. 21, lit. e) pide en primaria desarrollar los conocimientos matemáticos para:",
+  "opciones": [
+   "Memorizar las tablas de multiplicar.",
+   "Manejar operaciones simples de cálculo y procedimientos lógicos elementales, y solucionar problemas que impliquen esos conocimientos.",
+   "Presentar las pruebas Saber 11.",
+   "Resolver ecuaciones de segundo grado."
+  ],
+  "correcta": 1,
+  "explicacion": "El literal e habla de manejar y utilizar operaciones simples de cálculo y procedimientos lógicos elementales en diferentes situaciones, y de la capacidad para solucionar problemas.\n\nFuente: Ley 115 de 1994, art. 21, lit. e",
+  "dificultad": 4,
+  "por_que": [
+   "La ley no lo plantea así.",
+   "Es lo que dice la ley.",
+   "No es un objetivo de la primaria.",
+   "No corresponde a la primaria."
+  ],
+  "pistas": [
+   "Piense en operaciones simples.",
+   "Incluye solucionar problemas."
+  ]
+ },
+ {
+  "clave": "pri-ma-06",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Pensamiento matemático en primaria",
+  "contexto": "",
+  "enunciado": "¿Qué situación problema es más adecuada para cuarto?",
+  "opciones": [
+   "«Para la salida pedagógica van 87 estudiantes y cada bus lleva 30. ¿Cuántos buses se necesitan? Explique cómo lo pensó».",
+   "«Resuelva: 345 × 12».",
+   "«Copie la tabla del 7 diez veces».",
+   "«Escriba la definición de multiplicación»."
+  ],
+  "correcta": 0,
+  "explicacion": "Un buen problema parte de un contexto que el estudiante reconoce, admite varias estrategias y pide explicar el razonamiento. Además, obliga a interpretar el residuo.\n\nFuente: Estándares Básicos de Competencias (MEN, 2006), pág. 51 del PDF (situación de elaboración propia)",
+  "dificultad": 4,
+  "por_que": [
+   "Tiene contexto, admite estrategias y pide explicar.",
+   "Es un ejercicio sin contexto.",
+   "Es repetición mecánica.",
+   "Definir no es resolver problemas."
+  ],
+  "pistas": [
+   "Busque un contexto real.",
+   "Que haya que explicar."
+  ]
+ },
+ {
+  "clave": "pri-ci-01",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Ciencias naturales y sociales en primaria",
+  "contexto": "",
+  "enunciado": "¿Cuáles son las tres columnas en que se organizan los Estándares de Ciencias Naturales y Sociales?",
+  "opciones": [
+   "Observar, memorizar y repetir.",
+   "Biología, química y física.",
+   "Me aproximo al conocimiento como científico(a), manejo conocimientos propios de las ciencias, y desarrollo compromisos personales y sociales.",
+   "Historia, geografía y democracia."
+  ],
+  "correcta": 2,
+  "explicacion": "Los Estándares de ciencias se organizan en tres columnas de acciones de pensamiento y producción.\n\nFuente: Estándares Básicos de Competencias (MEN, 2006), págs. 114 a 117 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "No es la organización de los Estándares.",
+   "Son disciplinas, no columnas de los Estándares.",
+   "Son las tres columnas.",
+   "Son disciplinas de sociales, no columnas."
+  ],
+  "pistas": [
+   "Una columna tiene que ver con actuar como científico.",
+   "Otra, con los compromisos."
+  ]
+ },
+ {
+  "clave": "pri-ci-02",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Ciencias naturales y sociales en primaria",
+  "contexto": "Los niños de primero observan con lupa hormigas en el patio, preguntan qué llevan y hacen conjeturas sobre a dónde van.",
+  "enunciado": "¿Qué columna de los Estándares de Ciencias Naturales trabaja principalmente?",
+  "opciones": [
+   "Me aproximo al conocimiento como científico(a) natural",
+   "Manejo conocimientos propios de las ciencias naturales",
+   "Desarrollo compromisos personales y sociales",
+   "Ninguna, porque es una actividad de juego"
+  ],
+  "correcta": 0,
+  "explicacion": "Observar, formular preguntas y explorar posibles respuestas es aproximarse al conocimiento como científico natural.\n\nFuente: Estándares Básicos de Competencias (MEN, 2006), pág. 117 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Observar, preguntar y conjeturar es actuar como científico.",
+   "Todavía no se centra en conceptos de las disciplinas.",
+   "No se trata de asumir compromisos.",
+   "La actividad tiene intención científica."
+  ],
+  "pistas": [
+   "Los niños preguntan y observan.",
+   "Piense en actuar como científicos."
+  ]
+ },
+ {
+  "clave": "pri-ci-03",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Ciencias naturales y sociales en primaria",
+  "contexto": "",
+  "enunciado": "Según los Estándares, la columna «manejo conocimientos propios de las ciencias» se apoya en que:",
+  "opciones": [
+   "Los conocimientos se memorizan para el examen.",
+   "Solo importan las actitudes.",
+   "Las competencias no necesitan conocimientos.",
+   "No puede haber competencias sin conocimientos."
+  ],
+  "correcta": 3,
+  "explicacion": "Los Estándares dicen que no puede haber competencias sin conocimientos, específicos de las disciplinas y de su articulación.\n\nFuente: Estándares Básicos de Competencias (MEN, 2006), pág. 114 del PDF",
+  "dificultad": 3,
+  "por_que": [
+   "No es el sentido de la columna.",
+   "Las actitudes son otra columna.",
+   "El documento dice lo contrario.",
+   "Es lo que dice el documento."
+  ],
+  "pistas": [
+   "Competencias y conocimientos van juntos.",
+   "Piense en la columna del medio."
+  ]
+ },
+ {
+  "clave": "pri-ci-04",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Ciencias naturales y sociales en primaria",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos es un DBA de Ciencias Naturales de primero?",
+  "opciones": [
+   "Analiza las leyes de Newton.",
+   "Clasifica los elementos de la tabla periódica.",
+   "Comprende que los seres vivos (plantas y animales) tienen características comunes y los diferencia de los objetos inertes.",
+   "Explica la estructura del átomo."
+  ],
+  "correcta": 2,
+  "explicacion": "Es uno de los DBA de primero: comprender que plantas y animales tienen características comunes (se alimentan, respiran, tienen un ciclo de vida, responden al entorno).\n\nFuente: Derechos Básicos de Aprendizaje de Ciencias Naturales V.1 (MEN, 2016), pág. 9 del PDF",
+  "dificultad": 2,
+  "por_que": [
+   "Es propio de grados superiores.",
+   "Es propio de grados superiores.",
+   "Es un DBA de primero.",
+   "Es propio de grados superiores."
+  ],
+  "pistas": [
+   "Piense en niños de seis años.",
+   "Plantas y animales."
+  ]
+ },
+ {
+  "clave": "pri-ci-05",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Ciencias naturales y sociales en primaria",
+  "contexto": "",
+  "enunciado": "Una docente de tercero trabaja con su grupo: «¿Cómo era el barrio cuando nuestros abuelos eran niños?». Entrevistan a las familias, comparan fotos viejas y nuevas y hacen una línea del tiempo. ¿Qué afirmación es correcta?",
+  "opciones": [
+   "Desarrolla la aproximación al conocimiento como científico social: preguntar, buscar información en fuentes y comparar cambios en el tiempo.",
+   "Es más propia de secundaria.",
+   "Solo sirve si al final hay un examen de fechas.",
+   "Es una actividad de lenguaje que no tiene que ver con ciencias sociales."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Estándares de Ciencias Sociales de 1.° a 3.° proponen que el estudiante haga preguntas sobre sí mismo y sus organizaciones sociales y reconozca cambios en el tiempo.\n\nFuente: Estándares Básicos de Competencias (MEN, 2006), pág. 116 del PDF (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Es aproximación al conocimiento como científico social.",
+   "Es propia de 1.° a 3.°.",
+   "El examen de fechas no es la finalidad.",
+   "Integra lenguaje, pero es central para sociales."
+  ],
+  "pistas": [
+   "Piense en preguntar e investigar.",
+   "Los cambios en el tiempo son de sociales."
+  ]
+ },
+ {
+  "clave": "pri-ci-06",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Ciencias naturales y sociales en primaria",
+  "contexto": "",
+  "enunciado": "Al cierre de un proyecto sobre los residuos del colegio, los estudiantes de quinto organizan una campaña de reciclaje y se turnan para vigilar las canecas. ¿Qué columna de los Estándares se evidencia principalmente?",
+  "opciones": [
+   "Me aproximo al conocimiento como científico(a)",
+   "Manejo conocimientos propios de las ciencias",
+   "Desarrollo compromisos personales y sociales",
+   "Ninguna, porque no es una clase"
+  ],
+  "correcta": 2,
+  "explicacion": "Asumir responsabilidades personales y sociales a partir de lo que se conoce corresponde a la columna de compromisos personales y sociales.\n\nFuente: Estándares Básicos de Competencias (MEN, 2006), pág. 115 del PDF (situación de elaboración propia)",
+  "dificultad": 4,
+  "por_que": [
+   "La campaña es una acción, no principalmente una indagación.",
+   "No se centra en conceptos.",
+   "Es asumir compromisos a partir de lo aprendido.",
+   "Hace parte del aprendizaje de ciencias."
+  ],
+  "pistas": [
+   "Los estudiantes asumen responsabilidades.",
+   "Es la tercera columna."
+  ]
+ },
+ {
+  "clave": "pri-pp-01",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Proyectos pedagógicos e integración curricular",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1860 de 1994 (art. 36), el proyecto pedagógico es:",
+  "opciones": [
+   "Un trabajo escrito que se entrega al final del año.",
+   "Una feria que organiza la institución una vez al año.",
+   "Una actividad extracurricular optativa.",
+   "Una actividad dentro del plan de estudios que de manera planificada ejercita al educando en la solución de problemas cotidianos."
+  ],
+  "correcta": 3,
+  "explicacion": "El artículo 36 define el proyecto pedagógico como una actividad dentro del plan de estudios que ejercita al educando en la solución de problemas cotidianos relacionados con su entorno.\n\nFuente: Decreto 1860 de 1994, art. 36",
+  "dificultad": 2,
+  "por_que": [
+   "No se reduce a un trabajo escrito.",
+   "No se reduce a un evento.",
+   "Está dentro del plan de estudios.",
+   "Es la definición del decreto."
+  ],
+  "pistas": [
+   "Está dentro del plan de estudios.",
+   "Resuelve problemas cotidianos."
+  ]
+ },
+ {
+  "clave": "pri-pp-02",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Proyectos pedagógicos e integración curricular",
+  "contexto": "",
+  "enunciado": "Según el mismo artículo 36, ¿qué función cumple el proyecto pedagógico?",
+  "opciones": [
+   "Calificar el comportamiento de los estudiantes.",
+   "Reemplazar las áreas obligatorias.",
+   "Correlacionar, integrar y hacer activos los conocimientos, habilidades, actitudes y valores logrados en diversas áreas.",
+   "Cumplir con un requisito administrativo."
+  ],
+  "correcta": 2,
+  "explicacion": "El artículo 36 dice que el proyecto cumple la función de correlacionar, integrar y hacer activos lo logrado en diversas áreas, así como la experiencia acumulada.\n\nFuente: Decreto 1860 de 1994, art. 36",
+  "dificultad": 3,
+  "por_que": [
+   "No es su función.",
+   "No reemplaza las áreas.",
+   "Es lo que dice el decreto.",
+   "Tiene una función pedagógica."
+  ],
+  "pistas": [
+   "Piense en integrar.",
+   "Las áreas se relacionan."
+  ]
+ },
+ {
+  "clave": "pri-pp-03",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Proyectos pedagógicos e integración curricular",
+  "contexto": "Los docentes de primaria de una sede rural quieren trabajar el tema del agua.",
+  "enunciado": "¿Qué propuesta aprovecha mejor la integración curricular?",
+  "opciones": [
+   "Que cada área haga su propia actividad sobre el agua, sin relación entre ellas.",
+   "Un proyecto alrededor de una pregunta del grupo, por ejemplo «¿por qué se inunda el patio?», al que aporten ciencias, matemáticas, lenguaje y sociales, con un producto final compartido.",
+   "Dedicar una semana a cada área por turnos.",
+   "Hacer una evaluación conjunta sin cambiar las clases."
+  ],
+  "correcta": 1,
+  "explicacion": "El proyecto pedagógico integra áreas alrededor de un problema real del entorno y termina en un producto que se comparte.\n\nFuente: Decreto 1860 de 1994, art. 36 (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "No integra: solo yuxtapone.",
+   "Integra áreas alrededor de un problema real.",
+   "No integra.",
+   "No cambia la enseñanza."
+  ],
+  "pistas": [
+   "Parte de una pregunta real.",
+   "Varias áreas aportan."
+  ]
+ },
+ {
+  "clave": "pri-pp-04",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Proyectos pedagógicos e integración curricular",
+  "contexto": "",
+  "enunciado": "Según el artículo 36 del Decreto 1860, la enseñanza obligatoria del artículo 14 de la Ley 115 se cumple:",
+  "opciones": [
+   "Bajo la modalidad de proyectos pedagógicos.",
+   "Con una semana cultural al año.",
+   "Con charlas de expertos externos.",
+   "Con una asignatura para cada tema."
+  ],
+  "correcta": 0,
+  "explicacion": "El artículo 36 dice que la enseñanza prevista en el artículo 14 de la Ley 115 se cumple bajo la modalidad de proyectos pedagógicos.\n\nFuente: Decreto 1860 de 1994, art. 36",
+  "dificultad": 4,
+  "por_que": [
+   "Es lo que dice el decreto.",
+   "No es lo que dice el decreto.",
+   "No es lo que dice el decreto.",
+   "No es lo que dice el decreto."
+  ],
+  "pistas": [
+   "Piense en proyectos.",
+   "Lo dice el mismo artículo 36."
+  ]
+ },
+ {
+  "clave": "pri-pp-05",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Proyectos pedagógicos e integración curricular",
+  "contexto": "",
+  "enunciado": "En un proyecto integrado, un docente teme que «se pierdan» los aprendizajes de matemáticas. ¿Qué es lo más acertado?",
+  "opciones": [
+   "Hacer el proyecto solo en las horas libres.",
+   "Abandonar los proyectos y volver a las clases por áreas.",
+   "Dejar matemáticas por fuera del proyecto.",
+   "Planear el proyecto con los aprendizajes de cada área explícitos, de modo que integrar no sea diluir."
+  ],
+  "correcta": 3,
+  "explicacion": "Un buen proyecto conserva los aprendizajes de cada área: la integración no significa que desaparezcan.\n\nFuente: Decreto 1860 de 1994, art. 36 (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "El proyecto hace parte del plan de estudios.",
+   "La integración bien planeada no exige abandonar los proyectos.",
+   "Desaprovecha la integración.",
+   "Hace explícitos los aprendizajes de cada área."
+  ],
+  "pistas": [
+   "Integrar no es diluir.",
+   "Cada área sabe qué aporta."
+  ]
+ },
+ {
+  "clave": "pri-pp-06",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Proyectos pedagógicos e integración curricular",
+  "contexto": "",
+  "enunciado": "¿Qué característica distingue un proyecto pedagógico bien planteado de una simple actividad temática?",
+  "opciones": [
+   "Que tenga muchas fichas de trabajo.",
+   "Que parta de un problema o pregunta real del grupo, que los estudiantes participen en su planeación y que termine en un producto que se comparte.",
+   "Que lo diseñe solo el docente y los estudiantes lo ejecuten.",
+   "Que dure exactamente un periodo académico."
+  ],
+  "correcta": 1,
+  "explicacion": "El proyecto pedagógico se relaciona con el entorno del estudiante y resuelve problemas cotidianos. La participación de los estudiantes y el producto final le dan sentido.\n\nFuente: Decreto 1860 de 1994, art. 36 (situación de elaboración propia)",
+  "dificultad": 4,
+  "por_que": [
+   "La cantidad de fichas no hace un proyecto.",
+   "Son rasgos de un buen proyecto.",
+   "Los estudiantes deben participar.",
+   "La duración se define en el plan de estudios."
+  ],
+  "pistas": [
+   "Piense en un problema real.",
+   "Los estudiantes participan."
+  ]
+ },
+ {
+  "clave": "pri-ev-01",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Evaluación formativa y promoción en primaria",
+  "contexto": "",
+  "enunciado": "¿Cuál es la escala de valoración nacional del Decreto 1290 de 2009?",
+  "opciones": [
+   "Notas de 1 a 10.",
+   "Desempeño superior, alto, básico y bajo.",
+   "Aprobado y reprobado.",
+   "Excelente, sobresaliente, aceptable, insuficiente y deficiente."
+  ],
+  "correcta": 1,
+  "explicacion": "Cada institución define su escala, pero debe expresar su equivalencia con la escala nacional: desempeño superior, alto, básico y bajo.\n\nFuente: Decreto 1290 de 2009, art. 5",
+  "dificultad": 2,
+  "por_que": [
+   "No es la escala nacional.",
+   "Es la escala nacional.",
+   "No es la escala nacional.",
+   "Era la escala de una norma anterior."
+  ],
+  "pistas": [
+   "Son cuatro niveles de desempeño.",
+   "Empieza por «superior»."
+  ]
+ },
+ {
+  "clave": "pri-ev-02",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Evaluación formativa y promoción en primaria",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1290, ¿quién determina los criterios de promoción?",
+  "opciones": [
+   "Cada docente en su área.",
+   "La secretaría de educación de cada municipio.",
+   "El Ministerio de Educación para todo el país.",
+   "Cada establecimiento educativo, en su sistema institucional de evaluación."
+  ],
+  "correcta": 3,
+  "explicacion": "Cada establecimiento educativo determina los criterios de promoción de acuerdo con su sistema institucional de evaluación.\n\nFuente: Decreto 1290 de 2009, art. 6",
+  "dificultad": 3,
+  "por_que": [
+   "Se definen institucionalmente.",
+   "No es lo que dice el decreto.",
+   "El decreto lo deja en manos de cada institución.",
+   "Es lo que dice el decreto."
+  ],
+  "pistas": [
+   "Piense en la autonomía institucional.",
+   "Están en el SIEE."
+  ]
+ },
+ {
+  "clave": "pri-ev-03",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Evaluación formativa y promoción en primaria",
+  "contexto": "En marzo, una docente de segundo nota que una estudiante domina con holgura los aprendizajes del grado en todas las áreas y en lo personal y social.",
+  "enunciado": "¿Qué procede según el Decreto 1290?",
+  "opciones": [
+   "Esperar al final del año para que pase directo a tercero.",
+   "Que en el primer periodo el consejo académico, con consentimiento de los padres, recomiende al consejo directivo la promoción anticipada.",
+   "Que la familia la cambie de colegio.",
+   "Promoverla de inmediato por decisión de la docente."
+  ],
+  "correcta": 1,
+  "explicacion": "Durante el primer periodo, el consejo académico, con consentimiento de los padres, recomienda al consejo directivo la promoción anticipada del estudiante con rendimiento superior.\n\nFuente: Decreto 1290 de 2009, art. 7",
+  "dificultad": 3,
+  "por_que": [
+   "La promoción anticipada se hace en el primer periodo.",
+   "Es el procedimiento del decreto.",
+   "No es lo que dice el decreto.",
+   "La docente no decide sola."
+  ],
+  "pistas": [
+   "Es en el primer periodo.",
+   "Intervienen dos consejos y la familia."
+  ]
+ },
+ {
+  "clave": "pri-ev-04",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Evaluación formativa y promoción en primaria",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos elementos debe contener el SIEE según el artículo 4 del Decreto 1290?",
+  "opciones": [
+   "El reglamento del restaurante escolar.",
+   "La lista de útiles escolares.",
+   "El horario de los docentes.",
+   "Los procesos de autoevaluación de los estudiantes."
+  ],
+  "correcta": 3,
+  "explicacion": "Entre los elementos del SIEE están los procesos de autoevaluación de los estudiantes, además de los criterios de evaluación y promoción, la escala, las estrategias de apoyo y los informes.\n\nFuente: Decreto 1290 de 2009, art. 4",
+  "dificultad": 3,
+  "por_que": [
+   "No es parte del SIEE.",
+   "No es parte del SIEE.",
+   "No es parte del SIEE.",
+   "Es uno de los elementos del SIEE."
+  ],
+  "pistas": [
+   "Piense en evaluación.",
+   "El estudiante también se evalúa."
+  ]
+ },
+ {
+  "clave": "pri-ev-05",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Evaluación formativa y promoción en primaria",
+  "contexto": "",
+  "enunciado": "Cuando una institución determina que un estudiante no puede ser promovido, el Decreto 1290 le exige:",
+  "opciones": [
+   "Garantizarle en todos los casos el cupo para que continúe con su proceso formativo.",
+   "Retirarlo de la institución.",
+   "Remitirlo a otra institución.",
+   "Exigir a la familia un compromiso disciplinario."
+  ],
+  "correcta": 0,
+  "explicacion": "El artículo 6 dice que, cuando un estudiante no puede ser promovido, la institución debe garantizarle en todos los casos el cupo para que continúe su proceso formativo.\n\nFuente: Decreto 1290 de 2009, art. 6",
+  "dificultad": 4,
+  "por_que": [
+   "Es lo que dice el decreto.",
+   "La norma dice lo contrario.",
+   "No es lo que dice el decreto.",
+   "No es lo que dice el decreto."
+  ],
+  "pistas": [
+   "Piense en el derecho a la educación.",
+   "La institución garantiza algo."
+  ]
+ },
+ {
+  "clave": "pri-ev-06",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Evaluación formativa y promoción en primaria",
+  "contexto": "",
+  "enunciado": "¿Qué práctica es más coherente con la evaluación formativa en primaria?",
+  "opciones": [
+   "Una sola prueba escrita al final del periodo.",
+   "Publicar las notas en el salón para motivar la competencia.",
+   "Criterios claros antes de la tarea, retroalimentación que dice qué está bien y cómo mejorar, y autoevaluación con preguntas sencillas.",
+   "Restar puntos por cada error sin explicar."
+  ],
+  "correcta": 2,
+  "explicacion": "El Decreto 1290 dice que la evaluación sirve para identificar ritmos y estilos, reorientar procesos y apoyar a los estudiantes, e incluye la autoevaluación.\n\nFuente: Decreto 1290 de 2009, arts. 3 y 4 (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Una prueba final no orienta el proceso.",
+   "Exponer las notas no es formativo.",
+   "Usa la evaluación para aprender.",
+   "Restar sin explicar no enseña."
+  ],
+  "pistas": [
+   "La evaluación sirve para aprender.",
+   "Piense en la retroalimentación."
+  ]
+ },
+ {
+  "clave": "pri-in-01",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Inclusión, convivencia y ciudadanía en primaria",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1421 de 2017, ¿qué es el PIAR?",
+  "opciones": [
+   "Un examen psicológico de ingreso.",
+   "Un formato de matrícula.",
+   "El Plan Individual de Ajustes Razonables: herramienta con los apoyos y ajustes que necesita un estudiante con discapacidad, insumo para la planeación de aula.",
+   "Un programa de refuerzo escolar."
+  ],
+  "correcta": 2,
+  "explicacion": "El PIAR es la herramienta que recoge los apoyos y ajustes razonables requeridos, basada en la valoración pedagógica y social, y es insumo para la planeación de aula.\n\nFuente: Decreto 1421 de 2017 (Decreto 1075, art. 2.3.3.5.1.4, num. 11)",
+  "dificultad": 2,
+  "por_que": [
+   "No es un examen de ingreso.",
+   "No es un formato de matrícula.",
+   "Es la definición del decreto.",
+   "No es un programa de refuerzo."
+  ],
+  "pistas": [
+   "Es individual.",
+   "Recoge ajustes."
+  ]
+ },
+ {
+  "clave": "pri-in-02",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Inclusión, convivencia y ciudadanía en primaria",
+  "contexto": "",
+  "enunciado": "¿Qué es el Diseño Universal del Aprendizaje (DUA) según el Decreto 1421?",
+  "opciones": [
+   "Un uniforme único para todos.",
+   "Un currículo distinto para los estudiantes con discapacidad.",
+   "Una propuesta que diseña entornos, programas y currículos accesibles para todos los estudiantes, a partir de reconocer y valorar la individualidad.",
+   "Un programa de computador."
+  ],
+  "correcta": 2,
+  "explicacion": "El DUA busca que las experiencias de aprendizaje sean accesibles y significativas para todos, con objetivos, métodos, materiales, apoyos y evaluaciones pensados desde las capacidades y realidades de los estudiantes.\n\nFuente: Decreto 1421 de 2017 (Decreto 1075, art. 2.3.3.5.1.4, num. 6)",
+  "dificultad": 3,
+  "por_que": [
+   "No tiene relación.",
+   "El DUA es para todos, no un currículo aparte.",
+   "Es la definición del decreto.",
+   "No es un software."
+  ],
+  "pistas": [
+   "Es para todos.",
+   "Se piensa desde el comienzo."
+  ]
+ },
+ {
+  "clave": "pri-in-03",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Inclusión, convivencia y ciudadanía en primaria",
+  "contexto": "En cuarto hay un estudiante con baja visión que tiene PIAR.",
+  "enunciado": "¿Qué hace mejor el docente para planear sus clases?",
+  "opciones": [
+   "Exigirle lo mismo que a los demás sin ningún ajuste.",
+   "Preparar una clase distinta solo para él, que trabaja aparte.",
+   "Esperar a que la docente de apoyo le enseñe.",
+   "Planear con DUA para todo el grupo (varias formas de presentar, de participar y de mostrar lo aprendido) y aplicar los ajustes del PIAR que aún necesite."
+  ],
+  "correcta": 3,
+  "explicacion": "Los ajustes razonables son los apoyos que persisten aun después de incorporar el DUA. La educación inclusiva busca el aprendizaje con pares en un ambiente común.\n\nFuente: Decreto 1421 de 2017 (Decreto 1075, art. 2.3.3.5.1.4) (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Desconoce los ajustes razonables.",
+   "Separarlo va contra la educación inclusiva.",
+   "El docente de aula es responsable de su enseñanza.",
+   "Combina DUA y ajustes razonables."
+  ],
+  "pistas": [
+   "Primero se planea para todos.",
+   "Luego, los ajustes específicos."
+  ]
+ },
+ {
+  "clave": "pri-in-04",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Inclusión, convivencia y ciudadanía en primaria",
+  "contexto": "",
+  "enunciado": "En el recreo, dos niños de tercero se pelean por un balón. ¿Qué respuesta es más formativa?",
+  "opciones": [
+   "Quitarles el balón y castigarlos sin recreo una semana.",
+   "Escuchar a cada uno, ayudarles a nombrar lo que sintieron y acordar con ellos una solución y una regla para usar el balón.",
+   "Ignorar la pelea porque es normal a esa edad.",
+   "Llamar de inmediato a las familias para que los recojan."
+  ],
+  "correcta": 1,
+  "explicacion": "La convivencia se aprende en lo cotidiano: escuchar, nombrar las emociones y construir acuerdos forma competencias ciudadanas.\n\nFuente: Ley 1620 de 2013; Estándares de Competencias Ciudadanas (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Castigar sin formar no enseña a resolver conflictos.",
+   "Forma en el manejo pacífico del conflicto.",
+   "Ignorar el conflicto no forma.",
+   "Es desproporcionado para una situación cotidiana."
+  ],
+  "pistas": [
+   "Piense en aprender a resolver conflictos.",
+   "Los acuerdos son clave."
+  ]
+ },
+ {
+  "clave": "pri-in-05",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Inclusión, convivencia y ciudadanía en primaria",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1421, la educación inclusiva busca promover el desarrollo, el aprendizaje y la participación de los estudiantes:",
+  "opciones": [
+   "Con pares de su misma edad, en un ambiente de aprendizaje común.",
+   "Solo en jornada contraria.",
+   "En aulas especiales separadas.",
+   "En instituciones especializadas por tipo de discapacidad."
+  ],
+  "correcta": 0,
+  "explicacion": "La definición de educación inclusiva del decreto habla de promover el desarrollo, el aprendizaje y la participación con pares de su misma edad, en un ambiente de aprendizaje común, sin discriminación ni exclusión.\n\nFuente: Decreto 1421 de 2017 (Decreto 1075, art. 2.3.3.5.1.4, num. 7)",
+  "dificultad": 4,
+  "por_que": [
+   "Es lo que dice el decreto.",
+   "No es lo que dice el decreto.",
+   "Va contra la educación inclusiva.",
+   "No es lo que dice el decreto."
+  ],
+  "pistas": [
+   "Piense en «común».",
+   "Con pares de su edad."
+  ]
+ },
+ {
+  "clave": "pri-in-06",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Inclusión, convivencia y ciudadanía en primaria",
+  "contexto": "",
+  "enunciado": "Un docente de quinto quiere fortalecer la convivencia del grupo. ¿Qué estrategia es más coherente con la formación ciudadana?",
+  "opciones": [
+   "Construir con los estudiantes los acuerdos del salón, revisarlos en una asamblea semanal y asignar roles rotativos en el trabajo en grupo.",
+   "Un reglamento escrito por el docente y firmado por los estudiantes.",
+   "Separar a los estudiantes «problema» en una fila aparte.",
+   "Premiar solo a los que no hablan en clase."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Estándares de Competencias Ciudadanas incluyen la participación y la responsabilidad democrática: construir acuerdos y participar en la vida del grupo.\n\nFuente: Estándares Básicos de Competencias Ciudadanas (situación de elaboración propia)",
+  "dificultad": 3,
+  "por_que": [
+   "Forma en participación y convivencia.",
+   "No hay construcción colectiva.",
+   "Etiqueta y excluye.",
+   "Premia el silencio, no la participación."
+  ],
+  "pistas": [
+   "Los estudiantes construyen los acuerdos.",
+   "Piense en participación democrática."
+  ]
+ }
+]

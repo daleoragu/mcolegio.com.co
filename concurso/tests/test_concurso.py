@@ -519,8 +519,9 @@ class PistasYPorQue(TestCase):
         self.assertEqual((p.dificultad, p.lista_pistas(), p.lista_por_que()), (4, ['Pista uno', 'Pista dos'], ['no 1', 'no 2', 'sí 3', 'no 4']))
 
     def test_ampliacion_bien_formada(self):
-        from concurso.banco import AMPLIACION, LENGUAJE, ORIENTACION
-        datos = [p for a in (AMPLIACION, ORIENTACION, LENGUAJE) for p in json.loads(a.read_text(encoding='utf-8'))]
+        from concurso.banco import AMPLIACION, LENGUAJE, ORIENTACION, PREESCOLAR, PRIMARIA
+        datos = [p for a in (AMPLIACION, ORIENTACION, LENGUAJE, PREESCOLAR, PRIMARIA)
+                 for p in json.loads(a.read_text(encoding='utf-8'))]
         claves = set()
         for p in datos:
             self.assertNotIn(p['clave'], claves)
@@ -707,6 +708,49 @@ class CapacitacionesPorCargo(TestCase):
         r = self.client.get('/concurso/men/dba-lenguaje/presentacion/')
         self.assertEqual(r.status_code, 200)
         self.assertNotContains(self.client.get('/concurso/guias/?ruta=matematicas'), 'Sistemas de significación y metacognición')
+
+    def test_unidades_de_preescolar_y_primaria_completas(self):
+        from collections import Counter
+        from concurso import lecciones as L
+        from concurso import normas as N
+        from concurso.banco import PREESCOLAR, PRIMARIA, cargar_base
+        from concurso.models import COMPONENTES, Guia
+        from concurso.views import _resumen_rutas
+        resumen = {x['id']: x for x in _resumen_rutas()}
+        for ruta, comp, archivo, primero in (
+                ('preescolar', 'disc_preescolar', PREESCOLAR, 'El preescolar en la ley y la educación inicial'),
+                ('primaria', 'disc_primaria', PRIMARIA, 'La básica primaria en la Ley General de Educación')):
+            datos = json.loads(archivo.read_text(encoding='utf-8'))
+            self.assertGreaterEqual(len(datos), 40, ruta)
+            self.assertEqual(cargar_base(archivo=archivo), 0)               # la migración ya las cargó
+            d = self.client.get(f'/concurso/preguntas/{ruta}/').json()['preguntas']
+            self.assertEqual(len([q for q in d if q['c'] == comp]), len(datos), ruta)
+            temas = {p['tema'] for p in datos}
+            guias = set(Guia.objects.filter(seccion=comp, rutas__contains=ruta).values_list('tema', flat=True))
+            self.assertEqual(temas, guias, ruta)
+            self.assertTrue(temas <= set(L.TEMA_LECCIONES), ruta)
+            self.assertEqual(set(L.ORDEN_TEMAS[comp]), temas, ruta)
+            self.assertTrue(all(L.existe(c) for t in temas for c in L.TEMA_LECCIONES[t]), ruta)
+            self.assertLess(max(Counter(p['correcta'] for p in datos).values()), len(datos) / 2, ruta)
+            self.assertTrue(resumen[ruta]['completa'], ruta)
+            temas_u = next(c for c in resumen[ruta]['componentes'] if c['id'] == comp)['temas']
+            self.assertEqual((temas_u[0], len(temas_u)), (primero, 8), ruta)
+            # la página lleva el nombre de la unidad en sus datos JSON (con los acentos escapados)
+            self.assertContains(self.client.get(f'/concurso/curso/{ruta}/'), json.dumps(COMPONENTES[comp])[1:-1])
+            for otra in ('matematicas', 'lenguaje', 'orientador'):
+                comps = {q['c'] for q in self.client.get(f'/concurso/preguntas/{otra}/').json()['preguntas']}
+                self.assertNotIn(comp, comps, otra)
+        # el decreto de educación inicial, con su presentación y citas que están en el texto oficial
+        self.assertIn('d1075-preescolar', N.por_componente()['disc_preescolar'])
+        for d in N.PRESENTACIONES['d1075-preescolar']:
+            if d.get('cita'):
+                self.assertTrue(N.cita('d1075-preescolar', d['art'], d['cita']), d['cita'])
+        self.assertEqual(self.client.get('/concurso/normas/d1075-preescolar/presentacion/').status_code, 200)
+        r = self.client.get('/concurso/normas/d1075-preescolar/')
+        self.assertContains(r, 'derecho impostergable')
+        for slug in ('lineamientos-preescolar', 'bases-curriculares', 'dba-transicion', 'dba-naturales'):
+            self.assertEqual(self.client.get(f'/concurso/men/{slug}/presentacion/').status_code, 200, slug)
+        self.assertNotContains(self.client.get('/concurso/guias/?ruta=matematicas'), 'Actividades rectoras')
 
     def test_guias_y_documentos_comunes_llegan_a_las_areas_nuevas(self):
         r = self.client.get('/concurso/guias/?ruta=lenguaje')
