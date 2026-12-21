@@ -153,6 +153,13 @@ class GuiasYDocumentos(TestCase):
         self.assertIn('<strong>fuerte</strong>', h)
         self.assertIn('<ul><li>uno</li><li>dos</li></ul>', h)
         self.assertIn('cd-destacado', h)
+        # enlaces: externos en pestaña nueva; internos solo dentro de /concurso/ (nunca a otro sitio)
+        h = a_html('[PDF](https://www.mineducacion.gov.co/a.pdf) · [Ley 1732](/concurso/normas/ley-1732-2014/)')
+        self.assertIn('<a href="https://www.mineducacion.gov.co/a.pdf" target="_blank"', h)
+        self.assertIn('<a href="/concurso/normas/ley-1732-2014/">Ley 1732</a>', h)
+        for malo in ('[x](//otro.com/concurso/)', '[x](/concurso//otro.com)', '[x](/\\otro.com)', '[x](javascript:alert(1))',
+                     '[x](/cuentas/salir/)', '[x](/concurso/a"onclick="b)'):
+            self.assertNotIn('<a ', a_html(malo), malo)
 
     def test_docente_ve_guias_de_su_ruta(self):
         from concurso.models import Guia
@@ -521,8 +528,9 @@ class PistasYPorQue(TestCase):
 
     def test_ampliacion_bien_formada(self):
         from concurso.banco import (AMPLIACION, FISICA, INGLES, LENGUAJE, NATURALES, ORIENTACION, PREESCOLAR, PRIMARIA,
-                                    QUIMICA)
-        datos = [p for a in (AMPLIACION, ORIENTACION, LENGUAJE, PREESCOLAR, PRIMARIA, INGLES, NATURALES, FISICA, QUIMICA)
+                                    QUIMICA, SOCIALES)
+        datos = [p for a in (AMPLIACION, ORIENTACION, LENGUAJE, PREESCOLAR, PRIMARIA, INGLES, NATURALES, FISICA, QUIMICA,
+                             SOCIALES)
                  for p in json.loads(a.read_text(encoding='utf-8'))]
         claves = set()
         for p in datos:
@@ -623,13 +631,13 @@ class CapacitacionesPorCargo(TestCase):
             self.assertTrue(all(c in COMPONENTES for c in r['componentes']))
 
     def test_un_area_nueva_ya_trae_las_unidades_comunes(self):
-        d = self.client.get('/concurso/preguntas/sociales/').json()['preguntas']
+        d = self.client.get('/concurso/preguntas/filosofia/').json()['preguntas']
         comps = {q['c'] for q in d}
         self.assertEqual(comps, {'basicas', 'lectura', 'pedagogica', 'normativa', 'situacional'})
         mat = self.client.get('/concurso/preguntas/matematicas/').json()['preguntas']
         self.assertEqual(len(d), len([q for q in mat if q['c'] != 'disciplinar']))
-        r = self.client.get('/concurso/curso/sociales/')
-        self.assertContains(r, 'Saberes de ciencias sociales')
+        r = self.client.get('/concurso/curso/filosofia/')
+        self.assertContains(r, 'Saberes de filosof')
         self.assertContains(r, 'muchos ejemplos de esta unidad son de clases de matem')   # nota honesta en pedagogía
         self.assertContains(r, '5 de 6 listas')
 
@@ -716,7 +724,7 @@ class CapacitacionesPorCargo(TestCase):
         from concurso import lecciones as L
         from concurso import normas as N
         from concurso import referentes as R
-        from concurso.banco import FISICA, INGLES, NATURALES, PREESCOLAR, PRIMARIA, QUIMICA, cargar_base
+        from concurso.banco import FISICA, INGLES, NATURALES, PREESCOLAR, PRIMARIA, QUIMICA, SOCIALES, cargar_base
         from concurso.models import COMPONENTES, Guia
         from concurso.views import _resumen_rutas
         resumen = {x['id']: x for x in _resumen_rutas()}
@@ -726,7 +734,8 @@ class CapacitacionesPorCargo(TestCase):
                 ('ingles', 'disc_ingles', INGLES, 'Referentes y política de bilingüismo'),
                 ('naturales', 'disc_naturales', NATURALES, 'Referentes y sentido del área de ciencias naturales'),
                 ('fisica', 'disc_fisica', FISICA, 'La física en el currículo y sus referentes'),
-                ('quimica', 'disc_quimica', QUIMICA, 'La química en el currículo y sus referentes')):
+                ('quimica', 'disc_quimica', QUIMICA, 'La química en el currículo y sus referentes'),
+                ('sociales', 'disc_sociales', SOCIALES, 'Referentes y sentido del área de ciencias sociales')):
             datos = json.loads(archivo.read_text(encoding='utf-8'))
             self.assertGreaterEqual(len(datos), 40, ruta)
             self.assertEqual(cargar_base(archivo=archivo), 0)               # la migración ya las cargó
@@ -792,6 +801,24 @@ class CapacitacionesPorCargo(TestCase):
                 self.assertIn(comp, R.REFERENTES[slug]['comps'])
         self.assertNotContains(self.client.get('/concurso/guias/?ruta=naturales'), 'Dinámica: fuerzas y leyes de Newton')
         self.assertContains(self.client.get('/concurso/guias/?ruta=fisica'), 'Dinámica: fuerzas y leyes de Newton')
+        # ciencias sociales: Ley 1874 (historia), Cátedra de la Paz, Cátedra de Estudios Afrocolombianos y referentes MEN
+        for slug, frase in (('ley-1874-2017', 'Historia de Colombia'), ('ley-1732-2014', 'pénsum académico flexible'),
+                            ('d1075-catedra-paz', 'al menos dos (2)'),
+                            ('d1075-afrocolombianos', 'Cátedra de Estudios Afrocolombianos')):
+            self.assertIn(slug, por_comp['disc_sociales'])
+            for d in N.PRESENTACIONES[slug]:
+                if d.get('cita'):
+                    self.assertTrue(N.cita(slug, d['art'], d['cita']), d['cita'])
+            self.assertEqual(self.client.get(f'/concurso/normas/{slug}/presentacion/').status_code, 200, slug)
+            self.assertContains(self.client.get(f'/concurso/normas/{slug}/'), frase)
+        self.assertTrue({'ley-115-1994', 'decreto-1290-2009', 'constitucion-1991'} <= set(por_comp['disc_sociales']))
+        self.assertIn('ley-1732-2014', por_comp['convivencia'])
+        for slug in ('lineamientos-sociales', 'estandares-sociales', 'dba-sociales', 'competencias-ciudadanas'):
+            self.assertIn('disc_sociales', R.REFERENTES[slug]['comps'])
+            self.assertEqual(self.client.get(f'/concurso/men/{slug}/presentacion/').status_code, 200, slug)
+            self.assertEqual(self.client.get(f'/concurso/men/{slug}/orbita/').status_code, 200, slug)
+        self.assertNotContains(self.client.get('/concurso/guias/?ruta=matematicas'), 'Cátedra de Estudios Afrocolombianos')
+        self.assertContains(self.client.get('/concurso/guias/?ruta=sociales'), 'Historia de Colombia y pensamiento histórico')
 
     def test_material_al_inicio_del_curso_y_de_cada_unidad(self):
         # Guías de estudio, normas y documentos a la mano al abrir la unidad (no solo en las pestañas de arriba).

@@ -134,6 +134,16 @@ TEMA_LECCIONES = {
     'Soluciones, gases, equilibrio y pH': ['m:dba-naturales', 'm:estandares-naturales'],
     'Química orgánica y biomoléculas': ['m:dba-naturales'],
     'Didáctica, laboratorio seguro y química ambiental': ['n:decreto-1290-2009', 'n:d1075-ambiental'],
+    # Saberes de ciencias sociales (docente de ciencias sociales)
+    'Referentes y sentido del área de ciencias sociales': ['n:ley-115-1994', 'm:lineamientos-sociales'],
+    'Lineamientos: ejes generadores y enfoque problematizador': ['m:lineamientos-sociales'],
+    'Estándares de ciencias sociales: columnas y relaciones': ['m:estandares-sociales'],
+    'Historia de Colombia y pensamiento histórico': ['n:ley-1874-2017', 'm:dba-sociales'],
+    'Geografía: relaciones espaciales y ambientales': ['m:dba-sociales', 'm:estandares-sociales'],
+    'Constitución, democracia y participación': ['n:constitucion-1991', 'm:competencias-ciudadanas'],
+    'Cátedra de la Paz y Cátedra de Estudios Afrocolombianos': ['n:ley-1732-2014', 'n:d1075-catedra-paz',
+                                                                'n:d1075-afrocolombianos'],
+    'Didáctica y evaluación en ciencias sociales': ['n:decreto-1290-2009', 'm:dba-sociales'],
 }
 
 
@@ -168,6 +178,13 @@ ORDEN_TEMAS = {
                        'Ciencia, tecnología y sociedad', 'Educación ambiental y PRAE', 'Didáctica y evaluación en ciencias'],
     'disc_fisica': ['La física en el currículo y sus referentes', 'Cinemática: describir el movimiento', 'Dinámica: fuerzas y leyes de Newton', 'Trabajo, energía y su conservación', 'Fluidos y termodinámica', 'Ondas, sonido y luz', 'Electricidad y magnetismo', 'Didáctica y evaluación de la física'],
     'disc_quimica': ['La química en el currículo y sus referentes', 'Materia: propiedades, estados y mezclas', 'Estructura atómica y tabla periódica', 'Enlace químico y nomenclatura inorgánica', 'Reacciones químicas y estequiometría', 'Soluciones, gases, equilibrio y pH', 'Química orgánica y biomoléculas', 'Didáctica, laboratorio seguro y química ambiental'],
+    'disc_sociales': ['Referentes y sentido del área de ciencias sociales',
+                      'Lineamientos: ejes generadores y enfoque problematizador',
+                      'Estándares de ciencias sociales: columnas y relaciones',
+                      'Historia de Colombia y pensamiento histórico', 'Geografía: relaciones espaciales y ambientales',
+                      'Constitución, democracia y participación',
+                      'Cátedra de la Paz y Cátedra de Estudios Afrocolombianos',
+                      'Didáctica y evaluación en ciencias sociales'],
 }
 
 
