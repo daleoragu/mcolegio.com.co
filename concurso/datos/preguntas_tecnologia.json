@@ -1,0 +1,1346 @@
+[
+ {
+  "clave": "tec-ley-01",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "La tecnología e informática en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Qué numeral del artículo 23 de la Ley 115 de 1994 establece el área de «Tecnología e informática»?",
+  "opciones": [
+   "El numeral 3.",
+   "El numeral 5.",
+   "El numeral 7.",
+   "El numeral 9."
+  ],
+  "correcta": 3,
+  "explicacion": "El artículo 23 de la Ley 115 enumera las áreas obligatorias y fundamentales; el numeral 9 es «Tecnología e informática».\n\nFuente: Ley 115 de 1994, art. 23",
+  "dificultad": 2,
+  "por_que": [
+   "El 3 es educación artística y cultural.",
+   "El 5 es educación física, recreación y deportes.",
+   "El 7 es humanidades, lengua castellana e idiomas extranjeros.",
+   "Es el numeral 9."
+  ],
+  "pistas": [
+   "Es el último numeral de la lista."
+  ]
+ },
+ {
+  "clave": "tec-ley-02",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "La tecnología e informática en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Cuál de los fines de la educación (art. 5 de la Ley 115) se relaciona más directamente con el área de tecnología?",
+  "opciones": [
+   "La formación en el respeto a la autoridad legítima y a la ley.",
+   "El estudio de la cultura nacional y la diversidad étnica.",
+   "La formación para la salud y la higiene.",
+   "La promoción de la capacidad para crear, investigar y adoptar la tecnología que requieren los procesos de desarrollo del país."
+  ],
+  "correcta": 3,
+  "explicacion": "El fin 13 del artículo 5 habla de «La promoción en la persona y en la sociedad de la capacidad para crear, investigar, adoptar la tecnología que se requiere en los procesos de desarrollo del país».\n\nFuente: Ley 115 de 1994, art. 5, numeral 13",
+  "dificultad": 2,
+  "por_que": [
+   "Es el fin 4.",
+   "Es el fin 6.",
+   "Es el fin 12.",
+   "Es el fin 13."
+  ],
+  "pistas": [
+   "Busque los verbos crear, investigar y adoptar."
+  ]
+ },
+ {
+  "clave": "tec-ley-03",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "La tecnología e informática en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "Según el artículo 39 de la Ley 1341 de 2009, el Ministerio TIC apoyará al MEN para, entre otras cosas:",
+  "opciones": [
+   "Reemplazar a los docentes de tecnología por plataformas virtuales.",
+   "Vender computadores a los estudiantes.",
+   "Incluir la cátedra de TIC en todo el sistema educativo, desde la infancia.",
+   "Eliminar el área de tecnología de la básica primaria."
+  ],
+  "correcta": 2,
+  "explicacion": "El artículo 39 enumera, entre otros apoyos, «Poner en marcha un Sistema Nacional de alfabetización digital», «Capacitar en TIC a docentes de todos los niveles» e «Incluir la cátedra de TIC en todo el sistema educativo, desde la infancia».\n\nFuente: Ley 1341 de 2009, art. 39",
+  "dificultad": 2,
+  "por_que": [
+   "La ley habla de capacitar a los docentes, no de reemplazarlos.",
+   "No es una función del artículo 39.",
+   "Es el numeral 4 del artículo 39.",
+   "Es lo contrario de lo que dice la ley."
+  ],
+  "pistas": [
+   "Piense en la palabra «cátedra»."
+  ]
+ },
+ {
+  "clave": "tec-ley-04",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "La tecnología e informática en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "Una coordinadora pregunta si las tablas de la Guía 30 son un programa obligatorio que debe copiarse tal cual. ¿Qué responde la guía?",
+  "opciones": [
+   "Que sí, son el plan de estudios único del país.",
+   "Que solo aplican a colegios técnicos.",
+   "Que reemplazan el PEI.",
+   "Que son un referente: cada institución diseña sus planes académicos acordes con su PEI."
+  ],
+  "correcta": 3,
+  "explicacion": "La Guía 30 presenta las tablas como un referente útil para elaborar planes de estudio; a cada institución le corresponde diseñar sus planes «acordes con su Proyecto Educativo Institucional» (pág. 13).\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 13",
+  "dificultad": 2,
+  "por_que": [
+   "No hay plan único obligatorio.",
+   "Aplican a toda la básica y la media.",
+   "El PEI es el marco, no se reemplaza.",
+   "Es lo que dice la guía."
+  ],
+  "pistas": [
+   "La guía habla de autonomía institucional."
+  ]
+ },
+ {
+  "clave": "tec-ley-05",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "La tecnología e informática en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Por qué la Guía 30 habla de la condición transversal de la educación en tecnología?",
+  "opciones": [
+   "Porque es un campo interdisciplinario presente en todas las áreas obligatorias y fundamentales.",
+   "Porque solo se enseña en la media técnica.",
+   "Porque la dicta cualquier docente sin formación.",
+   "Porque no tiene contenidos propios."
+  ],
+  "correcta": 0,
+  "explicacion": "La guía entiende la educación en tecnología como un campo de naturaleza interdisciplinaria, presente «en todas las áreas obligatorias y fundamentales de la educación Básica y Media» (pág. 3).\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 3",
+  "dificultad": 2,
+  "por_que": [
+   "Es la razón de la guía.",
+   "Se enseña en todos los grados.",
+   "La transversalidad no elimina la formación docente.",
+   "Sí tiene contenidos y competencias propias."
+  ],
+  "pistas": [
+   "Transversal: atraviesa las demás áreas."
+  ]
+ },
+ {
+  "clave": "tec-ley-06",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "La tecnología e informática en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "En la secundaria, la Ley 115 (art. 22, literal g) propone como objetivo:",
+  "opciones": [
+   "La iniciación en los campos más avanzados de la tecnología moderna y el entrenamiento en disciplinas, procesos y técnicas socialmente útiles.",
+   "La certificación de los estudiantes como técnicos en sistemas.",
+   "El aprendizaje exclusivo de programación.",
+   "La reparación de equipos del colegio."
+  ],
+  "correcta": 0,
+  "explicacion": "El literal g del artículo 22 dice: «La iniciación en los campos más avanzados de la tecnología moderna y el entrenamiento en disciplinas, procesos y técnicas que le permitan el ejercicio de una función socialmente útil».\n\nFuente: Ley 115 de 1994, art. 22, literal g",
+  "dificultad": 3,
+  "por_que": [
+   "Es el literal g del artículo 22.",
+   "La secundaria no certifica técnicos.",
+   "La ley no lo reduce a programación.",
+   "No es un objetivo legal."
+  ],
+  "pistas": [
+   "La palabra clave es «iniciación»."
+  ]
+ },
+ {
+  "clave": "tec-con-01",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Conceptos básicos: artefactos, procesos y sistemas",
+  "contexto": "",
+  "enunciado": "Según la Guía 30, la tecnología como actividad humana busca:",
+  "opciones": [
+   "Producir únicamente computadores y software.",
+   "Explicar los fenómenos naturales.",
+   "Resolver problemas y satisfacer necesidades transformando el entorno con el uso racional, crítico y creativo de recursos y conocimientos.",
+   "Reemplazar el trabajo humano."
+  ],
+  "correcta": 2,
+  "explicacion": "La tecnología «busca resolver problemas y satisfacer necesidades individuales y sociales, transformando el entorno y la naturaleza mediante la utilización racional, crítica y creativa de recursos y conocimientos» (pág. 5).\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 5",
+  "dificultad": 2,
+  "por_que": [
+   "Es la concepción popular restringida.",
+   "Explicar el mundo natural es propósito de la ciencia.",
+   "Es la definición de la guía.",
+   "No es la definición."
+  ],
+  "pistas": [
+   "Problemas, necesidades y transformación del entorno."
+  ]
+ },
+ {
+  "clave": "tec-con-02",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Conceptos básicos: artefactos, procesos y sistemas",
+  "contexto": "",
+  "enunciado": "El acueducto de un municipio, con su bocatoma, planta de tratamiento, tuberías y usuarios, es un ejemplo de:",
+  "opciones": [
+   "Artefacto.",
+   "Descubrimiento.",
+   "Sistema tecnológico.",
+   "Técnica artesanal."
+  ],
+  "correcta": 2,
+  "explicacion": "Los sistemas son conjuntos de elementos ligados por relaciones estructurales o funcionales para lograr un objetivo; involucran componentes, procesos y flujos de energía e información.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 7",
+  "dificultad": 2,
+  "por_que": [
+   "Un artefacto es un dispositivo o herramienta concreta.",
+   "No es un hallazgo de un fenómeno.",
+   "Es un sistema.",
+   "Involucra mucho más que un saber-hacer empírico."
+  ],
+  "pistas": [
+   "Muchos elementos trabajando juntos para un objetivo."
+  ]
+ },
+ {
+  "clave": "tec-con-03",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Conceptos básicos: artefactos, procesos y sistemas",
+  "contexto": "",
+  "enunciado": "¿Qué diferencia la tecnología de la técnica según la Guía 30?",
+  "opciones": [
+   "La técnica es moderna y la tecnología es antigua.",
+   "La tecnología solo usa máquinas eléctricas.",
+   "No hay diferencia.",
+   "La técnica es el saber-hacer empírico; la tecnología responde al saber cómo hacer y por qué, y está más vinculada con la ciencia."
+  ],
+  "correcta": 3,
+  "explicacion": "La técnica («techne») es el saber-hacer empírico o artesanal; la tecnología involucra el «logos»: el saber cómo hacer y por qué.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 7",
+  "dificultad": 2,
+  "por_que": [
+   "Es al revés históricamente.",
+   "No es un criterio de la guía.",
+   "La guía sí las distingue.",
+   "Es la diferencia que plantea la guía."
+  ],
+  "pistas": [
+   "Piense en el «logos»."
+  ]
+ },
+ {
+  "clave": "tec-con-04",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Conceptos básicos: artefactos, procesos y sistemas",
+  "contexto": "",
+  "enunciado": "¿En qué se diferencian la ciencia y la tecnología según su propósito?",
+  "opciones": [
+   "La ciencia busca entender el mundo natural y la tecnología lo modifica para satisfacer necesidades humanas.",
+   "La ciencia es práctica y la tecnología teórica.",
+   "La ciencia es solo de laboratorio y la tecnología solo de fábrica.",
+   "No se relacionan."
+  ],
+  "correcta": 0,
+  "explicacion": "La guía dice: «la ciencia busca entender el mundo natural y la tecnología modifica el mundo para satisfacer necesidades humanas» (pág. 7). Aun así, están estrechamente relacionadas.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 7",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo que dice la guía.",
+   "No es así.",
+   "Es una simplificación falsa.",
+   "Se afectan mutuamente."
+  ],
+  "pistas": [
+   "Entender frente a modificar."
+  ]
+ },
+ {
+  "clave": "tec-con-05",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Conceptos básicos: artefactos, procesos y sistemas",
+  "contexto": "",
+  "enunciado": "Un docente pide a sus estudiantes describir las fases para elaborar arepas en una planta: moler, amasar, moldear, asar y empacar. ¿Qué manifestación de la tecnología analizan?",
+  "opciones": [
+   "Un artefacto.",
+   "Un descubrimiento.",
+   "Un sistema de información.",
+   "Un proceso."
+  ],
+  "correcta": 3,
+  "explicacion": "Los procesos son fases sucesivas de operaciones que transforman recursos y situaciones para obtener productos o servicios.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 6",
+  "dificultad": 2,
+  "por_que": [
+   "No analizan un objeto aislado.",
+   "No es un hallazgo de la naturaleza.",
+   "No es el foco.",
+   "Es una secuencia de fases de transformación."
+  ],
+  "pistas": [
+   "Fases sucesivas."
+  ]
+ },
+ {
+  "clave": "tec-con-06",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Conceptos básicos: artefactos, procesos y sistemas",
+  "contexto": "",
+  "enunciado": "¿Cuál de estas afirmaciones refleja la concepción amplia de tecnología de la Guía 30?",
+  "opciones": [
+   "La tecnología incluye artefactos tangibles e intangibles, como las organizaciones o los programas, además de personas, infraestructura y procesos.",
+   "La tecnología es lo mismo que los computadores.",
+   "La tecnología solo existe desde la Revolución Industrial.",
+   "La tecnología es un tema exclusivo de los ingenieros."
+  ],
+  "correcta": 0,
+  "explicacion": "La guía advierte que la tecnología es mucho más que sus productos tangibles e incluye organizaciones, programas, personas, infraestructura y procesos.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), págs. 5-6",
+  "dificultad": 2,
+  "por_que": [
+   "Es la concepción amplia.",
+   "Es la concepción popular restringida.",
+   "La guía muestra su evolución histórica desde mucho antes.",
+   "Es asunto de todos."
+  ],
+  "pistas": [
+   "Va más allá de los aparatos."
+  ]
+ },
+ {
+  "clave": "tec-inn-01",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Innovación, invención, descubrimiento y diseño",
+  "contexto": "",
+  "enunciado": "La creación del primer teléfono es un ejemplo de:",
+  "opciones": [
+   "Innovación.",
+   "Descubrimiento.",
+   "Invención.",
+   "Mantenimiento."
+  ],
+  "correcta": 2,
+  "explicacion": "La invención corresponde a «un nuevo producto, sistema o proceso inexistente hasta el momento» (pág. 8); la guía cita el primer teléfono entre sus ejemplos.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 8",
+  "dificultad": 2,
+  "por_que": [
+   "La innovación mejora algo existente.",
+   "El descubrimiento es un fenómeno natural oculto.",
+   "Es una invención.",
+   "No aplica."
+  ],
+  "pistas": [
+   "No existía antes."
+  ]
+ },
+ {
+  "clave": "tec-inn-02",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Innovación, invención, descubrimiento y diseño",
+  "contexto": "",
+  "enunciado": "Una empresa mejora la batería de un celular para que dure el doble y la lleva al mercado. Esto es:",
+  "opciones": [
+   "Invención.",
+   "Descubrimiento.",
+   "Innovación.",
+   "Técnica."
+  ],
+  "correcta": 2,
+  "explicacion": "La innovación introduce cambios para mejorar artefactos, procesos y sistemas existentes y los lleva a su uso efectivo en la sociedad, usualmente con comercialización.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 8",
+  "dificultad": 2,
+  "por_que": [
+   "El celular ya existía.",
+   "No es un fenómeno natural.",
+   "Es innovación.",
+   "No es el concepto."
+  ],
+  "pistas": [
+   "Mejora algo que ya existe."
+  ]
+ },
+ {
+  "clave": "tec-inn-03",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Innovación, invención, descubrimiento y diseño",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos es un descubrimiento y no una invención?",
+  "opciones": [
+   "La penicilina.",
+   "La bombilla eléctrica.",
+   "El disco compacto.",
+   "El láser."
+  ],
+  "correcta": 0,
+  "explicacion": "El descubrimiento es el hallazgo de un fenómeno oculto o desconocido; la guía menciona la gravedad, la penicilina, el carbono catorce o un nuevo planeta.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 8",
+  "dificultad": 2,
+  "por_que": [
+   "Es un descubrimiento.",
+   "Es una invención.",
+   "Es una invención.",
+   "Es una invención."
+  ],
+  "pistas": [
+   "Algo que ya existía en la naturaleza."
+  ]
+ },
+ {
+  "clave": "tec-inn-04",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Innovación, invención, descubrimiento y diseño",
+  "contexto": "",
+  "enunciado": "En el diseño tecnológico, ¿qué son las restricciones?",
+  "opciones": [
+   "Las ideas que el docente prohíbe.",
+   "Las normas de convivencia del aula.",
+   "Los errores del prototipo.",
+   "Los límites dentro de los cuales debe funcionar la solución, como materiales, costo o tiempo."
+  ],
+  "correcta": 3,
+  "explicacion": "El diseño usa recursos limitados, en el marco de condiciones y restricciones, para dar respuesta a las especificaciones deseadas.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 9",
+  "dificultad": 2,
+  "por_que": [
+   "No se refiere a prohibiciones arbitrarias.",
+   "No es el sentido técnico.",
+   "Las fallas son otra cosa.",
+   "Son los límites del diseño."
+  ],
+  "pistas": [
+   "Recursos limitados."
+  ]
+ },
+ {
+  "clave": "tec-inn-05",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Innovación, invención, descubrimiento y diseño",
+  "contexto": "",
+  "enunciado": "Un grupo bocetó tres soluciones para un bebedero escolar, eligió una, construyó el prototipo y al probarlo notó que se desborda. ¿Qué momento del diseño sigue?",
+  "opciones": [
+   "Evaluar la solución y proponer mejoras.",
+   "Abandonar el proyecto.",
+   "Empezar un tema distinto.",
+   "Pedirle al docente que lo arregle."
+  ],
+  "correcta": 0,
+  "explicacion": "La guía reconoce momentos del diseño: identificar el problema, buscar información y generar alternativas, y desarrollar y evaluar la solución elegida para proponer mejoras.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 9",
+  "dificultad": 2,
+  "por_que": [
+   "Es el momento que sigue.",
+   "El error es parte del proceso.",
+   "Se pierde el aprendizaje.",
+   "El proceso es de los estudiantes."
+  ],
+  "pistas": [
+   "Probar, evaluar, mejorar."
+  ]
+ },
+ {
+  "clave": "tec-inn-06",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Innovación, invención, descubrimiento y diseño",
+  "contexto": "",
+  "enunciado": "Según la Guía 30, el proceso de diseño:",
+  "opciones": [
+   "Sigue siempre los mismos pasos y da un único resultado correcto.",
+   "Consiste en copiar soluciones existentes.",
+   "Solo se aplica en la universidad.",
+   "Tiene caminos diversos y resultados distintos, y desarrolla procesos cognitivos, creativos, crítico-valorativos y transformadores."
+  ],
+  "correcta": 3,
+  "explicacion": "Los caminos de los diseñadores no son siempre los mismos y «los resultados son diversos» (pág. 9); por eso dan lugar a procesos cognitivos, creativos, crítico-valorativos y transformadores.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 9",
+  "dificultad": 3,
+  "por_que": [
+   "La guía dice lo contrario.",
+   "Diseñar implica crear.",
+   "Se trabaja desde la escuela.",
+   "Es lo que plantea la guía."
+  ],
+  "pistas": [
+   "Muchos caminos."
+  ]
+ },
+ {
+  "clave": "tec-tic-01",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Informática y TIC en la educación en tecnología",
+  "contexto": "",
+  "enunciado": "Según la Guía 30, la informática es:",
+  "opciones": [
+   "El conjunto de conocimientos científicos y tecnológicos que hacen posible el acceso, la búsqueda y el manejo de la información por medio de procesadores.",
+   "Lo mismo que la tecnología.",
+   "La enseñanza de mecanografía.",
+   "El área que reemplaza a la tecnología en la media."
+  ],
+  "correcta": 0,
+  "explicacion": "«La informática se refiere al conjunto de conocimientos científicos y tecnológicos que hacen posible el acceso, la búsqueda y el manejo de la información por medio de procesadores» (pág. 9).\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 9",
+  "dificultad": 2,
+  "por_que": [
+   "Es la definición de la guía.",
+   "Es una parte de la tecnología.",
+   "Es una visión antigua y reducida.",
+   "No la reemplaza."
+  ],
+  "pistas": [
+   "Información y procesadores."
+  ]
+ },
+ {
+  "clave": "tec-tic-02",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Informática y TIC en la educación en tecnología",
+  "contexto": "",
+  "enunciado": "La informática hace parte de un campo más amplio llamado:",
+  "opciones": [
+   "Ciencias de la computación únicamente.",
+   "Electrónica industrial.",
+   "Tecnologías de la Información y la Comunicación (TIC).",
+   "Robótica."
+  ],
+  "correcta": 2,
+  "explicacion": "La guía dice que la informática hace parte de las TIC, cuyas manifestaciones cotidianas son el teléfono digital, la radio, la televisión, los computadores, las redes e Internet.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 9",
+  "dificultad": 2,
+  "por_que": [
+   "No es el campo que nombra la guía.",
+   "No es el campo.",
+   "Es el campo que nombra la guía.",
+   "La robótica es otra aplicación."
+  ],
+  "pistas": [
+   "Su sigla tiene tres letras."
+  ]
+ },
+ {
+  "clave": "tec-tic-03",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Informática y TIC en la educación en tecnología",
+  "contexto": "",
+  "enunciado": "Un colegio recibe 40 tabletas y el rector afirma: «Con esto ya tenemos educación en tecnología». ¿Qué le recordaría la Guía 30?",
+  "opciones": [
+   "Que tiene razón: los aparatos garantizan la cultura tecnológica.",
+   "Que las tabletas están prohibidas en el aula.",
+   "Que los computadores contribuyen a la educación en tecnología, pero no son sinónimos de ella.",
+   "Que solo sirven para la clase de inglés."
+  ],
+  "correcta": 2,
+  "explicacion": "La guía reitera que los computadores «no son sinónimos» de la educación en tecnología y que usar artefactos sofisticados no implica necesariamente una cultura tecnológica (pág. 26).\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 26",
+  "dificultad": 2,
+  "por_que": [
+   "La guía dice lo contrario.",
+   "No hay tal prohibición.",
+   "Es la advertencia de la guía.",
+   "Sirven a muchas áreas."
+  ],
+  "pistas": [
+   "Herramienta no es lo mismo que formación."
+  ]
+ },
+ {
+  "clave": "tec-tic-04",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Informática y TIC en la educación en tecnología",
+  "contexto": "",
+  "enunciado": "¿Cuál es un uso de la informática como herramienta en la educación en tecnología según la Guía 30?",
+  "opciones": [
+   "La simulación, el diseño asistido y el trabajo colaborativo.",
+   "Reemplazar la construcción de prototipos.",
+   "Calificar automáticamente a los estudiantes.",
+   "Eliminar las salidas de campo."
+  ],
+  "correcta": 0,
+  "explicacion": "La guía menciona la búsqueda, selección, organización, almacenamiento, recuperación y visualización de información, además de la simulación, el diseño asistido, la manufactura y el trabajo colaborativo.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 10",
+  "dificultad": 2,
+  "por_que": [
+   "Son usos que menciona la guía.",
+   "No los reemplaza.",
+   "No es lo que plantea la guía.",
+   "La guía promueve las salidas de campo."
+  ],
+  "pistas": [
+   "Piense en simular y diseñar."
+  ]
+ },
+ {
+  "clave": "tec-tic-05",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Informática y TIC en la educación en tecnología",
+  "contexto": "",
+  "enunciado": "¿Qué propuesta de aula refleja mejor el lugar de la informática según la Guía 30?",
+  "opciones": [
+   "Un periodo dedicado a memorizar las partes del computador.",
+   "Jugar libremente en el computador.",
+   "Copiar textos del tablero en un procesador de palabras.",
+   "Un proyecto en el que los estudiantes registran en una hoja de cálculo el consumo de agua del colegio, grafican los datos y proponen una campaña."
+  ],
+  "correcta": 3,
+  "explicacion": "La informática se configura como herramienta para desarrollar proyectos y actividades: búsqueda, organización y visualización de información al servicio de un problema real.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), págs. 9-10",
+  "dificultad": 2,
+  "por_que": [
+   "Es contenido aislado sin problema.",
+   "No hay propósito formativo claro.",
+   "No hay propósito tecnológico.",
+   "Pone la herramienta al servicio de un problema."
+  ],
+  "pistas": [
+   "La herramienta al servicio de un problema."
+  ]
+ },
+ {
+  "clave": "tec-tic-06",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Informática y TIC en la educación en tecnología",
+  "contexto": "",
+  "enunciado": "Según la Guía 30, entre las discusiones éticas sobre las TIC están:",
+  "opciones": [
+   "La privacidad y la confidencialidad, la propiedad de los programas y el acceso con equidad.",
+   "El color de los equipos.",
+   "La velocidad de escritura.",
+   "El tamaño de las pantallas."
+  ],
+  "correcta": 0,
+  "explicacion": "La guía menciona la privacidad y la confidencialidad, los derechos de propiedad de los programas, la responsabilidad por su mal funcionamiento, el acceso con equidad y las relaciones entre sistemas de información y poder social.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 10",
+  "dificultad": 2,
+  "por_que": [
+   "Son ejemplos de la guía.",
+   "No es una discusión ética.",
+   "No es una discusión ética.",
+   "No es una discusión ética."
+  ],
+  "pistas": [
+   "Datos, derechos y equidad."
+  ]
+ },
+ {
+  "clave": "tec-alf-01",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Alfabetización tecnológica",
+  "contexto": "",
+  "enunciado": "Según la Guía 30, la alfabetización tecnológica busca que las personas puedan:",
+  "opciones": [
+   "Comprender, evaluar, usar y transformar objetos, procesos y sistemas tecnológicos.",
+   "Comprar la tecnología más moderna.",
+   "Manejar un computador y un celular.",
+   "Memorizar inventos."
+  ],
+  "correcta": 0,
+  "explicacion": "La alfabetización tecnológica busca que individuos y grupos estén en capacidad de comprender, evaluar, usar y transformar objetos, procesos y sistemas tecnológicos.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 11",
+  "dificultad": 2,
+  "por_que": [
+   "Son los cuatro verbos de la guía.",
+   "Consumir no es estar alfabetizado.",
+   "Se queda en usar.",
+   "Memorizar no es el propósito."
+  ],
+  "pistas": [
+   "Son cuatro verbos."
+  ]
+ },
+ {
+  "clave": "tec-alf-02",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Alfabetización tecnológica",
+  "contexto": "",
+  "enunciado": "La Guía 30 afirma que formar en tecnología es:",
+  "opciones": [
+   "Lo mismo que capacitar en el manejo de artefactos.",
+   "Opcional en la educación básica.",
+   "Una tarea solo de las empresas.",
+   "Mucho más que ofrecer una capacitación para manejar artefactos."
+  ],
+  "correcta": 3,
+  "explicacion": "La guía afirma que «formar en tecnología es mucho más que ofrecer una capacitación para manejar artefactos» (pág. 11).\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 11",
+  "dificultad": 2,
+  "por_que": [
+   "La guía dice que es mucho más.",
+   "Es un propósito inaplazable.",
+   "Es tarea de la educación y de toda la sociedad.",
+   "Es la afirmación de la guía."
+  ],
+  "pistas": [
+   "Más allá de manejar."
+  ]
+ },
+ {
+  "clave": "tec-alf-03",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Alfabetización tecnológica",
+  "contexto": "",
+  "enunciado": "¿Cuáles son las tres dimensiones interdependientes de la alfabetización tecnológica?",
+  "opciones": [
+   "Leer, escribir y calcular.",
+   "Hardware, software y redes.",
+   "El conocimiento, las formas de pensar y la capacidad para actuar.",
+   "Diseñar, construir y vender."
+  ],
+  "correcta": 2,
+  "explicacion": "La guía dice que la alfabetización tecnológica comprende tres dimensiones interdependientes: «el conocimiento, las formas de pensar y la capacidad para actuar» (pág. 12).\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 12",
+  "dificultad": 2,
+  "por_que": [
+   "Es la alfabetización tradicional.",
+   "Son componentes de un computador.",
+   "Son las tres dimensiones.",
+   "No es la clasificación de la guía."
+  ],
+  "pistas": [
+   "Saber, pensar y actuar."
+  ]
+ },
+ {
+  "clave": "tec-alf-04",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Alfabetización tecnológica",
+  "contexto": "",
+  "enunciado": "¿Por qué la Guía 30 califica la alfabetización tecnológica como «inaplazable»?",
+  "opciones": [
+   "Porque es requisito para el desempeño de las personas en la vida social y productiva.",
+   "Porque los computadores se vuelven obsoletos.",
+   "Porque lo exige una prueba internacional.",
+   "Porque reemplaza a la lectura."
+  ],
+  "correcta": 0,
+  "explicacion": "La alfabetización tecnológica es un propósito inaplazable porque busca que las personas comprendan, evalúen, usen y transformen la tecnología como requisito para su desempeño en la vida social y productiva.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 11",
+  "dificultad": 2,
+  "por_que": [
+   "Es la razón de la guía.",
+   "No es la razón.",
+   "No es la razón que da la guía.",
+   "No reemplaza nada."
+  ],
+  "pistas": [
+   "Vida social y productiva."
+  ]
+ },
+ {
+  "clave": "tec-alf-05",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Alfabetización tecnológica",
+  "contexto": "",
+  "enunciado": "Un docente quiere mantener el interés de sus estudiantes por la tecnología, como pide la Guía 30. ¿Qué estrategia es más coherente?",
+  "opciones": [
+   "Dictar definiciones para copiar.",
+   "Usar siempre la misma guía de ejercicios.",
+   "Proponer retos ligados a necesidades del entorno local que estimulen la curiosidad.",
+   "Evitar los trabajos en grupo."
+  ],
+  "correcta": 2,
+  "explicacion": "La guía sugiere generar flexibilidad y creatividad, estimular la curiosidad científica y tecnológica y mostrar la pertinencia de la tecnología en la realidad local.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 11",
+  "dificultad": 2,
+  "por_que": [
+   "No motiva.",
+   "No es flexible.",
+   "Es coherente con la guía.",
+   "El trabajo en equipo es parte del área."
+  ],
+  "pistas": [
+   "Curiosidad y realidad local."
+  ]
+ },
+ {
+  "clave": "tec-alf-06",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Alfabetización tecnológica",
+  "contexto": "",
+  "enunciado": "¿Qué estrategias de aproximación a la solución de problemas con tecnología propone reconocer la Guía 30?",
+  "opciones": [
+   "El diseño, la innovación, la detección de fallas y la investigación.",
+   "La memorización, el dictado y la copia.",
+   "La compra, la venta y la publicidad.",
+   "El ensayo y error sin registro."
+  ],
+  "correcta": 0,
+  "explicacion": "La guía pide propiciar el reconocimiento de estrategias como el diseño, la innovación, la detección de fallas y la investigación.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 12",
+  "dificultad": 3,
+  "por_que": [
+   "Son las estrategias de la guía.",
+   "No son estrategias tecnológicas.",
+   "No son estrategias de solución.",
+   "La guía pide procesos sistemáticos."
+  ],
+  "pistas": [
+   "Una de ellas consiste en encontrar qué está dañado."
+  ]
+ },
+ {
+  "clave": "tec-cmp-01",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Componentes y competencias del área",
+  "contexto": "",
+  "enunciado": "¿Cuántos componentes organizan las competencias de la Guía 30 en cada grupo de grados?",
+  "opciones": [
+   "Dos.",
+   "Tres.",
+   "Cuatro.",
+   "Cinco."
+  ],
+  "correcta": 2,
+  "explicacion": "Para cada grupo de grados se establecen cuatro componentes; cada uno tiene una competencia y ejemplos de desempeños.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 13",
+  "dificultad": 2,
+  "por_que": [
+   "Son más.",
+   "Son más.",
+   "Son cuatro.",
+   "Cinco son los grupos de grados."
+  ],
+  "pistas": [
+   "Uno menos que los grupos de grados."
+  ]
+ },
+ {
+  "clave": "tec-cmp-02",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Componentes y competencias del área",
+  "contexto": "",
+  "enunciado": "El componente que trata la utilización adecuada, pertinente y crítica de artefactos, productos, procesos y sistemas es:",
+  "opciones": [
+   "Naturaleza y evolución de la tecnología.",
+   "Tecnología y sociedad.",
+   "Solución de problemas con tecnología.",
+   "Apropiación y uso de la tecnología."
+  ],
+  "correcta": 3,
+  "explicacion": "Apropiación y uso de la tecnología se refiere a la utilización adecuada, pertinente y crítica de la tecnología para optimizar, aumentar la productividad, facilitar tareas y potenciar el aprendizaje.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 14",
+  "dificultad": 2,
+  "por_que": [
+   "Trata conceptos y evolución histórica.",
+   "Trata actitudes, valoración y participación.",
+   "Trata identificar y resolver problemas.",
+   "Es el componente."
+  ],
+  "pistas": [
+   "Usar con criterio."
+  ]
+ },
+ {
+  "clave": "tec-cmp-03",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Componentes y competencias del área",
+  "contexto": "",
+  "enunciado": "Un estudiante de séptimo explica la diferencia entre sistema, componente y función usando el ejemplo de una bicicleta. ¿A qué componente corresponde principalmente?",
+  "opciones": [
+   "Tecnología y sociedad.",
+   "Solución de problemas con tecnología.",
+   "Apropiación y uso de la tecnología.",
+   "Naturaleza y evolución de la tecnología."
+  ],
+  "correcta": 3,
+  "explicacion": "Naturaleza y evolución se refiere a las características de la tecnología y a sus conceptos fundamentales (sistema, componente, estructura, función, recurso, optimización, proceso), su relación con otras disciplinas y su evolución.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 14",
+  "dificultad": 2,
+  "por_que": [
+   "No analiza impactos.",
+   "No está resolviendo un problema.",
+   "No se trata de usarla.",
+   "Son conceptos fundamentales."
+  ],
+  "pistas": [
+   "Conceptos fundamentales."
+  ]
+ },
+ {
+  "clave": "tec-cmp-04",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Componentes y competencias del área",
+  "contexto": "",
+  "enunciado": "Según la Guía 30, los desempeños son:",
+  "opciones": [
+   "Señales o pistas que ayudan al docente a valorar la competencia en sus estudiantes.",
+   "Las notas finales del periodo.",
+   "Los temas del plan de estudios.",
+   "Los materiales del taller."
+  ],
+  "correcta": 0,
+  "explicacion": "Los desempeños «Son señales o pistas que ayudan al docente a valorar la competencia en sus estudiantes» (pág. 15). Son ejemplos; la institución define los suyos.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 15",
+  "dificultad": 2,
+  "por_que": [
+   "Es la definición de la guía.",
+   "No son notas.",
+   "No son temas.",
+   "No son materiales."
+  ],
+  "pistas": [
+   "Señales."
+  ]
+ },
+ {
+  "clave": "tec-cmp-05",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Componentes y competencias del área",
+  "contexto": "",
+  "enunciado": "En una clase de décimo, los estudiantes detectan por qué no enciende una lámpara siguiendo un proceso de prueba y descarte y proponen cómo repararla. ¿Qué componente trabajan?",
+  "opciones": [
+   "Solución de problemas con tecnología.",
+   "Naturaleza y evolución de la tecnología.",
+   "Tecnología y sociedad.",
+   "Ninguno: es mantenimiento."
+  ],
+  "correcta": 0,
+  "explicacion": "Solución de problemas con tecnología comprende estrategias que van desde la detección de fallas y necesidades hasta el diseño y su evaluación.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), págs. 14 y 25",
+  "dificultad": 2,
+  "por_que": [
+   "Es el componente.",
+   "No se trata de conceptos o historia.",
+   "No se analizan impactos sociales.",
+   "Detectar fallas es una estrategia del componente."
+  ],
+  "pistas": [
+   "Detección de fallas."
+  ]
+ },
+ {
+  "clave": "tec-cmp-06",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Componentes y competencias del área",
+  "contexto": "",
+  "enunciado": "¿Qué aspectos trata el componente «Tecnología y sociedad»?",
+  "opciones": [
+   "La historia de los inventos.",
+   "El mantenimiento de equipos.",
+   "Las actitudes hacia la tecnología, su valoración social y la participación social.",
+   "El dibujo técnico."
+  ],
+  "correcta": 2,
+  "explicacion": "El componente trata tres aspectos: actitudes (sensibilidad social y ambiental, curiosidad, cooperación), valoración social (recursos, procesos, impactos) y participación social (ética, responsabilidad, comunicación).\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 14",
+  "dificultad": 3,
+  "por_que": [
+   "Eso es naturaleza y evolución.",
+   "Eso es apropiación y uso.",
+   "Son los tres aspectos.",
+   "Es un medio de representación."
+  ],
+  "pistas": [
+   "Tres aspectos que empiezan por actitudes."
+  ]
+ },
+ {
+  "clave": "tec-eti-01",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Tecnología, ética y sociedad",
+  "contexto": "",
+  "enunciado": "Según la Guía 30, la ética de la tecnología se relaciona, entre otras cosas, con:",
+  "opciones": [
+   "El acceso equitativo a los productos y servicios tecnológicos que mejoran la calidad de vida.",
+   "El precio de los computadores.",
+   "La marca de los equipos.",
+   "La velocidad de Internet."
+  ],
+  "correcta": 0,
+  "explicacion": "La guía dice que la ética de la tecnología también se relaciona con el acceso equitativo a productos y servicios tecnológicos que benefician a la humanidad.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 10",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo que dice la guía.",
+   "No es una cuestión ética en sí.",
+   "No es una cuestión ética.",
+   "No es una cuestión ética en sí."
+  ],
+  "pistas": [
+   "Equidad."
+  ]
+ },
+ {
+  "clave": "tec-eti-02",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Tecnología, ética y sociedad",
+  "contexto": "",
+  "enunciado": "¿Cuál es un ejemplo de desarrollo tecnológico que la Guía 30 menciona como fuente de controversia ética?",
+  "opciones": [
+   "La rueda.",
+   "La energía nuclear.",
+   "El lápiz.",
+   "La escalera."
+  ],
+  "correcta": 1,
+  "explicacion": "La guía menciona el descubrimiento y la aplicación de la energía nuclear, la contaminación ambiental y las manipulaciones biomédicas como ejemplos que suscitan controversia.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 10",
+  "dificultad": 2,
+  "por_que": [
+   "No es un ejemplo de la guía.",
+   "Es un ejemplo de la guía.",
+   "No es un ejemplo de la guía.",
+   "No es un ejemplo de la guía."
+  ],
+  "pistas": [
+   "Beneficios y riesgos enormes."
+  ]
+ },
+ {
+  "clave": "tec-eti-03",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Tecnología, ética y sociedad",
+  "contexto": "",
+  "enunciado": "¿Qué postura frente a la tecnología promueve la Guía 30?",
+  "opciones": [
+   "Rechazarla por sus efectos negativos.",
+   "Aceptarla sin cuestionamientos.",
+   "Reconocer sus beneficios y dilemas y participar en su evaluación y control.",
+   "Dejar las decisiones solo a los expertos."
+  ],
+  "correcta": 2,
+  "explicacion": "La guía reconoce los efectos negativos y también los problemas que la tecnología ha resuelto; por eso pide que las personas participen en su evaluación y control, educando para la comprensión, la participación y la deliberación.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), págs. 10 y 12",
+  "dificultad": 2,
+  "por_que": [
+   "La guía reconoce también sus beneficios.",
+   "La guía pide reflexión crítica.",
+   "Es la postura de la guía.",
+   "La guía pide participación ciudadana."
+  ],
+  "pistas": [
+   "Ni rechazo ni aceptación ciega."
+  ]
+ },
+ {
+  "clave": "tec-eti-04",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Tecnología, ética y sociedad",
+  "contexto": "",
+  "enunciado": "La guía destaca la importancia de educar para la comprensión, la participación y la deliberación en torno a temas tecnológicos porque:",
+  "opciones": [
+   "La tecnología no tiene efectos sociales.",
+   "La actividad científica y tecnológica tiene efectos para la sociedad y el entorno, y las personas deben participar en su evaluación y control.",
+   "Así se evita estudiar ciencia.",
+   "Los debates reemplazan los proyectos."
+  ],
+  "correcta": 1,
+  "explicacion": "Como producto cultural, la actividad en ciencia y tecnología tiene efectos para la sociedad y el entorno; por eso es necesario que los individuos participen en su evaluación y control.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 12",
+  "dificultad": 2,
+  "por_que": [
+   "Sí tiene efectos.",
+   "Es la razón de la guía.",
+   "No es la razón.",
+   "Se complementan."
+  ],
+  "pistas": [
+   "Efectos que nos afectan a todos."
+  ]
+ },
+ {
+  "clave": "tec-eti-05",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Tecnología, ética y sociedad",
+  "contexto": "",
+  "enunciado": "Un grupo de undécimo analiza un proyecto de antena de telefonía en su vereda, consulta datos y presenta argumentos a la junta de acción comunal. ¿Qué desempeño de la Guía 30 evidencia?",
+  "opciones": [
+   "Analizar proyectos tecnológicos en desarrollo y debatir en la comunidad el impacto de su posible implementación.",
+   "Integrar componentes de un computador personal.",
+   "Utilizar manuales para montar artefactos.",
+   "Medir con instrumentos y estimar el error."
+  ],
+  "correcta": 0,
+  "explicacion": "Entre los desempeños de tecnología y sociedad para 10.° y 11.° está analizar proyectos tecnológicos en desarrollo y debatir en la comunidad el impacto de su posible implementación.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 25",
+  "dificultad": 3,
+  "por_que": [
+   "Es el desempeño que muestran.",
+   "Es apropiación y uso.",
+   "Es apropiación y uso.",
+   "Es apropiación y uso."
+  ],
+  "pistas": [
+   "Debatir en la comunidad."
+  ]
+ },
+ {
+  "clave": "tec-eti-06",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Tecnología, ética y sociedad",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos es un tema que, según la Guía 30, la ciencia y la tecnología imponen a la reflexión ética?",
+  "opciones": [
+   "La ortografía.",
+   "La privacidad, el riesgo y la responsabilidad.",
+   "Los colores primarios.",
+   "La historia antigua."
+  ],
+  "correcta": 1,
+  "explicacion": "La guía menciona nuevos temas como el futuro en peligro, la seguridad, el riesgo y la incertidumbre, el ambiente, la privacidad y la responsabilidad.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 10",
+  "dificultad": 2,
+  "por_que": [
+   "No es un tema ético de la tecnología.",
+   "Son temas de la guía.",
+   "No es un tema ético.",
+   "No es el tema."
+  ],
+  "pistas": [
+   "Piense en los datos personales."
+  ]
+ },
+ {
+  "clave": "tec-eva-01",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Didáctica y evaluación de la tecnología",
+  "contexto": "",
+  "enunciado": "Según la Guía 30, ¿qué acciones son propias de la educación en tecnología?",
+  "opciones": [
+   "Copiar, memorizar y repetir.",
+   "Diseñar, explorar, identificar problemas, construir, modelar, probar, reparar y evaluar.",
+   "Escuchar y tomar apuntes.",
+   "Comprar y usar aparatos."
+  ],
+  "correcta": 1,
+  "explicacion": "La educación en tecnología conlleva acciones propias de su naturaleza: diseñar, explorar, identificar problemas, construir, modelar, probar, reparar y evaluar.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 26",
+  "dificultad": 2,
+  "por_que": [
+   "No son acciones propias del área.",
+   "Son las acciones de la guía.",
+   "Son insuficientes.",
+   "Usar no basta."
+  ],
+  "pistas": [
+   "Verbos de hacer y pensar."
+  ]
+ },
+ {
+  "clave": "tec-eva-02",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Didáctica y evaluación de la tecnología",
+  "contexto": "",
+  "enunciado": "¿Cuál es una estrategia que la Guía 30 sugiere a los maestros para estimular la creatividad tecnológica?",
+  "opciones": [
+   "Las ferias de la ciencia y la tecnología.",
+   "Los exámenes de memoria.",
+   "Las planas de definiciones.",
+   "Prohibir las salidas de campo."
+  ],
+  "correcta": 0,
+  "explicacion": "La guía sugiere las ferias de la ciencia y la tecnología como espacios de encuentro y divulgación que pueden ser el primer escenario para estimular y compartir la creatividad.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 27",
+  "dificultad": 2,
+  "por_que": [
+   "Es una sugerencia de la guía.",
+   "No es una sugerencia de la guía.",
+   "No es una sugerencia de la guía.",
+   "La guía las recomienda."
+  ],
+  "pistas": [
+   "Un evento para mostrar proyectos."
+  ]
+ },
+ {
+  "clave": "tec-eva-03",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Didáctica y evaluación de la tecnología",
+  "contexto": "",
+  "enunciado": "Un docente evalúa un proyecto de diseño solo con el prototipo final, sin mirar bocetos, pruebas ni mejoras. ¿Qué le sugiere la evaluación por desempeños?",
+  "opciones": [
+   "Que está bien: solo importa el resultado.",
+   "Que valore también el proceso: identificación del problema, alternativas, pruebas, mejoras y trabajo en equipo.",
+   "Que no evalúe los proyectos.",
+   "Que califique solo la asistencia."
+  ],
+  "correcta": 1,
+  "explicacion": "Los desempeños son señales de la competencia; en solución de problemas incluyen evaluar y seleccionar con argumentos, probar prototipos y optimizar soluciones, lo que exige mirar el proceso. El Decreto 1290 pide evaluación integral.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), págs. 15 y 25; Decreto 1290 de 2009",
+  "dificultad": 2,
+  "por_que": [
+   "Se pierde información del proceso.",
+   "Es lo coherente con los desempeños.",
+   "Los proyectos son centrales.",
+   "No evalúa competencias."
+  ],
+  "pistas": [
+   "Proceso y producto."
+  ]
+ },
+ {
+  "clave": "tec-eva-04",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Didáctica y evaluación de la tecnología",
+  "contexto": "",
+  "enunciado": "¿Qué significa el manejo creativo de la incertidumbre en la educación en tecnología?",
+  "opciones": [
+   "Evitar preguntas sin respuesta única.",
+   "Aceptar que una pregunta puede tener muchas respuestas, lo que propicia la innovación y la invención.",
+   "Improvisar sin planear.",
+   "Dejar que el azar decida."
+  ],
+  "correcta": 1,
+  "explicacion": "La guía dice que el manejo creativo de la incertidumbre y la posibilidad de formular muchas respuestas a una pregunta propician la innovación y la invención.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 26",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo contrario.",
+   "Es lo que dice la guía.",
+   "No es improvisar.",
+   "No es azar."
+  ],
+  "pistas": [
+   "Muchas respuestas posibles."
+  ]
+ },
+ {
+  "clave": "tec-eva-05",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Didáctica y evaluación de la tecnología",
+  "contexto": "",
+  "enunciado": "En el taller de tecnología, un desempeño de 10.° y 11.° de la Guía 30 pide:",
+  "opciones": [
+   "Trabajar sin protección para ir más rápido.",
+   "Actuar teniendo en cuenta normas de seguridad industrial y utilizar elementos de protección.",
+   "Dejar las herramientas al cuidado de cualquiera.",
+   "Evitar el uso de herramientas."
+  ],
+  "correcta": 1,
+  "explicacion": "Entre los desempeños de apropiación y uso para 10.° y 11.° está actuar teniendo en cuenta normas de seguridad industrial y utilizar elementos de protección en ambientes de trabajo y de producción.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 24",
+  "dificultad": 2,
+  "por_que": [
+   "Es peligroso y contrario a la guía.",
+   "Es el desempeño.",
+   "No es un desempeño.",
+   "El uso seguro sí es parte del área."
+  ],
+  "pistas": [
+   "Seguridad."
+  ]
+ },
+ {
+  "clave": "tec-eva-06",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Didáctica y evaluación de la tecnología",
+  "contexto": "",
+  "enunciado": "¿Qué pista da la Guía 30 sobre las experiencias de aprendizaje con la comunidad?",
+  "opciones": [
+   "Que distraen del currículo.",
+   "Que los proyectos de aula, las salidas de campo, la visita de expertos y la experimentación con artefactos locales crean condiciones de aprendizaje significativo.",
+   "Que solo se hagan en la universidad.",
+   "Que se reemplacen por videos."
+  ],
+  "correcta": 1,
+  "explicacion": "La guía menciona experiencias y testimonios de maestros, alumnos y comunidad: proyectos de aula, salidas de campo, visitas de expertos y experimentación con artefactos de la realidad local.\n\nFuente: Serie Guías N.° 30 (MEN, 2008), pág. 26",
+  "dificultad": 2,
+  "por_que": [
+   "La guía las recomienda.",
+   "Es la pista de la guía.",
+   "Se hacen desde la escuela.",
+   "No es lo que propone."
+  ],
+  "pistas": [
+   "Aprender con la realidad local."
+  ]
+ }
+]

@@ -71,6 +71,7 @@ NORMAS = {
     'd1075-afrocolombianos': ('Decreto 1075 · Cátedra de Estudios Afrocolombianos', 'Sección 2.3.3.4.2 (antes Decreto 1122 de 1998)', 'compilado', ''),
     'ley-181-1995': ('Ley 181 de 1995', 'Ley del Deporte: deporte, recreación, tiempo libre y educación física', 'base', ''),
     'ley-934-2004': ('Ley 934 de 2004', 'Política de Desarrollo Nacional de la Educación Física', 'base', ''),
+    'ley-1341-2009': ('Ley 1341 de 2009', 'Ley de TIC: articulación del Plan de TIC con la educación', 'base', ''),
     'ley-397-1997': ('Ley 397 de 1997', 'Ley General de Cultura: principios, fomento y educación artística y cultural', 'base', ''),
 }
 
@@ -79,7 +80,7 @@ COMPONENTES_NORMA = {
     'constitucion-1991': ('normativa', 'situacional', 'disc_sociales', 'disc_filosofia', 'disc_economia'),
     'ley-115-1994': ('normativa', 'pedagogica', 'gestion', 'orientacion', 'disc_preescolar', 'disc_primaria',
                      'disc_ingles', 'disc_naturales', 'disc_fisica', 'disc_quimica', 'disc_sociales', 'disc_filosofia',
-                     'disc_economia', 'disc_deporte', 'disc_artistica'),
+                     'disc_economia', 'disc_deporte', 'disc_artistica', 'disc_tecnologia'),
     'decreto-1860-1994': ('normativa', 'gestion', 'orientacion', 'disc_primaria', 'disc_economia'),
     'ley-715-2001': ('normativa', 'gestion'),
     'decreto-1278-2002': ('normativa',),
@@ -89,7 +90,7 @@ COMPONENTES_NORMA = {
     'ley-1755-2015': ('normativa', 'situacional'),
     'decreto-1290-2009': ('normativa', 'pedagogica', 'gestion', 'disc_primaria', 'disc_ingles', 'disc_naturales',
                           'disc_fisica', 'disc_quimica', 'disc_sociales', 'disc_filosofia', 'disc_economia',
-                          'disc_deporte', 'disc_artistica'),
+                          'disc_deporte', 'disc_artistica', 'disc_tecnologia'),
     'decreto-1421-2017': ('normativa', 'pedagogica', 'gestion', 'orientacion', 'disc_primaria', 'disc_deporte'),
     'ley-1618-2013': ('normativa', 'pedagogica'),
     'ley-2216-2022': ('normativa', 'pedagogica'),
@@ -112,6 +113,7 @@ COMPONENTES_NORMA = {
     'ley-181-1995': ('disc_deporte',),
     'ley-934-2004': ('disc_deporte',),
     'ley-397-1997': ('disc_artistica',),
+    'ley-1341-2009': ('disc_tecnologia',),
 }
 
 
@@ -1045,5 +1047,27 @@ PRESENTACIONES = {
          'r': 2, 'art': '65',
          'cita': 'Se modifica el numeral 3o. del artículo 23 de la Ley 115 de 1994',
          'e': 'El artículo 65 de la Ley General de Cultura agregó «y cultural» al nombre del área obligatoria.'},
+    ],
+    'ley-1341-2009': [
+        {'t': 'TIC y educación de la mano', 'i': 'fa-network-wired', 'art': '39',
+         'cita': 'coordinará la articulación del Plan de TIC, con el Plan de Educación y los demás planes sectoriales',
+         'p': ['El Ministerio TIC apoya al Ministerio de Educación Nacional.',
+               'Busca eficiencia en los recursos y objetivos comunes.']},
+        {'t': 'Alfabetización digital', 'i': 'fa-laptop', 'art': '39',
+         'cita': 'Poner en marcha un Sistema Nacional de alfabetización digital.',
+         'p': ['También fomentar el emprendimiento en TIC desde los colegios, con innovación.']},
+        {'t': 'Docentes y cátedra de TIC', 'i': 'fa-chalkboard-user', 'art': '39',
+         'cita': 'Incluir la cátedra de TIC en todo el sistema educativo, desde la infancia.',
+         'p': ['Y capacitar en TIC a docentes de todos los niveles.']},
+        {'t': 'Proteger a niñas, niños y adolescentes', 'i': 'fa-shield-halved', 'art': '39',
+         'cita': 'frente a los delitos realizados a través de medios digitales, informáticos y electrónicos',
+         'p': ['Numeral modificado por la Ley 1978 de 2019.',
+               'En el aula: ciudadanía digital, datos personales y uso seguro de la red.']},
+        {'q': 'Un rector quiere un plan de formación docente en herramientas digitales y pregunta qué dice la Ley 1341 de 2009. ¿Qué apoyo prevé el artículo 39?',
+         'o': ['Ninguno: la ley solo regula las empresas de telecomunicaciones.', 'Capacitar en TIC a docentes de todos los niveles.',
+               'Reemplazar a los docentes por plataformas.', 'Prohibir el uso de celulares en los colegios.'],
+         'r': 1, 'art': '39',
+         'cita': 'Capacitar en TIC a docentes de todos los niveles.',
+         'e': 'El artículo 39 prevé que el Ministerio TIC apoye al MEN para capacitar en TIC a los docentes, además de la alfabetización digital y la cátedra de TIC.'},
     ],
 }

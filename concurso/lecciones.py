@@ -181,6 +181,15 @@ TEMA_LECCIONES = {
     'Procesos y productos: recepción, creación y socialización': ['m:orientaciones-artistica'],
     'Contextos, patrimonio y competencias básicas': ['m:orientaciones-artistica', 'n:ley-397-1997', 'm:competencias-ciudadanas'],
     'Didáctica, evaluación y currículo del área': ['n:decreto-1290-2009', 'm:orientaciones-artistica'],
+    # Tecnología e informática: Serie Guías N.° 30, Ley 115 y Ley 1341 de 2009 (TIC)
+    'La tecnología e informática en la ley y sus referentes': ['n:ley-115-1994', 'n:ley-1341-2009', 'm:orientaciones-tecnologia'],
+    'Conceptos básicos: artefactos, procesos y sistemas': ['m:orientaciones-tecnologia'],
+    'Innovación, invención, descubrimiento y diseño': ['m:orientaciones-tecnologia'],
+    'Informática y TIC en la educación en tecnología': ['m:orientaciones-tecnologia', 'n:ley-1341-2009'],
+    'Alfabetización tecnológica': ['m:orientaciones-tecnologia'],
+    'Componentes y competencias del área': ['m:orientaciones-tecnologia'],
+    'Tecnología, ética y sociedad': ['m:orientaciones-tecnologia', 'm:competencias-ciudadanas'],
+    'Didáctica y evaluación de la tecnología': ['n:decreto-1290-2009', 'm:orientaciones-tecnologia'],
 }
 
 
@@ -240,6 +249,11 @@ ORDEN_TEMAS = {
                        'Competencia: sensibilidad', 'Competencia: apreciación estética', 'Competencia: comunicación',
                        'Procesos y productos: recepción, creación y socialización',
                        'Contextos, patrimonio y competencias básicas', 'Didáctica, evaluación y currículo del área'],
+    'disc_tecnologia': ['La tecnología e informática en la ley y sus referentes',
+                        'Conceptos básicos: artefactos, procesos y sistemas', 'Innovación, invención, descubrimiento y diseño',
+                        'Informática y TIC en la educación en tecnología', 'Alfabetización tecnológica',
+                        'Componentes y competencias del área', 'Tecnología, ética y sociedad',
+                        'Didáctica y evaluación de la tecnología'],
 }
 
 

@@ -529,9 +529,9 @@ class PistasYPorQue(TestCase):
 
     def test_ampliacion_bien_formada(self):
         from concurso.banco import (AMPLIACION, ARTISTICA, DEPORTE, ECONOMIA, FILOSOFIA, FISICA, INGLES, LENGUAJE,
-                                    NATURALES, ORIENTACION, PREESCOLAR, PRIMARIA, QUIMICA, SOCIALES)
+                                    NATURALES, ORIENTACION, PREESCOLAR, PRIMARIA, QUIMICA, SOCIALES, TECNOLOGIA)
         datos = [p for a in (AMPLIACION, ORIENTACION, LENGUAJE, PREESCOLAR, PRIMARIA, INGLES, NATURALES, FISICA, QUIMICA,
-                             SOCIALES, FILOSOFIA, ECONOMIA, DEPORTE, ARTISTICA)
+                             SOCIALES, FILOSOFIA, ECONOMIA, DEPORTE, ARTISTICA, TECNOLOGIA)
                  for p in json.loads(a.read_text(encoding='utf-8'))]
         claves = set()
         for p in datos:
@@ -632,13 +632,13 @@ class CapacitacionesPorCargo(TestCase):
             self.assertTrue(all(c in COMPONENTES for c in r['componentes']))
 
     def test_un_area_nueva_ya_trae_las_unidades_comunes(self):
-        d = self.client.get('/concurso/preguntas/tecnologia/').json()['preguntas']
+        d = self.client.get('/concurso/preguntas/etica/').json()['preguntas']
         comps = {q['c'] for q in d}
         self.assertEqual(comps, {'basicas', 'lectura', 'pedagogica', 'normativa', 'situacional'})
         mat = self.client.get('/concurso/preguntas/matematicas/').json()['preguntas']
         self.assertEqual(len(d), len([q for q in mat if q['c'] != 'disciplinar']))
-        r = self.client.get('/concurso/curso/tecnologia/')
-        self.assertContains(r, 'Saberes de tecnolog')
+        r = self.client.get('/concurso/curso/etica/')
+        self.assertContains(r, 'Saberes de \\u00e9tica')
         self.assertContains(r, 'muchos ejemplos de esta unidad son de clases de matem')   # nota honesta en pedagogía
         self.assertContains(r, '5 de 6 listas')
 
@@ -726,7 +726,7 @@ class CapacitacionesPorCargo(TestCase):
         from concurso import normas as N
         from concurso import referentes as R
         from concurso.banco import (ARTISTICA, DEPORTE, ECONOMIA, FILOSOFIA, FISICA, INGLES, NATURALES, PREESCOLAR, PRIMARIA,
-                                    QUIMICA, SOCIALES, cargar_base)
+                                    QUIMICA, SOCIALES, TECNOLOGIA, cargar_base)
         from concurso.models import COMPONENTES, Guia
         from concurso.views import _resumen_rutas
         resumen = {x['id']: x for x in _resumen_rutas()}
@@ -741,7 +741,8 @@ class CapacitacionesPorCargo(TestCase):
                 ('filosofia', 'disc_filosofia', FILOSOFIA, 'La filosofía en la media y sus referentes'),
                 ('economia', 'disc_economia', ECONOMIA, 'Las ciencias económicas y políticas en la media'),
                 ('deporte', 'disc_deporte', DEPORTE, 'La educación física en la ley y sus referentes'),
-                ('artistica', 'disc_artistica', ARTISTICA, 'La educación artística en la ley y sus referentes')):
+                ('artistica', 'disc_artistica', ARTISTICA, 'La educación artística en la ley y sus referentes'),
+                ('tecnologia', 'disc_tecnologia', TECNOLOGIA, 'La tecnología e informática en la ley y sus referentes')):
             datos = json.loads(archivo.read_text(encoding='utf-8'))
             self.assertGreaterEqual(len(datos), 40, ruta)
             self.assertEqual(cargar_base(archivo=archivo), 0)               # la migración ya las cargó
@@ -869,6 +870,17 @@ class CapacitacionesPorCargo(TestCase):
             self.assertEqual(self.client.get(f'/concurso/men/{slug}/orbita/').status_code, 200, slug)
         self.assertContains(self.client.get('/concurso/guias/?ruta=artistica'), 'Competencia: apreciación estética')
         self.assertNotContains(self.client.get('/concurso/guias/?ruta=deporte'), 'Competencia: sensibilidad')
+        # tecnología e informática: Ley 1341 de 2009 (art. 39) y Serie Guías N.° 30
+        self.assertTrue({'ley-115-1994', 'ley-1341-2009', 'decreto-1290-2009'} <= set(por_comp['disc_tecnologia']))
+        for d in N.PRESENTACIONES['ley-1341-2009']:
+            if d.get('cita'):
+                self.assertTrue(N.cita('ley-1341-2009', d['art'], d['cita']), d['cita'])
+        self.assertContains(self.client.get('/concurso/normas/ley-1341-2009/'), 'alfabetización digital')
+        self.assertEqual(self.client.get('/concurso/normas/ley-1341-2009/presentacion/').status_code, 200)
+        self.assertIn('disc_tecnologia', R.REFERENTES['orientaciones-tecnologia']['comps'])
+        self.assertEqual(self.client.get('/concurso/men/orientaciones-tecnologia/presentacion/').status_code, 200)
+        self.assertEqual(self.client.get('/concurso/men/orientaciones-tecnologia/orbita/').status_code, 200)
+        self.assertContains(self.client.get('/concurso/guias/?ruta=tecnologia'), 'Alfabetización tecnológica')
 
     def test_material_al_inicio_del_curso_y_de_cada_unidad(self):
         # Guías de estudio, normas y documentos a la mano al abrir la unidad (no solo en las pestañas de arriba).
