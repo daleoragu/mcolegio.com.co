@@ -172,6 +172,15 @@ TEMA_LECCIONES = {
     'Deporte, recreación y tiempo libre': ['n:ley-181-1995', 'n:ley-115-1994'],
     'Desarrollo motor, condición física y salud': ['m:orientaciones-edfisica'],
     'Didáctica y evaluación de la educación física': ['n:decreto-1290-2009', 'm:orientaciones-edfisica'],
+    # Educación artística y cultural: Documento N.° 16, Ley 115 y Ley 397 de 1997 (Ley General de Cultura)
+    'La educación artística en la ley y sus referentes': ['n:ley-115-1994', 'n:ley-397-1997', 'm:orientaciones-artistica'],
+    '¿Qué es la educación artística?': ['m:orientaciones-artistica', 'n:ley-397-1997'],
+    'Competencia: sensibilidad': ['m:orientaciones-artistica'],
+    'Competencia: apreciación estética': ['m:orientaciones-artistica'],
+    'Competencia: comunicación': ['m:orientaciones-artistica'],
+    'Procesos y productos: recepción, creación y socialización': ['m:orientaciones-artistica'],
+    'Contextos, patrimonio y competencias básicas': ['m:orientaciones-artistica', 'n:ley-397-1997', 'm:competencias-ciudadanas'],
+    'Didáctica, evaluación y currículo del área': ['n:decreto-1290-2009', 'm:orientaciones-artistica'],
 }
 
 
@@ -227,6 +236,10 @@ ORDEN_TEMAS = {
                      'Competencia motriz', 'Competencia expresiva corporal', 'Competencia axiológica corporal',
                      'Deporte, recreación y tiempo libre', 'Desarrollo motor, condición física y salud',
                      'Didáctica y evaluación de la educación física'],
+    'disc_artistica': ['La educación artística en la ley y sus referentes', '¿Qué es la educación artística?',
+                       'Competencia: sensibilidad', 'Competencia: apreciación estética', 'Competencia: comunicación',
+                       'Procesos y productos: recepción, creación y socialización',
+                       'Contextos, patrimonio y competencias básicas', 'Didáctica, evaluación y currículo del área'],
 }
 
 

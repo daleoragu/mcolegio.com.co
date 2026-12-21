@@ -71,6 +71,7 @@ NORMAS = {
     'd1075-afrocolombianos': ('Decreto 1075 · Cátedra de Estudios Afrocolombianos', 'Sección 2.3.3.4.2 (antes Decreto 1122 de 1998)', 'compilado', ''),
     'ley-181-1995': ('Ley 181 de 1995', 'Ley del Deporte: deporte, recreación, tiempo libre y educación física', 'base', ''),
     'ley-934-2004': ('Ley 934 de 2004', 'Política de Desarrollo Nacional de la Educación Física', 'base', ''),
+    'ley-397-1997': ('Ley 397 de 1997', 'Ley General de Cultura: principios, fomento y educación artística y cultural', 'base', ''),
 }
 
 # En qué unidades (componentes de la prueba escrita) aparece cada norma como lección.
@@ -78,7 +79,7 @@ COMPONENTES_NORMA = {
     'constitucion-1991': ('normativa', 'situacional', 'disc_sociales', 'disc_filosofia', 'disc_economia'),
     'ley-115-1994': ('normativa', 'pedagogica', 'gestion', 'orientacion', 'disc_preescolar', 'disc_primaria',
                      'disc_ingles', 'disc_naturales', 'disc_fisica', 'disc_quimica', 'disc_sociales', 'disc_filosofia',
-                     'disc_economia', 'disc_deporte'),
+                     'disc_economia', 'disc_deporte', 'disc_artistica'),
     'decreto-1860-1994': ('normativa', 'gestion', 'orientacion', 'disc_primaria', 'disc_economia'),
     'ley-715-2001': ('normativa', 'gestion'),
     'decreto-1278-2002': ('normativa',),
@@ -88,7 +89,7 @@ COMPONENTES_NORMA = {
     'ley-1755-2015': ('normativa', 'situacional'),
     'decreto-1290-2009': ('normativa', 'pedagogica', 'gestion', 'disc_primaria', 'disc_ingles', 'disc_naturales',
                           'disc_fisica', 'disc_quimica', 'disc_sociales', 'disc_filosofia', 'disc_economia',
-                          'disc_deporte'),
+                          'disc_deporte', 'disc_artistica'),
     'decreto-1421-2017': ('normativa', 'pedagogica', 'gestion', 'orientacion', 'disc_primaria', 'disc_deporte'),
     'ley-1618-2013': ('normativa', 'pedagogica'),
     'ley-2216-2022': ('normativa', 'pedagogica'),
@@ -110,6 +111,7 @@ COMPONENTES_NORMA = {
     'd1075-afrocolombianos': ('disc_sociales',),
     'ley-181-1995': ('disc_deporte',),
     'ley-934-2004': ('disc_deporte',),
+    'ley-397-1997': ('disc_artistica',),
 }
 
 
@@ -1017,5 +1019,31 @@ PRESENTACIONES = {
          'r': 1, 'art': '2',
          'cita': 'Dichos proyectos se desarrollarán en todos los niveles educativos con que cuenta la institución',
          'e': 'El artículo 2 exige el plan integral del área y los proyectos complementarios en el PEI, en todos los niveles.'},
+    ],
+    'ley-397-1997': [
+        {'t': '¿Qué es la cultura?', 'i': 'fa-masks-theater', 'art': '1',
+         'cita': 'Cultura es el conjunto de rasgos distintivos, espirituales, materiales, intelectuales y emocionales que caracterizan a los grupos humanos',
+         'p': ['Va más allá de las artes y las letras: modos de vida, derechos humanos, valores, tradiciones y creencias.',
+               'La cultura es fundamento de la nacionalidad.']},
+        {'t': 'Sin censura y con patrimonio', 'i': 'fa-landmark', 'art': '1',
+         'cita': 'En ningún caso el Estado ejercerá censura sobre la forma y el contenido ideológico y artístico de las realizaciones y proyectos culturales.',
+         'p': ['Valorar, proteger y difundir el patrimonio cultural es obligación del Estado y de las personas (numeral 5).',
+               'El Estado garantiza a los grupos étnicos el derecho a conservar y difundir su identidad.']},
+        {'t': 'Fomento de las artes', 'i': 'fa-palette', 'art': '17',
+         'cita': 'fomentará las artes en todas sus expresiones y las demás manifestaciones simbólicas expresivas',
+         'p': ['Como elementos del diálogo, el intercambio y la participación.',
+               'Desde 2023 el ministerio se llama Ministerio de las Culturas, las Artes y los Saberes.']},
+        {'t': 'Estímulos a la creación', 'i': 'fa-award', 'art': '18',
+         'cita': 'becas, premios anuales, concursos, festivales, talleres de formación artística',
+         'p': ['Para artes plásticas, musicales, escénicas, audiovisuales y literarias, expresiones tradicionales, patrimonio y más.']},
+        {'t': 'Formación cultural obligatoria', 'i': 'fa-school', 'art': '65',
+         'cita': 'Educación artística y cultural.',
+         'p': ['Modifica el numeral 3 del artículo 23 de la Ley 115 de 1994.',
+               'Es el nombre actual del área obligatoria y fundamental.']},
+        {'q': 'En un documento institucional el área aparece como «Educación artística». Según la Ley 397 de 1997, ¿cuál es el nombre que fijó la ley para ese numeral de la Ley 115?',
+         'o': ['Bellas artes.', 'Educación estética.', 'Educación artística y cultural.', 'Artes y oficios.'],
+         'r': 2, 'art': '65',
+         'cita': 'Se modifica el numeral 3o. del artículo 23 de la Ley 115 de 1994',
+         'e': 'El artículo 65 de la Ley General de Cultura agregó «y cultural» al nombre del área obligatoria.'},
     ],
 }
