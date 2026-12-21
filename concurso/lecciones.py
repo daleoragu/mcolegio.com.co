@@ -153,6 +153,25 @@ TEMA_LECCIONES = {
     'Ética: virtudes, deber y consecuencias': ['m:orientaciones-filosofia', 'm:competencias-ciudadanas'],
     'Filosofía política, dignidad y derechos humanos': ['n:constitucion-1991', 'm:competencias-ciudadanas'],
     'Didáctica y evaluación de la filosofía': ['n:decreto-1290-2009', 'm:orientaciones-filosofia'],
+    # Ciencias económicas y políticas (media): Documento N.° 26, referentes de sociales y Constitución
+    'Las ciencias económicas y políticas en la media': ['n:ley-115-1994', 'm:estandares-sociales', 'm:lineamientos-sociales'],
+    'Conceptos básicos de economía': ['m:orientaciones-eef'],
+    'Mercado, oferta, demanda y precios': ['m:orientaciones-eef'],
+    'Macroeconomía: indicadores y políticas económicas': ['n:constitucion-1991', 'm:orientaciones-eef'],
+    'Desarrollo, globalización y sostenibilidad': ['m:estandares-sociales', 'm:orientaciones-eef'],
+    'Educación económica y financiera': ['m:orientaciones-eef'],
+    'Ciencia política: Estado, poder y democracia': ['n:constitucion-1991', 'm:competencias-ciudadanas'],
+    'Didáctica y evaluación de las ciencias económicas y políticas': ['n:decreto-1290-2009', 'n:decreto-1860-1994',
+                                                                       'm:orientaciones-eef'],
+    # Educación física, recreación y deportes: Documento N.° 15, Ley 181 de 1995 y Ley 934 de 2004
+    'La educación física en la ley y sus referentes': ['n:ley-181-1995', 'n:ley-934-2004', 'm:orientaciones-edfisica'],
+    'Grandes metas de formación del área': ['m:orientaciones-edfisica', 'n:decreto-1421-2017'],
+    'Competencia motriz': ['m:orientaciones-edfisica'],
+    'Competencia expresiva corporal': ['m:orientaciones-edfisica'],
+    'Competencia axiológica corporal': ['m:orientaciones-edfisica', 'm:competencias-ciudadanas'],
+    'Deporte, recreación y tiempo libre': ['n:ley-181-1995', 'n:ley-115-1994'],
+    'Desarrollo motor, condición física y salud': ['m:orientaciones-edfisica'],
+    'Didáctica y evaluación de la educación física': ['n:decreto-1290-2009', 'm:orientaciones-edfisica'],
 }
 
 
@@ -199,6 +218,15 @@ ORDEN_TEMAS = {
                        'Teoría del conocimiento y filosofía de la ciencia', 'Estética y filosofía del arte',
                        'Ética: virtudes, deber y consecuencias', 'Filosofía política, dignidad y derechos humanos',
                        'Didáctica y evaluación de la filosofía'],
+    'disc_economia': ['Las ciencias económicas y políticas en la media', 'Conceptos básicos de economía',
+                      'Mercado, oferta, demanda y precios', 'Macroeconomía: indicadores y políticas económicas',
+                      'Desarrollo, globalización y sostenibilidad', 'Educación económica y financiera',
+                      'Ciencia política: Estado, poder y democracia',
+                      'Didáctica y evaluación de las ciencias económicas y políticas'],
+    'disc_deporte': ['La educación física en la ley y sus referentes', 'Grandes metas de formación del área',
+                     'Competencia motriz', 'Competencia expresiva corporal', 'Competencia axiológica corporal',
+                     'Deporte, recreación y tiempo libre', 'Desarrollo motor, condición física y salud',
+                     'Didáctica y evaluación de la educación física'],
 }
 
 

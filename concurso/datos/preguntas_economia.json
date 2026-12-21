@@ -1,0 +1,1346 @@
+[
+ {
+  "clave": "eco-rf-01",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Las ciencias económicas y políticas en la media",
+  "contexto": "",
+  "enunciado": "¿En qué nivel establece la Ley 115 de 1994 las ciencias económicas y políticas como áreas obligatorias y fundamentales?",
+  "opciones": [
+   "En la educación media académica.",
+   "En la básica primaria.",
+   "Solo en la educación superior.",
+   "En el preescolar."
+  ],
+  "correcta": 0,
+  "explicacion": "El artículo 31 dice que en la media académica son obligatorias las áreas de la básica en un nivel más avanzado, «además de las ciencias económicas, políticas y la filosofía».\n\nFuente: Ley 115 de 1994, art. 31",
+  "dificultad": 2,
+  "por_que": [
+   "Lo establece el artículo 31.",
+   "El artículo 23 no las incluye entre las áreas de la básica.",
+   "La Ley 115 las ubica en la media académica.",
+   "El preescolar se organiza por dimensiones del desarrollo."
+  ],
+  "pistas": [
+   "Piense en los grados 10.° y 11.°."
+  ]
+ },
+ {
+  "clave": "eco-rf-02",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Las ciencias económicas y políticas en la media",
+  "contexto": "En un colegio decidieron que en 10.° y 11.° la clase de ciencias sociales se reemplace por economía y política, para «no repetir horas».",
+  "enunciado": "¿Qué dicen los Lineamientos Curriculares de Ciencias Sociales?",
+  "opciones": [
+   "Que el área de Ciencias Sociales no puede ser eliminada o reemplazada en la media por economía y/o política.",
+   "Que la decisión la toma cada docente sin consultar el plan de estudios.",
+   "Que sociales solo es obligatoria hasta 9.°.",
+   "Que es lo correcto, porque economía y política reemplazan a sociales en la media."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Lineamientos dicen que el área de Ciencias Sociales «no puede ser eliminada o reemplazada en la Educación Media por economía y/o política como se ha venido haciendo» (pág. 3).\n\nFuente: Lineamientos Curriculares de Ciencias Sociales (MEN, 2002), pág. 3",
+  "dificultad": 3,
+  "por_que": [
+   "Es la aclaración textual de los Lineamientos.",
+   "Es una decisión del plan de estudios institucional, que debe respetar la ley.",
+   "Sociales es obligatoria también en la media (art. 31).",
+   "Los Lineamientos dicen lo contrario."
+  ],
+  "pistas": [
+   "Las dos áreas conviven en la media."
+  ]
+ },
+ {
+  "clave": "eco-rf-03",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Las ciencias económicas y políticas en la media",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos referentes del MEN se centra en la educación económica y financiera?",
+  "opciones": [
+   "El Documento N.° 15, de educación física.",
+   "El Documento N.° 26, Orientaciones Pedagógicas para la Educación Económica y Financiera.",
+   "Los DBA de Lenguaje.",
+   "Los Lineamientos Curriculares de Matemáticas."
+  ],
+  "correcta": 1,
+  "explicacion": "El Documento N.° 26 (2014) presenta los fundamentos, competencias, ejes temáticos y la gestión de la EEF en los establecimientos educativos.\n\nFuente: Orientaciones Pedagógicas para la Educación Económica y Financiera, Documento N.° 26 (MEN, 2014)",
+  "dificultad": 3,
+  "por_que": [
+   "Es el referente de educación física.",
+   "Es el documento del MEN sobre EEF (2014).",
+   "No trata la EEF.",
+   "Aporta a la EEF, pero no es su referente específico."
+  ],
+  "pistas": [
+   "Busque un documento con número dentro de una serie."
+  ]
+ },
+ {
+  "clave": "eco-rf-04",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Las ciencias económicas y políticas en la media",
+  "contexto": "",
+  "enunciado": "¿Qué acción de los Estándares de Ciencias Sociales para 10.° y 11.° está relacionada con la economía?",
+  "opciones": [
+   "Reconocer el impacto de la globalización sobre las distintas economías y las diferentes reacciones ante este fenómeno.",
+   "Identificar los signos de puntuación en un texto.",
+   "Resolver ecuaciones de segundo grado.",
+   "Reconocer las partes de una planta."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Estándares proponen: «Reconozco el impacto de la globalización sobre las distintas economías y reconozco diferentes reacciones ante este fenómeno» (pág. 131).\n\nFuente: Estándares Básicos de Competencias en Ciencias Sociales (MEN, 2006), pág. 131",
+  "dificultad": 3,
+  "por_que": [
+   "Es una acción de las relaciones espaciales y ambientales de 10.° y 11.°.",
+   "Corresponde a lenguaje.",
+   "Corresponde a matemáticas.",
+   "Corresponde a ciencias naturales."
+  ],
+  "pistas": [
+   "Piense en un fenómeno económico mundial."
+  ]
+ },
+ {
+  "clave": "eco-rf-05",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Las ciencias económicas y políticas en la media",
+  "contexto": "",
+  "enunciado": "¿Qué fin de la educación de la Ley 115 se relaciona de forma directa con las ciencias económicas y políticas?",
+  "opciones": [
+   "La práctica de la educación física y el deporte.",
+   "La enseñanza de la lectoescritura inicial.",
+   "La formación para facilitar la participación de todos en las decisiones que los afectan en la vida económica, política, administrativa y cultural de la nación.",
+   "El desarrollo de la motricidad fina en los primeros años."
+  ],
+  "correcta": 2,
+  "explicacion": "El Documento 26 recuerda el fin 3 del artículo 5 de la Ley 115: «La formación para facilitar la participación de todos en las decisiones que los afectan en la vida económica, política, administrativa y cultural de la nación» (pág. 9).\n\nFuente: Ley 115 de 1994, art. 5; Orientaciones Pedagógicas para la Educación Económica y Financiera, Documento N.° 26 (MEN, 2014), pág. 9",
+  "dificultad": 3,
+  "por_que": [
+   "Es otro fin, propio del área de educación física.",
+   "Corresponde a la básica primaria.",
+   "Es el fin 3 del artículo 5, que recoge el Documento 26.",
+   "Corresponde al preescolar."
+  ],
+  "pistas": [
+   "Busque las palabras «económica» y «política»."
+  ]
+ },
+ {
+  "clave": "eco-rf-06",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Las ciencias económicas y políticas en la media",
+  "contexto": "Un docente de 11.° quiere trabajar el estándar que pide promover campañas para fomentar la cultura del pago de impuestos y vigilar el gasto público.",
+  "enunciado": "¿Qué actividad responde mejor a ese estándar?",
+  "opciones": [
+   "Copiar del tablero la definición de impuesto.",
+   "Hacer una sopa de letras con nombres de impuestos.",
+   "Memorizar las tarifas del IVA.",
+   "Investigar en qué se invierten los impuestos en el municipio, revisar un informe de rendición de cuentas y diseñar una campaña con los hallazgos."
+  ],
+  "correcta": 3,
+  "explicacion": "El estándar dice: «Promuevo campañas para fomentar la cultura del pago de impuestos y ejerzo vigilancia sobre el gasto público en mi comunidad» (pág. 131).\n\nFuente: Estándares Básicos de Competencias en Ciencias Sociales (MEN, 2006), pág. 131",
+  "dificultad": 4,
+  "por_que": [
+   "Copiar no desarrolla el compromiso que pide el estándar.",
+   "No implica análisis ni participación.",
+   "Memorizar tarifas no es vigilar el gasto público.",
+   "Integra investigación, control social y acción ciudadana."
+  ],
+  "pistas": [
+   "El estándar tiene dos verbos de acción."
+  ]
+ },
+ {
+  "clave": "eco-ce-01",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Conceptos básicos de economía",
+  "contexto": "",
+  "enunciado": "¿Cuál es el problema central que estudia la economía?",
+  "opciones": [
+   "La organización de los partidos políticos.",
+   "La abundancia de recursos naturales.",
+   "El estudio de las especies animales.",
+   "La escasez: necesidades ilimitadas frente a recursos limitados."
+  ],
+  "correcta": 3,
+  "explicacion": "El Documento 26 afirma: «La escasez de los recursos es una característica del entorno económico y financiero.» (pág. 24). Por eso hay que decidir qué, cómo y para quién producir.\n\nFuente: Orientaciones Pedagógicas para la Educación Económica y Financiera, Documento N.° 26 (MEN, 2014), pág. 24",
+  "dificultad": 2,
+  "por_que": [
+   "Es tema de ciencia política.",
+   "Si los recursos fueran ilimitados no habría que elegir.",
+   "Es tema de biología.",
+   "Toda decisión económica parte de la escasez."
+  ],
+  "pistas": [
+   "Piense en lo que obliga a elegir."
+  ]
+ },
+ {
+  "clave": "eco-ce-02",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Conceptos básicos de economía",
+  "contexto": "Valentina tiene el sábado libre: puede trabajar en la panadería de su tía y ganar 50.000 pesos, o ir al entrenamiento de su equipo. Decide trabajar.",
+  "enunciado": "¿Cuál es el costo de oportunidad de su decisión?",
+  "opciones": [
+   "El entrenamiento al que renunció.",
+   "No hay costo de oportunidad porque ganó dinero.",
+   "Los 50.000 pesos que ganó.",
+   "El precio del pan."
+  ],
+  "correcta": 0,
+  "explicacion": "El costo de oportunidad es el valor de la mejor alternativa a la que se renuncia al elegir.\n\nFuente: Elaboración propia (conceptos básicos de economía)",
+  "dificultad": 3,
+  "por_que": [
+   "Es lo que deja de hacer al elegir.",
+   "Toda elección tiene un costo de oportunidad.",
+   "Es el beneficio de su elección, no el costo.",
+   "No tiene relación con su decisión."
+  ],
+  "pistas": [
+   "Pregúntese a qué renunció."
+  ]
+ },
+ {
+  "clave": "eco-ce-03",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Conceptos básicos de economía",
+  "contexto": "",
+  "enunciado": "¿Cuáles son los agentes económicos?",
+  "opciones": [
+   "Hogares, empresas, Estado y sector externo.",
+   "Primario, secundario y terciario.",
+   "Legislativo, ejecutivo y judicial.",
+   "Oferta, demanda, precio y mercado."
+  ],
+  "correcta": 0,
+  "explicacion": "El Documento 26 menciona la interacción entre los agentes económicos: «hogares, empresas, sector público y sector externo» (pág. 18).\n\nFuente: Orientaciones Pedagógicas para la Educación Económica y Financiera, Documento N.° 26 (MEN, 2014), pág. 18",
+  "dificultad": 2,
+  "por_que": [
+   "Son quienes toman decisiones económicas.",
+   "Son sectores económicos.",
+   "Son ramas del poder público.",
+   "Son conceptos del mercado."
+  ],
+  "pistas": [
+   "Son cuatro y uno es el Estado."
+  ]
+ },
+ {
+  "clave": "eco-ce-04",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Conceptos básicos de economía",
+  "contexto": "",
+  "enunciado": "Una empresa transforma la leche en queso y yogur. ¿En qué sector económico se ubica esta actividad?",
+  "opciones": [
+   "Sector primario.",
+   "Sector secundario.",
+   "Sector cuaternario de servicios financieros.",
+   "Sector terciario."
+  ],
+  "correcta": 1,
+  "explicacion": "Primario: obtiene recursos de la naturaleza. Secundario: transforma materias primas. Terciario: presta servicios.\n\nFuente: Elaboración propia (conceptos básicos de economía)",
+  "dificultad": 3,
+  "por_que": [
+   "El primario obtiene la leche del ordeño.",
+   "Transformar materias primas es propio del sector secundario (industria).",
+   "No corresponde a una transformación industrial.",
+   "El terciario presta servicios."
+  ],
+  "pistas": [
+   "Fíjese en «transforma»."
+  ]
+ },
+ {
+  "clave": "eco-ce-05",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Conceptos básicos de economía",
+  "contexto": "",
+  "enunciado": "¿Cuál de estas preguntas corresponde a la macroeconomía y no a la microeconomía?",
+  "opciones": [
+   "¿Cuántas horas debe trabajar un estudiante para pagar sus gastos?",
+   "¿Por qué subió la inflación del país este año?",
+   "¿Qué precio debe fijar una tienda para vender más arepas?",
+   "¿Cómo decide una familia en qué gastar su ingreso?"
+  ],
+  "correcta": 1,
+  "explicacion": "La microeconomía estudia decisiones de hogares y empresas; la macroeconomía, la economía como un todo: producción, inflación, desempleo y políticas.\n\nFuente: Elaboración propia (conceptos básicos de economía)",
+  "dificultad": 3,
+  "por_que": [
+   "Es una decisión individual: microeconomía.",
+   "La inflación es un fenómeno de la economía como un todo.",
+   "Es una decisión de una empresa: microeconomía.",
+   "Es una decisión de un hogar: microeconomía."
+  ],
+  "pistas": [
+   "Busque el fenómeno de todo el país."
+  ]
+ },
+ {
+  "clave": "eco-ce-06",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Conceptos básicos de economía",
+  "contexto": "En una clase sobre el flujo circular, un estudiante pregunta qué reciben los hogares a cambio del trabajo que ofrecen a las empresas.",
+  "enunciado": "¿Cuál es la respuesta correcta?",
+  "opciones": [
+   "Impuestos que pagan al Estado.",
+   "Nada, porque el trabajo no es un factor de producción.",
+   "Bienes importados del sector externo.",
+   "Ingresos (salarios), con los que compran bienes y servicios a las empresas."
+  ],
+  "correcta": 3,
+  "explicacion": "En el flujo circular, los hogares ofrecen factores de producción (como el trabajo) y reciben ingresos; con ellos compran bienes y servicios a las empresas.\n\nFuente: Elaboración propia (conceptos básicos de economía)",
+  "dificultad": 4,
+  "por_que": [
+   "Los impuestos los pagan, no los reciben.",
+   "El trabajo sí es un factor de producción.",
+   "Las importaciones son otra relación del modelo.",
+   "Es el circuito básico entre hogares y empresas."
+  ],
+  "pistas": [
+   "Piense en el salario."
+  ]
+ },
+ {
+  "clave": "eco-me-01",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Mercado, oferta, demanda y precios",
+  "contexto": "",
+  "enunciado": "Según la ley de la demanda, si el precio de un bien sube y todo lo demás permanece igual, ¿qué ocurre?",
+  "opciones": [
+   "La cantidad demandada disminuye.",
+   "La cantidad demandada aumenta.",
+   "El precio vuelve a bajar de inmediato por ley.",
+   "La oferta desaparece."
+  ],
+  "correcta": 0,
+  "explicacion": "La ley de la demanda establece una relación inversa entre el precio y la cantidad demandada, con todo lo demás constante.\n\nFuente: Elaboración propia (microeconomía)",
+  "dificultad": 2,
+  "por_que": [
+   "Es la relación inversa entre precio y cantidad demandada.",
+   "Eso contradice la ley de la demanda.",
+   "No hay tal mecanismo automático.",
+   "La oferta suele aumentar con el precio."
+  ],
+  "pistas": [
+   "Relación inversa."
+  ]
+ },
+ {
+  "clave": "eco-me-02",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Mercado, oferta, demanda y precios",
+  "contexto": "Una helada destruye buena parte de las cosechas de papa del altiplano.",
+  "enunciado": "¿Qué efecto se espera en el mercado de la papa?",
+  "opciones": [
+   "La demanda se desplaza a la derecha y baja el precio.",
+   "La oferta aumenta y el precio baja.",
+   "La oferta se desplaza a la izquierda: sube el precio y baja la cantidad intercambiada.",
+   "No cambia nada porque la papa es un bien básico."
+  ],
+  "correcta": 2,
+  "explicacion": "Un factor distinto del precio (el clima) desplaza la curva de oferta. Con menos oferta, el nuevo equilibrio tiene un precio más alto y una cantidad menor.\n\nFuente: Elaboración propia (microeconomía)",
+  "dificultad": 3,
+  "por_que": [
+   "La helada afecta a los productores, no a los compradores.",
+   "La helada reduce la oferta, no la aumenta.",
+   "Hay menos producto disponible a cada precio.",
+   "Que sea básico no impide que cambie el precio."
+  ],
+  "pistas": [
+   "¿Afecta a quien vende o a quien compra?"
+  ]
+ },
+ {
+  "clave": "eco-me-03",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Mercado, oferta, demanda y precios",
+  "contexto": "",
+  "enunciado": "El precio de un bien está por encima del precio de equilibrio. ¿Qué situación se presenta?",
+  "opciones": [
+   "Un excedente: la cantidad ofrecida es mayor que la demandada.",
+   "Un equilibrio perfecto.",
+   "Una inflación generalizada.",
+   "Una escasez: la cantidad demandada es mayor que la ofrecida."
+  ],
+  "correcta": 0,
+  "explicacion": "Por encima del equilibrio hay excedente (presión a la baja del precio); por debajo, escasez o faltante (presión al alza).\n\nFuente: Elaboración propia (microeconomía)",
+  "dificultad": 3,
+  "por_que": [
+   "A ese precio los vendedores quieren vender más de lo que los compradores quieren comprar.",
+   "Fuera del equilibrio no hay igualdad entre oferta y demanda.",
+   "La inflación es un aumento general de precios, no de un solo mercado.",
+   "La escasez ocurre con precios por debajo del equilibrio."
+  ],
+  "pistas": [
+   "Compare cantidad ofrecida y demandada."
+  ]
+ },
+ {
+  "clave": "eco-me-04",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Mercado, oferta, demanda y precios",
+  "contexto": "",
+  "enunciado": "Sube el precio del café. ¿Qué pasa con la demanda de azúcar, si se usan juntos?",
+  "opciones": [
+   "Tiende a disminuir, porque son bienes complementarios.",
+   "No cambia, porque no tienen relación.",
+   "Se duplica automáticamente.",
+   "Tiende a aumentar, porque son bienes sustitutos."
+  ],
+  "correcta": 0,
+  "explicacion": "Los bienes complementarios se consumen juntos: si sube el precio de uno, cae la demanda del otro. Los sustitutos se reemplazan: si sube el precio de uno, aumenta la demanda del otro.\n\nFuente: Elaboración propia (microeconomía)",
+  "dificultad": 3,
+  "por_que": [
+   "Si se compra menos café, se necesita menos azúcar.",
+   "Sí tienen relación de consumo.",
+   "No hay tal efecto.",
+   "Los sustitutos se reemplazan entre sí; café y azúcar se usan juntos."
+  ],
+  "pistas": [
+   "¿Se usan juntos o se reemplazan?"
+  ]
+ },
+ {
+  "clave": "eco-me-05",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Mercado, oferta, demanda y precios",
+  "contexto": "",
+  "enunciado": "El precio de la sal sube 20 % y las familias casi no reducen su consumo. ¿Cómo se describe esta demanda?",
+  "opciones": [
+   "Elástica: la cantidad demandada responde mucho al precio.",
+   "Inelástica: la cantidad demandada responde poco a los cambios de precio.",
+   "Inexistente.",
+   "Perfectamente elástica."
+  ],
+  "correcta": 1,
+  "explicacion": "La elasticidad precio mide cuánto cambia la cantidad demandada ante un cambio en el precio. La demanda es inelástica cuando el cambio en la cantidad es proporcionalmente menor que el cambio en el precio.\n\nFuente: Elaboración propia (microeconomía)",
+  "dificultad": 4,
+  "por_que": [
+   "Si fuera elástica, el consumo bajaría mucho.",
+   "Los bienes básicos sin buenos sustitutos suelen tener demanda inelástica.",
+   "Las familias siguen comprando.",
+   "Eso significaría que cualquier alza elimina la demanda."
+  ],
+  "pistas": [
+   "¿Cambió mucho o poco el consumo?"
+  ]
+ },
+ {
+  "clave": "eco-me-06",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Mercado, oferta, demanda y precios",
+  "contexto": "",
+  "enunciado": "En un municipio hay una sola empresa que presta el servicio de transporte intermunicipal y no hay competidores. ¿Qué estructura de mercado describe?",
+  "opciones": [
+   "Competencia perfecta.",
+   "Oligopolio.",
+   "Monopolio.",
+   "Competencia monopolística."
+  ],
+  "correcta": 2,
+  "explicacion": "El monopolio es un mercado con un solo oferente; por eso el Estado lo regula o promueve la competencia.\n\nFuente: Elaboración propia (microeconomía)",
+  "dificultad": 3,
+  "por_que": [
+   "Supone muchos vendedores con productos iguales.",
+   "Supone pocos vendedores grandes.",
+   "Un solo vendedor sin sustitutos cercanos.",
+   "Supone muchos vendedores con productos diferenciados."
+  ],
+  "pistas": [
+   "¿Cuántos vendedores hay?"
+  ]
+ },
+ {
+  "clave": "eco-ma-01",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Macroeconomía: indicadores y políticas económicas",
+  "contexto": "",
+  "enunciado": "¿Qué entidad calcula en Colombia el índice de precios al consumidor (IPC), con el que se mide la inflación?",
+  "opciones": [
+   "La Registraduría Nacional.",
+   "El Ministerio de Educación Nacional.",
+   "El DANE.",
+   "El Banco de la República."
+  ],
+  "correcta": 2,
+  "explicacion": "El Departamento Administrativo Nacional de Estadística (DANE) calcula el IPC, el PIB y la tasa de desempleo.\n\nFuente: Elaboración propia (macroeconomía)",
+  "dificultad": 2,
+  "por_que": [
+   "Es la entidad electoral.",
+   "No produce estadísticas de precios.",
+   "El DANE produce las estadísticas oficiales, entre ellas el IPC.",
+   "El Banco de la República fija metas de inflación, pero no calcula el IPC."
+  ],
+  "pistas": [
+   "Es la entidad de estadística."
+  ]
+ },
+ {
+  "clave": "eco-ma-02",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Macroeconomía: indicadores y políticas económicas",
+  "contexto": "",
+  "enunciado": "Según la Constitución, ¿cuál es el deber principal del Banco de la República?",
+  "opciones": [
+   "Aprobar el presupuesto general de la nación.",
+   "Cobrar los impuestos nacionales.",
+   "Prestar dinero directamente a los hogares.",
+   "Mantener la capacidad adquisitiva de la moneda."
+  ],
+  "correcta": 3,
+  "explicacion": "La Constitución (arts. 371 a 373) le da al Banco de la República las funciones de banca central y el deber de velar por el mantenimiento de la capacidad adquisitiva de la moneda: controlar la inflación.\n\nFuente: Constitución Política de 1991, arts. 371 a 373",
+  "dificultad": 3,
+  "por_que": [
+   "Es función del Congreso.",
+   "Es función de la DIAN.",
+   "No es la función del banco central.",
+   "Es el mandato del artículo 373 de la Constitución."
+  ],
+  "pistas": [
+   "Piense en el poder de compra del peso."
+  ]
+ },
+ {
+  "clave": "eco-ma-03",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Macroeconomía: indicadores y políticas económicas",
+  "contexto": "La inflación supera la meta y el Banco de la República anuncia un cambio en su tasa de interés de política.",
+  "enunciado": "¿Qué decisión es la más esperable y por qué?",
+  "opciones": [
+   "Subir los impuestos, porque esa es su principal herramienta.",
+   "Bajar la tasa, para que la gente gaste más y suban los precios.",
+   "Imprimir más billetes para pagar las deudas del Gobierno.",
+   "Subir la tasa, para encarecer el crédito, moderar el gasto y frenar el alza de precios."
+  ],
+  "correcta": 3,
+  "explicacion": "Con tasas más altas, el crédito se encarece, se modera la demanda y se presiona a la baja la inflación.\n\nFuente: Elaboración propia (política monetaria)",
+  "dificultad": 3,
+  "por_que": [
+   "Los impuestos son política fiscal, a cargo del Gobierno y el Congreso.",
+   "Bajar la tasa estimula el gasto y puede aumentar la inflación.",
+   "Eso aumentaría la inflación y no es su función.",
+   "Es el mecanismo básico de la política monetaria contra la inflación."
+  ],
+  "pistas": [
+   "¿Qué frena el gasto?"
+  ]
+ },
+ {
+  "clave": "eco-ma-04",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Macroeconomía: indicadores y políticas económicas",
+  "contexto": "",
+  "enunciado": "¿Cuál de estas es una herramienta de la política fiscal?",
+  "opciones": [
+   "El encaje bancario.",
+   "La compra de dólares por el banco central.",
+   "La tasa de interés del Banco de la República.",
+   "Una reforma tributaria que cambia los impuestos."
+  ],
+  "correcta": 3,
+  "explicacion": "La política fiscal la manejan el Gobierno y el Congreso mediante impuestos, gasto público, presupuesto y deuda.\n\nFuente: Elaboración propia (macroeconomía)",
+  "dificultad": 3,
+  "por_que": [
+   "Es un instrumento monetario.",
+   "Es política cambiaria.",
+   "Es política monetaria.",
+   "La política fiscal maneja impuestos y gasto público."
+  ],
+  "pistas": [
+   "Piense en impuestos y gasto."
+  ]
+ },
+ {
+  "clave": "eco-ma-05",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Macroeconomía: indicadores y políticas económicas",
+  "contexto": "",
+  "enunciado": "En un año, el PIB nominal de un país creció 9 % y la inflación fue de 9 %. ¿Qué se puede concluir sobre el crecimiento real?",
+  "opciones": [
+   "Fue de 9 %.",
+   "Fue aproximadamente nulo: el aumento se explica casi todo por los precios.",
+   "No se puede saber nada sin conocer la tasa de cambio.",
+   "Fue de 18 %."
+  ],
+  "correcta": 1,
+  "explicacion": "El PIB real mide la producción a precios constantes. Si el valor nominal crece lo mismo que los precios, la cantidad producida casi no cambió.\n\nFuente: Elaboración propia (macroeconomía)",
+  "dificultad": 4,
+  "por_que": [
+   "Ese es el crecimiento nominal.",
+   "El PIB real descuenta el efecto de los precios.",
+   "La tasa de cambio no es necesaria para esta conclusión.",
+   "No se suman crecimiento nominal e inflación."
+  ],
+  "pistas": [
+   "Separe precios de cantidades."
+  ]
+ },
+ {
+  "clave": "eco-ma-06",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Macroeconomía: indicadores y políticas económicas",
+  "contexto": "",
+  "enunciado": "¿A quiénes afecta más la inflación alta?",
+  "opciones": [
+   "Solo a las empresas exportadoras.",
+   "A las personas con ingresos fijos y bajos, porque pierden poder de compra.",
+   "A quienes tienen deudas a tasa fija, porque pagan más.",
+   "A nadie: los precios se ajustan para todos por igual."
+  ],
+  "correcta": 1,
+  "explicacion": "La inflación reduce el poder adquisitivo; quienes no pueden ajustar sus ingresos sienten más el golpe. Por eso la EEF trabaja este indicador desde situaciones cotidianas.\n\nFuente: Elaboración propia (macroeconomía)",
+  "dificultad": 3,
+  "por_que": [
+   "No es el grupo más afectado.",
+   "Su ingreso compra cada vez menos.",
+   "Con inflación, el valor real de una deuda fija tiende a disminuir.",
+   "El efecto no es igual para todos."
+  ],
+  "pistas": [
+   "¿Quién no puede subir su ingreso?"
+  ]
+ },
+ {
+  "clave": "eco-de-01",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Desarrollo, globalización y sostenibilidad",
+  "contexto": "",
+  "enunciado": "¿Qué diferencia hay entre crecimiento económico y desarrollo?",
+  "opciones": [
+   "El crecimiento es el aumento de la producción; el desarrollo es la mejora de la calidad de vida (salud, educación, ingreso, libertades).",
+   "Son sinónimos.",
+   "El desarrollo solo mide el PIB.",
+   "El crecimiento mide la esperanza de vida."
+  ],
+  "correcta": 0,
+  "explicacion": "El crecimiento se mide con el PIB; el desarrollo, con indicadores más amplios como el Índice de Desarrollo Humano (salud, educación e ingreso).\n\nFuente: Elaboración propia (economía del desarrollo)",
+  "dificultad": 2,
+  "por_que": [
+   "Un país puede crecer sin que mejore la vida de la mayoría.",
+   "Son conceptos distintos.",
+   "El desarrollo va más allá del PIB.",
+   "La esperanza de vida es parte del desarrollo humano."
+  ],
+  "pistas": [
+   "Uno mide producción; el otro, calidad de vida."
+  ]
+ },
+ {
+  "clave": "eco-de-02",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Desarrollo, globalización y sostenibilidad",
+  "contexto": "",
+  "enunciado": "¿Qué mide el coeficiente de Gini?",
+  "opciones": [
+   "La tasa de desempleo.",
+   "El crecimiento del PIB.",
+   "La desigualdad en la distribución del ingreso, entre 0 (igualdad total) y 1 (máxima desigualdad).",
+   "La inflación anual."
+  ],
+  "correcta": 2,
+  "explicacion": "Un Gini cercano a 1 indica que el ingreso está concentrado en pocas personas; cercano a 0, que se reparte de forma más igual.\n\nFuente: Elaboración propia (economía del desarrollo)",
+  "dificultad": 3,
+  "por_que": [
+   "No mide empleo.",
+   "No mide la producción.",
+   "Es un indicador de desigualdad.",
+   "No mide precios."
+  ],
+  "pistas": [
+   "Piense en cómo se reparte el ingreso."
+  ]
+ },
+ {
+  "clave": "eco-de-03",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Desarrollo, globalización y sostenibilidad",
+  "contexto": "",
+  "enunciado": "¿Qué modelo económico propone que el Estado aumente el gasto público para sostener la demanda y el empleo en una crisis?",
+  "opciones": [
+   "El mercantilismo del siglo XVI.",
+   "El keynesianismo.",
+   "El liberalismo clásico.",
+   "El neoliberalismo."
+  ],
+  "correcta": 1,
+  "explicacion": "Tras la crisis de 1929, Keynes propuso que el gasto público podía compensar la caída de la demanda privada y reducir el desempleo.\n\nFuente: Elaboración propia (historia del pensamiento económico)",
+  "dificultad": 3,
+  "por_que": [
+   "Se centró en acumular metales preciosos y en el comercio.",
+   "Keynes defendió la intervención del Estado para estabilizar la economía.",
+   "Propone una intervención mínima del Estado.",
+   "Propone reducir el tamaño del Estado."
+  ],
+  "pistas": [
+   "Piense en la Gran Depresión."
+  ]
+ },
+ {
+  "clave": "eco-de-04",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Desarrollo, globalización y sostenibilidad",
+  "contexto": "En 10.°, los estudiantes analizan por qué un tratado de libre comercio benefició a unos sectores del país y perjudicó a otros.",
+  "enunciado": "¿Qué estándar de 10.° y 11.° se trabaja?",
+  "opciones": [
+   "Reconocer los símbolos patrios.",
+   "Identificar factores que han originado nuevas formas de organización de la economía mundial y analizar sus consecuencias.",
+   "Describir las características del relieve de la región.",
+   "Identificar los órganos del cuerpo humano."
+  ],
+  "correcta": 1,
+  "explicacion": "Los Estándares piden identificar factores que han originado nuevas formas de organización de la economía mundial «(bloques económicos, tratados de libre comercio, áreas de libre comercio...)» y analizar sus consecuencias (pág. 131).\n\nFuente: Estándares Básicos de Competencias en Ciencias Sociales (MEN, 2006), pág. 131",
+  "dificultad": 3,
+  "por_que": [
+   "No es un estándar de economía de la media.",
+   "Los estándares mencionan bloques económicos y tratados de libre comercio.",
+   "Es geografía física, no organización económica mundial.",
+   "Corresponde a ciencias naturales."
+  ],
+  "pistas": [
+   "Busque «economía mundial»."
+  ]
+ },
+ {
+  "clave": "eco-de-05",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Desarrollo, globalización y sostenibilidad",
+  "contexto": "",
+  "enunciado": "¿Qué caracterizó al modelo de sustitución de importaciones en América Latina?",
+  "opciones": [
+   "La privatización de todas las empresas públicas.",
+   "La exportación exclusiva de materias primas sin industria.",
+   "La industrialización del país protegiendo la producción nacional frente a las importaciones.",
+   "La eliminación total de aranceles."
+  ],
+  "correcta": 2,
+  "explicacion": "El modelo de sustitución de importaciones buscó producir en el país lo que antes se importaba, con aranceles y apoyo estatal a la industria.\n\nFuente: Elaboración propia (historia económica de América Latina)",
+  "dificultad": 3,
+  "por_que": [
+   "Es propio del neoliberalismo.",
+   "Es lo que el modelo buscaba superar.",
+   "Es el modelo impulsado por la CEPAL a mediados del siglo XX.",
+   "Es propio de la apertura económica."
+  ],
+  "pistas": [
+   "Piense en «sustituir lo importado»."
+  ]
+ },
+ {
+  "clave": "eco-de-06",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Desarrollo, globalización y sostenibilidad",
+  "contexto": "",
+  "enunciado": "¿Qué significa desarrollo sostenible?",
+  "opciones": [
+   "Satisfacer las necesidades del presente sin comprometer la capacidad de las generaciones futuras de satisfacer las suyas.",
+   "Detener toda actividad económica para proteger la naturaleza.",
+   "Crecer lo más rápido posible sin importar los recursos.",
+   "Usar solo energía nuclear."
+  ],
+  "correcta": 0,
+  "explicacion": "El Documento 26 incluye el desarrollo sostenible y la economía solidaria en el ámbito de desarrollo económico, para entender cómo influyen en la satisfacción de necesidades y el bienestar.\n\nFuente: Orientaciones Pedagógicas para la Educación Económica y Financiera, Documento N.° 26 (MEN, 2014), pág. 26",
+  "dificultad": 4,
+  "por_que": [
+   "Es la definición más difundida (Informe Brundtland, 1987).",
+   "No propone frenar la economía, sino equilibrarla.",
+   "Ignora los límites ambientales.",
+   "No se reduce a una fuente de energía."
+  ],
+  "pistas": [
+   "Piense en las generaciones futuras."
+  ]
+ },
+ {
+  "clave": "eco-ef-01",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Educación económica y financiera",
+  "contexto": "",
+  "enunciado": "¿Cómo propone el MEN implementar la educación económica y financiera en los colegios?",
+  "opciones": [
+   "Como un proyecto pedagógico transversal articulado al PEI.",
+   "Como una asignatura nueva obligatoria de dos horas.",
+   "Como un curso que dictan los bancos.",
+   "Solo como charla anual en la semana institucional."
+  ],
+  "correcta": 0,
+  "explicacion": "La EEF «no se plantea como un área adicional al plan de estudios, es decir, no se trata de crear una nueva asignatura» (pág. 19); se propone como proyecto pedagógico transversal.\n\nFuente: Orientaciones Pedagógicas para la Educación Económica y Financiera, Documento N.° 26 (MEN, 2014), pág. 19",
+  "dificultad": 2,
+  "por_que": [
+   "Es la propuesta del Documento 26.",
+   "El documento aclara que no se trata de crear una nueva asignatura.",
+   "Las alianzas son posibles, pero el proyecto es de la institución.",
+   "Una charla aislada no es un proyecto transversal."
+  ],
+  "pistas": [
+   "Piense en «transversal»."
+  ]
+ },
+ {
+  "clave": "eco-ef-02",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Educación económica y financiera",
+  "contexto": "",
+  "enunciado": "¿Cuál de estas es una de las competencias de la EEF según el Documento 26?",
+  "opciones": [
+   "Clasificar los seres vivos.",
+   "Calcular derivadas e integrales.",
+   "Memorizar las tasas de interés de los bancos.",
+   "Planear las metas de carácter económico y financiero de corto, mediano y largo plazo."
+  ],
+  "correcta": 3,
+  "explicacion": "Las competencias son: decidir de manera razonada y responsable, administrar racional y eficientemente los recursos, y planear metas. «Planear es proyectarse en el futuro» (pág. 24).\n\nFuente: Orientaciones Pedagógicas para la Educación Económica y Financiera, Documento N.° 26 (MEN, 2014), pág. 24",
+  "dificultad": 3,
+  "por_que": [
+   "Es contenido de ciencias naturales.",
+   "Es contenido de matemáticas avanzadas.",
+   "No es una competencia del documento.",
+   "Es una de las tres competencias del documento."
+  ],
+  "pistas": [
+   "Piense en el futuro."
+  ]
+ },
+ {
+  "clave": "eco-ef-03",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Educación económica y financiera",
+  "contexto": "",
+  "enunciado": "Un estudiante deposita 1.000.000 de pesos al 1 % mensual de interés simple durante 12 meses. ¿Cuánto recibe de intereses?",
+  "opciones": [
+   "12.000 pesos.",
+   "1.200.000 pesos.",
+   "120.000 pesos.",
+   "Unos 126.825 pesos."
+  ],
+  "correcta": 2,
+  "explicacion": "En el interés simple, los intereses se calculan siempre sobre el capital inicial: 10.000 pesos por mes durante 12 meses. Con interés compuesto serían unos 126.825 pesos.\n\nFuente: Elaboración propia (matemáticas financieras)",
+  "dificultad": 3,
+  "por_que": [
+   "Es el interés de un solo mes multiplicado mal.",
+   "Confunde el capital con el interés.",
+   "Con interés simple: 1.000.000 × 0,01 × 12.",
+   "Ese valor corresponde a interés compuesto."
+  ],
+  "pistas": [
+   "Calcule el interés de un mes y multiplique."
+  ]
+ },
+ {
+  "clave": "eco-ef-04",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Educación económica y financiera",
+  "contexto": "Una familia gana 2.400.000 pesos al mes y gasta 2.600.000.",
+  "enunciado": "¿Qué recomendación es más coherente con el ámbito de presupuesto de la EEF?",
+  "opciones": [
+   "Registrar ingresos y gastos, separar necesidades de deseos y ajustar los gastos variables para no seguir en déficit.",
+   "No hacer nada porque la diferencia es pequeña.",
+   "Pedir un préstamo «gota a gota» para cubrir la diferencia cada mes.",
+   "Usar todas las tarjetas de crédito disponibles."
+  ],
+  "correcta": 0,
+  "explicacion": "El Documento 26 propone que los estudiantes reconozcan el presupuesto como una herramienta para organizar los recursos familiares (pág. 26), dentro de la competencia de administrar los recursos.\n\nFuente: Orientaciones Pedagógicas para la Educación Económica y Financiera, Documento N.° 26 (MEN, 2014), pág. 26",
+  "dificultad": 3,
+  "por_que": [
+   "El presupuesto ayuda a tomar decisiones responsables.",
+   "Un déficit permanente se acumula.",
+   "El crédito informal tiene costos muy altos y riesgos.",
+   "Endeudarse sin plan agrava el problema."
+  ],
+  "pistas": [
+   "Primero, ordenar las cuentas."
+  ]
+ },
+ {
+  "clave": "eco-ef-05",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Educación económica y financiera",
+  "contexto": "",
+  "enunciado": "¿Qué ámbitos conceptuales corresponden al eje de finanzas en el Documento 26?",
+  "opciones": [
+   "Indicadores económicos, desarrollo económico y políticas económicas.",
+   "Geografía, historia y democracia.",
+   "Conceptos financieros, presupuesto, ahorro e inversión, manejo de las deudas y sistema financiero.",
+   "Álgebra, geometría y estadística."
+  ],
+  "correcta": 2,
+  "explicacion": "La Tabla 1 del documento presenta dos ejes: economía (conceptos, indicadores, desarrollo, políticas) y finanzas (conceptos financieros, presupuesto, ahorro e inversión, deudas y sistema financiero) (pág. 25).\n\nFuente: Orientaciones Pedagógicas para la Educación Económica y Financiera, Documento N.° 26 (MEN, 2014), pág. 25",
+  "dificultad": 3,
+  "por_que": [
+   "Son ámbitos del eje de economía.",
+   "Son componentes de ciencias sociales.",
+   "Son los cinco ámbitos del eje de finanzas.",
+   "Son componentes de matemáticas."
+  ],
+  "pistas": [
+   "Uno de ellos es el presupuesto."
+  ]
+ },
+ {
+  "clave": "eco-ef-06",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Educación económica y financiera",
+  "contexto": "",
+  "enunciado": "¿Qué busca, en su objetivo, la educación económica y financiera según el MEN?",
+  "opciones": [
+   "Formar a los estudiantes como asesores bancarios.",
+   "Desarrollar competencias básicas y ciudadanas y el pensamiento crítico para tomar decisiones responsables e informadas sobre temas económicos y financieros.",
+   "Promover el consumo de productos financieros.",
+   "Enseñar contabilidad empresarial avanzada."
+  ],
+  "correcta": 1,
+  "explicacion": "El MEN busca promover «el desarrollo de competencias básicas y ciudadanas, así como el pensamiento crítico y reflexivo necesario para la toma de decisiones responsables e informadas sobre temas económicos y financieros» (pág. 8).\n\nFuente: Orientaciones Pedagógicas para la Educación Económica y Financiera, Documento N.° 26 (MEN, 2014), pág. 8",
+  "dificultad": 4,
+  "por_que": [
+   "No es una formación técnica para el sector bancario.",
+   "Es el objetivo del documento.",
+   "La EEF busca decisiones informadas, no aumentar el consumo.",
+   "No es su objetivo."
+  ],
+  "pistas": [
+   "Piense en decisiones informadas."
+  ]
+ },
+ {
+  "clave": "eco-cp-01",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Ciencia política: Estado, poder y democracia",
+  "contexto": "",
+  "enunciado": "¿Cuáles son las ramas del poder público en Colombia?",
+  "opciones": [
+   "Procuraduría, Contraloría y Defensoría.",
+   "Nacional, departamental y municipal.",
+   "Primaria, secundaria y terciaria.",
+   "Legislativa, ejecutiva y judicial."
+  ],
+  "correcta": 3,
+  "explicacion": "La Constitución organiza el poder público en tres ramas: legislativa (Congreso), ejecutiva (Presidente, gobernadores, alcaldes) y judicial, además de órganos autónomos e independientes.\n\nFuente: Constitución Política de 1991, art. 113",
+  "dificultad": 2,
+  "por_que": [
+   "Son órganos de control, no ramas.",
+   "Son niveles territoriales.",
+   "Son sectores económicos.",
+   "Son las tres ramas, con órganos autónomos e independientes además."
+  ],
+  "pistas": [
+   "Son tres y una hace las leyes."
+  ]
+ },
+ {
+  "clave": "eco-cp-02",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Ciencia política: Estado, poder y democracia",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos es un mecanismo de participación ciudadana establecido en la Constitución de 1991?",
+  "opciones": [
+   "El derecho de petición ante el banco.",
+   "La acción de tutela.",
+   "El cabildo abierto.",
+   "La declaración de renta."
+  ],
+  "correcta": 2,
+  "explicacion": "El artículo 103 enumera como mecanismos de participación del pueblo: voto, plebiscito, referendo, consulta popular, cabildo abierto, iniciativa legislativa y revocatoria del mandato.\n\nFuente: Constitución Política de 1991, art. 103",
+  "dificultad": 3,
+  "por_que": [
+   "No es un mecanismo de participación política.",
+   "La tutela es una acción para proteger derechos fundamentales (art. 86), no un mecanismo de participación del art. 103.",
+   "Está en el artículo 103 junto al voto, el plebiscito, el referendo, la consulta popular, la iniciativa legislativa y la revocatoria del mandato.",
+   "Es una obligación tributaria."
+  ],
+  "pistas": [
+   "Piense en una reunión pública de los concejos."
+  ]
+ },
+ {
+  "clave": "eco-cp-03",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Ciencia política: Estado, poder y democracia",
+  "contexto": "Los ciudadanos de un municipio recogen firmas porque el alcalde no ha cumplido su programa de gobierno y quieren que deje el cargo.",
+  "enunciado": "¿Qué mecanismo de participación pueden usar?",
+  "opciones": [
+   "El plebiscito.",
+   "La revocatoria del mandato.",
+   "La acción de tutela.",
+   "El cabildo abierto."
+  ],
+  "correcta": 1,
+  "explicacion": "La revocatoria del mandato es uno de los mecanismos del artículo 103 y está ligada al voto programático: quien es elegido se compromete con su programa.\n\nFuente: Constitución Política de 1991, art. 103",
+  "dificultad": 3,
+  "por_que": [
+   "El plebiscito convoca al pueblo para apoyar o rechazar una decisión del Ejecutivo.",
+   "Permite a los ciudadanos dar por terminado el mandato de un gobernador o alcalde.",
+   "La tutela protege derechos fundamentales, no retira a un alcalde.",
+   "El cabildo abierto es una reunión para discutir asuntos de interés de la comunidad."
+  ],
+  "pistas": [
+   "Piense en «revocar»."
+  ]
+ },
+ {
+  "clave": "eco-cp-04",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Ciencia política: Estado, poder y democracia",
+  "contexto": "",
+  "enunciado": "¿Qué significa que Colombia sea una democracia participativa, además de representativa?",
+  "opciones": [
+   "Que el voto es obligatorio.",
+   "Que los ciudadanos no solo eligen gobernantes, sino que también deciden y controlan directamente mediante mecanismos de participación.",
+   "Que el presidente consulta todas sus decisiones con el Congreso.",
+   "Que solo participan los partidos políticos."
+  ],
+  "correcta": 1,
+  "explicacion": "La Constitución define a Colombia como república «democrática, participativa y pluralista» (art. 1). Los Estándares de 10.° y 11.° piden analizar el paso de un sistema democrático representativo a uno participativo.\n\nFuente: Constitución Política de 1991, art. 1; Estándares Básicos de Competencias en Ciencias Sociales (MEN, 2006), pág. 131",
+  "dificultad": 3,
+  "por_que": [
+   "En Colombia el voto es un derecho y un deber, pero no es obligatorio.",
+   "Es el paso que marcó la Constitución de 1991.",
+   "Eso es parte de la separación de poderes, no de la democracia participativa.",
+   "La participación es de todos los ciudadanos."
+  ],
+  "pistas": [
+   "Piense en lo que se hace además de votar."
+  ]
+ },
+ {
+  "clave": "eco-cp-05",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Ciencia política: Estado, poder y democracia",
+  "contexto": "",
+  "enunciado": "¿Qué entidad vigila la gestión fiscal y el buen uso de los recursos públicos?",
+  "opciones": [
+   "El Consejo Nacional Electoral.",
+   "La Defensoría del Pueblo.",
+   "La Registraduría Nacional del Estado Civil.",
+   "La Contraloría General de la República."
+  ],
+  "correcta": 3,
+  "explicacion": "Los órganos de control son la Contraloría (control fiscal) y el Ministerio Público (Procuraduría y Defensoría del Pueblo). La organización electoral está a cargo de la Registraduría y el Consejo Nacional Electoral.\n\nFuente: Constitución Política de 1991, títulos X y IX",
+  "dificultad": 3,
+  "por_que": [
+   "Regula y vigila la organización electoral y los partidos.",
+   "Promueve y defiende los derechos humanos.",
+   "Organiza las elecciones y el registro civil.",
+   "Es el órgano de control fiscal."
+  ],
+  "pistas": [
+   "Piense en «control fiscal»."
+  ]
+ },
+ {
+  "clave": "eco-cp-06",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Ciencia política: Estado, poder y democracia",
+  "contexto": "",
+  "enunciado": "Para Max Weber, ¿qué caracteriza al Estado moderno?",
+  "opciones": [
+   "Tener una religión oficial.",
+   "Carecer de fronteras definidas.",
+   "Ser gobernado siempre por una monarquía.",
+   "Reclamar con éxito el monopolio de la violencia física legítima dentro de un territorio."
+  ],
+  "correcta": 3,
+  "explicacion": "Weber define el Estado por el monopolio de la violencia física legítima en un territorio. Los elementos clásicos del Estado son población, territorio y poder soberano.\n\nFuente: Elaboración propia (ciencia política)",
+  "dificultad": 4,
+  "por_que": [
+   "No es un rasgo del Estado moderno en Weber.",
+   "El territorio es un elemento del Estado.",
+   "Weber no lo define por la forma de gobierno.",
+   "Es la definición clásica de Weber."
+  ],
+  "pistas": [
+   "La palabra clave es «legítima»."
+  ]
+ },
+ {
+  "clave": "eco-dd-01",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Didáctica y evaluación de las ciencias económicas y políticas",
+  "contexto": "",
+  "enunciado": "Según el Documento 26, ¿cuál es el primer paso para desarrollar un proyecto de EEF en el aula?",
+  "opciones": [
+   "La compra de materiales costosos.",
+   "La evaluación final del proyecto.",
+   "La motivación a partir de situaciones cotidianas y actividades económicas de la región.",
+   "La firma de un convenio con un banco."
+  ],
+  "correcta": 2,
+  "explicacion": "El documento propone empezar por la «Motivación de las y los estudiantes relacionada con las situaciones cotidianas y actividades económicas que están relacionadas con los recursos de su región» (pág. 20).\n\nFuente: Orientaciones Pedagógicas para la Educación Económica y Financiera, Documento N.° 26 (MEN, 2014), pág. 20",
+  "dificultad": 2,
+  "por_que": [
+   "No es un requisito.",
+   "La evaluación acompaña todo el proceso, pero no es el primer paso.",
+   "El documento empieza por el contexto cercano de los estudiantes.",
+   "Las alianzas pueden llegar después."
+  ],
+  "pistas": [
+   "Se parte de lo cercano."
+  ]
+ },
+ {
+  "clave": "eco-dd-02",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Didáctica y evaluación de las ciencias económicas y políticas",
+  "contexto": "En la lectura de contexto de un proyecto de EEF, los estudiantes analizan el cierre de una fábrica en su municipio.",
+  "enunciado": "¿Qué preguntas propone el Documento 26 para esta fase?",
+  "opciones": [
+   "¿Qué nota se sacará cada grupo?",
+   "¿Cuántas páginas debe tener el informe?",
+   "¿Cuál es la definición de fábrica en el diccionario?",
+   "¿En qué consiste la situación?, ¿qué actores están involucrados?, ¿a quiénes beneficia?, ¿a quiénes perjudica?"
+  ],
+  "correcta": 3,
+  "explicacion": "El documento propone preguntas como: «¿en qué consiste la situación?, ¿qué actores están involucrados?, ¿a quiénes beneficia?, ¿a quiénes perjudica?» (pág. 20), además de causas y consecuencias.\n\nFuente: Orientaciones Pedagógicas para la Educación Económica y Financiera, Documento N.° 26 (MEN, 2014), pág. 20",
+  "dificultad": 3,
+  "por_que": [
+   "Es una preocupación de evaluación, no de análisis.",
+   "Es un aspecto formal.",
+   "Una definición no analiza la situación.",
+   "Son las preguntas del documento para la lectura de contexto."
+  ],
+  "pistas": [
+   "Busque preguntas sobre actores y efectos."
+  ]
+ },
+ {
+  "clave": "eco-dd-03",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Didáctica y evaluación de las ciencias económicas y políticas",
+  "contexto": "",
+  "enunciado": "Un docente quiere que sus estudiantes comprendan la ley de la oferta y la demanda. ¿Qué estrategia es más activa y significativa?",
+  "opciones": [
+   "Ver un video sin discusión posterior.",
+   "Dictar la definición y pedir que la memoricen.",
+   "Una simulación de mercado en el aula, en la que los precios cambian según cuánto se ofrece y se demanda.",
+   "Copiar el capítulo del libro."
+  ],
+  "correcta": 2,
+  "explicacion": "Las estrategias activas (simulaciones, casos, análisis de datos, debates) permiten construir los conceptos a partir de la experiencia y el contexto.\n\nFuente: Elaboración propia (didáctica de las ciencias económicas)",
+  "dificultad": 3,
+  "por_que": [
+   "Sin discusión se pierde el análisis.",
+   "No hay comprensión ni aplicación.",
+   "Los estudiantes viven el mecanismo y luego lo conceptualizan.",
+   "Copiar no garantiza comprensión."
+  ],
+  "pistas": [
+   "Busque la opción en la que los estudiantes hacen."
+  ]
+ },
+ {
+  "clave": "eco-dd-04",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Didáctica y evaluación de las ciencias económicas y políticas",
+  "contexto": "",
+  "enunciado": "¿Qué critica el Documento 26 de algunas prácticas de evaluación?",
+  "opciones": [
+   "Que se use la retroalimentación.",
+   "Que la evaluación se vea solo como un momento final acumulativo, centrado en resultados.",
+   "Que se tengan en cuenta los ritmos de aprendizaje.",
+   "Que se evalúen competencias."
+  ],
+  "correcta": 1,
+  "explicacion": "El documento advierte que la evaluación aún se ve como «la visión acumulativa o como un momento final» (pág. 32) y propone una evaluación formativa según el Decreto 1290 de 2009.\n\nFuente: Orientaciones Pedagógicas para la Educación Económica y Financiera, Documento N.° 26 (MEN, 2014), pág. 32; Decreto 1290 de 2009, art. 3",
+  "dificultad": 3,
+  "por_que": [
+   "La retroalimentación es deseable.",
+   "El documento pide superar esa visión, en línea con el Decreto 1290.",
+   "El Decreto 1290 pide identificar ritmos y estilos de aprendizaje.",
+   "Evaluar competencias es lo que propone."
+  ],
+  "pistas": [
+   "Piense en evaluación formativa."
+  ]
+ },
+ {
+  "clave": "eco-dd-05",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Didáctica y evaluación de las ciencias económicas y políticas",
+  "contexto": "Al cerrar un proyecto sobre el presupuesto de la tienda escolar, la docente debe evaluar a los grupos.",
+  "enunciado": "¿Qué forma de evaluación es más coherente con las orientaciones?",
+  "opciones": [
+   "Poner la misma nota a todos sin revisar el trabajo.",
+   "Calificar solo la presentación visual de la cartelera.",
+   "Una rúbrica que valore el uso de datos, la argumentación de las decisiones, la participación y la propuesta final, con retroalimentación.",
+   "Un examen de definiciones de memoria."
+  ],
+  "correcta": 2,
+  "explicacion": "El Decreto 1290 pide una evaluación que identifique características, ritmos y estilos de aprendizaje y aporte información para reorientar los procesos (art. 3).\n\nFuente: Decreto 1290 de 2009, art. 3",
+  "dificultad": 3,
+  "por_que": [
+   "No da información para mejorar.",
+   "La forma no muestra el aprendizaje.",
+   "Evalúa desempeños y orienta la mejora.",
+   "No evalúa lo que se trabajó en el proyecto."
+  ],
+  "pistas": [
+   "Busque la opción que evalúa desempeños."
+  ]
+ },
+ {
+  "clave": "eco-dd-06",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Didáctica y evaluación de las ciencias económicas y políticas",
+  "contexto": "Un colegio quiere que el proyecto de EEF involucre matemáticas, lenguaje, ciencias sociales y competencias ciudadanas.",
+  "enunciado": "¿Qué principio del Documento 26 se está aplicando?",
+  "opciones": [
+   "La progresión y secuencialidad.",
+   "La universalidad.",
+   "La eficacia y sostenibilidad.",
+   "La transversalidad."
+  ],
+  "correcta": 3,
+  "explicacion": "El principio de transversalidad «Involucra las áreas básicas, espacios y prácticas educativas» y favorece las relaciones entre campos de conocimiento (pág. 9).\n\nFuente: Orientaciones Pedagógicas para la Educación Económica y Financiera, Documento N.° 26 (MEN, 2014), pág. 9",
+  "dificultad": 4,
+  "por_que": [
+   "Se refiere a la complejidad creciente por grados.",
+   "La universalidad se refiere al acceso de todos los estudiantes.",
+   "Se refiere a proveer medios y alianzas para sostener el proyecto.",
+   "La transversalidad involucra las áreas básicas, espacios y prácticas educativas."
+  ],
+  "pistas": [
+   "Varias áreas a la vez."
+  ]
+ }
+]

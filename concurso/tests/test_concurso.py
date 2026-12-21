@@ -274,7 +274,7 @@ class PlanesDeEstudio(TestCase):
             for r in p['rutas']:
                 self.assertIn(p['componente'], RUTAS[r]['componentes'], p['clave'])
             self.assertNotIn('Ibagu', json.dumps(p, ensure_ascii=False))
-        self.assertEqual(Pregunta.objects.filter(clave__startswith='e').count(), len(datos))
+        self.assertEqual(Pregunta.objects.filter(clave__in=[p['clave'] for p in datos]).count(), len(datos))
         self.assertEqual(cargar_base(archivo=ESTUDIO_PREGUNTAS), 0)
         guias = json.loads(ESTUDIO_GUIAS.read_text(encoding='utf-8'))
         self.assertEqual(Guia.objects.filter(clave__in=[g['clave'] for g in guias]).count(), len(guias))
@@ -296,7 +296,8 @@ class Normas(TestCase):
         from concurso import normas as N
         for slug in N.NORMAS:
             d = N.texto(slug)
-            self.assertTrue(d['url'].startswith('https://www.funcionpublica.gov.co/'), slug)
+            self.assertTrue(d['url'].startswith(('https://www.funcionpublica.gov.co/',
+                                                 'http://www.secretariasenado.gov.co/senado/basedoc/')), slug)
             self.assertTrue(any(b[0] == 'a' for b in d['b']), slug)
             self.assertFalse(any(b[1].startswith('(Ver') for b in d['b']), slug)
         for slug, diapos in N.PRESENTACIONES.items():
@@ -527,10 +528,10 @@ class PistasYPorQue(TestCase):
         self.assertEqual((p.dificultad, p.lista_pistas(), p.lista_por_que()), (4, ['Pista uno', 'Pista dos'], ['no 1', 'no 2', 'sí 3', 'no 4']))
 
     def test_ampliacion_bien_formada(self):
-        from concurso.banco import (AMPLIACION, FILOSOFIA, FISICA, INGLES, LENGUAJE, NATURALES, ORIENTACION, PREESCOLAR,
-                                    PRIMARIA, QUIMICA, SOCIALES)
+        from concurso.banco import (AMPLIACION, DEPORTE, ECONOMIA, FILOSOFIA, FISICA, INGLES, LENGUAJE, NATURALES,
+                                    ORIENTACION, PREESCOLAR, PRIMARIA, QUIMICA, SOCIALES)
         datos = [p for a in (AMPLIACION, ORIENTACION, LENGUAJE, PREESCOLAR, PRIMARIA, INGLES, NATURALES, FISICA, QUIMICA,
-                             SOCIALES, FILOSOFIA)
+                             SOCIALES, FILOSOFIA, ECONOMIA, DEPORTE)
                  for p in json.loads(a.read_text(encoding='utf-8'))]
         claves = set()
         for p in datos:
@@ -631,13 +632,13 @@ class CapacitacionesPorCargo(TestCase):
             self.assertTrue(all(c in COMPONENTES for c in r['componentes']))
 
     def test_un_area_nueva_ya_trae_las_unidades_comunes(self):
-        d = self.client.get('/concurso/preguntas/economia/').json()['preguntas']
+        d = self.client.get('/concurso/preguntas/artistica/').json()['preguntas']
         comps = {q['c'] for q in d}
         self.assertEqual(comps, {'basicas', 'lectura', 'pedagogica', 'normativa', 'situacional'})
         mat = self.client.get('/concurso/preguntas/matematicas/').json()['preguntas']
         self.assertEqual(len(d), len([q for q in mat if q['c'] != 'disciplinar']))
-        r = self.client.get('/concurso/curso/economia/')
-        self.assertContains(r, 'Saberes de ciencias econ')
+        r = self.client.get('/concurso/curso/artistica/')
+        self.assertContains(r, 'Saberes de educaci')
         self.assertContains(r, 'muchos ejemplos de esta unidad son de clases de matem')   # nota honesta en pedagogía
         self.assertContains(r, '5 de 6 listas')
 
@@ -724,7 +725,8 @@ class CapacitacionesPorCargo(TestCase):
         from concurso import lecciones as L
         from concurso import normas as N
         from concurso import referentes as R
-        from concurso.banco import FILOSOFIA, FISICA, INGLES, NATURALES, PREESCOLAR, PRIMARIA, QUIMICA, SOCIALES, cargar_base
+        from concurso.banco import (DEPORTE, ECONOMIA, FILOSOFIA, FISICA, INGLES, NATURALES, PREESCOLAR, PRIMARIA, QUIMICA,
+                                    SOCIALES, cargar_base)
         from concurso.models import COMPONENTES, Guia
         from concurso.views import _resumen_rutas
         resumen = {x['id']: x for x in _resumen_rutas()}
@@ -736,7 +738,9 @@ class CapacitacionesPorCargo(TestCase):
                 ('fisica', 'disc_fisica', FISICA, 'La física en el currículo y sus referentes'),
                 ('quimica', 'disc_quimica', QUIMICA, 'La química en el currículo y sus referentes'),
                 ('sociales', 'disc_sociales', SOCIALES, 'Referentes y sentido del área de ciencias sociales'),
-                ('filosofia', 'disc_filosofia', FILOSOFIA, 'La filosofía en la media y sus referentes')):
+                ('filosofia', 'disc_filosofia', FILOSOFIA, 'La filosofía en la media y sus referentes'),
+                ('economia', 'disc_economia', ECONOMIA, 'Las ciencias económicas y políticas en la media'),
+                ('deporte', 'disc_deporte', DEPORTE, 'La educación física en la ley y sus referentes')):
             datos = json.loads(archivo.read_text(encoding='utf-8'))
             self.assertGreaterEqual(len(datos), 40, ruta)
             self.assertEqual(cargar_base(archivo=archivo), 0)               # la migración ya las cargó
@@ -832,6 +836,25 @@ class CapacitacionesPorCargo(TestCase):
         self.assertContains(r, 'Lógica, argumentación y falacias')
         g = Guia.objects.get(clave='fil07')
         self.assertIn('/concurso/normas/constitucion-1991/', g.contenido)
+        # economía y política: Documento N.° 26 (educación económica y financiera) y referentes de sociales
+        self.assertTrue({'ley-115-1994', 'decreto-1290-2009', 'constitucion-1991'} <= set(por_comp['disc_economia']))
+        for slug in ('orientaciones-eef', 'estandares-sociales', 'lineamientos-sociales', 'competencias-ciudadanas'):
+            self.assertIn('disc_economia', R.REFERENTES[slug]['comps'])
+            self.assertEqual(self.client.get(f'/concurso/men/{slug}/presentacion/').status_code, 200, slug)
+            self.assertEqual(self.client.get(f'/concurso/men/{slug}/orbita/').status_code, 200, slug)
+        # educación física: Ley 181 de 1995 y Ley 934 de 2004 (texto oficial de la Secretaría del Senado) y Documento N.° 15
+        for slug, frase in (('ley-181-1995', 'Deporte formativo'), ('ley-934-2004', 'plan integral del área')):
+            self.assertIn(slug, por_comp['disc_deporte'])
+            for d in N.PRESENTACIONES[slug]:
+                if d.get('cita'):
+                    self.assertTrue(N.cita(slug, d['art'], d['cita']), d['cita'])
+            self.assertEqual(self.client.get(f'/concurso/normas/{slug}/presentacion/').status_code, 200, slug)
+            self.assertContains(self.client.get(f'/concurso/normas/{slug}/'), frase)
+        self.assertNotIn('<', ' '.join(b[1] for b in N.texto('ley-181-1995')['b']))   # sin notas editoriales
+        self.assertEqual(self.client.get('/concurso/men/orientaciones-edfisica/orbita/').status_code, 200)
+        self.assertNotContains(self.client.get('/concurso/guias/?ruta=filosofia'), 'Competencia motriz')
+        self.assertContains(self.client.get('/concurso/guias/?ruta=deporte'), 'Competencia motriz')
+        self.assertContains(self.client.get('/concurso/guias/?ruta=economia'), 'Mercado, oferta, demanda y precios')
 
     def test_material_al_inicio_del_curso_y_de_cada_unidad(self):
         # Guías de estudio, normas y documentos a la mano al abrir la unidad (no solo en las pestañas de arriba).
