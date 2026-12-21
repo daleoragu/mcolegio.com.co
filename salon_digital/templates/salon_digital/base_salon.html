@@ -70,18 +70,55 @@ footer.pie{color:var(--tenue);font-size:.86rem;padding:28px 0;border-top:1px sol
   body.con-abajo .ms-instalar{bottom:84px!important}
   body.con-abajo .cf-boton{bottom:88px!important}
 }
+/* Menú lateral fijo (computador) que se encoge a solo íconos; en el celular se abre con «Menú» por encima */
+.esp-lat{position:fixed;left:0;top:var(--esp-navh,64px);bottom:0;width:232px;background:#fff;border-right:1px solid var(--line);z-index:1020;display:flex;flex-direction:column;transition:width .18s,transform .2s}
+.esp-lat-cab{display:flex;align-items:center;gap:6px;padding:10px 10px 6px}
+.esp-lat-cab b{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#64748b;flex:1;white-space:nowrap;overflow:hidden}
+.esp-lat-tog{border:1px solid var(--line);background:#fff;border-radius:9px;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;color:#334155;flex:0 0 auto}
+.esp-lat-tog:hover{border-color:#94a3b8;color:var(--ink)}
+.esp-lat-lista{overflow-y:auto;padding:0 8px 16px;scrollbar-width:thin;flex:1}
+.esp-lat-g{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;margin:12px 8px 4px;white-space:nowrap}
+.esp-lat a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:#334155;text-decoration:none;font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden}
+.esp-lat a i{width:20px;text-align:center;color:#64748b;flex:0 0 auto}
+.esp-lat a span{overflow:hidden;text-overflow:ellipsis}
+.esp-lat a:hover{background:#f1f5f9;color:var(--ink)}
+.esp-lat a.on{background:#1f2f57;color:#fff}
+.esp-lat a.on i{color:#fff}
+.esp-cuerpo{transition:margin-left .18s}
+.esp-lat-fondo{display:none}
+.esp-lat-movil{display:none}
+@media (min-width:992px){
+  body.con-lat .esp-cuerpo{margin-left:232px}
+  body.con-lat .esp-cuerpo>main.container,body.con-lat .esp-cuerpo>.pie>.container{max-width:1320px}
+  html.esp-lat-min .esp-lat{width:64px}
+  html.esp-lat-min body.con-lat .esp-cuerpo{margin-left:64px}
+  html.esp-lat-min .esp-lat-cab b,html.esp-lat-min .esp-lat a span,html.esp-lat-min .esp-lat-g{display:none}
+  html.esp-lat-min .esp-lat-cab{justify-content:center;padding:10px 0 6px}
+  html.esp-lat-min .esp-lat-lista{padding:0 6px 16px}
+  html.esp-lat-min .esp-lat a{justify-content:center;padding:10px 0}
+  html.esp-lat-min .esp-lat-g+a,html.esp-lat-min .esp-lat-sep{border-top:1px solid var(--line)}
+  html.esp-lat-min .esp-lat .esp-lat-sep{margin-top:6px;padding-top:6px}
+}
+@media (max-width:991.98px){
+  .esp-lat{top:0;width:min(290px,86vw);z-index:1050;transform:translateX(-102%);box-shadow:8px 0 30px rgba(15,23,42,.15)}
+  body.esp-lat-abierta .esp-lat{transform:none}
+  body.esp-lat-abierta .esp-lat-fondo{display:block;position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:1045}
+  .esp-lat-movil{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-weight:600;color:#334155;font-size:.88rem}
+}
 /* Tarjetas del rediseño */
 .esp-card{background:#fff;border:1px solid rgba(226,232,240,.8);border-radius:1rem;box-shadow:0 1px 2px rgba(15,23,42,.05);transition:box-shadow .15s}
 .esp-card:hover{box-shadow:0 6px 18px rgba(15,23,42,.08)}
 .esp-chip{display:inline-block;border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:600;text-decoration:none;margin:0 4px 6px 0}
 </style>
 {% block extra_css %}{% endblock %}
+{% if lateral_menu %}<script>try{if(localStorage.getItem('esp-lat')==='min')document.documentElement.classList.add('esp-lat-min')}catch(e){}</script>{% endif %}
 </head>
-<body class="{% if espacios_menu %}con-abajo{% endif %}">
+<body class="{% if espacios_menu %}con-abajo{% endif %}{% if lateral_menu %} con-lat{% endif %}">
 
 <nav class="navbar navbar-salon py-2 mb-3">
   <div class="container d-flex flex-nowrap align-items-center gap-2">
     {% if espacios_menu %}
+    {% if lateral_menu %}<button class="esp-lat-movil" type="button" data-esp-lat="abrir" aria-controls="esp-lat" aria-label="Abrir el menú"><i class="fas fa-bars"></i><span class="d-none d-sm-inline">Menú</span></button>{% endif %}
     <a class="marca d-flex align-items-center gap-2" href="{% url 'salon_digital:inicio' %}">
       <img class="logo" src="{% static 'img/mcolegio-icono.png' %}" alt="mcolegio"><span><b>mcolegio</b><small>Mi Salón Virtual</small></span>
     </a>
@@ -128,8 +165,41 @@ footer.pie{color:var(--tenue);font-size:.86rem;padding:28px 0;border-top:1px sol
   {% for e in espacios_menu %}<a href="{{ e.url }}" class="{% if e.on %}on{% endif %}"><i class="fas {{ e.icono }}"></i>{% if e.id == 'sala' %}Sala{% elif e.id == 'espacio' %}Espacio{% elif e.id == 'estudiantes' %}Estudiantes{% elif e.id == 'planeacion' %}Planear{% elif e.id == 'evaluaciones' %}Evaluar{% elif e.id == 'capacitaciones' %}Capacitar{% else %}{{ e.nombre }}{% endif %}</a>{% endfor %}
 </nav>{% endif %}
 
+{% if lateral_menu %}
+<aside class="esp-lat" id="esp-lat" aria-label="Menú de {{ espacio_actual }}">
+  <div class="esp-lat-cab">
+    <b>{% for e in espacios_menu %}{% if e.on %}{{ e.nombre }}{% endif %}{% endfor %}</b>
+    <button class="esp-lat-tog d-none d-lg-inline-flex" type="button" data-esp-lat="encoger" title="Ocultar o mostrar el menú" aria-label="Ocultar o mostrar el menú"><i class="fas fa-bars"></i></button>
+    <button class="esp-lat-tog d-lg-none" type="button" data-esp-lat="cerrar" aria-label="Cerrar el menú"><i class="fas fa-xmark"></i></button>
+  </div>
+  <nav class="esp-lat-lista">
+    {% for g in lateral_menu %}{% if lateral_menu|length > 1 %}<div class="esp-lat-g">{{ g.titulo }}</div>{% endif %}
+    {% for x in g.items %}<a href="{{ x.url }}" class="{% if x.on %}on{% endif %}{% if forloop.first and not forloop.parentloop.first %} esp-lat-sep{% endif %}" title="{{ x.nombre }}"{% if x.on %} aria-current="page"{% endif %}><i class="fas {{ x.icono }}"></i><span>{{ x.nombre }}</span></a>{% endfor %}
+    {% endfor %}
+  </nav>
+</aside>
+<div class="esp-lat-fondo" data-esp-lat="cerrar"></div>
+<script>
+(function () {   // menú lateral: encoger en el computador (se recuerda) y abrir/cerrar en el celular
+  var nav = document.querySelector('.navbar-salon'), raiz = document.documentElement;
+  function alto() { if (nav) raiz.style.setProperty('--esp-navh', nav.offsetHeight + 'px'); }
+  alto(); window.addEventListener('resize', alto);
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-esp-lat]'); if (!b) return;
+    var q = b.getAttribute('data-esp-lat');
+    if (q === 'encoger') {
+      var min = raiz.classList.toggle('esp-lat-min');
+      try { localStorage.setItem('esp-lat', min ? 'min' : 'max'); } catch (e) {}
+    } else if (q === 'abrir') document.body.classList.add('esp-lat-abierta');
+    else document.body.classList.remove('esp-lat-abierta');
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') document.body.classList.remove('esp-lat-abierta'); });
+})();
+</script>
+{% endif %}
+<div class="esp-cuerpo">
 <main class="container pb-4">
-  {% if secciones_menu and espacio_actual != 'planeacion' %}<div class="esp-sub" aria-label="Secciones">{% for x in secciones_menu %}<a href="{{ x.url }}" class="{% if x.on %}on{% endif %}{% if x.solo_movil %} d-lg-none{% endif %}"><i class="fas {{ x.icono }} me-1"></i>{{ x.nombre }}</a>{% endfor %}</div>{% endif %}
+  {% if secciones_menu and espacio_actual != 'planeacion' %}<div class="esp-sub{% if lateral_menu %} d-lg-none{% endif %}" aria-label="Secciones">{% for x in secciones_menu %}<a href="{{ x.url }}" class="{% if x.on %}on{% endif %}{% if x.solo_movil %} d-lg-none{% endif %}"><i class="fas {{ x.icono }} me-1"></i>{{ x.nombre }}</a>{% endfor %}</div>{% endif %}
   {% with cs=request.user.cuenta_salon %}{% if cs and request.resolver_match.url_name != 'planes' and request.resolver_match.url_name != 'pago' %}
     {% if cs.en_prueba or cs.plan != 'gratis' and cs.plan != 'ilimitado' and cs.vence_en and cs.dias_restantes <= 5 and cs.dias_restantes >= -7 %}
     <div class="alert {% if cs.vencida %}alert-danger{% elif cs.dias_restantes <= 5 %}alert-warning{% else %}alert-info{% endif %} d-flex flex-wrap align-items-center gap-2 py-2 mt-3 mb-3">
@@ -147,7 +217,7 @@ footer.pie{color:var(--tenue);font-size:.86rem;padding:28px 0;border-top:1px sol
     {% endfor %}
   {% endif %}
 
-  {% if secciones_menu and espacio_actual == 'planeacion' %}
+  {% if secciones_menu and espacio_actual == 'planeacion' and not lateral_menu %}
   {# Planeación: sus herramientas en un menú compacto a la derecha, para que la página quede limpia #}
   <div class="dropdown esp-herr">
     <button class="esp-herr-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-toolbox me-1"></i>Herramientas<i class="fas fa-chevron-down ms-2"></i></button>
@@ -163,6 +233,7 @@ footer.pie{color:var(--tenue);font-size:.86rem;padding:28px 0;border-top:1px sol
     <span>Herramientas para docentes · <a href="/privacidad/">Tratamiento de datos</a> · <a href="/condiciones/">Condiciones</a></span>
   </div>
 </footer>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 {% block extra_js %}{% endblock %}

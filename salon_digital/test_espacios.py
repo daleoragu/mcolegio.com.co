@@ -181,9 +181,37 @@ class Espacios(TestCase):
         r = self.client.get('/materiales/')
         self.assertContains(r, 'Estudio de Planeación')
         self.assertContains(r, 'Importar material')
-        self.assertContains(r, 'esp-herr')                     # Mis juegos, Rúbricas… en el menú «Herramientas»
-        self.assertNotContains(r, 'class="esp-sub"')
+        self.assertContains(r, 'class="esp-lat"')              # Mis juegos, Rúbricas… en el menú lateral
+        self.assertNotContains(r, 'class="esp-sub')
+        self.assertNotContains(r, 'class="esp-herr-btn"')
         self.assertContains(r, '/materiales/juegos/')
+
+    def test_menu_lateral_por_espacio(self):
+        def lateral(url):
+            r = self.client.get(url)
+            self.assertEqual(r.status_code, 200, url)
+            return r.context['lateral_menu']
+
+        def activos(grupos):
+            return [x['nombre'] for g in grupos for x in g['items'] if x['on']]
+
+        g = lateral('/materiales/')
+        self.assertEqual([x['titulo'] for x in g], ['Crear', 'Lo mío', 'Compartir', 'Ajustes'])
+        self.assertEqual(activos(lateral('/materiales/?ver=banco&abrir=1')), ['Mis documentos'])
+        self.assertEqual(activos(lateral('/materiales/?ver=crear')), [])    # los atajos de Crear no se marcan
+        self.assertEqual(activos(lateral('/aula/instrumentos/')), ['Rúbricas'])
+        self.assertEqual(activos(lateral('/aula/banco/')), ['Banco de preguntas'])
+        self.assertEqual(activos(lateral('/puntoexacto/')), ['Mis exámenes'])
+        self.assertEqual(activos(lateral('/puntoexacto/?archivados=1')), ['Archivados'])
+        nombres = [x['nombre'] for gr in lateral('/aula/') for x in gr['items']]
+        self.assertIn('7-01 Matemáticas · ' + self.grupo.codigo, nombres)  # los grupos, a un clic
+        self.assertIn('Nuevo grupo', nombres)
+        self.assertEqual(activos(lateral('/chat/colegas/muro/')), ['Muro'])
+        self.assertEqual(lateral('/concurso/'), [])                         # el curso ya tiene su barra de unidades
+        r = self.client.get('/materiales/')
+        self.assertContains(r, 'data-esp-lat="encoger"')                    # se puede encoger (y se recuerda)
+        self.assertContains(r, "localStorage.getItem('esp-lat')")
+        self.assertContains(r, 'data-esp-lat="abrir"')                      # en el celular, botón «Menú»
 
     def test_editar_perfil_desde_mi_espacio(self):
         r = self.client.get('/salon_digital/mi-espacio/')
