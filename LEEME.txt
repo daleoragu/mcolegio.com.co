@@ -1,28 +1,47 @@
-MEJORAS MCOLEGIO - PAQUETE 0218 (incluye todo lo del 0217)
-==========================================================
+MEJORAS MCOLEGIO - PAQUETE 0219 (incluye todo lo del 0217 y el 0218)
+====================================================================
 
 No trae migraciones: basta con copiar los archivos.
-Si ya copió el 0217, este lo reemplaza; si no, copie solo este.
+Si no copió el 0217 ni el 0218, copie solo este: ya los incluye.
+
+IMPORTANTE: cambió un archivo estático (editor.js de presentaciones).
+En DigitalOcean se recoge solo al desplegar; en su equipo, si no lo ve,
+corra "python manage.py collectstatic" y recargue con Ctrl+F5.
 
 QUÉ TRAE
 --------
-1. Rediseño de «Mis documentos» (lo del paquete 0217): cuadrícula de 5 columnas,
-   tabla ordenable por columnas, filtros Área / Grado / Tipo en menús, aviso
-   «sin área · Clasificar ahora», «Ver: 5 / 10 / 20 / 50», paginación
-   «Mostrando 1–10 de N» con < 1 2 3 … N >, y pestañas «Mis documentos» /
-   «Mis actividades HTML».
+1. Mis documentos rediseñado (0217): cuadrícula de 5 columnas, tabla ordenable,
+   filtros en menús, «Ver: 5/10/20/50», paginación < 1 2 3 … N >, pestañas
+   «Mis documentos» / «Mis actividades HTML».
 
-2. NUEVO: «Mi banco de materiales» abre limpio. La página llega hasta la barra
-   de IA y debajo hay un buscador con los botones «Buscar», «Ver mis documentos»
-   y «Mis actividades HTML». Al buscar o tocar uno de ellos se abren las
-   pestañas con los documentos y todos los filtros. Mientras filtra, ordena o
-   cambia de página el panel sigue abierto; con «Ocultar» vuelve a la vista limpia.
+2. «Mi banco» abre limpio (0218): buscador y botones; los documentos se abren al
+   buscar o tocar «Ver mis documentos», y los filtros se mantienen.
+
+3. NUEVO - Planeación más limpia:
+   - Las pestañas Mis materiales, Mis juegos, Rúbricas, Banco de preguntas,
+     Mi escala y Compartido conmigo pasan a un menú «Herramientas» arriba a la
+     derecha (en todas las páginas de Planeación).
+   - «Crear» muestra solo lo que se puede crear: Nuevo documento, Presentación,
+     Examen PuntoExacto, Rúbrica, Juego, Mapa u organizador e Importar material.
+   - «Nuevo documento» (en Crear y en Mis documentos) abre «¿Qué plantilla quiere
+     usar?»: al tocar una plantilla se ve para qué sirve y qué trae, con el botón
+     «Crear con esta plantilla». Incluye el formato del colegio / mi formato.
+   - Presentaciones: «Crear presentación» pregunta qué tipo (Diapositivas,
+     TrazoVivo u Órbita) y empieza de una vez. El nombre se escribe arriba, dentro
+     del editor, y la portada cambia con él. En el editor hay un botón «Abrir» para
+     pasar a otra presentación o crear una nueva. «Desde un documento o un guion»
+     queda en su propio botón.
 
 ARCHIVOS MODIFICADOS
 --------------------
 materiales/views.py
+materiales/views_presentaciones.py
 materiales/templates/materiales/lista.html
 materiales/templates/materiales/_doc_acciones.html
+materiales/templates/materiales/presentaciones.html
+materiales/templates/materiales/presentacion_editor.html
+materiales/static/materiales/presentaciones/editor.js
+salon_digital/templates/salon_digital/base_salon.html
 
 ARCHIVOS NUEVOS / BORRADOS
 --------------------------
@@ -30,5 +49,4 @@ Ninguno.
 
 NOTAS
 -----
-- Si el navegador muestra la vista vieja, recargue con Ctrl+F5.
 - No se incluye config/settings.py: conserve el suyo.

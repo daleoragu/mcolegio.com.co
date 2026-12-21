@@ -86,7 +86,15 @@
         guardando = false;
     }
     window.addEventListener('beforeunload', e => { if (sucio || guardando) { guardar(); e.preventDefault(); e.returnValue = ''; } });
-    $('#pe-titulo').addEventListener('input', () => cambio('titulo', {sinDibujar: true, sinPanel: true}));
+    // El nombre se escribe dentro del editor: mientras la portada siga diciendo el nombre anterior, cambia con él.
+    let tituloAntes = $('#pe-titulo').value;
+    $('#pe-titulo').addEventListener('input', () => {
+        const nuevo = $('#pe-titulo').value, portada = c.escenas && c.escenas[0];
+        const el = portada && (portada.elementos || []).find(e => e.tipo === 'texto' && e.texto === tituloAntes);
+        tituloAntes = nuevo;
+        if (el && nuevo.trim()) { el.texto = nuevo; cambio('titulo'); }
+        else cambio('titulo', {sinDibujar: true, sinPanel: true});
+    });
 
     // --- Dibujo del escenario ----------------------------------------------------------------------------------
     function dibujar() {

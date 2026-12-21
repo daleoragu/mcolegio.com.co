@@ -63,12 +63,16 @@ def lista(request, a):
 def crear(request, a):
     estilo = request.POST.get('estilo')
     estilo = estilo if estilo in P.ESTILOS else 'diapositivas'
-    titulo = (request.POST.get('titulo') or '').strip()[:120] or 'Mi presentación'
+    # Se escoge solo el tipo; el nombre se escribe ya dentro del editor
+    titulo = (request.POST.get('titulo') or '').strip()[:120] or TITULO_NUEVA
     nombre = request.POST.get('plantilla')
     nombre = nombre if nombre in P.PLANTILLAS else 'en_blanco'
     p = Presentacion.objects.create(propietario=request.user, colegio=a.colegio, titulo=titulo, estilo=estilo,
                                     contenido=P.plantilla(estilo, nombre, titulo))
-    return redirect('materiales:presentacion_editor', pk=p.pk)
+    return redirect(reverse('materiales:presentacion_editor', args=[p.pk]) + '?nueva=1')
+
+
+TITULO_NUEVA = 'Presentación sin título'
 
 
 @require_POST
@@ -138,6 +142,8 @@ def editor(request, a, pk):
         'base': a.base, 'acceso': a, 'p': p, 'motor': _contexto_motor(p, base), 'nube': _nube(a),
         'estilos': Presentacion.ESTILOS, 'fuentes': P.FUENTES, 'papeles': P.PAPELES, 'manos': P.MANOS,
         'imagenes': imagenes, 'aulas': a.aulas(), 'voz_premium': narracion.estado(request.user),
+        'otras': _mias(request, a).exclude(pk=p.pk).order_by('-actualizado').only('pk', 'titulo', 'estilo')[:40],
+        'nueva': request.GET.get('nueva') == '1',
         'enlace': request.build_absolute_uri(reverse('materiales:presentacion_publica', args=[p.token])) if p.token else '',
     })
 
