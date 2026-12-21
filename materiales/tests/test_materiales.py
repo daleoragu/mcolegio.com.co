@@ -353,7 +353,11 @@ class EnElColegio(ColegioDePrueba):
         self.assertContains(self.profe.get('/materiales/?ver=crear'), 'Formato institucional')
         # Pestañas: «Mi banco» (por defecto si hay documentos) en miniatura o en lista; «Crear» con las plantillas
         r = self.profe.get('/materiales/')
-        self.assertEqual(r.context['ver'], 'banco'); self.assertContains(r, 'class="mm-carta f-')
+        self.assertEqual(r.context['ver'], 'banco'); self.assertNotContains(r, 'class="mm-carta f-')   # abre limpio
+        self.assertContains(r, 'Ver mis documentos'); self.assertContains(r, 'md-buscar-cerrado')
+        r = self.profe.get('/materiales/?abrir=1')
+        self.assertContains(r, 'class="mm-carta f-')
+        self.assertIn('abrir=1', r.context['filtro']['url_todas'])          # los filtros siguen abiertos
         r = self.profe.get('/materiales/?vista=lista')
         self.assertContains(r, 'class="mm-fila"'); self.assertNotContains(r, 'class="mm-carta f-')
         self.assertEqual(self.profe.get('/materiales/').context['vista'], 'lista')      # se recuerda

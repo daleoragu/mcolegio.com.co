@@ -27,7 +27,7 @@ class BancoConHtml(TestCase):
         otro = User.objects.create_user('otro', password='x')
         ajena = Cuenta.objects.create(usuario=otro, slug='otro', nombre_publico='Otro', estado='verificada')
         PaginaPublicada.objects.create(propietario=ajena, titulo='Taller ajeno', slug='ajeno')
-        r = self.c.get('/materiales/')                      # con un HTML, abre directo en «Mi banco»
+        r = self.c.get('/materiales/?abrir=1')              # con un HTML, abre directo en «Mis actividades HTML»
         self.assertContains(r, 'Juego de fracciones')
         self.assertContains(r, '/p/ana/fracciones/')
         self.assertContains(r, 'data-tipo="pagina"')       # se puede compartir

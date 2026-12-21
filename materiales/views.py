@@ -179,10 +179,12 @@ def lista(request, a):
     sec = request.GET.get('sec')
     if sec not in ('docs', 'html'):
         sec = 'html' if (paginas_html and not filtro['total']) else 'docs'
+    # «Mi banco» abre limpio (buscador + botón); los documentos se despliegan al buscar, filtrar o tocar «Ver mis documentos»
+    abierto = any(k in request.GET for k in ('abrir', 'area', 'asig', 'grado', 'tipo', 'q', 'p', 'orden', 'sec', 'vista', 'n'))
     return render(request, 'materiales/lista.html', {
         'paginas_html': paginas_html, 'total_banco': filtro['total'] + len(paginas_html), 'puede_subir_html': a.cuenta is not None and a.cuenta.puede_publicar_otra(),
         'html_verificado': a.cuenta is not None and a.cuenta.activa,
-        'ver': ver, 'vista': vista, 'sec': sec, 'por_pagina': por_pagina, 'por_pagina_opciones': POR_PAGINA_OPCIONES,
+        'ver': ver, 'vista': vista, 'sec': sec, 'abierto': abierto, 'por_pagina': por_pagina, 'por_pagina_opciones': POR_PAGINA_OPCIONES,
         'base': a.base, 'acceso': a, 'documentos': filtro['pagina'], 'filtro': filtro, 'nube': _nube(a),
         'areas_lista': AREAS_LISTA, 'asignaturas': sugerencias_asignatura(request, a), 'volver': request.GET.urlencode(),
         'formatos': a.plantillas_formato().select_related('propietario'),
@@ -310,7 +312,7 @@ def _filtrar_documentos(request, docs, por_pagina=POR_PAGINA):
     pagina = Paginator(lista, por_pagina).get_page(g.get('p'))
 
     def url(**cambios):
-        actual = {'ver': 'banco', 'area': area, 'asig': asig, 'grado': grado, 'tipo': tipo or None, 'q': q or None,
+        actual = {'ver': 'banco', 'abrir': '1', 'area': area, 'asig': asig, 'grado': grado, 'tipo': tipo or None, 'q': q or None,
                   'orden': orden_col or None}
         actual.update(cambios)
         par = {k: v for k, v in actual.items() if v is not None}

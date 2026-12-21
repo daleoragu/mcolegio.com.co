@@ -303,7 +303,7 @@ class MisDocumentosOrdenados(ColegioDePrueba):
         for k in range(45):
             Documento.objects.create(propietario=self.u_docente, colegio=self.a, titulo=f'Guía {k}', tipo='taller',
                                      area='Ciencias', grado='5.º', contenido={'bloques': []})
-        r, pag1 = self.filas()
+        r, pag1 = self.filas(abrir=1)
         self.assertEqual(len(pag1), 10)                       # 10 por página de entrada
         self.assertContains(r, 'Mostrando 1–10 de 50')
         self.assertEqual([x[0] for x in r.context['filtro']['numeros'] if x], [1, 2, 3, 5])   # 1 2 3 … 5
@@ -370,7 +370,7 @@ class AreasYAsignaturas(ColegioDePrueba):
         self.assertEqual([(n, k) for n, k, _, _ in r.context['filtro']['asignaturas']], [('Danzas', 2), ('Música', 1)])
         r = c.get('/materiales/', {'area': 'Educación Artística', 'asig': 'Danzas'})
         self.assertEqual(sorted(d.titulo for d in r.context['documentos']), ['Cumbia', 'Mapalé'])
-        r = c.get('/materiales/')
+        r = c.get('/materiales/', {'abrir': 1})
         self.assertEqual(r.context['filtro']['sin_clasificar'], 1)
         self.assertContains(r, 'Clasificar marcados')
         # Clasificar en lote: el ajedrez pasa a Educación Física sin perder su asignatura
@@ -445,7 +445,7 @@ class ImprimirVariasPorHoja(ColegioDePrueba):
         self.assertContains(r, 'Copias por hoja')                            # la vista previa con el selector
         self.assertContains(r, '¿Cuántos estudiantes?')
         # Desde Mis materiales: la página de impresión, sin abrir el editor
-        self.assertContains(c.get('/materiales/'), f'/materiales/{doc.pk}/imprimir/')
+        self.assertContains(c.get('/materiales/?abrir=1'), f'/materiales/{doc.pk}/imprimir/')
         r = c.get(f'/materiales/{doc.pk}/imprimir/', {'impresion': 'folleto'})
         self.assertContains(r, 'Copias por hoja')
         self.assertContains(r, 'materiales/impresion.js')
