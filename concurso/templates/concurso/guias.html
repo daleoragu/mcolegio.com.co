@@ -3,23 +3,41 @@
 {% block page_title %}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'concurso/concurso.css' %}">
+<link rel="stylesheet" href="{% static 'concurso/libro.css' %}">
 <div class="cd">
   {% include 'concurso/includes/_cabeza.html' %}
   {% include 'concurso/includes/_rutas_enlaces.html' %}
-  {% if es_admin %}<div class="text-end mb-2"><a class="btn btn-sm btn-outline-primary" href="{% url 'concurso:guia_nueva' %}"><i class="fas fa-plus me-1"></i>Nueva guía</a></div>{% endif %}
-  {% for gr in grupos %}
-  <section class="cd-seccion" id="sec-{{ gr.id }}">
-    <h2 class="h6 fw-bold mb-2">{% if gr.id == 'general' %}<i class="fas fa-compass me-1 text-primary"></i>{% endif %}{{ gr.nombre }}</h2>
-    <div class="cd-guias">
-      {% for g in gr.guias %}<a class="cd-guia-tarjeta" href="{% url 'concurso:guia' g.pk %}?ruta={{ ruta }}">
-        <b>{{ g.titulo }}</b>{% if g.resumen %}<span>{{ g.resumen }}</span>{% endif %}
-        {% if g.tema %}<small><i class="fas fa-tag me-1"></i>{{ g.tema }}</small>{% endif %}
-      </a>{% endfor %}
+  <section class="lb-estante-cab">
+    <div>
+      <h2 class="h5 fw-bold mb-1"><i class="fas fa-book-bookmark me-2"></i>Su biblioteca de estudio</h2>
+      <p class="mb-0 text-muted small">{{ libros|length }} libro{{ libros|pluralize }} · {{ total }} lecci{{ total|pluralize:"ón,ones" }} · {{ total_leidas }} leída{{ total_leidas|pluralize }}. Abra un libro y léalo página a página.</p>
     </div>
+    <a class="btn btn-primary lb-seguir" id="lb-seguir" href="#" hidden data-ruta="{{ ruta }}"><i class="fas fa-book-open me-1"></i>Seguir leyendo<small></small></a>
+    {% if es_admin %}<a class="btn btn-sm btn-outline-primary" href="{% url 'concurso:guia_nueva' %}"><i class="fas fa-plus me-1"></i>Nueva guía</a>{% endif %}
   </section>
-  {% empty %}
+  {% if libros %}
+  <div class="lb-estante">
+    {% for l in libros %}
+    <article class="lb-libro" id="sec-{{ l.id }}" style="--lb-c: {{ l.color }}">
+      <a class="lb-portada" href="{% url 'concurso:guia' l.abrir.pk %}?ruta={{ ruta }}" aria-label="Abrir el libro {{ l.nombre }}">
+        <span class="lb-lomo"></span>
+        <span class="lb-cap">Libro {{ l.capitulo }}</span>
+        <i class="fas {{ l.icono }} lb-ico" aria-hidden="true"></i>
+        <b class="lb-tit">{{ l.nombre }}</b>
+        <span class="lb-avance"><span style="width: {{ l.pct }}%"></span></span>
+        <small class="lb-meta">{{ l.leidas }} de {{ l.n }} leída{{ l.n|pluralize }}{% if l.leidas == l.n %} · <i class="fas fa-circle-check"></i> Terminado{% endif %}</small>
+      </a>
+      <details class="lb-contenido">
+        <summary><i class="fas fa-list-ol me-1"></i>Contenido</summary>
+        <ol>{% for g in l.guias %}<li><a href="{% url 'concurso:guia' g.pk %}?ruta={{ ruta }}"{% if g.tema %} title="Tema: {{ g.tema }}"{% endif %}>{{ g.titulo }}</a></li>{% endfor %}</ol>
+      </details>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
   <p class="text-muted">Todavía no hay guías para esta ruta.</p>
-  {% endfor %}
+  {% endif %}
   <p class="cd-aviso"><i class="fas fa-circle-info me-1"></i>Las guías son material de estudio escrito para mcolegio. Lo que manda en su proceso es el acuerdo de convocatoria y las guías de orientación publicadas por la CNSC: revíselos en la pestaña «Documentos».</p>
 </div>
+<script src="{% static 'concurso/libro.js' %}"></script>
 {% endblock %}

@@ -177,6 +177,36 @@ class GuiasYDocumentos(TestCase):
         # el inicio lleva el mapa de guías para enlazarlas desde las preguntas
         self.assertContains(self.client.get('/concurso/'), 'disciplinar|Geometr')
 
+    def test_guias_como_libro_estante_indice_y_paginas(self):
+        import json as _json
+        from concurso.models import Guia, ProgresoConcurso
+        self.client.force_login(self.doc)
+        r = self.client.get('/concurso/guias/?ruta=etica')
+        self.assertContains(r, 'class="lb-estante"')
+        self.assertContains(r, 'Saberes de ética y valores humanos')
+        self.assertContains(r, '0 de 8 leídas')
+        self.assertNotContains(r, 'cd-guia-tarjeta')
+        g1, g2 = Guia.objects.get(clave='eti01'), Guia.objects.get(clave='eti02')
+        self.assertContains(r, f'href="/concurso/guias/{g1.pk}/?ruta=etica" aria-label="Abrir el libro Saberes de')
+        # leer una lección: el estante la cuenta y el libro abre en la siguiente sin leer
+        self.client.post('/concurso/tiempo/', _json.dumps({'guia': g1.pk}), content_type='application/json')
+        self.assertIn(str(g1.pk), ProgresoConcurso.objects.get(usuario=self.doc).datos['g'])
+        r = self.client.get('/concurso/guias/?ruta=etica')
+        self.assertContains(r, '1 de 8 leídas')
+        self.assertContains(r, f'href="/concurso/guias/{g2.pk}/?ruta=etica" aria-label="Abrir el libro Saberes de')
+        # la página: índice del libro, apartados con anclas, página N de M y pasar página
+        r = self.client.get(f'/concurso/guias/{g2.pk}/?ruta=etica')
+        self.assertContains(r, 'Índice del libro')
+        self.assertContains(r, 'Página 2 de 8')
+        self.assertContains(r, '<h3 id="ap-1">')
+        self.assertContains(r, 'href="#ap-1"')
+        self.assertContains(r, f'data-anterior="/concurso/guias/{g1.pk}/?ruta=etica"')
+        self.assertContains(r, 'rel="next"')
+        self.assertContains(r, 'Marcar como leída')
+        self.assertContains(self.client.get(f'/concurso/guias/{g1.pk}/?ruta=etica'), 'aria-pressed="true"')
+        ultima = Guia.objects.get(clave='eti08')
+        self.assertContains(self.client.get(f'/concurso/guias/{ultima.pk}/?ruta=etica'), 'Fin del libro')
+
     def test_documentos_admin_sube_y_docente_abre(self):
         from concurso.models import Documento
         self.client.force_login(self.doc)
