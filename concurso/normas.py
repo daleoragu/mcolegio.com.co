@@ -73,9 +73,9 @@ NORMAS = {
 
 # En qué unidades (componentes de la prueba escrita) aparece cada norma como lección.
 COMPONENTES_NORMA = {
-    'constitucion-1991': ('normativa', 'situacional', 'disc_sociales'),
+    'constitucion-1991': ('normativa', 'situacional', 'disc_sociales', 'disc_filosofia'),
     'ley-115-1994': ('normativa', 'pedagogica', 'gestion', 'orientacion', 'disc_preescolar', 'disc_primaria',
-                     'disc_ingles', 'disc_naturales', 'disc_fisica', 'disc_quimica', 'disc_sociales'),
+                     'disc_ingles', 'disc_naturales', 'disc_fisica', 'disc_quimica', 'disc_sociales', 'disc_filosofia'),
     'decreto-1860-1994': ('normativa', 'gestion', 'orientacion', 'disc_primaria'),
     'ley-715-2001': ('normativa', 'gestion'),
     'decreto-1278-2002': ('normativa',),
@@ -84,7 +84,7 @@ COMPONENTES_NORMA = {
     'ley-1952-2019': ('normativa', 'situacional'),
     'ley-1755-2015': ('normativa', 'situacional'),
     'decreto-1290-2009': ('normativa', 'pedagogica', 'gestion', 'disc_primaria', 'disc_ingles', 'disc_naturales',
-                          'disc_fisica', 'disc_quimica', 'disc_sociales'),
+                          'disc_fisica', 'disc_quimica', 'disc_sociales', 'disc_filosofia'),
     'decreto-1421-2017': ('normativa', 'pedagogica', 'gestion', 'orientacion', 'disc_primaria'),
     'ley-1618-2013': ('normativa', 'pedagogica'),
     'ley-2216-2022': ('normativa', 'pedagogica'),

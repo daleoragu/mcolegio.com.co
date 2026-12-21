@@ -144,6 +144,15 @@ TEMA_LECCIONES = {
     'Cátedra de la Paz y Cátedra de Estudios Afrocolombianos': ['n:ley-1732-2014', 'n:d1075-catedra-paz',
                                                                 'n:d1075-afrocolombianos'],
     'Didáctica y evaluación en ciencias sociales': ['n:decreto-1290-2009', 'm:dba-sociales'],
+    # Filosofía (docente de aula · media): Documento N.° 14 del MEN y normas comunes
+    'La filosofía en la media y sus referentes': ['n:ley-115-1994', 'm:orientaciones-filosofia'],
+    'Competencias filosóficas: crítica, dialógica y creativa': ['m:orientaciones-filosofia'],
+    'Lógica, argumentación y falacias': ['m:orientaciones-filosofia'],
+    'Teoría del conocimiento y filosofía de la ciencia': ['m:orientaciones-filosofia'],
+    'Estética y filosofía del arte': ['m:orientaciones-filosofia'],
+    'Ética: virtudes, deber y consecuencias': ['m:orientaciones-filosofia', 'm:competencias-ciudadanas'],
+    'Filosofía política, dignidad y derechos humanos': ['n:constitucion-1991', 'm:competencias-ciudadanas'],
+    'Didáctica y evaluación de la filosofía': ['n:decreto-1290-2009', 'm:orientaciones-filosofia'],
 }
 
 
@@ -185,6 +194,11 @@ ORDEN_TEMAS = {
                       'Constitución, democracia y participación',
                       'Cátedra de la Paz y Cátedra de Estudios Afrocolombianos',
                       'Didáctica y evaluación en ciencias sociales'],
+    'disc_filosofia': ['La filosofía en la media y sus referentes',
+                       'Competencias filosóficas: crítica, dialógica y creativa', 'Lógica, argumentación y falacias',
+                       'Teoría del conocimiento y filosofía de la ciencia', 'Estética y filosofía del arte',
+                       'Ética: virtudes, deber y consecuencias', 'Filosofía política, dignidad y derechos humanos',
+                       'Didáctica y evaluación de la filosofía'],
 }
 
 
