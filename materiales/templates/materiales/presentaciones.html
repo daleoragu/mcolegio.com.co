@@ -9,7 +9,8 @@
 <link rel="stylesheet" href="{% static 'materiales/presentaciones/fuentes.css' %}">
 <style>
 .mp-estilos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.mp-estilo{border:2px solid #e2e8f0;border-radius:16px;padding:0;background:#fff;cursor:pointer;overflow:hidden;display:block;height:100%}
+.mp-estilo{border:2px solid #e2e8f0;border-radius:16px;padding:0;background:#fff;cursor:pointer;overflow:hidden;display:block;height:100%;width:100%;text-align:left;transition:transform .15s,box-shadow .15s}.mp-estilo:hover,.mp-estilo:focus-visible{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,.15);transform:translateY(-2px)}
+.mp-crear-btn{background:#7c3aed;color:#fff;font-weight:600;border-radius:10px}.mp-crear-btn:hover{background:#6d28d9;color:#fff}
 .mp-estilo:has(input:checked){border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,.15)}
 .mp-estilo input{position:absolute;opacity:0}
 .mp-estilo .mp-dibujo{height:96px;display:grid;place-items:center;font-size:2.3rem;color:#fff}
@@ -23,33 +24,38 @@
 .mp-chip{display:inline-block;font-size:.72rem;border-radius:999px;padding:2px 8px;background:#f1f5f9;color:#334155}
 </style>
 <div class="mm">
-<div class="row g-3">
-  <div class="col-lg-5">
-    <form method="post" action="{% url 'materiales:presentacion_crear' %}" class="mm-tarjeta" id="mp-crear">{% csrf_token %}
-      <h6 class="fw-bold mb-2">Nueva presentación</h6>
-      <label class="form-label small mb-1" for="mp-titulo">Título</label>
-      <input class="form-control mb-3" name="titulo" id="mp-titulo" maxlength="120" placeholder="Ej.: El ciclo del agua" required>
-      <div class="small fw-semibold mb-1">¿Cómo quiere presentarla?</div>
-      <div class="mp-estilos mb-3">
-        <label class="mp-estilo position-relative"><input type="radio" name="estilo" value="diapositivas" checked>
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+  <button type="button" class="btn mp-crear-btn" data-bs-toggle="modal" data-bs-target="#mp-modal-crear"><i class="fas fa-plus me-1"></i>Crear presentación</button>
+  <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#mp-modal-doc"><i class="fas fa-file-import me-1" style="color:#b91c1c"></i>Desde un documento o un guion</button>
+</div>
+<div class="modal fade" id="mp-modal-crear" tabindex="-1" aria-labelledby="mp-modal-crear-t" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content">
+  <form method="post" action="{% url 'materiales:presentacion_crear' %}" id="mp-crear">{% csrf_token %}
+    <div class="modal-header"><h5 class="modal-title fw-bold" id="mp-modal-crear-t">¿Qué tipo de presentación quiere hacer?</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+    <div class="modal-body">
+      <div class="mp-estilos">
+        <button class="mp-estilo" name="estilo" value="diapositivas">
           <div class="mp-dibujo mp-d1"><i class="fas fa-display"></i></div>
-          <div class="mp-texto"><b>Diapositivas</b><small>Una tras otra, con transiciones. Como las de siempre.</small></div></label>
-        <label class="mp-estilo position-relative"><input type="radio" name="estilo" value="pizarra">
+          <div class="mp-texto"><b>Diapositivas</b><small>Una tras otra, con transiciones. Como las de siempre.</small></div></button>
+        <button class="mp-estilo" name="estilo" value="pizarra">
           <div class="mp-dibujo mp-d2"><i class="fas fa-hand-pointer fa-rotate-90"></i></div>
-          <div class="mp-texto"><b>TrazoVivo</b><small>Una mano escribe y dibuja cada idea; la cámara recorre el tablero en un solo plano y al final muestra todo.</small></div></label>
-        <label class="mp-estilo position-relative"><input type="radio" name="estilo" value="lienzo">
+          <div class="mp-texto"><b>TrazoVivo</b><small>Una mano escribe y dibuja cada idea; la cámara recorre el tablero en un solo plano y al final muestra todo.</small></div></button>
+        <button class="mp-estilo" name="estilo" value="lienzo">
           <div class="mp-dibujo mp-d3"><i class="fas fa-atom"></i></div>
-          <div class="mp-texto"><b>Presentación Órbita</b><small>Las ideas giran alrededor del tema central; la cámara vuela de una a otra con zoom.</small></div></label>
+          <div class="mp-texto"><b>Presentación Órbita</b><small>Las ideas giran alrededor del tema central; la cámara vuela de una a otra con zoom.</small></div></button>
       </div>
-      <label class="form-label small mb-1" for="mp-plantilla">Empezar con</label>
-      <select class="form-select mb-3" name="plantilla" id="mp-plantilla">
-        {% for clave, nombre in plantillas %}<option value="{{ clave }}"{% if clave == 'clase' %} selected{% endif %}>{{ nombre }}</option>{% endfor %}
-      </select>
-      <button class="btn btn-primary w-100" style="background:#7c3aed;border-color:#7c3aed"><i class="fas fa-plus me-1"></i>Crear y editar</button>
-      <p class="small text-muted mb-0 mt-2">El estilo se puede cambiar después en el editor: el mismo contenido se ve de las tres formas.</p>
-    </form>
-    <form method="post" enctype="multipart/form-data" action="{% url 'materiales:presentacion_desde_documento' %}" class="mm-tarjeta mt-3" id="mp-documento">{% csrf_token %}
-      <h6 class="fw-bold mb-1"><i class="fas fa-file-import me-1" style="color:#b91c1c"></i>Desde un documento o un guion</h6>
+      <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+        <label class="small text-muted mb-0" for="mp-plantilla">Empezar con</label>
+        <select class="form-select form-select-sm" style="max-width:260px" name="plantilla" id="mp-plantilla">
+          {% for clave, nombre in plantillas %}<option value="{{ clave }}"{% if clave == 'clase' %} selected{% endif %}>{{ nombre }}</option>{% endfor %}
+        </select>
+      </div>
+      <p class="small text-muted mb-0 mt-2">Toque un tipo y empieza de una vez; el nombre lo escribe arriba, dentro del editor. El tipo se puede cambiar después: el mismo contenido se ve de las tres formas.</p>
+    </div>
+  </form>
+</div></div></div>
+<div class="modal fade" id="mp-modal-doc" tabindex="-1" aria-label="Presentación desde un documento" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-body p-0">
+    <form method="post" enctype="multipart/form-data" action="{% url 'materiales:presentacion_desde_documento' %}" class="mm-tarjeta m-0 border-0" id="mp-documento">{% csrf_token %}
+      <div class="d-flex"><h6 class="fw-bold mb-1 flex-grow-1"><i class="fas fa-file-import me-1" style="color:#b91c1c"></i>Desde un documento o un guion</h6><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
       <p class="small text-muted mb-2">Suba un <b>Word</b>, un <b>PDF</b>, un <b>texto</b> o un <b>guion en Excel</b>: cada título se vuelve una escena, en pantalla quedan las ideas cortas y el texto completo queda como guion. Después, «Narrar» la lee en voz alta y el video sale con la voz.</p>
       <input class="form-control form-control-sm mb-2" type="file" name="archivo" id="mp-archivo" accept=".docx,.pdf,.txt,.md,.xlsx" aria-label="Documento">
       <details class="mb-2"><summary class="small">O pegue el texto aquí</summary>
@@ -62,8 +68,8 @@
       <button class="btn btn-danger btn-sm w-100"><i class="fas fa-wand-magic-sparkles me-1"></i>Armar la presentación</button>
       <p class="small mb-0 mt-2"><a href="{% url 'materiales:presentacion_plantilla_guion' %}"><i class="fas fa-file-excel me-1 text-success"></i>Descargar la plantilla de guion (Excel)</a> · una fila por escena: título, texto en pantalla, guion, quién lee, segundos y transición.</p>
     </form>
-  </div>
-  <div class="col-lg-7">
+</div></div></div></div>
+  <div>
     <h6 class="fw-bold mb-2">Mis presentaciones ({{ presentaciones|length }})</h6>
     {% if presentaciones %}
     <div class="mp-tarjetas">
@@ -88,15 +94,15 @@
       {% endfor %}
     </div>
     {% else %}
-    <div class="mm-tarjeta text-center text-muted py-5"><i class="fas fa-person-chalkboard fa-2x mb-2"></i><div>Aún no tiene presentaciones. Cree la primera a la izquierda.</div></div>
+    <div class="mm-tarjeta text-center text-muted py-5"><i class="fas fa-person-chalkboard fa-2x mb-2"></i><div>Aún no tiene presentaciones. Toque «Crear presentación» para hacer la primera.</div></div>
     {% endif %}
   </div>
-</div>
 </div>
 <script src="{% static 'materiales/presentaciones/iconos.js' %}"></script>
 <script src="{% static 'materiales/mappo/nucleo.js' %}"></script>
 <script src="{% static 'materiales/presentaciones/motor.js' %}"></script>
 <script>
+if (new URLSearchParams(location.search).get('crear') === '1') document.addEventListener('DOMContentLoaded', function () { bootstrap.Modal.getOrCreateInstance(document.getElementById('mp-modal-crear')).show(); });
 (function () {
     // Miniatura: la primera escena de cada presentación, con el mismo motor.
     document.querySelectorAll('canvas[data-miniatura]').forEach(async function (cv) {

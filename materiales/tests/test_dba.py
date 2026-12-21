@@ -314,6 +314,15 @@ class MisDocumentosOrdenados(ColegioDePrueba):
         self.assertEqual(len(self.filas(p=3)[1]), 10)
         self.assertEqual(len(self.filas(n=7)[1]), 20)          # una cantidad que no está en la lista no cambia nada
 
+    def test_crear_limpio_y_selector_de_plantilla(self):
+        r = self.c.get('/materiales/', {'ver': 'crear'})
+        self.assertContains(r, '¿Qué quiere crear?')
+        self.assertContains(r, '¿Qué plantilla quiere usar?')
+        self.assertContains(r, 'Crear con esta plantilla')
+        self.assertContains(r, 'Secuencia completa de una clase en cinco momentos')
+        self.assertContains(r, '<li>3. Práctica</li>')                         # las partes salen de la plantilla
+        self.assertContains(self.filas(abrir=1)[0], 'data-abrir-plantillas')     # «Nuevo documento» abre el selector
+
     def test_ordenar_por_columna(self):
         self.assertEqual(self.filas(orden='titulo')[1][0], 'Fracciones 1.º')
         self.assertEqual(self.filas(orden='-titulo')[1][0], 'Taller de cuentos')

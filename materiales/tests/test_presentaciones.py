@@ -214,6 +214,21 @@ class MisPresentaciones(TestCase):
         img.save()
         return img
 
+    def test_crear_escogiendo_solo_el_tipo_y_nombrar_dentro(self):
+        r = self.c.get('/materiales/presentaciones/')
+        self.assertContains(r, '¿Qué tipo de presentación quiere hacer?')
+        self.assertContains(r, 'Crear presentación')
+        r = self.c.post('/materiales/presentaciones/crear/', {'estilo': 'lienzo'})
+        p = Presentacion.objects.filter(propietario=self.u).latest('pk')
+        self.assertRedirects(r, f'/materiales/presentaciones/{p.pk}/?nueva=1', fetch_redirect_response=False)
+        self.assertEqual((p.titulo, p.estilo), ('Presentación sin título', 'lienzo'))
+        otra = self.crear(titulo='Las plantas')
+        r = self.c.get(f'/materiales/presentaciones/{p.pk}/?nueva=1')
+        self.assertContains(r, 'pe-nombrar')                                # el nombre se escribe arriba
+        self.assertContains(r, f'/materiales/presentaciones/{otra.pk}/')     # «Abrir» otra presentación
+        self.assertContains(r, 'Las plantas')
+        self.assertNotContains(self.c.get(f'/materiales/presentaciones/{otra.pk}/'), 'pe-nombrar')
+
     def test_crear_editar_presentar_duplicar_y_eliminar(self):
         r = self.c.get('/materiales/presentaciones/')
         self.assertContains(r, 'Mis presentaciones')

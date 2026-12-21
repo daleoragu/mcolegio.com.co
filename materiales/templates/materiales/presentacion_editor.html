@@ -15,7 +15,17 @@
   <!-- Barra superior -->
   <div class="pe-barra">
     <a href="{% url 'materiales:presentaciones' %}" class="btn btn-sm btn-outline-secondary" title="Mis presentaciones"><i class="fas fa-arrow-left"></i></a>
-    <input class="form-control form-control-sm pe-titulo" id="pe-titulo" value="{{ p.titulo }}" maxlength="120" aria-label="Título de la presentación">
+    <div class="dropdown">
+      <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" title="Abrir otra presentación"><i class="far fa-folder-open me-1"></i><span class="pe-oculto-movil">Abrir</span></button>
+      <ul class="dropdown-menu pe-abrir">
+        <li><a class="dropdown-item fw-semibold" href="{% url 'materiales:presentaciones' %}?crear=1"><i class="fas fa-plus me-2 text-primary"></i>Nueva presentación</a></li>
+        {% if otras %}<li><hr class="dropdown-divider"></li><li><h6 class="dropdown-header">Mis presentaciones</h6></li>{% endif %}
+        {% for o in otras %}<li><a class="dropdown-item text-truncate" href="{% url 'materiales:presentacion_editor' o.pk %}"><i class="fas {% if o.estilo == 'diapositivas' %}fa-display{% elif o.estilo == 'pizarra' %}fa-pen-nib{% else %}fa-atom{% endif %} fa-fw me-2 text-muted"></i>{{ o.titulo }}</a></li>{% endfor %}
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item small text-muted" href="{% url 'materiales:presentaciones' %}"><i class="fas fa-table-cells-large me-2"></i>Ver todas</a></li>
+      </ul>
+    </div>
+    <input class="form-control form-control-sm pe-titulo" id="pe-titulo" value="{{ p.titulo }}" maxlength="120" aria-label="Nombre de la presentación" placeholder="Escriba el nombre de su presentación">
     <div class="btn-group btn-group-sm pe-estilos" role="group" aria-label="Estilo">
       {% for clave, nombre in estilos %}
       <input type="radio" class="btn-check" name="pe-estilo" id="pe-estilo-{{ clave }}" value="{{ clave }}" {% if p.estilo == clave %}checked{% endif %}>
@@ -279,4 +289,16 @@
 <script src="{% static 'materiales/presentaciones/voz_equipo.js' %}"></script>
 <script src="{% static 'materiales/presentaciones/voz_gratis.js' %}"></script>
 <script src="{% static 'materiales/presentaciones/editor.js' %}"></script>
+{% if nueva %}<style>.pe-titulo.pe-nombrar{box-shadow:0 0 0 3px rgba(124,58,237,.35);border-color:#7c3aed}.pe-abrir{max-height:60vh;overflow:auto;max-width:340px}</style>
+<script>
+(function () {
+  // Presentación recién creada: el nombre se escribe aquí mismo.
+  var t = document.getElementById('pe-titulo'); if (!t) return;
+  t.classList.add('pe-nombrar'); t.title = 'Escriba aquí el nombre de su presentación';
+  setTimeout(function () { t.focus(); t.select(); }, 400);
+  t.addEventListener('blur', function () { t.classList.remove('pe-nombrar'); }, {once: true});
+  t.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); t.blur(); } });
+  history.replaceState(null, '', location.pathname);
+})();
+</script>{% else %}<style>.pe-abrir{max-height:60vh;overflow:auto;max-width:340px}</style>{% endif %}
 {% endblock %}

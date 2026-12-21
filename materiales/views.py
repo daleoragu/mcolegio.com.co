@@ -191,7 +191,52 @@ def lista(request, a):
         'tipos': [t for t in Documento.TIPOS if t[0] not in MODELOS and t[0] not in plantillas.FORMATOS],
         'modelos': [t for t in Documento.TIPOS if t[0] in MODELOS],
         'formatos_tipos': [t for t in Documento.TIPOS if t[0] in plantillas.FORMATOS],
+        'plantillas_info': _plantillas_info(a),
         'invitaciones': invitaciones, 'conmigo': conmigo, 'aulas': a.aulas(), **_contexto_ia(request, a)})
+
+
+# Selector «¿Qué plantilla quiere usar?»: para qué sirve cada una (las partes se sacan de la plantilla misma)
+EXPLICACION_PLANTILLA = {
+    'guia_momentos': 'Secuencia completa de una clase en cinco momentos: parte de lo que los estudiantes ya saben, explica, practica, lleva el tema a su vida y cierra con autoevaluación.',
+    'escuela_nueva': 'Formato de Escuela Nueva para trabajo autónomo y en grupo: vivencia, fundamentación, ejercitación y aplicación en la casa y la comunidad. Muy útil en multigrado y en lo rural.',
+    'taller': 'Hoja de trabajo para practicar en clase o en casa: indicaciones, preguntas abiertas y de selección, y un reto para quienes terminan primero.',
+    'evaluacion': 'Prueba de selección múltiple con única respuesta, lista para imprimir o enviar a sus grupos.',
+    'ficha': 'Lectura guiada en tres pasos: antes de leer (predicción), la lectura y después de leer (comprensión).',
+    'cuadernillo': 'Cuadernillo con el estilo de las pruebas Saber: preguntas por área en dos columnas y letra compacta para ahorrar papel.',
+    'ficha_pdf': 'Suba un PDF o fotos de una guía y dibuje encima los espacios para responder, las casillas y las listas, con su respuesta.',
+    'libre': 'Una hoja en blanco con su encabezado para escribir lo que necesite.',
+    'planeacion': 'Planeación de una clase: datos, referentes (DBA, estándar, desempeño), momentos de la clase, estrategias DUA y ajustes para estudiantes con PIAR.',
+    'plan_aula': 'Plan del periodo semana a semana: tema, DBA o estándar, desempeño, actividades y evaluación.',
+    'piar': 'Plan Individual de Ajustes Razonables (Decreto 1421 de 2017): valoración pedagógica, ajustes por área y compromisos. Los datos del estudiante no se envían a la IA.',
+    'dua': 'Matriz del Diseño Universal para el Aprendizaje: los tres principios y sus pautas, con la estrategia que usará en su clase.',
+    'abp': 'Aprendizaje basado en proyectos: pregunta impulsora, equipos con roles, plan de trabajo, investigación, producto final y rúbrica.',
+    'retos': 'La clase parte de una gran idea y un reto real del entorno: los estudiantes investigan y actúan para resolverlo.',
+    'caso': 'Una situación real para analizar causas y consecuencias, comparar alternativas y tomar una decisión argumentada.',
+    'invertida': 'Aula invertida: el estudiante revisa el tema antes de clase y el tiempo en el aula se usa para practicar con usted.',
+    'cooperativo': 'Trabajo en equipo tipo rompecabezas: cada integrante se vuelve experto en una parte y el grupo resuelve la tarea con lo que aporta cada uno.',
+}
+PARTES_PLANTILLA = {
+    'taller': ['Indicaciones', 'Preguntas abiertas y de selección', 'Reto'],
+    'evaluacion': ['Instrucciones', 'Cinco preguntas de selección múltiple'],
+    'ficha_pdf': ['Su PDF o las fotos de la guía', 'Espacios para responder encima de cada página'],
+    'libre': ['Hoja en blanco con su encabezado'],
+    'plan_aula': ['Datos del curso', 'Pregunta problematizadora, competencias y criterios', 'Tabla de 10 semanas'],
+    'dua': ['Datos de la clase', 'Tres principios con sus nueve pautas'],
+}
+
+
+def _plantillas_info(a):
+    """Grupos del selector: [(grupo, [{clave, nombre, icono, familia, explicacion, partes}])]."""
+    def info(clave, nombre):
+        partes = PARTES_PLANTILLA.get(clave)
+        if partes is None:
+            partes = [b['titulo'] for b in plantillas.contenido_inicial(clave)['bloques'] if b.get('tipo') == 'seccion']
+        return {'clave': clave, 'nombre': nombre, 'icono': ICONO_TIPO.get(clave, 'fa-file-lines'),
+                'familia': FAMILIA_TIPO.get(clave, 'otro'), 'explicacion': EXPLICACION_PLANTILLA.get(clave, ''), 'partes': partes}
+    tipos = [t for t in Documento.TIPOS if t[0] not in MODELOS and t[0] not in plantillas.FORMATOS and t[0] != 'institucional']
+    return [('Guías, talleres y evaluaciones', [info(k, n) for k, n in tipos]),
+            ('Formatos para llenar', [info(k, n) for k, n in Documento.TIPOS if k in plantillas.FORMATOS]),
+            ('Modelos pedagógicos', [info(k, n) for k, n in Documento.TIPOS if k in MODELOS])]
 
 
 POR_PAGINA = 10

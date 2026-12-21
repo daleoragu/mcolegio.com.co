@@ -181,6 +181,9 @@ class Espacios(TestCase):
         r = self.client.get('/materiales/')
         self.assertContains(r, 'Estudio de Planeación')
         self.assertContains(r, 'Importar material')
+        self.assertContains(r, 'esp-herr')                     # Mis juegos, Rúbricas… en el menú «Herramientas»
+        self.assertNotContains(r, 'class="esp-sub"')
+        self.assertContains(r, '/materiales/juegos/')
 
     def test_editar_perfil_desde_mi_espacio(self):
         r = self.client.get('/salon_digital/mi-espacio/')
