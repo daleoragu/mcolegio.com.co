@@ -17,7 +17,8 @@ class BancoConHtml(TestCase):
 
     def test_sin_html_invita_a_subir(self):
         r = self.c.get('/materiales/?ver=banco')
-        self.assertContains(r, 'Mis actividades HTML')
+        self.assertContains(r, 'Mis actividades HTML')            # la pestaña hermana de «Mis documentos»
+        r = self.c.get('/materiales/?ver=banco&sec=html')
         self.assertContains(r, 'Todavía no ha subido actividades HTML')
         self.assertContains(r, '/salon_digital/panel/nueva/')
 

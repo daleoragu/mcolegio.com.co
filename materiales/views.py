@@ -156,7 +156,11 @@ def lista(request, a):
     conmigo = [(c, nombre(c.documento.propietario)) for c in Colaborador.objects.filter(
         usuario=request.user, estado='aceptada', documento__colegio=a.colegio).select_related('documento__propietario')
         .order_by('-documento__actualizado')]
-    filtro = _filtrar_documentos(request, a.documentos())
+    n = request.GET.get('n')
+    if n and n.isdigit() and int(n) in POR_PAGINA_OPCIONES:
+        request.session['mm_n'] = int(n)
+    por_pagina = request.session.get('mm_n', POR_PAGINA)
+    filtro = _filtrar_documentos(request, a.documentos(), por_pagina)
     # Pestañas: «Crear» (plantillas) y «Mi banco de materiales» (lo mío, en miniatura o en lista)
     ver = request.GET.get('ver')
     if ver not in ('crear', 'banco'):
@@ -167,13 +171,18 @@ def lista(request, a):
         request.session['mm_vista'] = vista
     vista = request.session.get('mm_vista', 'mini')
     for d in filtro['pagina']:
-        d.miniatura = _primera_imagen(d)
+        d.familia = FAMILIA_TIPO.get(d.tipo, 'otro')
+        d.etiqueta, d.icono = ETIQUETA_TIPO.get(d.tipo, d.get_tipo_display()), ICONO_TIPO.get(d.tipo, 'fa-file-lines')
     # Los HTML que el docente sube (plan individual) también son parte de su banco.
     paginas_html = list(a.cuenta.paginas.all().annotate(n_sesiones=Count('sesiones'))) if a.cuenta is not None else []
+    # Dos pestañas hermanas dentro de «Mi banco»: Mis documentos y Mis actividades HTML
+    sec = request.GET.get('sec')
+    if sec not in ('docs', 'html'):
+        sec = 'html' if (paginas_html and not filtro['total']) else 'docs'
     return render(request, 'materiales/lista.html', {
         'paginas_html': paginas_html, 'total_banco': filtro['total'] + len(paginas_html), 'puede_subir_html': a.cuenta is not None and a.cuenta.puede_publicar_otra(),
         'html_verificado': a.cuenta is not None and a.cuenta.activa,
-        'ver': ver, 'vista': vista,
+        'ver': ver, 'vista': vista, 'sec': sec, 'por_pagina': por_pagina, 'por_pagina_opciones': POR_PAGINA_OPCIONES,
         'base': a.base, 'acceso': a, 'documentos': filtro['pagina'], 'filtro': filtro, 'nube': _nube(a),
         'areas_lista': AREAS_LISTA, 'asignaturas': sugerencias_asignatura(request, a), 'volver': request.GET.urlencode(),
         'formatos': a.plantillas_formato().select_related('propietario'),
@@ -183,16 +192,42 @@ def lista(request, a):
         'invitaciones': invitaciones, 'conmigo': conmigo, 'aulas': a.aulas(), **_contexto_ia(request, a)})
 
 
-POR_PAGINA = 40
+POR_PAGINA = 10
+POR_PAGINA_OPCIONES = (5, 10, 20, 50)
+# Color e ícono de cada tipo de documento en «Mis documentos» (familias: guía, taller, evaluación…)
+FAMILIA_TIPO = {'guia_momentos': 'guia', 'escuela_nueva': 'guia', 'institucional': 'guia', 'ficha': 'guia',
+                'taller': 'taller', 'evaluacion': 'evaluacion', 'cuadernillo': 'cuadernillo', 'ficha_pdf': 'evaluacion',
+                'abp': 'modelo', 'retos': 'modelo', 'caso': 'modelo', 'invertida': 'modelo', 'cooperativo': 'modelo',
+                'planeacion': 'plan', 'plan_aula': 'plan', 'piar': 'piar', 'dua': 'piar', 'libre': 'otro'}
+ETIQUETA_TIPO = {'guia_momentos': 'Guía', 'escuela_nueva': 'Escuela Nueva', 'institucional': 'Guía', 'taller': 'Taller',
+                 'evaluacion': 'Evaluación', 'ficha': 'Ficha de lectura', 'cuadernillo': 'Cuadernillo', 'ficha_pdf': 'Ficha PDF',
+                 'abp': 'Proyecto ABP', 'retos': 'Retos', 'caso': 'Estudio de caso', 'invertida': 'Aula invertida',
+                 'cooperativo': 'Cooperativo', 'planeacion': 'Planeación', 'plan_aula': 'Plan de aula', 'piar': 'PIAR',
+                 'dua': 'DUA', 'libre': 'Documento'}
+ICONO_TIPO = {'guia_momentos': 'fa-stairs', 'escuela_nueva': 'fa-seedling', 'institucional': 'fa-building-columns',
+              'taller': 'fa-pencil', 'evaluacion': 'fa-list-check', 'ficha': 'fa-book-open', 'cuadernillo': 'fa-book',
+              'ficha_pdf': 'fa-file-pdf', 'abp': 'fa-diagram-project', 'retos': 'fa-flag-checkered', 'caso': 'fa-magnifying-glass',
+              'invertida': 'fa-rotate', 'cooperativo': 'fa-people-group', 'planeacion': 'fa-calendar-check',
+              'plan_aula': 'fa-calendar-week', 'piar': 'fa-hands-holding-child', 'dua': 'fa-universal-access', 'libre': 'fa-file-lines'}
+# Columnas por las que se puede ordenar la lista
+ORDENES = {'titulo': 'titulo', 'tipo': 'tipo', 'area': 'area', 'grado': 'grado', 'fecha': 'actualizado'}
 
 
-def _primera_imagen(doc):
-    """El id de la primera imagen del documento (para la miniatura), o None."""
-    import json
-    import re
-    texto = json.dumps(doc.contenido or {})
-    m = re.search(r'"imagen":\s*(\d+)|/materiales/imagen/(\d+)/', texto)
-    return int(m.group(1) or m.group(2)) if m else None
+def _paginas_numeradas(pagina, url):
+    """[(número, url, es_la_actual)] con None donde va «…»: 1 2 3 … 26, o 1 … 9 10 11 … 26."""
+    total, actual = pagina.paginator.num_pages, pagina.number
+    ver = {1, total, actual - 1, actual, actual + 1}
+    if actual <= 3:
+        ver |= {2, 3}
+    if actual >= total - 2:
+        ver |= {total - 1, total - 2}
+    salida, antes = [], 0
+    for k in sorted(x for x in ver if 1 <= x <= total):
+        if k - antes > 1:
+            salida.append(None)
+        salida.append((k, url(p=k), k == actual))
+        antes = k
+    return salida
 
 
 def sugerencias_asignatura(request, a):
@@ -225,8 +260,8 @@ def _orden_grado(grado):
     return (int(m.group()), g) if m else (99, g)
 
 
-def _filtrar_documentos(request, docs):
-    """«Mis materiales» por área → asignatura → grado, tipo y búsqueda, con cuántos hay de cada cosa y páginas de 40."""
+def _filtrar_documentos(request, docs, por_pagina=POR_PAGINA):
+    """«Mis materiales» por área → asignatura → grado, tipo y búsqueda, con cuántos hay de cada cosa, orden por columna y páginas."""
     from urllib.parse import urlencode
 
     from django.core.paginator import Paginator
@@ -234,6 +269,9 @@ def _filtrar_documentos(request, docs):
     g = request.GET
     area, asig, grado = g.get('area'), g.get('asig'), g.get('grado')
     tipo, q = g.get('tipo') or '', (g.get('q') or '').strip()[:80]
+    orden_col = g.get('orden') or ''
+    if orden_col.lstrip('-') not in ORDENES:
+        orden_col = ''
     todos = docs.order_by()
     orden = {n: k for k, n in enumerate(AREAS_NOMBRES)}
     areas = sorted(((x['area'] or '', x['n']) for x in todos.values('area').annotate(n=Count('id'))),
@@ -263,14 +301,30 @@ def _filtrar_documentos(request, docs):
     if q:
         lista = lista.filter(Q(titulo__icontains=q) | Q(area__icontains=q) | Q(asignatura__icontains=q) | Q(grado__icontains=q))
     lista = lista.order_by('-actualizado').prefetch_related('colaboradores')
-    pagina = Paginator(lista, POR_PAGINA).get_page(g.get('p'))
+    if orden_col:
+        campo, desc = ORDENES[orden_col.lstrip('-')], orden_col.startswith('-')
+        if campo == 'grado':      # 1.º, 2.º… 10.º en orden de números, no alfabético
+            lista = sorted(lista, key=lambda d: _orden_grado(d.grado) if d.grado else (100, ''), reverse=desc)
+        else:
+            lista = lista.order_by(('-' if desc else '') + campo, '-actualizado')
+    pagina = Paginator(lista, por_pagina).get_page(g.get('p'))
 
     def url(**cambios):
-        actual = {'ver': 'banco', 'area': area, 'asig': asig, 'grado': grado, 'tipo': tipo or None, 'q': q or None}
+        actual = {'ver': 'banco', 'area': area, 'asig': asig, 'grado': grado, 'tipo': tipo or None, 'q': q or None,
+                  'orden': orden_col or None}
         actual.update(cambios)
         par = {k: v for k, v in actual.items() if v is not None}
         return '?' + urlencode(par) if par else '?'
-    return {'area': area, 'asig': asig, 'grado': grado, 'tipo': tipo, 'q': q, 'tipos': tipos,
+    def url_orden(col):
+        return url(orden=('-' + col) if orden_col == col else col, p=None)
+    return {'area': area, 'asig': asig, 'grado': grado, 'tipo': tipo, 'q': q, 'tipos': tipos, 'orden': orden_col,
+            'tipos_url': [(k, nombre, x, url(tipo=k), k == tipo) for k, nombre, x in tipos], 'url_todos_tipos': url(tipo=None),
+            'url_orden': {c: url_orden(c) for c in ORDENES}, 'numeros': _paginas_numeradas(pagina, url),
+            'url_sin_area': url(area='', asig=None, grado=None, tipo=None), 'url_base': url(),
+            'area_nombre': None if area is None else (area or 'Sin clasificar'),
+            'asig_nombre': None if asig is None else (asig or 'Sin asignatura'),
+            'grado_nombre': None if grado is None else (grado or 'Sin grado'),
+            'tipo_nombre': tipos_hay.get(tipo, tipo) if tipo else None,
             'areas': [(x or 'Sin clasificar', n, url(area=x, asig=None, grado=None, tipo=None), x == area) for x, n in areas],
             'asignaturas': [(x or 'Sin asignatura', n, url(asig=x, grado=None, tipo=None), x == asig) for x, n in asigs],
             'grados': [(x or 'Sin grado', n, url(grado=x, tipo=None), x == grado) for x, n in grados],

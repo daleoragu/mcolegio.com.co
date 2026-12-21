@@ -304,9 +304,36 @@ class MisDocumentosOrdenados(ColegioDePrueba):
             Documento.objects.create(propietario=self.u_docente, colegio=self.a, titulo=f'Guía {k}', tipo='taller',
                                      area='Ciencias', grado='5.º', contenido={'bloques': []})
         r, pag1 = self.filas()
-        self.assertEqual(len(pag1), 40)
-        self.assertContains(r, 'Página 1 de 2')
-        self.assertEqual(len(self.filas(p=2)[1]), 10)
+        self.assertEqual(len(pag1), 10)                       # 10 por página de entrada
+        self.assertContains(r, 'Mostrando 1–10 de 50')
+        self.assertEqual([x[0] for x in r.context['filtro']['numeros'] if x], [1, 2, 3, 5])   # 1 2 3 … 5
+        self.assertIn(None, r.context['filtro']['numeros'])
+        self.assertEqual(len(self.filas(p=5)[1]), 10)
+        r, pag = self.filas(n=20)                              # «Ver: 20», y se recuerda
+        self.assertEqual(len(pag), 20)
+        self.assertEqual(len(self.filas(p=3)[1]), 10)
+        self.assertEqual(len(self.filas(n=7)[1]), 20)          # una cantidad que no está en la lista no cambia nada
+
+    def test_ordenar_por_columna(self):
+        self.assertEqual(self.filas(orden='titulo')[1][0], 'Fracciones 1.º')
+        self.assertEqual(self.filas(orden='-titulo')[1][0], 'Taller de cuentos')
+        r, por_grado = self.filas(orden='grado', area='Matemáticas')
+        self.assertEqual(por_grado, ['Fracciones 1.º', 'Fracciones 7.º', 'Fracciones 10.º'])     # en orden de números
+        self.assertEqual(self.filas(orden='-grado', area='Matemáticas')[1][0], 'Fracciones 10.º')
+        self.assertIn('orden=-grado', r.context['filtro']['url_orden']['grado'])               # otro clic lo invierte
+        self.assertEqual(len(self.filas(orden='inventado')[1]), 5)
+
+    def test_cuadricula_y_tabla_con_tipo_y_aviso_sin_area(self):
+        r, _ = self.filas(vista='mini')
+        self.assertContains(r, 'class="md-grid"')
+        self.assertContains(r, 'md-pill')
+        self.assertContains(r, '1 documento sin área')
+        self.assertContains(r, 'Clasificar ahora')
+        r, _ = self.filas(vista='lista')
+        self.assertContains(r, 'class="md-tabla"')
+        for col in ('Documento', 'Tipo', 'Área', 'Grado', 'Fecha', 'Acciones'):
+            self.assertContains(r, col)
+        self.assertContains(r, '>Taller</span>')
 
 
 class AreasYAsignaturas(ColegioDePrueba):
