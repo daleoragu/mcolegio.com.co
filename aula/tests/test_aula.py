@@ -167,6 +167,10 @@ class AulaDelColegio(ColegioDePrueba):
         pegado = ('CATEGORY\tPeso\t4\t3\t2\t1\n'
                   'Contenido\t2\tCompleto\tCasi\tPoco\tNada\n'
                   'Ortografía\t1\tSin errores\tPocos\tVarios\tMuchos\n')
+        r = self.docente_c.get('/aula/instrumentos/')
+        self.assertContains(r, '¿Con qué quiere empezar?')            # crear: plantillas con sus criterios, o en blanco
+        self.assertContains(r, '<li>Dominio del tema</li>')
+        self.assertContains(r, 'id="ri-importar"')
         r = self.docente_c.post('/aula/instrumentos/', {'accion': 'importar', 'nombre': 'Ensayo', 'tabla': pegado})
         self.assertEqual(r.status_code, 302)
         inst = Instrumento.objects.get(nombre='Ensayo')

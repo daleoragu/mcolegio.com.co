@@ -29,6 +29,8 @@ class MisJuegos(TestCase):
         r = self.c.get('/materiales/juegos/')
         self.assertContains(r, 'Mis juegos')
         self.assertContains(r, 'Escape de la selva')                # juegos de lógica para probar
+        self.assertContains(r, 'data-pest="crear"')                 # pestañas «Mis juegos» / «Crear un juego»
+        self.assertNotContains(r, 'data-filtro="mios"')
         self.crear()
         j = JuegoMaterial.objects.get()
         self.assertEqual(len(j.preguntas), 2)
