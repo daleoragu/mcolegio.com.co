@@ -198,6 +198,14 @@ TEMA_LECCIONES = {
     'Componentes de la formación ética y moral': ['m:lineamientos-etica', 'm:competencias-ciudadanas'],
     'Escuela, currículo oculto y maestro formador': ['m:lineamientos-etica', 'n:decreto-1860-1994', 'n:ley-1620-2013'],
     'Didáctica y evaluación de la ética': ['n:decreto-1290-2009', 'm:lineamientos-etica'],
+    'La educación religiosa en la Constitución y la ley': ['n:constitucion-1991', 'n:ley-115-1994', 'n:ley-133-1994'],
+    'Libertad religiosa y de cultos': ['n:ley-133-1994', 'n:constitucion-1991'],
+    'El área de educación religiosa en el Decreto 1075': ['n:d1075-religion'],
+    'Libertad de optar y programa alternativo': ['n:d1075-religion', 'n:ley-133-1994'],
+    'El docente de educación religiosa': ['n:d1075-religion', 'n:ley-133-1994'],
+    'El hecho religioso y la dimensión trascendente': ['n:d1075-religion', 'm:competencias-ciudadanas'],
+    'Pluralismo, diálogo y convivencia': ['n:ley-133-1994', 'n:ley-1620-2013', 'm:competencias-ciudadanas'],
+    'Didáctica y evaluación de la educación religiosa': ['n:decreto-1290-2009', 'n:d1075-religion'],
 }
 
 
@@ -266,6 +274,10 @@ ORDEN_TEMAS = {
                    'La formación de la persona moral', 'Juicio y razonamiento moral',
                    'Autonomía, autorrealización y proyecto de vida', 'Componentes de la formación ética y moral',
                    'Escuela, currículo oculto y maestro formador', 'Didáctica y evaluación de la ética'],
+    'disc_religion': ['La educación religiosa en la Constitución y la ley', 'Libertad religiosa y de cultos',
+                      'El área de educación religiosa en el Decreto 1075', 'Libertad de optar y programa alternativo',
+                      'El docente de educación religiosa', 'El hecho religioso y la dimensión trascendente',
+                      'Pluralismo, diálogo y convivencia', 'Didáctica y evaluación de la educación religiosa'],
 }
 
 

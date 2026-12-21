@@ -48,7 +48,8 @@ REFERENTES = {
         'pdf': 'https://www.mineducacion.gov.co/1621/articles-75768_archivo_pdf.pdf',
         'pagina': '',
         'comps': ('convivencia', 'pedagogica', 'situacional', 'disc_primaria', 'disc_sociales', 'disc_filosofia',
-                  'disc_economia', 'disc_deporte', 'disc_artistica', 'disc_tecnologia', 'disc_etica'),
+                  'disc_economia', 'disc_deporte', 'disc_artistica', 'disc_tecnologia', 'disc_etica',
+                  'disc_religion'),
     },
     'lineamientos-lenguaje': {
         'titulo': 'Lineamientos Curriculares de Lengua Castellana',

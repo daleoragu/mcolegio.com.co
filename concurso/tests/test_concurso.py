@@ -559,9 +559,9 @@ class PistasYPorQue(TestCase):
 
     def test_ampliacion_bien_formada(self):
         from concurso.banco import (AMPLIACION, ARTISTICA, DEPORTE, ECONOMIA, FILOSOFIA, FISICA, INGLES, LENGUAJE,
-                                    NATURALES, ORIENTACION, PREESCOLAR, PRIMARIA, QUIMICA, SOCIALES, TECNOLOGIA, ETICA)
+                                    NATURALES, ORIENTACION, PREESCOLAR, PRIMARIA, QUIMICA, SOCIALES, TECNOLOGIA, ETICA, RELIGION)
         datos = [p for a in (AMPLIACION, ORIENTACION, LENGUAJE, PREESCOLAR, PRIMARIA, INGLES, NATURALES, FISICA, QUIMICA,
-                             SOCIALES, FILOSOFIA, ECONOMIA, DEPORTE, ARTISTICA, TECNOLOGIA, ETICA)
+                             SOCIALES, FILOSOFIA, ECONOMIA, DEPORTE, ARTISTICA, TECNOLOGIA, ETICA, RELIGION)
                  for p in json.loads(a.read_text(encoding='utf-8'))]
         claves = set()
         for p in datos:
@@ -661,16 +661,20 @@ class CapacitacionesPorCargo(TestCase):
         for r in RUTAS.values():
             self.assertTrue(all(c in COMPONENTES for c in r['componentes']))
 
-    def test_un_area_nueva_ya_trae_las_unidades_comunes(self):
-        d = self.client.get('/concurso/preguntas/religion/').json()['preguntas']
-        comps = {q['c'] for q in d}
-        self.assertEqual(comps, {'basicas', 'lectura', 'pedagogica', 'normativa', 'situacional'})
+    def test_todas_las_areas_traen_unidades_comunes_y_la_propia(self):
+        comunes = {'basicas', 'lectura', 'pedagogica', 'normativa', 'situacional'}
         mat = self.client.get('/concurso/preguntas/matematicas/').json()['preguntas']
-        self.assertEqual(len(d), len([q for q in mat if q['c'] != 'disciplinar']))
+        n_comunes = len([q for q in mat if q['c'] != 'disciplinar'])
+        for ruta, r in RUTAS.items():
+            propias = [c for c in r['componentes'] if c.startswith('disc_')]
+            if not propias:
+                continue
+            d = self.client.get(f'/concurso/preguntas/{ruta}/').json()['preguntas']
+            self.assertEqual({q['c'] for q in d}, comunes | set(propias), ruta)
+            self.assertEqual(len([q for q in d if q['c'] in comunes]), n_comunes, ruta)
         r = self.client.get('/concurso/curso/religion/')
         self.assertContains(r, 'Saberes de educaci')
         self.assertContains(r, 'muchos ejemplos de esta unidad son de clases de matem')   # nota honesta en pedagogía
-        self.assertContains(r, '5 de 6 listas')
 
     def test_orientador_y_director_rural(self):
         d = self.client.get('/concurso/preguntas/orientador/').json()['preguntas']
@@ -681,7 +685,7 @@ class CapacitacionesPorCargo(TestCase):
         self.assertEqual(len(rural), len(rector))                   # director rural: completa desde ya
         r = self.client.get('/concurso/capacitaciones/')
         self.assertContains(r, 'Completa')
-        self.assertContains(r, 'unidades listas')
+        self.assertNotContains(r, 'unidades listas')                # todas las capacitaciones ya están completas
 
     def test_unidad_de_orientacion_completa(self):
         from concurso.banco import ORIENTACION, cargar_base, cargar_guias
@@ -756,7 +760,7 @@ class CapacitacionesPorCargo(TestCase):
         from concurso import normas as N
         from concurso import referentes as R
         from concurso.banco import (ARTISTICA, DEPORTE, ECONOMIA, ETICA, FILOSOFIA, FISICA, INGLES, NATURALES, PREESCOLAR,
-                                    PRIMARIA, QUIMICA, SOCIALES, TECNOLOGIA, cargar_base)
+                                    PRIMARIA, QUIMICA, RELIGION, SOCIALES, TECNOLOGIA, cargar_base)
         from concurso.models import COMPONENTES, Guia
         from concurso.views import _resumen_rutas
         resumen = {x['id']: x for x in _resumen_rutas()}
@@ -773,7 +777,8 @@ class CapacitacionesPorCargo(TestCase):
                 ('deporte', 'disc_deporte', DEPORTE, 'La educación física en la ley y sus referentes'),
                 ('artistica', 'disc_artistica', ARTISTICA, 'La educación artística en la ley y sus referentes'),
                 ('tecnologia', 'disc_tecnologia', TECNOLOGIA, 'La tecnología e informática en la ley y sus referentes'),
-                ('etica', 'disc_etica', ETICA, 'La ética y los valores en la ley y sus referentes')):
+                ('etica', 'disc_etica', ETICA, 'La ética y los valores en la ley y sus referentes'),
+                ('religion', 'disc_religion', RELIGION, 'La educación religiosa en la Constitución y la ley')):
             datos = json.loads(archivo.read_text(encoding='utf-8'))
             self.assertGreaterEqual(len(datos), 40, ruta)
             self.assertEqual(cargar_base(archivo=archivo), 0)               # la migración ya las cargó
@@ -921,6 +926,17 @@ class CapacitacionesPorCargo(TestCase):
         self.assertEqual(self.client.get('/concurso/men/lineamientos-etica/orbita/').status_code, 200)
         self.assertContains(self.client.get('/concurso/guias/?ruta=etica'), 'Juicio y razonamiento moral')
         self.assertNotContains(self.client.get('/concurso/guias/?ruta=tecnologia'), 'Juicio y razonamiento moral')
+        # educación religiosa: Ley 133 de 1994 y Decreto 1075 (sección 2.3.3.4.4, antes Decreto 4500 de 2006)
+        self.assertTrue({'constitucion-1991', 'ley-115-1994', 'ley-133-1994', 'd1075-religion', 'decreto-1290-2009'}
+                        <= set(por_comp['disc_religion']))
+        for slug in ('ley-133-1994', 'd1075-religion'):
+            for d in N.PRESENTACIONES[slug]:
+                if d.get('cita'):
+                    self.assertTrue(N.cita(slug, d['art'], d['cita']), d['cita'])
+            self.assertEqual(self.client.get(f'/concurso/normas/{slug}/presentacion/').status_code, 200, slug)
+        self.assertContains(self.client.get('/concurso/normas/ley-133-1994/'), 'Ninguna Iglesia o confesión religiosa')
+        self.assertContains(self.client.get('/concurso/normas/d1075-religion/'), 'programa alternativo')
+        self.assertContains(self.client.get('/concurso/guias/?ruta=religion'), 'Libertad de optar y programa alternativo')
 
     def test_material_al_inicio_del_curso_y_de_cada_unidad(self):
         # Guías de estudio, normas y documentos a la mano al abrir la unidad (no solo en las pestañas de arriba).
