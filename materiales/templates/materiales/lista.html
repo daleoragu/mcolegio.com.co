@@ -124,15 +124,28 @@
     </div>
     {% endif %}
 
-    {% if ver == 'banco' %}
+    {% if ver == 'banco' and not abierto %}
+    <div class="md md-cerrado" id="mis-documentos">
+      <form method="get" class="md-buscar" id="md-buscar-cerrado" role="search" action="#mis-documentos"><input type="hidden" name="ver" value="banco">
+        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" name="q" class="form-control" placeholder="Buscar en mis documentos por título, área o grado…" aria-label="Buscar en mis documentos">
+      </form>
+      <button type="submit" form="md-buscar-cerrado" class="btn md-nuevo">Buscar</button>
+      <a class="btn md-ver" href="?ver=banco&abrir=1#mis-documentos"><i class="fas fa-folder-open me-1"></i>Ver mis documentos <span>({{ filtro.total }})</span></a>
+      {% if acceso.cuenta %}<a class="btn md-ver" href="?ver=banco&abrir=1&sec=html#mis-documentos"><i class="fas fa-code me-1"></i>Mis actividades HTML <span>({{ paginas_html|length }})</span></a>{% endif %}
+      {% if filtro.sin_clasificar %}<a class="md-cerrado-aviso" href="{{ filtro.url_sin_area }}#mis-documentos"><i class="fas fa-triangle-exclamation me-1"></i>{{ filtro.sin_clasificar }} sin área · Clasificar</a>{% endif %}
+    </div>
+    {% endif %}
+    {% if ver == 'banco' %}{% if abierto %}
     <div class="md" id="mis-documentos">
       <div class="md-cab">
         <nav class="md-pest" aria-label="Secciones de mi banco">
           <a href="{{ filtro.url_base }}&sec=docs#mis-documentos" class="{% if sec == 'docs' %}on{% endif %}" {% if sec == 'docs' %}aria-current="page"{% endif %}>Mis documentos <span>({{ filtro.total }})</span></a>
-          {% if acceso.cuenta %}<a href="?ver=banco&sec=html#mis-documentos" class="{% if sec == 'html' %}on{% endif %}" {% if sec == 'html' %}aria-current="page"{% endif %}><span class="d-none d-sm-inline">Mis actividades HTML</span><span class="d-sm-none">Actividades HTML</span> <span>({{ paginas_html|length }})</span></a>{% endif %}
+          {% if acceso.cuenta %}<a href="?ver=banco&abrir=1&sec=html#mis-documentos" class="{% if sec == 'html' %}on{% endif %}" {% if sec == 'html' %}aria-current="page"{% endif %}><span class="d-none d-sm-inline">Mis actividades HTML</span><span class="d-sm-none">Actividades HTML</span> <span>({{ paginas_html|length }})</span></a>{% endif %}
         </nav>
+        <div class="d-flex align-items-center gap-2 flex-wrap"><a class="md-ocultar" href="?ver=banco#mis-documentos" title="Volver a la vista limpia"><i class="fas fa-chevron-up me-1"></i>Ocultar</a>
         {% if sec == 'docs' %}<a class="btn md-nuevo" href="?ver=crear"><i class="fas fa-plus me-1"></i>Nuevo documento</a>
-        {% elif html_verificado and puede_subir_html %}<a class="btn md-nuevo" href="{% url 'salon_digital:nueva_pagina' %}"><i class="fas fa-upload me-1"></i>Subir HTML</a>{% endif %}
+        {% elif html_verificado and puede_subir_html %}<a class="btn md-nuevo" href="{% url 'salon_digital:nueva_pagina' %}"><i class="fas fa-upload me-1"></i>Subir HTML</a>{% endif %}</div>
       </div>
 
       {% if sec == 'docs' %}
@@ -182,7 +195,7 @@
             {% for k, nombre, n, url, activo in filtro.tipos_url %}<li><a class="dropdown-item {% if activo %}active{% endif %}" href="{{ url }}#mis-documentos" {% if activo %}aria-current="true"{% endif %}>{{ nombre }} <span class="md-n">{{ n }}</span></a></li>{% endfor %}
           </ul>
         </div>
-        {% if filtro.filtrando %}<a class="md-quitar" href="?ver=banco&sec=docs#mis-documentos"><i class="fas fa-xmark me-1"></i>Quitar filtros</a>{% endif %}
+        {% if filtro.filtrando %}<a class="md-quitar" href="?ver=banco&abrir=1&sec=docs#mis-documentos"><i class="fas fa-xmark me-1"></i>Quitar filtros</a>{% endif %}
         <div class="md-derecha">
           {% if vista == 'mini' %}<label class="md-marcar"><input type="checkbox" class="form-check-input m-0" id="mm-marcar-todos">Marcar todos</label>{% endif %}
           <div class="md-vistas" role="group" aria-label="Cómo ver mis documentos">
@@ -228,7 +241,7 @@
           </div>
         </div>
         {% empty %}
-        <div class="md-vacio">{% if filtro.filtrando %}No hay documentos con esos filtros. <a href="?ver=banco&sec=docs#mis-documentos">Quitar filtros</a>{% else %}Todavía no tiene materiales. <a href="?ver=crear">Créelos en «Crear»</a>.{% endif %}</div>
+        <div class="md-vacio">{% if filtro.filtrando %}No hay documentos con esos filtros. <a href="?ver=banco&abrir=1&sec=docs#mis-documentos">Quitar filtros</a>{% else %}Todavía no tiene materiales. <a href="?ver=crear">Créelos en «Crear»</a>.{% endif %}</div>
         {% endfor %}
       </div>
       {% else %}
@@ -257,7 +270,7 @@
             <td class="text-end">{% include 'materiales/_doc_acciones.html' %}</td>
           </tr>
           {% empty %}
-          <tr><td colspan="7" class="md-vacio">{% if filtro.filtrando %}No hay documentos con esos filtros. <a href="?ver=banco&sec=docs#mis-documentos">Quitar filtros</a>{% else %}Todavía no tiene materiales. <a href="?ver=crear">Créelos en «Crear»</a>.{% endif %}</td></tr>
+          <tr><td colspan="7" class="md-vacio">{% if filtro.filtrando %}No hay documentos con esos filtros. <a href="?ver=banco&abrir=1&sec=docs#mis-documentos">Quitar filtros</a>{% else %}Todavía no tiene materiales. <a href="?ver=crear">Créelos en «Crear»</a>.{% endif %}</td></tr>
           {% endfor %}
           </tbody>
         </table>
@@ -329,6 +342,7 @@
       {% endif %}
       {% endif %}
     </div>
+    {% endif %}
     <style>
       .md { --md-tinta:#0f172a; --md-suave:#64748b; --md-borde:#e2e8f0; --md-marino:#1f2f57; margin-bottom: 16px; }
       .md-cab { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; border-bottom:1px solid var(--md-borde); margin-bottom:14px; flex-wrap:wrap; }
@@ -339,6 +353,17 @@
       .md-pest a.on { color:var(--md-tinta); border-bottom-color:var(--md-marino); }
       .md-nuevo { background:var(--md-marino); color:#fff; border-radius:10px; font-weight:600; padding:8px 16px; margin-bottom:8px; }
       .md-nuevo:hover { background:#16213f; color:#fff; }
+      .md-cerrado { display:flex; flex-wrap:wrap; align-items:center; gap:10px; background:#fff; border:1px solid var(--md-borde); border-radius:14px; padding:14px; }
+      .md-cerrado .md-buscar { flex:1 1 320px; max-width:none; }
+      .md-cerrado .md-nuevo { margin:0; height:38px; display:inline-flex; align-items:center; padding:0 18px; }
+      .md-ver { display:inline-flex; align-items:center; }
+      .md-ver { height:38px; border:1px solid #cbd5e1; background:#fff; color:#0f172a; border-radius:10px; font-weight:600; }
+      .md-ver span { color:var(--md-suave); font-weight:500; }
+      .md-ver:hover { border-color:var(--md-marino); color:var(--md-marino); }
+      .md-cerrado-aviso { font-size:.85rem; color:#92400e; text-decoration:none; }
+      .md-ocultar { font-size:.88rem; color:var(--md-suave); text-decoration:none; margin-bottom:8px; }
+      .md-ocultar:hover { color:var(--md-tinta); }
+      @media (max-width: 639px) { .md-cerrado .md-ver, .md-cerrado .md-nuevo { flex:1 1 auto; } .md-ocultar { margin:10px 0 0; } }
       .md-aviso { display:flex; align-items:center; gap:10px; background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:10px; padding:9px 14px; font-size:.9rem; margin-bottom:14px; }
       .md-aviso a { color:#92400e; font-weight:700; }
       .md-barra { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:14px; }

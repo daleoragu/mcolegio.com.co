@@ -1,27 +1,22 @@
-MEJORAS MCOLEGIO - PAQUETE 0217
-================================
+MEJORAS MCOLEGIO - PAQUETE 0218 (incluye todo lo del 0217)
+==========================================================
 
-Este paquete NO trae migraciones. Basta con copiar los archivos
-(si quiere, puede correr "python manage.py migrate" igual; no hará nada).
+No trae migraciones: basta con copiar los archivos.
+Si ya copió el 0217, este lo reemplaza; si no, copie solo este.
 
 QUÉ TRAE
 --------
-Rediseño de Planeación > Mi banco de materiales > «Mis documentos»:
+1. Rediseño de «Mis documentos» (lo del paquete 0217): cuadrícula de 5 columnas,
+   tabla ordenable por columnas, filtros Área / Grado / Tipo en menús, aviso
+   «sin área · Clasificar ahora», «Ver: 5 / 10 / 20 / 50», paginación
+   «Mostrando 1–10 de N» con < 1 2 3 … N >, y pestañas «Mis documentos» /
+   «Mis actividades HTML».
 
-- Pestañas hermanas arriba: «Mis documentos (N)» y «Mis actividades HTML (N)».
-  Ya no hay que bajar hasta el final para ver las actividades HTML.
-- Botón «Nuevo documento» a la derecha de las pestañas.
-- Aviso discreto «N documentos sin área · Clasificar ahora».
-- Filtros en una sola fila: buscador + menús Área, (Asignatura), Grado y Tipo.
-- Cambio de vista «Cuadrícula | Lista» y «Ver: 5 / 10 / 20 / 50» por página
-  (la plataforma recuerda lo que escoja). De entrada muestra 10.
-- Cuadrícula de 5 columnas en computador (4, 3 o 2 en pantallas más pequeñas):
-  cabecera pastel con ícono según el tipo, etiqueta (Guía, Taller, Evaluación,
-  Cuadernillo, PIAR…), título de máximo 2 líneas, una línea con grado · área ·
-  fecha, y abajo el botón «Enviar» junto al menú «⋯».
-- Lista en forma de tabla: Documento, Tipo, Área, Grado, Fecha y Acciones.
-  Al tocar el nombre de una columna se ordena por ella (otro toque invierte el orden).
-- Paginación completa: «Mostrando 1–10 de N» y botones < 1 2 3 … N >.
+2. NUEVO: «Mi banco de materiales» abre limpio. La página llega hasta la barra
+   de IA y debajo hay un buscador con los botones «Buscar», «Ver mis documentos»
+   y «Mis actividades HTML». Al buscar o tocar uno de ellos se abren las
+   pestañas con los documentos y todos los filtros. Mientras filtra, ordena o
+   cambia de página el panel sigue abierto; con «Ocultar» vuelve a la vista limpia.
 
 ARCHIVOS MODIFICADOS
 --------------------
@@ -35,6 +30,5 @@ Ninguno.
 
 NOTAS
 -----
-- Los estilos van dentro de la plantilla: no hace falta collectstatic.
-  Si el navegador muestra la vista vieja, recargue con Ctrl+F5.
+- Si el navegador muestra la vista vieja, recargue con Ctrl+F5.
 - No se incluye config/settings.py: conserve el suyo.
