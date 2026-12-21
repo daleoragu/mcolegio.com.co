@@ -26,6 +26,7 @@ ECONOMIA = BASE.parent / 'preguntas_economia.json'
 DEPORTE = BASE.parent / 'preguntas_deporte.json'
 ARTISTICA = BASE.parent / 'preguntas_artistica.json'
 TECNOLOGIA = BASE.parent / 'preguntas_tecnologia.json'
+ETICA = BASE.parent / 'preguntas_etica.json'
 
 
 def separar_por_que(explicacion, opciones):
@@ -128,7 +129,8 @@ def cargar_todo(modelo=Pregunta):
     """Todas las preguntas que trae la plataforma (base, planes de estudio, banco ampliado y unidades por cargo) que falten."""
     return sum(cargar_base(modelo, archivo=a) for a in (BASE, ESTUDIO_PREGUNTAS, AMPLIACION, ORIENTACION, LENGUAJE,
                                                          PREESCOLAR, PRIMARIA, INGLES, NATURALES, FISICA,
-                                                         QUIMICA, SOCIALES, FILOSOFIA, ECONOMIA, DEPORTE, ARTISTICA, TECNOLOGIA)
+                                                         QUIMICA, SOCIALES, FILOSOFIA, ECONOMIA, DEPORTE, ARTISTICA, TECNOLOGIA,
+                                                         ETICA)
                if a.exists())
 
 

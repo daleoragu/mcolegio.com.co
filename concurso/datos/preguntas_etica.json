@@ -1,0 +1,1346 @@
+[
+ {
+  "clave": "eti-ley-01",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "La ética y los valores en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "¿En qué numeral del artículo 23 de la Ley 115 de 1994 aparece el área de «Educación ética y en valores humanos»?",
+  "opciones": [
+   "Numeral 2.",
+   "Numeral 8.",
+   "Numeral 6.",
+   "Numeral 4."
+  ],
+  "correcta": 3,
+  "explicacion": "El artículo 23 enumera las áreas obligatorias y fundamentales; el numeral 4 es «Educación ética y en valores humanos».\n\nFuente: Ley 115 de 1994, art. 23",
+  "dificultad": 2,
+  "por_que": [
+   "El 2 es ciencias sociales, historia, geografía, constitución política y democracia.",
+   "El 8 es matemáticas.",
+   "El 6 es educación religiosa.",
+   "Es el numeral 4."
+  ],
+  "pistas": [
+   "Está entre educación artística y educación física."
+  ]
+ },
+ {
+  "clave": "eti-ley-02",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "La ética y los valores en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "Según el artículo 25 de la Ley 115, la formación ética y moral se promueve en el establecimiento educativo:",
+  "opciones": [
+   "Exclusivamente en la clase de ética, con un texto guía.",
+   "Solo mediante el manual de convivencia y sus sanciones.",
+   "A través del currículo, los contenidos pertinentes, el ambiente, el comportamiento honesto de directivos y educadores y la aplicación recta y justa de las normas.",
+   "Mediante charlas de expertos externos una vez al año."
+  ],
+  "correcta": 2,
+  "explicacion": "El artículo 25 dice que la formación ética y moral se promoverá «a través del currículo, de los contenidos académicos pertinentes, del ambiente, del comportamiento honesto de directivos, educadores y personal administrativo, de la aplicación recta y justa de las normas de la institución».\n\nFuente: Ley 115 de 1994, art. 25",
+  "dificultad": 2,
+  "por_que": [
+   "La ley la extiende a toda la institución.",
+   "El manual es solo una parte.",
+   "Es el texto del artículo 25.",
+   "No es lo que dice la ley."
+  ],
+  "pistas": [
+   "Piense en el ejemplo de los adultos y el ambiente."
+  ]
+ },
+ {
+  "clave": "eti-ley-03",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "La ética y los valores en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Cuál es el objetivo común de todos los niveles (art. 13, literal b, de la Ley 115) más ligado al área de ética?",
+  "opciones": [
+   "Formar en una lengua extranjera.",
+   "Desarrollar habilidades para el uso de herramientas tecnológicas.",
+   "Fomentar la práctica del deporte.",
+   "Proporcionar una sólida formación ética y moral y fomentar la práctica del respeto a los derechos humanos."
+  ],
+  "correcta": 3,
+  "explicacion": "El literal b del artículo 13 propone «Proporcionar una sólida formación ética y moral, y fomentar la práctica del respeto a los derechos humanos».\n\nFuente: Ley 115 de 1994, art. 13, literal b",
+  "dificultad": 2,
+  "por_que": [
+   "Corresponde a idiomas.",
+   "Corresponde a otra área.",
+   "Corresponde a educación física.",
+   "Es el literal b."
+  ],
+  "pistas": [
+   "Habla de derechos humanos."
+  ]
+ },
+ {
+  "clave": "eti-ley-04",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "La ética y los valores en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Qué artículo de la Constitución establece que la educación formará al colombiano en el respeto a los derechos humanos, a la paz y a la democracia?",
+  "opciones": [
+   "Artículo 1.",
+   "Artículo 365.",
+   "Artículo 86.",
+   "Artículo 67."
+  ],
+  "correcta": 3,
+  "explicacion": "El artículo 67 define la educación como derecho y servicio público con función social y señala que formará al colombiano en el respeto a los derechos humanos, a la paz y a la democracia.\n\nFuente: Constitución Política de 1991, art. 67",
+  "dificultad": 2,
+  "por_que": [
+   "Define a Colombia como Estado social de derecho.",
+   "Trata de los servicios públicos en general.",
+   "Es la acción de tutela.",
+   "Es el artículo 67."
+  ],
+  "pistas": [
+   "Es el artículo de la educación."
+  ]
+ },
+ {
+  "clave": "eti-ley-05",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "La ética y los valores en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "Un rector afirma que la formación ética de su colegio depende solo del docente del área. Según la ley y los lineamientos, esa afirmación es:",
+  "opciones": [
+   "Correcta, porque el área tiene un docente responsable.",
+   "Correcta, porque la ética es un asunto privado de las familias.",
+   "Incorrecta, porque la ética no tiene lugar en el plan de estudios.",
+   "Incorrecta, porque el área tiene un lugar específico, pero la formación ética atraviesa toda la vida institucional."
+  ],
+  "correcta": 3,
+  "explicacion": "Los lineamientos proponen dos vías complementarias: un área específica y la transversalidad. El artículo 25 de la Ley 115 involucra el ambiente y el ejemplo de todos los adultos.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998); Ley 115 de 1994, art. 25",
+  "dificultad": 2,
+  "por_que": [
+   "El área no agota la formación ética.",
+   "La escuela tiene responsabilidades legales en la formación ética.",
+   "Sí tiene un lugar en el plan de estudios.",
+   "Es la visión de la ley y los lineamientos."
+  ],
+  "pistas": [
+   "Recuerde las dos vías."
+  ]
+ },
+ {
+  "clave": "eti-ley-06",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "La ética y los valores en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos espacios institucionales recuerdan los lineamientos como escenario para vivir la democracia en la escuela?",
+  "opciones": [
+   "El parqueadero.",
+   "La cafetería escolar.",
+   "El archivo de la secretaría.",
+   "El gobierno escolar y el personero de los estudiantes."
+  ],
+  "correcta": 3,
+  "explicacion": "Los lineamientos recuerdan el gobierno escolar (art. 142 de la Ley 115), el manual de convivencia (art. 87) y el personero (art. 94) como espacios de participación y formación ciudadana.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), marco legal",
+  "dificultad": 2,
+  "por_que": [
+   "No es un espacio de participación.",
+   "No es un espacio previsto por la ley para la participación.",
+   "No es un espacio de participación.",
+   "Son espacios de participación previstos por la ley."
+  ],
+  "pistas": [
+   "Piense en elecciones escolares."
+  ]
+ },
+ {
+  "clave": "eti-min-01",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Ética de mínimos, ética de máximos y contexto",
+  "contexto": "",
+  "enunciado": "En los lineamientos, la ética de máximos se refiere a:",
+  "opciones": [
+   "Las normas penales que castigan los delitos.",
+   "Los valores que todos deben compartir obligatoriamente.",
+   "El reglamento de la institución.",
+   "Los valores ligados al proyecto de vida personal, a la idea de vida buena de cada quien."
+  ],
+  "correcta": 3,
+  "explicacion": "La ética de máximos se relaciona con un proyecto de vida muy personal; la de mínimos, con criterios para evaluar acciones y con unos valores mínimos universalizables.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 32",
+  "dificultad": 2,
+  "por_que": [
+   "No es una ética, es derecho penal.",
+   "Eso describe la ética de mínimos.",
+   "Es una norma institucional.",
+   "Es la definición."
+  ],
+  "pistas": [
+   "Máximos: lo que cada uno aspira para su vida."
+  ]
+ },
+ {
+  "clave": "eti-min-02",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Ética de mínimos, ética de máximos y contexto",
+  "contexto": "",
+  "enunciado": "¿Cuál es un ejemplo de contenido de una ética de mínimos?",
+  "opciones": [
+   "La elección de una profesión.",
+   "La preferencia por un estilo de vida.",
+   "Los derechos humanos.",
+   "La práctica de un deporte favorito."
+  ],
+  "correcta": 2,
+  "explicacion": "Los mínimos son valores universalizables que permiten convivir a personas con proyectos de vida distintos; los derechos humanos son el ejemplo más claro.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 32",
+  "dificultad": 2,
+  "por_que": [
+   "Es una decisión personal.",
+   "Es una elección personal.",
+   "Son mínimos universalizables.",
+   "Es una preferencia individual."
+  ],
+  "pistas": [
+   "Valen para todos, piensen como piensen."
+  ]
+ },
+ {
+  "clave": "eti-min-03",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Ética de mínimos, ética de máximos y contexto",
+  "contexto": "",
+  "enunciado": "Los lineamientos afirman que toda educación es ética y es un acto político porque:",
+  "opciones": [
+   "La ética es una materia más del pensum.",
+   "Los docentes deben pertenecer a un partido.",
+   "La escuela debe enseñar a votar por un candidato.",
+   "Abarca el cuidado de uno mismo y el cuidado de los demás, lo que desde los griegos se llama el cuidado de la ciudad."
+  ],
+  "correcta": 3,
+  "explicacion": "Toda educación abarca dos dimensiones: el cuidado de uno mismo y el cuidado de los demás (el cuidado de la ciudad). Por eso «toda educación es ética y toda educación es un acto político».\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 34",
+  "dificultad": 2,
+  "por_que": [
+   "No es la razón.",
+   "No es partidismo.",
+   "La escuela no hace proselitismo.",
+   "Es la razón del documento."
+  ],
+  "pistas": [
+   "La «polis» griega."
+  ]
+ },
+ {
+  "clave": "eti-min-04",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Ética de mínimos, ética de máximos y contexto",
+  "contexto": "",
+  "enunciado": "En una asamblea, un grupo quiere que todos adopten la misma religión y la misma forma de vestir. Desde la distinción mínimos/máximos, el docente debería:",
+  "opciones": [
+   "Apoyar la propuesta para unificar al grupo.",
+   "Prohibir cualquier conversación sobre creencias.",
+   "Explicar que los máximos de cada persona se respetan y no se imponen, y que lo que se acuerda para todos son los mínimos de convivencia.",
+   "Someterlo a votación y aplicar la mayoría a todos."
+  ],
+  "correcta": 2,
+  "explicacion": "Los mínimos universalizables permiten la convivencia; los máximos pertenecen al proyecto de vida de cada persona.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 32",
+  "dificultad": 3,
+  "por_que": [
+   "Impondría máximos.",
+   "Clausura el diálogo.",
+   "Es la aplicación correcta.",
+   "Una mayoría no puede imponer máximos."
+  ],
+  "pistas": [
+   "¿Qué se acuerda y qué se respeta?"
+  ]
+ },
+ {
+  "clave": "eti-min-05",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Ética de mínimos, ética de máximos y contexto",
+  "contexto": "",
+  "enunciado": "¿Por qué los lineamientos dedican un capítulo al contexto sociocultural colombiano?",
+  "opciones": [
+   "Porque la educación ética debe partir de los problemas reales del país y de la comunidad, como la violencia y la desigualdad.",
+   "Para reemplazar la clase de historia.",
+   "Porque la ética es igual en todos los países.",
+   "Para evaluar a los docentes."
+  ],
+  "correcta": 0,
+  "explicacion": "Los lineamientos analizan la historia de nuestro ethos, la violencia y la desigualdad, y presentan la Constitución de 1991 como un nuevo paradigma de democracia participativa.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998)",
+  "dificultad": 2,
+  "por_que": [
+   "Es el propósito del capítulo.",
+   "No reemplaza otra área.",
+   "El contexto importa.",
+   "No es el propósito."
+  ],
+  "pistas": [
+   "La ética no se enseña en abstracto."
+  ]
+ },
+ {
+  "clave": "eti-min-06",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Ética de mínimos, ética de máximos y contexto",
+  "contexto": "",
+  "enunciado": "¿Qué valores presentan los lineamientos como fundamento del paradigma de la Constitución de 1991?",
+  "opciones": [
+   "La obediencia y la disciplina militar.",
+   "La competencia y el éxito individual.",
+   "La justicia, la libertad, la igualdad y la solidaridad, con democracia participativa y respeto a las diferencias.",
+   "El orden y la uniformidad."
+  ],
+  "correcta": 2,
+  "explicacion": "Los lineamientos presentan la Constitución de 1991 como un paradigma fundado en la democracia participativa, el respeto a las diferencias y los valores de justicia, libertad, igualdad y solidaridad.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998)",
+  "dificultad": 2,
+  "por_que": [
+   "No son los valores del paradigma.",
+   "No son los valores del paradigma.",
+   "Son los valores señalados.",
+   "No son los valores del paradigma."
+  ],
+  "pistas": [
+   "Democracia participativa."
+  ]
+ },
+ {
+  "clave": "eti-per-01",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "La formación de la persona moral",
+  "contexto": "",
+  "enunciado": "¿Qué proceso de formación de la conciencia moral proponen los lineamientos?",
+  "opciones": [
+   "Autonomía → heteronomía → anomia, en forma lineal.",
+   "Solo heteronomía, porque la autonomía no se alcanza en la escuela.",
+   "Un salto directo de la anomia a la autonomía.",
+   "Anomia → heteronomía → autonomía, en un proceso no lineal de diálogo y conflicto."
+  ],
+  "correcta": 3,
+  "explicacion": "Los lineamientos concluyen que «no hay un paso directo de la anomia a la autonomía» y proponen el proceso anomia-heteronomía-autonomía, que no es lineal.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 31",
+  "dificultad": 2,
+  "por_que": [
+   "El orden está invertido.",
+   "La escuela debe desarrollar la autonomía.",
+   "El documento lo niega expresamente.",
+   "Es el proceso descrito."
+  ],
+  "pistas": [
+   "No hay atajos."
+  ]
+ },
+ {
+  "clave": "eti-per-02",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "La formación de la persona moral",
+  "contexto": "",
+  "enunciado": "Según Piaget, tal como lo recogen los lineamientos, el punto de partida para que el niño construya el respeto por la norma es:",
+  "opciones": [
+   "El miedo al castigo.",
+   "La memorización del reglamento.",
+   "El respeto por el otro.",
+   "La recompensa material."
+  ],
+  "correcta": 2,
+  "explicacion": "Piaget dejó sentado que «el punto de partida para que el niño construya el respeto por la norma, es el respeto por el otro».\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 29",
+  "dificultad": 2,
+  "por_que": [
+   "El miedo produce obediencia heterónoma.",
+   "Memorizar no construye respeto.",
+   "Es la tesis de Piaget.",
+   "La recompensa no es el punto de partida."
+  ],
+  "pistas": [
+   "Primero las personas, luego las reglas."
+  ]
+ },
+ {
+  "clave": "eti-per-03",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "La formación de la persona moral",
+  "contexto": "",
+  "enunciado": "¿Qué condición señalan los lineamientos como un obstáculo para la construcción de una moral autónoma?",
+  "opciones": [
+   "El diálogo entre docentes y estudiantes.",
+   "Las relaciones de cooperación.",
+   "El autoritarismo ejercido por padres y maestros.",
+   "La construcción colectiva de normas."
+  ],
+  "correcta": 2,
+  "explicacion": "Entre las condiciones que dificultan la autonomía, los lineamientos señalan «el autoritarismo ejercido por padres y maestros».\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 31",
+  "dificultad": 2,
+  "por_que": [
+   "El diálogo la favorece.",
+   "La cooperación la favorece.",
+   "Es el obstáculo señalado.",
+   "La construcción colectiva la favorece."
+  ],
+  "pistas": [
+   "Imponer sin explicar."
+  ]
+ },
+ {
+  "clave": "eti-per-04",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "La formación de la persona moral",
+  "contexto": "",
+  "enunciado": "Para Vygotsky, según los lineamientos, la autorregulación de la conducta se desarrolla:",
+  "opciones": [
+   "De manera innata, sin intervención de los adultos.",
+   "Únicamente en la adolescencia.",
+   "Solo mediante castigos.",
+   "Primero en el plano interpersonal, con la mediación del adulto, y luego en el plano intrapersonal."
+  ],
+  "correcta": 3,
+  "explicacion": "Los procesos aparecen primero entre personas y luego dentro del individuo: el niño ajusta su conducta a reglas externas y después llega a regularla voluntariamente, con la mediación del adulto.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 31",
+  "dificultad": 2,
+  "por_que": [
+   "Vygotsky subraya la mediación social.",
+   "Empieza mucho antes.",
+   "No es su planteamiento.",
+   "Es el planteamiento recogido."
+  ],
+  "pistas": [
+   "Inter antes que intra."
+  ]
+ },
+ {
+  "clave": "eti-per-05",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "La formación de la persona moral",
+  "contexto": "",
+  "enunciado": "Piaget distingue dos tipos de relaciones con efectos morales distintos. ¿Cuál favorece la moral racional y autónoma?",
+  "opciones": [
+   "Las relaciones de presión.",
+   "Las relaciones de competencia.",
+   "Las relaciones de cooperación.",
+   "Las relaciones de dependencia."
+  ],
+  "correcta": 2,
+  "explicacion": "Las relaciones de presión se asocian a la moral de la obediencia; las de cooperación, a la moral racional.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 32",
+  "dificultad": 2,
+  "por_que": [
+   "Producen moral heterónoma.",
+   "No es la distinción de Piaget.",
+   "Es la que favorece la autonomía.",
+   "No favorecen la autonomía."
+  ],
+  "pistas": [
+   "Entre iguales."
+  ]
+ },
+ {
+  "clave": "eti-per-06",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "La formación de la persona moral",
+  "contexto": "",
+  "enunciado": "En un grado segundo, la docente construye con los niños las normas del salón, explica su sentido y las revisa cuando no funcionan. ¿Qué busca, según los lineamientos?",
+  "opciones": [
+   "Que obedezcan por temor a la sanción.",
+   "Delegar la disciplina en los padres.",
+   "Evitar tener normas.",
+   "Favorecer el tránsito de la heteronomía a la autonomía mediante la cooperación y el diálogo."
+  ],
+  "correcta": 3,
+  "explicacion": "Construir y revisar normas con los niños favorece la cooperación y el respeto por el otro, base de la autonomía.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), págs. 29-32",
+  "dificultad": 1,
+  "por_que": [
+   "Es lo contrario.",
+   "No es el propósito.",
+   "Sí hay normas, construidas en conjunto.",
+   "Es el propósito."
+  ],
+  "pistas": [
+   "Normas con sentido, no impuestas."
+  ]
+ },
+ {
+  "clave": "eti-jui-01",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Juicio y razonamiento moral",
+  "contexto": "",
+  "enunciado": "¿Cuáles son los tres niveles de desarrollo moral de Kohlberg que mencionan los lineamientos?",
+  "opciones": [
+   "Sensoriomotor, preoperacional y operacional.",
+   "Anomia, heteronomía y autonomía.",
+   "Preconvencional, convencional y posconvencional.",
+   "Inicial, intermedio y avanzado."
+  ],
+  "correcta": 2,
+  "explicacion": "Kohlberg propone «tres niveles de desarrollo: el preconvencional, el convencional y el posconvencional».\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 53",
+  "dificultad": 2,
+  "por_que": [
+   "Son estadios cognitivos de Piaget.",
+   "Es el proceso de la conciencia moral, no los niveles de Kohlberg.",
+   "Son los niveles de Kohlberg.",
+   "No es la clasificación de Kohlberg."
+  ],
+  "pistas": [
+   "Giran alrededor de la palabra «convención»."
+  ]
+ },
+ {
+  "clave": "eti-jui-02",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Juicio y razonamiento moral",
+  "contexto": "",
+  "enunciado": "Un estudiante dice: «No copio en el examen porque me pueden pillar y me ponen uno». ¿En qué nivel de Kohlberg se ubica este razonamiento?",
+  "opciones": [
+   "Preconvencional.",
+   "Convencional.",
+   "Posconvencional.",
+   "Autónomo universal."
+  ],
+  "correcta": 0,
+  "explicacion": "En el nivel preconvencional la conducta se orienta por evitar el castigo o buscar el beneficio propio.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 53 (ejemplo propio)",
+  "dificultad": 2,
+  "por_que": [
+   "Se orienta por evitar el castigo.",
+   "Se orientaría por las normas y la aprobación del grupo.",
+   "Se orientaría por principios universales.",
+   "No es un nivel de Kohlberg."
+  ],
+  "pistas": [
+   "Piense en el motivo: el castigo."
+  ]
+ },
+ {
+  "clave": "eti-jui-03",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Juicio y razonamiento moral",
+  "contexto": "",
+  "enunciado": "Una estudiante argumenta: «No copio porque es injusto con quienes estudiaron, aunque nadie me vea». ¿Qué nivel refleja mejor?",
+  "opciones": [
+   "Preconvencional.",
+   "Convencional basado en la aprobación del grupo.",
+   "Posconvencional, orientado por principios.",
+   "Ninguno, porque no menciona normas."
+  ],
+  "correcta": 2,
+  "explicacion": "El nivel posconvencional se orienta por principios aceptados por convicción, más allá del castigo o la aprobación social.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 53 (ejemplo propio)",
+  "dificultad": 3,
+  "por_que": [
+   "No menciona castigo ni beneficio.",
+   "No busca aprobación.",
+   "Se guía por un principio de justicia.",
+   "Los principios son más que normas."
+  ],
+  "pistas": [
+   "«Aunque nadie me vea»."
+  ]
+ },
+ {
+  "clave": "eti-jui-04",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Juicio y razonamiento moral",
+  "contexto": "",
+  "enunciado": "Para el desarrollo del razonamiento moral, los lineamientos recomiendan la estrategia de:",
+  "opciones": [
+   "Los dilemas morales, reales e hipotéticos, que impliquen un conflicto de valores.",
+   "La memorización de listas de valores.",
+   "Los sermones del docente.",
+   "Las sanciones ejemplares."
+  ],
+  "correcta": 0,
+  "explicacion": "Los lineamientos señalan que «La estrategia de los dilemas morales, reales e hipotéticos, que impliquen un conflicto de valores» favorece el razonamiento moral.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 53",
+  "dificultad": 2,
+  "por_que": [
+   "Es la estrategia recomendada.",
+   "Memorizar no desarrolla el juicio.",
+   "El discurso solo no basta.",
+   "Las sanciones no desarrollan el razonamiento."
+  ],
+  "pistas": [
+   "Situaciones donde chocan valores."
+  ]
+ },
+ {
+  "clave": "eti-jui-05",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Juicio y razonamiento moral",
+  "contexto": "",
+  "enunciado": "Al trabajar un dilema moral en clase, ¿qué debe valorar principalmente el docente?",
+  "opciones": [
+   "Que todos lleguen a la respuesta que él considera correcta.",
+   "La rapidez para decidir.",
+   "La calidad de las razones y la capacidad de considerar otras perspectivas.",
+   "Que nadie cambie de opinión."
+  ],
+  "correcta": 2,
+  "explicacion": "En los dilemas lo que se trabaja es el razonamiento: los argumentos, la toma de perspectiva y la reflexión.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 53",
+  "dificultad": 2,
+  "por_que": [
+   "No hay una única respuesta impuesta.",
+   "La rapidez no es el objetivo.",
+   "Es lo que se desarrolla con dilemas.",
+   "Cambiar de opinión con buenas razones es valioso."
+  ],
+  "pistas": [
+   "Argumentos más que veredictos."
+  ]
+ },
+ {
+  "clave": "eti-jui-06",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Juicio y razonamiento moral",
+  "contexto": "",
+  "enunciado": "Según los lineamientos, el ejercicio del juicio moral es:",
+  "opciones": [
+   "Un proceso cognitivo que permite reflexionar sobre nuestros valores y ordenarlos en una jerarquía lógica.",
+   "Un reflejo emocional espontáneo.",
+   "La obediencia a la autoridad.",
+   "La repetición de normas aprendidas."
+  ],
+  "correcta": 0,
+  "explicacion": "«El ejercicio del juicio moral es un proceso cognitivo que nos permite reflexionar sobre nuestros valores y ordenarlos en una jerarquía lógica».\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 53",
+  "dificultad": 2,
+  "por_que": [
+   "Es la definición del documento.",
+   "Es un proceso de reflexión, no un reflejo.",
+   "Eso es heteronomía.",
+   "No implica reflexión."
+  ],
+  "pistas": [
+   "Reflexionar y jerarquizar."
+  ]
+ },
+ {
+  "clave": "eti-aut-01",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Autonomía, autorrealización y proyecto de vida",
+  "contexto": "",
+  "enunciado": "¿Alrededor de qué dos conceptos se nuclean los objetivos de la educación ética y moral según los lineamientos?",
+  "opciones": [
+   "Obediencia y disciplina.",
+   "Competencia y éxito.",
+   "Autonomía y autorrealización.",
+   "Tolerancia y silencio."
+  ],
+  "correcta": 2,
+  "explicacion": "Los objetivos «están nucleados alrededor de los conceptos de autonomía y autorrealización».\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 33",
+  "dificultad": 2,
+  "por_que": [
+   "No son los conceptos núcleo.",
+   "No son los conceptos núcleo.",
+   "Son los dos conceptos.",
+   "No son los conceptos núcleo."
+  ],
+  "pistas": [
+   "Uno mira al criterio propio; otro, al proyecto de vida."
+  ]
+ },
+ {
+  "clave": "eti-aut-02",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Autonomía, autorrealización y proyecto de vida",
+  "contexto": "",
+  "enunciado": "Según los lineamientos, una tarea indeclinable de la escolaridad en todos sus niveles es:",
+  "opciones": [
+   "El desarrollo de la autonomía en los alumnos.",
+   "La preparación para el examen de Estado.",
+   "La uniformidad de pensamiento.",
+   "La memorización de valores."
+  ],
+  "correcta": 0,
+  "explicacion": "«Una tarea indeclinable de la escolaridad en todos sus niveles debe ser el desarrollo de la autonomía en los alumnos».\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 33",
+  "dificultad": 2,
+  "por_que": [
+   "Es la tarea señalada.",
+   "No es la tarea señalada.",
+   "Es contrario a la autonomía.",
+   "No es la tarea señalada."
+  ],
+  "pistas": [
+   "Pensar por sí mismos."
+  ]
+ },
+ {
+  "clave": "eti-aut-03",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Autonomía, autorrealización y proyecto de vida",
+  "contexto": "",
+  "enunciado": "¿Cuál afirmación describe mejor la autonomía como la entienden los lineamientos?",
+  "opciones": [
+   "Hacer lo que uno quiera sin pensar en los demás.",
+   "Romper con la cultura propia.",
+   "Actuar por convicción, con sentido crítico y responsabilidad, reconociendo el arraigo cultural pero pudiendo tomar distancia crítica de él.",
+   "Obedecer sin cuestionar a la autoridad."
+  ],
+  "correcta": 2,
+  "explicacion": "La autonomía implica pensar por sí mismo, actuar por convicción y asumir críticamente la propia cultura desde principios universalizables, como los derechos humanos.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 33",
+  "dificultad": 2,
+  "por_que": [
+   "Eso es arbitrariedad.",
+   "No niega el arraigo cultural.",
+   "Es la concepción de los lineamientos.",
+   "Eso es heteronomía."
+  ],
+  "pistas": [
+   "Convicción y responsabilidad."
+  ]
+ },
+ {
+  "clave": "eti-aut-04",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Autonomía, autorrealización y proyecto de vida",
+  "contexto": "",
+  "enunciado": "La autorrealización, en los lineamientos, se relaciona con:",
+  "opciones": [
+   "El ranking del colegio.",
+   "El cumplimiento del horario.",
+   "La obtención de premios.",
+   "La construcción de proyectos de realización personal y de un proyecto de vida."
+  ],
+  "correcta": 3,
+  "explicacion": "La escuela debe ayudar a tomar conciencia de las motivaciones y de la idea de vida buena, y posibilitar proyectos de realización personal, escolar, laboral y un proyecto de vida.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 33",
+  "dificultad": 2,
+  "por_que": [
+   "No es un asunto institucional.",
+   "No es el sentido.",
+   "No es el sentido.",
+   "Es lo que plantean."
+  ],
+  "pistas": [
+   "Mira hacia el futuro personal."
+  ]
+ },
+ {
+  "clave": "eti-aut-05",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Autonomía, autorrealización y proyecto de vida",
+  "contexto": "",
+  "enunciado": "¿Qué quieren decir los lineamientos con la frase «La vida democrática empieza por casa»?",
+  "opciones": [
+   "Que la democracia solo se aprende en la familia.",
+   "Que la escuela misma debe vivir un proyecto ético con criterios, normas y actitudes democráticas para la convivencia.",
+   "Que los estudiantes deben votar en las elecciones nacionales.",
+   "Que el docente decide todo en el aula."
+  ],
+  "correcta": 1,
+  "explicacion": "La vida escolar requiere «un trabajo permanente alrededor de un proyecto ético»: la escuela es la primera casa donde se vive la democracia.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 33",
+  "dificultad": 2,
+  "por_que": [
+   "La «casa» es la propia escuela.",
+   "Es el sentido de la frase.",
+   "No tiene que ver con elecciones nacionales.",
+   "Es lo contrario."
+  ],
+  "pistas": [
+   "¿Cuál es la «casa» de la que habla un documento escolar?"
+  ]
+ },
+ {
+  "clave": "eti-aut-06",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Autonomía, autorrealización y proyecto de vida",
+  "contexto": "",
+  "enunciado": "Un docente de noveno pide a sus estudiantes escribir qué quieren lograr en diez años, qué valores quieren conservar y qué obstáculos prevén. ¿Qué objetivo trabaja?",
+  "opciones": [
+   "La autorrealización y el proyecto de vida.",
+   "El razonamiento matemático.",
+   "La heteronomía.",
+   "La memorización de normas."
+  ],
+  "correcta": 0,
+  "explicacion": "Ayudar al joven a pensar su vida buena y sus proyectos de realización es parte del objetivo de autorrealización.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 33",
+  "dificultad": 1,
+  "por_que": [
+   "Es el objetivo trabajado.",
+   "No es el foco.",
+   "No es un objetivo, es una etapa a superar.",
+   "No es lo que se trabaja."
+  ],
+  "pistas": [
+   "Mira hacia el futuro."
+  ]
+ },
+ {
+  "clave": "eti-cmp-01",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Componentes de la formación ética y moral",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos NO aparece entre los componentes de la formación ética y moral que proponen los lineamientos?",
+  "opciones": [
+   "Autorregulación.",
+   "Juicio y razonamiento moral.",
+   "Competencias dialógicas y comunicativas.",
+   "Obediencia incondicional a la autoridad."
+  ],
+  "correcta": 3,
+  "explicacion": "Los lineamientos proponen componentes como autorregulación, autorrealización, ethos para la convivencia, sentido crítico, juicio y razonamiento moral, competencias dialógicas y comunicativas, y sentimientos de vínculo y empatía.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 42",
+  "dificultad": 2,
+  "por_que": [
+   "Sí es un componente.",
+   "Sí es un componente.",
+   "Sí es un componente.",
+   "No es un componente; contradice la autonomía."
+  ],
+  "pistas": [
+   "Busque la que va contra la autonomía."
+  ]
+ },
+ {
+  "clave": "eti-cmp-02",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Componentes de la formación ética y moral",
+  "contexto": "",
+  "enunciado": "Una actividad de juego de roles en la que los estudiantes viven la situación de un compañero excluido trabaja principalmente el componente de:",
+  "opciones": [
+   "Sentimientos de vínculo y empatía.",
+   "Capacidad creativa y propositiva.",
+   "Formación ciudadana.",
+   "Autorrealización."
+  ],
+  "correcta": 0,
+  "explicacion": "Ponerse en el lugar del otro desarrolla la empatía y los sentimientos de vínculo.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 42",
+  "dificultad": 2,
+  "por_que": [
+   "Es el componente central.",
+   "No es el foco.",
+   "No es el foco principal.",
+   "No es el foco."
+  ],
+  "pistas": [
+   "Ponerse en los zapatos del otro."
+  ]
+ },
+ {
+  "clave": "eti-cmp-03",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Componentes de la formación ética y moral",
+  "contexto": "",
+  "enunciado": "¿Cuál es la diferencia entre autocontrol y autorregulación que recogen los lineamientos?",
+  "opciones": [
+   "Son sinónimos.",
+   "El autocontrol es cumplir órdenes en ausencia de apoyos externos; la autorregulación es formular un plan propio y orientar la conducta desde el interior.",
+   "La autorregulación es obedecer y el autocontrol es decidir.",
+   "El autocontrol es exclusivo de los adultos."
+  ],
+  "correcta": 1,
+  "explicacion": "Los lineamientos recogen esa distinción y señalan que la autorregulación depende en gran medida de intervenciones adecuadas del adulto.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 47",
+  "dificultad": 3,
+  "por_que": [
+   "No son lo mismo.",
+   "Es la distinción.",
+   "Está invertido.",
+   "No es la distinción."
+  ],
+  "pistas": [
+   "Una es cumplir; la otra, planear."
+  ]
+ },
+ {
+  "clave": "eti-cmp-04",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Componentes de la formación ética y moral",
+  "contexto": "",
+  "enunciado": "¿Qué buscan evitar los lineamientos al proponer sus componentes de la formación ética?",
+  "opciones": [
+   "Las tradicionales separaciones entre lo afectivo y lo cognitivo.",
+   "La participación de los estudiantes.",
+   "El trabajo con las familias.",
+   "La reflexión sobre normas."
+  ],
+  "correcta": 0,
+  "explicacion": "La propuesta busca evitar «las tradicionales separaciones entre lo afectivo y lo cognitivo».\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 43",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo que buscan evitar.",
+   "La participación es deseable.",
+   "La familia es aliada.",
+   "La reflexión es central."
+  ],
+  "pistas": [
+   "Razón y emoción."
+  ]
+ },
+ {
+  "clave": "eti-cmp-05",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Componentes de la formación ética y moral",
+  "contexto": "",
+  "enunciado": "Un taller de análisis de noticias falsas en redes sociales, para no «tragar entero», desarrolla sobre todo el componente de:",
+  "opciones": [
+   "Sentido crítico.",
+   "Identidad y sentido de pertenencia.",
+   "Actitudes de esfuerzo y responsabilidad.",
+   "Conocimiento de sí mismo."
+  ],
+  "correcta": 0,
+  "explicacion": "El sentido crítico permite analizar y cuestionar la información en lugar de aceptarla sin examen.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), págs. 42 y 51",
+  "dificultad": 2,
+  "por_que": [
+   "Es el componente central.",
+   "No es el foco.",
+   "No es el foco.",
+   "No es el foco."
+  ],
+  "pistas": [
+   "Cuestionar la información."
+  ]
+ },
+ {
+  "clave": "eti-cmp-06",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Componentes de la formación ética y moral",
+  "contexto": "",
+  "enunciado": "Según los lineamientos, ¿quién debe completar, priorizar y jerarquizar los componentes propuestos?",
+  "opciones": [
+   "El Ministerio de Educación, con una lista única.",
+   "Los maestros, en cada contexto institucional.",
+   "Las editoriales de textos.",
+   "Los padres de familia exclusivamente."
+  ],
+  "correcta": 1,
+  "explicacion": "La lista es abierta: corresponde a los maestros, en cada contexto, completarla, establecer prioridades y jerarquizar.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), págs. 42-43",
+  "dificultad": 2,
+  "por_que": [
+   "El documento no impone una lista cerrada.",
+   "Es lo que propone.",
+   "No es su papel.",
+   "No es exclusivo de ellos."
+  ],
+  "pistas": [
+   "Autonomía institucional."
+  ]
+ },
+ {
+  "clave": "eti-esc-01",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Escuela, currículo oculto y maestro formador",
+  "contexto": "",
+  "enunciado": "¿Cuáles son las dos grandes vías de la educación ética que proponen los lineamientos?",
+  "opciones": [
+   "Curricularizarla (área específica y otras áreas) y la transversalidad en toda la vida escolar.",
+   "Clases magistrales y exámenes escritos.",
+   "Solo actividades extracurriculares.",
+   "Charlas de la orientadora y sanciones."
+  ],
+  "correcta": 0,
+  "explicacion": "Los lineamientos proponen curricularizar la ética (área específica apoyada por otras áreas) y abordarla de manera transversal en la vida escolar.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 43",
+  "dificultad": 2,
+  "por_que": [
+   "Son las dos vías.",
+   "No son vías propuestas.",
+   "La ética tiene lugar en el currículo.",
+   "No son las vías propuestas."
+  ],
+  "pistas": [
+   "Una dentro del plan de estudios; otra en toda la escuela."
+  ]
+ },
+ {
+  "clave": "eti-esc-02",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Escuela, currículo oculto y maestro formador",
+  "contexto": "",
+  "enunciado": "¿Qué es el currículo oculto, según los lineamientos?",
+  "opciones": [
+   "Los contenidos que el docente no alcanza a enseñar.",
+   "Los aprendizajes, planificados o no, que la escuela logra con mensajes implícitos y explícitos de los que no siempre somos conscientes.",
+   "El plan de estudios secreto del rector.",
+   "Las tareas que se dejan para la casa."
+  ],
+  "correcta": 1,
+  "explicacion": "El currículo oculto es un telón de fondo de significados y valores que se transmiten en la vida escolar, muchas veces sin plena conciencia.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 42",
+  "dificultad": 2,
+  "por_que": [
+   "No es eso.",
+   "Es la definición.",
+   "No existe tal cosa.",
+   "No es eso."
+  ],
+  "pistas": [
+   "Se aprende sin que esté escrito."
+  ]
+ },
+ {
+  "clave": "eti-esc-03",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Escuela, currículo oculto y maestro formador",
+  "contexto": "",
+  "enunciado": "Un docente exige respeto pero se burla de los errores de sus estudiantes. Según los lineamientos, ¿qué está ocurriendo?",
+  "opciones": [
+   "Nada grave, porque el discurso es correcto.",
+   "El currículo oculto contradice el discurso: se educa no solo con lo que se dice sino con lo que se hace.",
+   "Los estudiantes no notan la incoherencia.",
+   "Es una estrategia válida de motivación."
+  ],
+  "correcta": 1,
+  "explicacion": "«Se educa no sólo con el discurso»: también con gestos, tono y acciones. Los estudiantes son los primeros jueces de la coherencia del profesor.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 42",
+  "dificultad": 2,
+  "por_que": [
+   "La incoherencia educa negativamente.",
+   "Es lo que ocurre.",
+   "Los estudiantes juzgan la coherencia.",
+   "No es válida."
+  ],
+  "pistas": [
+   "Coherencia entre decir y hacer."
+  ]
+ },
+ {
+  "clave": "eti-esc-04",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Escuela, currículo oculto y maestro formador",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos es uno de los ámbitos de la vía transversal que señalan los lineamientos?",
+  "opciones": [
+   "La vida comunitaria: ampliar la vida escolar hacia la cuadra, la calle y el barrio.",
+   "La sala de profesores como espacio privado.",
+   "La biblioteca solo en horario extraescolar.",
+   "El laboratorio de química."
+  ],
+  "correcta": 0,
+  "explicacion": "Los ámbitos son: vivencias y momentos pedagógicos, gobierno escolar, vida comunitaria y vida social.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), págs. 43-44",
+  "dificultad": 2,
+  "por_que": [
+   "Es uno de los ámbitos.",
+   "No es un ámbito.",
+   "No es un ámbito.",
+   "No es un ámbito."
+  ],
+  "pistas": [
+   "Fuera de los muros de la escuela."
+  ]
+ },
+ {
+  "clave": "eti-esc-05",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Escuela, currículo oculto y maestro formador",
+  "contexto": "",
+  "enunciado": "¿Qué critican los lineamientos con la expresión «sofisma de la democracia»?",
+  "opciones": [
+   "Las elecciones del gobierno escolar.",
+   "Los discursos de participación que, a la hora de decidir, imponen la voz de la autoridad.",
+   "El uso de asambleas.",
+   "La existencia del personero."
+  ],
+  "correcta": 1,
+  "explicacion": "Advierten sobre prácticas que se presentan como democráticas pero que, en el momento de decidir, terminan imponiendo la autoridad.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 37",
+  "dificultad": 3,
+  "por_que": [
+   "No critican las elecciones en sí.",
+   "Es lo que critican.",
+   "Las asambleas son valiosas.",
+   "No critican la figura."
+  ],
+  "pistas": [
+   "Democracia de apariencia."
+  ]
+ },
+ {
+  "clave": "eti-esc-06",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Escuela, currículo oculto y maestro formador",
+  "contexto": "",
+  "enunciado": "La metáfora del aprendiz (Martínez y Puig) que retoman los lineamientos describe al docente como:",
+  "opciones": [
+   "Un transmisor de verdades que el estudiante repite.",
+   "Un tutor que guía sin reemplazar el trabajo del estudiante, que se construye a sí mismo.",
+   "Un vigilante de la disciplina.",
+   "Un espectador que no interviene."
+  ],
+  "correcta": 1,
+  "explicacion": "El maestro acompaña como tutor, pero el aprendiz hace su propio trabajo de construcción moral.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 36",
+  "dificultad": 2,
+  "por_que": [
+   "No es la metáfora.",
+   "Es la metáfora.",
+   "No es la metáfora.",
+   "El tutor sí interviene."
+  ],
+  "pistas": [
+   "Como el maestro de un oficio."
+  ]
+ },
+ {
+  "clave": "eti-eva-01",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Didáctica y evaluación de la ética",
+  "contexto": "",
+  "enunciado": "¿Cómo caracterizan los lineamientos la evaluación en educación ética y moral?",
+  "opciones": [
+   "Como una medición exacta de los valores con pruebas objetivas.",
+   "Como un campo sui géneris, imposible de objetivar y cuantificar plenamente, orientado a comprender e interpretar.",
+   "Como un trámite sin importancia.",
+   "Como una calificación de la conducta."
+  ],
+  "correcta": 1,
+  "explicacion": "La evaluación en ética es «un campo sui géneris» que pone de presente al ser humano como totalidad.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 44",
+  "dificultad": 2,
+  "por_que": [
+   "Los lineamientos lo descartan.",
+   "Es la caracterización.",
+   "Es importante.",
+   "No es una nota de conducta."
+  ],
+  "pistas": [
+   "No se mide con un termómetro."
+  ]
+ },
+ {
+  "clave": "eti-eva-02",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Didáctica y evaluación de la ética",
+  "contexto": "",
+  "enunciado": "¿Cuál criterio de evaluación proponen los lineamientos cuando afirman que no podrá existir un solo patrón para evaluar a los estudiantes?",
+  "opciones": [
+   "No homogeneización.",
+   "Estandarización.",
+   "Objetividad numérica.",
+   "Competitividad."
+  ],
+  "correcta": 0,
+  "explicacion": "El criterio de no homogeneización dice: «No podrá existir un sólo patrón para evaluar a los estudiantes».\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 45",
+  "dificultad": 2,
+  "por_que": [
+   "Es el criterio.",
+   "Es lo contrario.",
+   "No es el criterio.",
+   "No es un criterio del documento."
+  ],
+  "pistas": [
+   "Cada estudiante es distinto."
+  ]
+ },
+ {
+  "clave": "eti-eva-03",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Didáctica y evaluación de la ética",
+  "contexto": "",
+  "enunciado": "¿Cuál es la herramienta fundamental de una evaluación participativa en ética, según los lineamientos?",
+  "opciones": [
+   "El examen escrito.",
+   "El diálogo.",
+   "La lista de chequeo de conducta.",
+   "El registro de faltas."
+  ],
+  "correcta": 1,
+  "explicacion": "En la evaluación participativa el diálogo es la herramienta fundamental e intervienen todos los actores.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 45",
+  "dificultad": 2,
+  "por_que": [
+   "No es la herramienta fundamental.",
+   "Es la herramienta.",
+   "No es la herramienta fundamental.",
+   "No es la herramienta fundamental."
+  ],
+  "pistas": [
+   "Conversar."
+  ]
+ },
+ {
+  "clave": "eti-eva-04",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Didáctica y evaluación de la ética",
+  "contexto": "",
+  "enunciado": "En la autoevaluación en ética, el estudiante principalmente:",
+  "opciones": [
+   "Se pone la nota que quiere.",
+   "Confronta la coherencia entre sus juicios morales y sus acciones.",
+   "Evalúa al docente.",
+   "Compara su nota con la de sus compañeros."
+  ],
+  "correcta": 1,
+  "explicacion": "La autoevaluación permite que el estudiante se mire a sí mismo y examine la coherencia entre lo que piensa y lo que hace.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 45",
+  "dificultad": 2,
+  "por_que": [
+   "No es un trámite.",
+   "Es el sentido.",
+   "No es autoevaluación.",
+   "No es el sentido."
+  ],
+  "pistas": [
+   "Mirarse al espejo."
+  ]
+ },
+ {
+  "clave": "eti-eva-05",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Didáctica y evaluación de la ética",
+  "contexto": "",
+  "enunciado": "Un docente califica la clase de ética solo con un examen de definiciones de valores. Según los lineamientos, ¿qué debería cambiar?",
+  "opciones": [
+   "Nada: las definiciones bastan.",
+   "Evaluar procesos: la calidad de los argumentos en dilemas, la participación en acuerdos, la empatía y la reflexión sobre las propias acciones.",
+   "Eliminar toda evaluación.",
+   "Calificar solo la presentación personal."
+  ],
+  "correcta": 1,
+  "explicacion": "La evaluación debe ser permanente, contextualizada, integral y centrada en los procesos, no en la memorización.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), págs. 44-45; Decreto 1290 de 2009",
+  "dificultad": 1,
+  "por_que": [
+   "La memoria no evidencia formación ética.",
+   "Es lo coherente con los lineamientos.",
+   "La evaluación existe, con otros criterios.",
+   "No es un criterio ético."
+  ],
+  "pistas": [
+   "Procesos más que definiciones."
+  ]
+ },
+ {
+  "clave": "eti-eva-06",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Didáctica y evaluación de la ética",
+  "contexto": "",
+  "enunciado": "El criterio de evaluación permanente en ética implica:",
+  "opciones": [
+   "Evaluar solo al final del periodo.",
+   "Centrarse más en los procesos que en los resultados, sin un fin sancionatorio.",
+   "Sancionar cada falta de inmediato.",
+   "Hacer un examen diario."
+  ],
+  "correcta": 1,
+  "explicacion": "La evaluación permanente acompaña el proceso y no busca sancionar.\n\nFuente: Lineamientos Curriculares de Educación Ética y Valores Humanos (MEN, 1998), pág. 45",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo contrario.",
+   "Es el criterio.",
+   "No tiene fin sancionatorio.",
+   "No es el sentido."
+  ],
+  "pistas": [
+   "Acompañar, no castigar."
+  ]
+ }
+]

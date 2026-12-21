@@ -190,6 +190,14 @@ TEMA_LECCIONES = {
     'Componentes y competencias del área': ['m:orientaciones-tecnologia'],
     'Tecnología, ética y sociedad': ['m:orientaciones-tecnologia', 'm:competencias-ciudadanas'],
     'Didáctica y evaluación de la tecnología': ['n:decreto-1290-2009', 'm:orientaciones-tecnologia'],
+    'La ética y los valores en la ley y sus referentes': ['n:ley-115-1994', 'n:constitucion-1991', 'm:lineamientos-etica'],
+    'Ética de mínimos, ética de máximos y contexto': ['m:lineamientos-etica', 'n:constitucion-1991'],
+    'La formación de la persona moral': ['m:lineamientos-etica'],
+    'Juicio y razonamiento moral': ['m:lineamientos-etica'],
+    'Autonomía, autorrealización y proyecto de vida': ['m:lineamientos-etica'],
+    'Componentes de la formación ética y moral': ['m:lineamientos-etica', 'm:competencias-ciudadanas'],
+    'Escuela, currículo oculto y maestro formador': ['m:lineamientos-etica', 'n:decreto-1860-1994', 'n:ley-1620-2013'],
+    'Didáctica y evaluación de la ética': ['n:decreto-1290-2009', 'm:lineamientos-etica'],
 }
 
 
@@ -254,6 +262,10 @@ ORDEN_TEMAS = {
                         'Informática y TIC en la educación en tecnología', 'Alfabetización tecnológica',
                         'Componentes y competencias del área', 'Tecnología, ética y sociedad',
                         'Didáctica y evaluación de la tecnología'],
+    'disc_etica': ['La ética y los valores en la ley y sus referentes', 'Ética de mínimos, ética de máximos y contexto',
+                   'La formación de la persona moral', 'Juicio y razonamiento moral',
+                   'Autonomía, autorrealización y proyecto de vida', 'Componentes de la formación ética y moral',
+                   'Escuela, currículo oculto y maestro formador', 'Didáctica y evaluación de la ética'],
 }
 
 
