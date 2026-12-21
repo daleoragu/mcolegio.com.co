@@ -10,10 +10,11 @@ import json
 
 from django.contrib import messages
 from django.core.files.base import ContentFile
-from django.http import JsonResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.text import slugify
 from django.views.decorators.http import require_POST
 
 from . import mappo as MP
@@ -99,6 +100,36 @@ def guardar(request, a, pk):
     m.version += 1
     m.save()
     return JsonResponse({'ok': True, 'version': m.version})
+
+
+@require_POST
+@vista
+def pptx(request, a, pk):
+    """El mapa en PowerPoint con figuras nativas y editables (una diapositiva). El navegador manda la geometría ya
+    ajustada a la diapositiva (Mappo.aPptx) y el mapa como está en pantalla (para la letra y las notas)."""
+    m = _mio(request, a, pk)
+    d = _json(request)
+    if d is None or not isinstance(d.get('geo'), dict):
+        return JsonResponse({'ok': False, 'error': 'Los datos no llegaron bien.'}, status=400)
+    mapa = _limpiar(d.get('mapa') if isinstance(d.get('mapa'), dict) else m.datos)
+    from pptx import Presentation as PPT
+    from pptx.dml.color import RGBColor
+    from pptx.util import Emu
+    ppt = PPT()
+    ppt.slide_width, ppt.slide_height = Emu(12192000), Emu(6858000)
+    slide = ppt.slides.add_slide(ppt.slide_layouts[6])
+    slide.background.fill.solid()
+    slide.background.fill.fore_color.rgb = RGBColor.from_string(mapa['fondo'][1:])
+    MP.organizador_a_pptx(slide.shapes, d['geo'], 12192000 / P.ANCHO, 960 / P.ANCHO, fuente=mapa['fuente'] or 'Nunito',
+                          nombre=m.titulo or MP.NOMBRES_TIPO.get(mapa['tipo'], 'Mapa'))
+    ideas = MP.proposiciones(mapa)
+    if ideas:
+        slide.notes_slide.notes_text_frame.text = 'Proposiciones del mapa:\n' + '\n'.join(f'• {x}' for x in ideas[:200])
+    salida = io.BytesIO()
+    ppt.save(salida)
+    r = HttpResponse(salida.getvalue(), content_type='application/vnd.openxmlformats-officedocument.presentationml.presentation')
+    r['Content-Disposition'] = f'attachment; filename="{slugify(m.titulo)[:60] or "mapa"}.pptx"'
+    return r
 
 
 @require_POST

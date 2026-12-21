@@ -1,0 +1,1350 @@
+[
+ {
+  "clave": "fil-rf-01",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "La filosofía en la media y sus referentes",
+  "contexto": "",
+  "enunciado": "¿En qué nivel establece la Ley 115 de 1994 la filosofía como área obligatoria y fundamental?",
+  "opciones": [
+   "En toda la básica secundaria, desde 6.°.",
+   "En ninguno: es una asignatura optativa que cada colegio decide si ofrece.",
+   "Solo en la educación superior.",
+   "En la educación media académica."
+  ],
+  "correcta": 3,
+  "explicacion": "El artículo 31 de la Ley 115 dice que en la media académica son obligatorias las mismas áreas de la básica en un nivel más avanzado, «además de las ciencias económicas, políticas y la filosofía».\n\nFuente: Ley 115 de 1994, art. 31",
+  "dificultad": 2,
+  "por_que": [
+   "El artículo 23 (áreas de la básica) no nombra la filosofía.",
+   "Es obligatoria y fundamental en la media académica.",
+   "La Ley 115 regula la educación formal hasta la media; la filosofía aparece allí.",
+   "El artículo 31 la incluye entre las áreas de la media académica."
+  ],
+  "pistas": [
+   "Busque el artículo que trata las áreas de los grados 10.° y 11.°."
+  ]
+ },
+ {
+  "clave": "fil-rf-02",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "La filosofía en la media y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Cuál es el referente oficial del MEN para orientar la enseñanza de la filosofía?",
+  "opciones": [
+   "Los Derechos Básicos de Aprendizaje (DBA) de Filosofía.",
+   "Las Orientaciones Pedagógicas para la Filosofía en la Educación Media (Documento N.° 14, 2010).",
+   "Un programa único de contenidos por grado expedido por decreto.",
+   "Los Estándares Básicos de Competencias en Filosofía (2006)."
+  ],
+  "correcta": 1,
+  "explicacion": "Para filosofía no hay Estándares ni DBA. El MEN publicó en 2010 el Documento N.° 14, con las competencias del área, las preguntas centrales de la tradición y una propuesta curricular y didáctica.\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010)",
+  "dificultad": 2,
+  "por_que": [
+   "No hay DBA de filosofía.",
+   "Es el documento del MEN para el área en la media.",
+   "No existe un programa único: cada institución construye su plan de estudios con autonomía.",
+   "Los Estándares de 2006 no incluyen filosofía."
+  ],
+  "pistas": [
+   "El documento es de 2010 y tiene número dentro de una serie."
+  ]
+ },
+ {
+  "clave": "fil-rf-03",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "La filosofía en la media y sus referentes",
+  "contexto": "El coordinador propone que la clase de filosofía de 10.° recorra la historia de la filosofía en orden cronológico, con biografías y fechas para memorizar.",
+  "enunciado": "¿Qué le sugeriría con base en el Documento 14?",
+  "opciones": [
+   "Organizar la clase a partir de preguntas y problemas, privilegiando el ejercicio de filosofar sobre la erudición.",
+   "Reemplazar la filosofía por lectura crítica, porque ya no es un área.",
+   "Usar solo manuales de resumen para avanzar más rápido.",
+   "Mantener el plan: la erudición es el fin principal del área."
+  ],
+  "correcta": 0,
+  "explicacion": "En el capítulo de las preguntas centrales «se ha querido privilegiar el ejercicio mismo del filosofar sobre la erudición filosófica» (pág. 40). Los autores entran como interlocutores para pensar problemas.\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 40",
+  "dificultad": 3,
+  "por_que": [
+   "Es la opción del documento: el filosofar antes que la erudición.",
+   "La filosofía sigue siendo área obligatoria de la media (Ley 115, art. 31).",
+   "Resumir más rápido sigue siendo transmitir contenidos sin problema que los haga necesarios.",
+   "El documento advierte contra la exposición erudita de la galería de filósofos."
+  ],
+  "pistas": [
+   "Piense en «aprender a filosofar»."
+  ]
+ },
+ {
+  "clave": "fil-rf-04",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "La filosofía en la media y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Cuáles son los núcleos de problemas que organiza el Documento 14 a partir de las preguntas centrales de la tradición filosófica?",
+  "opciones": [
+   "La filosofía antigua, la medieval y la moderna.",
+   "La ética, la religión y la urbanidad.",
+   "La lógica, la metafísica y la teología.",
+   "El conocimiento, la estética y la moral (que incluye la organización política y los derechos humanos)."
+  ],
+  "correcta": 3,
+  "explicacion": "El capítulo 2 del Documento 14 organiza las preguntas en tres núcleos: el conocimiento, la estética y la moral. Dentro de la moral se tratan la organización política, la dignidad y los derechos humanos.\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), cap. 2",
+  "dificultad": 3,
+  "por_que": [
+   "Es una división por épocas, que el documento no usa para organizar el currículo.",
+   "La religión y la urbanidad no son núcleos de la propuesta.",
+   "Son ramas clásicas, pero no los núcleos del documento.",
+   "Son los tres apartados del capítulo 2."
+  ],
+  "pistas": [
+   "Uno de los núcleos trata sobre el arte."
+  ]
+ },
+ {
+  "clave": "fil-rf-05",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "La filosofía en la media y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Qué objetivo específico de la media académica (Ley 115, art. 30) se relaciona más directamente con la clase de filosofía?",
+  "opciones": [
+   "El desarrollo de la motricidad fina y gruesa.",
+   "El aprendizaje inicial de la lectura y la escritura.",
+   "La capacidad reflexiva y crítica sobre los múltiples aspectos de la realidad y la comprensión de los valores éticos, morales, religiosos y de convivencia en sociedad.",
+   "La preparación para el desempeño laboral en un sector de la producción."
+  ],
+  "correcta": 2,
+  "explicacion": "El literal g del artículo 30 de la Ley 115 propone «La capacidad reflexiva y crítica sobre los múltiples aspectos de la realidad» y la comprensión de los valores. Es el centro del trabajo filosófico.\n\nFuente: Ley 115 de 1994, art. 30, literal g",
+  "dificultad": 3,
+  "por_que": [
+   "Es un propósito propio del preescolar.",
+   "Es un propósito de la básica primaria.",
+   "Es el literal g del artículo 30.",
+   "Eso corresponde a la media técnica, no a los objetivos de la media académica."
+  ],
+  "pistas": [
+   "Busque el objetivo que habla de reflexión y de valores."
+  ]
+ },
+ {
+  "clave": "fil-rf-06",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "La filosofía en la media y sus referentes",
+  "contexto": "Un estudiante de 11.° se frustra: «En filosofía nunca llegamos a una respuesta definitiva. ¿Para qué discutir?».",
+  "enunciado": "¿Qué respuesta del docente es más coherente con el Documento 14?",
+  "opciones": [
+   "Que en filosofía las preguntas son más esenciales que las respuestas y que cada respuesta abre nuevas preguntas; lo valioso es la calidad de las razones con que se responde.",
+   "Que entonces cualquier opinión vale lo mismo y no hace falta argumentar.",
+   "Que le dará la respuesta correcta de cada tema para que la memorice.",
+   "Que es mejor evitar las preguntas abiertas y trabajar solo con definiciones."
+  ],
+  "correcta": 0,
+  "explicacion": "El documento cita a Jaspers: en filosofía las preguntas «son más esenciales que sus respuestas, y toda respuesta se convierte en una nueva pregunta» (pág. 41). Eso no significa que todo valga igual: la competencia crítica exige las mejores razones.\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 41",
+  "dificultad": 4,
+  "por_que": [
+   "Retoma la idea de Jaspers que cita el documento.",
+   "Es relativismo: el documento pide pasar de la opinión a las mejores razones.",
+   "Convertir la filosofía en respuestas para memorizar contradice el aprender a filosofar.",
+   "Sin preguntas abiertas no hay ejercicio filosófico."
+  ],
+  "pistas": [
+   "Una opción cae en el relativismo: descártela.",
+   "Piense en el valor de las preguntas."
+  ]
+ },
+ {
+  "clave": "fil-cf-01",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Competencias filosóficas: crítica, dialógica y creativa",
+  "contexto": "",
+  "enunciado": "¿Cuáles son las competencias propias de la filosofía según el Documento 14?",
+  "opciones": [
+   "Lógica, ética y estética.",
+   "Interpretativa, argumentativa y propositiva.",
+   "Memorística, analítica y sintética.",
+   "Crítica, dialógica y creativa."
+  ],
+  "correcta": 3,
+  "explicacion": "El Documento 14 propone desarrollar la competencia crítica, la dialógica y la creativa, y aclara: «Estas competencias son interdependientes» (pág. 32).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 32",
+  "dificultad": 2,
+  "por_que": [
+   "Son ramas o núcleos de la filosofía, no competencias.",
+   "Esas fueron competencias generales de evaluación, no las propias del área en el documento.",
+   "La memoria no es una competencia filosófica del documento.",
+   "Son las tres competencias del capítulo 1."
+  ],
+  "pistas": [
+   "Una tiene que ver con el diálogo."
+  ]
+ },
+ {
+  "clave": "fil-cf-02",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Competencias filosóficas: crítica, dialógica y creativa",
+  "contexto": "En clase, una estudiante cuestiona la frase «siempre se ha hecho así» y pide razones antes de aceptar una costumbre del colegio.",
+  "enunciado": "¿Qué competencia está ejerciendo sobre todo?",
+  "opciones": [
+   "Ninguna: es una falta de respeto a la tradición.",
+   "La competencia creativa.",
+   "La competencia dialógica.",
+   "La competencia crítica."
+  ],
+  "correcta": 3,
+  "explicacion": "La competencia crítica «fomenta la necesidad de pensar por cuenta propia, de no dar por aceptado un conocimiento basado en la autoridad o en la tradición» (pág. 37).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 37",
+  "dificultad": 3,
+  "por_que": [
+   "Pedir razones con respeto es lo que el área busca formar.",
+   "No está inventando una alternativa: está examinando razones.",
+   "Podría dialogar después, pero lo central aquí es examinar la justificación.",
+   "No dar por aceptado algo por tradición o autoridad es el núcleo de la competencia crítica."
+  ],
+  "pistas": [
+   "Fíjese en que pide razones antes de aceptar."
+  ]
+ },
+ {
+  "clave": "fil-cf-03",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Competencias filosóficas: crítica, dialógica y creativa",
+  "contexto": "En un seminario, el docente deja de ser quien transmite el saber: los estudiantes interpretan juntos un texto, reconocen lo que cada uno sabe y corrigen sus razones mutuamente.",
+  "enunciado": "¿Qué competencia se desarrolla de manera principal?",
+  "opciones": [
+   "La competencia memorística.",
+   "La competencia creativa, porque se escribe un poema.",
+   "La competencia dialógica.",
+   "La competencia crítica, porque solo se critica al autor."
+  ],
+  "correcta": 2,
+  "explicacion": "La competencia dialógica permite superar «la relación pedagógica tradicional establecida entre un sujeto activo que transfiere el conocimiento y un sujeto pasivo que lo recibe» (pág. 33).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 33",
+  "dificultad": 3,
+  "por_que": [
+   "No existe esa competencia en el documento.",
+   "La situación no describe una creación artística.",
+   "Construir conocimiento con el otro e interpretar juntos es lo propio de la dialógica.",
+   "Hay crítica, pero el rasgo central es la construcción conjunta en el diálogo."
+  ],
+  "pistas": [
+   "La clave está en el cambio de roles entre docente y estudiantes."
+  ]
+ },
+ {
+  "clave": "fil-cf-04",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Competencias filosóficas: crítica, dialógica y creativa",
+  "contexto": "Después de estudiar el problema del conocimiento, un grupo propone un experimento mental propio y diseña una historieta para mostrar otra forma de entender la relación entre la mente y el mundo.",
+  "enunciado": "¿Qué competencia se evidencia con más claridad?",
+  "opciones": [
+   "La competencia dialógica.",
+   "La competencia comunicativa en lengua extranjera.",
+   "La competencia creativa.",
+   "La competencia crítica."
+  ],
+  "correcta": 2,
+  "explicacion": "La educación filosófica «estimula en el estudiante la creación de formas alternativas de experimentar el mundo, de representarlo y de actuar en él» (pág. 34).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 34",
+  "dificultad": 3,
+  "por_que": [
+   "Puede haber diálogo en el grupo, pero lo que se destaca es la creación de algo nuevo.",
+   "La situación no menciona otra lengua.",
+   "Crear formas alternativas de representar el mundo es lo propio de la competencia creativa.",
+   "No se describe el examen de razones ajenas, sino una propuesta nueva."
+  ],
+  "pistas": [
+   "Fíjese en que el grupo inventa algo propio."
+  ]
+ },
+ {
+  "clave": "fil-cf-05",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Competencias filosóficas: crítica, dialógica y creativa",
+  "contexto": "Un docente planea trabajar solo la competencia crítica en el primer periodo, solo la dialógica en el segundo y solo la creativa en el tercero, para evaluarlas por separado.",
+  "enunciado": "¿Qué le sugeriría con base en el Documento 14?",
+  "opciones": [
+   "Trabajar solo la crítica, que es la única competencia propiamente filosófica.",
+   "Mantener el plan: separarlas facilita la evaluación y es lo que pide el documento.",
+   "Integrarlas en cada unidad, porque las tres competencias son interdependientes.",
+   "Dejar la creativa para educación artística."
+  ],
+  "correcta": 2,
+  "explicacion": "El documento dice: «Estas competencias son interdependientes» (pág. 32). Un debate bien diseñado, por ejemplo, pide examinar razones, dialogar y proponer alternativas a la vez.\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 32",
+  "dificultad": 4,
+  "por_que": [
+   "Las tres son competencias filosóficas.",
+   "El documento no pide separarlas por periodos.",
+   "El documento las presenta como interdependientes: se desarrollan juntas.",
+   "La creatividad también es filosófica: formular problemas y soluciones nuevas."
+  ],
+  "pistas": [
+   "Busque la opción que no las separa."
+  ]
+ },
+ {
+  "clave": "fil-cf-06",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Competencias filosóficas: crítica, dialógica y creativa",
+  "contexto": "",
+  "enunciado": "Para fortalecer las competencias comunicativas desde la clase de filosofía, ¿qué actividad tiene mayor respaldo en el Documento 14?",
+  "opciones": [
+   "Pedir textos escritos en los que el estudiante argumente su posición sobre un problema filosófico.",
+   "Copiar en el cuaderno el dictado del docente.",
+   "Memorizar citas célebres para recitarlas.",
+   "Responder solo cuestionarios de selección múltiple."
+  ],
+  "correcta": 0,
+  "explicacion": "Para el documento, el ejercicio filosófico de mayor profundidad para el desarrollo de las competencias básicas «es la escritura» (pág. 36).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 36",
+  "dificultad": 3,
+  "por_que": [
+   "El documento señala la escritura como el ejercicio de mayor profundidad.",
+   "Copiar no desarrolla la producción propia.",
+   "Recitar no es producir ni argumentar.",
+   "Puede servir, pero no reemplaza la escritura argumentada."
+  ],
+  "pistas": [
+   "Piense en producción propia, no en reproducción."
+  ]
+ },
+ {
+  "clave": "fil-lo-01",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Lógica, argumentación y falacias",
+  "contexto": "Un estudiante escribe: «Como el agua del colegio llega de un tanque sin tapa, y los tanques sin tapa se contaminan con facilidad, el agua del colegio puede estar contaminada».",
+  "enunciado": "¿Cuál es la conclusión del argumento?",
+  "opciones": [
+   "El agua del colegio llega de un tanque sin tapa.",
+   "El colegio debe comprar un tanque nuevo.",
+   "Los tanques sin tapa se contaminan con facilidad.",
+   "El agua del colegio puede estar contaminada."
+  ],
+  "correcta": 3,
+  "explicacion": "Las premisas son las razones (aquí introducidas por «como» y «y»); la conclusión es lo que se quiere sostener con ellas. Identificar esta estructura es el primer paso para evaluar un argumento.\n\nFuente: Elaboración propia; competencia crítica en el Documento 14, pág. 33",
+  "dificultad": 2,
+  "por_que": [
+   "Es una premisa: la introduce «como».",
+   "El argumento no dice eso; sería otra conclusión posible.",
+   "Es la otra premisa.",
+   "Es lo que se pretende probar a partir de las otras dos afirmaciones."
+  ],
+  "pistas": [
+   "La conclusión es lo que se quiere probar.",
+   "Las premisas suelen ir después de «como» o «porque»."
+  ]
+ },
+ {
+  "clave": "fil-lo-02",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Lógica, argumentación y falacias",
+  "contexto": "",
+  "enunciado": "«Todos los planetas tienen luz propia. Marte es un planeta. Luego, Marte tiene luz propia.» ¿Qué se puede afirmar de este argumento?",
+  "opciones": [
+   "Es inválido, porque su conclusión es falsa.",
+   "Es una falacia ad hominem.",
+   "Es sólido, porque su forma es correcta.",
+   "Es válido, pero no es sólido, porque una de sus premisas es falsa."
+  ],
+  "correcta": 3,
+  "explicacion": "La validez es una propiedad de la forma: si las premisas fueran verdaderas, la conclusión también lo sería. La solidez exige además premisas verdaderas. Distinguir forma y contenido es parte de las reglas lógicas que abarca la competencia crítica.\n\nFuente: Elaboración propia; Documento 14, pág. 33",
+  "dificultad": 3,
+  "por_que": [
+   "La validez depende de la forma, no de la verdad de la conclusión.",
+   "No ataca a ninguna persona.",
+   "Para ser sólido debe ser válido y tener premisas verdaderas.",
+   "La forma es correcta, pero «todos los planetas tienen luz propia» es falsa."
+  ],
+  "pistas": [
+   "Separe la forma del argumento de la verdad de lo que dice."
+  ]
+ },
+ {
+  "clave": "fil-lo-03",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Lógica, argumentación y falacias",
+  "contexto": "",
+  "enunciado": "«Si un estudiante estudia, aprueba el examen. Laura aprobó el examen. Luego, Laura estudió.» ¿Qué error lógico contiene?",
+  "opciones": [
+   "Ninguno: es un modus tollens válido.",
+   "La afirmación del consecuente: Laura pudo aprobar por otra razón.",
+   "Una generalización apresurada.",
+   "Ninguno: es un modus ponens válido."
+  ],
+  "correcta": 1,
+  "explicacion": "En un condicional «si P, entonces Q», afirmar Q no permite concluir P. Las formas válidas son el modus ponens (P, luego Q) y el modus tollens (no Q, luego no P).\n\nFuente: Elaboración propia (lógica proposicional)",
+  "dificultad": 3,
+  "por_que": [
+   "El modus tollens niega el consecuente; aquí se afirma.",
+   "De «si P, entonces Q» y «Q» no se sigue «P».",
+   "No hay generalización a partir de pocos casos.",
+   "El modus ponens afirma el antecedente (estudió), no el consecuente."
+  ],
+  "pistas": [
+   "Revise si se afirma la primera o la segunda parte del condicional."
+  ]
+ },
+ {
+  "clave": "fil-lo-04",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Lógica, argumentación y falacias",
+  "contexto": "El reglamento dice: «Si hay quórum, la asamblea de estudiantes puede votar». El acta registra que la asamblea no pudo votar.",
+  "enunciado": "¿Qué conclusión se sigue válidamente?",
+  "opciones": [
+   "Que la asamblea votará en la próxima sesión.",
+   "Que no hubo quórum.",
+   "Que no se puede concluir nada.",
+   "Que sí hubo quórum."
+  ],
+  "correcta": 1,
+  "explicacion": "Forma: si P, entonces Q; no Q; luego, no P (modus tollens). Es una de las formas válidas que conviene enseñar con ejemplos de la vida escolar.\n\nFuente: Elaboración propia (lógica proposicional)",
+  "dificultad": 3,
+  "por_que": [
+   "Nada en las premisas habla de la próxima sesión.",
+   "Es un modus tollens: si negamos el consecuente, negamos el antecedente.",
+   "Sí se puede: el modus tollens es una forma válida.",
+   "Eso contradice el condicional y el dato."
+  ],
+  "pistas": [
+   "Se niega la segunda parte del condicional."
+  ]
+ },
+ {
+  "clave": "fil-lo-05",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Lógica, argumentación y falacias",
+  "contexto": "En el consejo estudiantil alguien dice: «No tomen en serio la propuesta de reciclaje del personero: él ni siquiera es buen estudiante».",
+  "enunciado": "¿Qué falacia se comete?",
+  "opciones": [
+   "Ad hominem.",
+   "Hombre de paja.",
+   "Ad populum.",
+   "Falso dilema."
+  ],
+  "correcta": 0,
+  "explicacion": "La falacia ad hominem desacredita un argumento atacando a quien lo presenta. Las notas del personero no dicen nada sobre si la propuesta de reciclaje es buena.\n\nFuente: Elaboración propia",
+  "dificultad": 3,
+  "por_que": [
+   "Ataca a la persona y no evalúa la propuesta.",
+   "No deforma la propuesta; la ignora y ataca a quien la hace.",
+   "No apela a lo que piensa la mayoría.",
+   "No reduce las opciones a dos."
+  ],
+  "pistas": [
+   "¿Se discute la propuesta o a la persona?"
+  ]
+ },
+ {
+  "clave": "fil-lo-06",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Lógica, argumentación y falacias",
+  "contexto": "La representante propone revisar el manual de convivencia para permitir la cachucha en el descanso. Otro estudiante responde: «O sea que usted quiere que el colegio no tenga ninguna norma y cada uno haga lo que quiera».",
+  "enunciado": "¿Qué falacia comete quien responde?",
+  "opciones": [
+   "Pendiente resbaladiza: encadena consecuencias cada vez más graves.",
+   "Falso dilema: presenta solo dos opciones posibles.",
+   "Hombre de paja: deforma la propuesta para atacar una versión extrema que ella no defendió.",
+   "Apelación a la autoridad: cita a un experto fuera de su campo."
+  ],
+  "correcta": 2,
+  "explicacion": "El hombre de paja reemplaza el argumento real por una caricatura fácil de refutar. Se diferencia de la pendiente resbaladiza, que anuncia una cadena de consecuencias («si permitimos esto, luego pasará aquello…»).\n\nFuente: Elaboración propia",
+  "dificultad": 4,
+  "por_que": [
+   "No construye una cadena de consecuencias; atribuye directamente otra tesis.",
+   "No plantea «o esto o aquello» como únicas salidas.",
+   "Atribuye a la representante una posición que no sostuvo («ninguna norma»).",
+   "No menciona a ningún experto."
+  ],
+  "pistas": [
+   "Compare lo que la representante propuso con lo que le atribuyen.",
+   "No hay cadena de pasos."
+  ]
+ },
+ {
+  "clave": "fil-co-01",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Teoría del conocimiento y filosofía de la ciencia",
+  "contexto": "",
+  "enunciado": "Para los filósofos griegos, ¿qué diferencia hay entre la doxa y la episteme?",
+  "opciones": [
+   "Son sinónimos: ambas significan conocimiento verdadero.",
+   "La doxa es el conocimiento matemático y la episteme el religioso.",
+   "La doxa es opinión o creencia y puede ser fuente de error; la episteme es un saber fundado que busca la verdad.",
+   "La doxa es el saber científico y la episteme es la opinión popular."
+  ],
+  "correcta": 2,
+  "explicacion": "El documento explica que se distinguió entre «la doxa (opinión o creencia) que es fuente de error y la epistéme (ciencia, saber) que entraña la verdad» (pág. 42).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 42",
+  "dificultad": 2,
+  "por_que": [
+   "Los griegos las distinguieron precisamente para separar opinión y saber.",
+   "No corresponde a la distinción griega.",
+   "Es la distinción que recoge el documento.",
+   "Invierte los términos."
+  ],
+  "pistas": [
+   "Una de las dos palabras está en «ortodoxo»; la otra en «epistemología»."
+  ]
+ },
+ {
+  "clave": "fil-co-02",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Teoría del conocimiento y filosofía de la ciencia",
+  "contexto": "",
+  "enunciado": "¿Qué tesis se asocia con René Descartes?",
+  "opciones": [
+   "Una teoría es científica si puede ser refutada por la experiencia.",
+   "Todo conocimiento procede de la experiencia sensible.",
+   "Al dudar de todo, lo único de lo que no cabe dudar es que, para pensar, es necesario existir.",
+   "Las ciencias cambian por revoluciones en las que un paradigma reemplaza a otro."
+  ],
+  "correcta": 2,
+  "explicacion": "El documento resume a Descartes así: «la única cosa de la que no cabe dudar es que para pensar es necesario existir» (pág. 44).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 44",
+  "dificultad": 3,
+  "por_que": [
+   "Es la falsación de Popper.",
+   "Es la tesis del empirismo (Locke, Hume).",
+   "Es el resultado de la duda metódica.",
+   "Es la tesis de Kuhn."
+  ],
+  "pistas": [
+   "Piense en la duda metódica."
+  ]
+ },
+ {
+  "clave": "fil-co-03",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Teoría del conocimiento y filosofía de la ciencia",
+  "contexto": "",
+  "enunciado": "¿En qué consiste la «revolución copernicana» de Kant en la teoría del conocimiento?",
+  "opciones": [
+   "En que el sujeto que conoce tiene un papel activo y no es un mero receptor.",
+   "En que el conocimiento solo es posible por la fe.",
+   "En que la mente es una tabla rasa en la que los objetos se imprimen.",
+   "En que Kant demostró que la Tierra gira alrededor del Sol."
+  ],
+  "correcta": 0,
+  "explicacion": "Con Kant, «ahora el sujeto que conoce tiene un papel activo y no es mero receptor» (pág. 48). A esto el documento lo llama la «revolución copernicana» en la teoría del conocimiento.\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 48",
+  "dificultad": 3,
+  "por_que": [
+   "El sujeto aporta formas y categorías con las que organiza la experiencia.",
+   "Kant no funda el conocimiento en la fe.",
+   "Esa es una imagen empirista, justamente la que Kant transforma.",
+   "La expresión es una analogía con Copérnico, no un descubrimiento astronómico de Kant."
+  ],
+  "pistas": [
+   "Es una analogía: se cambia el centro del conocimiento."
+  ]
+ },
+ {
+  "clave": "fil-co-04",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Teoría del conocimiento y filosofía de la ciencia",
+  "contexto": "Un estudiante defiende su teoría: «Explica todo: si pasa A, la confirma; y si pasa lo contrario de A, también la confirma».",
+  "enunciado": "¿Qué le diría desde la propuesta de Karl Popper?",
+  "opciones": [
+   "Que basta con acumular más casos favorables para probarla.",
+   "Que no es una teoría científica, porque ninguna observación posible podría refutarla.",
+   "Que es científica si la cree la mayoría.",
+   "Que es muy científica, porque siempre se confirma."
+  ],
+  "correcta": 1,
+  "explicacion": "Popper «propuso su concepción alternativa de la falsación como modelo de crítica deductiva de las teorías científicas» (pág. 51). Una teoría que nada puede refutar no es científica.\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 51",
+  "dificultad": 3,
+  "por_que": [
+   "Popper critica la idea de probar teorías acumulando confirmaciones.",
+   "Para Popper, una teoría científica debe ser falsable.",
+   "El acuerdo de la mayoría no es criterio de cientificidad.",
+   "Confirmarse con cualquier resultado es señal de que no dice nada contrastable."
+  ],
+  "pistas": [
+   "Pregúntese qué observación demostraría que la teoría es falsa."
+  ]
+ },
+ {
+  "clave": "fil-co-05",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Teoría del conocimiento y filosofía de la ciencia",
+  "contexto": "",
+  "enunciado": "¿Qué es una revolución científica según Thomas Kuhn?",
+  "opciones": [
+   "El momento en que un solo experimento refuta definitivamente una teoría.",
+   "Un episodio no acumulativo en el que un paradigma es reemplazado, en parte o del todo, por otro nuevo.",
+   "Un cambio de gobierno que modifica la financiación de la ciencia.",
+   "La suma gradual de datos que confirman la misma teoría."
+  ],
+  "correcta": 1,
+  "explicacion": "Para Kuhn, una revolución científica es «un episodio de desarrollo no acumulativo en el cual un antiguo paradigma es reemplazado en parte o totalmente por uno nuevo» (pág. 53).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 53",
+  "dificultad": 4,
+  "por_que": [
+   "Esa imagen se acerca más a una lectura simplificada de Popper.",
+   "Es la definición que retoma el documento.",
+   "Kuhn habla de paradigmas científicos, no de cambios políticos.",
+   "Kuhn critica justamente la imagen acumulativa de la ciencia."
+  ],
+  "pistas": [
+   "La palabra clave es «paradigma»."
+  ]
+ },
+ {
+  "clave": "fil-co-06",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Teoría del conocimiento y filosofía de la ciencia",
+  "contexto": "",
+  "enunciado": "Según la teoría crítica de Habermas, ¿qué interés comparten las ciencias sociales de inspiración crítica y la filosofía?",
+  "opciones": [
+   "El interés económico de aumentar la producción.",
+   "El interés técnico de controlar los procesos naturales.",
+   "El interés emancipatorio.",
+   "El interés de conservar y ampliar la comprensión mutua, propio de las ciencias hermenéuticas."
+  ],
+  "correcta": 2,
+  "explicacion": "El documento retoma Conocimiento e interés (1968): «Este interés emancipatorio es compartido por las ciencias sociales de inspiración crítica y por la Filosofía» (pág. 55).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), págs. 54 y 55",
+  "dificultad": 4,
+  "por_que": [
+   "No es uno de los intereses del conocimiento en Habermas.",
+   "Es el interés de las ciencias empírico-analíticas.",
+   "La autorreflexión libera al sujeto de dependencias de dominio.",
+   "Es el interés que orienta a las ciencias histórico-hermenéuticas."
+  ],
+  "pistas": [
+   "Piense en liberarse de formas de dominio."
+  ]
+ },
+ {
+  "clave": "fil-es-01",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Estética y filosofía del arte",
+  "contexto": "",
+  "enunciado": "¿Qué posición tuvo Platón frente al arte imitativo?",
+  "opciones": [
+   "Lo consideró la forma más alta de conocimiento.",
+   "Dijo que la tragedia purifica las emociones mediante la catarsis.",
+   "Lo criticó, porque imita la apariencia sensible y se aleja de la verdad de las ideas.",
+   "Definió lo bello como lo que agrada sin concepto."
+  ],
+  "correcta": 2,
+  "explicacion": "El documento afirma: «En Platón tenemos al primer crítico del arte naturalista e imitativo.» (pág. 63).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 63",
+  "dificultad": 2,
+  "por_que": [
+   "Para Platón, el arte imitativo está lejos del verdadero saber.",
+   "La catarsis es de Aristóteles.",
+   "El documento lo presenta como el primer crítico del arte imitativo.",
+   "Es la definición de Kant."
+  ],
+  "pistas": [
+   "Piense en la imitación de lo que ya es una copia."
+  ]
+ },
+ {
+  "clave": "fil-es-02",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Estética y filosofía del arte",
+  "contexto": "Después de ver una obra de teatro trágica en la semana cultural, varios estudiantes dicen que salieron conmovidos, pero también «aliviados», como si la obra los hubiera liberado de emociones fuertes.",
+  "enunciado": "¿Qué concepto de la estética describe mejor esta experiencia?",
+  "opciones": [
+   "La revolución copernicana, según Kant.",
+   "La mimesis como engaño, según Platón.",
+   "El juicio de gusto sin concepto, según Kant.",
+   "La catarsis, según Aristóteles."
+  ],
+  "correcta": 3,
+  "explicacion": "Para Aristóteles, la tragedia produce catarsis: una purificación de las emociones a través de la compasión y el temor. El documento recoge además su idea de que «Las más grandes obras de la belleza son el orden, la simetría y lo delimitado» (pág. 63).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 63",
+  "dificultad": 3,
+  "por_que": [
+   "Ese concepto pertenece a la teoría del conocimiento.",
+   "Platón critica la imitación, no describe una purificación.",
+   "Kant analiza el juicio sobre lo bello, no la purificación emocional.",
+   "Aristóteles atribuye a la tragedia la purificación de las emociones."
+  ],
+  "pistas": [
+   "Piense en la tragedia griega."
+  ]
+ },
+ {
+  "clave": "fil-es-03",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Estética y filosofía del arte",
+  "contexto": "",
+  "enunciado": "«Bello es lo que, sin concepto, es conocido como objeto de una necesaria satisfacción.» ¿Qué rasgo del juicio estético destaca esta definición de Kant?",
+  "opciones": [
+   "Es una demostración lógica, como un silogismo.",
+   "Es subjetivo, pero pretende valer para todos sin depender de un concepto.",
+   "Depende solo del agrado personal y no se puede comunicar.",
+   "Identifica lo bello con lo útil."
+  ],
+  "correcta": 1,
+  "explicacion": "La definición de Kant está en la pág. 66 del documento: «Bello es lo que, sin concepto, es conocido como objeto de una necesaria satisfacción». Lo bello no se demuestra, pero se comunica y se discute.\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 66",
+  "dificultad": 3,
+  "por_que": [
+   "El juicio de gusto no se apoya en conceptos ni en demostraciones.",
+   "Por eso se puede discutir con otros sobre lo bello.",
+   "Kant distingue lo bello de lo meramente agradable.",
+   "Para Kant, lo bello no depende de la utilidad."
+  ],
+  "pistas": [
+   "Fíjese en «sin concepto» y en «necesaria»."
+  ]
+ },
+ {
+  "clave": "fil-es-04",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Estética y filosofía del arte",
+  "contexto": "",
+  "enunciado": "¿Qué lugar ocupa el arte en la filosofía de Hegel, según el Documento 14?",
+  "opciones": [
+   "Es una exigencia y una necesidad del espíritu para reconocerse y desplegarse.",
+   "Es una copia engañosa de la apariencia sensible.",
+   "Es un entretenimiento sin relación con la verdad.",
+   "Es un juicio de gusto puramente individual."
+  ],
+  "correcta": 0,
+  "explicacion": "«En Hegel encontramos el arte como una exigencia y una necesidad del espíritu para reconocerse y desplegarse.» (pág. 68).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 68",
+  "dificultad": 3,
+  "por_que": [
+   "Es la formulación que retoma el documento.",
+   "Es la crítica de Platón.",
+   "Para Hegel el arte es una manifestación del espíritu, no un mero entretenimiento.",
+   "Se acerca a los sofistas, no a Hegel."
+  ],
+  "pistas": [
+   "Piense en la palabra «espíritu»."
+  ]
+ },
+ {
+  "clave": "fil-es-05",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Estética y filosofía del arte",
+  "contexto": "En clase, un estudiante dice que una canción es mala «porque no me gusta» y da por cerrada la discusión.",
+  "enunciado": "¿Qué intervención del docente es más coherente con el núcleo de estética?",
+  "opciones": [
+   "Imponer el criterio estético del docente como el correcto.",
+   "Prohibir hablar de música popular en la clase de filosofía.",
+   "Aceptar que sobre gustos no hay nada que discutir y cambiar de tema.",
+   "Pedirle que explique con qué criterios la valora y que escuche los criterios de otros, para pasar del gusto a razones."
+  ],
+  "correcta": 3,
+  "explicacion": "El documento dice que los filósofos han considerado «la necesidad de ir más allá de afirmaciones como “me gusta” o “no me gusta”» (pág. 62).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 62",
+  "dificultad": 3,
+  "por_que": [
+   "Imponer un criterio cierra el diálogo.",
+   "El documento propone investigar también las expresiones musicales populares y juveniles.",
+   "El documento invita justamente a ir más allá de esa afirmación.",
+   "La estética busca ir más allá del «me gusta» y dar razones comunicables."
+  ],
+  "pistas": [
+   "Busque la opción que abre el diálogo con razones."
+  ]
+ },
+ {
+  "clave": "fil-es-06",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Estética y filosofía del arte",
+  "contexto": "Una docente quiere trabajar la estética a partir del arte de América Latina.",
+  "enunciado": "¿Qué pregunta es coherente con lo que propone el Documento 14?",
+  "opciones": [
+   "¿En qué fecha nació cada pintor del muralismo mexicano?",
+   "¿Cómo analizar creaciones populares que no tienen un autor específico, como la danza?",
+   "¿Por qué el arte latinoamericano es inferior al europeo?",
+   "¿Qué obras europeas deben copiar los estudiantes para aprender?"
+  ],
+  "correcta": 1,
+  "explicacion": "El documento pregunta, entre otras cosas, si debemos construir conceptos nuevos para analizar el arte creado en América Latina, cómo analizar las creaciones populares sin autor específico y qué investigación estética se puede hacer sobre el cine, el teatro o la música popular y juvenil (pág. 74).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 74",
+  "dificultad": 3,
+  "por_que": [
+   "Es un dato, no una pregunta filosófica.",
+   "Es una de las preguntas que el documento plantea para el arte latinoamericano.",
+   "Parte de un prejuicio que el documento cuestiona.",
+   "Copiar no es investigación estética."
+  ],
+  "pistas": [
+   "Descarte las opciones que son datos o prejuicios."
+  ]
+ },
+ {
+  "clave": "fil-et-01",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Ética: virtudes, deber y consecuencias",
+  "contexto": "",
+  "enunciado": "¿Qué criterio usa el utilitarismo para decidir cómo actuar?",
+  "opciones": [
+   "La intención con que se actúa, sin importar el resultado.",
+   "Las costumbres de la comunidad, sin examinarlas.",
+   "La voluntad del gobernante.",
+   "Las consecuencias de las acciones, buscando el mayor bienestar."
+  ],
+  "correcta": 3,
+  "explicacion": "Para el utilitarismo, «las consecuencias de las acciones son el principal elemento para establecer cuál es la manera preferible de actuar» (pág. 83).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 83",
+  "dificultad": 2,
+  "por_que": [
+   "Ese es el criterio de la ética kantiana.",
+   "El utilitarismo evalúa resultados, no la costumbre.",
+   "Eso se acerca al autoritarismo, no al utilitarismo.",
+   "Es el criterio que destaca el documento para Bentham y Mill."
+  ],
+  "pistas": [
+   "Piense en los resultados de las acciones."
+  ]
+ },
+ {
+  "clave": "fil-et-02",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Ética: virtudes, deber y consecuencias",
+  "contexto": "Un estudiante devuelve una billetera perdida solo porque se dio cuenta de que una cámara lo había grabado.",
+  "enunciado": "Desde la ética de Kant, ¿cómo se valora su acción?",
+  "opciones": [
+   "Es moral porque la comunidad la aprobaría.",
+   "Es moral porque aumentó el bienestar general.",
+   "Tiene pleno valor moral, porque el resultado fue bueno.",
+   "No tiene pleno valor moral, porque la moralidad depende de la intención que orienta la acción y no de su resultado."
+  ],
+  "correcta": 3,
+  "explicacion": "«Para la moral kantiana la moralidad de una acción no está dada por el propósito que se quiera alcanzar a través de ella sino por la intención que orienta la acción.» (pág. 85).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 85",
+  "dificultad": 3,
+  "por_que": [
+   "Es un criterio de la ética de los sentimientos morales, no de Kant.",
+   "Es un razonamiento utilitarista.",
+   "Valorar por el resultado es propio del utilitarismo.",
+   "Actuó por temor, no por deber: para Kant eso es lo decisivo."
+  ],
+  "pistas": [
+   "¿Por qué devolvió la billetera?"
+  ]
+ },
+ {
+  "clave": "fil-et-03",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Ética: virtudes, deber y consecuencias",
+  "contexto": "",
+  "enunciado": "David Hume escribió que «La razón es, y sólo debe ser, una esclava de las pasiones». ¿Qué idea expresa sobre la moral?",
+  "opciones": [
+   "Que la moral es una ciencia demostrativa como la geometría.",
+   "Que los sentimientos no tienen ningún papel en la moral.",
+   "Que las pasiones y los sentimientos mueven la acción moral y la razón cumple un papel instrumental.",
+   "Que la razón debe dominar por completo las pasiones."
+  ],
+  "correcta": 2,
+  "explicacion": "El documento ubica a Hume en la ética de los sentimientos morales y cita esa frase (pág. 81). Junto con Adam Smith, destaca la simpatía y la aprobación social.\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 81",
+  "dificultad": 3,
+  "por_que": [
+   "Hume no funda la moral en demostraciones.",
+   "Para Hume, los sentimientos son centrales.",
+   "Hume es un representante de la ética de los sentimientos morales.",
+   "Es la idea opuesta a la de Hume."
+  ],
+  "pistas": [
+   "Piense en quién manda: ¿la razón o las pasiones?"
+  ]
+ },
+ {
+  "clave": "fil-et-04",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Ética: virtudes, deber y consecuencias",
+  "contexto": "Un proyecto de convivencia busca que los estudiantes formen hábitos de justicia, valentía y moderación practicándolos a diario, para llegar a ser buenas personas y vivir bien.",
+  "enunciado": "¿Qué enfoque ético inspira este proyecto?",
+  "opciones": [
+   "La ética del deber de Kant.",
+   "La ética de las virtudes.",
+   "El utilitarismo.",
+   "La ética discursiva."
+  ],
+  "correcta": 1,
+  "explicacion": "El documento describe esta tradición como la del ejercicio de las virtudes «como camino conducente a la perfección y a la plena felicidad» (pág. 77). Viene de Aristóteles y hoy la renueva el comunitarismo.\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 77",
+  "dificultad": 3,
+  "por_que": [
+   "No se centra en la intención ni en una ley universal.",
+   "Formar el carácter mediante el ejercicio de las virtudes es su rasgo central.",
+   "No se centra en calcular consecuencias.",
+   "No se centra en el acuerdo argumentado de los afectados."
+  ],
+  "pistas": [
+   "Fíjese en «hábitos» y en «carácter»."
+  ]
+ },
+ {
+  "clave": "fil-et-05",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Ética: virtudes, deber y consecuencias",
+  "contexto": "El colegio reforma el manual de convivencia mediante asambleas en las que estudiantes, familias y docentes presentan argumentos, y solo se aprueban las normas que todos los afectados pueden aceptar.",
+  "enunciado": "¿Qué enfoque ético se refleja mejor en este procedimiento?",
+  "opciones": [
+   "El utilitarismo de Bentham.",
+   "La ética discursiva de Habermas.",
+   "El autoritarismo de Hobbes.",
+   "La ética de las virtudes de Aristóteles."
+  ],
+  "correcta": 1,
+  "explicacion": "Para la ética discursiva, cada persona como sujeto de habla «debe tomar parte en la construcción de las normas que condicionan su vida» (pág. 85).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 85",
+  "dificultad": 4,
+  "por_que": [
+   "El procedimiento no calcula el bienestar total, busca el acuerdo de todos.",
+   "Las normas se legitiman por el acuerdo argumentado de los afectados.",
+   "En Hobbes un soberano impone las normas.",
+   "No se centra en el carácter, sino en el procedimiento para validar normas."
+  ],
+  "pistas": [
+   "Fíjese en quién participa en la creación de las normas."
+  ]
+ },
+ {
+  "clave": "fil-et-06",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Ética: virtudes, deber y consecuencias",
+  "contexto": "En clase se analiza este dilema: una estudiante sabe que su mejor amigo copió en el examen final y debe decidir si lo informa.",
+  "enunciado": "Si la estudiante razona desde la ética de Kant, ¿qué pregunta debería hacerse?",
+  "opciones": [
+   "¿Qué opción produce el mayor bienestar para el mayor número de personas?",
+   "¿Qué opina la mayoría del curso?",
+   "¿Qué opción me trae menos problemas a mí?",
+   "¿Podría querer que la máxima de mi acción se convirtiera en ley universal para todos?"
+  ],
+  "correcta": 3,
+  "explicacion": "Kant propone un criterio universal: actuar según una máxima que se pueda querer como ley para todos y tratar a las personas siempre como fines. Para él, «la dignidad humana debe ser respetada sin ninguna otra razón que ella misma» (pág. 85).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 85",
+  "dificultad": 4,
+  "por_que": [
+   "Es la pregunta del utilitarismo.",
+   "La opinión de la mayoría no es el criterio de Kant.",
+   "El interés propio no da valor moral a la acción.",
+   "Es la prueba de universalización del imperativo kantiano."
+  ],
+  "pistas": [
+   "Descarte la pregunta propia del utilitarismo.",
+   "Piense en «universal»."
+  ]
+ },
+ {
+  "clave": "fil-po-01",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Filosofía política, dignidad y derechos humanos",
+  "contexto": "",
+  "enunciado": "¿Cuáles son las tres formas clásicas de organización política?",
+  "opciones": [
+   "La monarquía, la aristocracia y la democracia.",
+   "La república, el imperio y la colonia.",
+   "El feudalismo, el capitalismo y el socialismo.",
+   "El legislativo, el ejecutivo y el judicial."
+  ],
+  "correcta": 0,
+  "explicacion": "El documento menciona «la monarquía, la aristocracia y la democracia como tres formas clásicas de organización política» (pág. 86). Cada una puede degenerar en una forma corrupta.\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 86",
+  "dificultad": 2,
+  "por_que": [
+   "Según gobierne uno, unos pocos o muchos.",
+   "No es la clasificación clásica.",
+   "Son sistemas económicos o modos de producción.",
+   "Son ramas del poder público, no formas de gobierno."
+  ],
+  "pistas": [
+   "Piense en cuántos gobiernan."
+  ]
+ },
+ {
+  "clave": "fil-po-02",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Filosofía política, dignidad y derechos humanos",
+  "contexto": "",
+  "enunciado": "¿Qué propuesta política se asocia con Thomas Hobbes?",
+  "opciones": [
+   "Que los individuos cedan su poder a un soberano fuerte para salir de la guerra de todos contra todos.",
+   "Que la sociedad se organice sin ningún Estado (anarquía).",
+   "Que el poder legislativo y el ejecutivo estén en manos distintas para garantizar la libertad.",
+   "Que una sociedad liberal se juzgue por el modo en que trata a sus minorías."
+  ],
+  "correcta": 0,
+  "explicacion": "El documento dice que las respuestas sobre la organización política van «desde el autoritarismo en que una voluntad individual se impone a las demás, tal como lo propone Thomas Hobbes», hasta la anarquía (pág. 86).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 86",
+  "dificultad": 3,
+  "por_que": [
+   "Es la idea del Leviatán.",
+   "Es la posición de Proudhon.",
+   "Es la tesis de Montesquieu.",
+   "Es la tesis de Charles Taylor."
+  ],
+  "pistas": [
+   "Piense en el Leviatán."
+  ]
+ },
+ {
+  "clave": "fil-po-03",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Filosofía política, dignidad y derechos humanos",
+  "contexto": "En un debate, un estudiante propone: «Para que las cosas funcionen más rápido, el presidente debería hacer también las leyes».",
+  "enunciado": "¿Qué objeción plantearía Montesquieu?",
+  "opciones": [
+   "Que el presidente debe ser elegido por sorteo.",
+   "Que si el poder legislativo y el ejecutivo se reúnen en la misma persona o cuerpo, no hay libertad.",
+   "Que el Estado debe desaparecer.",
+   "Que las leyes deben salir de la tradición y no de la razón."
+  ],
+  "correcta": 1,
+  "explicacion": "Montesquieu, citado en el documento, advierte que «si el poder legislativo y el poder ejecutivo se reúnen en la misma persona o en el mismo cuerpo no hay libertad» (pág. 87). La Constitución de 1991 separa las ramas del poder público.\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 87",
+  "dificultad": 3,
+  "por_que": [
+   "Montesquieu no propone el sorteo.",
+   "Es la base de la división de poderes.",
+   "Montesquieu no es anarquista.",
+   "No es su argumento."
+  ],
+  "pistas": [
+   "Piense en la división de poderes."
+  ]
+ },
+ {
+  "clave": "fil-po-04",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Filosofía política, dignidad y derechos humanos",
+  "contexto": "",
+  "enunciado": "Para Charles Taylor, representante del comunitarismo, ¿qué distingue a una sociedad liberal?",
+  "opciones": [
+   "El modo en que trata a las minorías.",
+   "El número de elecciones que realiza al año.",
+   "Su crecimiento económico.",
+   "El tamaño de su ejército."
+  ],
+  "correcta": 0,
+  "explicacion": "El documento cita a Taylor: «una sociedad liberal se distingue como tal por el modo en que trata a las minorías» (pág. 92).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 92",
+  "dificultad": 3,
+  "por_que": [
+   "Es la tesis que cita el documento.",
+   "La frecuencia de las elecciones no es su criterio.",
+   "No es un criterio de Taylor.",
+   "No es un criterio de Taylor."
+  ],
+  "pistas": [
+   "Piense en el reconocimiento de grupos diferentes."
+  ]
+ },
+ {
+  "clave": "fil-po-05",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Filosofía política, dignidad y derechos humanos",
+  "contexto": "",
+  "enunciado": "Según el artículo 1 de la Constitución, ¿en qué está fundado el Estado social de derecho colombiano?",
+  "opciones": [
+   "En la riqueza y la propiedad de los ciudadanos.",
+   "En el respeto de la dignidad humana, en el trabajo y la solidaridad de las personas y en la prevalencia del interés general.",
+   "En la voluntad del presidente de la República.",
+   "En una religión oficial del Estado."
+  ],
+  "correcta": 1,
+  "explicacion": "El artículo 1 dice que Colombia es un Estado social de derecho fundado «en el respeto de la dignidad humana, en el trabajo y la solidaridad de las personas que la integran y en la prevalencia del interés general».\n\nFuente: Constitución Política de 1991, art. 1",
+  "dificultad": 3,
+  "por_que": [
+   "No es el fundamento que nombra el artículo 1.",
+   "Es el texto del artículo 1.",
+   "La soberanía reside en el pueblo (art. 3), no en una persona.",
+   "Colombia no tiene religión oficial; reconoce la libertad de cultos (art. 19)."
+  ],
+  "pistas": [
+   "La respuesta empieza por la dignidad."
+  ]
+ },
+ {
+  "clave": "fil-po-06",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Filosofía política, dignidad y derechos humanos",
+  "contexto": "Un estudiante argumenta: «Se pueden violar los derechos de una persona si con eso se beneficia a la mayoría».",
+  "enunciado": "¿Qué respuesta es más coherente con la ética kantiana y con los derechos humanos?",
+  "opciones": [
+   "Que la persona es un fin en sí misma: su dignidad no puede sacrificarse como simple medio para el beneficio de otros.",
+   "Que tiene razón si la mayoría es suficientemente grande.",
+   "Que los derechos humanos solo protegen a quienes votan.",
+   "Que depende de lo que diga la ley en cada momento."
+  ],
+  "correcta": 0,
+  "explicacion": "Para Kant, «la dignidad humana debe ser respetada sin ninguna otra razón que ella misma» (pág. 85). La Constitución funda el Estado en el respeto de la dignidad humana (art. 1).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 85; Constitución Política, art. 1",
+  "dificultad": 4,
+  "por_que": [
+   "Es la idea kantiana de dignidad que sostiene los derechos humanos.",
+   "Es una forma extrema de cálculo de consecuencias que Kant rechaza.",
+   "Los derechos humanos son de todas las personas.",
+   "La dignidad no depende de lo que diga una ley particular."
+  ],
+  "pistas": [
+   "Piense en «fin» y «medio»."
+  ]
+ },
+ {
+  "clave": "fil-dd-01",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Didáctica y evaluación de la filosofía",
+  "contexto": "",
+  "enunciado": "«No se aprende Filosofía, sino se aprende a filosofar.» ¿Qué principio didáctico expresa esta idea de Kant, retomada por el Documento 14?",
+  "opciones": [
+   "Que hay que memorizar los sistemas filosóficos antes de pensar.",
+   "Que la filosofía no se puede enseñar en el colegio.",
+   "Que la clase debe centrarse en el ejercicio de pensar, preguntar y argumentar, no en transmitir sistemas filosóficos.",
+   "Que solo los filósofos profesionales pueden filosofar."
+  ],
+  "correcta": 2,
+  "explicacion": "El capítulo 3 retoma a Kant: «no se aprende Filosofía, sino se aprende a filosofar» y «no se deben enseñar pensamientos, sino enseñar a pensar» (pág. 100).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 100",
+  "dificultad": 2,
+  "por_que": [
+   "Invierte el sentido de la frase.",
+   "El documento propone justamente cómo enseñarla.",
+   "El documento dice que no se deben enseñar pensamientos, sino enseñar a pensar.",
+   "Todos los estudiantes pueden ejercer el filosofar."
+  ],
+  "pistas": [
+   "La frase pone el acento en el verbo «filosofar»."
+  ]
+ },
+ {
+  "clave": "fil-dd-02",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Didáctica y evaluación de la filosofía",
+  "contexto": "Un docente quiere que cada estudiante escriba un texto riguroso que responda una pregunta filosófica, con una tesis, argumentos y objeciones.",
+  "enunciado": "¿Qué estrategia del Documento 14 corresponde a esta actividad?",
+  "opciones": [
+   "La disertación.",
+   "El foro.",
+   "La exposición magistral.",
+   "El comentario de texto."
+  ],
+  "correcta": 0,
+  "explicacion": "La disertación «es un ejercicio escrito por medio del cual se logra tratar preguntas filosóficas importantes de una manera rigurosa» (pág. 110).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 110",
+  "dificultad": 3,
+  "por_que": [
+   "Es un ejercicio escrito para tratar preguntas filosóficas con rigor.",
+   "El foro es un encuentro de discusión a partir de escritos previos.",
+   "La exposición la hace el docente.",
+   "El comentario analiza un texto filosófico dado, no responde a una pregunta propia."
+  ],
+  "pistas": [
+   "Es un ejercicio escrito que parte de una pregunta."
+  ]
+ },
+ {
+  "clave": "fil-dd-03",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Didáctica y evaluación de la filosofía",
+  "contexto": "Una docente organiza un seminario sobre un texto de Kant con grupos pequeños.",
+  "enunciado": "¿Qué recomienda el Documento 14 sobre los papeles de los participantes?",
+  "opciones": [
+   "Que no haya papeles definidos para no limitar la discusión.",
+   "Que el docente sea siempre el relator y los estudiantes solo escuchen.",
+   "Que los papeles de relator, correlator y protocolante se alternen entre los miembros del seminario.",
+   "Que el mejor estudiante sea relator durante todo el año."
+  ],
+  "correcta": 2,
+  "explicacion": "El documento dice: «Los papeles de relator, correlator y protocolante se alternan entre los miembros del seminario» (pág. 109). Además, los grupos no deben ser numerosos para permitir una amplia participación.\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 109",
+  "dificultad": 3,
+  "por_que": [
+   "El documento sí describe papeles definidos.",
+   "Eso contradice la participación activa que busca el seminario.",
+   "Es lo que describe el documento para el seminario investigativo.",
+   "Los papeles deben rotar."
+  ],
+  "pistas": [
+   "Piense en rotación."
+  ]
+ },
+ {
+  "clave": "fil-dd-04",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Didáctica y evaluación de la filosofía",
+  "contexto": "Un docente quiere guiar la primera lectura de un texto filosófico difícil en 10.°.",
+  "enunciado": "¿Qué conjunto de preguntas guía propone el Documento 14 para leer un texto?",
+  "opciones": [
+   "¿Quién es el autor? ¿Cuándo nació? ¿Dónde murió? ¿Cuántas obras escribió?",
+   "¿Qué dice? ¿Cómo lo dice? ¿Qué quiere decir? ¿Qué no dice?",
+   "¿Le gustó? ¿Lo recomendaría? ¿Qué nota le pone?",
+   "¿Cuántas páginas tiene? ¿Cuántos capítulos? ¿Tiene imágenes?"
+  ],
+  "correcta": 1,
+  "explicacion": "El documento propone leer con estas preguntas (pág. 108) y recuerda que «La lectura filosófica es, siempre, una relectura.»\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 108",
+  "dificultad": 3,
+  "por_que": [
+   "Son datos biográficos que no ayudan a comprender el argumento.",
+   "Llevan de la comprensión literal a la interpretación y a lo implícito.",
+   "Se quedan en el gusto personal.",
+   "Son datos formales del libro."
+  ],
+  "pistas": [
+   "Busque las preguntas que van del texto a lo que no dice."
+  ]
+ },
+ {
+  "clave": "fil-dd-05",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Didáctica y evaluación de la filosofía",
+  "contexto": "En una reunión de área se discute si la exposición del docente tiene cabida en una clase de filosofía basada en problemas.",
+  "enunciado": "¿Qué posición es más coherente con el Documento 14?",
+  "opciones": [
+   "Solo puede usarse el día de la evaluación final.",
+   "Debe ser la estrategia única de la clase, porque garantiza cubrir todo el programa.",
+   "No tiene cabida: el documento prohíbe la exposición magistral.",
+   "Sí tiene cabida, siempre que los conocimientos expuestos funcionen como herramientas conceptuales y no como fines en sí mismos."
+  ],
+  "correcta": 3,
+  "explicacion": "Sobre la exposición magistral, el documento dice que los conocimientos «no son fines en sí mismos, sino herramientas conceptuales» para que el estudiante madure su relación con su mundo (pág. 116).\n\nFuente: Orientaciones Pedagógicas para la Filosofía en la Educación Media, Documento N.° 14 (MEN, 2010), pág. 116",
+  "dificultad": 4,
+  "por_que": [
+   "El documento no la restringe a la evaluación.",
+   "Usarla como única estrategia contradice la propuesta de aprender a filosofar.",
+   "El documento sí la incluye como estrategia.",
+   "El documento la incluye entre las estrategias con esa condición."
+  ],
+  "pistas": [
+   "Hay dos opciones extremas: descártelas."
+  ]
+ },
+ {
+  "clave": "fil-dd-06",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Didáctica y evaluación de la filosofía",
+  "contexto": "Al terminar un debate sobre la libertad, el docente debe evaluar a los estudiantes.",
+  "enunciado": "¿Qué forma de evaluación es más coherente con el Decreto 1290 y con las competencias filosóficas?",
+  "opciones": [
+   "Una rúbrica que valore la calidad de las razones, la escucha y la reconstrucción del argumento ajeno, con retroalimentación para mejorar.",
+   "Una nota alta para quien gane el debate, sin importar sus argumentos.",
+   "Un examen de fechas y nombres de autores sobre la libertad.",
+   "La asistencia al debate como única nota."
+  ],
+  "correcta": 0,
+  "explicacion": "El Decreto 1290 dice que la evaluación sirve, entre otros propósitos, para identificar las características personales, intereses, ritmos y estilos de aprendizaje del estudiante y para proporcionar información que permita reorientar los procesos (art. 3). En filosofía eso significa evaluar desempeños: razones, diálogo y creación.\n\nFuente: Decreto 1290 de 2009, art. 3",
+  "dificultad": 3,
+  "por_que": [
+   "Evalúa desempeños de las competencias y da información para mejorar.",
+   "Ganar no equivale a argumentar bien.",
+   "No evalúa lo que se trabajó en el debate.",
+   "La asistencia no muestra el desarrollo de competencias."
+  ],
+  "pistas": [
+   "Busque la opción que evalúa competencias y retroalimenta."
+  ]
+ }
+]

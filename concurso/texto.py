@@ -7,7 +7,7 @@ Formato sencillo (se escapa todo el HTML primero, así que nada de lo escrito pu
   1. elemento          -> lista numerada
   > texto              -> recuadro destacado
   | a | b |            -> tabla (si la segunda fila es |---|---|, la primera es el encabezado)
-  **negrita**, *cursiva*, [texto](https://enlace)
+  **negrita**, *cursiva*, [texto](https://enlace), [texto](/concurso/ruta/interna/)
   Línea en blanco      -> párrafo nuevo
 """
 import re
@@ -18,6 +18,9 @@ from django.utils.safestring import mark_safe
 _NEGRITA = re.compile(r'\*\*(.+?)\*\*')
 _CURSIVA = re.compile(r'(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?![*\w])')
 _ENLACE = re.compile(r'\[([^\]]{1,200})\]\((https?://[^\s)<>]{1,500})\)')   # se aplica sobre texto ya escapado
+# Enlaces dentro del mismo curso (normas, guías, documentos): solo rutas que empiezan por /concurso/, sin barras
+# invertidas ni dobles, para que no puedan llevar a otro sitio.
+_INTERNO = re.compile(r'\[([^\]]{1,200})\]\((/concurso/[\w\-./?=#]{0,300})\)')
 _NUM = re.compile(r'^\d{1,2}[.)]\s+')
 _FILA = re.compile(r'^\|.*\|$')
 _SEPARADOR = re.compile(r'^\|(\s*:?-{3,}:?\s*\|)+$')
@@ -27,8 +30,14 @@ def _enlace(m):
     return f'<a href="{m.group(2)}" target="_blank" rel="noopener noreferrer">{m.group(1)}</a>'
 
 
+def _interno(m):
+    if '//' in m.group(2):
+        return m.group(0)
+    return f'<a href="{m.group(2)}">{m.group(1)}</a>'
+
+
 def _linea(t):
-    t = _ENLACE.sub(_enlace, escape(t))
+    t = _INTERNO.sub(_interno, _ENLACE.sub(_enlace, escape(t)))
     t = _NEGRITA.sub(r'<strong>\1</strong>', t)
     return _CURSIVA.sub(r'<em>\1</em>', t)
 

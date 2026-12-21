@@ -51,6 +51,7 @@ urlpatterns = [
     path('mappo/<int:pk>/', vm.editor, name='mappo_editor'),
     path('mappo/<int:pk>/guardar/', vm.guardar, name='mappo_guardar'),
     path('mappo/<int:pk>/duplicar/', vm.duplicar, name='mappo_duplicar'),
+    path('mappo/<int:pk>/pptx/', vm.pptx, name='mappo_pptx'),
     path('mappo/<int:pk>/eliminar/', vm.eliminar, name='mappo_eliminar'),
     path('mappo/<int:pk>/a-presentacion/', vm.a_presentacion, name='mappo_a_presentacion'),
     path('p/<str:token>/', vp.publica, name='presentacion_publica'),

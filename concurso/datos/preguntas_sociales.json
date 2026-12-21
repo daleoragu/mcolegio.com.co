@@ -1,0 +1,1352 @@
+[
+ {
+  "clave": "soc-rf-01",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Referentes y sentido del área de ciencias sociales",
+  "contexto": "",
+  "enunciado": "Según el artículo 23 de la Ley 115 de 1994, ¿cómo se llama el área obligatoria y fundamental que corresponde a las ciencias sociales en la educación básica?",
+  "opciones": [
+   "Estudios sociales y cívica.",
+   "Ciencias sociales y filosofía.",
+   "Ciencias sociales, historia, geografía, constitución política y democracia.",
+   "Historia y geografía de Colombia."
+  ],
+  "correcta": 2,
+  "explicacion": "El numeral 2 del artículo 23 nombra el área completa: ciencias sociales, historia, geografía, constitución política y democracia. La historia de Colombia se integra a ella (parágrafo 2, Ley 1874 de 2017).\n\nFuente: Ley 115 de 1994, art. 23",
+  "dificultad": 2,
+  "por_que": [
+   "Ese nombre no aparece en la Ley 115.",
+   "La filosofía es área de la media académica (art. 31), no de la básica.",
+   "Es el nombre que da el numeral 2 del artículo 23.",
+   "La ley no reduce el área a historia y geografía."
+  ],
+  "pistas": [
+   "El nombre del área incluye también la formación política.",
+   "Son cinco componentes en el nombre."
+  ]
+ },
+ {
+  "clave": "soc-rf-02",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Referentes y sentido del área de ciencias sociales",
+  "contexto": "",
+  "enunciado": "En la media académica, además de las mismas áreas de la básica en un nivel más avanzado, ¿qué áreas son obligatorias y fundamentales según el artículo 31 de la Ley 115?",
+  "opciones": [
+   "La historia universal y la geografía económica.",
+   "Las ciencias económicas, políticas y la filosofía.",
+   "La cátedra de emprendimiento y la educación financiera.",
+   "La sociología y la antropología."
+  ],
+  "correcta": 1,
+  "explicacion": "El artículo 31 dice que en la media académica son obligatorias las mismas áreas de la básica «además de las ciencias económicas, políticas y la filosofía».\n\nFuente: Ley 115 de 1994, art. 31",
+  "dificultad": 2,
+  "por_que": [
+   "La ley no crea esas áreas en la media.",
+   "Es lo que agrega el artículo 31 para la media académica.",
+   "No son las áreas que nombra el artículo 31.",
+   "Son disciplinas sociales, pero la ley no las nombra como áreas de la media."
+  ],
+  "pistas": [
+   "Piense en la economía y en la política.",
+   "Una de ellas también tiene unidad propia en este curso."
+  ]
+ },
+ {
+  "clave": "soc-rf-03",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Referentes y sentido del área de ciencias sociales",
+  "contexto": "En la reunión de área, un docente dice: «En sociales nuestra meta es que los estudiantes salgan siendo pequeños historiadores y geógrafos profesionales».",
+  "enunciado": "¿Qué le respondería con base en los Lineamientos Curriculares de Ciencias Sociales?",
+  "opciones": [
+   "Que el área solo debe formar en valores, sin conceptos ni métodos.",
+   "Que la historia y la geografía ya no hacen parte del área.",
+   "Que el objetivo del área no es formar científicos sociales, aunque sí se aprenden conceptos y métodos básicos, como manejar fuentes o elementos de cartografía.",
+   "Que tiene razón: el área debe formar especialistas desde la básica."
+  ],
+  "correcta": 2,
+  "explicacion": "Los Lineamientos dicen que «el objetivo del área de Ciencias Sociales en la Educación Básica y Media no es formar o ayudar a estructurar científicos sociales», pero que el estudiante «debe aprender a manejar y seleccionar fuentes» y elementos de cartografía.\n\nFuente: Lineamientos Curriculares de Ciencias Sociales (MEN, 2002), pág. 13",
+  "dificultad": 3,
+  "por_que": [
+   "Los Lineamientos sí piden conceptos y métodos de las disciplinas.",
+   "Siguen siendo parte del área (Ley 115, art. 23).",
+   "Es la aclaración de los Lineamientos (pág. 13).",
+   "Los Lineamientos dicen que esa formación es tarea de la educación superior."
+  ],
+  "pistas": [
+   "Distinga entre formar especialistas y usar métodos de las disciplinas."
+  ]
+ },
+ {
+  "clave": "soc-rf-04",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Referentes y sentido del área de ciencias sociales",
+  "contexto": "",
+  "enunciado": "¿Con qué afirmación coinciden los Estándares Básicos de Competencias sobre la formación en ciencias sociales?",
+  "opciones": [
+   "Debe mantenerse neutral frente a los problemas sociales del entorno.",
+   "Siempre está ligada con la acción ciudadana, porque los conocimientos sobre la sociedad cobran sentido al resolver problemas de la vida cotidiana.",
+   "Se ocupa solo de los saberes producidos en las academias.",
+   "Su fin principal es acumular información histórica y geográfica."
+  ],
+  "correcta": 1,
+  "explicacion": "Los Estándares afirman que el objeto de las ciencias sociales es «la reflexión sobre la sociedad» y que su formación «siempre está ligada con la acción ciudadana».\n\nFuente: Estándares Básicos de Competencias en Ciencias Sociales (MEN, 2006), págs. 100 y 101",
+  "dificultad": 3,
+  "por_que": [
+   "Los Estándares piden posturas críticas y éticas frente a los problemas.",
+   "Es lo que dicen los Estándares (pág. 101).",
+   "Los Estándares reconocen también los saberes culturales de las comunidades (pág. 100).",
+   "Los referentes critican esa acumulación de información."
+  ],
+  "pistas": [
+   "Piense en para qué sirve lo que se aprende sobre la sociedad."
+  ]
+ },
+ {
+  "clave": "soc-rf-05",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Referentes y sentido del área de ciencias sociales",
+  "contexto": "Un colegio del Cauca prepara un proyecto sobre las lenguas, músicas y fiestas de los pueblos que viven en la región.",
+  "enunciado": "¿Qué fin de la educación de la Ley 115 de 1994 respalda más directamente ese proyecto?",
+  "opciones": [
+   "El desarrollo de la capacidad para crear y adaptar tecnología.",
+   "La formación en la práctica del trabajo y en la valoración del mismo.",
+   "La adquisición de una conciencia para la conservación del medio ambiente.",
+   "El estudio y la comprensión crítica de la cultura nacional y de la diversidad étnica y cultural del país."
+  ],
+  "correcta": 3,
+  "explicacion": "El fin 6 del artículo 5 es «El estudio y la comprensión crítica de la cultura nacional y de la diversidad étnica y cultural del país, como fundamento de la unidad nacional y de su identidad».\n\nFuente: Ley 115 de 1994, art. 5",
+  "dificultad": 3,
+  "por_que": [
+   "Es otro fin, ligado a la tecnología.",
+   "Es otro fin, ligado al trabajo.",
+   "Es otro fin (el 10), ligado al ambiente.",
+   "Es el fin 6 del artículo 5."
+  ],
+  "pistas": [
+   "El proyecto trata sobre la diversidad de los pueblos."
+  ]
+ },
+ {
+  "clave": "soc-rf-06",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Referentes y sentido del área de ciencias sociales",
+  "contexto": "Una docente nueva en 7.° quiere saber qué aprendizajes estructurantes deben alcanzar sus estudiantes al terminar el año.",
+  "enunciado": "¿Qué documento del MEN le responde de manera más directa?",
+  "opciones": [
+   "Los Lineamientos Curriculares de Ciencias Sociales.",
+   "La Constitución Política de 1991.",
+   "El Decreto 1290 de 2009.",
+   "Los Derechos Básicos de Aprendizaje (DBA) de Ciencias Sociales."
+  ],
+  "correcta": 3,
+  "explicacion": "Los DBA, «en su conjunto, explicitan los aprendizajes estructurantes para un grado y un área particular». Los Estándares van por grupos de grados y los Lineamientos dan el enfoque.\n\nFuente: DBA de Ciencias Sociales (MEN, 2016), pág. 6",
+  "dificultad": 2,
+  "por_que": [
+   "Dan el enfoque del área, no los aprendizajes de cada grado.",
+   "Es la norma superior, no un referente curricular por grado.",
+   "Regula la evaluación y la promoción, no los aprendizajes por grado.",
+   "Los DBA explicitan los aprendizajes estructurantes por grado."
+  ],
+  "pistas": [
+   "Busque el documento organizado grado por grado."
+  ]
+ },
+ {
+  "clave": "soc-lc-01",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Lineamientos: ejes generadores y enfoque problematizador",
+  "contexto": "",
+  "enunciado": "¿Qué elementos estructuran la propuesta curricular de los Lineamientos de Ciencias Sociales?",
+  "opciones": [
+   "Una lista oficial de contenidos obligatorios por grado.",
+   "Asignaturas separadas de historia, geografía y cívica, con un tema por semana.",
+   "Unidades temáticas organizadas por orden cronológico desde la Prehistoria.",
+   "Ejes generadores, preguntas problematizadoras, ámbitos conceptuales y desarrollo de competencias, con una estructura flexible, abierta, integrada y en espiral."
+  ],
+  "correcta": 3,
+  "explicacion": "Los Lineamientos proponen abordar el área a través de ejes generadores, preguntas problematizadoras, ámbitos conceptuales y desarrollo de competencias, «Con una estructura flexible, abierta, integrada y en espiral».\n\nFuente: Lineamientos Curriculares de Ciencias Sociales (MEN, 2002), pág. 29",
+  "dificultad": 2,
+  "por_que": [
+   "Los Lineamientos no fijan una lista cerrada de contenidos.",
+   "Es justamente la organización que los Lineamientos quieren superar.",
+   "La propuesta no se organiza por cronología sino por problemas.",
+   "Es la propuesta del MEN (pág. 29)."
+  ],
+  "pistas": [
+   "La propuesta parte de problemas y preguntas."
+  ]
+ },
+ {
+  "clave": "soc-lc-02",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Lineamientos: ejes generadores y enfoque problematizador",
+  "contexto": "Un docente de 9.° trabaja el eje generador sobre desarrollos económicos sostenibles en un municipio donde el río se seca cada verano.",
+  "enunciado": "¿Cuál es la pregunta problematizadora mejor formulada según los Lineamientos?",
+  "opciones": [
+   "¿Cuántos afluentes tiene el río Magdalena?",
+   "¿Por qué el río del municipio se seca en verano si hace veinte años no pasaba, y qué podemos hacer?",
+   "¿Cuál es el río más largo de Colombia?",
+   "¿En qué año se fundó el municipio?"
+  ],
+  "correcta": 1,
+  "explicacion": "Las preguntas problematizadoras son «“motores” que impulsan la búsqueda y creación de un nuevo saber en el aula». Una buena pregunta es abierta, se conecta con la vida de los estudiantes y exige mirar desde varias disciplinas.\n\nFuente: Lineamientos Curriculares de Ciencias Sociales (MEN, 2002), pág. 33",
+  "dificultad": 3,
+  "por_que": [
+   "Es un dato de memoria, sin problema que resolver.",
+   "Es abierta, cercana y exige varias disciplinas para responderla.",
+   "Se responde con un dato; no genera investigación.",
+   "Se responde con una fecha; no problematiza."
+  ],
+  "pistas": [
+   "Descarte las preguntas que se responden con un dato.",
+   "Busque la que obliga a investigar."
+  ]
+ },
+ {
+  "clave": "soc-lc-03",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Lineamientos: ejes generadores y enfoque problematizador",
+  "contexto": "En el plan de área, el coordinador propone trabajar los ocho ejes generadores en orden: el eje 1 en el primer periodo, el 2 en el segundo, y así sucesivamente.",
+  "enunciado": "¿Qué dicen los Lineamientos?",
+  "opciones": [
+   "Que no hay ninguna secuencia u orden obligatorio entre los ejes.",
+   "Que solo los ejes 1 y 2 son obligatorios.",
+   "Que cada eje corresponde a un grado de la básica.",
+   "Que el orden numérico es obligatorio."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Lineamientos aclaran que «no hay ninguna secuencia u orden obligatorio entre los ejes»: cada institución los combina según su contexto y sus preguntas.\n\nFuente: Lineamientos Curriculares de Ciencias Sociales (MEN, 2002), pág. 52",
+  "dificultad": 3,
+  "por_que": [
+   "Es lo que dicen los Lineamientos (pág. 52).",
+   "Los ocho ejes hacen parte de la propuesta.",
+   "Los ejes no se reparten por grados.",
+   "La numeración no fija un orden."
+  ],
+  "pistas": [
+   "Piense en la flexibilidad de la propuesta."
+  ]
+ },
+ {
+  "clave": "soc-lc-04",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Lineamientos: ejes generadores y enfoque problematizador",
+  "contexto": "",
+  "enunciado": "En los Lineamientos de Ciencias Sociales, ¿qué son los ámbitos conceptuales?",
+  "opciones": [
+   "Agrupaciones de conceptos fundamentales de las ciencias sociales que ayudan a investigar y «resolver» las preguntas problematizadoras.",
+   "Los espacios físicos del colegio donde se dan las clases de sociales.",
+   "Las asignaturas en que se divide el área.",
+   "Los temas que el ICFES evalúa en la prueba Saber 11."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Lineamientos llaman ámbitos conceptuales a «la dimensión donde se agrupan varios conceptos fundamentales de las Ciencias Sociales, que ayudan a investigar y “resolver” las preguntas problematizadoras».\n\nFuente: Lineamientos Curriculares de Ciencias Sociales (MEN, 2002), pág. 36",
+  "dificultad": 3,
+  "por_que": [
+   "Es la definición de los Lineamientos (pág. 36).",
+   "No se refiere a lugares físicos.",
+   "La propuesta no divide el área en asignaturas.",
+   "No son una lista de temas de pruebas externas."
+  ],
+  "pistas": [
+   "Están al servicio de las preguntas."
+  ]
+ },
+ {
+  "clave": "soc-lc-05",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Lineamientos: ejes generadores y enfoque problematizador",
+  "contexto": "",
+  "enunciado": "Según los Lineamientos, ¿qué significa que la estructura curricular del área sea «en espiral»?",
+  "opciones": [
+   "Que los grados se organizan de lo más reciente a lo más antiguo.",
+   "Que cada tema se ve una sola vez y no se repite.",
+   "Que cada periodo se dedica a una disciplina distinta.",
+   "Que los conceptos aparecen varias veces a lo largo de los grados, con distinto grado de profundidad y tratamiento."
+  ],
+  "correcta": 3,
+  "explicacion": "La secuencia en espiral hace que los contenidos aparezcan recurrentemente a lo largo del proceso educativo con diferentes planteamientos, grado de profundidad y tratamiento disciplinar.\n\nFuente: Lineamientos Curriculares de Ciencias Sociales (MEN, 2002), págs. 46 y 54",
+  "dificultad": 3,
+  "por_que": [
+   "La espiral no se refiere a un orden cronológico.",
+   "Es lo contrario de la espiral.",
+   "No se trata de rotar disciplinas por periodos.",
+   "Es el sentido de la secuencia en espiral (pág. 54)."
+  ],
+  "pistas": [
+   "Imagine una espiral que pasa varias veces por el mismo punto, cada vez más arriba."
+  ]
+ },
+ {
+  "clave": "soc-lc-06",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Lineamientos: ejes generadores y enfoque problematizador",
+  "contexto": "En un juego de roles sobre un conflicto por la tierra, la docente valora que cada estudiante escuche a los demás, entienda sus razones y se ponga en el lugar del otro antes de responder.",
+  "enunciado": "¿Qué tipo de competencia, según los Lineamientos de Ciencias Sociales, está valorando principalmente?",
+  "opciones": [
+   "Interpersonal (o socializadora).",
+   "Cognitiva.",
+   "Intrapersonal (o valorativa).",
+   "Procedimental."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Lineamientos definen las competencias interpersonales como la disposición «para interactuar y comunicarse con otros, y ponerse en el lugar de esos otros» (capacidad de descentración).\n\nFuente: Lineamientos Curriculares de Ciencias Sociales (MEN, 2002), pág. 45",
+  "dificultad": 4,
+  "por_que": [
+   "Es la disposición para interactuar, comunicarse y ponerse en el lugar de los otros.",
+   "Se refiere al manejo conceptual y sus aplicaciones.",
+   "Se refiere a la reflexión sobre uno mismo y los propios valores; aquí el foco es la relación con los otros.",
+   "Se refiere a técnicas y estrategias para manejar información."
+  ],
+  "pistas": [
+   "Fíjese en que el foco está en la relación con los demás."
+  ]
+ },
+ {
+  "clave": "soc-es-01",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Estándares de ciencias sociales: columnas y relaciones",
+  "contexto": "",
+  "enunciado": "¿Cómo agrupan los grados los Estándares Básicos de Competencias en Ciencias Sociales?",
+  "opciones": [
+   "Un estándar distinto para cada grado de 1.° a 11.°.",
+   "1.° a 3.°, 4.° a 5.°, 6.° a 7.°, 8.° a 9.° y 10.° a 11.°.",
+   "Transición a 5.° y 6.° a 11.°.",
+   "Primaria, secundaria y media."
+  ],
+  "correcta": 1,
+  "explicacion": "Los Estándares señalan lo que los estudiantes deben saber y saber hacer al terminar cada grupo de grados: 1 a 3, 4 a 5, 6 a 7, 8 a 9 y 10 a 11.\n\nFuente: Estándares Básicos de Competencias en Ciencias Sociales (MEN, 2006), pág. 113",
+  "dificultad": 2,
+  "por_que": [
+   "Lo que va grado por grado son los DBA, no los Estándares.",
+   "Son los cinco grupos de grados (pág. 113).",
+   "No es la agrupación de los Estándares.",
+   "Los Estándares usan grupos más pequeños que los niveles."
+  ],
+  "pistas": [
+   "Son cinco grupos."
+  ]
+ },
+ {
+  "clave": "soc-es-02",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Estándares de ciencias sociales: columnas y relaciones",
+  "contexto": "",
+  "enunciado": "¿Cuáles son las tres subdivisiones de la columna «…manejo conocimientos propios de las ciencias sociales»?",
+  "opciones": [
+   "Historia, geografía y cívica.",
+   "Pasado, presente y futuro.",
+   "Relaciones con la historia y la cultura, relaciones espaciales y ambientales y relaciones ético-políticas.",
+   "Entorno vivo, entorno físico y ciencia, tecnología y sociedad."
+  ],
+  "correcta": 2,
+  "explicacion": "En ciencias sociales la columna central se subdivide en «Relaciones con la historia y la cultura. Relaciones espaciales y ambientales. Relaciones ético-políticas.».\n\nFuente: Estándares Básicos de Competencias en Ciencias Sociales (MEN, 2006), pág. 114",
+  "dificultad": 2,
+  "por_que": [
+   "Los Estándares no se dividen en asignaturas.",
+   "No es la organización de la columna.",
+   "Son las tres relaciones (pág. 114).",
+   "Esas son las subdivisiones de ciencias naturales."
+  ],
+  "pistas": [
+   "Todas comienzan con la palabra «relaciones».",
+   "Cuidado con la organización de ciencias naturales."
+  ]
+ },
+ {
+  "clave": "soc-es-03",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Estándares de ciencias sociales: columnas y relaciones",
+  "contexto": "Un docente arma una unidad desde el eje generador «Nuestro planeta como un espacio de interacciones cambiantes que nos posibilita y limita».",
+  "enunciado": "¿En qué relación de la columna central de los Estándares se ubican principalmente las acciones de esa unidad?",
+  "opciones": [
+   "Relaciones con la historia y las culturas.",
+   "Compromisos personales y sociales.",
+   "Relaciones ético-políticas.",
+   "Relaciones espaciales y ambientales."
+  ],
+  "correcta": 3,
+  "explicacion": "Según los Estándares, las relaciones espaciales y ambientales se estructuraron a partir de los ejes generadores 3, 4 y 5; el planeta como espacio de interacciones cambiantes es el eje 5.\n\nFuente: Estándares Básicos de Competencias en Ciencias Sociales (MEN, 2006), pág. 120",
+  "dificultad": 3,
+  "por_que": [
+   "Se organizó con los ejes 6 y 7.",
+   "Es otra columna, no una relación de la columna central.",
+   "Se organizó con los ejes 1, 2 y 8.",
+   "Se organizó con los ejes 3, 4 y 5; este es el eje 5."
+  ],
+  "pistas": [
+   "El eje habla del planeta y del espacio."
+  ]
+ },
+ {
+  "clave": "soc-es-04",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Estándares de ciencias sociales: columnas y relaciones",
+  "contexto": "",
+  "enunciado": "La acción «Hago planes de búsqueda que incluyan posibles fuentes primarias y secundarias» pertenece a la columna:",
+  "opciones": [
+   "…desarrollo compromisos personales y sociales.",
+   "Relaciones con la historia y las culturas.",
+   "…me aproximo al conocimiento como científico(a) social.",
+   "…manejo conocimientos propios de las ciencias sociales."
+  ],
+  "correcta": 2,
+  "explicacion": "La primera columna reúne las formas de proceder de quienes estudian la sociedad: formular preguntas, plantear hipótesis, buscar y clasificar fuentes y sacar conclusiones.\n\nFuente: Estándares Básicos de Competencias en Ciencias Sociales (MEN, 2006), págs. 114 y 128",
+  "dificultad": 3,
+  "por_que": [
+   "Esta columna recoge responsabilidades personales y sociales.",
+   "Es una subdivisión de la columna central, no la que recoge los procedimientos.",
+   "Es una forma de proceder de quien investiga (pág. 128).",
+   "Esta columna recoge conocimientos específicos, no procedimientos de búsqueda."
+  ],
+  "pistas": [
+   "Piense en cómo trabaja un investigador."
+  ]
+ },
+ {
+  "clave": "soc-es-05",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Estándares de ciencias sociales: columnas y relaciones",
+  "contexto": "",
+  "enunciado": "¿Qué significa la coherencia vertical de los Estándares de ciencias sociales?",
+  "opciones": [
+   "Que de un grupo de grados al siguiente las acciones aumentan su nivel de complejidad.",
+   "Que en un mismo grupo de grados las tres columnas se relacionan entre sí.",
+   "Que todos los grados trabajan exactamente las mismas acciones.",
+   "Que los estándares se leen de arriba abajo y en ese orden se enseñan."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Estándares dicen que guardan «una coherencia vertical (por grupos de grados) respondiendo así a niveles crecientes de complejidad»; la horizontal es la relación entre columnas en un mismo grupo de grados.\n\nFuente: Estándares Básicos de Competencias en Ciencias Sociales (MEN, 2006), pág. 115",
+  "dificultad": 3,
+  "por_que": [
+   "Es la definición de coherencia vertical (pág. 115).",
+   "Esa es la coherencia horizontal.",
+   "Las acciones cambian y se vuelven más complejas.",
+   "Las acciones no implican un orden de enseñanza."
+  ],
+  "pistas": [
+   "Vertical: de un grupo de grados a otro."
+  ]
+ },
+ {
+  "clave": "soc-es-06",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Estándares de ciencias sociales: columnas y relaciones",
+  "contexto": "Un equipo de 6.° planea así el año: primer semestre solo con la columna de conocimientos, tercer periodo con la columna de aproximación como científico social y último periodo con los compromisos personales y sociales.",
+  "enunciado": "¿Qué observación hace la lectura de los Estándares?",
+  "opciones": [
+   "Que es correcto: las columnas indican el orden de enseñanza.",
+   "Que los compromisos deberían ir primero porque son los más importantes.",
+   "Que las tres columnas se trabajan a la vez, porque solo al poner en práctica simultáneamente acciones de las tres se es competente en ciencias.",
+   "Que basta con trabajar la columna de conocimientos, pues las otras son opcionales."
+  ],
+  "correcta": 2,
+  "explicacion": "Los Estándares de ciencias advierten que «solamente al llevar a la práctica simultáneamente acciones concretas de pensamiento y de producción de las tres columnas puede una persona ser competente en ciencias».\n\nFuente: Estándares Básicos de Competencias en Ciencias Sociales y Naturales (MEN, 2006), pág. 113",
+  "dificultad": 4,
+  "por_que": [
+   "Las columnas no son etapas sucesivas.",
+   "Ninguna columna es más importante que las otras.",
+   "Es lo que plantean los Estándares (pág. 113).",
+   "Las tres columnas hacen parte de los estándares."
+  ],
+  "pistas": [
+   "Piense en una misma secuencia que investiga, conoce y se compromete."
+  ]
+ },
+ {
+  "clave": "soc-hi-01",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Historia de Colombia y pensamiento histórico",
+  "contexto": "",
+  "enunciado": "¿Cuál es el objeto de la Ley 1874 de 2017?",
+  "opciones": [
+   "Restablecer la enseñanza obligatoria de la historia de Colombia como una disciplina integrada en los lineamientos curriculares de las ciencias sociales.",
+   "Eliminar la geografía del plan de estudios para dar paso a la historia.",
+   "Establecer la Cátedra de la Paz en todos los colegios.",
+   "Crear la asignatura independiente de historia patria con intensidad horaria propia."
+  ],
+  "correcta": 0,
+  "explicacion": "El artículo 1 de la Ley 1874 tiene por objeto «restablecer la enseñanza obligatoria de la Historia de Colombia como una disciplina integrada en los lineamientos curriculares de las ciencias sociales en la educación básica y media».\n\nFuente: Ley 1874 de 2017, art. 1",
+  "dificultad": 2,
+  "por_que": [
+   "Es el objeto que fija el artículo 1.",
+   "La ley no elimina ninguna disciplina del área.",
+   "Eso lo hace la Ley 1732 de 2014.",
+   "La ley integra la historia a las ciencias sociales; no crea una asignatura aparte."
+  ],
+  "pistas": [
+   "Fíjese en la palabra «integrada»."
+  ]
+ },
+ {
+  "clave": "soc-hi-02",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Historia de Colombia y pensamiento histórico",
+  "contexto": "Para cumplir la Ley 1874, un rector propone quitar dos horas semanales de matemáticas y dárselas a una nueva asignatura de historia de Colombia.",
+  "enunciado": "¿Qué dice la ley?",
+  "opciones": [
+   "Que las horas deben salir de educación física y artística.",
+   "Que la historia de Colombia se integra a las ciencias sociales sin que se afecte el currículo ni la intensidad horaria de matemáticas, ciencia y lenguaje.",
+   "Que la propuesta es correcta, porque la historia tiene prelación sobre las demás áreas.",
+   "Que la historia de Colombia solo se enseña en la media."
+  ],
+  "correcta": 1,
+  "explicacion": "El parágrafo agregado al artículo 23 dice que la historia de Colombia es una disciplina integrada en las ciencias sociales, «sin que se afecte el currículo e intensidad horaria en áreas de Matemáticas, Ciencia y Lenguaje».\n\nFuente: Ley 1874 de 2017, art. 4 (parágrafo 2 del art. 23 de la Ley 115)",
+  "dificultad": 3,
+  "por_que": [
+   "La ley no ordena quitar horas a ninguna área.",
+   "Es lo que dice el parágrafo que la ley agrega al artículo 23 de la Ley 115.",
+   "La ley no da prelación a la historia sobre otras áreas.",
+   "La ley la lleva a la básica y a la media (arts. 2, 3 y 5)."
+  ],
+  "pistas": [
+   "La historia no compite con otras áreas por horas."
+  ]
+ },
+ {
+  "clave": "soc-hi-03",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Historia de Colombia y pensamiento histórico",
+  "contexto": "Los estudiantes de 8.° investigan la Campaña Libertadora de 1819.",
+  "enunciado": "¿Cuál de estas es una fuente primaria?",
+  "opciones": [
+   "Un documental de televisión producido en 2019.",
+   "El capítulo del libro de texto de 8.° sobre la independencia.",
+   "Una carta escrita por un soldado del ejército patriota en 1819.",
+   "Un artículo de un historiador publicado en una revista académica."
+  ],
+  "correcta": 2,
+  "explicacion": "Una fuente primaria se produce en la época o por testigos; una secundaria se elabora después a partir de otras fuentes. Los Estándares piden clasificar las fuentes en primarias y secundarias desde 6.° y 7.°.\n\nFuente: Estándares Básicos de Competencias en Ciencias Sociales (MEN, 2006), págs. 126 y 128",
+  "dificultad": 2,
+  "por_que": [
+   "Es una fuente secundaria: se hizo dos siglos después.",
+   "Es una fuente secundaria: se elaboró después a partir de otras fuentes.",
+   "Fue producida en la época por un testigo de los hechos.",
+   "Es una fuente secundaria: interpreta otras fuentes."
+  ],
+  "pistas": [
+   "Busque la que fue escrita en el momento de los hechos."
+  ]
+ },
+ {
+  "clave": "soc-hi-04",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Historia de Colombia y pensamiento histórico",
+  "contexto": "",
+  "enunciado": "El parágrafo que la Ley 1874 de 2017 agrega al artículo 30 de la Ley 115 (media académica) pide que los estudios históricos de Colombia pongan énfasis en:",
+  "opciones": [
+   "Las fechas patrias y los símbolos nacionales.",
+   "La memoria de las dinámicas de conflicto y paz que ha vivido la sociedad colombiana.",
+   "La historia de la antigüedad clásica europea.",
+   "Las biografías de los presidentes de la República."
+  ],
+  "correcta": 1,
+  "explicacion": "El parágrafo dice que los estudios históricos de Colombia «pondrán énfasis en la memoria de las dinámicas de conflicto y paz que ha vivido la sociedad colombiana», para formar capacidad reflexiva sobre la convivencia, la reconciliación y la paz.\n\nFuente: Ley 1874 de 2017, art. 5",
+  "dificultad": 3,
+  "por_que": [
+   "La ley no se centra en fechas ni símbolos.",
+   "Es el énfasis que fija el artículo 5 de la ley.",
+   "La ley se refiere a la historia de Colombia.",
+   "La ley no pone ese énfasis."
+  ],
+  "pistas": [
+   "Recuerde el tercer objetivo de la ley: memoria, reconciliación y paz."
+  ]
+ },
+ {
+  "clave": "soc-hi-05",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Historia de Colombia y pensamiento histórico",
+  "contexto": "En 10.° se trabaja el DBA que pide evaluar las causas y consecuencias de la violencia en la segunda mitad del siglo XX en Colombia.",
+  "enunciado": "¿Qué actividad se ajusta mejor a ese aprendizaje?",
+  "opciones": [
+   "Ver una película y responder un taller de verdadero o falso.",
+   "Memorizar los nombres de los grupos armados.",
+   "Copiar una cronología de fechas de presidentes del siglo XX.",
+   "Comparar testimonios, prensa de la época y textos de historiadores para explicar causas y consecuencias, y relacionarlas con la vida actual de la región."
+  ],
+  "correcta": 3,
+  "explicacion": "El DBA de 10.° pide que el estudiante «Evalúa las causas y consecuencias de la violencia en la segunda mitad del siglo XX en Colombia», lo que exige trabajar con fuentes diversas y explicar relaciones.\n\nFuente: DBA de Ciencias Sociales (MEN, 2016), pág. 46",
+  "dificultad": 3,
+  "por_que": [
+   "El verdadero o falso no exige explicar ni evaluar.",
+   "Memorizar nombres no es analizar.",
+   "Una cronología no evalúa causas ni consecuencias.",
+   "Pone a analizar fuentes, causas y consecuencias, como pide el DBA."
+  ],
+  "pistas": [
+   "El verbo del DBA es «evalúa»."
+  ]
+ },
+ {
+  "clave": "soc-hi-06",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Historia de Colombia y pensamiento histórico",
+  "contexto": "Al estudiar la Colonia, un estudiante concluye: «los indígenas de esa época eran ignorantes porque no sabían leer ni escribir en castellano».",
+  "enunciado": "¿Qué intervención favorece mejor el pensamiento histórico?",
+  "opciones": [
+   "Pedirle que analice fuentes de la época y de distintos actores para comprender ese contexto y reconocer que el fenómeno puede verse desde diversos puntos de vista.",
+   "Evitar el tema de la Colonia porque genera opiniones polémicas.",
+   "Corregirle la respuesta y pasar al siguiente tema para no perder tiempo.",
+   "Darle la razón, porque la escritura alfabética es la única forma de conocimiento."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Estándares de 6.° y 7.° piden que el estudiante reconozca «que los fenómenos estudiados pueden observarse desde diversos puntos de vista». Contextualizar y contrastar fuentes evita juzgar el pasado con criterios del presente.\n\nFuente: Estándares Básicos de Competencias en Ciencias Sociales (MEN, 2006), pág. 126",
+  "dificultad": 4,
+  "por_que": [
+   "Trabaja el contexto, las fuentes y la multiperspectiva.",
+   "Evitar el tema impide formar pensamiento crítico.",
+   "Corregir sin analizar no desarrolla el pensamiento histórico.",
+   "Juzgar el pasado con criterios actuales es un anacronismo y desconoce otros saberes."
+  ],
+  "pistas": [
+   "Piense en el contexto de la época y en otros saberes."
+  ]
+ },
+ {
+  "clave": "soc-ge-01",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Geografía: relaciones espaciales y ambientales",
+  "contexto": "En una salida de campo, los estudiantes de 4.° observan terrazas de cultivo, una carretera y un acueducto veredal en una ladera.",
+  "enunciado": "¿Qué tipo de paisaje están describiendo?",
+  "opciones": [
+   "Un paisaje natural, porque está en el campo.",
+   "Un paisaje urbano, porque hay obras de infraestructura.",
+   "Un paisaje desértico, porque es una ladera.",
+   "Un paisaje cultural, porque muestra la transformación humana del entorno."
+  ],
+  "correcta": 3,
+  "explicacion": "El paisaje cultural es el que muestra la interacción entre las personas y el entorno. Los Estándares de 1.° a 3.° ya piden reconocer la interacción entre el ser humano y el paisaje en diferentes contextos.\n\nFuente: Estándares Básicos de Competencias en Ciencias Sociales (MEN, 2006), págs. 122 y 123",
+  "dificultad": 2,
+  "por_que": [
+   "Estar en el campo no lo hace natural: hay transformación humana.",
+   "Es una zona rural, no urbana.",
+   "Nada en la descripción indica un desierto.",
+   "Las terrazas, la carretera y el acueducto son huellas de la acción humana."
+  ],
+  "pistas": [
+   "Fíjese en lo que construyeron las personas."
+  ]
+ },
+ {
+  "clave": "soc-ge-02",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Geografía: relaciones espaciales y ambientales",
+  "contexto": "",
+  "enunciado": "¿Qué actividad corresponde mejor a la acción del estándar de 4.° a 5.° que pide usar coordenadas, escalas y convenciones?",
+  "opciones": [
+   "Ubicar en un mapa de Colombia, con coordenadas y la escala, los lugares de una ruta histórica y calcular distancias.",
+   "Calcar un mapa del atlas sin leer sus convenciones.",
+   "Colorear un mapa de Colombia por departamentos.",
+   "Copiar en el cuaderno el nombre de las capitales."
+  ],
+  "correcta": 0,
+  "explicacion": "El estándar dice: «Utilizo coordenadas, escalas y convenciones para ubicar los fenómenos históricos y culturales en mapas y planos de representación.»\n\nFuente: Estándares Básicos de Competencias en Ciencias Sociales (MEN, 2006), pág. 125",
+  "dificultad": 2,
+  "por_que": [
+   "Usa coordenadas, escala y convenciones para ubicar fenómenos.",
+   "Calcar sin leer convenciones no desarrolla la competencia.",
+   "Colorear no exige coordenadas ni escala.",
+   "Es un ejercicio de memoria, no de cartografía."
+  ],
+  "pistas": [
+   "La actividad debe usar los elementos del mapa para resolver algo."
+  ]
+ },
+ {
+  "clave": "soc-ge-03",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Geografía: relaciones espaciales y ambientales",
+  "contexto": "En enero, un partido de fútbol empieza a las 20:00 en Madrid (UTC+1). Bogotá está en UTC−5.",
+  "enunciado": "¿A qué hora lo verán en Bogotá?",
+  "opciones": [
+   "A las 15:00.",
+   "A las 14:00.",
+   "A las 2:00.",
+   "A la 1:00."
+  ],
+  "correcta": 1,
+  "explicacion": "Entre UTC+1 y UTC−5 hay 6 horas de diferencia, y Bogotá va atrás porque está al occidente. Los Estándares de 6.° a 7.° incluyen «Reconozco y utilizo los husos horarios.».\n\nFuente: Estándares Básicos de Competencias en Ciencias Sociales (MEN, 2006), pág. 127",
+  "dificultad": 3,
+  "por_que": [
+   "Es restar solo 5 horas.",
+   "La diferencia es de 6 horas: 20 − 6 = 14.",
+   "Es sumar 6 horas en lugar de restarlas.",
+   "Es sumar 5 horas."
+  ],
+  "pistas": [
+   "Cuente cuántas horas separan UTC+1 de UTC−5.",
+   "Al occidente la hora es más temprana."
+  ]
+ },
+ {
+  "clave": "soc-ge-04",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Geografía: relaciones espaciales y ambientales",
+  "contexto": "",
+  "enunciado": "En un mapa a escala 1:50.000, dos veredas están separadas por 4 cm. ¿Cuál es la distancia real en línea recta?",
+  "opciones": [
+   "200 metros.",
+   "20 kilómetros.",
+   "50 kilómetros.",
+   "2 kilómetros."
+  ],
+  "correcta": 3,
+  "explicacion": "En la escala 1:50.000, 1 cm del mapa equivale a 50.000 cm reales (500 m). Por tanto 4 cm equivalen a 200.000 cm, es decir, 2 km. Manejar escalas es parte de los elementos de cartografía que pide el área.\n\nFuente: Estándares Básicos de Competencias en Ciencias Sociales (MEN, 2006), pág. 125; Lineamientos (MEN, 2002), pág. 13",
+  "dificultad": 3,
+  "por_que": [
+   "Es un error de dos ceros en la conversión.",
+   "Es un error de un cero en la conversión.",
+   "Confunde la escala con la distancia.",
+   "4 cm × 50.000 = 200.000 cm = 2.000 m = 2 km."
+  ],
+  "pistas": [
+   "Primero calcule cuánto vale 1 cm en la realidad.",
+   "Recuerde que 100.000 cm son 1 km."
+  ]
+ },
+ {
+  "clave": "soc-ge-05",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Geografía: relaciones espaciales y ambientales",
+  "contexto": "En un mismo departamento andino se cultiva café en unas zonas y papa en otras.",
+  "enunciado": "¿Qué explica principalmente esa diferencia?",
+  "opciones": [
+   "Las decisiones del gobierno nacional sobre qué sembrar.",
+   "Los pisos térmicos: la altitud cambia la temperatura y con ella los cultivos posibles.",
+   "El tipo de moneda que circula en cada región.",
+   "La distancia al Ecuador, que es muy distinta en cada municipio."
+  ],
+  "correcta": 1,
+  "explicacion": "El DBA de 5.° pide que el estudiante «Relaciona la existencia de los pisos térmicos con los recursos naturales de cada región» y su incidencia en la diversidad de cultivos y actividades humanas.\n\nFuente: DBA de Ciencias Sociales (MEN, 2016), pág. 25",
+  "dificultad": 2,
+  "por_que": [
+   "El gobierno no decide qué siembra cada finca.",
+   "En Colombia la altitud define pisos térmicos con climas distintos.",
+   "La moneda es la misma en todo el país.",
+   "Dentro de un departamento la latitud cambia muy poco."
+  ],
+  "pistas": [
+   "Piense en la altura sobre el nivel del mar."
+  ]
+ },
+ {
+  "clave": "soc-ge-06",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Geografía: relaciones espaciales y ambientales",
+  "contexto": "En una vereda hay un conflicto entre una empresa de cultivos, las familias campesinas y el acueducto comunitario por el uso del agua de una quebrada.",
+  "enunciado": "¿Qué estrategia se ajusta mejor a las relaciones espaciales y ambientales de los Estándares?",
+  "opciones": [
+   "Un estudio de caso que identifique actores, intereses, efectos en el territorio y propuestas de uso responsable, con mapas y entrevistas.",
+   "Una cartelera con frases sobre cuidar el planeta.",
+   "Una exposición del docente sobre el ciclo del agua.",
+   "Un examen sobre los nombres de los ríos de Colombia."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Estándares piden reconocer «que los recursos naturales son finitos y exigen un uso responsable» y, en la media, tomar posición frente a las consecuencias ambientales de los modelos económicos. El estudio de caso integra los ejes 3, 4 y 5.\n\nFuente: Estándares Básicos de Competencias en Ciencias Sociales (MEN, 2006), págs. 120 y 123",
+  "dificultad": 3,
+  "por_que": [
+   "Relaciona espacio, economía, política y ambiente a partir de un problema real.",
+   "No analiza el problema ni sus actores.",
+   "Es contenido de ciencias naturales y no aborda el conflicto social.",
+   "Es memoria, sin relación con el caso."
+  ],
+  "pistas": [
+   "Busque la opción que analiza a las personas y al territorio a la vez."
+  ]
+ },
+ {
+  "clave": "soc-cd-01",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Constitución, democracia y participación",
+  "contexto": "",
+  "enunciado": "Según el artículo 41 de la Constitución Política, ¿en qué instituciones es obligatorio el estudio de la Constitución y la instrucción cívica?",
+  "opciones": [
+   "Solo en los colegios oficiales.",
+   "En todas las instituciones de educación, oficiales o privadas.",
+   "Solo en la educación media.",
+   "Solo en las universidades públicas."
+  ],
+  "correcta": 1,
+  "explicacion": "El artículo 41 dice: «En todas las instituciones de educación, oficiales o privadas, serán obligatorios el estudio de la Constitución y la Instrucción Civica.» La Ley 115 lo recoge en el artículo 14, literal a.\n\nFuente: Constitución Política de 1991, art. 41; Ley 115 de 1994, art. 14",
+  "dificultad": 2,
+  "por_que": [
+   "La norma incluye también las privadas.",
+   "Es lo que dice el artículo 41.",
+   "La norma no se limita a un nivel.",
+   "La norma se refiere a todas las instituciones de educación."
+  ],
+  "pistas": [
+   "La norma no hace distinción entre sectores."
+  ]
+ },
+ {
+  "clave": "soc-cd-02",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Constitución, democracia y participación",
+  "contexto": "En un colegio, la formación constitucional consiste en un examen escrito anual sobre los títulos de la Constitución. No hay gobierno escolar activo ni espacios de deliberación.",
+  "enunciado": "¿Qué parte del artículo 41 de la Constitución se está desconociendo?",
+  "opciones": [
+   "Que la instrucción cívica sea voluntaria.",
+   "Que se fomenten prácticas democráticas para el aprendizaje de los principios y valores de la participación ciudadana.",
+   "Que la Constitución se estudie solo en la universidad.",
+   "Que el Estado divulgue la Constitución en los medios."
+  ],
+  "correcta": 1,
+  "explicacion": "Además del estudio, el artículo 41 dice que «se fomentarán prácticas democráticas para el aprendizaje de los principios y valores de la participación ciudadana». La Ley 115 habla de estudio, comprensión y práctica.\n\nFuente: Constitución Política de 1991, art. 41",
+  "dificultad": 3,
+  "por_que": [
+   "El artículo la hace obligatoria.",
+   "El artículo pide práctica democrática, no solo estudio.",
+   "El artículo la hace obligatoria en todas las instituciones.",
+   "Es una obligación del Estado, no de la clase."
+  ],
+  "pistas": [
+   "El artículo tiene una segunda frase sobre la práctica."
+  ]
+ },
+ {
+  "clave": "soc-cd-03",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Constitución, democracia y participación",
+  "contexto": "Un grupo de ciudadanos está inconforme porque el alcalde no ha cumplido el programa de gobierno con el que fue elegido y quiere retirarlo del cargo.",
+  "enunciado": "¿Qué mecanismo de participación ciudadana corresponde?",
+  "opciones": [
+   "La acción de tutela.",
+   "La iniciativa popular legislativa.",
+   "La revocatoria del mandato.",
+   "El cabildo abierto."
+  ],
+  "correcta": 2,
+  "explicacion": "El artículo 40 de la Constitución incluye el derecho a «Revocar el mandato de los elegidos en los casos y en la forma que establecen la Constitución y la ley». El DBA de 9.° pide justificar el uso de los mecanismos de participación.\n\nFuente: Constitución Política de 1991, art. 40; DBA de Ciencias Sociales (MEN, 2016), pág. 44",
+  "dificultad": 2,
+  "por_que": [
+   "Protege derechos fundamentales; no es un mecanismo para retirar gobernantes.",
+   "Sirve para presentar proyectos de norma.",
+   "Permite a los electores dar por terminado el mandato de un gobernador o alcalde.",
+   "Es una reunión pública para discutir asuntos de interés de la comunidad, no retira al alcalde."
+  ],
+  "pistas": [
+   "El mecanismo se relaciona con el voto programático."
+  ]
+ },
+ {
+  "clave": "soc-cd-04",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Constitución, democracia y participación",
+  "contexto": "En 4.° se trabaja el DBA sobre las ramas del poder público y los órganos de control.",
+  "enunciado": "¿Qué entidad tiene como misión velar por la promoción, el ejercicio y la divulgación de los derechos humanos?",
+  "opciones": [
+   "La Registraduría Nacional del Estado Civil.",
+   "La Contraloría General de la República.",
+   "La Defensoría del Pueblo.",
+   "El Congreso de la República."
+  ],
+  "correcta": 2,
+  "explicacion": "El DBA de 4.° pide describir el papel de los órganos de control: procuraduría, contraloría y defensoría del pueblo. La Defensoría del Pueblo vela por los derechos humanos.\n\nFuente: DBA de Ciencias Sociales (MEN, 2016), pág. 23",
+  "dificultad": 3,
+  "por_que": [
+   "Organiza las elecciones y el registro civil.",
+   "Ejerce el control fiscal sobre los recursos públicos.",
+   "Es su función principal.",
+   "Es la rama legislativa: hace las leyes."
+  ],
+  "pistas": [
+   "Piense en «defender» y en «pueblo»."
+  ]
+ },
+ {
+  "clave": "soc-cd-05",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Constitución, democracia y participación",
+  "contexto": "Se acerca la elección del personero estudiantil.",
+  "enunciado": "¿Qué propuesta se ajusta mejor a los Lineamientos de Constitución política y democracia?",
+  "opciones": [
+   "Que los estudiantes memoricen las funciones del personero para un examen.",
+   "Que los cursos analicen y comparen las propuestas de los candidatos en un foro, con preguntas y argumentos, antes de votar.",
+   "Que el rector escoja al candidato más disciplinado para evitar conflictos.",
+   "Que la elección se haga sin campaña para no perder clases."
+  ],
+  "correcta": 1,
+  "explicacion": "Los Lineamientos advierten que «La democracia no puede ser un discurso ajeno que repiten los alumnos como loros». El DBA de 3.° pide comparar las propuestas de los candidatos a personero.\n\nFuente: Lineamientos de Constitución política y democracia (MEN), pág. 8; DBA de Ciencias Sociales (MEN, 2016), pág. 20",
+  "dificultad": 3,
+  "por_que": [
+   "Repetir funciones no forma cultura democrática.",
+   "Practica la deliberación y la participación informada.",
+   "Desconoce la elección democrática.",
+   "Sin campaña ni debate no hay participación informada."
+  ],
+  "pistas": [
+   "La democracia se aprende practicándola."
+  ]
+ },
+ {
+  "clave": "soc-cd-06",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Constitución, democracia y participación",
+  "contexto": "Un docente de 9.° trabaja el estándar que pide comparar los mecanismos de participación ciudadana de las constituciones de 1886 y 1991.",
+  "enunciado": "¿Qué actividad lo desarrolla de forma más completa?",
+  "opciones": [
+   "Leer en voz alta el preámbulo de la Constitución de 1991.",
+   "Hacer una línea de tiempo con los presidentes de 1886 a 1991.",
+   "Comparar en una tabla los mecanismos de ambas constituciones y evaluar cuál serviría para resolver un problema real del municipio.",
+   "Memorizar los artículos que crean cada mecanismo."
+  ],
+  "correcta": 2,
+  "explicacion": "El estándar de 8.° a 9.° dice: «Comparo los mecanismos de participación ciudadana contemplados en las constituciones políticas de 1886 y 1991 y evalúo su aplicabilidad.»\n\nFuente: Estándares Básicos de Competencias en Ciencias Sociales (MEN, 2006), pág. 129",
+  "dificultad": 4,
+  "por_que": [
+   "Leer el preámbulo no compara mecanismos.",
+   "La línea de tiempo no aborda los mecanismos de participación.",
+   "Compara y además evalúa la aplicabilidad, como pide el estándar.",
+   "Memorizar artículos no es comparar ni evaluar."
+  ],
+  "pistas": [
+   "El estándar tiene dos verbos: comparar y evaluar."
+  ]
+ },
+ {
+  "clave": "soc-cp-01",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Cátedra de la Paz y Cátedra de Estudios Afrocolombianos",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1075 de 2015, ¿en qué establecimientos es obligatoria la Cátedra de la Paz?",
+  "opciones": [
+   "En todos los establecimientos de preescolar, básica y media, oficiales y privados.",
+   "Solo en los colegios que lo aprueben en el consejo directivo.",
+   "Solo en los colegios oficiales de zonas afectadas por el conflicto.",
+   "Solo en la educación media."
+  ],
+  "correcta": 0,
+  "explicacion": "El artículo 2.3.3.4.5.1 dice que la Cátedra de la Paz «será obligatoria en todos los establecimientos educativos de preescolar, básica y media de carácter oficial y privado».\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.5.1; Ley 1732 de 2014, arts. 1 y 2",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo que dice el artículo 2.3.3.4.5.1.",
+   "Es obligatoria por ley; no depende de una aprobación interna.",
+   "La norma no la limita a algunas zonas ni al sector oficial.",
+   "La norma incluye preescolar y básica."
+  ],
+  "pistas": [
+   "La norma no distingue sectores ni regiones."
+  ]
+ },
+ {
+  "clave": "soc-cp-02",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Cátedra de la Paz y Cátedra de Estudios Afrocolombianos",
+  "contexto": "",
+  "enunciado": "¿A cuál de estas áreas NO puede adscribirse la Cátedra de la Paz según el Decreto 1075 de 2015?",
+  "opciones": [
+   "Ciencias naturales y educación ambiental.",
+   "Ciencias sociales, historia, geografía, constitución política y democracia.",
+   "Matemáticas.",
+   "Educación ética y en valores humanos."
+  ],
+  "correcta": 2,
+  "explicacion": "El artículo 2.3.3.4.5.3 dice que los colegios «deberán adscribirla dentro de alguna de las siguientes áreas fundamentales»: ciencias sociales; ciencias naturales y educación ambiental; o educación ética y en valores humanos.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.5.3",
+  "dificultad": 2,
+  "por_que": [
+   "Es una de las tres áreas permitidas.",
+   "Es una de las tres áreas permitidas.",
+   "No está entre las tres áreas que permite la norma.",
+   "Es una de las tres áreas permitidas."
+  ],
+  "pistas": [
+   "Son tres áreas permitidas; busque la que sobra."
+  ]
+ },
+ {
+  "clave": "soc-cp-03",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Cátedra de la Paz y Cátedra de Estudios Afrocolombianos",
+  "contexto": "Un colegio define los contenidos de su Cátedra de la Paz y elige solo la temática «prevención del acoso escolar».",
+  "enunciado": "¿Cumple lo que pide el Decreto 1075?",
+  "opciones": [
+   "No: debe desarrollar al menos dos de las temáticas que señala la norma.",
+   "Sí: basta con una temática.",
+   "No: debe desarrollar las doce temáticas cada año.",
+   "Sí: las temáticas son solo sugerencias sin mínimo."
+  ],
+  "correcta": 0,
+  "explicacion": "El artículo 2.3.3.4.5.4 dice que los contenidos «deberán desarrollar al menos dos (2) de las siguientes temáticas», entre ellas la prevención del acoso escolar, la memoria histórica y la resolución pacífica de conflictos.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.5.4",
+  "dificultad": 3,
+  "por_que": [
+   "El artículo 2.3.3.4.5.4 fija un mínimo de dos.",
+   "La norma pide al menos dos.",
+   "La norma fija un mínimo, no exige todas.",
+   "La norma fija un mínimo obligatorio."
+  ],
+  "pistas": [
+   "La norma fija un número mínimo."
+  ]
+ },
+ {
+  "clave": "soc-cp-04",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Cátedra de la Paz y Cátedra de Estudios Afrocolombianos",
+  "contexto": "",
+  "enunciado": "¿Cómo se evalúan los logros de la Cátedra de la Paz en las pruebas externas, según el Decreto 1075?",
+  "opciones": [
+   "Con un examen que aplica cada secretaría de educación.",
+   "No se evalúan en pruebas externas.",
+   "El ICFES los incorpora en Saber 11, dentro del componente de competencias ciudadanas.",
+   "Con una prueba independiente de Cátedra de la Paz en 5.° y 9.°."
+  ],
+  "correcta": 2,
+  "explicacion": "El artículo 2.3.3.4.5.5 dice que el ICFES incorporará en Saber 11, «en su componente de Competencias Ciudadanas, la evaluación de los logros correspondientes a la Cátedra de la Paz».\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.5.5",
+  "dificultad": 3,
+  "por_que": [
+   "La evaluación externa está a cargo del ICFES.",
+   "La norma sí prevé su evaluación externa.",
+   "Es lo que dice el artículo 2.3.3.4.5.5.",
+   "La norma no crea una prueba independiente."
+  ],
+  "pistas": [
+   "Piense en la prueba de grado 11."
+  ]
+ },
+ {
+  "clave": "soc-cp-05",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Cátedra de la Paz y Cátedra de Estudios Afrocolombianos",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1075 de 2015, ¿dónde se desarrolla principalmente la Cátedra de Estudios Afrocolombianos?",
+  "opciones": [
+   "Únicamente en los colegios de la región Pacífica.",
+   "Como una asignatura independiente con calificación propia en todos los grados.",
+   "Solo en las izadas de bandera del mes de mayo.",
+   "Como parte integral de los procesos curriculares del área de ciencias sociales, historia, geografía, constitución política y democracia; también mediante proyectos pedagógicos."
+  ],
+  "correcta": 3,
+  "explicacion": "El artículo 2.3.3.4.2.2 dice que se desarrolla «como parte integral de los procesos curriculares del segundo grupo de áreas obligatorias y fundamentales», el de ciencias sociales, y que también puede hacerse con proyectos pedagógicos.\n\nFuente: Decreto 1075 de 2015, arts. 2.3.3.4.2.1 y 2.3.3.4.2.2",
+  "dificultad": 3,
+  "por_que": [
+   "Aplica a todos los establecimientos del país (art. 2.3.3.4.2.1).",
+   "La norma la integra al área; no crea una asignatura aparte.",
+   "No es un evento: hace parte del currículo y del PEI.",
+   "Es lo que dice el artículo 2.3.3.4.2.2."
+  ],
+  "pistas": [
+   "Es el segundo grupo de áreas del artículo 23 de la Ley 115."
+  ]
+ },
+ {
+  "clave": "soc-cp-06",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Cátedra de la Paz y Cátedra de Estudios Afrocolombianos",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1075 de 2015, ¿a quién le compete asegurar que los estudiantes cumplan los propósitos de la Cátedra de Estudios Afrocolombianos?",
+  "opciones": [
+   "Al docente de ciencias sociales, sin intervención del gobierno escolar.",
+   "A los padres de familia afrodescendientes.",
+   "Al Ministerio de Cultura, directamente en cada colegio.",
+   "Al consejo directivo de cada establecimiento, con la asesoría de los demás órganos del gobierno escolar."
+  ],
+  "correcta": 3,
+  "explicacion": "El artículo 2.3.3.4.2.3 dice que compete al consejo directivo, con la asesoría de los demás órganos del gobierno escolar, asegurar los propósitos: conocer saberes de las comunidades negras, reconocer sus aportes y valorar su papel en el cuidado de la biodiversidad.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.2.3",
+  "dificultad": 4,
+  "por_que": [
+   "El docente participa, pero la norma asigna la responsabilidad al consejo directivo.",
+   "La norma no asigna esa función a un grupo de familias.",
+   "El Ministerio de Cultura orienta la difusión, no asegura el cumplimiento en cada colegio.",
+   "Es lo que dice el artículo 2.3.3.4.2.3."
+  ],
+  "pistas": [
+   "Piense en el órgano de dirección del gobierno escolar."
+  ]
+ },
+ {
+  "clave": "soc-dd-01",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Didáctica y evaluación en ciencias sociales",
+  "contexto": "Un docente de sociales llena sus clases de sopas de letras, crucigramas y dibujos para colorear. Los estudiantes se divierten, pero no logran explicar ningún proceso social.",
+  "enunciado": "¿Qué diagnóstico hacen los Lineamientos de esta forma de trabajo?",
+  "opciones": [
+   "Que el problema es que faltan más actividades lúdicas.",
+   "Que las actividades sin contexto conceptual hacen que el estudiante no perciba unidad y coherencia, sino actividades inconexas sin horizonte conceptual.",
+   "Que es la metodología ideal, porque mantiene a los estudiantes activos.",
+   "Que debe reemplazarlas por dictado de apuntes."
+  ],
+  "correcta": 1,
+  "explicacion": "Los Lineamientos advierten que, sin contextualización conceptual, «el alumno no percibe unidad y coherencia sino actividades diversas e inconexas sin un horizonte conceptual claro», y proponen el enfoque problematizador.\n\nFuente: Lineamientos Curriculares de Ciencias Sociales (MEN, 2002), pág. 49",
+  "dificultad": 3,
+  "por_que": [
+   "Más actividades sin propósito no resuelven el problema.",
+   "Es la crítica de los Lineamientos a las metodologías «activas» sin conceptos (pág. 49).",
+   "Estar activo no garantiza aprender si no hay horizonte conceptual.",
+   "Los Lineamientos también critican la transmisión unidireccional."
+  ],
+  "pistas": [
+   "El problema no es la actividad, sino la falta de conceptos que la orienten."
+  ]
+ },
+ {
+  "clave": "soc-dd-02",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Didáctica y evaluación en ciencias sociales",
+  "contexto": "La coordinación exige que en sociales de 6.° se enseñe el DBA 1 en el primer periodo, el DBA 2 en el segundo y así sucesivamente.",
+  "enunciado": "¿Qué dicen los DBA sobre esto?",
+  "opciones": [
+   "Que están numerados, pero eso no define un orden de trabajo en el aula; se pueden planear experiencias que aporten a varios a la vez.",
+   "Que solo se trabajan los DBA con número par.",
+   "Que cada DBA corresponde a un periodo académico.",
+   "Que el orden numérico es obligatorio."
+  ],
+  "correcta": 0,
+  "explicacion": "Los DBA dicen: «Los DBA están numerados pero esto no define un orden de trabajo en el aula; es decir, son los aprendizajes que se buscan alcanzar al finalizar el año».\n\nFuente: DBA de Ciencias Sociales (MEN, 2016), pág. 7",
+  "dificultad": 3,
+  "por_que": [
+   "Es lo que aclaran los DBA (pág. 7).",
+   "No existe esa regla.",
+   "Los DBA son aprendizajes del año, no de un periodo.",
+   "La numeración no fija un orden."
+  ],
+  "pistas": [
+   "Piense en el año completo, no en periodos."
+  ]
+ },
+ {
+  "clave": "soc-dd-03",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Didáctica y evaluación en ciencias sociales",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos es un propósito de la evaluación de los estudiantes en el ámbito institucional, según el Decreto 1290 de 2009?",
+  "opciones": [
+   "Comparar a los docentes entre sí según las notas de sus grupos.",
+   "Publicar un escalafón de los mejores y peores estudiantes del colegio.",
+   "Identificar las características personales, intereses, ritmos de desarrollo y estilos de aprendizaje del estudiante para valorar sus avances.",
+   "Sancionar a los estudiantes que no traen tareas."
+  ],
+  "correcta": 2,
+  "explicacion": "El artículo 3 del Decreto 1290 fija propósitos formativos: identificar características y ritmos, reorientar procesos, apoyar a quienes tienen debilidades o desempeños superiores, determinar la promoción y aportar al plan de mejoramiento.\n\nFuente: Decreto 1290 de 2009, art. 3",
+  "dificultad": 2,
+  "por_que": [
+   "No es un propósito que señale el artículo 3.",
+   "No es un propósito de la evaluación según la norma.",
+   "Es el numeral 1 del artículo 3.",
+   "La evaluación no tiene fines sancionatorios."
+  ],
+  "pistas": [
+   "Busque el propósito formativo."
+  ]
+ },
+ {
+  "clave": "soc-dd-04",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Didáctica y evaluación en ciencias sociales",
+  "contexto": "Un docente de 11.° prepara una rúbrica para evaluar un debate sobre los acuerdos de paz.",
+  "enunciado": "¿Qué criterio es más coherente con el enfoque del área?",
+  "opciones": [
+   "La calidad de los argumentos, el uso de fuentes confiables y la capacidad de responder a las razones de los demás con respeto.",
+   "El volumen de voz y la duración de cada intervención.",
+   "La cantidad de fechas que menciona cada participante.",
+   "Que el estudiante esté de acuerdo con la posición del docente."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Lineamientos piden competencias cognitivas, procedimentales, interpersonales y valorativas, y una evaluación integral; los Estándares piden analizar fuentes y tomar posición con argumentos.\n\nFuente: Lineamientos Curriculares de Ciencias Sociales (MEN, 2002), págs. 33 y 45",
+  "dificultad": 3,
+  "por_que": [
+   "Valora argumentación, fuentes y competencias interpersonales.",
+   "No mide comprensión ni argumentación.",
+   "Mencionar fechas no demuestra comprensión.",
+   "Evaluar por coincidencia de opiniones no es formativo ni justo."
+  ],
+  "pistas": [
+   "Piense en qué muestra que el estudiante comprende y argumenta."
+  ]
+ },
+ {
+  "clave": "soc-dd-05",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Didáctica y evaluación en ciencias sociales",
+  "contexto": "A mitad de año, los resultados de un simulacro tipo Saber 11 muestran que los estudiantes de 11.° fallan en las preguntas que piden comparar perspectivas y evaluar fuentes.",
+  "enunciado": "¿Qué ajuste es el más pertinente?",
+  "opciones": [
+   "Retirar la Cátedra de la Paz para tener más tiempo.",
+   "Dedicar el resto del año solo a resolver simulacros.",
+   "Aumentar los cuestionarios de fechas y definiciones.",
+   "Incluir con regularidad análisis de casos y fuentes con distintas perspectivas, con preguntas que exijan argumentar."
+  ],
+  "correcta": 3,
+  "explicacion": "La prueba Sociales y ciudadanas de Saber 11 evalúa competencias, y el Decreto 1075 incluye allí los logros de la Cátedra de la Paz. Los Lineamientos proponen trabajar con problemas, fuentes y múltiples perspectivas.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.5.5; Lineamientos Curriculares de Ciencias Sociales (MEN, 2002), pág. 33",
+  "dificultad": 3,
+  "por_que": [
+   "Es obligatoria y además se evalúa en competencias ciudadanas.",
+   "Solo practicar el formato no desarrolla la competencia.",
+   "Memorizar no mejora el análisis de perspectivas.",
+   "Desarrolla justamente lo que fallaron: comparar y evaluar."
+  ],
+  "pistas": [
+   "Trabaje la competencia, no solo el formato."
+  ]
+ },
+ {
+  "clave": "soc-dd-06",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Didáctica y evaluación en ciencias sociales",
+  "contexto": "Un estudiante entrega un ensayo sobre el Frente Nacional con una tesis clara, pero sin ninguna evidencia que la sustente.",
+  "enunciado": "¿Qué retroalimentación es más formativa?",
+  "opciones": [
+   "Reescribirle el ensayo con las evidencias que faltan.",
+   "Ponerle una nota baja sin comentarios para que aprenda.",
+   "Escribir «regular» al final del ensayo.",
+   "Reconocer la tesis, señalar qué fuentes podría usar para sustentarla y pedir una nueva versión antes de asignar la valoración final."
+  ],
+  "correcta": 3,
+  "explicacion": "El Decreto 1290 pide que la evaluación aporte información para «consolidar o reorientar los procesos educativos» y apoyar a los estudiantes con debilidades. Los Lineamientos destacan la evaluación continua y la argumentación con fuentes.\n\nFuente: Decreto 1290 de 2009, art. 3; Lineamientos Curriculares de Ciencias Sociales (MEN, 2002), pág. 35",
+  "dificultad": 4,
+  "por_que": [
+   "Hacer el trabajo por él no desarrolla su competencia.",
+   "Una nota sin comentarios no le dice cómo mejorar.",
+   "Un juicio general no orienta la mejora.",
+   "Orienta la mejora y permite avanzar antes de la valoración final."
+  ],
+  "pistas": [
+   "La retroalimentación debe decir qué hacer para mejorar."
+  ]
+ }
+]

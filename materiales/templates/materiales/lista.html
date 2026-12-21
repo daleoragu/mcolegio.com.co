@@ -125,67 +125,81 @@
     {% endif %}
 
     {% if ver == 'banco' %}
-    <div class="mm-tarjeta mm-filtros" id="mis-documentos">
-      <style>
-        .mm-filtros .mf-fila { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; scrollbar-width:thin; }
-        .mm-filtros .mf-chip { flex:0 0 auto; border:1px solid #cbd5e1; background:#fff; color:#0f172a; border-radius:99px; padding:5px 12px;
-                               font-size:.85rem; font-weight:600; text-decoration:none; white-space:nowrap; }
-        .mm-filtros .mf-chip span { color:#64748b; font-weight:500; margin-left:4px; }
-        .mm-filtros .mf-chip:hover { border-color:#1e2a78; }
-        .mm-filtros .mf-chip.on { background:#1e2a78; border-color:#1e2a78; color:#fff; }
-        .mm-filtros .mf-chip.on span { color:#c7d2fe; }
-        .mm-filtros .mf-grados .mf-chip { font-size:.8rem; padding:4px 10px; }
-        .mm-filtros .mf-titulo { font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:#64748b; margin:8px 0 4px; }
-      </style>
-      <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-        <h6 class="mb-0 flex-grow-1"><i class="fas fa-folder-tree me-1"></i>Mis documentos <span class="text-muted fw-normal small">({{ filtro.total }})</span></h6>
-        <form method="get" class="d-flex gap-1" role="search" action="#mis-documentos"><input type="hidden" name="ver" value="banco">
+    <div class="md" id="mis-documentos">
+      <div class="md-cab">
+        <nav class="md-pest" aria-label="Secciones de mi banco">
+          <a href="{{ filtro.url_base }}&sec=docs#mis-documentos" class="{% if sec == 'docs' %}on{% endif %}" {% if sec == 'docs' %}aria-current="page"{% endif %}>Mis documentos <span>({{ filtro.total }})</span></a>
+          {% if acceso.cuenta %}<a href="?ver=banco&sec=html#mis-documentos" class="{% if sec == 'html' %}on{% endif %}" {% if sec == 'html' %}aria-current="page"{% endif %}><span class="d-none d-sm-inline">Mis actividades HTML</span><span class="d-sm-none">Actividades HTML</span> <span>({{ paginas_html|length }})</span></a>{% endif %}
+        </nav>
+        {% if sec == 'docs' %}<a class="btn md-nuevo" href="?ver=crear"><i class="fas fa-plus me-1"></i>Nuevo documento</a>
+        {% elif html_verificado and puede_subir_html %}<a class="btn md-nuevo" href="{% url 'salon_digital:nueva_pagina' %}"><i class="fas fa-upload me-1"></i>Subir HTML</a>{% endif %}
+      </div>
+
+      {% if sec == 'docs' %}
+      {% if filtro.sin_clasificar and filtro.area != '' %}
+      <div class="md-aviso"><i class="fas fa-triangle-exclamation"></i><span>{{ filtro.sin_clasificar }} documento{{ filtro.sin_clasificar|pluralize }} sin área · <a href="{{ filtro.url_sin_area }}#mis-documentos">Clasificar ahora</a></span></div>
+      {% elif filtro.area == '' %}
+      <div class="md-aviso"><i class="fas fa-circle-info"></i><span>Estos son sus documentos sin área. Márquelos y use «Clasificar marcados» para ponerles área y asignatura.</span></div>
+      {% endif %}
+
+      <div class="md-barra">
+        <form method="get" class="md-buscar" role="search" action="#mis-documentos"><input type="hidden" name="ver" value="banco">
           {% if filtro.area is not None %}<input type="hidden" name="area" value="{{ filtro.area }}">{% endif %}
           {% if filtro.asig is not None %}<input type="hidden" name="asig" value="{{ filtro.asig }}">{% endif %}
           {% if filtro.grado is not None %}<input type="hidden" name="grado" value="{{ filtro.grado }}">{% endif %}
           {% if filtro.tipo %}<input type="hidden" name="tipo" value="{{ filtro.tipo }}">{% endif %}
-          <input type="search" name="q" value="{{ filtro.q }}" class="form-control form-control-sm" placeholder="Buscar por título…" aria-label="Buscar en mis documentos" style="min-width:180px">
-          <button class="btn btn-sm btn-outline-primary" aria-label="Buscar"><i class="fas fa-magnifying-glass"></i></button>
+          {% if filtro.orden %}<input type="hidden" name="orden" value="{{ filtro.orden }}">{% endif %}
+          <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+          <input type="search" name="q" value="{{ filtro.q }}" class="form-control" placeholder="Buscar por título…" aria-label="Buscar en mis documentos">
         </form>
+        <div class="dropdown">
+          <button class="md-filtro {% if filtro.area is not None %}on{% endif %}" type="button" data-bs-toggle="dropdown" aria-expanded="false">Área: <b>{{ filtro.area_nombre|default:"Todas" }}</b><i class="fas fa-chevron-down"></i></button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item {% if filtro.area is None %}active{% endif %}" href="{{ filtro.url_todas }}#mis-documentos">Todas <span class="md-n">{{ filtro.total }}</span></a></li>
+            {% for nombre, n, url, activo in filtro.areas %}<li><a class="dropdown-item {% if activo %}active{% endif %}" href="{{ url }}#mis-documentos" {% if activo %}aria-current="true"{% endif %}>{{ nombre }} <span class="md-n">{{ n }}</span></a></li>{% endfor %}
+          </ul>
+        </div>
+        {% if filtro.asignaturas %}
+        <div class="dropdown">
+          <button class="md-filtro {% if filtro.asig is not None %}on{% endif %}" type="button" data-bs-toggle="dropdown" aria-expanded="false">Asignatura: <b>{{ filtro.asig_nombre|default:"Todas" }}</b><i class="fas fa-chevron-down"></i></button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item {% if filtro.asig is None %}active{% endif %}" href="{{ filtro.url_todas_asig }}#mis-documentos">Todas <span class="md-n">{{ filtro.en_area }}</span></a></li>
+            {% for nombre, n, url, activo in filtro.asignaturas %}<li><a class="dropdown-item {% if activo %}active{% endif %}" href="{{ url }}#mis-documentos" {% if activo %}aria-current="true"{% endif %}>{{ nombre }} <span class="md-n">{{ n }}</span></a></li>{% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+        <div class="dropdown">
+          <button class="md-filtro {% if filtro.grado is not None %}on{% endif %}" type="button" data-bs-toggle="dropdown" aria-expanded="false">Grado: <b>{{ filtro.grado_nombre|default:"Todos" }}</b><i class="fas fa-chevron-down"></i></button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item {% if filtro.grado is None %}active{% endif %}" href="{{ filtro.url_todos_grados }}#mis-documentos">Todos <span class="md-n">{{ filtro.en_asig }}</span></a></li>
+            {% for nombre, n, url, activo in filtro.grados %}<li><a class="dropdown-item {% if activo %}active{% endif %}" href="{{ url }}#mis-documentos" {% if activo %}aria-current="true"{% endif %}>{{ nombre }} <span class="md-n">{{ n }}</span></a></li>{% endfor %}
+          </ul>
+        </div>
+        <div class="dropdown">
+          <button class="md-filtro {% if filtro.tipo %}on{% endif %}" type="button" data-bs-toggle="dropdown" aria-expanded="false">Tipo: <b>{{ filtro.tipo_nombre|default:"Todos" }}</b><i class="fas fa-chevron-down"></i></button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item {% if not filtro.tipo %}active{% endif %}" href="{{ filtro.url_todos_tipos }}#mis-documentos">Todos</a></li>
+            {% for k, nombre, n, url, activo in filtro.tipos_url %}<li><a class="dropdown-item {% if activo %}active{% endif %}" href="{{ url }}#mis-documentos" {% if activo %}aria-current="true"{% endif %}>{{ nombre }} <span class="md-n">{{ n }}</span></a></li>{% endfor %}
+          </ul>
+        </div>
+        {% if filtro.filtrando %}<a class="md-quitar" href="?ver=banco&sec=docs#mis-documentos"><i class="fas fa-xmark me-1"></i>Quitar filtros</a>{% endif %}
+        <div class="md-derecha">
+          {% if vista == 'mini' %}<label class="md-marcar"><input type="checkbox" class="form-check-input m-0" id="mm-marcar-todos">Marcar todos</label>{% endif %}
+          <div class="md-vistas" role="group" aria-label="Cómo ver mis documentos">
+            <a href="{{ filtro.url_base }}&vista=mini#mis-documentos" class="{% if vista == 'mini' %}on{% endif %}" {% if vista == 'mini' %}aria-current="true"{% endif %}><i class="fas fa-table-cells-large"></i>Cuadrícula</a>
+            <a href="{{ filtro.url_base }}&vista=lista#mis-documentos" class="{% if vista == 'lista' %}on{% endif %}" {% if vista == 'lista' %}aria-current="true"{% endif %}><i class="fas fa-list"></i>Lista</a>
+          </div>
+          <div class="dropdown">
+            <button class="md-filtro" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Documentos por página">Ver: <b>{{ por_pagina }}</b><i class="fas fa-chevron-down"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              {% for k in por_pagina_opciones %}<li><a class="dropdown-item {% if k == por_pagina %}active{% endif %}" href="{{ filtro.url_base }}&n={{ k }}#mis-documentos">{{ k }} por página</a></li>{% endfor %}
+            </ul>
+          </div>
+        </div>
       </div>
-      {% if filtro.areas|length > 1 or filtro.area is not None %}
-      <div class="mf-titulo">Área</div>
-      <div class="mf-fila" aria-label="Filtrar por área">
-        <a class="mf-chip {% if filtro.area is None %}on{% endif %}" href="{{ filtro.url_todas }}#mis-documentos">Todas<span>{{ filtro.total }}</span></a>
-        {% for nombre, n, url, activo in filtro.areas %}<a class="mf-chip {% if activo %}on{% endif %}" href="{{ url }}#mis-documentos" {% if activo %}aria-current="true"{% endif %}>{{ nombre }}<span>{{ n }}</span></a>{% endfor %}
-      </div>
-      {% endif %}
-      {% if filtro.asignaturas %}
-      <div class="mf-titulo">Asignatura</div>
-      <div class="mf-fila mf-grados" aria-label="Filtrar por asignatura">
-        <a class="mf-chip {% if filtro.asig is None %}on{% endif %}" href="{{ filtro.url_todas_asig }}#mis-documentos">Todas<span>{{ filtro.en_area }}</span></a>
-        {% for nombre, n, url, activo in filtro.asignaturas %}<a class="mf-chip {% if activo %}on{% endif %}" href="{{ url }}#mis-documentos" {% if activo %}aria-current="true"{% endif %}>{{ nombre }}<span>{{ n }}</span></a>{% endfor %}
-      </div>
-      {% endif %}
-      {% if filtro.grados|length > 1 or filtro.grado is not None %}
-      <div class="mf-titulo">Grado</div>
-      <div class="mf-fila mf-grados" aria-label="Filtrar por grado">
-        <a class="mf-chip {% if filtro.grado is None %}on{% endif %}" href="{{ filtro.url_todos_grados }}#mis-documentos">Todos<span>{{ filtro.en_asig }}</span></a>
-        {% for nombre, n, url, activo in filtro.grados %}<a class="mf-chip {% if activo %}on{% endif %}" href="{{ url }}#mis-documentos" {% if activo %}aria-current="true"{% endif %}>{{ nombre }}<span>{{ n }}</span></a>{% endfor %}
-      </div>
-      {% endif %}
-      {% if filtro.tipos|length > 1 or filtro.tipo %}
-      <form method="get" class="d-flex align-items-center gap-2 mt-2" action="#mis-documentos"><input type="hidden" name="ver" value="banco">
-        {% if filtro.area is not None %}<input type="hidden" name="area" value="{{ filtro.area }}">{% endif %}
-        {% if filtro.asig is not None %}<input type="hidden" name="asig" value="{{ filtro.asig }}">{% endif %}
-        {% if filtro.grado is not None %}<input type="hidden" name="grado" value="{{ filtro.grado }}">{% endif %}
-        {% if filtro.q %}<input type="hidden" name="q" value="{{ filtro.q }}">{% endif %}
-        <label for="mf-tipo" class="small text-muted mb-0">Tipo</label>
-        <select id="mf-tipo" name="tipo" class="form-select form-select-sm" style="max-width:260px" onchange="this.form.submit()">
-          <option value="">Todos los tipos</option>
-          {% for k, nombre, n in filtro.tipos %}<option value="{{ k }}" {% if k == filtro.tipo %}selected{% endif %}>{{ nombre }} ({{ n }})</option>{% endfor %}
-        </select>
-        <noscript><button class="btn btn-sm btn-outline-secondary">Filtrar</button></noscript>
-      </form>
-      {% endif %}
-      {% if filtro.filtrando %}<div class="small mt-2">Mostrando <b>{{ filtro.hallados }}</b> de {{ filtro.total }} · <a href="?ver=banco#mis-documentos">Quitar filtros</a></div>{% endif %}
-      {% if filtro.sin_clasificar %}<div class="small mt-2 text-warning-emphasis"><i class="fas fa-circle-info me-1"></i>Tiene <b>{{ filtro.sin_clasificar }}</b> documento(s) sin área. Ábralos con la ficha «Sin clasificar», márquelos y use «Clasificar marcados».</div>{% endif %}
-      <form method="post" action="{% url 'materiales:clasificar' %}" id="mm-lote" class="mm-lote mt-2" hidden>{% csrf_token %}
+      {% if filtro.filtrando %}<div class="small text-muted mb-2">Encontrados <b>{{ filtro.hallados }}</b> de {{ filtro.total }} documentos.</div>{% endif %}
+
+      <form method="post" action="{% url 'materiales:clasificar' %}" id="mm-lote" class="mm-lote mb-2" hidden>{% csrf_token %}
         <input type="hidden" name="volver" value="?{{ volver }}">
         <div class="d-flex flex-wrap align-items-center gap-2 p-2 rounded" style="background:#eef2ff">
           <b class="small"><span id="mm-lote-n">0</span> marcado(s):</b>
@@ -198,91 +212,83 @@
           <button class="btn btn-sm btn-primary"><i class="fas fa-folder-tree me-1"></i>Clasificar marcados</button>
         </div>
       </form>
-    </div>
 
-    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-      <label class="small d-flex align-items-center gap-2 mb-0 text-muted"><input type="checkbox" class="form-check-input m-0" id="mm-marcar-todos">Marcar todos</label>
-      <div class="btn-group btn-group-sm ms-auto" role="group" aria-label="Cómo ver mis materiales">
-        <a class="btn {% if vista == 'mini' %}btn-dark{% else %}btn-outline-secondary{% endif %}" href="?{{ volver }}{% if volver %}&{% endif %}vista=mini#mis-documentos" {% if vista == 'mini' %}aria-current="true"{% endif %}><i class="fas fa-grip me-1"></i>Miniatura</a>
-        <a class="btn {% if vista == 'lista' %}btn-dark{% else %}btn-outline-secondary{% endif %}" href="?{{ volver }}{% if volver %}&{% endif %}vista=lista#mis-documentos" {% if vista == 'lista' %}aria-current="true"{% endif %}><i class="fas fa-list me-1"></i>Lista</a>
+      {% if vista == 'mini' %}
+      <div class="md-grid">
+        {% for d in documentos %}
+        <div class="mm-carta f-{{ d.familia }}">
+          <a href="{% url 'materiales:editor' d.pk %}" class="md-portada" aria-hidden="true" tabindex="-1"><i class="fas {{ d.icono }}"></i></a>
+          <input type="checkbox" class="form-check-input mm-marca" name="docs" value="{{ d.pk }}" form="mm-lote" aria-label="Marcar {{ d.titulo }}">
+          {% if d.plantilla_colegio %}<span class="mm-formato" title="Formato"><i class="fas fa-star"></i></span>{% endif %}
+          <div class="mm-carta-cuerpo">
+            <span class="md-pill" title="{{ d.get_tipo_display }}">{{ d.etiqueta }}</span>
+            <a href="{% url 'materiales:editor' d.pk %}" class="mm-carta-titulo" title="{{ d.titulo }}">{{ d.titulo }}</a>
+            <div class="md-meta">{% if d.grado %}{{ d.grado }} · {% endif %}{{ d.asignatura|default:d.area|default:"Sin área" }} · {{ d.actualizado|date:"d M" }}{% with n=d.colaboradores.all|length %}{% if n %} · <i class="fas fa-user-group" title="Lo construyen {{ n }} docente{{ n|pluralize }} más"></i> {{ n }}{% endif %}{% endwith %}</div>
+            <div class="md-pie">{% include 'materiales/_doc_acciones.html' %}</div>
+          </div>
+        </div>
+        {% empty %}
+        <div class="md-vacio">{% if filtro.filtrando %}No hay documentos con esos filtros. <a href="?ver=banco&sec=docs#mis-documentos">Quitar filtros</a>{% else %}Todavía no tiene materiales. <a href="?ver=crear">Créelos en «Crear»</a>.{% endif %}</div>
+        {% endfor %}
       </div>
-    </div>
-    {% if vista == 'mini' %}
-    <div class="mm-mini">
-      {% for d in documentos %}
-      <div class="mm-carta">
-        <a href="{% url 'materiales:editor' d.pk %}" class="mm-prev t-{{ d.tipo }}" aria-hidden="true" tabindex="-1">
-          {% if d.miniatura %}<img src="{% url 'materiales:imagen' d.miniatura %}" alt="" loading="lazy">{% else %}<i class="fas {% if d.tipo == 'guia_momentos' %}fa-stairs{% elif d.tipo == 'taller' %}fa-pencil{% elif d.tipo == 'evaluacion' %}fa-list-check{% elif d.tipo == 'ficha' %}fa-book-open{% elif d.tipo == 'cuadernillo' %}fa-book{% elif d.tipo == 'ficha_pdf' %}fa-file-pdf{% elif d.tipo == 'planeacion' or d.tipo == 'plan_aula' %}fa-calendar-check{% elif d.tipo == 'piar' %}fa-hands-holding-child{% elif d.tipo == 'abp' %}fa-diagram-project{% else %}fa-file-lines{% endif %}"></i>{% endif %}
-          <span class="tipo">{{ d.get_tipo_display }}</span>
-        </a>
-        <input type="checkbox" class="form-check-input mm-marca" name="docs" value="{{ d.pk }}" form="mm-lote" aria-label="Marcar {{ d.titulo }}">
-        {% if d.plantilla_colegio %}<span class="mm-formato" title="Formato"><i class="fas fa-star"></i></span>{% endif %}
-        <div class="mm-carta-cuerpo">
-          <a href="{% url 'materiales:editor' d.pk %}" class="mm-carta-titulo">{{ d.titulo }}</a>
-          <div class="small text-muted text-truncate">{% if d.grado %}{{ d.grado }}{% if d.area or d.asignatura %} · {% endif %}{% endif %}{{ d.asignatura|default:d.area|default:"Sin área" }}</div>
-          <div class="d-flex align-items-center gap-1 mt-2"><span class="small text-muted flex-grow-1">{{ d.actualizado|date:"d M" }}{% with n=d.colaboradores.all|length %}{% if n %} · <i class="fas fa-user-group"></i> {{ n }}{% endif %}{% endwith %}</span>
-            {% include 'materiales/_doc_acciones.html' %}</div>
+      {% else %}
+      <div class="md-tabla-caja">
+        <table class="md-tabla">
+          <thead><tr>
+            <th class="c-marca"><input type="checkbox" class="form-check-input m-0" id="mm-marcar-todos" aria-label="Marcar todos"></th>
+            <th><a href="{{ filtro.url_orden.titulo }}#mis-documentos">Documento <i class="fas {% if filtro.orden == 'titulo' %}fa-arrow-up on{% elif filtro.orden == '-titulo' %}fa-arrow-down on{% else %}fa-sort{% endif %}"></i></a></th>
+            <th class="c-xs"><a href="{{ filtro.url_orden.tipo }}#mis-documentos">Tipo <i class="fas {% if filtro.orden == 'tipo' %}fa-arrow-up on{% elif filtro.orden == '-tipo' %}fa-arrow-down on{% else %}fa-sort{% endif %}"></i></a></th>
+            <th class="c-md"><a href="{{ filtro.url_orden.area }}#mis-documentos">Área <i class="fas {% if filtro.orden == 'area' %}fa-arrow-up on{% elif filtro.orden == '-area' %}fa-arrow-down on{% else %}fa-sort{% endif %}"></i></a></th>
+            <th class="c-sm"><a href="{{ filtro.url_orden.grado }}#mis-documentos">Grado <i class="fas {% if filtro.orden == 'grado' %}fa-arrow-up on{% elif filtro.orden == '-grado' %}fa-arrow-down on{% else %}fa-sort{% endif %}"></i></a></th>
+            <th class="c-lg"><a href="{{ filtro.url_orden.fecha }}#mis-documentos">Fecha <i class="fas {% if filtro.orden == 'fecha' %}fa-arrow-up on{% elif filtro.orden == '-fecha' %}fa-arrow-down on{% else %}fa-sort{% endif %}"></i></a></th>
+            <th class="text-end">Acciones</th>
+          </tr></thead>
+          <tbody>
+          {% for d in documentos %}
+          <tr class="mm-fila">
+            <td class="c-marca"><input type="checkbox" class="form-check-input mm-marca m-0" name="docs" value="{{ d.pk }}" form="mm-lote" aria-label="Marcar {{ d.titulo }}"></td>
+            <td class="c-doc"><div class="md-doc f-{{ d.familia }}"><span class="md-ico" aria-hidden="true"><i class="fas {{ d.icono }}"></i></span>
+              <div class="md-doc-txt"><a href="{% url 'materiales:editor' d.pk %}" title="{{ d.titulo }}">{{ d.titulo }}</a>{% if d.plantilla_colegio %} <i class="fas fa-star text-warning" title="Formato"></i>{% endif %}
+                <div class="md-doc-meta"><span class="md-doc-tipo">{{ d.etiqueta }} · </span>{{ d.area|default:"Sin área" }}{% if d.grado %} · {{ d.grado }}{% endif %}</div></div></div></td>
+            <td class="c-xs"><span class="md-pill f-{{ d.familia }}" title="{{ d.get_tipo_display }}">{{ d.etiqueta }}</span></td>
+            <td class="c-md">{% if d.area %}{{ d.asignatura|default:d.area }}{% else %}<i class="text-muted">Sin área</i>{% endif %}</td>
+            <td class="c-sm">{% if d.grado %}<span class="md-grado">{{ d.grado }}</span>{% else %}<span class="text-muted">—</span>{% endif %}</td>
+            <td class="c-lg text-nowrap">{{ d.actualizado|date:"d M" }}</td>
+            <td class="text-end">{% include 'materiales/_doc_acciones.html' %}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="7" class="md-vacio">{% if filtro.filtrando %}No hay documentos con esos filtros. <a href="?ver=banco&sec=docs#mis-documentos">Quitar filtros</a>{% else %}Todavía no tiene materiales. <a href="?ver=crear">Créelos en «Crear»</a>.{% endif %}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+
+      {% if filtro.hallados %}
+      <div class="md-pag">
+        <span class="md-mostrando">Mostrando {{ filtro.pagina.start_index }}–{{ filtro.pagina.end_index }} de {{ filtro.hallados }}</span>
+        {% if filtro.pagina.has_other_pages %}
+        <nav aria-label="Páginas de mis documentos"><ul class="md-nums">
+          <li>{% if filtro.url_anterior %}<a href="{{ filtro.url_anterior }}#mis-documentos" aria-label="Página anterior"><i class="fas fa-chevron-left"></i></a>{% else %}<span class="off"><i class="fas fa-chevron-left"></i></span>{% endif %}</li>
+          {% for x in filtro.numeros %}{% if x %}<li><a href="{{ x.1 }}#mis-documentos" class="{% if x.2 %}on{% endif %}" {% if x.2 %}aria-current="page"{% endif %} aria-label="Página {{ x.0 }}">{{ x.0 }}</a></li>{% else %}<li><span class="gap">…</span></li>{% endif %}{% endfor %}
+          <li>{% if filtro.url_siguiente %}<a href="{{ filtro.url_siguiente }}#mis-documentos" aria-label="Página siguiente"><i class="fas fa-chevron-right"></i></a>{% else %}<span class="off"><i class="fas fa-chevron-right"></i></span>{% endif %}</li>
+        </ul></nav>
+        {% endif %}
+        <div class="dropdown md-porpag">
+          <button class="md-filtro" type="button" data-bs-toggle="dropdown" aria-expanded="false">{{ por_pagina }} por página<i class="fas fa-chevron-down"></i></button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            {% for k in por_pagina_opciones %}<li><a class="dropdown-item {% if k == por_pagina %}active{% endif %}" href="{{ filtro.url_base }}&n={{ k }}#mis-documentos">{{ k }} por página</a></li>{% endfor %}
+          </ul>
         </div>
       </div>
-      {% empty %}
-      <div class="mm-tarjeta text-center text-muted py-4" style="grid-column:1/-1">{% if filtro.filtrando %}No hay documentos con esos filtros. <a href="?ver=banco#mis-documentos">Quitar filtros</a>{% else %}Todavía no tiene materiales. <a href="?ver=crear">Créelos en «Crear»</a>.{% endif %}</div>
-      {% endfor %}
-    </div>
-    {% else %}
-    <div class="mm-tarjeta p-0 mm-filas">
-      {% for d in documentos %}
-      <div class="mm-fila">
-        <input type="checkbox" class="form-check-input mm-marca" name="docs" value="{{ d.pk }}" form="mm-lote" aria-label="Marcar {{ d.titulo }}">
-        <div class="flex-grow-1" style="min-width:0">
-          <a href="{% url 'materiales:editor' d.pk %}" class="fw-semibold text-decoration-none d-block text-truncate">{{ d.titulo }}{% if d.plantilla_colegio %} <i class="fas fa-star text-warning" title="Formato"></i>{% endif %}</a>
-          <div class="small text-muted text-truncate">{{ d.get_tipo_display }} · {{ d.area|default:"Sin área" }}{% if d.asignatura %} · {{ d.asignatura }}{% endif %}{% if d.grado %} · {{ d.grado }}{% endif %}<span class="d-none d-md-inline"> · {{ d.actualizado|date:"d M, h:i a" }}</span></div>
-        </div>
-        {% include 'materiales/_doc_acciones.html' %}
-      </div>
-      {% empty %}
-      <div class="text-center text-muted py-4">{% if filtro.filtrando %}No hay documentos con esos filtros. <a href="?ver=banco#mis-documentos">Quitar filtros</a>{% else %}Todavía no tiene materiales. <a href="?ver=crear">Créelos en «Crear»</a>.{% endif %}</div>
-      {% endfor %}
-    </div>
-    {% endif %}
-    {% if filtro.pagina.has_other_pages %}
-    <nav class="d-flex justify-content-between align-items-center py-2 small" aria-label="Páginas de mis documentos">
-      {% if filtro.url_anterior %}<a class="btn btn-sm btn-outline-secondary" href="{{ filtro.url_anterior }}#mis-documentos"><i class="fas fa-chevron-left me-1"></i>Anteriores</a>{% else %}<span></span>{% endif %}
-      <span class="text-muted">Página {{ filtro.pagina.number }} de {{ filtro.pagina.paginator.num_pages }}</span>
-      {% if filtro.url_siguiente %}<a class="btn btn-sm btn-outline-secondary" href="{{ filtro.url_siguiente }}#mis-documentos">Siguientes<i class="fas fa-chevron-right ms-1"></i></a>{% else %}<span></span>{% endif %}
-    </nav>
-    {% endif %}
-    <style>
-      .mm-mini { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; margin-bottom: 12px; }
-      @media (max-width: 400px) { .mm-mini { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
-      .mm-carta { position: relative; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 1px 3px rgba(15,23,42,.05); }
-      .mm-carta:hover { box-shadow: 0 6px 16px rgba(15,23,42,.10); }
-      .mm-prev { display: grid; place-items: center; aspect-ratio: 4/3; background: linear-gradient(135deg, #c7d2fe, #a5f3fc); color: #fff; font-size: 2.2rem; position: relative; overflow: hidden; }
-      .mm-prev img { width: 100%; height: 100%; object-fit: cover; }
-      .mm-prev .tipo { position: absolute; left: 8px; bottom: 8px; background: rgba(15,23,42,.72); color: #fff; font-size: .7rem; font-weight: 700; border-radius: 99px; padding: 2px 8px; max-width: calc(100% - 16px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .mm-prev.t-taller { background: linear-gradient(135deg, #fcd34d, #fb923c); }
-      .mm-prev.t-evaluacion { background: linear-gradient(135deg, #c4b5fd, #f0abfc); }
-      .mm-prev.t-guia_momentos { background: linear-gradient(135deg, #5eead4, #60a5fa); }
-      .mm-prev.t-ficha, .mm-prev.t-ficha_pdf { background: linear-gradient(135deg, #86efac, #5eead4); }
-      .mm-prev.t-planeacion, .mm-prev.t-plan_aula, .mm-prev.t-piar, .mm-prev.t-dua { background: linear-gradient(135deg, #94a3b8, #64748b); }
-      .mm-carta > .mm-marca { position: absolute; top: 8px; left: 8px; width: 1.25em; height: 1.25em; box-shadow: 0 0 0 2px #fff; }
-      .mm-formato { position: absolute; top: 6px; right: 8px; color: #f59e0b; text-shadow: 0 0 3px #fff; }
-      .mm-carta-cuerpo { padding: 10px 10px 10px; display: flex; flex-direction: column; flex: 1; }
-      .mm-carta-titulo { font-weight: 700; color: #0f172a; text-decoration: none; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em; }
-      .mm-carta-titulo:hover { color: #1e2a78; }
-      .mm-acc { display: flex; gap: 4px; flex: none; }
-      .mm-filas .mm-fila { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #eef2f7; }
-      .mm-filas .mm-fila:last-child { border-bottom: 0; }
-    </style>
-    {% endif %}
+      {% endif %}
 
-    {% if ver == 'banco' and acceso.cuenta %}
-    <div class="mm-tarjeta" id="mis-html">
-      <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-        <h6 class="mb-0 flex-grow-1"><i class="fas fa-code me-1"></i>Mis actividades HTML <span class="text-muted fw-normal small">({{ paginas_html|length }})</span></h6>
+      {% else %}{# ── Pestaña «Mis actividades HTML» ── #}
+      <div class="md-barra">
+        <span class="small text-muted flex-grow-1">Páginas y juegos HTML que usted sube, listos para compartir con sus clases y colegas.</span>
         {% if not html_verificado %}
         <a href="{% url 'salon_digital:mi_cuenta' %}" class="btn btn-sm btn-outline-warning" title="Disponible cuando confirmemos que es docente">Verificar mi cuenta</a>
         {% elif puede_subir_html %}
-        <a href="{% url 'salon_digital:nueva_pagina' %}" class="btn btn-sm btn-primary"><i class="fas fa-upload me-1"></i>Subir HTML</a>
         <a href="{% url 'salon_digital:subir_varias' %}" class="btn btn-sm btn-outline-primary">Subir varias</a>
         {% else %}
         <a href="{% url 'salon_digital:planes' %}?para=paginas" class="btn btn-sm btn-outline-secondary" title="Ya usa todas las actividades de su plan">Más actividades</a>
@@ -290,29 +296,28 @@
         <a href="{% url 'salon_digital:panel' %}" class="btn btn-sm btn-link">Panel completo</a>
       </div>
       {% if paginas_html %}
-      <div class="mm-mini mb-0">
+      <div class="md-grid" id="mis-html">
         {% for p in paginas_html %}
-        <div class="mm-carta">
-          <a href="{{ p.ruta }}" target="_blank" rel="noopener" class="mm-prev t-html" aria-hidden="true" tabindex="-1">
-            <i class="fas {% if p.tipo == 'sitio' %}fa-folder-tree{% else %}fa-laptop-code{% endif %}"></i>
-            <span class="tipo">{% if p.tipo == 'sitio' %}Sitio HTML{% else %}Actividad HTML{% endif %}</span>
-          </a>
+        <div class="mm-carta f-html">
+          <a href="{{ p.ruta }}" target="_blank" rel="noopener" class="md-portada" aria-hidden="true" tabindex="-1"><i class="fas {% if p.tipo == 'sitio' %}fa-folder-tree{% else %}fa-laptop-code{% endif %}"></i></a>
           <span class="mm-estado e-{{ p.estado }}">{{ p.estado }}</span>
           <div class="mm-carta-cuerpo">
-            <a href="{{ p.ruta }}" target="_blank" rel="noopener" class="mm-carta-titulo">{{ p.titulo }}</a>
-            <div class="small text-muted text-truncate">{% if p.captura_resultados %}{{ p.n_sesiones }} resultado{{ p.n_sesiones|pluralize }} · {% endif %}{{ p.visitas }} visita{{ p.visitas|pluralize }}</div>
-            <div class="d-flex align-items-center gap-1 mt-2">
-              <span class="small text-muted flex-grow-1">{{ p.actualizada_en|date:"d M" }}</span>
-              <div class="dropdown">
-                <button class="btn btn-sm btn-light border py-0 px-2" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Opciones de {{ p.titulo }}"><i class="fas fa-ellipsis"></i></button>
-                <ul class="dropdown-menu dropdown-menu-end">
-                  <li><a class="dropdown-item" href="{{ p.ruta }}" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square me-2 text-muted"></i>Abrir</a></li>
-                  <li><a class="dropdown-item" href="{% url 'salon_digital:editar_pagina' p.slug %}"><i class="fas fa-pen me-2 text-muted"></i>Editar</a></li>
-                  {% if p.captura_resultados and p.endpoint_reescrito %}<li><a class="dropdown-item" href="{% url 'salon_digital:panel_resultados' acceso.cuenta.slug p.slug %}"><i class="fas fa-chart-column me-2 text-muted"></i>Resultados</a></li>{% endif %}
-                  <li><a class="dropdown-item" href="{% url 'salon_digital:qr_hoja' p.slug %}" target="_blank"><i class="fas fa-qrcode me-2 text-muted"></i>Código QR</a></li>
-                  {% if p.tipo == 'html' %}<li><button type="button" class="dropdown-item btn-compartir" data-tipo="pagina" data-id="{{ p.pk }}"><i class="fas fa-share-nodes me-2 text-muted"></i>Compartir</button></li>{% endif %}
-                  <li><a class="dropdown-item" href="/chat/colegas/muro/?compartir={{ p.pk }}&escribir=1"><i class="fas fa-users me-2 text-muted"></i>Publicar en la Sala de Profesores</a></li>
-                </ul>
+            <span class="md-pill">{% if p.tipo == 'sitio' %}Sitio HTML{% else %}Actividad HTML{% endif %}</span>
+            <a href="{{ p.ruta }}" target="_blank" rel="noopener" class="mm-carta-titulo" title="{{ p.titulo }}">{{ p.titulo }}</a>
+            <div class="md-meta">{% if p.captura_resultados %}{{ p.n_sesiones }} resultado{{ p.n_sesiones|pluralize }} · {% endif %}{{ p.visitas }} visita{{ p.visitas|pluralize }} · {{ p.actualizada_en|date:"d M" }}</div>
+            <div class="md-pie">
+              <div class="mm-acc">
+                <a class="btn btn-sm btn-primary mm-enviar-a" href="{{ p.ruta }}" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square me-1"></i>Abrir</a>
+                <div class="dropdown">
+                  <button class="btn btn-sm md-mas" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Opciones de {{ p.titulo }}"><i class="fas fa-ellipsis"></i></button>
+                  <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="{% url 'salon_digital:editar_pagina' p.slug %}"><i class="fas fa-pen me-2 text-muted"></i>Editar</a></li>
+                    {% if p.captura_resultados and p.endpoint_reescrito %}<li><a class="dropdown-item" href="{% url 'salon_digital:panel_resultados' acceso.cuenta.slug p.slug %}"><i class="fas fa-chart-column me-2 text-muted"></i>Resultados</a></li>{% endif %}
+                    <li><a class="dropdown-item" href="{% url 'salon_digital:qr_hoja' p.slug %}" target="_blank"><i class="fas fa-qrcode me-2 text-muted"></i>Código QR</a></li>
+                    {% if p.tipo == 'html' %}<li><button type="button" class="dropdown-item btn-compartir" data-tipo="pagina" data-id="{{ p.pk }}"><i class="fas fa-share-nodes me-2 text-muted"></i>Compartir</button></li>{% endif %}
+                    <li><a class="dropdown-item" href="/chat/colegas/muro/?compartir={{ p.pk }}&escribir=1"><i class="fas fa-users me-2 text-muted"></i>Publicar en la Sala de Profesores</a></li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
@@ -320,16 +325,116 @@
         {% endfor %}
       </div>
       {% else %}
-      <div class="text-center text-muted py-3 small">Todavía no ha subido actividades HTML. Suba un archivo .html (o un sitio .zip) y aparecerá aquí, listo para compartir con sus clases y colegas.</div>
+      <div class="md-vacio">Todavía no ha subido actividades HTML. Suba un archivo .html (o un sitio .zip) y aparecerá aquí, listo para compartir con sus clases y colegas.</div>
       {% endif %}
-      <style>
-        .mm-prev.t-html { background: linear-gradient(135deg, #38bdf8, #6366f1); }
-        .mm-estado { position: absolute; top: 8px; right: 8px; font-size: .68rem; font-weight: 700; border-radius: 99px; padding: 1px 8px; background: #e2e8f0; color: #334155; text-transform: capitalize; }
-        .mm-estado.e-abierta { background: #dcfce7; color: #166534; }
-        .mm-estado.e-programada { background: #fef3c7; color: #92400e; }
-        .mm-estado.e-cerrada, .mm-estado.e-suspendida { background: #fee2e2; color: #991b1b; }
-      </style>
+      {% endif %}
     </div>
+    <style>
+      .md { --md-tinta:#0f172a; --md-suave:#64748b; --md-borde:#e2e8f0; --md-marino:#1f2f57; margin-bottom: 16px; }
+      .md-cab { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; border-bottom:1px solid var(--md-borde); margin-bottom:14px; flex-wrap:wrap; }
+      .md-pest { display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; }
+      .md-pest a { padding:10px 12px; font-weight:600; color:var(--md-suave); text-decoration:none; border-bottom:3px solid transparent; margin-bottom:-1px; white-space:nowrap; }
+      .md-pest a span { font-weight:500; }
+      .md-pest a:hover { color:var(--md-tinta); }
+      .md-pest a.on { color:var(--md-tinta); border-bottom-color:var(--md-marino); }
+      .md-nuevo { background:var(--md-marino); color:#fff; border-radius:10px; font-weight:600; padding:8px 16px; margin-bottom:8px; }
+      .md-nuevo:hover { background:#16213f; color:#fff; }
+      .md-aviso { display:flex; align-items:center; gap:10px; background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:10px; padding:9px 14px; font-size:.9rem; margin-bottom:14px; }
+      .md-aviso a { color:#92400e; font-weight:700; }
+      .md-barra { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:14px; }
+      .md-buscar { position:relative; flex:0 1 240px; min-width:180px; margin:0; }
+      .md-buscar i { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#94a3b8; font-size:.85rem; }
+      .md-buscar input { padding-left:34px; border-radius:10px; height:38px; font-size:.92rem; }
+      .md-filtro { display:inline-flex; align-items:center; gap:6px; height:38px; padding:0 12px; border:1px solid #cbd5e1; background:#fff; border-radius:10px; color:#334155; font-size:.92rem; white-space:nowrap; }
+      .md-filtro b { font-weight:600; color:var(--md-tinta); max-width:150px; overflow:hidden; text-overflow:ellipsis; }
+      .md-filtro i { font-size:.7rem; color:var(--md-suave); margin-left:2px; }
+      .md-filtro:hover, .md-filtro.on { border-color:var(--md-marino); }
+      .md-filtro.on { background:#eef2ff; }
+      .md .dropdown-menu { max-height:340px; overflow:auto; font-size:.92rem; }
+      .md .dropdown-item.active, .md .dropdown-item:active { background:var(--md-marino); }
+      .md-n { color:#94a3b8; font-size:.8rem; margin-left:6px; }
+      .md .dropdown-item.active .md-n { color:#c7d2fe; }
+      .md-quitar { font-size:.88rem; color:var(--md-suave); text-decoration:none; }
+      .md-quitar:hover { color:#b91c1c; }
+      .md-derecha { display:flex; align-items:center; gap:8px; margin-left:auto; flex-wrap:wrap; }
+      .md-marcar { display:flex; align-items:center; gap:6px; font-size:.85rem; color:var(--md-suave); margin:0; white-space:nowrap; }
+      .md-vistas { display:inline-flex; background:#f1f5f9; border:1px solid var(--md-borde); border-radius:10px; padding:3px; }
+      .md-vistas a { display:flex; align-items:center; gap:6px; padding:5px 12px; border-radius:8px; color:var(--md-suave); text-decoration:none; font-size:.9rem; font-weight:600; }
+      .md-vistas a.on { background:#fff; color:var(--md-tinta); box-shadow:0 1px 2px rgba(15,23,42,.12); }
+      /* Colores por tipo: cabecera pastel, tinta del ícono y etiqueta */
+      .f-guia { --f:#d8e7fb; --t:#2f66ad; --p:#3b74c4; }
+      .f-taller { --f:#fbe8b5; --t:#a76a05; --p:#e3a321; }
+      .f-evaluacion { --f:#f9cfc4; --t:#c2412d; --p:#dc5a43; }
+      .f-cuadernillo { --f:#e5d8f6; --t:#7445b8; --p:#8b5cc9; }
+      .f-piar { --f:#cbe9e4; --t:#24756b; --p:#3a948a; }
+      .f-plan { --f:#d5f0da; --t:#2f7a45; --p:#3f9a58; }
+      .f-modelo { --f:#dde0fa; --t:#4651b8; --p:#5b66cc; }
+      .f-otro { --f:#e6eaf0; --t:#475569; --p:#64748b; }
+      .f-html { --f:#d4eefb; --t:#0c6b98; --p:#0e86bd; }
+      .md-grid { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:20px; margin-bottom:18px; }
+      @media (max-width: 1199px) { .md-grid { grid-template-columns:repeat(4, minmax(0, 1fr)); } }
+      @media (max-width: 991px) { .md-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; } }
+      @media (max-width: 639px) { .md-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; } }
+      .md .mm-carta { position:relative; background:#fff; border:1px solid var(--md-borde); border-radius:14px; padding:10px; display:flex; flex-direction:column; box-shadow:0 1px 3px rgba(15,23,42,.05); transition:box-shadow .15s, transform .15s; }
+      .md .mm-carta:hover { box-shadow:0 8px 20px rgba(15,23,42,.09); transform:translateY(-1px); }
+      .md-portada { display:grid; place-items:center; height:66px; border-radius:10px; background:var(--f); color:var(--t); font-size:1.65rem; text-decoration:none; }
+      .md .mm-carta > .mm-marca { position:absolute; top:16px; left:16px; width:1.1em; height:1.1em; margin:0; opacity:.55; }
+      .md .mm-carta:hover > .mm-marca, .md .mm-carta > .mm-marca:checked { opacity:1; }
+      .md .mm-formato { position:absolute; top:14px; right:16px; color:#f59e0b; }
+      .md .mm-carta-cuerpo { padding:10px 4px 2px; display:flex; flex-direction:column; flex:1; min-width:0; }
+      .md-pill { align-self:flex-start; display:inline-block; background:var(--p); color:#fff; font-size:.72rem; font-weight:600; border-radius:99px; padding:2px 9px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .md .mm-carta-titulo { margin-top:8px; font-weight:700; color:var(--md-tinta); text-decoration:none; line-height:1.25; font-size:.95rem; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:2.5em; }
+      .md .mm-carta-titulo:hover { color:var(--md-marino); text-decoration:underline; }
+      .md-meta { font-size:.78rem; color:var(--md-suave); margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .md-pie { margin-top:auto; padding-top:10px; }
+      .md-pie .mm-acc { justify-content:space-between; align-items:center; }
+      .md .mm-acc { display:flex; gap:6px; align-items:center; }
+      .md .mm-enviar, .md .mm-enviar-a { background:var(--md-marino); border-color:var(--md-marino); border-radius:7px; font-weight:600; font-size:.82rem; padding:3px 10px; }
+      .md .mm-enviar:hover, .md .mm-enviar-a:hover { background:#16213f; border-color:#16213f; }
+      .md-mas { border:0; background:transparent; color:var(--md-suave); padding:3px 8px; }
+      .md-mas:hover { background:#f1f5f9; color:var(--md-tinta); }
+      .md-vacio { grid-column:1/-1; text-align:center; color:var(--md-suave); padding:28px 12px; background:#fff; border:1px dashed #cbd5e1; border-radius:14px; }
+      .md-tabla-caja { background:#fff; border:1px solid var(--md-borde); border-radius:14px; overflow:hidden; margin-bottom:14px; }
+      .md-tabla { width:100%; border-collapse:collapse; table-layout:auto; }
+      .md-tabla th { font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--md-suave); font-weight:700; padding:12px 12px; border-bottom:1px solid var(--md-borde); white-space:nowrap; background:#fff; }
+      .md-tabla th a { color:inherit; text-decoration:none; }
+      .md-tabla th a i { font-size:.7rem; margin-left:3px; color:#cbd5e1; }
+      .md-tabla th a i.on, .md-tabla th a:hover i { color:var(--md-marino); }
+      .md-tabla td { padding:9px 12px; border-bottom:1px solid #eef2f7; font-size:.92rem; color:#334155; vertical-align:middle; }
+      .md-tabla tbody tr:last-child td { border-bottom:0; }
+      .md-tabla tbody tr:hover td { background:#f8fafc; }
+      .md-tabla .c-marca { width:36px; padding-right:0; }
+      .md-doc { display:flex; align-items:center; gap:10px; min-width:0; }
+      .md-ico { flex:none; width:28px; height:28px; border-radius:7px; background:var(--p); color:#fff; display:grid; place-items:center; font-size:.78rem; }
+      .md-doc-txt { min-width:0; }
+      .md-doc-txt a { color:var(--md-tinta); font-weight:600; text-decoration:none; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.3; }
+      .md-doc-txt a:hover { text-decoration:underline; }
+      .md-doc-meta { display:none; font-size:.78rem; color:var(--md-suave); }
+      .md-doc-tipo { display:none; }
+      .md-tabla .md-pill { background:var(--f); color:var(--t); }
+      .md-grado { display:inline-block; background:#eef2f7; color:#334155; border-radius:99px; padding:2px 10px; font-size:.82rem; font-weight:600; }
+      .md-tabla .mm-acc { justify-content:flex-end; }
+      @media (max-width: 991px) { .md-tabla .c-lg { display:none; } }
+      @media (max-width: 767px) { .md-tabla .c-md { display:none; } .md-doc-meta { display:block; } }
+      @media (max-width: 575px) { .md-tabla .c-sm { display:none; } .md-tabla .mm-enviar-txt, .md-tabla .c-xs { display:none; } .md-doc-tipo { display:inline; } .md-tabla td, .md-tabla th { padding-left:8px; padding-right:8px; } }
+      .md-pag { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; font-size:.9rem; }
+      .md-mostrando { color:var(--md-suave); }
+      .md-nums { display:flex; gap:4px; list-style:none; margin:0; padding:0; }
+      .md-nums a, .md-nums span { display:grid; place-items:center; min-width:34px; height:34px; padding:0 6px; border-radius:9px; color:#334155; text-decoration:none; font-weight:600; }
+      .md-nums a:hover { background:#f1f5f9; }
+      .md-nums a.on { background:var(--md-marino); color:#fff; box-shadow:inset 0 -3px 0 #f5b301; }
+      .md-nums .off { color:#cbd5e1; }
+      .md-nums .gap { color:var(--md-suave); }
+      .md-porpag { justify-self:end; }
+      @media (max-width: 639px) { .md-pag { grid-template-columns:1fr auto; } .md-pag nav { grid-column:1/-1; grid-row:1; justify-self:center; } .md-nums a, .md-nums span { min-width:30px; height:32px; } .md-buscar { flex:1 1 100%; } .md-derecha { margin-left:0; gap:6px; }
+        .md-filtro { padding:0 9px; font-size:.85rem; gap:4px; height:36px; } .md-filtro b { max-width:90px; } .md-barra { gap:6px; }
+        .md-vistas a { padding:5px 9px; font-size:.85rem; } .md-vistas a i { display:none; } .md-marcar { font-size:.8rem; }
+        .md-cab { flex-direction:column; align-items:stretch; gap:0; } .md-nuevo { margin:10px 0 0; } }
+      .md .mm-estado { position:absolute; top:14px; right:16px; font-size:.68rem; font-weight:700; border-radius:99px; padding:1px 8px; background:#e2e8f0; color:#334155; text-transform:capitalize; }
+      .md .mm-estado.e-abierta { background:#dcfce7; color:#166534; }
+      .md .mm-estado.e-programada { background:#fef3c7; color:#92400e; }
+      .md .mm-estado.e-cerrada, .md .mm-estado.e-suspendida { background:#fee2e2; color:#991b1b; }
+    </style>
     {% endif %}
 
     {% if conmigo and ver == 'banco' %}
@@ -397,10 +502,6 @@ document.querySelectorAll('.mm-enviar').forEach(function (b) {
 });
 </script>
 <script>
-// La ficha escogida queda a la vista aunque la fila tenga que desplazarse
-document.querySelectorAll('.mm-filtros .mf-fila').forEach(function (f) {
-  var on = f.querySelector('.mf-chip.on'); if (on && on.offsetLeft + on.offsetWidth > f.clientWidth) f.scrollLeft = on.offsetLeft - 40;
-});
 (function () {
   var lote = document.getElementById('mm-lote'); if (!lote) return;
   var marcas = [].slice.call(document.querySelectorAll('.mm-marca')), todos = document.getElementById('mm-marcar-todos');

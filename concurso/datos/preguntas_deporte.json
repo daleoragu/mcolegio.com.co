@@ -1,0 +1,1346 @@
+[
+ {
+  "clave": "edf-rf-01",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "La educación física en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Cómo nombra la Ley 115 de 1994 el área obligatoria y fundamental relacionada con el cuerpo y el movimiento?",
+  "opciones": [
+   "Educación corporal y salud.",
+   "Actividad física y vida saludable.",
+   "Educación física, recreación y deportes.",
+   "Deportes y gimnasia escolar."
+  ],
+  "correcta": 2,
+  "explicacion": "El artículo 23 de la Ley 115 incluye entre las áreas obligatorias y fundamentales la de «Educación física, recreación y deportes» (numeral 5).\n\nFuente: Ley 115 de 1994, art. 23",
+  "dificultad": 2,
+  "por_que": [
+   "Ese nombre no aparece en la Ley 115.",
+   "Es una expresión común, pero no es el nombre del área en la ley.",
+   "Es el numeral 5 del artículo 23.",
+   "La ley no reduce el área al deporte y la gimnasia."
+  ],
+  "pistas": [
+   "El nombre tiene tres partes."
+  ]
+ },
+ {
+  "clave": "edf-rf-02",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "La educación física en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Qué define el artículo 10 de la Ley 181 de 1995?",
+  "opciones": [
+   "La educación física como disciplina científica cuyo objeto es la expresión corporal y la incidencia del movimiento en el desarrollo integral.",
+   "Las funciones de las federaciones deportivas.",
+   "La jornada escolar de los docentes de educación física.",
+   "El deporte profesional y sus formas de remuneración."
+  ],
+  "correcta": 0,
+  "explicacion": "Artículo 10: «Entiéndese por Educación Física la disciplina científica cuyo objeto de estudio es la expresión corporal del hombre y la incidencia del movimiento en el desarrollo integral y en el mejoramiento de la salud y calidad de vida de los individuos».\n\nFuente: Ley 181 de 1995, art. 10",
+  "dificultad": 2,
+  "por_que": [
+   "Es la definición del artículo 10.",
+   "No es el contenido del artículo 10.",
+   "La Ley 181 no regula la jornada docente.",
+   "Eso lo trata el artículo 16 entre las formas del deporte."
+  ],
+  "pistas": [
+   "Piense en una definición del área."
+  ]
+ },
+ {
+  "clave": "edf-rf-03",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "La educación física en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "Según el artículo 11 de la Ley 181 de 1995, ¿quién tiene la responsabilidad de dirigir, orientar, capacitar y controlar el desarrollo de los currículos del área de educación física en el sistema educativo?",
+  "opciones": [
+   "Las federaciones deportivas nacionales.",
+   "Cada docente de educación física, sin orientación nacional.",
+   "El Ministerio de Educación Nacional.",
+   "El Ministerio del Deporte."
+  ],
+  "correcta": 2,
+  "explicacion": "El artículo 11 asigna al Ministerio de Educación Nacional «la responsabilidad de dirigir, orientar, capacitar y controlar el desarrollo de los currículos del área de Educación Física». La educación física extraescolar corresponde al ente deportivo nacional (art. 12).\n\nFuente: Ley 181 de 1995, arts. 11 y 12",
+  "dificultad": 3,
+  "por_que": [
+   "Las federaciones hacen parte del deporte asociado.",
+   "Los docentes trabajan con los referentes nacionales y el PEI.",
+   "Es lo que dice el artículo 11.",
+   "Al antiguo Coldeportes (hoy Ministerio del Deporte) le corresponde la educación física extraescolar (art. 12)."
+  ],
+  "pistas": [
+   "Distinga la educación física escolar de la extraescolar."
+  ]
+ },
+ {
+  "clave": "edf-rf-04",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "La educación física en la ley y sus referentes",
+  "contexto": "Al revisar el PEI de un colegio se encuentra el plan de área de educación física, pero ningún proyecto complementario del área.",
+  "enunciado": "¿Qué exige la Ley 934 de 2004?",
+  "opciones": [
+   "Que los proyectos solo se hagan en la básica primaria.",
+   "Que el área se reemplace por escuelas deportivas en contrajornada.",
+   "Nada más: el plan de área es suficiente.",
+   "Que el PEI incluya, además del plan integral del área, las acciones o proyectos pedagógicos complementarios."
+  ],
+  "correcta": 3,
+  "explicacion": "El artículo 2 dice que el PEI debe incluir, «además del plan integral del área de la Educación Física, Recreación y Deporte, las acciones o proyectos pedagógicos complementarios del área», en todos los niveles.\n\nFuente: Ley 934 de 2004, art. 2",
+  "dificultad": 3,
+  "por_que": [
+   "Los proyectos se desarrollan en todos los niveles de la institución.",
+   "Las escuelas deportivas complementan, no reemplazan el área.",
+   "La ley pide también los proyectos complementarios.",
+   "Es el artículo 2 de la Ley 934."
+  ],
+  "pistas": [
+   "La ley habla de algo «además» del plan de área."
+  ]
+ },
+ {
+  "clave": "edf-rf-05",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "La educación física en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Cuáles son las competencias específicas del área según el Documento 15 del MEN?",
+  "opciones": [
+   "Fuerza, velocidad y resistencia.",
+   "Motriz, expresiva corporal y axiológica corporal.",
+   "Interpretativa, argumentativa y propositiva.",
+   "Física, técnica y táctica."
+  ],
+  "correcta": 1,
+  "explicacion": "El Documento 15 formula tres competencias específicas: «la competencia motriz, la expresiva corporal y la axiológica corporal» (pág. 11).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 11",
+  "dificultad": 3,
+  "por_que": [
+   "Son capacidades físicas, no competencias.",
+   "Son las tres competencias del documento.",
+   "Son competencias generales de evaluación, no las específicas del área.",
+   "Son dimensiones del entrenamiento deportivo."
+  ],
+  "pistas": [
+   "Una tiene que ver con los valores."
+  ]
+ },
+ {
+  "clave": "edf-rf-06",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "La educación física en la ley y sus referentes",
+  "contexto": "Un colega afirma: «Mi clase es buena porque al final del año todos dominan la técnica del voleibol».",
+  "enunciado": "¿Qué le respondería con base en el Documento 15?",
+  "opciones": [
+   "Que no es suficiente adquirir destrezas: la técnica cobra sentido cuando se integra con conocimientos, expresión y valores para actuar en contextos variados.",
+   "Que tiene razón: el fin del área es dominar la técnica deportiva.",
+   "Que debería enseñar todos los deportes olímpicos en un año.",
+   "Que la técnica no se debe enseñar nunca en el colegio."
+  ],
+  "correcta": 0,
+  "explicacion": "El documento afirma que en la enseñanza «no es suficiente la adquisición de destrezas o el perfeccionamiento de nuevas formas de movimiento» (pág. 13) y que el aprendizaje de las técnicas motrices no tiene un fin en sí mismo (pág. 50).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), págs. 13 y 50",
+  "dificultad": 4,
+  "por_que": [
+   "Es lo que plantea el documento sobre la enseñanza por competencias.",
+   "El documento dice lo contrario: la destreza sola no basta.",
+   "Cubrir más deportes no resuelve el problema de fondo.",
+   "La técnica sí se enseña, pero no es un fin en sí misma."
+  ],
+  "pistas": [
+   "Hay dos opciones extremas: descártelas."
+  ]
+ },
+ {
+  "clave": "edf-mf-01",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Grandes metas de formación del área",
+  "contexto": "",
+  "enunciado": "¿Cuál de estas es una de las grandes metas de formación del área según el Documento 15?",
+  "opciones": [
+   "Preparar a todos los estudiantes para el deporte profesional.",
+   "Seleccionar a los estudiantes con mejores condiciones para competir.",
+   "Reemplazar el descanso por entrenamientos obligatorios.",
+   "Desarrollar una pedagogía de la inclusión de todas las personas en las prácticas del área."
+  ],
+  "correcta": 3,
+  "explicacion": "El documento propone seis metas: cultivo personal, formación en la complejidad, cultura física, cultura ciudadana y paz, educación ecológica y pedagogía de la inclusión (págs. 14 a 17).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), págs. 14 a 17",
+  "dificultad": 2,
+  "por_que": [
+   "El área es formativa, no de alto rendimiento.",
+   "La selección excluye y contradice la meta de inclusión.",
+   "No es una meta del documento.",
+   "Es la sexta meta del documento."
+  ],
+  "pistas": [
+   "Busque la opción que no excluye a nadie."
+  ]
+ },
+ {
+  "clave": "edf-mf-02",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Grandes metas de formación del área",
+  "contexto": "Un estudiante con discapacidad física es enviado siempre a la biblioteca durante la clase de educación física.",
+  "enunciado": "¿Qué plantea el Documento 15?",
+  "opciones": [
+   "Que la inclusión solo aplica a la básica primaria.",
+   "Que es correcto si la familia lo autoriza.",
+   "Que basta con calificarle un trabajo escrito sobre deportes.",
+   "Que ninguna persona puede ser excluida de la práctica por razones de discapacidad u otra condición; el trabajo se adapta a sus necesidades."
+  ],
+  "correcta": 3,
+  "explicacion": "El documento afirma: «Ninguna persona puede ser excluida ni marginada de la práctica de la Educación Física, Recreación y Deporte al invocar razones de discapacidad u otra condición» (pág. 16). Se conecta con los ajustes razonables del Decreto 1421 de 2017.\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 16; Decreto 1421 de 2017",
+  "dificultad": 3,
+  "por_que": [
+   "La meta aplica a todos los niveles.",
+   "La exclusión no se justifica por una autorización.",
+   "Reemplazar la práctica por un escrito lo deja por fuera del área.",
+   "Es la meta de pedagogía de la inclusión."
+  ],
+  "pistas": [
+   "Piense en ajustes, no en excluir."
+  ]
+ },
+ {
+  "clave": "edf-mf-03",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Grandes metas de formación del área",
+  "contexto": "",
+  "enunciado": "Según la meta de «cultivo personal desde la realidad corporal», ¿cuáles son propósitos fundamentales de la enseñanza de la educación física?",
+  "opciones": [
+   "Aumentar al máximo la carga de ejercicio en cada clase.",
+   "Memorizar los reglamentos de todos los deportes.",
+   "El respeto por los ritmos vitales, la sana alimentación, los hábitos de higiene, el cuidado del ambiente y de los espacios públicos.",
+   "Ganar los juegos intercolegiados y obtener medallas."
+  ],
+  "correcta": 2,
+  "explicacion": "El documento dice que son propósitos fundamentales «el respeto por los ritmos vitales, la sana alimentación, los hábitos de higiene, el cuidado del medio ambiente y de los espacios públicos» (pág. 14).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 14",
+  "dificultad": 3,
+  "por_que": [
+   "Va contra el respeto por los ritmos vitales.",
+   "Conocer reglas ayuda, pero no es el propósito central.",
+   "Es la formulación del documento.",
+   "Los resultados competitivos no son propósitos fundamentales del área escolar."
+  ],
+  "pistas": [
+   "Piense en salud y hábitos."
+  ]
+ },
+ {
+  "clave": "edf-mf-04",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Grandes metas de formación del área",
+  "contexto": "Para el día de la identidad, el docente organiza un festival de juegos tradicionales de la región en el que los estudiantes investigan con sus abuelos las reglas.",
+  "enunciado": "¿Qué meta de formación se trabaja principalmente?",
+  "opciones": [
+   "Contribuir a la construcción de la cultura física y a la valoración de sus expresiones autóctonas.",
+   "Apoyar una educación ecológica.",
+   "Desarrollar la condición física aeróbica.",
+   "Preparar para el deporte de alto rendimiento."
+  ],
+  "correcta": 0,
+  "explicacion": "Esta meta busca valorar saberes y prácticas de la propia cultura: el estudiante se reconoce como conocedor y practicante de las expresiones culturales que reflejan su identidad (pág. 15).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 15",
+  "dificultad": 3,
+  "por_que": [
+   "Los juegos tradicionales son expresiones autóctonas de la cultura física.",
+   "La actividad no se centra en el ambiente.",
+   "Puede haber esfuerzo físico, pero no es lo central.",
+   "No es una actividad de alto rendimiento."
+  ],
+  "pistas": [
+   "Fíjese en «tradicionales» y «región»."
+  ]
+ },
+ {
+  "clave": "edf-mf-05",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Grandes metas de formación del área",
+  "contexto": "",
+  "enunciado": "Según el Documento 15, el área orienta al estudiante para desenvolverse en los eventos deportivos y recreativos en distintos papeles. ¿Cuáles?",
+  "opciones": [
+   "Solo como espectador crítico.",
+   "Como espectador, participante, director, juez u organizador.",
+   "Solo como jugador titular.",
+   "Como patrocinador y vendedor de productos deportivos."
+  ],
+  "correcta": 1,
+  "explicacion": "El documento dice que el área orienta al sujeto para desenvolverse «como espectador, participante, director, juez u organizador de tales eventos» (pág. 15).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 15",
+  "dificultad": 3,
+  "por_que": [
+   "Es uno de los papeles, pero no el único.",
+   "Es la lista del documento.",
+   "El documento reconoce varios papeles, no solo el de jugador.",
+   "No son papeles que mencione el documento."
+  ],
+  "pistas": [
+   "Son cinco papeles."
+  ]
+ },
+ {
+  "clave": "edf-mf-06",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Grandes metas de formación del área",
+  "contexto": "Un curso organiza una salida a un humedal: caminan, reconocen la fauna, recogen residuos y luego conversan sobre cómo el cuidado del cuerpo se parece al cuidado del entorno.",
+  "enunciado": "¿Qué meta del área es la más directa en esta actividad?",
+  "opciones": [
+   "Promover el deporte competitivo.",
+   "Preparar pruebas de condición física.",
+   "Apoyar una educación ecológica, base de una nueva conciencia sobre el medio ambiente.",
+   "Desarrollar la competencia expresiva corporal con danzas."
+  ],
+  "correcta": 2,
+  "explicacion": "El documento afirma: «Cuidar el entorno, como se cuida el propio cuerpo, es un criterio acertado» para experimentar nuevas interacciones con el ambiente (pág. 16).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 16",
+  "dificultad": 4,
+  "por_que": [
+   "No hay competencia en la actividad.",
+   "La caminata no tiene ese propósito.",
+   "El documento propone cuidar el entorno como se cuida el propio cuerpo.",
+   "No se trabajan danzas ni lenguajes corporales."
+  ],
+  "pistas": [
+   "Fíjese en el humedal y los residuos."
+  ]
+ },
+ {
+  "clave": "edf-cm-01",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia motriz",
+  "contexto": "",
+  "enunciado": "¿Cuáles son los componentes de la competencia motriz según el Documento 15?",
+  "opciones": [
+   "Desarrollo motor, técnicas del cuerpo, condición física y lúdica motriz.",
+   "Cuidado de sí mismo e interacción social.",
+   "Táctica, estrategia y reglamento.",
+   "Lenguajes corporales y regulación emocional."
+  ],
+  "correcta": 0,
+  "explicacion": "El documento define la competencia motriz como el conocimiento y desarrollo del cuerpo, las condiciones físicas, las actitudes lúdicas y las técnicas de movimiento: «La competencia motriz comprende el conocimiento y desarrollo del cuerpo, las condiciones físicas para enfrentar distintas tareas en situaciones diversas» (pág. 30).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 30",
+  "dificultad": 2,
+  "por_que": [
+   "Son los cuatro componentes que aparecen en los desempeños.",
+   "Son los componentes de la axiológica corporal.",
+   "Son aspectos del deporte, no los componentes de la competencia.",
+   "Corresponden a la expresiva corporal."
+  ],
+  "pistas": [
+   "Uno de los componentes tiene que ver con el juego."
+  ]
+ },
+ {
+  "clave": "edf-cm-02",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia motriz",
+  "contexto": "",
+  "enunciado": "El Documento 15 toma de Mauss el concepto de «técnicas del cuerpo». ¿Qué significa?",
+  "opciones": [
+   "Los gestos deportivos de alto rendimiento.",
+   "Las pruebas de medición de la condición física.",
+   "Actos tradicionales eficaces para desenvolverse en la vida, determinados por la cultura.",
+   "Los ejercicios de gimnasia correctiva."
+  ],
+  "correcta": 2,
+  "explicacion": "Para Mauss, las técnicas del cuerpo son «todo acto tradicional eficaz para el desenvolvimiento en la vida, determinado por las características de la cultura» (pág. 31). Están en la vida cotidiana, no solo en el deporte.\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 31",
+  "dificultad": 3,
+  "por_que": [
+   "Las técnicas del cuerpo no se limitan a la destreza deportiva.",
+   "No es el concepto de Mauss.",
+   "Es la definición que cita el documento.",
+   "No es el concepto de Mauss."
+  ],
+  "pistas": [
+   "Piense en la cultura."
+  ]
+ },
+ {
+  "clave": "edf-cm-03",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia motriz",
+  "contexto": "En 2.° de primaria, la docente propone circuitos con desplazamientos, saltos, giros y lanzamientos, en los que cada niño explora diferentes formas de moverse.",
+  "enunciado": "¿Qué componente de la competencia motriz se trabaja principalmente?",
+  "opciones": [
+   "La interacción social.",
+   "El desarrollo motor.",
+   "Los lenguajes corporales.",
+   "La condición física de alto rendimiento."
+  ],
+  "correcta": 1,
+  "explicacion": "En los primeros grados, los desempeños del documento parten de explorar posibilidades de movimiento del cuerpo a nivel global y segmentario. Es el componente de desarrollo motor.\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), desempeños de 1.° a 3.°",
+  "dificultad": 3,
+  "por_que": [
+   "Es un componente de la axiológica corporal.",
+   "La exploración de patrones básicos de movimiento es desarrollo motor.",
+   "Corresponde a la expresiva corporal.",
+   "No se busca rendimiento en primaria."
+  ],
+  "pistas": [
+   "Fíjese en la exploración de movimientos básicos."
+  ]
+ },
+ {
+  "clave": "edf-cm-04",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia motriz",
+  "contexto": "",
+  "enunciado": "Según el Documento 15, ¿qué fenómenos contemporáneos se relacionan con el uso, el concepto y la imagen del cuerpo y justifican una educación física atenta a la salud?",
+  "opciones": [
+   "La escasez de entrenadores profesionales.",
+   "El sedentarismo, la obesidad, la anorexia y la bulimia.",
+   "El exceso de competencias deportivas.",
+   "La falta de estadios y coliseos."
+  ],
+  "correcta": 1,
+  "explicacion": "El documento menciona «Fenómenos contemporáneos como el sedentarismo, la obesidad, la anorexia y la bulimia» (pág. 33), conectados con el cuidado de sí y el desarrollo de las capacidades físicas.\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 33",
+  "dificultad": 3,
+  "por_que": [
+   "No es lo que menciona el documento.",
+   "Es la lista del documento.",
+   "No es lo que menciona el documento.",
+   "No es lo que menciona el documento en este punto."
+  ],
+  "pistas": [
+   "Piense en salud e imagen corporal."
+  ]
+ },
+ {
+  "clave": "edf-cm-05",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia motriz",
+  "contexto": "Un grupo de 6.° inventa un juego nuevo con una pelota y conos; disfrutan tanto que lo siguen jugando en el descanso.",
+  "enunciado": "¿Qué componente de la competencia motriz se evidencia con más claridad?",
+  "opciones": [
+   "La lúdica motriz.",
+   "Las técnicas del cuerpo de alto rendimiento.",
+   "El cuidado de sí mismo.",
+   "La condición física."
+  ],
+  "correcta": 0,
+  "explicacion": "El documento dice: «A la Lúdica se reconoce como la forma de ser y actuar en el mundo.» (pág. 33). Como componente de la competencia motriz, se caracteriza por los aprendizajes alcanzados en el juego.\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 33",
+  "dificultad": 3,
+  "por_que": [
+   "En la lúdica el placer por la actividad misma es lo esperado.",
+   "No se describe una técnica especializada.",
+   "Es un componente de la axiológica corporal.",
+   "No se busca mejorar una capacidad física."
+  ],
+  "pistas": [
+   "Fíjese en el disfrute y la creación del juego."
+  ]
+ },
+ {
+  "clave": "edf-cm-06",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia motriz",
+  "contexto": "",
+  "enunciado": "Según el Documento 15, ¿cuándo es competente un estudiante en la acción motriz?",
+  "opciones": [
+   "Cuando gana las competencias deportivas del colegio.",
+   "Cuando estructura su motricidad, desarrolla su condición física y utiliza técnicas del cuerpo y del movimiento en diversos contextos.",
+   "Cuando repite un gesto técnico de forma idéntica al modelo.",
+   "Cuando supera una marca estándar en una prueba física."
+  ],
+  "correcta": 1,
+  "explicacion": "«El estudiante es competente en la acción motriz cuando estructura su motricidad, desarrolla su condición física y utiliza técnicas del cuerpo y del movimiento en diversos contextos.» (pág. 33).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 33",
+  "dificultad": 4,
+  "por_que": [
+   "Ganar no define la competencia.",
+   "Es la formulación textual del documento.",
+   "La repetición sin contexto no es competencia.",
+   "Una marca es solo un indicador cuantitativo."
+  ],
+  "pistas": [
+   "La clave es «en diversos contextos»."
+  ]
+ },
+ {
+  "clave": "edf-ce-01",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia expresiva corporal",
+  "contexto": "",
+  "enunciado": "¿Qué se entiende por competencia expresiva corporal según el Documento 15?",
+  "opciones": [
+   "El conocimiento de los reglamentos deportivos.",
+   "La resistencia aeróbica en pruebas largas.",
+   "La capacidad de correr más rápido que los demás.",
+   "El conocimiento de sí mismo (ideas, sentimientos, emociones), las técnicas para canalizar la emocionalidad y la disponibilidad corporal y comunicativa."
+  ],
+  "correcta": 3,
+  "explicacion": "La competencia expresiva corporal «se entiende como el conjunto de conocimientos acerca de sí mismo (ideas, sentimientos, emociones)», de técnicas para canalizar la emocionalidad y de disponibilidad comunicativa (pág. 35).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 35",
+  "dificultad": 2,
+  "por_que": [
+   "No es la expresiva corporal.",
+   "Es una capacidad física (resistencia).",
+   "Es una capacidad física (velocidad).",
+   "Es la definición del documento."
+  ],
+  "pistas": [
+   "Piense en emociones y comunicación."
+  ]
+ },
+ {
+  "clave": "edf-ce-02",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia expresiva corporal",
+  "contexto": "Después de un partido muy tenso, el docente dirige cinco minutos de respiración consciente y pide a cada estudiante mostrar con el cuerpo cómo se siente.",
+  "enunciado": "¿Qué competencia trabaja principalmente?",
+  "opciones": [
+   "Ninguna: es tiempo perdido de clase.",
+   "La competencia motriz, componente condición física.",
+   "La competencia matemática.",
+   "La competencia expresiva corporal."
+  ],
+  "correcta": 3,
+  "explicacion": "El documento pide desarrollar técnicas de orientación y canalización de emociones y la comunicación a través de la corporeidad (pág. 36). En 4.° y 5.° los desempeños incluyen la regulación emocional en situaciones de juego.\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 36",
+  "dificultad": 3,
+  "por_que": [
+   "Regular la emoción es parte de la formación del área.",
+   "No se busca mejorar una capacidad física.",
+   "No se trabaja el pensamiento matemático.",
+   "Regular y expresar emociones con el cuerpo es el núcleo de la expresiva corporal."
+  ],
+  "pistas": [
+   "Fíjese en la emoción después del partido."
+  ]
+ },
+ {
+  "clave": "edf-ce-03",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia expresiva corporal",
+  "contexto": "",
+  "enunciado": "Para el Documento 15, ¿qué se requiere desarrollar en la competencia expresiva corporal?",
+  "opciones": [
+   "Táctica, estrategia, reglamento y arbitraje.",
+   "Fuerza, velocidad, resistencia y flexibilidad.",
+   "Creatividad, comunicación, técnicas de orientación y canalización de emociones, y autonomía.",
+   "Puntualidad, uniforme, asistencia y orden."
+  ],
+  "correcta": 2,
+  "explicacion": "El documento enumera: «Creatividad, para explorar diversos lenguajes de expresión corporal», comunicación, técnicas de canalización de emociones y autonomía (pág. 36).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 36",
+  "dificultad": 3,
+  "por_que": [
+   "Son aspectos del deporte.",
+   "Son capacidades físicas condicionales.",
+   "Es la lista del documento.",
+   "Son normas de convivencia, no elementos de esta competencia."
+  ],
+  "pistas": [
+   "Una empieza por «creati-»."
+  ]
+ },
+ {
+  "clave": "edf-ce-04",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia expresiva corporal",
+  "contexto": "En 9.°, los estudiantes crean en grupos una coreografía con música tradicional y explican qué quisieron comunicar con cada movimiento.",
+  "enunciado": "¿Qué componente se trabaja de forma central?",
+  "opciones": [
+   "La técnica deportiva del fútbol.",
+   "Los lenguajes corporales de la competencia expresiva.",
+   "El cuidado de sí de la competencia axiológica.",
+   "La condición física de la competencia motriz."
+  ],
+  "correcta": 1,
+  "explicacion": "El documento dice que «Todo movimiento humano tiene un propósito y su realización contiene un significado» (pág. 36): los lenguajes corporales permiten expresar y comunicar ideas y emociones.\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 36",
+  "dificultad": 3,
+  "por_que": [
+   "No se trabaja un deporte.",
+   "Crear y comunicar con movimientos es trabajar lenguajes corporales.",
+   "No se centra en hábitos o autocuidado.",
+   "La danza mueve el cuerpo, pero aquí el énfasis está en comunicar."
+  ],
+  "pistas": [
+   "Fíjese en «comunicar»."
+  ]
+ },
+ {
+  "clave": "edf-ce-05",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia expresiva corporal",
+  "contexto": "",
+  "enunciado": "Un estudiante muy tímido se niega a participar en una actividad de dramatización frente al curso. ¿Qué actuación es más coherente con la competencia expresiva corporal?",
+  "opciones": [
+   "Proponer primero trabajo en parejas o grupos pequeños y aumentar gradualmente la exposición, respetando su proceso.",
+   "Bajarle la nota sin conversar con él.",
+   "Excluirlo de las actividades expresivas el resto del año.",
+   "Obligarlo a presentarse solo frente a todos para que supere el miedo."
+  ],
+  "correcta": 0,
+  "explicacion": "El documento incluye entre las técnicas de esta competencia «superar miedos» y «aceptar su cuerpo», y pide autonomía para dirigir el propio proceso de desarrollo (págs. 35 y 36).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), págs. 35 y 36",
+  "dificultad": 3,
+  "por_que": [
+   "La competencia busca canalizar emociones y superar miedos con autonomía.",
+   "Sancionar no ayuda a desarrollar la competencia.",
+   "Excluir le quita la oportunidad de aprender.",
+   "Forzar la exposición puede aumentar el miedo y la vergüenza."
+  ],
+  "pistas": [
+   "Busque la opción gradual y respetuosa."
+  ]
+ },
+ {
+  "clave": "edf-ce-06",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia expresiva corporal",
+  "contexto": "",
+  "enunciado": "¿Por qué el Documento 15 relaciona la competencia expresiva corporal con las competencias comunicativas?",
+  "opciones": [
+   "Porque el docente explica oralmente cada ejercicio.",
+   "Porque el gesto, la postura y el movimiento son formas de emitir y recibir mensajes, y todo movimiento contiene un significado.",
+   "Porque en la clase se escriben resúmenes de los reglamentos.",
+   "Porque los estudiantes deben aprender vocabulario en inglés de los deportes."
+  ],
+  "correcta": 1,
+  "explicacion": "El documento pide desarrollar la «comunicación, al emitir y recibir mensajes a través de la corporeidad» y recuerda que todo movimiento humano tiene un significado (pág. 36).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 36",
+  "dificultad": 4,
+  "por_que": [
+   "La explicación del docente no es la competencia del estudiante.",
+   "La comunicación corporal es parte del núcleo de esta competencia.",
+   "Escribir puede ayudar, pero no explica la relación central.",
+   "No es la relación que plantea el documento."
+  ],
+  "pistas": [
+   "Piense en el cuerpo como lenguaje."
+  ]
+ },
+ {
+  "clave": "edf-ca-01",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia axiológica corporal",
+  "contexto": "",
+  "enunciado": "¿Cuáles son los componentes de la competencia axiológica corporal?",
+  "opciones": [
+   "La fuerza y la resistencia.",
+   "La técnica y la táctica.",
+   "El ritmo y la danza.",
+   "El cuidado de sí mismo y la interacción social."
+  ],
+  "correcta": 3,
+  "explicacion": "El documento dice: «En ella se integran dos componentes: el cuidado de sí mismo y la interacción social.» (pág. 39).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 39",
+  "dificultad": 2,
+  "por_que": [
+   "Son capacidades físicas.",
+   "Son aspectos del deporte.",
+   "Se relacionan con la expresiva corporal.",
+   "Es la formulación del documento."
+  ],
+  "pistas": [
+   "Uno mira hacia sí; el otro, hacia los demás."
+  ]
+ },
+ {
+  "clave": "edf-ca-02",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia axiológica corporal",
+  "contexto": "En un partido, una estudiante reconoce que tocó el balón con la mano aunque el árbitro no lo vio, y lo informa.",
+  "enunciado": "¿Qué componente de qué competencia evidencia?",
+  "opciones": [
+   "La interacción social, de la competencia axiológica corporal.",
+   "La condición física, de la competencia motriz.",
+   "Las técnicas del cuerpo, de la competencia motriz.",
+   "Los lenguajes corporales, de la competencia expresiva."
+  ],
+  "correcta": 0,
+  "explicacion": "La axiológica corporal se fundamenta en reconocer y valorar el cuerpo en su manifestación personal y relacional; el respeto a las reglas y a los otros hace parte de la interacción social (pág. 39).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 39",
+  "dificultad": 3,
+  "por_que": [
+   "El juego limpio y el respeto a las reglas son interacción social.",
+   "No se trata de una capacidad física.",
+   "No se trata de un gesto técnico.",
+   "No hay expresión de emociones como propósito."
+  ],
+  "pistas": [
+   "Piense en el juego limpio."
+  ]
+ },
+ {
+  "clave": "edf-ca-03",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia axiológica corporal",
+  "contexto": "Un estudiante de 11.° diseña su propio plan semanal de actividad física, alimentación y descanso, y lo ajusta según cómo se siente.",
+  "enunciado": "¿Qué componente de la competencia axiológica corporal se evidencia?",
+  "opciones": [
+   "La lúdica motriz.",
+   "La interacción social.",
+   "Los lenguajes corporales.",
+   "El cuidado de sí mismo."
+  ],
+  "correcta": 3,
+  "explicacion": "El documento describe el cuidado de sí como el equilibrio entre trabajo, descanso y recuperación, y la claridad sobre hábitos alimenticios saludables (pág. 40). En 10.° y 11.° el estudiante organiza su plan de actividad física según sus intereses.\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 40",
+  "dificultad": 3,
+  "por_que": [
+   "Es un componente de la competencia motriz y se centra en el juego.",
+   "No se describe la relación con los otros.",
+   "Pertenece a la expresiva corporal.",
+   "Planear hábitos saludables con autonomía es cuidado de sí."
+  ],
+  "pistas": [
+   "Fíjese en hábitos y descanso."
+  ]
+ },
+ {
+  "clave": "edf-ca-04",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia axiológica corporal",
+  "contexto": "",
+  "enunciado": "¿Qué aporta la educación física a las competencias ciudadanas, según el Documento 15?",
+  "opciones": [
+   "El aprendizaje de la Constitución artículo por artículo.",
+   "Vivencias de respeto y tolerancia de la diversidad y la diferencia, con las que es posible la convivencia pacífica.",
+   "La elección del personero estudiantil.",
+   "Nada: son ámbitos separados."
+  ],
+  "correcta": 1,
+  "explicacion": "El área, por su naturaleza práctica y vivencial, «proporciona vivencias de respeto y tolerancia de la diversidad y la diferencia» (pág. 42).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 42",
+  "dificultad": 3,
+  "por_que": [
+   "No es lo que plantea el documento.",
+   "Es lo que dice el documento sobre la relación con las competencias ciudadanas.",
+   "Es un proceso del gobierno escolar, no un aporte del área.",
+   "El documento sí establece la relación."
+  ],
+  "pistas": [
+   "Piense en lo que se vive en el juego."
+  ]
+ },
+ {
+  "clave": "edf-ca-05",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia axiológica corporal",
+  "contexto": "Durante un torneo intercursos hay discusiones fuertes entre equipos por el arbitraje.",
+  "enunciado": "¿Qué estrategia es más coherente con la competencia axiológica corporal?",
+  "opciones": [
+   "Detener el juego para acordar reglas con los equipos, rotar el arbitraje entre estudiantes y cerrar con una reflexión sobre lo ocurrido.",
+   "Sancionar con ejercicio físico extra a los que protestan.",
+   "Dejar que los equipos resuelvan solos sin intervenir.",
+   "Cancelar el torneo y no volver a hacer competencias."
+  ],
+  "correcta": 0,
+  "explicacion": "La competencia axiológica corporal integra la interacción social; el documento destaca la importancia de las reglas en la acción colectiva y la construcción de acuerdos (págs. 15 y 39).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), págs. 15 y 39",
+  "dificultad": 3,
+  "por_que": [
+   "El juego se vuelve un laboratorio de normas y acuerdos.",
+   "Usar el ejercicio como castigo contradice el cuidado de sí.",
+   "Sin acompañamiento el conflicto puede escalar.",
+   "Suprimir la competencia elimina la oportunidad de aprender a convivir."
+  ],
+  "pistas": [
+   "Busque acuerdos, no castigos."
+  ]
+ },
+ {
+  "clave": "edf-ca-06",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia axiológica corporal",
+  "contexto": "",
+  "enunciado": "¿Qué entiende el Documento 15 por competencia axiológica corporal en su sentido más amplio?",
+  "opciones": [
+   "El cumplimiento del reglamento disciplinario del colegio.",
+   "La memorización de una lista de valores deportivos.",
+   "La medición de los valores de fuerza y resistencia.",
+   "La construcción, mediante la vivencia del juego y de la actividad física, de una forma de ser humano en el mundo."
+  ],
+  "correcta": 3,
+  "explicacion": "«La competencia axiológica corporal corresponde entonces a la construcción, mediante la vivencia del juego y de la actividad física, de una forma de ser humano en el mundo.» (pág. 40).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 40",
+  "dificultad": 4,
+  "por_que": [
+   "No se reduce a la disciplina.",
+   "Los valores se viven, no solo se memorizan.",
+   "Confunde «valor» con una medida física.",
+   "Es la formulación textual del documento."
+  ],
+  "pistas": [
+   "La clave es «vivencia»."
+  ]
+ },
+ {
+  "clave": "edf-dr-01",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Deporte, recreación y tiempo libre",
+  "contexto": "",
+  "enunciado": "¿Cómo define la Ley 181 de 1995 la recreación?",
+  "opciones": [
+   "Como la práctica de deportes de competencia.",
+   "Como el tiempo de descanso sin ninguna actividad.",
+   "Como un proceso de acción participativa y dinámica que facilita entender la vida como una vivencia de disfrute, creación y libertad.",
+   "Como un programa exclusivo para adultos mayores."
+  ],
+  "correcta": 2,
+  "explicacion": "Artículo 5: la recreación «Es un proceso de acción participativa y dinámica, que facilita entender la vida como una vivencia de disfrute, creación y libertad».\n\nFuente: Ley 181 de 1995, art. 5",
+  "dificultad": 2,
+  "por_que": [
+   "La competencia es una forma del deporte.",
+   "La recreación es participativa y dinámica.",
+   "Es la definición del artículo 5.",
+   "La recreación es para todas las edades."
+  ],
+  "pistas": [
+   "Piense en disfrute y libertad."
+  ]
+ },
+ {
+  "clave": "edf-dr-02",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Deporte, recreación y tiempo libre",
+  "contexto": "",
+  "enunciado": "Según el artículo 16 de la Ley 181, ¿qué caracteriza al deporte formativo?",
+  "opciones": [
+   "Lo organizan entidades privadas jerarquizadas.",
+   "Admite a competidores remunerados.",
+   "Busca contribuir al desarrollo integral del individuo y comprende iniciación, fundamentación y perfeccionamiento.",
+   "Su objetivo primordial es lograr un nivel técnico calificado en torneos."
+  ],
+  "correcta": 2,
+  "explicacion": "El deporte formativo «Es aquel que tiene como finalidad contribuir al desarrollo integral del individuo» y tiene lugar en los programas del sector educativo y en las escuelas de formación deportiva.\n\nFuente: Ley 181 de 1995, art. 16",
+  "dificultad": 3,
+  "por_que": [
+   "Es el deporte asociado.",
+   "Es el deporte profesional.",
+   "Es la definición de deporte formativo.",
+   "Es el deporte competitivo."
+  ],
+  "pistas": [
+   "Piense en la escuela."
+  ]
+ },
+ {
+  "clave": "edf-dr-03",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Deporte, recreación y tiempo libre",
+  "contexto": "El docente de educación física del colegio dedica todas sus clases a entrenar solo a los ocho mejores para ganar el torneo municipal, mientras el resto del curso juega libre.",
+  "enunciado": "¿Qué problema tiene esta práctica?",
+  "opciones": [
+   "Que ocho jugadores son pocos para un equipo.",
+   "Confunde el deporte formativo de la escuela con el deporte competitivo y excluye a la mayoría.",
+   "Que el juego libre es mejor que cualquier clase.",
+   "Ninguno: el colegio debe ganar torneos."
+  ],
+  "correcta": 1,
+  "explicacion": "En la escuela predomina el deporte formativo, que busca el desarrollo integral (Ley 181, art. 16), y el Documento 15 pide una pedagogía de la inclusión de todas las personas (pág. 16).\n\nFuente: Ley 181 de 1995, art. 16; Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 16",
+  "dificultad": 3,
+  "por_que": [
+   "El número de jugadores no es el problema de fondo.",
+   "La clase debe formar a todos; la competencia es un complemento.",
+   "El juego libre sin intención pedagógica tampoco cumple los propósitos del área.",
+   "Ganar torneos no es la finalidad del área."
+  ],
+  "pistas": [
+   "¿Quién se queda sin aprender?"
+  ]
+ },
+ {
+  "clave": "edf-dr-04",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Deporte, recreación y tiempo libre",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos es un principio del deporte, la recreación y el aprovechamiento del tiempo libre en el artículo 4 de la Ley 181?",
+  "opciones": [
+   "Rentabilidad: deben generar ganancias.",
+   "Exclusividad: solo los deportistas federados pueden practicarlos.",
+   "Universalidad: todos los habitantes tienen derecho a su práctica.",
+   "Selectividad: se reservan para los más hábiles."
+  ],
+  "correcta": 2,
+  "explicacion": "El artículo 4 enumera universalidad, participación comunitaria, participación ciudadana, integración funcional, democratización y ética deportiva. Además dice que estas prácticas «son elementos fundamentales de la educación y factor básico en la formación integral de la persona».\n\nFuente: Ley 181 de 1995, art. 4",
+  "dificultad": 3,
+  "por_que": [
+   "No es un principio de la ley.",
+   "Contradice el principio de universalidad.",
+   "Es uno de los principios del artículo 4.",
+   "Contradice la democratización y la universalidad."
+  ],
+  "pistas": [
+   "Piense en «todos»."
+  ]
+ },
+ {
+  "clave": "edf-dr-05",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Deporte, recreación y tiempo libre",
+  "contexto": "",
+  "enunciado": "Según la Ley 181, ¿qué forma del deporte busca el esparcimiento, la recreación y el desarrollo físico de la comunidad?",
+  "opciones": [
+   "El deporte social comunitario.",
+   "El deporte de alto rendimiento.",
+   "El deporte profesional.",
+   "El deporte universitario."
+  ],
+  "correcta": 0,
+  "explicacion": "El deporte social comunitario «Es el aprovechamiento del deporte con fines de esparcimiento, recreación y desarrollo físico de la comunidad» (art. 16).\n\nFuente: Ley 181 de 1995, art. 16",
+  "dificultad": 3,
+  "por_que": [
+   "Es la definición de deporte social comunitario.",
+   "Busca el perfeccionamiento de deportistas de nivel superior.",
+   "Admite competidores remunerados.",
+   "Complementa la formación en la educación superior."
+  ],
+  "pistas": [
+   "Fíjese en la palabra «comunidad»."
+  ]
+ },
+ {
+  "clave": "edf-dr-06",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Deporte, recreación y tiempo libre",
+  "contexto": "El colegio quiere crear un proyecto de aprovechamiento del tiempo libre con juegos en los descansos, préstamo de implementos y escuelas deportivas en contrajornada.",
+  "enunciado": "¿Qué respaldo normativo tiene este proyecto?",
+  "opciones": [
+   "Ninguno: es una actividad voluntaria sin relación con las normas.",
+   "Solo el reglamento de las federaciones deportivas.",
+   "El Código Sustantivo del Trabajo.",
+   "La Ley 115 (enseñanza obligatoria del aprovechamiento del tiempo libre y el deporte formativo) y la Ley 934 (proyectos complementarios del área en el PEI)."
+  ],
+  "correcta": 3,
+  "explicacion": "La Ley 115 (art. 14, literal b) hace obligatoria la enseñanza del aprovechamiento del tiempo libre, la educación física, la recreación y «el deporte formativo»; la Ley 934 (art. 2) pide incluir proyectos complementarios del área en el PEI.\n\nFuente: Ley 115 de 1994, art. 14; Ley 934 de 2004, art. 2",
+  "dificultad": 4,
+  "por_que": [
+   "Hay respaldo legal explícito.",
+   "Las federaciones no regulan el PEI.",
+   "No tiene relación con el proyecto.",
+   "Ambas normas respaldan este tipo de proyecto."
+  ],
+  "pistas": [
+   "Busque dos leyes que hablan de educación y de PEI."
+  ]
+ },
+ {
+  "clave": "edf-ds-01",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Desarrollo motor, condición física y salud",
+  "contexto": "",
+  "enunciado": "¿Cuáles son las capacidades físicas condicionales?",
+  "opciones": [
+   "Respeto, tolerancia y cooperación.",
+   "Fuerza, resistencia, velocidad y flexibilidad.",
+   "Equilibrio, ritmo y orientación espacial.",
+   "Creatividad, comunicación y autonomía."
+  ],
+  "correcta": 1,
+  "explicacion": "Las capacidades condicionales dependen sobre todo de procesos energéticos y musculares: fuerza, resistencia, velocidad y flexibilidad. Las coordinativas (equilibrio, ritmo, orientación) dependen del control del sistema nervioso.\n\nFuente: Elaboración propia (conocimiento general del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Son valores de la interacción social.",
+   "Son las capacidades condicionales.",
+   "Son capacidades coordinativas.",
+   "Son elementos de la expresiva corporal."
+  ],
+  "pistas": [
+   "Son cuatro."
+  ]
+ },
+ {
+  "clave": "edf-ds-02",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Desarrollo motor, condición física y salud",
+  "contexto": "Un padre pide que su hijo de 7 años se dedique solo a entrenar fútbol en la clase de educación física, porque «quiere que sea profesional».",
+  "enunciado": "¿Qué respuesta es más coherente con el desarrollo motor?",
+  "opciones": [
+   "Que a esa edad conviene una base motriz amplia y variada; la especialización temprana limita su desarrollo.",
+   "Que debe dejar la clase y entrar a un club profesional.",
+   "Que es la mejor decisión: cuanto antes se especialice, mejor.",
+   "Que el fútbol no se puede practicar en primaria."
+  ],
+  "correcta": 0,
+  "explicacion": "El Documento 15 recuerda que «Todo nuevo movimiento depende de la madurez funcional del organismo, del sistema nervioso central y de las experiencias motrices adquiridas previamente.» (pág. 51). En la fase fundamental se consolidan patrones básicos variados.\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 51",
+  "dificultad": 3,
+  "por_que": [
+   "Variedad de experiencias motrices antes de especializarse.",
+   "La clase de educación física es para todos y no se reemplaza.",
+   "La especialización temprana restringe las experiencias motrices.",
+   "El fútbol puede ser una de las muchas experiencias."
+  ],
+  "pistas": [
+   "Piense en «variedad»."
+  ]
+ },
+ {
+  "clave": "edf-ds-03",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Desarrollo motor, condición física y salud",
+  "contexto": "",
+  "enunciado": "¿Qué recomienda la Organización Mundial de la Salud sobre la actividad física de niños y adolescentes de 5 a 17 años?",
+  "opciones": [
+   "Solo dos horas a la semana, en la clase de educación física.",
+   "15 minutos diarios de estiramiento.",
+   "Un promedio de 60 minutos diarios de actividad física moderada a vigorosa.",
+   "Actividad física intensa solo los fines de semana."
+  ],
+  "correcta": 2,
+  "explicacion": "La OMS recomienda para niños y adolescentes de 5 a 17 años en promedio 60 minutos diarios de actividad física moderada a vigorosa. La clase sola no alcanza: por eso importan los descansos activos y los proyectos de tiempo libre.\n\nFuente: Organización Mundial de la Salud, directrices sobre actividad física (2020)",
+  "dificultad": 3,
+  "por_que": [
+   "Es insuficiente frente a la recomendación.",
+   "Es insuficiente frente a la recomendación.",
+   "Es la recomendación de la OMS para esa edad.",
+   "La recomendación es diaria, no concentrada."
+  ],
+  "pistas": [
+   "Piense en una hora."
+  ]
+ },
+ {
+  "clave": "edf-ds-04",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Desarrollo motor, condición física y salud",
+  "contexto": "",
+  "enunciado": "¿Cuál es la estructura recomendada de una sesión de educación física?",
+  "opciones": [
+   "Solo juego libre, sin fases.",
+   "Estiramiento largo al inicio y partido sin pausas.",
+   "Calentamiento (general y específico), parte central y vuelta a la calma.",
+   "Parte central intensa desde el primer minuto y salida inmediata."
+  ],
+  "correcta": 2,
+  "explicacion": "El calentamiento prepara el organismo de forma progresiva; la parte central desarrolla el propósito de la clase; la vuelta a la calma recupera y permite reflexionar.\n\nFuente: Elaboración propia (conocimiento general del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Sin estructura se pierde la intención pedagógica.",
+   "Omite la preparación progresiva y la recuperación.",
+   "Prepara, desarrolla y recupera.",
+   "Sin calentamiento aumenta el riesgo de lesiones."
+  ],
+  "pistas": [
+   "Son tres fases."
+  ]
+ },
+ {
+  "clave": "edf-ds-05",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Desarrollo motor, condición física y salud",
+  "contexto": "",
+  "enunciado": "Un docente aumenta poco a poco, semana a semana, la duración de la carrera continua de su grupo. ¿Qué principio del entrenamiento aplica?",
+  "opciones": [
+   "La recuperación.",
+   "La especificidad.",
+   "La individualidad.",
+   "La progresión."
+  ],
+  "correcta": 3,
+  "explicacion": "La progresión consiste en aumentar la carga de forma gradual para que el organismo se adapte sin lesionarse.\n\nFuente: Elaboración propia (principios del entrenamiento)",
+  "dificultad": 3,
+  "por_que": [
+   "Recuperación es el descanso necesario para mejorar.",
+   "Especificidad es entrenar lo que se quiere mejorar.",
+   "Individualidad es adaptar la carga a cada persona.",
+   "Aumentar la carga de forma gradual es progresión."
+  ],
+  "pistas": [
+   "Fíjese en «poco a poco»."
+  ]
+ },
+ {
+  "clave": "edf-ds-06",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Desarrollo motor, condición física y salud",
+  "contexto": "Un docente castiga con 20 flexiones a quien llega tarde a la clase.",
+  "enunciado": "¿Qué problema tiene esta práctica?",
+  "opciones": [
+   "Usar el ejercicio físico como castigo genera rechazo a la actividad física y contradice el cuidado de sí que busca el área.",
+   "Ninguno: mejora la fuerza y la disciplina a la vez.",
+   "Que debería ser una carrera en lugar de flexiones.",
+   "Que 20 flexiones son pocas."
+  ],
+  "correcta": 0,
+  "explicacion": "La competencia axiológica corporal busca que el cuerpo se cargue de valores mediante comportamientos de respeto hacia él (pág. 40). Asociar la actividad física con castigo va en contra de ese propósito.\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 40",
+  "dificultad": 4,
+  "por_que": [
+   "El ejercicio debe asociarse con salud y disfrute, no con sanción.",
+   "Mezclar castigo y ejercicio distorsiona el sentido del área.",
+   "Cambiar el ejercicio no resuelve el problema.",
+   "La cantidad no es el problema."
+  ],
+  "pistas": [
+   "¿Qué aprende el estudiante sobre el ejercicio?"
+  ]
+ },
+ {
+  "clave": "edf-dd-01",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Didáctica y evaluación de la educación física",
+  "contexto": "",
+  "enunciado": "¿Qué integra el desarrollo de competencias en educación física según el Documento 15?",
+  "opciones": [
+   "Solo el saber teórico sobre los deportes.",
+   "Solo el saber hacer el gesto técnico.",
+   "La asistencia, el uniforme y el comportamiento.",
+   "El saber qué, el saber cómo y el saber para qué."
+  ],
+  "correcta": 3,
+  "explicacion": "«El desarrollo de competencias en Educación Física integra el saber qué, el saber cómo y el saber para qué» (pág. 49).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 49",
+  "dificultad": 2,
+  "por_que": [
+   "La teoría sola tampoco.",
+   "La técnica sola no es competencia.",
+   "No son elementos de la competencia.",
+   "Es la formulación del enfoque integrador."
+  ],
+  "pistas": [
+   "Son tres saberes."
+  ]
+ },
+ {
+  "clave": "edf-dd-02",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Didáctica y evaluación de la educación física",
+  "contexto": "En lugar de mostrar cómo se hace un pase, el docente plantea: «Hagan llegar el balón al otro lado sin que el defensor lo toque; prueben distintas formas».",
+  "enunciado": "¿Qué tipo de enfoque didáctico usa?",
+  "opciones": [
+   "La asignación de castigos.",
+   "Un enfoque no directivo, de descubrimiento o resolución de problemas.",
+   "La clase magistral teórica.",
+   "El mando directo."
+  ],
+  "correcta": 1,
+  "explicacion": "El documento afirma: «Se necesita de un enfoque no directivo según el cual el alumno sea el protagonista y constructor de su propio aprendizaje.» (pág. 52).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 52",
+  "dificultad": 3,
+  "por_que": [
+   "No hay sanciones.",
+   "El estudiante busca y decide soluciones motrices.",
+   "No hay exposición teórica.",
+   "En el mando directo el docente indica exactamente qué hacer."
+  ],
+  "pistas": [
+   "¿Quién encuentra la solución?"
+  ]
+ },
+ {
+  "clave": "edf-dd-03",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Didáctica y evaluación de la educación física",
+  "contexto": "",
+  "enunciado": "Según el Documento 15, ¿qué es la retroalimentación en el aprendizaje motor?",
+  "opciones": [
+   "El regaño del docente cuando algo sale mal.",
+   "La repetición del mismo ejercicio sin cambios.",
+   "La nota final del periodo.",
+   "La información que recibe el estudiante como resultado de su ejecución, que lleva a reflexionar y ajustar la siguiente."
+  ],
+  "correcta": 3,
+  "explicacion": "La retroalimentación «Es la información que recibe el estudiante como resultado de su ejecución motriz»; implica reflexionar sobre lo realizado y hacer ajustes (pág. 51).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 51",
+  "dificultad": 3,
+  "por_que": [
+   "El regaño no da información útil para mejorar.",
+   "Eso es ejercitación sin reflexión.",
+   "La nota no es retroalimentación por sí sola.",
+   "Es la definición del documento."
+  ],
+  "pistas": [
+   "Piense en información para mejorar."
+  ]
+ },
+ {
+  "clave": "edf-dd-04",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Didáctica y evaluación de la educación física",
+  "contexto": "Al final del periodo, un docente califica solo con una prueba de velocidad en 50 metros.",
+  "enunciado": "¿Qué le sugeriría con base en el Documento 15?",
+  "opciones": [
+   "Mantener la prueba: es la única forma objetiva de evaluar.",
+   "Calificar solo la asistencia.",
+   "Combinar técnicas cuantitativas y cualitativas (observación, diario de campo, video) para evaluar los desempeños de las tres competencias.",
+   "Eliminar toda evaluación en educación física."
+  ],
+  "correcta": 2,
+  "explicacion": "El documento dice que la evaluación cuantitativa adquiere un nuevo sentido «por tratarse solo de un punto de vista» y sugiere «el cuaderno escolar, el diario de campo, las técnicas de observación, el uso del video y la fotografía» (pág. 53).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 53",
+  "dificultad": 3,
+  "por_que": [
+   "Lo cuantitativo es solo un punto de vista.",
+   "La asistencia no muestra desempeños.",
+   "Es lo que propone el documento sobre la evaluación.",
+   "La evaluación es parte del proceso formativo."
+  ],
+  "pistas": [
+   "Busque la opción con varios instrumentos."
+  ]
+ },
+ {
+  "clave": "edf-dd-05",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Didáctica y evaluación de la educación física",
+  "contexto": "",
+  "enunciado": "¿Qué papel asigna el Documento 15 al docente de educación física?",
+  "opciones": [
+   "Ceder su autoritarismo para convertirse en estimulador, orientador y acompañante del aprendizaje.",
+   "Seleccionar a los mejores y dedicarles su tiempo.",
+   "Limitarse a entregar los balones y observar.",
+   "Dar órdenes precisas en todo momento sin participación de los estudiantes."
+  ],
+  "correcta": 0,
+  "explicacion": "El documento dice que el maestro «cede su autoritarismo para convertirse en un agente estimulador de aprendizajes» y en orientador, acompañante y dinamizador (pág. 53).\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 53",
+  "dificultad": 3,
+  "por_que": [
+   "Es la formulación del documento.",
+   "Contradice la inclusión.",
+   "El docente orienta; no es un simple proveedor de material.",
+   "El enfoque directivo permanente impide la autonomía."
+  ],
+  "pistas": [
+   "Piense en orientar y acompañar."
+  ]
+ },
+ {
+  "clave": "edf-dd-06",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Didáctica y evaluación de la educación física",
+  "contexto": "",
+  "enunciado": "¿Qué son los desempeños en el Documento 15 y para qué sirven?",
+  "opciones": [
+   "Son los temas del programa en orden cronológico.",
+   "Son la manifestación observable y evaluable del desarrollo de una competencia y se organizan por grupos de grados con un indicador diferenciador.",
+   "Son las notas numéricas que se ponen al final del periodo.",
+   "Son las marcas mínimas que todos deben alcanzar en las pruebas físicas."
+  ],
+  "correcta": 1,
+  "explicacion": "«Los desempeños son la manifestación observable y evaluable del estado de desarrollo de una competencia» (pág. 56). El indicador diferenciador resume lo alcanzable en cada grupo de grados.\n\nFuente: Orientaciones Pedagógicas para la Educación Física, Recreación y Deporte, Documento N.° 15 (MEN, 2010), pág. 56",
+  "dificultad": 4,
+  "por_que": [
+   "No son temas.",
+   "Es la definición del documento.",
+   "La nota es una valoración, no el desempeño.",
+   "No son marcas estándar."
+  ],
+  "pistas": [
+   "Piense en «observable y evaluable»."
+  ]
+ }
+]

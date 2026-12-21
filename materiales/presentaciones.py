@@ -484,18 +484,21 @@ def imagen_personaje(el):
     return salida.getvalue()
 
 
-def a_pptx(presentacion, leer_imagen, pngs=None):
+def a_pptx(presentacion, leer_imagen, pngs=None, organizadores=None):
     """El PowerPoint: una diapositiva por escena, con los textos y formas editables, las imágenes y los íconos
-    (que llegan ya dibujados en PNG desde el navegador) y las notas del presentador.
+    (que llegan ya dibujados en PNG desde el navegador), los mapas de Mappo como figuras nativas editables y las
+    notas del presentador.
 
-    leer_imagen(id) → bytes o None. pngs = {'<escena>/<elemento>': bytes} (íconos ya dibujados)."""
+    leer_imagen(id) → bytes o None. pngs = {'<escena>/<elemento>': bytes} (íconos ya dibujados).
+    organizadores = {'<escena>/<elemento>': geometría del mapa (Mappo.aPptx)}; sin ella el mapa va como imagen."""
     from pptx import Presentation as PPT
     from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
     from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
     from pptx.util import Emu, Pt
     from pptx.oxml.ns import qn
+    from . import mappo
 
-    pngs = pngs or {}
+    pngs, organizadores = pngs or {}, organizadores or {}
     c = limpiar(presentacion.contenido, presentacion.estilo)
     tema = c['tema']
     ppt = PPT()
@@ -550,6 +553,10 @@ def a_pptx(presentacion, leer_imagen, pngs=None):
                 datos = leer_imagen(el['imagen'])
                 if datos:
                     forma = slide.shapes.add_picture(io.BytesIO(datos), x, y, w, h)
+            elif el['tipo'] == 'organizador' and organizadores.get(f"{esc['id']}/{el['id']}"):
+                forma = mappo.organizador_a_pptx(slide.shapes, organizadores[f"{esc['id']}/{el['id']}"], px, a_pt,
+                                                 fuente=el['mapa'].get('fuente') or tema['fuente'],
+                                                 nombre=mappo.NOMBRES_TIPO.get(el['mapa'].get('tipo'), 'Mapa'))
             elif el['tipo'] in ('icono', 'organizador'):
                 datos = pngs.get(f"{esc['id']}/{el['id']}")
                 if datos:
