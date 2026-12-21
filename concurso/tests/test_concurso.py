@@ -207,6 +207,22 @@ class GuiasYDocumentos(TestCase):
         ultima = Guia.objects.get(clave='eti08')
         self.assertContains(self.client.get(f'/concurso/guias/{ultima.pk}/?ruta=etica'), 'Fin del libro')
 
+    def test_simulacro_tipo_prueba_escrita_y_simulacros_externos(self):
+        from concurso.models import Documento
+        self.client.force_login(self.doc)
+        r = self.client.get('/concurso/?ruta=matematicas')
+        self.assertContains(r, 'data-accion="sim-cnsc"')
+        self.assertContains(r, 'Son preguntas propias de mcolegio, no de la CNSC')
+        ej = Documento.objects.get(clave='d-ejemplos-cnsc')
+        self.assertTrue(ej.enlace.startswith('https://historico.cnsc.gov.co/'))
+        web = Documento.objects.get(clave='d-simulacros-web')
+        self.assertIn('Ninguna es oficial', web.explicacion)
+        self.assertIn('SIMO', web.explicacion)
+        self.assertIn('21 de diciembre de 2026', Documento.objects.get(clave='d26-guia-pend').explicacion)
+        r = self.client.get('/concurso/documentos/')
+        self.assertContains(r, 'Otros simulacros gratuitos en la web (no oficiales)')
+        self.assertContains(r, 'Ejemplos oficiales de preguntas de concursos docentes anteriores')
+
     def test_documentos_admin_sube_y_docente_abre(self):
         from concurso.models import Documento
         self.client.force_login(self.doc)
