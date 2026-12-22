@@ -134,6 +134,16 @@ class GuiasYDocumentos(TestCase):
         self.assertEqual(Guia.objects.filter(clave__in=[g['clave'] for g in datos]).count(), len(datos))
         self.assertEqual(cargar_guias(), 0)
 
+    def test_ningun_tema_de_matematicas_queda_sin_guia(self):
+        """Todos los temas del curso de matemáticas tienen guía (ya ninguno sale «En preparación»)."""
+        from concurso.models import Guia
+        from concurso.views import _resumen_rutas
+        con_guia = {f'{g.seccion}|{g.tema}' for g in Guia.objects.filter(activa=True).exclude(tema='')}
+        mat = next(r for r in _resumen_rutas() if r['id'] == 'matematicas')
+        faltan = [f"{c['id']}|{t}" for c in mat['componentes'] for t in c['temas'] if f"{c['id']}|{t}" not in con_guia]
+        self.assertEqual(faltan, [])
+        self.assertTrue(Guia.objects.filter(clave='cmn04', tema='Evaluación y promoción (Decreto 1290)').exists())
+
     def test_tablas_en_las_guias(self):
         from concurso.texto import a_html
         h = a_html('Antes\n| Tipo | Qué es |\n|---|---|\n| I | **leve** <b>x</b> |\n| II | repetida |\n\nDespués')
