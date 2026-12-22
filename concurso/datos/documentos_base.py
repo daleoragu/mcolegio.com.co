@@ -230,6 +230,51 @@ mcolegio no tiene relación con estos sitios ni responde por su contenido; los e
 """,
     },
     {
+        'clave': 'd-conv-2016', 'categoria': 'guia', 'orden': 6, 'fecha': '2016-06-01',
+        'titulo': 'Convocatoria pasada: concurso 2016 (Convocatorias 339 a 425 y Decreto 915 de 2016)',
+        'enlace': 'https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=70453',
+        'explicacion': """
+En 2016 la CNSC convocó el concurso de **docentes, directivos docentes y líderes de apoyo** (Convocatorias N.° 339 a 425 de 2016). Las reglas de las pruebas venían del **Decreto 915 de 2016**, que modificó el Decreto 1075 de 2015.
+
+## La prueba de aptitudes y competencias básicas en 2016 (art. 2.4.1.1.11)
+- Era la **única prueba eliminatoria**, con un mínimo de **70/100 para docentes** y **80/100 para directivos docentes**.
+- Debía contener, como mínimo: **1.** lectura crítica, **2.** razonamiento cuantitativo, **3.** valoración de competencias blandas como liderazgo, ética, trabajo en equipo y ciudadanía, y **4.** competencias pedagógicas para evaluar, formar y enseñar.
+- Pesaba **no menos del 55 %** del concurso para docentes y **no menos del 45 %** para directivos.
+- La **psicotécnica** era clasificatoria y pesaba **no más del 10 %** (docentes) y **no más del 15 %** (directivos).
+
+## Qué cambió en 2026
+Los cuatro componentes se mantienen, pero el Anexo Técnico 2026 fija mínimos de **60** (docentes) y **70** (directivos). Si se prepara con el modelo 2016, se está exigiendo un poco más.
+
+## Practique con este modelo
+En la portada del curso, escoja **«Modelo 2016 (Convocatorias 339 a 425)»** y pulse **«Tipo prueba escrita»**. Las preguntas son propias de mcolegio.
+""",
+    },
+    {
+        'clave': 'd-conv-2009', 'categoria': 'guia', 'orden': 7, 'fecha': '2009-05-09',
+        'titulo': 'Convocatoria pasada: guía de orientación del concurso 2009 (CNSC-ICFES)',
+        'enlace': 'https://www.mineducacion.gov.co/1621/articles-190397_archivo_pdf_guia.pdf',
+        'explicacion': """
+Es la **guía oficial para los aspirantes** del concurso docente de 2009, publicada por la CNSC (el archivo lo aloja el Ministerio de Educación). Tiene 137 páginas y trae **ejemplos de preguntas** de cada prueba.
+
+## Cómo era la prueba escrita
+El ICFES diseñaba y aplicaba **dos pruebas escritas**: la de **aptitudes y competencias básicas** y la **psicotécnica**. Después, la CNSC hacía la entrevista y la valoración de antecedentes.
+
+La guía organiza las preguntas de muestra así:
+- **Aptitudes:** aptitud numérica y aptitud verbal.
+- **Psicotécnica.**
+- **Pruebas básicas por área**, para preescolar, primaria y cada área de básica y media (de ciencias naturales a tecnología e informática, y en la media ciencias económicas y políticas, filosofía, física y química).
+
+## Para qué le sirve hoy
+- Ver ejemplos oficiales del estilo de las preguntas de aptitud y de saberes del área.
+- Repasar los saberes de su área con preguntas de otra época, sabiendo que las normas y referentes cambiaron.
+
+mcolegio **no copia** las preguntas de la guía: ábrala en el enlace oficial.
+
+## Practique con este modelo
+En la portada del curso, escoja **«Modelo 2009 (guía CNSC-ICFES)»** y pulse **«Tipo prueba escrita»**: aptitud numérica, aptitud verbal, saberes del área y juicio situacional, con preguntas propias de mcolegio.
+""",
+    },
+    {
         'clave': 'd26-normas', 'categoria': 'normativa', 'orden': 1,
         'titulo': 'Normas que rigen el concurso',
         'enlace': f'{PROCESO}?field_tipo_de_contenido_convocat_target_id=65',

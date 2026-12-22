@@ -222,6 +222,14 @@ class GuiasYDocumentos(TestCase):
         r = self.client.get('/concurso/documentos/')
         self.assertContains(r, 'Otros simulacros gratuitos en la web (no oficiales)')
         self.assertContains(r, 'Ejemplos oficiales de preguntas de concursos docentes anteriores')
+        # convocatorias pasadas: modelo 2016 (Decreto 915) y 2009 (guía CNSC-ICFES)
+        r = self.client.get('/concurso/?ruta=matematicas')
+        self.assertContains(r, 'value="2016"')
+        self.assertContains(r, 'value="2009"')
+        d16 = Documento.objects.get(clave='d-conv-2016')
+        self.assertIn('70/100 para docentes', d16.explicacion)
+        self.assertIn('funcionpublica.gov.co', d16.enlace)
+        self.assertTrue(Documento.objects.get(clave='d-conv-2009').enlace.startswith('https://www.mineducacion.gov.co/'))
 
     def test_documentos_admin_sube_y_docente_abre(self):
         from concurso.models import Documento

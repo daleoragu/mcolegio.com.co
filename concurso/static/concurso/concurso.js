@@ -669,7 +669,7 @@
         if (!qs.length) return;
         if (prueba && prueba.reloj) clearInterval(prueba.reloj);
         prueba = {modo, idx: 0, inicio: 0, hasta: 0, seg: opc.seg || 0, listo: false, titulo: opc.titulo || '',
-            reto: opc.reto || '', comp: opc.comp || '', plan: !!opc.plan, cnsc: !!opc.cnsc, dominio: opc.dominio || (opc.reto ? 'reto' : modo === 'simulacro' ? 'sim' : ''),
+            reto: opc.reto || '', comp: opc.comp || '', plan: !!opc.plan, cnsc: opc.cnsc || '', dominio: opc.dominio || (opc.reto ? 'reto' : modo === 'simulacro' ? 'sim' : ''),
             items: qs.map(q => ({q, orden: mezclar([0, 1, 2, 3]), resp: null}))};
         $('#cd-panel').classList.add('d-none'); $('#cd-unidad').classList.add('d-none'); $('#cd-prueba').classList.remove('d-none');
         ladoAbierto = false;
@@ -802,19 +802,35 @@
         if (it.resp !== null) return;
         it.resp = o; anotar(it.q, o === it.q.k, (it.pv || 0) > 0); guardar(); pintarPrueba();
     }
-    // Los cuatro componentes de la prueba de aptitudes y competencias básicas (Anexo Técnico 2026, numeral 2.1).
-    const BLOQUES_CNSC = ['Lectura crítica', 'Razonamiento cuantitativo', 'Competencias blandas', 'Saberes disciplinares y pedagógicos'];
-    const bloqueCnsc = c => c === 'lectura' ? 0 : c === 'basicas' ? 1 : (c === 'situacional' || c === 'convivencia') ? 2 : 3;
+    // Modelos de prueba escrita por convocatoria. 2026: Anexo Técnico (numeral 2.1). 2016: Decreto 915 de 2016,
+    // art. 2.4.1.1.11 (mínimo 70 docentes y 80 directivos). 2009: guía de orientación CNSC-ICFES (aptitudes, saberes del área
+    // y psicotécnica; la guía no fija aquí un mínimo). Las preguntas son siempre las propias de mcolegio.
+    const blandas = c => c === 'situacional' || c === 'convivencia';
+    const MODELOS_CNSC = {
+        '2026': {id: '2026', corto: 'modelo 2026', nombre: 'Convocatoria 2026 (Anexo Técnico)', min: [60, 70],
+                 bloques: ['Lectura crítica', 'Razonamiento cuantitativo', 'Competencias blandas', 'Saberes disciplinares y pedagógicos'],
+                 de: c => c === 'lectura' ? 0 : c === 'basicas' ? 1 : blandas(c) ? 2 : 3},
+        '2016': {id: '2016', corto: 'modelo 2016', nombre: 'Convocatorias 339 a 425 de 2016 (Decreto 915 de 2016)', min: [70, 80],
+                 bloques: ['Lectura crítica', 'Razonamiento cuantitativo', 'Competencias blandas: liderazgo, ética, trabajo en equipo y ciudadanía', 'Competencias pedagógicas y saberes de la disciplina'],
+                 de: c => c === 'lectura' ? 0 : c === 'basicas' ? 1 : blandas(c) ? 2 : 3},
+        '2009': {id: '2009', corto: 'modelo 2009', nombre: 'Concurso 2009 (guía CNSC-ICFES)', min: null,
+                 bloques: ['Aptitud numérica', 'Aptitud verbal', 'Pruebas básicas del área', 'Psicotécnica (juicio situacional)'],
+                 de: c => c === 'basicas' ? 0 : c === 'lectura' ? 1 : blandas(c) ? 3 : 2},
+    };
     const DIRECTIVOS = ['coordinador', 'rector', 'rural'];
     function cnscHtml(P) {
-        const b = BLOQUES_CNSC.map(() => [0, 0]);
-        P.items.forEach(it => { const x = b[bloqueCnsc(it.q.c)]; x[1]++; if (it.resp === it.q.k) x[0]++; });
+        const M = MODELOS_CNSC[P.cnsc] || MODELOS_CNSC['2026'];
+        const b = M.bloques.map(() => [0, 0]);
+        P.items.forEach(it => { const x = b[M.de(it.q.c)]; x[1]++; if (it.resp === it.q.k) x[0]++; });
         const bien = b.reduce((s, x) => s + x[0], 0), pct = Math.round(bien / P.items.length * 100);
-        const minimo = DIRECTIVOS.includes(ruta) ? 70 : 60, ok = pct >= minimo;
+        const dir = DIRECTIVOS.includes(ruta), minimo = M.min ? M.min[dir ? 1 : 0] : 0, ok = !M.min || pct >= minimo;
+        const cab = M.min
+            ? `<b><i class="fas ${ok ? 'fa-circle-check' : 'fa-triangle-exclamation'} me-1"></i>${ok ? 'Alcanzaría' : 'Todavía no alcanzaría'} el mínimo de la prueba eliminatoria</b>
+               del ${esc(M.corto)} (${minimo}/100 para ${dir ? 'directivos docentes' : 'docentes'}): su resultado fue ${pct}/100${ok ? '' : `, le faltan ${minimo - pct} puntos`}.`
+            : `<b><i class="fas fa-clipboard-list me-1"></i>${esc(M.nombre)}</b>: su resultado fue ${pct}/100. Aquí no se fija un mínimo para ese modelo: mire sus resultados por bloque.`;
         return `<div class="cd-cnsc ${ok ? 'bien' : 'bajo'}">
-            <div><b><i class="fas ${ok ? 'fa-circle-check' : 'fa-triangle-exclamation'} me-1"></i>${ok ? 'Alcanzaría' : 'Todavía no alcanzaría'} el mínimo de la prueba eliminatoria</b>
-            (${minimo}/100 para ${minimo === 70 ? 'directivos docentes' : 'docentes'}): su resultado fue ${pct}/100${ok ? '' : `, le faltan ${minimo - pct} puntos`}.</div>
-            <table class="table table-sm mb-1 mt-2"><tbody>${BLOQUES_CNSC.map((nom, i) => b[i][1] ? `<tr><td>${i + 1}. ${nom}</td><td class="text-end"><b>${b[i][0]}/${b[i][1]}</b></td><td style="width:35%"><div class="cd-barra"><span style="width:${Math.round(b[i][0] / b[i][1] * 100)}%"></span></div></td></tr>` : '').join('')}</tbody></table>
+            <div>${cab}</div>
+            <table class="table table-sm mb-1 mt-2"><tbody>${M.bloques.map((nom, i) => b[i][1] ? `<tr><td>${i + 1}. ${nom}</td><td class="text-end"><b>${b[i][0]}/${b[i][1]}</b></td><td style="width:35%"><div class="cd-barra"><span style="width:${Math.round(b[i][0] / b[i][1] * 100)}%"></span></div></td></tr>` : '').join('')}</tbody></table>
             <small class="text-muted">Es una estimación con preguntas de mcolegio: la CNSC califica con su propia escala y su propia prueba.</small></div>`;
     }
     function terminar() {
@@ -980,14 +996,15 @@
         else if (a === 'sim-cnsc') {
             // Simulacro tipo prueba escrita: los cuatro componentes del Anexo Técnico, en bloques y en ese orden.
             const n = Math.min(+$('#cd-sim-n').value || qs.length, qs.length), t = +$('#cd-sim-t').value;
-            const grupos = BLOQUES_CNSC.map(() => []);
-            mezclar(qs).forEach(q => grupos[bloqueCnsc(q.c)].push(q));
+            const M = MODELOS_CNSC[$('#cd-sim-modelo') ? $('#cd-sim-modelo').value : '2026'] || MODELOS_CNSC['2026'];
+            const grupos = M.bloques.map(() => []);
+            mezclar(qs).forEach(q => grupos[M.de(q.c)].push(q));
             const cuota = grupos.map((g, i) => Math.floor(n / 4) + (i < n % 4 ? 1 : 0));
             let sobra = 0;
             grupos.forEach((g, i) => { if (g.length < cuota[i]) { sobra += cuota[i] - g.length; cuota[i] = g.length; } });
             grupos.forEach((g, i) => { const extra = Math.min(sobra, g.length - cuota[i]); cuota[i] += extra; sobra -= extra; });
             const sel = [].concat(...grupos.map((g, i) => g.slice(0, cuota[i])));
-            empezar('simulacro', sel, {seg: t, titulo: 'Simulacro tipo prueba escrita', cnsc: true});
+            empezar('simulacro', sel, {seg: t, titulo: 'Simulacro tipo prueba escrita · ' + M.corto, cnsc: M.id});
         }
         else if (a === 'simulacro') {
             const n = +$('#cd-sim-n').value || qs.length, t = +$('#cd-sim-t').value;
