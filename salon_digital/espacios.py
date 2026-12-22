@@ -97,6 +97,81 @@ def ubicar(request):
     return '', ''
 
 
+# Menú lateral (barra izquierda fija que se puede encoger): accesos rápidos agrupados de cada espacio.
+# (título del grupo, [(nombre, icono, destino, marca)]); marca=False: atajo de crear que nunca queda «activo».
+LATERAL = {
+    'inicio': [
+        ('Accesos rápidos', [('Pizarra', 'fa-chalkboard', 'salon_digital:inicio', True),
+                             ('Nuevo documento', 'fa-file-circle-plus', '/materiales/?ver=crear&plantilla=1', False),
+                             ('Mis documentos', 'fa-folder-open', '/materiales/?ver=banco&abrir=1', True),
+                             ('Mis clases', 'fa-chalkboard-user', 'aula:inicio', True),
+                             ('Mis exámenes', 'fa-clipboard-check', 'puntoexacto:lista', True),
+                             ('Muro de la Sala', 'fa-newspaper', '/chat/colegas/muro/', True),
+                             ('Capacitaciones', 'fa-graduation-cap', 'concurso:inicio', True)]),
+    ],
+    'planeacion': [
+        ('Crear', [('Nuevo documento', 'fa-file-circle-plus', '/materiales/?ver=crear&plantilla=1', False),
+                   ('Presentación', 'fa-person-chalkboard', '/materiales/presentaciones/?crear=1', False),
+                   ('Juego', 'fa-gamepad', '/materiales/juegos/#crear', False),
+                   ('Mapa u organizador', 'fa-diagram-project', 'materiales:mappo', True)]),
+        ('Lo mío', [('Mis documentos', 'fa-folder-open', '/materiales/?ver=banco&abrir=1', True),
+                    ('Mis presentaciones', 'fa-display', 'materiales:presentaciones', True),
+                    ('Mis juegos', 'fa-puzzle-piece', 'materiales:juegos', True),
+                    ('Rúbricas', 'fa-list-check', 'aula:instrumentos', True),
+                    ('Banco de preguntas', 'fa-box-archive', 'aula:banco', True)]),
+        ('Compartir', [('Compartido conmigo', 'fa-inbox', 'aula:compartidos', True),
+                       ('Biblioteca comunitaria', 'fa-book-bookmark', 'materiales:biblioteca', True)]),
+        ('Ajustes', [('Mi escala', 'fa-scale-balanced', 'aula:escala', True)]),
+    ],
+    'evaluaciones': [
+        ('Evaluaciones', [('Nuevo examen', 'fa-plus', 'puntoexacto:crear', True),
+                          ('Mis exámenes', 'fa-clipboard-check', 'puntoexacto:lista', True),
+                          ('Archivados', 'fa-box-archive', '/puntoexacto/?archivados=1', True)]),
+    ],
+}
+
+
+# Pantallas de trabajo a lo ancho (editores): sin menú lateral, para no tapar sus barras.
+SIN_LATERAL = {('materiales', 'editor'), ('materiales', 'presentacion_editor'), ('materiales', 'mappo_editor')}
+
+
+def _activo(request, url):
+    """¿El enlace lleva a la página que se está viendo? En «Mis materiales» cuenta la pestaña (?ver=banco)."""
+    from urllib.parse import parse_qs, urlsplit
+    partes = urlsplit(url)
+    if partes.path != request.path:
+        return False
+    pide = parse_qs(partes.query)
+    if 'ver' in pide:
+        return request.GET.get('ver') == pide['ver'][0]     # sin ?ver la pestaña depende de si hay documentos: no se marca
+    if 'archivados' in pide or request.GET.get('archivados'):
+        return request.GET.get('archivados') == (pide.get('archivados') or [None])[0]
+    return True
+
+
+def _lateral(request, actual, secciones):
+    """Grupos del menú lateral del espacio. Los espacios sin lista propia usan sus secciones (con los grupos, en Mis Estudiantes).
+    Capacitaciones no lleva: el curso ya tiene su propia barra de unidades."""
+    m = getattr(request, 'resolver_match', None)
+    if actual == 'capacitaciones' or not actual or (m and (m.app_name, m.url_name) in SIN_LATERAL):
+        return []
+    if actual not in LATERAL:
+        items = [{'nombre': x['nombre'], 'icono': x['icono'], 'url': x['url'], 'on': x['on']} for x in secciones]
+        return [{'titulo': dict((e[0], e[1]) for e in ESPACIOS).get(actual, ''), 'items': items}] if items else []
+    grupos = []
+    for titulo, lista in LATERAL[actual]:
+        items = []
+        for nombre, icono, destino, marca in lista:
+            try:
+                url = _url(destino)
+            except NoReverseMatch:
+                continue
+            items.append({'nombre': nombre, 'icono': icono, 'url': url, 'on': marca and _activo(request, url)})
+        if items:
+            grupos.append({'titulo': titulo, 'items': items})
+    return grupos
+
+
 def _url(destino):
     return destino if destino.startswith('/') else reverse(destino)
 
@@ -152,5 +227,6 @@ def espacios(request):
         'espacio_actual': actual,
         'espacios_menu': _menu(actual),
         'secciones_menu': secciones,
+        'lateral_menu': _lateral(request, actual, secciones),
         **extra,
     }

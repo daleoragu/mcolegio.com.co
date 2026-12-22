@@ -1,0 +1,1346 @@
+[
+ {
+  "clave": "art-ley-01",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "La educación artística en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Cómo se llama hoy el área obligatoria del numeral 3 del artículo 23 de la Ley 115 de 1994?",
+  "opciones": [
+   "Educación estética.",
+   "Artes plásticas y música.",
+   "Educación artística y cultural.",
+   "Formación en bellas artes."
+  ],
+  "correcta": 2,
+  "explicacion": "El artículo 65 de la Ley 397 de 1997 (Ley General de Cultura) modificó el numeral 3 del artículo 23 de la Ley 115, que quedó: «Educación artística y cultural».\n\nFuente: Ley 397 de 1997, art. 65; Ley 115 de 1994, art. 23",
+  "dificultad": 2,
+  "por_que": [
+   "Ese nombre no aparece en la ley.",
+   "El área no se reduce a dos prácticas.",
+   "Es el texto que fijó el artículo 65 de la Ley 397.",
+   "La ley no habla de bellas artes."
+  ],
+  "pistas": [
+   "Una ley de 1997 sobre cultura le añadió una palabra al nombre original."
+  ]
+ },
+ {
+  "clave": "art-ley-02",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "La educación artística en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "Según la Ley 115 de 1994, ¿cuál es uno de los objetivos específicos de la básica primaria relacionado con el arte?",
+  "opciones": [
+   "La formación artística mediante la expresión corporal, la representación, la música, la plástica y la literatura.",
+   "La formación profesional de músicos y pintores.",
+   "La preparación para la prueba de aptitud artística de la universidad.",
+   "El estudio de la historia del arte europeo."
+  ],
+  "correcta": 0,
+  "explicacion": "El literal l del artículo 21 de la Ley 115 dice: «La formación artística mediante la expresión corporal, la representación, la música, la plástica y la literatura».\n\nFuente: Ley 115 de 1994, art. 21, literal l",
+  "dificultad": 2,
+  "por_que": [
+   "Es el literal l del artículo 21.",
+   "La educación básica no forma artistas profesionales.",
+   "No es un objetivo de la ley.",
+   "La ley no restringe el arte a una tradición."
+  ],
+  "pistas": [
+   "Busque el literal que menciona cinco lenguajes."
+  ]
+ },
+ {
+  "clave": "art-ley-03",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "La educación artística en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "En el ciclo de secundaria, la Ley 115 incluye entre sus objetivos:",
+  "opciones": [
+   "El aprendizaje obligatorio de un instrumento musical.",
+   "La especialización en una sola práctica artística desde sexto.",
+   "La participación en concursos nacionales de arte.",
+   "La apreciación artística, la comprensión estética, la creatividad y el respeto por los bienes artísticos y culturales."
+  ],
+  "correcta": 3,
+  "explicacion": "El literal k del artículo 22 habla de la apreciación artística, la comprensión estética, la creatividad, la familiarización con los medios de expresión artística y el conocimiento, valoración y respeto por los bienes artísticos y culturales.\n\nFuente: Ley 115 de 1994, art. 22, literal k",
+  "dificultad": 2,
+  "por_que": [
+   "La ley no obliga a un instrumento en particular.",
+   "La ley no exige especializarse desde sexto.",
+   "Los concursos no son un objetivo legal.",
+   "Es el literal k del artículo 22."
+  ],
+  "pistas": [
+   "Piense en apreciar, comprender y respetar."
+  ]
+ },
+ {
+  "clave": "art-ley-04",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "La educación artística en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "Un rector propone retirar una obra de teatro escolar porque «su contenido ideológico no le gusta». ¿Qué principio de la Ley 397 de 1997 conviene recordar en la discusión?",
+  "opciones": [
+   "Que el Estado no ejercerá censura sobre la forma y el contenido ideológico y artístico de las realizaciones culturales.",
+   "Que toda obra escolar requiere permiso del Ministerio.",
+   "Que las obras escolares solo pueden tratar temas patrios.",
+   "Que la cultura se limita a las artes y las letras."
+  ],
+  "correcta": 0,
+  "explicacion": "El numeral 4 del artículo 1 de la Ley 397 dice que en ningún caso el Estado ejercerá censura sobre la forma y el contenido ideológico y artístico de las realizaciones y proyectos culturales. En el colegio, el diálogo con la comunidad y el manual de convivencia orientan, pero el principio de no censura es un punto de partida.\n\nFuente: Ley 397 de 1997, art. 1, numeral 4",
+  "dificultad": 3,
+  "por_que": [
+   "Es el principio del numeral 4 del artículo 1.",
+   "La ley no exige ese permiso.",
+   "La ley no limita los temas.",
+   "La ley dice lo contrario: la cultura va más allá de las artes y las letras."
+  ],
+  "pistas": [
+   "Es uno de los principios fundamentales del artículo 1."
+  ]
+ },
+ {
+  "clave": "art-ley-05",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "La educación artística en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Qué competencias específicas propone el Documento N.° 16 del MEN para la educación artística?",
+  "opciones": [
+   "Motriz, expresiva corporal y axiológica corporal.",
+   "Interpretativa, argumentativa y propositiva.",
+   "Técnica, histórica y crítica.",
+   "Sensibilidad, apreciación estética y comunicación."
+  ],
+  "correcta": 3,
+  "explicacion": "El Documento 16 organiza el área alrededor de tres competencias específicas: sensibilidad, apreciación estética y comunicación.\n\nFuente: Documento N.° 16 (MEN, 2010)",
+  "dificultad": 2,
+  "por_que": [
+   "Son las de educación física (Documento 15).",
+   "Son competencias generales de algunas pruebas, no las del área.",
+   "No son las del documento.",
+   "Son las tres del Documento 16."
+  ],
+  "pistas": [
+   "Una de ellas tiene que ver con percibir mejor."
+  ]
+ },
+ {
+  "clave": "art-ley-06",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "La educación artística en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "Una docente nueva pide al MEN «la lista oficial de contenidos de artística por grado». ¿Qué le aclara el Documento 16?",
+  "opciones": [
+   "Que los contenidos se determinan según cada práctica artística y establecerlos es tarea de los docentes y las instituciones.",
+   "Que la lista está en el Decreto 1290 de 2009.",
+   "Que los contenidos son los mismos en todo el país y no se pueden cambiar.",
+   "Que el área no tiene contenidos, solo actividades libres."
+  ],
+  "correcta": 0,
+  "explicacion": "El documento aclara que no define contenidos temáticos: estos «son determinados según cada práctica artística» y establecerlos es tarea de docentes e instituciones (pág. 22).\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 22",
+  "dificultad": 3,
+  "por_que": [
+   "Es lo que dice el documento.",
+   "El Decreto 1290 trata de evaluación, no de contenidos.",
+   "No hay una lista nacional obligatoria.",
+   "Sí hay contenidos: los define cada institución."
+  ],
+  "pistas": [
+   "El documento se concentra en competencias, no en temas."
+  ]
+ },
+ {
+  "clave": "art-que-01",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "¿Qué es la educación artística?",
+  "contexto": "",
+  "enunciado": "El Documento 16 afirma que sus orientaciones apuestan por una educación:",
+  "opciones": [
+   "Para las artes, centrada en formar artistas profesionales.",
+   "Técnica, centrada en el dominio de materiales.",
+   "Por las artes, que contribuye a la formación integral.",
+   "Recreativa, centrada en el uso del tiempo libre."
+  ],
+  "correcta": 2,
+  "explicacion": "El documento dice: «se trata de una educación por las artes, que busca contribuir a la formación integral de los individuos» (pág. 17).\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 17",
+  "dificultad": 2,
+  "por_que": [
+   "Formar artistas es la educación especializada, no la escolar.",
+   "La técnica es parte, pero no la finalidad.",
+   "Es la opción del documento.",
+   "El área no es solo recreación."
+  ],
+  "pistas": [
+   "La Unesco distingue dos preposiciones: «para» y «por»."
+  ]
+ },
+ {
+  "clave": "art-que-02",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "¿Qué es la educación artística?",
+  "contexto": "",
+  "enunciado": "La concepción de la educación artística como «campo» proviene de:",
+  "opciones": [
+   "Pierre Bourdieu, sociólogo francés.",
+   "Howard Gardner y las inteligencias múltiples.",
+   "Jean Piaget y los estadios.",
+   "Elliot Eisner y la evaluación."
+  ],
+  "correcta": 0,
+  "explicacion": "El documento explica que esta concepción tiene su origen en el concepto de «campo» del sociólogo francés Pierre Bourdieu. Aplicada a las artes, vincula el área con el ámbito de la cultura.\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 15",
+  "dificultad": 2,
+  "por_que": [
+   "Es el autor del concepto de campo.",
+   "Gardner se cita para la noción de competencia, no de campo.",
+   "Piaget no se usa para esta noción.",
+   "Eisner se cita en la evaluación."
+  ],
+  "pistas": [
+   "Es un sociólogo."
+  ]
+ },
+ {
+  "clave": "art-que-03",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "¿Qué es la educación artística?",
+  "contexto": "",
+  "enunciado": "¿Qué amplía la noción de campo aplicada a la educación artística?",
+  "opciones": [
+   "Reduce el área a la clase semanal.",
+   "Elimina la relación con otras áreas.",
+   "Limita el área a los docentes licenciados en artes.",
+   "Vincula el área con el ámbito de la cultura e incluye a artistas, públicos e instituciones culturales."
+  ],
+  "correcta": 3,
+  "explicacion": "La noción de campo «amplía el concepto de Educación Artística como área de conocimiento y la vincula con el ámbito de la cultura» (pág. 15): incluye comunidades educativas, artistas, públicos, industrias culturales y el sector laboral de las artes.\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 15",
+  "dificultad": 2,
+  "por_que": [
+   "Hace lo contrario: amplía.",
+   "El documento insiste en la interdisciplinariedad.",
+   "El campo es plural.",
+   "Es lo que plantea el documento."
+  ],
+  "pistas": [
+   "Campo es más grande que área."
+  ]
+ },
+ {
+  "clave": "art-que-04",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "¿Qué es la educación artística?",
+  "contexto": "",
+  "enunciado": "Para el Documento 16, ¿cuáles son fundamentalmente las prácticas artísticas que trata?",
+  "opciones": [
+   "Artes visuales, música, teatro y danza.",
+   "Pintura, escultura y arquitectura.",
+   "Música y artes plásticas únicamente.",
+   "Diseño gráfico, publicidad y cine."
+  ],
+  "correcta": 0,
+  "explicacion": "Las prácticas artísticas del documento son «fundamentalmente las artes visuales, la música, el teatro y la danza» (pág. 22), y cada PEI puede ampliarlas, por ejemplo, al diseño gráfico o el lenguaje audiovisual.\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 22",
+  "dificultad": 2,
+  "por_que": [
+   "Son las cuatro del documento.",
+   "Es una lista clásica de bellas artes, no la del documento.",
+   "Faltan teatro y danza.",
+   "Son ampliaciones posibles, no las fundamentales."
+  ],
+  "pistas": [
+   "Son cuatro: una visual, una sonora y dos escénicas."
+  ]
+ },
+ {
+  "clave": "art-que-05",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "¿Qué es la educación artística?",
+  "contexto": "",
+  "enunciado": "Un padre de familia pregunta por qué su hijo, que no quiere ser artista, debe tomar artística. ¿Qué respuesta es coherente con el Documento 16?",
+  "opciones": [
+   "Porque todos los estudiantes deben aprender a ser artistas.",
+   "Porque es un área de relleno para descansar de las otras.",
+   "Porque la educación por las artes aporta a la formación integral y al desarrollo de competencias básicas.",
+   "Porque la nota de artística no afecta la promoción."
+  ],
+  "correcta": 2,
+  "explicacion": "El objetivo escolar no es formar artistas, sino contribuir a la formación integral con las competencias específicas del área, que también fortalecen las competencias básicas.\n\nFuente: Documento N.° 16 (MEN, 2010), págs. 17 y 85",
+  "dificultad": 2,
+  "por_que": [
+   "El documento dice que el objetivo no es formar artistas.",
+   "El área tiene propósitos pedagógicos claros.",
+   "Es la respuesta coherente con el documento.",
+   "Es falso y no responde la pregunta."
+  ],
+  "pistas": [
+   "Recuerde la diferencia entre educación para y por las artes."
+  ]
+ },
+ {
+  "clave": "art-que-06",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "¿Qué es la educación artística?",
+  "contexto": "",
+  "enunciado": "El Documento 16 define el patrimonio cultural como:",
+  "opciones": [
+   "Los edificios declarados monumento nacional.",
+   "Las obras que están en los museos de la capital.",
+   "El conjunto de manifestaciones u objetos de la producción humana que una sociedad ha recibido como herencia histórica y que son elementos de su identidad.",
+   "Los bienes que tienen valor económico en el mercado del arte."
+  ],
+  "correcta": 2,
+  "explicacion": "El documento adopta la definición de Llull: «el conjunto de manifestaciones u objetos nacidos de la producción humana, que una sociedad ha recibido como herencia histórica», y que constituyen elementos significativos de su identidad.\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 73",
+  "dificultad": 2,
+  "por_que": [
+   "Es una parte muy pequeña del patrimonio.",
+   "El patrimonio también es local y está fuera de los museos.",
+   "Es la definición del documento.",
+   "El valor económico no define el patrimonio."
+  ],
+  "pistas": [
+   "La definición incluye manifestaciones, no solo objetos."
+  ]
+ },
+ {
+  "clave": "art-sen-01",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: sensibilidad",
+  "contexto": "",
+  "enunciado": "La sensibilidad cenestésica se refiere a:",
+  "opciones": [
+   "La capacidad de distinguir colores.",
+   "El gusto por las obras famosas.",
+   "La memoria de melodías.",
+   "La conciencia que tenemos del cuerpo y sus tensiones."
+  ],
+  "correcta": 3,
+  "explicacion": "El documento dice: «La cenestesia es la conciencia que tenemos del cuerpo y sus tensiones» (pág. 31). Permite, por ejemplo, anticipar las tensiones de otra persona.\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 31",
+  "dificultad": 2,
+  "por_que": [
+   "Eso corresponde a la sensibilidad visual.",
+   "Eso es una preferencia, no la cenestesia.",
+   "Eso corresponde a la sensibilidad auditiva.",
+   "Es la definición del documento."
+  ],
+  "pistas": [
+   "La palabra se relaciona con el cuerpo en movimiento."
+  ]
+ },
+ {
+  "clave": "art-sen-02",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: sensibilidad",
+  "contexto": "",
+  "enunciado": "¿Cuáles son las tres manifestaciones de la sensibilidad que desarrolla el Documento 16?",
+  "opciones": [
+   "Táctil, olfativa y gustativa.",
+   "Emocional, racional y espiritual.",
+   "Cenestésica, visual y auditiva.",
+   "Individual, grupal y social."
+  ],
+  "correcta": 2,
+  "explicacion": "El documento presenta la sensibilidad en tres manifestaciones: cenestésica, visual y auditiva, porque son la base de las prácticas artísticas que trata. Reconoce que las otras también merecen indagación.\n\nFuente: Documento N.° 16 (MEN, 2010), págs. 30-31",
+  "dificultad": 2,
+  "por_que": [
+   "El documento las menciona, pero no las desarrolla.",
+   "No es la clasificación del documento.",
+   "Son las tres que desarrolla.",
+   "No es una clasificación de la sensibilidad."
+  ],
+  "pistas": [
+   "Están ligadas a la danza y el teatro, las artes visuales y la música."
+  ]
+ },
+ {
+  "clave": "art-sen-03",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: sensibilidad",
+  "contexto": "",
+  "enunciado": "Un docente de música pide a sus estudiantes cerrar los ojos durante tres minutos en el patio y anotar los sonidos cercanos, lejanos, continuos e intermitentes. ¿Qué competencia trabaja principalmente?",
+  "opciones": [
+   "Comunicación.",
+   "Apreciación estética.",
+   "Gestión.",
+   "Sensibilidad (auditiva)."
+  ],
+  "correcta": 3,
+  "explicacion": "Es un ejercicio de sensibilización: afina la atención, la escucha y la concentración para diferenciar lo que actúa en el mundo sonoro.\n\nFuente: Documento N.° 16 (MEN, 2010), págs. 33-34",
+  "dificultad": 2,
+  "por_que": [
+   "No hay todavía una producción para un público.",
+   "Aún no se analizan códigos ni conceptos.",
+   "La gestión es un proceso de socialización.",
+   "Es un ejercicio de escucha atenta."
+  ],
+  "pistas": [
+   "El ejercicio afina un sentido."
+  ]
+ },
+ {
+  "clave": "art-sen-04",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: sensibilidad",
+  "contexto": "",
+  "enunciado": "Según el Documento 16, los procesos de sensibilización buscan que el estudiante:",
+  "opciones": [
+   "Perciba mejor y dé forma a su expresión.",
+   "Perciba más estímulos al tiempo.",
+   "Copie fielmente un modelo.",
+   "Memorice nombres de obras."
+  ],
+  "correcta": 0,
+  "explicacion": "El documento lo resume así: «no decimos que percibimos más, sino mejor» (pág. 30), y no se expresa cualquier cosa, sino que se da forma a la expresión.\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 30",
+  "dificultad": 2,
+  "por_que": [
+   "Es la idea del documento.",
+   "El documento aclara que no se trata de percibir más.",
+   "Copiar es una actividad de apropiación, no el fin de la sensibilidad.",
+   "Eso no es sensibilidad."
+  ],
+  "pistas": [
+   "Calidad, no cantidad."
+  ]
+ },
+ {
+  "clave": "art-sen-05",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: sensibilidad",
+  "contexto": "",
+  "enunciado": "La idea de «dilatación del cuerpo», que el Documento 16 toma de la antropología teatral de Eugenio Barba, sirve en clase para:",
+  "opciones": [
+   "Medir la flexibilidad física de los estudiantes.",
+   "Corregir la postura en el pupitre.",
+   "Preparar a los estudiantes para competencias deportivas.",
+   "Aumentar la conciencia corporal y sensorial como base para flexibilizar el pensamiento y crear."
+  ],
+  "correcta": 3,
+  "explicacion": "La dilatación del cuerpo se refiere a la conciencia del cuerpo y lo sensorial; se trabaja el cuerpo para lograr una dilatación mental: flexibilidad para imaginar, innovar y crear.\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 30",
+  "dificultad": 3,
+  "por_que": [
+   "No es una medida física.",
+   "Es una lectura demasiado literal.",
+   "No es un propósito deportivo.",
+   "Es el sentido que le da el documento."
+  ],
+  "pistas": [
+   "Del cuerpo a la mente."
+  ]
+ },
+ {
+  "clave": "art-sen-06",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: sensibilidad",
+  "contexto": "",
+  "enunciado": "¿Cuál de estas es una evidencia de aprendizaje de la competencia de sensibilidad según la Gráfica 1 del Documento 16?",
+  "opciones": [
+   "Controlo la calidad de la exhibición de mis obras.",
+   "Leo, interpreto y evalúo diversas obras artísticas.",
+   "Apropio los ejercicios de sensibilización como forma de analizar, comprender y refinar mi percepción.",
+   "Gestiono espacios para presentar mis obras."
+  ],
+  "correcta": 2,
+  "explicacion": "La Gráfica 1 asigna a la sensibilidad evidencias como disfrutar al relacionarse con las obras y apropiar los ejercicios de sensibilización para refinar la percepción.\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 48",
+  "dificultad": 3,
+  "por_que": [
+   "Es una evidencia de comunicación.",
+   "Es una evidencia de apreciación estética.",
+   "Es una evidencia de sensibilidad.",
+   "Corresponde a la gestión (socialización)."
+  ],
+  "pistas": [
+   "La evidencia habla de percepción."
+  ]
+ },
+ {
+  "clave": "art-apr-01",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: apreciación estética",
+  "contexto": "",
+  "enunciado": "Según el Documento 16, la apreciación estética tiene como función predominante:",
+  "opciones": [
+   "La construcción conceptual a partir de las impresiones sensibles.",
+   "La expresión espontánea de emociones.",
+   "La presentación pública de obras.",
+   "El entrenamiento técnico."
+  ],
+  "correcta": 0,
+  "explicacion": "La apreciación estética es una facultad sensible-racional que asocia las informaciones sensoriales a ideas y conceptos; su función predominante es la construcción conceptual.\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 36",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo que dice el documento.",
+   "El documento critica reducir el área a la expresión espontánea.",
+   "Eso corresponde a la socialización.",
+   "La técnica se trabaja en la apropiación."
+  ],
+  "pistas": [
+   "Es la competencia más ligada a las ideas."
+  ]
+ },
+ {
+  "clave": "art-apr-02",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: apreciación estética",
+  "contexto": "",
+  "enunciado": "En clase se analizan el ritmo de las líneas, los contrastes de color y la composición de una pintura para entender cómo se organiza el todo. Esto es:",
+  "opciones": [
+   "Interpretación extratextual.",
+   "Ejercitación técnica.",
+   "Gestión cultural.",
+   "Interpretación formal."
+  ],
+  "correcta": 3,
+  "explicacion": "La interpretación formal es «el proceso de decodificación de los elementos estéticos o unidades de sentido» que componen la obra y la identificación de su papel en el todo (pág. 37).\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 37",
+  "dificultad": 2,
+  "por_que": [
+   "La extratextual mira la sociedad que produjo la obra.",
+   "No se está practicando una técnica.",
+   "No hay circulación de productos.",
+   "Se analizan los elementos internos de la obra."
+  ],
+  "pistas": [
+   "El análisis se queda dentro de la obra."
+  ]
+ },
+ {
+  "clave": "art-apr-03",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: apreciación estética",
+  "contexto": "",
+  "enunciado": "Estudiantes de noveno usan una cerámica precolombina para averiguar cómo vivía, qué comía y en qué creía la comunidad que la hizo. ¿Qué tipo de interpretación hacen?",
+  "opciones": [
+   "Interpretación formal.",
+   "Recepción mimética.",
+   "Interpretación extratextual.",
+   "Apropiación por imitación."
+  ],
+  "correcta": 2,
+  "explicacion": "La interpretación extratextual utiliza «el objeto artístico como indicio arqueológico» para conocer las sociedades que lo hicieron posible (pág. 41). Por eso aporta a las competencias científicas.\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 41",
+  "dificultad": 2,
+  "por_que": [
+   "El foco no son los elementos internos.",
+   "El análisis mimético se pregunta si la obra imita la realidad.",
+   "Es la interpretación que va más allá de la obra.",
+   "No están reproduciendo la pieza."
+  ],
+  "pistas": [
+   "La obra se usa como una pista sobre su época."
+  ]
+ },
+ {
+  "clave": "art-apr-04",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: apreciación estética",
+  "contexto": "",
+  "enunciado": "¿Qué limitación señala el Documento 16 sobre el análisis meramente formal de una obra?",
+  "opciones": [
+   "Que es imposible de enseñar en el colegio.",
+   "Que solo sirve para la música.",
+   "Que da una comprensión limitada, porque los códigos artísticos son producidos por la cultura.",
+   "Que reemplaza la creación."
+  ],
+  "correcta": 2,
+  "explicacion": "Como los códigos de los lenguajes artísticos están socialmente situados, el análisis solo formal da cuenta de la obra «desde la perspectiva de una estética en abstracto». Por eso se complementa con la interpretación extratextual.\n\nFuente: Documento N.° 16 (MEN, 2010), págs. 36-37",
+  "dificultad": 3,
+  "por_que": [
+   "El documento sí propone enseñarlo.",
+   "Sirve para todas las prácticas.",
+   "Es la advertencia del documento.",
+   "No reemplaza nada."
+  ],
+  "pistas": [
+   "Piense en el contexto cultural."
+  ]
+ },
+ {
+  "clave": "art-apr-05",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: apreciación estética",
+  "contexto": "",
+  "enunciado": "La apreciación estética, además de dar sentido a una obra, implica una valoración cultural. Esto significa:",
+  "opciones": [
+   "Fijar el precio de las obras.",
+   "Aceptar sin discusión lo que la mayoría considera valioso.",
+   "Establecer un vínculo afectivo con una tradición o bien cultural y cuidarlo como algo propio.",
+   "Elegir las obras para un concurso."
+  ],
+  "correcta": 2,
+  "explicacion": "Apreciar implica estimar un objeto, una tradición o una práctica cultural; volver propia una obra significa entenderla y, éticamente, cuidarla como algo que nos pertenece.\n\nFuente: Documento N.° 16 (MEN, 2010), págs. 41-42",
+  "dificultad": 2,
+  "por_que": [
+   "No se trata de precios.",
+   "El documento pide que los estudiantes juzguen por sí mismos.",
+   "Es la idea del documento.",
+   "No es esa la idea."
+  ],
+  "pistas": [
+   "Valorar también es querer y cuidar."
+  ]
+ },
+ {
+  "clave": "art-apr-06",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: apreciación estética",
+  "contexto": "",
+  "enunciado": "Un docente invita a sus estudiantes a discutir por qué ciertas músicas populares no suelen estudiarse en el colegio y a formarse su propio juicio. ¿Qué propósito de la apreciación estética desarrolla?",
+  "opciones": [
+   "Que los estudiantes participen activamente en la legitimación de los bienes culturales y juzguen por sí mismos.",
+   "Que memoricen la jerarquía oficial de obras.",
+   "Que eviten opinar sobre arte.",
+   "Que solo valoren la música académica."
+  ],
+  "correcta": 0,
+  "explicacion": "El documento retoma la idea de Bourdieu de que la escuela legitima ciertas obras, y busca que los estudiantes tengan una participación activa en esa legitimación: que juzguen por sí mismos las valoraciones de una comunidad.\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 42",
+  "dificultad": 3,
+  "por_que": [
+   "Es el propósito que plantea el documento.",
+   "Es lo contrario: se busca un juicio propio.",
+   "El documento fomenta el juicio crítico.",
+   "Es un prejuicio que el documento cuestiona."
+  ],
+  "pistas": [
+   "El documento quiere un juicio propio, no uno heredado."
+  ]
+ },
+ {
+  "clave": "art-com-01",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: comunicación",
+  "contexto": "",
+  "enunciado": "El Documento 16 define la comunicación como:",
+  "opciones": [
+   "La disposición productiva que integra la sensibilidad y la apreciación estética en el acto creativo.",
+   "La capacidad de hablar en público sobre arte.",
+   "El uso de medios de comunicación en clase.",
+   "La capacidad de escribir críticas de arte."
+  ],
+  "correcta": 0,
+  "explicacion": "«La comunicación se refiere al hacer, es la disposición productiva que integra la sensibilidad y la apreciación estética en el acto creativo» (pág. 42).\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 42",
+  "dificultad": 2,
+  "por_que": [
+   "Es la definición del documento.",
+   "No es solo comprensión verbal.",
+   "No se refiere a los medios masivos.",
+   "La crítica escrita es otra cosa."
+  ],
+  "pistas": [
+   "Se refiere al hacer."
+  ]
+ },
+ {
+  "clave": "art-com-02",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: comunicación",
+  "contexto": "",
+  "enunciado": "¿Por qué el Documento 16 llama «comunicación» a esta competencia y no simplemente «producción»?",
+  "opciones": [
+   "Porque toda obra debe tener un texto escrito.",
+   "Porque el área depende del área de lenguaje.",
+   "Porque se evalúa con exposiciones orales.",
+   "Porque la producción artística implica un espectador que construye sentido con la obra."
+  ],
+  "correcta": 3,
+  "explicacion": "Se subraya que la producción artística implica la presencia de un espectador, un «lector» que también construye sentido y convierte la obra en hecho social.\n\nFuente: Documento N.° 16 (MEN, 2010), págs. 42-43",
+  "dificultad": 2,
+  "por_que": [
+   "No se exige texto escrito.",
+   "No depende de otra área.",
+   "No tiene que ver con exposiciones orales.",
+   "Es la razón del documento."
+  ],
+  "pistas": [
+   "Una obra necesita a alguien que la reciba."
+  ]
+ },
+ {
+  "clave": "art-com-03",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: comunicación",
+  "contexto": "",
+  "enunciado": "Un grupo terminó una serie de grabados, pero quedaron guardados en el armario del salón. Según el Documento 16, ¿qué falta?",
+  "opciones": [
+   "Nada: lo importante es el producto terminado.",
+   "Calificarlos con nota numérica.",
+   "Generar condiciones de circulación para presentarlos ante una comunidad de validación.",
+   "Repetirlos con otra técnica."
+  ],
+  "correcta": 2,
+  "explicacion": "La competencia de comunicación incluye generar las condiciones de circulación para que los productos puedan ser presentados en «una comunidad de validación» (pág. 43). Como dice Goodman, la obra amontonada en una despensa no cumple su función.\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 43",
+  "dificultad": 2,
+  "por_que": [
+   "El documento dice que el producto aislado se queda corto.",
+   "La nota no resuelve la circulación.",
+   "Es lo que falta.",
+   "No es el problema."
+  ],
+  "pistas": [
+   "Piense en el público."
+  ]
+ },
+ {
+  "clave": "art-com-04",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: comunicación",
+  "contexto": "",
+  "enunciado": "La relación entre las tres competencias del área es:",
+  "opciones": [
+   "Independientes: cada una se trabaja en un periodo distinto.",
+   "Encadenadas: la sensibilidad potencia la apreciación estética y esta cualifica la comunicación.",
+   "Jerárquicas: solo importa la comunicación.",
+   "Opcionales: el docente escoge una."
+  ],
+  "correcta": 1,
+  "explicacion": "El documento dice que el refinamiento perceptivo de la sensibilidad potencia la apreciación estética, y que al desarrollo de esta corresponde una cualificación de la comunicación.\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 42",
+  "dificultad": 2,
+  "por_que": [
+   "Se vinculan estrechamente entre sí.",
+   "Es la relación que plantea el documento.",
+   "Las tres son necesarias.",
+   "No son opcionales."
+  ],
+  "pistas": [
+   "Una prepara a la siguiente."
+  ]
+ },
+ {
+  "clave": "art-com-05",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: comunicación",
+  "contexto": "",
+  "enunciado": "¿Cuál es una evidencia de aprendizaje de la competencia de comunicación según la Gráfica 1?",
+  "opciones": [
+   "Disfruto al relacionarme con las obras artísticas.",
+   "Reconozco y analizo los elementos formales de los lenguajes artísticos.",
+   "Relaciono las formas expresivas con proyecciones emotivas propias.",
+   "Controlo la calidad de la exhibición o presentación de mis obras para aprender a interactuar con un público."
+  ],
+  "correcta": 3,
+  "explicacion": "En la Gráfica 1 la comunicación incluye expresar la individualidad mediante la producción, innovar con las técnicas, controlar la calidad de la presentación y respetar la diversidad cultural.\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 48",
+  "dificultad": 3,
+  "por_que": [
+   "Es de sensibilidad.",
+   "Es de apreciación estética.",
+   "Es de sensibilidad.",
+   "Es de comunicación."
+  ],
+  "pistas": [
+   "Busque la evidencia que menciona al público."
+  ]
+ },
+ {
+  "clave": "art-com-06",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: comunicación",
+  "contexto": "",
+  "enunciado": "En un proyecto de composición, ¿qué propuesta desarrolla mejor la competencia de comunicación?",
+  "opciones": [
+   "Que cada estudiante componga una canción y la entregue en una memoria USB al docente.",
+   "Que el curso componga canciones sobre su municipio, planee dónde presentarlas, cuide la presentación y recoja comentarios del público.",
+   "Que los estudiantes memoricen la biografía de compositores colombianos.",
+   "Que copien la partitura de una canción famosa."
+  ],
+  "correcta": 1,
+  "explicacion": "La comunicación integra crear y hacer circular la obra: imaginar, proyectar, concretar y presentar ante un público que valida.\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 43",
+  "dificultad": 2,
+  "por_que": [
+   "Le falta la circulación ante un público.",
+   "Integra creación y socialización.",
+   "Es información, no producción.",
+   "Copiar es apropiación, no comunicación."
+  ],
+  "pistas": [
+   "La propuesta completa llega a otros."
+  ]
+ },
+ {
+  "clave": "art-pro-01",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Procesos y productos: recepción, creación y socialización",
+  "contexto": "",
+  "enunciado": "¿Qué procesos realiza el estudiante cuando actúa como espectador?",
+  "opciones": [
+   "Procesos de gestión.",
+   "Procesos de recepción.",
+   "Procesos de apropiación.",
+   "Procesos de creación."
+  ],
+  "correcta": 1,
+  "explicacion": "Como espectadores, los estudiantes realizan procesos de recepción; como creadores, de creación (apropiación y creación); como expositores, de socialización (presentación pública y gestión).\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 49",
+  "dificultad": 2,
+  "por_que": [
+   "La gestión es del expositor.",
+   "Es el proceso del espectador.",
+   "La apropiación es del creador.",
+   "La creación es del creador."
+  ],
+  "pistas": [
+   "Recibir."
+  ]
+ },
+ {
+  "clave": "art-pro-02",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Procesos y productos: recepción, creación y socialización",
+  "contexto": "",
+  "enunciado": "Según el Documento 16, en la recepción el estudiante debe:",
+  "opciones": [
+   "Permanecer en silencio y no opinar.",
+   "Estar activo: reflexionar, generar conjeturas e hipótesis ante la obra.",
+   "Copiar la obra que observa.",
+   "Calificar a los artistas."
+  ],
+  "correcta": 1,
+  "explicacion": "«La recepción es un proceso interactivo mediante el cual el espectador capta la información contenida en una obra» (pág. 49). El docente procura que el estudiante esté activo: reflexione y genere conjeturas e hipótesis.\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 49",
+  "dificultad": 2,
+  "por_que": [
+   "La recepción no es pasiva.",
+   "Es lo que pide el documento.",
+   "Copiar es imitación, no recepción.",
+   "No es el propósito."
+  ],
+  "pistas": [
+   "La recepción es interactiva."
+  ]
+ },
+ {
+  "clave": "art-pro-03",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Procesos y productos: recepción, creación y socialización",
+  "contexto": "",
+  "enunciado": "Al analizar una obra, el docente pregunta a sus estudiantes: «¿para qué se hizo este cartel y cómo se usaba?». ¿Qué perspectiva de análisis utiliza?",
+  "opciones": [
+   "Mimética.",
+   "Expresiva.",
+   "Formal.",
+   "Pragmática."
+  ],
+  "correcta": 3,
+  "explicacion": "El documento distingue cuatro perspectivas de análisis en la recepción: mimética (imitación de la realidad), expresiva (motivos del artista), formal (relación de las partes con el todo) y pragmática (finalidad y usos de la obra).\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 50",
+  "dificultad": 3,
+  "por_que": [
+   "La mimética pregunta si imita la realidad.",
+   "La expresiva pregunta por los motivos del artista.",
+   "La formal pregunta por la organización de las partes.",
+   "Pregunta por la finalidad y el uso."
+  ],
+  "pistas": [
+   "La pregunta es por la función."
+  ]
+ },
+ {
+  "clave": "art-pro-04",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Procesos y productos: recepción, creación y socialización",
+  "contexto": "",
+  "enunciado": "¿Cuál es la diferencia entre los procesos de apropiación y de creación?",
+  "opciones": [
+   "No hay diferencia: son sinónimos.",
+   "La apropiación adquiere conocimientos, técnicas y habilidades de forma exploratoria y lúdica; la creación los aplica en la realización de la obra.",
+   "La apropiación es para primaria y la creación para la media.",
+   "La creación es individual y la apropiación grupal."
+  ],
+  "correcta": 1,
+  "explicacion": "Aunque pueden darse a la vez, el documento los distingue: la apropiación facilita la adquisición de conocimientos, técnicas y habilidades (por imitación, indagación y ejercitación); la creación aplica lo adquirido en la obra.\n\nFuente: Documento N.° 16 (MEN, 2010), págs. 50-52",
+  "dificultad": 2,
+  "por_que": [
+   "El documento los distingue.",
+   "Es la diferencia del documento.",
+   "No se separan por niveles.",
+   "No se separan así."
+  ],
+  "pistas": [
+   "Una adquiere, la otra aplica."
+  ]
+ },
+ {
+  "clave": "art-pro-05",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Procesos y productos: recepción, creación y socialización",
+  "contexto": "",
+  "enunciado": "Según el Documento 16, ¿cómo debe tratar el docente toda producción hecha en el aula?",
+  "opciones": [
+   "Como un ejercicio que se archiva.",
+   "Como una tarea que solo vale si es técnicamente perfecta.",
+   "Como obra de arte.",
+   "Como borrador para la obra final del año."
+  ],
+  "correcta": 2,
+  "explicacion": "«Desde el punto de vista pedagógico, toda producción en el aula debe ser tratada por el docente como obra de arte» y comprendida así por el estudiante (pág. 52).\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 52",
+  "dificultad": 2,
+  "por_que": [
+   "No se trata de archivar.",
+   "El proceso importa tanto como el producto.",
+   "Es lo que dice el documento.",
+   "Cada producción tiene valor."
+  ],
+  "pistas": [
+   "El documento le da categoría de obra."
+  ]
+ },
+ {
+  "clave": "art-pro-06",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Procesos y productos: recepción, creación y socialización",
+  "contexto": "",
+  "enunciado": "Un docente organiza con sus estudiantes la exposición de fin de periodo: consiguen el espacio, hacen afiches, invitan a las familias y planean el recorrido. ¿Qué proceso desarrollan?",
+  "opciones": [
+   "Recepción.",
+   "Apropiación.",
+   "Gestión, dentro de la socialización.",
+   "Interpretación extratextual."
+  ],
+  "correcta": 2,
+  "explicacion": "La gestión está constituida por las acciones para hacer posible la circulación de los productos: encontrar espacios y tiempos y convocar a la comunidad. Forma parte de la socialización, junto con la presentación pública.\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 53",
+  "dificultad": 2,
+  "por_que": [
+   "No están recibiendo obras.",
+   "No están adquiriendo una técnica.",
+   "Es gestión.",
+   "No están interpretando el contexto de una obra."
+  ],
+  "pistas": [
+   "Hacer posible que la obra circule."
+  ]
+ },
+ {
+  "clave": "art-ctx-01",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Contextos, patrimonio y competencias básicas",
+  "contexto": "",
+  "enunciado": "Según el Documento 16, los contextos de la educación artística son:",
+  "opciones": [
+   "Los salones de clase dotados de instrumentos.",
+   "El conjunto de circunstancias, circuitos e instituciones en las que se movilizan las prácticas y productos del campo.",
+   "Los temas que se trabajan en cada periodo.",
+   "Las calificaciones del área."
+  ],
+  "correcta": 1,
+  "explicacion": "«Los contextos son el conjunto de circunstancias, circuitos e instituciones en las que se movilizan las prácticas y productos del campo de la Educación Artística» (pág. 55).\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 55",
+  "dificultad": 2,
+  "por_que": [
+   "Es una parte muy pequeña.",
+   "Es la definición del documento.",
+   "No son temas.",
+   "No son calificaciones."
+  ],
+  "pistas": [
+   "Piense en dónde ocurren las artes."
+  ]
+ },
+ {
+  "clave": "art-ctx-02",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Contextos, patrimonio y competencias básicas",
+  "contexto": "",
+  "enunciado": "Un docente dedica tiempo a conocer el mundo interior y familiar de cada estudiante para orientar su expresión simbólica. ¿Qué dimensión del contexto atiende?",
+  "opciones": [
+   "La dimensión subjetiva.",
+   "La dimensión social y cultural.",
+   "La dimensión económica.",
+   "La dimensión técnica."
+  ],
+  "correcta": 0,
+  "explicacion": "La dimensión subjetiva reconoce el mundo interior y el entorno familiar del estudiante; busca autoconocimiento, autoestima y regulación de emociones, y exige atención individualizada.\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 56",
+  "dificultad": 2,
+  "por_que": [
+   "Es la dimensión subjetiva.",
+   "La social mira las prácticas culturales colectivas.",
+   "No es una dimensión del documento.",
+   "No es una dimensión del documento."
+  ],
+  "pistas": [
+   "Es la dimensión de cada persona."
+  ]
+ },
+ {
+  "clave": "art-ctx-03",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Contextos, patrimonio y competencias básicas",
+  "contexto": "",
+  "enunciado": "Para trabajar el pensamiento espacial, un docente de artes pide ampliar un dibujo a escala con una retícula. ¿Con qué competencia básica se relaciona principalmente?",
+  "opciones": [
+   "Ciudadana.",
+   "Científica.",
+   "Matemática.",
+   "Comunicativa."
+  ],
+  "correcta": 2,
+  "explicacion": "El documento señala que en el dibujo, la composición y la perspectiva se trabajan proporciones, escalas y relaciones geométricas, desde la medición con un lápiz hasta el uso de una retícula.\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 63",
+  "dificultad": 2,
+  "por_que": [
+   "No es el foco del ejercicio.",
+   "No es el foco del ejercicio.",
+   "Escala y proporción son pensamiento matemático.",
+   "No es el foco del ejercicio."
+  ],
+  "pistas": [
+   "Escala, proporción y medida."
+  ]
+ },
+ {
+  "clave": "art-ctx-04",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Contextos, patrimonio y competencias básicas",
+  "contexto": "",
+  "enunciado": "Un montaje teatral colectivo sobre la memoria del barrio, en el que los estudiantes escuchan y respetan las ideas de todos, aporta sobre todo a las competencias:",
+  "opciones": [
+   "Ciudadanas.",
+   "Matemáticas.",
+   "Científicas.",
+   "Laborales."
+  ],
+  "correcta": 0,
+  "explicacion": "El documento relaciona la educación artística con las competencias ciudadanas: convivir con otros, respetar la expresión del otro y cuidar el patrimonio. Retoma la idea de la ciudadanía como «un mínimo de humanidad compartida» (pág. 67).\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 67",
+  "dificultad": 2,
+  "por_que": [
+   "Convivencia y memoria colectiva son ciudadanía.",
+   "No hay énfasis matemático.",
+   "No hay indagación científica central.",
+   "No es una de las competencias básicas que trata el documento."
+  ],
+  "pistas": [
+   "Convivir y respetar al otro."
+  ]
+ },
+ {
+  "clave": "art-ctx-05",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Contextos, patrimonio y competencias básicas",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos es un ambiente de aprendizaje que propone el Documento 16 para la educación artística?",
+  "opciones": [
+   "Solo el salón de clase.",
+   "Los escenarios de la localidad: conciertos, exposiciones, festivales, carnavales, casas de la cultura y museos.",
+   "Únicamente plataformas virtuales.",
+   "La sala de profesores."
+  ],
+  "correcta": 1,
+  "explicacion": "Entre los ambientes propuestos están los espacios físicos de la escuela, los espacios sociales para la práctica, las TIC, los lugares del patrimonio y los escenarios culturales de la localidad.\n\nFuente: Documento N.° 16 (MEN, 2010), págs. 71-73",
+  "dificultad": 2,
+  "por_que": [
+   "El documento propone ambientes dentro y fuera de la escuela.",
+   "Es uno de los ambientes propuestos.",
+   "Las TIC son uno de varios.",
+   "No es un ambiente propuesto."
+  ],
+  "pistas": [
+   "Mire fuera del colegio."
+  ]
+ },
+ {
+  "clave": "art-ctx-06",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Contextos, patrimonio y competencias básicas",
+  "contexto": "",
+  "enunciado": "Una docente organiza una visita a la casa de la cultura y a una iglesia colonial del municipio y, de regreso, los estudiantes crean obras inspiradas en lo que vieron. ¿Qué recomienda el Documento 16 sobre estas visitas?",
+  "opciones": [
+   "Que se eviten porque distraen del currículo.",
+   "Que sean paseos recreativos sin relación con la clase.",
+   "Que se conecten directamente con el trabajo creativo en el aula.",
+   "Que solo se hagan en la media."
+  ],
+  "correcta": 2,
+  "explicacion": "El documento pide identificar los espacios y prácticas patrimoniales, diseñar visitas pedagógicas y conectar esa experiencia directamente con el trabajo creativo en el aula. La conservación del patrimonio busca desarrollar identidad y pertenencia.\n\nFuente: Documento N.° 16 (MEN, 2010), págs. 70 y 73",
+  "dificultad": 2,
+  "por_que": [
+   "El documento las promueve.",
+   "Deben tener propósito pedagógico.",
+   "Es lo que recomienda.",
+   "No se limitan a un nivel."
+  ],
+  "pistas": [
+   "La visita no termina al salir del lugar."
+  ]
+ },
+ {
+  "clave": "art-eva-01",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Didáctica, evaluación y currículo del área",
+  "contexto": "",
+  "enunciado": "Según el Documento 16, en la educación artística la evaluación del proceso, en contraste con la del resultado, requiere:",
+  "opciones": [
+   "Una prueba escrita estandarizada.",
+   "Una evaluación sujeta al criterio personalizado, que se construye en la relación docente-estudiante.",
+   "Calificar solo el producto final.",
+   "Que el estudiante no participe."
+  ],
+  "correcta": 1,
+  "explicacion": "El documento afirma que en artes la evaluación del proceso requiere un criterio personalizado, construido en el diálogo entre docente y estudiante.\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 77",
+  "dificultad": 2,
+  "por_que": [
+   "No es lo que plantea.",
+   "Es lo que dice el documento.",
+   "Se evalúa también el proceso.",
+   "La participación es fundamental."
+  ],
+  "pistas": [
+   "Se construye en el diálogo."
+  ]
+ },
+ {
+  "clave": "art-eva-02",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Didáctica, evaluación y currículo del área",
+  "contexto": "",
+  "enunciado": "Un docente califica un dibujo muy bien hecho técnicamente, pero que copia un modelo sin aportar nada propio. ¿Qué aspecto de Eisner, recogido por el Documento 16, debe considerar también?",
+  "opciones": [
+   "La habilidad técnica.",
+   "La asistencia a clase.",
+   "La imaginación creadora.",
+   "La rapidez de entrega."
+  ],
+  "correcta": 2,
+  "explicacion": "El documento retoma a Eisner: además de la habilidad técnica y los aspectos estéticos y expresivos, se evalúa la imaginación creadora. «No todo lo técnicamente bien realizado supone el uso de imaginación» (pág. 76).\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 76",
+  "dificultad": 2,
+  "por_que": [
+   "Ya está bien valorada; falta otro aspecto.",
+   "No es un aspecto de Eisner.",
+   "Es el aspecto que falta.",
+   "No es un criterio artístico."
+  ],
+  "pistas": [
+   "Técnica no es lo mismo que creatividad."
+  ]
+ },
+ {
+  "clave": "art-eva-03",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Didáctica, evaluación y currículo del área",
+  "contexto": "",
+  "enunciado": "En la primera clase del año, una docente de danza observa qué movimientos domina cada estudiante para planear desde los distintos puntos de partida. ¿Qué tipo de evaluación hace?",
+  "opciones": [
+   "Sumativa.",
+   "Diagnóstica.",
+   "Coevaluación.",
+   "Heteroevaluación externa."
+  ],
+  "correcta": 1,
+  "explicacion": "La evaluación diagnóstica analiza la situación antes de iniciar la práctica educativa para planear según intereses, conocimientos y puntos de partida desiguales.\n\nFuente: Documento N.° 16 (MEN, 2010), págs. 75-76",
+  "dificultad": 2,
+  "por_que": [
+   "No cierra un proceso.",
+   "Es diagnóstica.",
+   "La coevaluación es entre estudiantes y docente.",
+   "No hay un agente externo."
+  ],
+  "pistas": [
+   "Ocurre antes de empezar."
+  ]
+ },
+ {
+  "clave": "art-eva-04",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Didáctica, evaluación y currículo del área",
+  "contexto": "",
+  "enunciado": "¿Qué caracteriza la coevaluación según el Documento 16?",
+  "opciones": [
+   "La hace solo el docente.",
+   "La hace un evaluador externo.",
+   "Se realiza entre estudiantes y docente y permite comprender el porqué, el para qué y el cómo se evalúa.",
+   "Consiste en comparar notas con otro colegio."
+  ],
+  "correcta": 2,
+  "explicacion": "La coevaluación es la que se realiza entre los estudiantes y el docente; se enriquece con múltiples perspectivas en un clima de diálogo constructivo.\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 77",
+  "dificultad": 2,
+  "por_que": [
+   "Eso es heteroevaluación.",
+   "No es coevaluación.",
+   "Es la definición del documento.",
+   "No tiene relación."
+  ],
+  "pistas": [
+   "El prefijo «co» indica que es compartida."
+  ]
+ },
+ {
+  "clave": "art-eva-05",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Didáctica, evaluación y currículo del área",
+  "contexto": "",
+  "enunciado": "Según las recomendaciones por grados, al terminar la educación básica el estudiante debe contar con:",
+  "opciones": [
+   "Un título técnico en artes.",
+   "Una mayor apropiación conceptual y técnica, por lo menos en una disciplina del arte.",
+   "El dominio de todas las prácticas artísticas.",
+   "Una obra exhibida en un museo."
+  ],
+  "correcta": 1,
+  "explicacion": "Para octavo y noveno, el documento dice que al terminar la básica el estudiante debe tener una mayor apropiación conceptual y técnica «por lo menos en una disciplina del arte» (pág. 89).\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 89",
+  "dificultad": 3,
+  "por_que": [
+   "La básica no otorga títulos técnicos.",
+   "Es la recomendación del documento.",
+   "No se exige dominar todas.",
+   "No es una exigencia."
+  ],
+  "pistas": [
+   "Al menos una."
+  ]
+ },
+ {
+  "clave": "art-eva-06",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Didáctica, evaluación y currículo del área",
+  "contexto": "",
+  "enunciado": "Para los grados primero a tercero, el Documento 16 recomienda:",
+  "opciones": [
+   "Especializar a cada niño en una práctica desde el inicio.",
+   "Enfatizar la sensibilidad con procesos basados en el juego e integrar las prácticas artísticas.",
+   "Centrarse en la historia del arte.",
+   "Evaluar solo con productos terminados."
+  ],
+  "correcta": 1,
+  "explicacion": "El primer conjunto de grados hace énfasis en la sensibilidad y en procesos basados inicialmente en el juego, integrando danza, teatro, artes visuales, música y literatura con otros campos.\n\nFuente: Documento N.° 16 (MEN, 2010), pág. 86",
+  "dificultad": 2,
+  "por_que": [
+   "La especialización llega más tarde.",
+   "Es la recomendación para ese grupo de grados.",
+   "No es el énfasis de esa edad.",
+   "Contradice la evaluación formativa."
+  ],
+  "pistas": [
+   "Piense en cómo aprenden los niños pequeños."
+  ]
+ }
+]

@@ -44,10 +44,69 @@
 .mj-ic img{width:100%;height:100%;object-fit:cover}
 @media (max-width:575px){.mj-cartas{grid-template-columns:repeat(2,minmax(0,1fr))}.mj-carta-btn{flex-direction:column}}
 .mj-vacio{display:none;text-align:center;color:#64748b;padding:18px}
+.mj-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid #e2e8f0;margin-bottom:16px;flex-wrap:wrap}
+.mj-pest{display:flex;gap:4px}
+.mj-pest button{border:0;background:none;padding:10px 12px;font-weight:600;color:#64748b;border-bottom:3px solid transparent;margin-bottom:-1px}
+.mj-pest button span{font-weight:500}
+.mj-pest button.on{color:#0f172a;border-bottom-color:#10b981}
+.mj-nuevo{margin-bottom:8px;border-radius:10px;font-weight:600}
+.mj-mios{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.mj-mios .mj-juego{background:#fff;margin:0;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.mj-sin-juegos{grid-column:1/-1;text-align:center;color:#64748b;padding:36px 12px;background:#fff;border:1px dashed #cbd5e1;border-radius:14px}
+.mj-crear:not(.con-panel) .mj-panel{display:none}
+.mj-crear:not(.con-panel) .mj-cat{flex:0 0 100%;max-width:100%}
+.mj-crear:not(.con-panel) .mj-cartas{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+@media (max-width:575px){.mj-mios{grid-template-columns:1fr}}
 </style>
 <div class="mm">
-<div class="row g-3">
-  <div class="col-xl-7">
+{% with en_crear=borrador.tipo %}
+<div class="mj-cab">
+  <nav class="mj-pest" role="tablist" aria-label="Mis juegos">
+    <button type="button" role="tab" data-pest="mis">Mis juegos <span>({{ mios|length }})</span></button>
+    <button type="button" role="tab" data-pest="crear">Crear un juego</button>
+  </nav>
+  <button type="button" class="btn btn-success mj-nuevo" data-ir-pest="crear"><i class="fas fa-plus me-1"></i>Crear juego</button>
+</div>
+<div class="mj-vista" data-vista="mis" hidden>
+  <div class="mj-mios" id="mios">
+    {% for j in mios %}
+    <div class="mj-juego" id="j{{ j.pk }}" data-buscar="{{ j.titulo }} {{ j.nombre_tipo }}">
+      <div class="d-flex align-items-start gap-3">
+        <span class="mj-ic" data-mini-de="{{ j.tipo }}"><i class="fas fa-gamepad"></i></span>
+        <div class="flex-grow-1" style="min-width:0">
+          <b class="d-block">{{ j.titulo }}</b>
+          <div class="small text-muted">{{ j.nombre_tipo }} · {{ j.preguntas|length }} pregunta{{ j.preguntas|length|pluralize }} · modificado {{ j.actualizado|date:"d/m/Y" }}</div>
+          {% if j.clases %}<div class="small mt-1"><i class="fas fa-chalkboard-user me-1 text-success"></i>En: {{ j.clases|join:", " }}</div>{% endif %}
+        </div>
+      </div>
+      <div class="d-flex flex-wrap gap-2 mt-2">
+        <a class="btn btn-sm btn-success" href="{% url 'materiales:juego_probar' j.pk %}"><i class="fas fa-play me-1"></i>Probar</a>
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'materiales:juego_editar' j.pk %}"><i class="fas fa-pen me-1"></i>Editar</a>
+        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#env{{ j.pk }}"><i class="fas fa-paper-plane me-1"></i>Enviar a mis clases</button>
+        <a class="btn btn-sm btn-outline-secondary" href="/chat/colegas/muro/?escribir=1&compartir=j{{ j.pk }}" title="Publicarlo en la Sala de Profesores"><i class="fas fa-share-nodes me-1"></i>Compartir en la Sala</a>
+        {% if aulas %}<button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="collapse" data-bs-target="#viv{{ j.pk }}"><i class="fas fa-tower-broadcast me-1"></i>En vivo</button>{% endif %}
+        <form method="post" action="{% url 'materiales:juego_eliminar' j.pk %}" class="m-0 ms-auto" onsubmit="return confirm('¿Quitar «{{ j.titulo|escapejs }}» de Mis juegos? Los juegos que ya están en sus clases siguen allá.')">{% csrf_token %}<button class="btn btn-sm btn-link text-danger">Eliminar</button></form>
+      </div>
+      <form method="post" action="{% url 'materiales:juego_enviar' j.pk %}" class="collapse border-top mt-2 pt-2" id="env{{ j.pk }}">{% csrf_token %}
+        {% for a in aulas %}<label class="d-block small"><input type="checkbox" name="aulas" value="{{ a.pk }}" class="form-check-input me-1">{{ a.titulo }}{% if a.subtitulo %} · {{ a.subtitulo }}{% endif %}</label>
+        {% empty %}<div class="small text-muted">Todavía no tiene clases. {% if acceso.es_individual %}<a href="{% url 'salon_digital:nuevo_grupo' %}">Cree un grupo</a> cuando quiera usarlo con estudiantes.{% endif %}</div>{% endfor %}
+        {% if aulas %}<button class="btn btn-sm btn-primary mt-1">Enviar</button><span class="small text-muted ms-2">Si ya estaba en esa clase y nadie lo ha jugado, se actualiza.</span>{% endif %}
+      </form>
+      {% if aulas %}<form method="post" action="{% url 'materiales:juego_vivo' j.pk %}" class="collapse border-top mt-2 pt-2" id="viv{{ j.pk }}">{% csrf_token %}
+        <div class="small text-muted mb-1">Usted proyecta la pregunta y sus estudiantes responden desde el celular, todos al mismo tiempo, con ranking.</div>
+        <div class="d-flex gap-2"><select name="aula" class="form-select form-select-sm">{% for a in aulas %}<option value="{{ a.pk }}">{{ a.titulo }}{% if a.subtitulo %} · {{ a.subtitulo }}{% endif %}</option>{% endfor %}</select>
+          <button class="btn btn-sm btn-danger text-nowrap"><i class="fas fa-play me-1"></i>Abrir partida</button></div>
+      </form>{% endif %}
+    </div>
+    {% empty %}
+    <div class="mj-sin-juegos"><i class="fas fa-gamepad fa-2x d-block mb-2" style="color:#10b981"></i>Todavía no tiene juegos.<br>
+      <button type="button" class="btn btn-success mt-2" data-ir-pest="crear"><i class="fas fa-plus me-1"></i>Crear mi primer juego</button></div>
+    {% endfor %}
+  </div>
+</div>
+<div class="mj-vista" data-vista="crear" hidden>
+<div class="row g-3 mj-crear{% if en_crear %} con-panel{% endif %}">
+  <div class="col-xl-7 mj-cat">
     <h5 class="mj-col-tit"><i class="fas fa-layer-group text-success"></i>Catálogo y búsqueda de juegos</h5>
     <div class="mj-buscar"><i class="fas fa-magnifying-glass"></i>
       <input type="search" id="mj-buscar" class="form-control" placeholder="Buscar juego por nombre o tema (ej.: carrera, fracciones, sudoku)…" aria-label="Buscar juegos"></div>
@@ -58,7 +117,6 @@
       <button type="button" data-filtro="logica">Lógica<span class="n">{{ logica|length }}</span></button>
       {% if html_cuenta %}<button type="button" data-filtro="html">HTML<span class="n">{{ paginas_html|length }}</span></button>{% endif %}
       <button type="button" data-filtro="mascota">Mascota</button>
-      <button type="button" data-filtro="mios">Mis guardados<span class="n">{{ mios|length }}</span></button>
     </div>
 
     <details class="mj-sec" open data-sec="preguntas">
@@ -129,45 +187,8 @@
       <div class="mj-vacio">Nada coincide.</div></div>
     </details>
 
-    <details class="mj-sec" id="mios" data-sec="mios" {% if mios %}open{% endif %}>
-      <summary><i class="fas fa-floppy-disk text-success"></i>Mis juegos guardados <span class="badge rounded-pill text-bg-success" data-cuenta>{{ mios|length }}</span></summary>
-      <div class="mj-sec-cuerpo">
-    {% for j in mios %}
-    <div class="mj-juego" id="j{{ j.pk }}" data-buscar="{{ j.titulo }} {{ j.nombre_tipo }}">
-      <div class="d-flex align-items-start gap-3">
-        <span class="mj-ic" data-mini-de="{{ j.tipo }}"><i class="fas fa-gamepad"></i></span>
-        <div class="flex-grow-1" style="min-width:0">
-          <b class="d-block">{{ j.titulo }}</b>
-          <div class="small text-muted">{{ j.nombre_tipo }} · {{ j.preguntas|length }} pregunta{{ j.preguntas|length|pluralize }} · modificado {{ j.actualizado|date:"d/m/Y" }}</div>
-          {% if j.clases %}<div class="small mt-1"><i class="fas fa-chalkboard-user me-1 text-success"></i>En: {{ j.clases|join:", " }}</div>{% endif %}
-        </div>
-      </div>
-      <div class="d-flex flex-wrap gap-2 mt-2">
-        <a class="btn btn-sm btn-success" href="{% url 'materiales:juego_probar' j.pk %}"><i class="fas fa-play me-1"></i>Probar</a>
-        <a class="btn btn-sm btn-outline-secondary" href="{% url 'materiales:juego_editar' j.pk %}"><i class="fas fa-pen me-1"></i>Editar</a>
-        <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#env{{ j.pk }}"><i class="fas fa-paper-plane me-1"></i>Enviar a mis clases</button>
-        <a class="btn btn-sm btn-outline-secondary" href="/chat/colegas/muro/?escribir=1&compartir=j{{ j.pk }}" title="Publicarlo en la Sala de Profesores"><i class="fas fa-share-nodes me-1"></i>Compartir en la Sala</a>
-        {% if aulas %}<button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="collapse" data-bs-target="#viv{{ j.pk }}"><i class="fas fa-tower-broadcast me-1"></i>En vivo</button>{% endif %}
-        <form method="post" action="{% url 'materiales:juego_eliminar' j.pk %}" class="m-0 ms-auto" onsubmit="return confirm('¿Quitar «{{ j.titulo|escapejs }}» de Mis juegos? Los juegos que ya están en sus clases siguen allá.')">{% csrf_token %}<button class="btn btn-sm btn-link text-danger">Eliminar</button></form>
-      </div>
-      <form method="post" action="{% url 'materiales:juego_enviar' j.pk %}" class="collapse border-top mt-2 pt-2" id="env{{ j.pk }}">{% csrf_token %}
-        {% for a in aulas %}<label class="d-block small"><input type="checkbox" name="aulas" value="{{ a.pk }}" class="form-check-input me-1">{{ a.titulo }}{% if a.subtitulo %} · {{ a.subtitulo }}{% endif %}</label>
-        {% empty %}<div class="small text-muted">Todavía no tiene clases. {% if acceso.es_individual %}<a href="{% url 'salon_digital:nuevo_grupo' %}">Cree un grupo</a> cuando quiera usarlo con estudiantes.{% endif %}</div>{% endfor %}
-        {% if aulas %}<button class="btn btn-sm btn-primary mt-1">Enviar</button><span class="small text-muted ms-2">Si ya estaba en esa clase y nadie lo ha jugado, se actualiza.</span>{% endif %}
-      </form>
-      {% if aulas %}<form method="post" action="{% url 'materiales:juego_vivo' j.pk %}" class="collapse border-top mt-2 pt-2" id="viv{{ j.pk }}">{% csrf_token %}
-        <div class="small text-muted mb-1">Usted proyecta la pregunta y sus estudiantes responden desde el celular, todos al mismo tiempo, con ranking.</div>
-        <div class="d-flex gap-2"><select name="aula" class="form-select form-select-sm">{% for a in aulas %}<option value="{{ a.pk }}">{{ a.titulo }}{% if a.subtitulo %} · {{ a.subtitulo }}{% endif %}</option>{% endfor %}</select>
-          <button class="btn btn-sm btn-danger text-nowrap"><i class="fas fa-play me-1"></i>Abrir partida</button></div>
-      </form>{% endif %}
-    </div>
-    {% empty %}
-    <div class="text-center text-muted py-3"><i class="fas fa-gamepad fa-2x d-block mb-2" style="color:#10b981"></i>Todavía no tiene juegos. Escoja uno en el catálogo, pulse <b>Usar</b> y llene sus preguntas a la derecha.</div>
-    {% endfor %}
-      <div class="mj-vacio">Ninguno de sus juegos coincide.</div></div>
-    </details>
   </div>
-  <div class="col-xl-5">
+  <div class="col-xl-5 mj-panel">
     <form method="post" class="gm-panel" id="gm-form"><span id="crear"></span>{% csrf_token %}
       <h5 class="mj-col-tit mb-1"><i class="fas fa-wand-magic-sparkles text-success"></i>Creación y configuración del juego</h5>
       {% include 'materiales/_juego_form.html' with boton='Guardar en Mis juegos' %}
@@ -175,5 +196,24 @@
   </div>
 </div>
 </div>
+{% endwith %}
+</div>
+<script>
+(function () {
+  // Dos pestañas: «Mis juegos» (lo guardado) y «Crear un juego» (catálogo; el panel de configuración sale al pulsar «Usar»)
+  var pest = document.querySelectorAll('[data-pest]'), vistas = document.querySelectorAll('.mj-vista'), crear = document.querySelector('.mj-crear');
+  function ir(k) {
+    pest.forEach(function (b) { var on = b.dataset.pest === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    vistas.forEach(function (v) { v.hidden = v.dataset.vista !== k; });
+    document.querySelector('.mj-nuevo').hidden = k === 'crear';
+  }
+  pest.forEach(function (b) { b.addEventListener('click', function () { ir(b.dataset.pest); }); });
+  document.querySelectorAll('[data-ir-pest]').forEach(function (b) { b.addEventListener('click', function () { ir(b.dataset.irPest); window.scrollTo({top: 0}); }); });
+  document.querySelectorAll('[data-usar]').forEach(function (b) { b.addEventListener('click', function () { crear.classList.add('con-panel'); }); });
+  var h = location.hash, inicio = {{ en_crear|yesno:"true,false" }} || h === '#crear' || !{{ mios|length }} ? 'crear' : 'mis';
+  if (/^#j\d+$/.test(h)) inicio = 'mis';
+  ir(inicio);
+})();
+</script>
 {% include 'materiales/_juego_js.html' %}
 {% endblock %}

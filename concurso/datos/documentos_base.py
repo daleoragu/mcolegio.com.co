@@ -178,9 +178,100 @@ Los resultados son **orientativos**: no reemplazan la verificación de requisito
         'explicacion': """
 La **guía de orientación al aspirante** explica la estructura de la prueba escrita y trae ejemplos de preguntas. La publica la CNSC (o el ICFES o la universidad contratada) **antes de la aplicación**.
 
-> A diciembre de 2026 todavía no estaba publicada para este proceso. Revise la sección **Guías** del proceso con frecuencia; cuando salga, aquí se actualizará la explicación.
+> Al 21 de diciembre de 2026 la sección **Guías** del proceso seguía sin documentos: la guía de este concurso todavía no está publicada. Revise la sección **Guías** del proceso con frecuencia; cuando salga, aquí se actualizará la explicación.
 
 Mientras tanto, estudie por los cuatro componentes que fija el Anexo Técnico: lectura crítica, razonamiento cuantitativo, competencias blandas, y saberes disciplinares y pedagógicos.
+""",
+    },
+    {
+        'clave': 'd-ejemplos-cnsc', 'categoria': 'guia', 'orden': 4,
+        'titulo': 'Ejemplos oficiales de preguntas de concursos docentes anteriores (CNSC)',
+        'enlace': 'https://historico.cnsc.gov.co/index.php/guias-601-a-623-de-2018-directivos-docentes-y-docentes-en-zonas-afectadas-por-el-conflicto-armado',
+        'explicacion': """
+En el **sitio histórico de la CNSC** están las guías de orientación de concursos docentes anteriores, entre ellas las de los **Procesos 601 a 623 de 2018** (directivos docentes y docentes en zonas afectadas por el conflicto). Entre sus archivos hay un anexo con **ejemplos de ítems** (preguntas de muestra con su respuesta).
+
+## Para qué sirven
+- Ver **cómo redacta** la CNSC un enunciado, un caso y sus opciones.
+- Practicar la lectura de **casos situacionales** y de preguntas con contexto escolar.
+- Comparar con las guías de otros procesos para ver qué cambia y qué se mantiene.
+
+## Cuidado
+- Son de **otros procesos**: la estructura, el número de preguntas y los componentes del concurso 2026 los fija su propio Anexo Técnico y la guía que se publique para él.
+- mcolegio **no copia** esas preguntas: las enlaza para que las consulte en la fuente oficial.
+
+## Cómo usarlos con la plataforma
+1. Lea los ejemplos oficiales y fíjese en el tipo de pregunta.
+2. Haga en mcolegio el **Simulacro tipo prueba escrita** (en la portada del curso, botón «Tipo prueba escrita»).
+3. Revise las que falló con el porqué de cada opción y la guía del tema.
+""",
+    },
+    {
+        'clave': 'd-simulacros-web', 'categoria': 'guia', 'orden': 5,
+        'titulo': 'Otros simulacros gratuitos en la web (no oficiales)',
+        'enlace': 'https://www.acervodocente.co/concurso/preparacion',
+        'explicacion': """
+Además de los simulacros de mcolegio, en internet hay plataformas que ofrecen **práctica gratuita** (completa o de muestra) para el concurso docente 2026. **Ninguna es oficial**: la CNSC no publica las preguntas antes de la prueba.
+
+## Algunas opciones (consultadas en diciembre de 2026)
+- [Acervo Docente](https://www.acervodocente.co/concurso/preparacion): guía de preparación por cargo y simulacro diagnóstico gratuito.
+- [Docentes1278](https://docentes1278.com/): noticias, perfiles del concurso y simulacro diagnóstico gratuito.
+- [Simulacro de Edwin Ortiz](https://www.edwinortiz.net/herramientas/simulacro-concurso-docente/): simulacro gratuito con registro.
+- [Fundales](https://fundales.com/): simulacro con cuenta gratuita; avisa que sus preguntas de juicio situacional son generadas con inteligencia artificial.
+- [Simulacros Colombia](https://simulacroscolombia.com/): simulacros de juicio situacional por cargo.
+- [Sabermas](https://sabermas.app/examen/ingreso_docente): unas 30 preguntas gratis al crear la cuenta.
+
+## Antes de usarlas
+- Desconfíe de quien diga que tiene **«las preguntas reales»** o un **«formato oficial»**: eso no es verificable.
+- **Nunca** entregue su usuario o contraseña de **SIMO** a ninguna plataforma.
+- Lea las condiciones: varias ofrecen una parte gratis y cobran el resto.
+- Contraste lo que diga cualquier sitio con el **Anexo Técnico** y el **acuerdo de su entidad territorial**.
+
+mcolegio no tiene relación con estos sitios ni responde por su contenido; los enlazamos como referencia.
+""",
+    },
+    {
+        'clave': 'd-conv-2016', 'categoria': 'guia', 'orden': 6, 'fecha': '2016-06-01',
+        'titulo': 'Convocatoria pasada: concurso 2016 (Convocatorias 339 a 425 y Decreto 915 de 2016)',
+        'enlace': 'https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=70453',
+        'explicacion': """
+En 2016 la CNSC convocó el concurso de **docentes, directivos docentes y líderes de apoyo** (Convocatorias N.° 339 a 425 de 2016). Las reglas de las pruebas venían del **Decreto 915 de 2016**, que modificó el Decreto 1075 de 2015.
+
+## La prueba de aptitudes y competencias básicas en 2016 (art. 2.4.1.1.11)
+- Era la **única prueba eliminatoria**, con un mínimo de **70/100 para docentes** y **80/100 para directivos docentes**.
+- Debía contener, como mínimo: **1.** lectura crítica, **2.** razonamiento cuantitativo, **3.** valoración de competencias blandas como liderazgo, ética, trabajo en equipo y ciudadanía, y **4.** competencias pedagógicas para evaluar, formar y enseñar.
+- Pesaba **no menos del 55 %** del concurso para docentes y **no menos del 45 %** para directivos.
+- La **psicotécnica** era clasificatoria y pesaba **no más del 10 %** (docentes) y **no más del 15 %** (directivos).
+
+## Qué cambió en 2026
+Los cuatro componentes se mantienen, pero el Anexo Técnico 2026 fija mínimos de **60** (docentes) y **70** (directivos). Si se prepara con el modelo 2016, se está exigiendo un poco más.
+
+## Practique con este modelo
+En la portada del curso, escoja **«Modelo 2016 (Convocatorias 339 a 425)»** y pulse **«Tipo prueba escrita»**. Las preguntas son propias de mcolegio.
+""",
+    },
+    {
+        'clave': 'd-conv-2009', 'categoria': 'guia', 'orden': 7, 'fecha': '2009-05-09',
+        'titulo': 'Convocatoria pasada: guía de orientación del concurso 2009 (CNSC-ICFES)',
+        'enlace': 'https://www.mineducacion.gov.co/1621/articles-190397_archivo_pdf_guia.pdf',
+        'explicacion': """
+Es la **guía oficial para los aspirantes** del concurso docente de 2009, publicada por la CNSC (el archivo lo aloja el Ministerio de Educación). Tiene 137 páginas y trae **ejemplos de preguntas** de cada prueba.
+
+## Cómo era la prueba escrita
+El ICFES diseñaba y aplicaba **dos pruebas escritas**: la de **aptitudes y competencias básicas** y la **psicotécnica**. Después, la CNSC hacía la entrevista y la valoración de antecedentes.
+
+La guía organiza las preguntas de muestra así:
+- **Aptitudes:** aptitud numérica y aptitud verbal.
+- **Psicotécnica.**
+- **Pruebas básicas por área**, para preescolar, primaria y cada área de básica y media (de ciencias naturales a tecnología e informática, y en la media ciencias económicas y políticas, filosofía, física y química).
+
+## Para qué le sirve hoy
+- Ver ejemplos oficiales del estilo de las preguntas de aptitud y de saberes del área.
+- Repasar los saberes de su área con preguntas de otra época, sabiendo que las normas y referentes cambiaron.
+
+mcolegio **no copia** las preguntas de la guía: ábrala en el enlace oficial.
+
+## Practique con este modelo
+En la portada del curso, escoja **«Modelo 2009 (guía CNSC-ICFES)»** y pulse **«Tipo prueba escrita»**: aptitud numérica, aptitud verbal, saberes del área y juicio situacional, con preguntas propias de mcolegio.
 """,
     },
     {

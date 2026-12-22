@@ -1,0 +1,1346 @@
+[
+ {
+  "clave": "rel-ley-01",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "La educación religiosa en la Constitución y la ley",
+  "contexto": "",
+  "enunciado": "¿En qué numeral del artículo 23 de la Ley 115 de 1994 aparece la educación religiosa?",
+  "opciones": [
+   "Numeral 4.",
+   "Numeral 2.",
+   "Numeral 8.",
+   "Numeral 6."
+  ],
+  "correcta": 3,
+  "explicacion": "El artículo 23 enumera las áreas obligatorias y fundamentales; el numeral 6 es «Educación religiosa».\n\nFuente: Ley 115 de 1994, art. 23",
+  "dificultad": 2,
+  "por_que": [
+   "Es educación ética y en valores humanos.",
+   "Es ciencias sociales.",
+   "Es matemáticas.",
+   "Es el numeral 6."
+  ],
+  "pistas": [
+   "Está entre educación física y humanidades."
+  ]
+ },
+ {
+  "clave": "rel-ley-02",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "La educación religiosa en la Constitución y la ley",
+  "contexto": "",
+  "enunciado": "Según el artículo 68 de la Constitución, en los establecimientos del Estado:",
+  "opciones": [
+   "La educación religiosa católica es obligatoria.",
+   "Está prohibido ofrecer educación religiosa.",
+   "Ninguna persona podrá ser obligada a recibir educación religiosa.",
+   "Solo se enseña religión a los mayores de edad."
+  ],
+  "correcta": 2,
+  "explicacion": "El artículo 68 dice: «En los establecimientos del Estado ninguna persona podrá ser obligada a recibir educación religiosa».\n\nFuente: Constitución Política, art. 68",
+  "dificultad": 2,
+  "por_que": [
+   "La Constitución no impone un credo.",
+   "Sí se ofrece; lo que no se puede es obligar.",
+   "Es el texto constitucional.",
+   "No hay tal restricción de edad."
+  ],
+  "pistas": [
+   "Se ofrece, pero no se impone."
+  ]
+ },
+ {
+  "clave": "rel-ley-03",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "La educación religiosa en la Constitución y la ley",
+  "contexto": "",
+  "enunciado": "¿Qué garantiza el artículo 24 de la Ley 115?",
+  "opciones": [
+   "El derecho a recibir educación religiosa, sin perjuicio de las libertades de conciencia y de cultos.",
+   "La enseñanza obligatoria de una sola religión.",
+   "La eliminación del área en colegios oficiales.",
+   "Que los docentes escojan el credo de los estudiantes."
+  ],
+  "correcta": 0,
+  "explicacion": "El artículo 24 dice: «Se garantiza el derecho a recibir educación religiosa», respetando la libertad de conciencia, la libertad de cultos y el derecho de los padres a escoger.\n\nFuente: Ley 115 de 1994, art. 24",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo que garantiza.",
+   "Es contrario a la libertad de cultos.",
+   "No es lo que dice.",
+   "La decisión es de las familias."
+  ],
+  "pistas": [
+   "Habla de un derecho."
+  ]
+ },
+ {
+  "clave": "rel-ley-04",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "La educación religiosa en la Constitución y la ley",
+  "contexto": "",
+  "enunciado": "Un rector de colegio oficial propone retirar del plan de estudios el área de educación religiosa porque \"el Estado es laico\". ¿Qué dice la norma?",
+  "opciones": [
+   "Tiene razón: el área es opcional para el colegio.",
+   "No: el área debe ser católica en todos los colegios.",
+   "Tiene razón solo en primaria.",
+   "No: el área es obligatoria y fundamental y debe ofrecerse, aunque ningún estudiante está obligado a recibirla."
+  ],
+  "correcta": 3,
+  "explicacion": "La Ley 115 (art. 23, parágrafo) dice que la educación religiosa se ofrecerá en todos los establecimientos, con la garantía de que en los del Estado nadie podrá ser obligado a recibirla.\n\nFuente: Ley 115 de 1994, art. 23, parágrafo; Decreto 1075 de 2015, art. 2.3.3.4.4.2",
+  "dificultad": 3,
+  "por_que": [
+   "El colegio debe ofrecerla.",
+   "Ningún credo es oficial.",
+   "Aplica a toda la básica y media.",
+   "Es lo que dice la norma."
+  ],
+  "pistas": [
+   "Ofrecer y obligar son cosas distintas."
+  ]
+ },
+ {
+  "clave": "rel-ley-05",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "La educación religiosa en la Constitución y la ley",
+  "contexto": "",
+  "enunciado": "¿Qué artículo de la Constitución garantiza la libertad de cultos?",
+  "opciones": [
+   "Artículo 19.",
+   "Artículo 67.",
+   "Artículo 86.",
+   "Artículo 44."
+  ],
+  "correcta": 0,
+  "explicacion": "El artículo 19 dice: «Se garantiza la libertad de cultos. Toda persona tiene derecho a profesar libremente su religión y a difundirla en forma individual o colectiva».\n\nFuente: Constitución Política, art. 19",
+  "dificultad": 2,
+  "por_que": [
+   "Es el artículo 19.",
+   "Es el derecho a la educación.",
+   "Es la acción de tutela.",
+   "Son los derechos de los niños."
+  ],
+  "pistas": [
+   "Va justo después de la libertad de conciencia."
+  ]
+ },
+ {
+  "clave": "rel-ley-06",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "La educación religiosa en la Constitución y la ley",
+  "contexto": "",
+  "enunciado": "La libertad de conciencia, según el artículo 18 de la Constitución, implica que:",
+  "opciones": [
+   "Las personas deben declarar su religión al matricularse.",
+   "Solo protege a los creyentes.",
+   "El Estado define las creencias correctas.",
+   "Nadie será molestado por sus convicciones o creencias ni compelido a revelarlas."
+  ],
+  "correcta": 3,
+  "explicacion": "El artículo 18 garantiza la libertad de conciencia: «Nadie será molestado por razon de sus convicciones o creencias ni compelido a revelarlas ni obligado a actuar contra su conciencia».\n\nFuente: Constitución Política, art. 18",
+  "dificultad": 2,
+  "por_que": [
+   "Nadie está obligado a revelarlas.",
+   "Protege a todas las personas.",
+   "El Estado no define creencias.",
+   "Es el texto constitucional."
+  ],
+  "pistas": [
+   "Proteger lo que cada quien piensa y cree."
+  ]
+ },
+ {
+  "clave": "rel-lib-01",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Libertad religiosa y de cultos",
+  "contexto": "",
+  "enunciado": "Según el artículo 2 de la Ley 133 de 1994:",
+  "opciones": [
+   "La religión católica es la religión oficial de Colombia.",
+   "El Estado prohíbe las manifestaciones religiosas públicas.",
+   "El Estado es ateo.",
+   "Ninguna Iglesia o confesión es oficial, pero el Estado no es ateo, agnóstico ni indiferente ante los sentimientos religiosos."
+  ],
+  "correcta": 3,
+  "explicacion": "El artículo 2 dice: «Ninguna Iglesia o confesión religiosa es ni será oficial o estatal. Sin embargo, el Estado no es ateo, agnóstico, o indiferente ante los sentimientos religiosos de los colombianos».\n\nFuente: Ley 133 de 1994, art. 2",
+  "dificultad": 2,
+  "por_que": [
+   "Ninguna confesión es oficial.",
+   "No las prohíbe.",
+   "La ley lo niega expresamente.",
+   "Es lo que dice la ley."
+  ],
+  "pistas": [
+   "No confesional, pero no indiferente."
+  ]
+ },
+ {
+  "clave": "rel-lib-02",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Libertad religiosa y de cultos",
+  "contexto": "",
+  "enunciado": "El derecho de libertad religiosa, según la Ley 133, incluye el derecho de toda persona a:",
+  "opciones": [
+   "Profesar las creencias que libremente elija o no profesar ninguna.",
+   "Imponer su religión a los demás.",
+   "Que el Estado financie su culto.",
+   "No cumplir la ley por razones religiosas."
+  ],
+  "correcta": 0,
+  "explicacion": "El literal a) del artículo 6 incluye profesar las creencias religiosas que libremente elija «o no profesar ninguna», y cambiar de confesión.\n\nFuente: Ley 133 de 1994, art. 6, literal a",
+  "dificultad": 2,
+  "por_que": [
+   "Es el literal a) del artículo 6.",
+   "Eso viola la libertad de otros.",
+   "No es un derecho de la ley.",
+   "El límite son los derechos de los demás y el orden público."
+  ],
+  "pistas": [
+   "Incluye a quienes no creen."
+  ]
+ },
+ {
+  "clave": "rel-lib-03",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Libertad religiosa y de cultos",
+  "contexto": "",
+  "enunciado": "¿Cuál es el único límite del ejercicio de la libertad religiosa según el artículo 4 de la Ley 133?",
+  "opciones": [
+   "La opinión del rector.",
+   "La antigüedad de la Iglesia.",
+   "El número de fieles de la confesión.",
+   "La protección de los derechos de los demás y la salvaguarda de la seguridad, la salud y la moralidad pública."
+  ],
+  "correcta": 3,
+  "explicacion": "El artículo 4 fija como único límite la protección del derecho de los demás al ejercicio de sus libertades y derechos fundamentales, y la salvaguarda de la seguridad, la salud y la moralidad pública.\n\nFuente: Ley 133 de 1994, art. 4",
+  "dificultad": 2,
+  "por_que": [
+   "No es un límite legal.",
+   "No es un criterio de la ley.",
+   "No es un criterio de la ley.",
+   "Es el límite legal."
+  ],
+  "pistas": [
+   "Los derechos de los demás."
+  ]
+ },
+ {
+  "clave": "rel-lib-04",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Libertad religiosa y de cultos",
+  "contexto": "",
+  "enunciado": "Según el literal h) del artículo 6 de la Ley 133, ¿cuándo puede manifestarse la voluntad de no recibir enseñanza religiosa?",
+  "opciones": [
+   "Solo al terminar el año escolar.",
+   "Únicamente por escrito ante la secretaría de educación.",
+   "En el acto de matrícula, por el alumno mayor de edad o los padres o curadores del menor.",
+   "Nunca, porque el área es obligatoria."
+  ],
+  "correcta": 2,
+  "explicacion": "El literal h) dice que esa voluntad «podrá ser manifestada en el acto de matrícula por el alumno mayor de edad o los padres o curadores del menor o del incapaz».\n\nFuente: Ley 133 de 1994, art. 6, literal h",
+  "dificultad": 2,
+  "por_que": [
+   "No es el momento previsto.",
+   "No es el procedimiento de la ley.",
+   "Es lo que dice la ley.",
+   "Sí puede manifestarse."
+  ],
+  "pistas": [
+   "Al iniciar la relación con el colegio."
+  ]
+ },
+ {
+  "clave": "rel-lib-05",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Libertad religiosa y de cultos",
+  "contexto": "",
+  "enunciado": "En un colegio oficial se organiza una eucaristía de grado. Una estudiante de 17 años, de otra confesión, no quiere asistir. Según la Ley 133:",
+  "opciones": [
+   "Debe asistir porque es un acto institucional.",
+   "Debe pedir permiso a la autoridad eclesiástica.",
+   "Pierde el derecho a graduarse.",
+   "Tiene derecho a no ser obligada a practicar actos de culto contrarios a sus convicciones, y no puede ser sancionada."
+  ],
+  "correcta": 3,
+  "explicacion": "El literal e) del artículo 6 protege el derecho a no ser obligado a practicar actos de culto o recibir asistencia religiosa contraria a las convicciones personales.\n\nFuente: Ley 133 de 1994, art. 6, literal e",
+  "dificultad": 2,
+  "por_que": [
+   "Vulneraría su libertad religiosa.",
+   "No necesita permiso de nadie.",
+   "Sería discriminación.",
+   "Es el derecho que la protege."
+  ],
+  "pistas": [
+   "Nadie puede ser obligado a un acto de culto."
+  ]
+ },
+ {
+  "clave": "rel-lib-06",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Libertad religiosa y de cultos",
+  "contexto": "",
+  "enunciado": "¿Qué derecho reconoce la Ley 133 a las Iglesias y confesiones en materia de educación?",
+  "opciones": [
+   "Cumplir actividades de educación, beneficencia y asistencia según los preceptos morales de su confesión.",
+   "Dirigir los colegios oficiales.",
+   "Nombrar a los rectores de los colegios oficiales.",
+   "Definir el currículo nacional."
+  ],
+  "correcta": 0,
+  "explicacion": "El artículo 7, literal g), reconoce a las Iglesias y confesiones el derecho de cumplir actividades de educación, de beneficencia y de asistencia.\n\nFuente: Ley 133 de 1994, art. 7, literal g",
+  "dificultad": 3,
+  "por_que": [
+   "Es el derecho reconocido.",
+   "No es un derecho de la ley.",
+   "No es su competencia.",
+   "El currículo lo define cada PEI con los referentes nacionales."
+  ],
+  "pistas": [
+   "Actividades propias de su misión."
+  ]
+ },
+ {
+  "clave": "rel-dec-01",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El área de educación religiosa en el Decreto 1075",
+  "contexto": "",
+  "enunciado": "¿En qué norma está compilado hoy el Decreto 4500 de 2006 sobre educación religiosa?",
+  "opciones": [
+   "En el Decreto 1290 de 2009.",
+   "En la Ley 1620 de 2013.",
+   "En el Decreto 1075 de 2015, Sección 2.3.3.4.4.",
+   "En el Decreto 1278 de 2002."
+  ],
+  "correcta": 2,
+  "explicacion": "El Decreto 1075 de 2015, Único Reglamentario del Sector Educación, compila el Decreto 4500 de 2006 en la Sección 2.3.3.4.4 «Educación religiosa».\n\nFuente: Decreto 1075 de 2015, Sección 2.3.3.4.4",
+  "dificultad": 2,
+  "por_que": [
+   "Es el decreto de evaluación.",
+   "Es la ley de convivencia.",
+   "Es la compilación vigente.",
+   "Es el estatuto docente."
+  ],
+  "pistas": [
+   "El decreto único del sector."
+  ]
+ },
+ {
+  "clave": "rel-dec-02",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El área de educación religiosa en el Decreto 1075",
+  "contexto": "",
+  "enunciado": "¿Quién define la intensidad horaria del área de educación religiosa?",
+  "opciones": [
+   "El Ministerio de Educación, con un número fijo de horas.",
+   "La autoridad eclesiástica.",
+   "El Proyecto Educativo Institucional.",
+   "Cada docente según su criterio."
+  ],
+  "correcta": 2,
+  "explicacion": "El artículo 2.3.3.4.4.2 dice que el área se ofrece «con la intensidad horaria que defina el Proyecto Educativo Institucional».\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.2",
+  "dificultad": 2,
+  "por_que": [
+   "El decreto no fija horas.",
+   "No es su competencia.",
+   "Es el PEI.",
+   "Es una decisión institucional."
+  ],
+  "pistas": [
+   "Autonomía institucional."
+  ]
+ },
+ {
+  "clave": "rel-dec-03",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El área de educación religiosa en el Decreto 1075",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1075, la educación religiosa se fundamenta en:",
+  "opciones": [
+   "Una concepción integral de la persona sin desconocer su dimensión trascendente.",
+   "La memorización de oraciones.",
+   "La doctrina oficial del Estado.",
+   "La preparación para los sacramentos."
+  ],
+  "correcta": 0,
+  "explicacion": "El artículo 2.3.3.4.4.3 dice que se fundamenta «en una concepción integral de la persona sin desconocer su dimensión trascendente», considerando aspectos académicos y formativos.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.3",
+  "dificultad": 2,
+  "por_que": [
+   "Es el fundamento.",
+   "No es el fundamento.",
+   "No hay doctrina oficial.",
+   "No es un fin del área en la escuela oficial."
+  ],
+  "pistas": [
+   "La persona como totalidad."
+  ]
+ },
+ {
+  "clave": "rel-dec-04",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El área de educación religiosa en el Decreto 1075",
+  "contexto": "",
+  "enunciado": "¿Qué papel tienen los padres de familia frente al área, según el artículo 2.3.3.4.4.8?",
+  "opciones": [
+   "Diseñar los contenidos.",
+   "Calificar a los estudiantes.",
+   "Nombrar al docente.",
+   "Velar, a través de sus órganos de participación, porque el área se imparta según el PEI."
+  ],
+  "correcta": 3,
+  "explicacion": "Los padres, a través de los órganos de participación (Decreto 1286 de 2005, compilado), velarán porque el área se imparta de acuerdo con el PEI.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.8",
+  "dificultad": 2,
+  "por_que": [
+   "No es su función.",
+   "No es su función.",
+   "No es su función.",
+   "Es el deber señalado."
+  ],
+  "pistas": [
+   "Veeduría desde el consejo y la asociación de padres."
+  ]
+ },
+ {
+  "clave": "rel-dec-05",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El área de educación religiosa en el Decreto 1075",
+  "contexto": "",
+  "enunciado": "¿A qué establecimientos aplica la sección de educación religiosa del Decreto 1075?",
+  "opciones": [
+   "Solo a los colegios privados confesionales.",
+   "Solo a la educación superior.",
+   "A los que imparten educación formal en preescolar, básica y media.",
+   "Solo a la educación para el trabajo."
+  ],
+  "correcta": 2,
+  "explicacion": "El artículo 2.3.3.4.4.1 dice que la sección regula el área en los establecimientos que imparten educación formal en preescolar, básica y media.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.1",
+  "dificultad": 2,
+  "por_que": [
+   "Aplica a todos los de educación formal.",
+   "No es el ámbito.",
+   "Es el ámbito de aplicación.",
+   "No es el ámbito."
+  ],
+  "pistas": [
+   "Educación formal escolar."
+  ]
+ },
+ {
+  "clave": "rel-dec-06",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El área de educación religiosa en el Decreto 1075",
+  "contexto": "",
+  "enunciado": "Un consejo académico decide reducir la intensidad de religión de dos horas a una por semana y modifica el PEI. ¿Es posible?",
+  "opciones": [
+   "No, porque el decreto fija dos horas.",
+   "No, solo la secretaría de educación puede hacerlo.",
+   "Sí, y puede eliminarse si quiere.",
+   "Sí, porque la intensidad la define el PEI, siempre que el área siga ofreciéndose."
+  ],
+  "correcta": 3,
+  "explicacion": "La intensidad horaria la define el PEI; lo que no puede hacer el colegio es dejar de ofrecer el área obligatoria y fundamental.\n\nFuente: Decreto 1075 de 2015, arts. 2.3.3.4.4.2 y 2.3.3.4.4.3",
+  "dificultad": 3,
+  "por_que": [
+   "El decreto no fija horas.",
+   "Es una decisión institucional.",
+   "El área no puede eliminarse.",
+   "Es correcto."
+  ],
+  "pistas": [
+   "Cuánto sí; si se ofrece o no, no."
+  ]
+ },
+ {
+  "clave": "rel-opt-01",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Libertad de optar y programa alternativo",
+  "contexto": "",
+  "enunciado": "¿Quién toma la decisión de que un estudiante menor de edad no reciba la educación religiosa que ofrece el colegio?",
+  "opciones": [
+   "El docente del área.",
+   "El rector.",
+   "Los padres o tutores legales.",
+   "El párroco del sector."
+  ],
+  "correcta": 2,
+  "explicacion": "El artículo 2.3.3.4.4.5 dice que la decisión «deberá ser adoptada por los padres o tutores legales de los menores o por los estudiantes si son mayores de edad».\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.5",
+  "dificultad": 2,
+  "por_que": [
+   "No le corresponde.",
+   "No le corresponde.",
+   "Son los padres o tutores.",
+   "No le corresponde."
+  ],
+  "pistas": [
+   "Constitución, art. 68: los padres escogen."
+  ]
+ },
+ {
+  "clave": "rel-opt-02",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Libertad de optar y programa alternativo",
+  "contexto": "",
+  "enunciado": "¿Qué debe ofrecer el colegio al estudiante que opta por no tomar la educación religiosa?",
+  "opciones": [
+   "Un programa alternativo previsto en el PEI, con base en el cual se le evalúa.",
+   "Nada: queda libre en ese horario.",
+   "Una sanción disciplinaria.",
+   "La obligación de cambiarse de colegio."
+  ],
+  "correcta": 0,
+  "explicacion": "El artículo 2.3.3.4.4.4 dice que «se le ofrecerá un programa alternativo el cual deberá estar previsto en el PEI con base en el cual se le evaluará».\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.4",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo que dice el decreto.",
+   "Debe haber un programa alternativo.",
+   "Sería discriminación.",
+   "No es lo que prevé la norma."
+  ],
+  "pistas": [
+   "Alternativo y evaluable."
+  ]
+ },
+ {
+  "clave": "rel-opt-03",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Libertad de optar y programa alternativo",
+  "contexto": "",
+  "enunciado": "Un estudiante evangélico estudia en un colegio oficial que ofrece educación religiosa católica. Según el Decreto 1075:",
+  "opciones": [
+   "Debe tomarla obligatoriamente.",
+   "Debe cambiarse a un colegio evangélico.",
+   "Puede optar por tomarla aunque no corresponda a su credo, o por no tomarla.",
+   "El colegio debe contratar un pastor."
+  ],
+  "correcta": 2,
+  "explicacion": "Los estudiantes ejercen su libertad religiosa «al optar o no por tomar la educación religiosa que se ofrece en su establecimiento educativo, aunque no corresponda a su credo».\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.5",
+  "dificultad": 2,
+  "por_que": [
+   "Nadie está obligado.",
+   "No es una exigencia legal.",
+   "Es lo que dice el decreto.",
+   "No es una obligación del decreto."
+  ],
+  "pistas": [
+   "Optar o no optar."
+  ]
+ },
+ {
+  "clave": "rel-opt-04",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Libertad de optar y programa alternativo",
+  "contexto": "",
+  "enunciado": "¿Cómo se evalúa al estudiante que no toma la educación religiosa?",
+  "opciones": [
+   "No se evalúa y la casilla queda vacía.",
+   "Con la nota del área de ética.",
+   "Con la nota mínima.",
+   "Con base en el programa alternativo previsto en el PEI."
+  ],
+  "correcta": 3,
+  "explicacion": "La evaluación se hace con base en el programa alternativo previsto en el PEI.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.4",
+  "dificultad": 2,
+  "por_que": [
+   "Sí se evalúa.",
+   "No es lo que dice la norma.",
+   "Sería discriminatorio.",
+   "Es lo que dice el decreto."
+  ],
+  "pistas": [
+   "El programa alternativo."
+  ]
+ },
+ {
+  "clave": "rel-opt-05",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Libertad de optar y programa alternativo",
+  "contexto": "",
+  "enunciado": "En una celebración religiosa del colegio, ¿qué deben facilitar los establecimientos a quienes no profesan ningún credo?",
+  "opciones": [
+   "El ejercicio de la opción de abstenerse de participar en tal tipo de actos.",
+   "La obligación de asistir en silencio.",
+   "Una clase extra de religión.",
+   "Una explicación escrita de su postura."
+  ],
+  "correcta": 0,
+  "explicacion": "El artículo 2.3.3.4.4.5 dice que los establecimientos facilitarán a los que no profesen ningún credo «el ejercicio de la opción de abstenerse de participar en tal tipo de actos».\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.5",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo que dice el decreto.",
+   "No pueden obligarlos.",
+   "No es lo que prevé.",
+   "Nadie está obligado a revelar sus convicciones."
+  ],
+  "pistas": [
+   "Abstenerse."
+  ]
+ },
+ {
+  "clave": "rel-opt-06",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Libertad de optar y programa alternativo",
+  "contexto": "",
+  "enunciado": "Una coordinadora deja a los estudiantes que no toman religión sentados en el patio sin actividad. Según la norma, esto:",
+  "opciones": [
+   "Es correcto: es un tiempo libre merecido.",
+   "Es correcto si los padres firman.",
+   "Es incorrecto: debe existir un programa alternativo formativo, previsto en el PEI y evaluable.",
+   "Es incorrecto: deben asistir a la clase de religión."
+  ],
+  "correcta": 2,
+  "explicacion": "El decreto exige un programa alternativo previsto en el PEI y con evaluación; no basta con desocupar al estudiante.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.4",
+  "dificultad": 1,
+  "por_que": [
+   "No cumple la norma.",
+   "La firma no reemplaza el programa.",
+   "Es lo que exige el decreto.",
+   "No pueden ser obligados."
+  ],
+  "pistas": [
+   "Alternativo no es vacío."
+  ]
+ },
+ {
+  "clave": "rel-doc-01",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El docente de educación religiosa",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1075, la asignación académica de educación religiosa debe hacerse a docentes:",
+  "opciones": [
+   "De cualquier área que tengan horas libres.",
+   "Que sean ministros de culto ordenados.",
+   "Elegidos por los estudiantes.",
+   "De esa especialidad o con estudios del área y certificación de idoneidad de la respectiva autoridad eclesiástica."
+  ],
+  "correcta": 3,
+  "explicacion": "El artículo 2.3.3.4.4.6 exige docentes «de esa especialidad o que posean estudios correspondientes al área y tengan certificación de idoneidad expedida por la respectiva autoridad eclesiástica».\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.6",
+  "dificultad": 2,
+  "por_que": [
+   "No basta con tener horas libres.",
+   "No se exige ser ministro.",
+   "No es el procedimiento.",
+   "Es el requisito."
+  ],
+  "pistas": [
+   "Especialidad e idoneidad."
+  ]
+ },
+ {
+  "clave": "rel-doc-02",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El docente de educación religiosa",
+  "contexto": "",
+  "enunciado": "¿Qué prohíbe el Decreto 1075 a los docentes estatales en relación con la religión?",
+  "opciones": [
+   "Usar su cátedra para hacer proselitismo religioso o para impartir una educación religiosa en beneficio de un credo específico.",
+   "Hablar de religión en clase.",
+   "Tener creencias religiosas.",
+   "Celebrar fechas culturales."
+  ],
+  "correcta": 0,
+  "explicacion": "El artículo 2.3.3.4.4.6 dice: «Ningún docente estatal podrá usar su cátedra, de manera sistemática u ocasional, para hacer proselitismo religioso o para impartir una educación religiosa en beneficio de un credo específico».\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.6",
+  "dificultad": 2,
+  "por_que": [
+   "Es la prohibición.",
+   "Se puede estudiar el hecho religioso.",
+   "Tiene libertad de conciencia.",
+   "No está prohibido."
+  ],
+  "pistas": [
+   "Proselitismo."
+  ]
+ },
+ {
+  "clave": "rel-doc-03",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El docente de educación religiosa",
+  "contexto": "",
+  "enunciado": "Un docente de matemáticas de un colegio oficial dedica los últimos minutos de cada clase a invitar a sus estudiantes a su iglesia. Esto:",
+  "opciones": [
+   "Está permitido porque no es la clase de religión.",
+   "Está permitido si los estudiantes no se quejan.",
+   "Está prohibido: ningún docente estatal puede usar su cátedra, de manera sistemática u ocasional, para hacer proselitismo.",
+   "Solo está prohibido en primaria."
+  ],
+  "correcta": 2,
+  "explicacion": "La prohibición aplica a cualquier docente estatal y a cualquier cátedra, sea sistemática u ocasional.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.6",
+  "dificultad": 3,
+  "por_que": [
+   "Aplica a todo docente estatal.",
+   "No depende de quejas.",
+   "Es la regla del decreto.",
+   "Aplica a todos los niveles."
+  ],
+  "pistas": [
+   "«Ningún docente estatal»."
+  ]
+ },
+ {
+  "clave": "rel-doc-04",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El docente de educación religiosa",
+  "contexto": "",
+  "enunciado": "La certificación de idoneidad para la docencia de educación religiosa, según la Ley 133, la expide:",
+  "opciones": [
+   "El Ministerio de Educación.",
+   "El rector del colegio.",
+   "La secretaría de educación.",
+   "La Iglesia o confesión de la religión que se enseña."
+  ],
+  "correcta": 3,
+  "explicacion": "El literal i) del artículo 6 dice que para la docencia de educación religiosa y moral «deberá exigirse la certificación de idoneidad emanada de la Iglesia o confesión de la religión a que asista o enseñe».\n\nFuente: Ley 133 de 1994, art. 6, literal i",
+  "dificultad": 2,
+  "por_que": [
+   "No es quien la expide.",
+   "No es quien la expide.",
+   "No es quien la expide.",
+   "Es la Iglesia o confesión."
+  ],
+  "pistas": [
+   "La autoridad religiosa respectiva."
+  ]
+ },
+ {
+  "clave": "rel-doc-05",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El docente de educación religiosa",
+  "contexto": "",
+  "enunciado": "¿Cómo se tienen en cuenta los docentes de religión en las plantas de personal de los colegios estatales?",
+  "opciones": [
+   "Se asignan según la intensidad del PEI y cuentan para la relación alumno-docente de la entidad territorial.",
+   "No se cuentan en la relación alumno-docente.",
+   "Los paga directamente la Iglesia.",
+   "Solo se asignan a colegios rurales."
+  ],
+  "correcta": 0,
+  "explicacion": "El artículo 2.3.3.4.4.7 dice que se asignan según la intensidad del PEI y se tienen en cuenta para la relación alumno-docente.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.7",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo que dice el decreto.",
+   "Sí se cuentan.",
+   "Son docentes del Estado.",
+   "No hay tal restricción."
+  ],
+  "pistas": [
+   "Planta y relación técnica."
+  ]
+ },
+ {
+  "clave": "rel-doc-06",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El docente de educación religiosa",
+  "contexto": "",
+  "enunciado": "¿Qué distingue la enseñanza del hecho religioso del proselitismo?",
+  "opciones": [
+   "No hay diferencia.",
+   "El proselitismo se hace solo fuera del colegio.",
+   "Enseñar busca comprender creencias y prácticas con respeto; el proselitismo busca ganar adeptos para un credo.",
+   "La enseñanza solo habla de una religión."
+  ],
+  "correcta": 2,
+  "explicacion": "La norma prohíbe al docente estatal el proselitismo, no el estudio respetuoso de las religiones como fenómeno humano y cultural.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.6",
+  "dificultad": 2,
+  "por_que": [
+   "Sí la hay.",
+   "La prohibición se refiere a la cátedra.",
+   "Es la diferencia.",
+   "Puede abordar varias tradiciones."
+  ],
+  "pistas": [
+   "Comprender frente a convertir."
+  ]
+ },
+ {
+  "clave": "rel-tra-01",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El hecho religioso y la dimensión trascendente",
+  "contexto": "",
+  "enunciado": "¿Qué significa reconocer la dimensión trascendente de la persona en la escuela?",
+  "opciones": [
+   "Imponer una fe a todos.",
+   "Dedicar la clase a ritos.",
+   "Reemplazar las demás áreas.",
+   "Reconocer que la persona se pregunta por el sentido de la vida, la muerte, el bien y lo sagrado, como parte de su formación integral."
+  ],
+  "correcta": 3,
+  "explicacion": "El Decreto 1075 fundamenta el área en una concepción integral de la persona sin desconocer su dimensión trascendente.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.3",
+  "dificultad": 2,
+  "por_que": [
+   "Contradice la libertad religiosa.",
+   "No es el sentido.",
+   "No reemplaza otras áreas.",
+   "Es el sentido."
+  ],
+  "pistas": [
+   "Preguntas por el sentido."
+  ]
+ },
+ {
+  "clave": "rel-tra-02",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El hecho religioso y la dimensión trascendente",
+  "contexto": "",
+  "enunciado": "En un colegio oficial plural, ¿qué enfoque permite que estudiantes de distintos credos y no creyentes aprendan juntos?",
+  "opciones": [
+   "La catequesis de un solo credo.",
+   "El estudio del hecho religioso como fenómeno humano, cultural e histórico.",
+   "La prohibición de hablar de religión.",
+   "La enseñanza por turnos de cada iglesia."
+  ],
+  "correcta": 1,
+  "explicacion": "El estudio del hecho religioso (creencias, ritos, textos, comunidades) permite comprender la cultura y la diversidad sin imponer una fe.\n\nFuente: Guía de la unidad; Decreto 1075 de 2015, art. 2.3.3.4.4.6",
+  "dificultad": 2,
+  "por_que": [
+   "Excluiría a quienes no comparten ese credo.",
+   "Es el enfoque que permite aprender juntos.",
+   "El área es obligatoria.",
+   "No es un enfoque de aula."
+  ],
+  "pistas": [
+   "Comprender sin imponer."
+  ]
+ },
+ {
+  "clave": "rel-tra-03",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El hecho religioso y la dimensión trascendente",
+  "contexto": "",
+  "enunciado": "Un docente propone comparar cómo celebran la luz distintas tradiciones religiosas y culturales. ¿Qué trabaja?",
+  "opciones": [
+   "El proselitismo.",
+   "El hecho religioso y el respeto por la diversidad.",
+   "La memorización de dogmas.",
+   "La sanción de creencias."
+  ],
+  "correcta": 1,
+  "explicacion": "Comparar tradiciones permite comprender el fenómeno religioso y reconocer la diversidad.\n\nFuente: Guía de la unidad",
+  "dificultad": 1,
+  "por_que": [
+   "No busca convertir a nadie.",
+   "Es lo que trabaja.",
+   "No es memorización.",
+   "No sanciona."
+  ],
+  "pistas": [
+   "Comparar tradiciones."
+  ]
+ },
+ {
+  "clave": "rel-tra-04",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El hecho religioso y la dimensión trascendente",
+  "contexto": "",
+  "enunciado": "Los estándares de educación religiosa escolar publicados por la Conferencia Episcopal de Colombia son:",
+  "opciones": [
+   "Una norma obligatoria para todos los colegios del país.",
+   "Una referencia de orientación católica que pueden usar los colegios que eligen ese enfoque.",
+   "Un decreto del Ministerio de Educación.",
+   "Una ley de la República."
+  ],
+  "correcta": 1,
+  "explicacion": "Son un documento de una Iglesia, útil para los colegios que adoptan un enfoque católico, pero no son una norma del Estado.\n\nFuente: Guía de la unidad",
+  "dificultad": 3,
+  "por_que": [
+   "No son una norma estatal.",
+   "Es su naturaleza.",
+   "No son un decreto.",
+   "No son una ley."
+  ],
+  "pistas": [
+   "¿Quién los expide?"
+  ]
+ },
+ {
+  "clave": "rel-tra-05",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El hecho religioso y la dimensión trascendente",
+  "contexto": "",
+  "enunciado": "La educación religiosa, según el Decreto 1075, considera:",
+  "opciones": [
+   "Solo los aspectos académicos.",
+   "Solo los aspectos rituales.",
+   "Tanto los aspectos académicos como los formativos.",
+   "Solo la asistencia a actos de culto."
+  ],
+  "correcta": 2,
+  "explicacion": "El artículo 2.3.3.4.4.3 dice que se consideran «tanto los aspectos académicos como los formativos».\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.3",
+  "dificultad": 2,
+  "por_que": [
+   "También los formativos.",
+   "No es lo que dice.",
+   "Es lo que dice el decreto.",
+   "No es un aspecto evaluable."
+  ],
+  "pistas": [
+   "Dos tipos de aspectos."
+  ]
+ },
+ {
+  "clave": "rel-tra-06",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El hecho religioso y la dimensión trascendente",
+  "contexto": "",
+  "enunciado": "¿Cuál es una pregunta propia del área de educación religiosa con enfoque plural?",
+  "opciones": [
+   "¿Por qué mi religión es la única verdadera?",
+   "¿Qué respuestas han dado distintas tradiciones a la pregunta por el sentido de la vida?",
+   "¿Cuántos sacramentos hay?",
+   "¿Cuál es la capital de Israel?"
+  ],
+  "correcta": 1,
+  "explicacion": "Una pregunta abierta sobre el sentido de la vida permite estudiar distintas tradiciones con respeto.\n\nFuente: Guía de la unidad",
+  "dificultad": 2,
+  "por_que": [
+   "Excluye otras creencias.",
+   "Es una pregunta plural.",
+   "Es propia de un credo.",
+   "Es de geografía."
+  ],
+  "pistas": [
+   "Abierta a varias tradiciones."
+  ]
+ },
+ {
+  "clave": "rel-plu-01",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Pluralismo, diálogo y convivencia",
+  "contexto": "",
+  "enunciado": "¿Qué artículo de la Constitución prohíbe la discriminación por razones de religión?",
+  "opciones": [
+   "Artículo 13.",
+   "Artículo 22.",
+   "Artículo 79.",
+   "Artículo 95."
+  ],
+  "correcta": 0,
+  "explicacion": "El artículo 13 dice que todas las personas gozarán de los mismos derechos, libertades y oportunidades sin ninguna discriminación por razones de sexo, raza, origen nacional o familiar, lengua, religión, opinión política o filosófica.\n\nFuente: Constitución Política, art. 13",
+  "dificultad": 2,
+  "por_que": [
+   "Es el derecho a la igualdad.",
+   "Es el derecho a la paz.",
+   "Es el ambiente sano.",
+   "Son los deberes."
+  ],
+  "pistas": [
+   "El derecho a la igualdad."
+  ]
+ },
+ {
+  "clave": "rel-plu-02",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Pluralismo, diálogo y convivencia",
+  "contexto": "",
+  "enunciado": "Según el artículo 3 de la Ley 133, la diversidad de creencias religiosas:",
+  "opciones": [
+   "Justifica tratos diferentes ante la ley.",
+   "No constituirá motivo de desigualdad o discriminación ante la ley.",
+   "Debe eliminarse en la escuela.",
+   "Solo se reconoce a las iglesias con muchos fieles."
+  ],
+  "correcta": 1,
+  "explicacion": "El artículo 3 dice que el Estado reconoce la diversidad de las creencias religiosas, las cuales no constituirán motivo de desigualdad o discriminación.\n\nFuente: Ley 133 de 1994, art. 3",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo contrario.",
+   "Es lo que dice la ley.",
+   "Se reconoce, no se elimina.",
+   "Todas son igualmente libres."
+  ],
+  "pistas": [
+   "Igualdad."
+  ]
+ },
+ {
+  "clave": "rel-plu-03",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Pluralismo, diálogo y convivencia",
+  "contexto": "",
+  "enunciado": "Un estudiante es objeto de burlas reiteradas por su vestimenta religiosa. ¿Cuál es la respuesta adecuada del colegio?",
+  "opciones": [
+   "Pedirle que no use la vestimenta.",
+   "Atender la situación según el manual de convivencia y la Ruta de Atención Integral, y trabajar el respeto con el grupo.",
+   "Ignorar la situación porque es un tema religioso.",
+   "Sancionar solo al estudiante afectado."
+  ],
+  "correcta": 1,
+  "explicacion": "Las burlas por motivos religiosos son discriminación y afectan la convivencia; se atienden con la ruta del Sistema Nacional de Convivencia Escolar (Ley 1620 de 2013).\n\nFuente: Ley 1620 de 2013; Constitución, art. 13",
+  "dificultad": 2,
+  "por_que": [
+   "Vulneraría su libertad.",
+   "Es la respuesta adecuada.",
+   "No se puede ignorar.",
+   "Sería injusto."
+  ],
+  "pistas": [
+   "Ruta de convivencia."
+  ]
+ },
+ {
+  "clave": "rel-plu-04",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Pluralismo, diálogo y convivencia",
+  "contexto": "",
+  "enunciado": "¿Qué caracteriza un diálogo interreligioso en el aula?",
+  "opciones": [
+   "Decidir qué religión es la verdadera.",
+   "Escuchar, preguntar y argumentar con respeto, reconociendo diferencias y preguntas comunes.",
+   "Evitar que hablen los estudiantes no creyentes.",
+   "Que el docente imponga su punto de vista."
+  ],
+  "correcta": 1,
+  "explicacion": "El diálogo parte del reconocimiento del otro y de preguntas comunes, con normas de respeto.\n\nFuente: Guía de la unidad; Ley 133 de 1994, art. 3",
+  "dificultad": 2,
+  "por_que": [
+   "No es el propósito.",
+   "Es lo que lo caracteriza.",
+   "Todos participan.",
+   "No es diálogo."
+  ],
+  "pistas": [
+   "Escuchar y preguntar."
+  ]
+ },
+ {
+  "clave": "rel-plu-05",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Pluralismo, diálogo y convivencia",
+  "contexto": "",
+  "enunciado": "Un estudiante que se declara no creyente pregunta si debe participar en la oración de la mañana. ¿Qué responde el docente según la norma?",
+  "opciones": [
+   "Que debe participar.",
+   "Que puede abstenerse de participar sin ser sancionado.",
+   "Que debe explicar por escrito por qué no cree.",
+   "Que debe salir del colegio."
+  ],
+  "correcta": 1,
+  "explicacion": "El Decreto 1075 garantiza a quienes no profesan ningún credo el ejercicio de la opción de abstenerse de participar en actos de culto, y la Constitución protege la libertad de conciencia.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.5; Constitución, art. 18",
+  "dificultad": 2,
+  "por_que": [
+   "Nadie está obligado.",
+   "Es lo que dice la norma.",
+   "Nadie está obligado a revelar sus convicciones.",
+   "Es discriminatorio."
+  ],
+  "pistas": [
+   "Abstenerse sin consecuencias."
+  ]
+ },
+ {
+  "clave": "rel-plu-06",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Pluralismo, diálogo y convivencia",
+  "contexto": "",
+  "enunciado": "¿Por qué la educación religiosa puede aportar a la convivencia escolar?",
+  "opciones": [
+   "Porque uniforma las creencias.",
+   "Porque forma en el respeto a la diversidad y en el diálogo entre personas con creencias distintas.",
+   "Porque reemplaza el manual de convivencia.",
+   "Porque elimina los conflictos."
+  ],
+  "correcta": 1,
+  "explicacion": "Un área plural promueve el reconocimiento del otro, la no discriminación y el diálogo.\n\nFuente: Guía de la unidad; Ley 1620 de 2013",
+  "dificultad": 2,
+  "por_que": [
+   "No busca uniformar.",
+   "Es su aporte.",
+   "No lo reemplaza.",
+   "Los conflictos se gestionan, no desaparecen."
+  ],
+  "pistas": [
+   "Diversidad y diálogo."
+  ]
+ },
+ {
+  "clave": "rel-eva-01",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Didáctica y evaluación de la educación religiosa",
+  "contexto": "",
+  "enunciado": "Según el Decreto 1075, la evaluación en educación religiosa:",
+  "opciones": [
+   "No cuenta para la promoción.",
+   "Hace parte de los informes periódicos y del informe general de desempeño y se tiene en cuenta para la promoción.",
+   "Es solo cualitativa y no se informa.",
+   "La hace la autoridad eclesiástica."
+  ],
+  "correcta": 1,
+  "explicacion": "El artículo 2.3.3.4.4.4 dice que la evaluación «hará parte de los informes periódicos de evaluación y del informe general del desempeño de los estudiantes y será tenida en cuenta para su promoción».\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.4",
+  "dificultad": 2,
+  "por_que": [
+   "Sí cuenta.",
+   "Es lo que dice el decreto.",
+   "Sí se informa.",
+   "La hace el colegio."
+  ],
+  "pistas": [
+   "Como cualquier área."
+  ]
+ },
+ {
+  "clave": "rel-eva-02",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Didáctica y evaluación de la educación religiosa",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos aspectos NO debe evaluarse en educación religiosa?",
+  "opciones": [
+   "La comprensión del hecho religioso.",
+   "La capacidad de argumentar con respeto.",
+   "La fe personal del estudiante.",
+   "El análisis de símbolos y textos."
+  ],
+  "correcta": 2,
+  "explicacion": "Evaluar la fe personal vulneraría la libertad de conciencia (Constitución, art. 18). Se evalúan comprensiones, habilidades y procesos.\n\nFuente: Constitución, art. 18; Decreto 1290 de 2009",
+  "dificultad": 2,
+  "por_que": [
+   "Se puede evaluar.",
+   "Se puede evaluar.",
+   "No se evalúa la fe.",
+   "Se puede evaluar."
+  ],
+  "pistas": [
+   "Lo íntimo no se califica."
+  ]
+ },
+ {
+  "clave": "rel-eva-03",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Didáctica y evaluación de la educación religiosa",
+  "contexto": "",
+  "enunciado": "¿En qué sistema se enmarca la evaluación de educación religiosa?",
+  "opciones": [
+   "En el Sistema Institucional de Evaluación de los Estudiantes (Decreto 1290 de 2009).",
+   "En un sistema propio de cada Iglesia.",
+   "En las pruebas Saber 11 exclusivamente.",
+   "En el Sistema de Convivencia Escolar."
+  ],
+  "correcta": 0,
+  "explicacion": "Como toda área, se evalúa según el SIEE que define el colegio en el marco del Decreto 1290 de 2009.\n\nFuente: Decreto 1290 de 2009; Decreto 1075 de 2015, art. 2.3.3.4.4.4",
+  "dificultad": 2,
+  "por_que": [
+   "Es el SIEE.",
+   "No es el sistema escolar.",
+   "No es el sistema de aula.",
+   "No es un sistema de evaluación académica."
+  ],
+  "pistas": [
+   "SIEE."
+  ]
+ },
+ {
+  "clave": "rel-eva-04",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Didáctica y evaluación de la educación religiosa",
+  "contexto": "",
+  "enunciado": "Un docente usa un estudio de caso sobre una estudiante a la que no dejan usar su velo en el colegio. ¿Qué evalúa mejor una rúbrica?",
+  "opciones": [
+   "Si los estudiantes comparten la religión de la estudiante.",
+   "Que identifiquen los derechos en juego, citen la norma, consideren las perspectivas y propongan una solución respetuosa.",
+   "La velocidad de lectura.",
+   "La asistencia a misa."
+  ],
+  "correcta": 1,
+  "explicacion": "El estudio de caso permite evaluar comprensión normativa, argumentación y respeto, sin juzgar creencias.\n\nFuente: Guía de la unidad; Ley 133 de 1994",
+  "dificultad": 2,
+  "por_que": [
+   "No se evalúan creencias.",
+   "Es lo coherente.",
+   "No es el objetivo.",
+   "No se evalúa."
+  ],
+  "pistas": [
+   "Derechos, norma y perspectivas."
+  ]
+ },
+ {
+  "clave": "rel-eva-05",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Didáctica y evaluación de la educación religiosa",
+  "contexto": "",
+  "enunciado": "¿Qué estrategia conecta la educación religiosa con la comunidad?",
+  "opciones": [
+   "Entrevistas a miembros de la comunidad sobre sus creencias y celebraciones.",
+   "Copiar definiciones del libro.",
+   "Prohibir que se hable de la familia.",
+   "Hacer solo exámenes escritos."
+  ],
+  "correcta": 0,
+  "explicacion": "Las entrevistas permiten conocer la diversidad religiosa del entorno y aprender del testimonio de otros.\n\nFuente: Guía de la unidad",
+  "dificultad": 1,
+  "por_que": [
+   "Es una estrategia con la comunidad.",
+   "No conecta con la comunidad.",
+   "No es pedagógico.",
+   "No conecta con la comunidad."
+  ],
+  "pistas": [
+   "Salir del aula."
+  ]
+ },
+ {
+  "clave": "rel-eva-06",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Didáctica y evaluación de la educación religiosa",
+  "contexto": "",
+  "enunciado": "Al final del periodo, ¿cómo aparece en el informe el estudiante que tomó el programa alternativo?",
+  "opciones": [
+   "Con la casilla de religión vacía.",
+   "Con la valoración obtenida en el programa alternativo previsto en el PEI.",
+   "Con la nota más baja.",
+   "Con una nota inventada."
+  ],
+  "correcta": 1,
+  "explicacion": "El decreto dice que al estudiante que no toma el área se le evalúa con base en el programa alternativo previsto en el PEI.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.4",
+  "dificultad": 2,
+  "por_que": [
+   "Debe evaluarse.",
+   "Es lo que dice el decreto.",
+   "Sería discriminación.",
+   "No es aceptable."
+  ],
+  "pistas": [
+   "El programa alternativo."
+  ]
+ }
+]

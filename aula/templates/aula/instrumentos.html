@@ -6,57 +6,124 @@
 {% endblock %}
 {% block content %}
 {% include 'aula/_estilos.html' %}
-<div class="au">
-<div class="row g-3">
-  <div class="col-lg-7">
-    <div class="au-tarjeta">
-        <h6>Mis instrumentos</h6>
-        {% for i in mios %}
-        <div class="d-flex justify-content-between align-items-center border-bottom py-2">
-            <div><a href="{% url 'aula:instrumento' i.pk %}" class="fw-semibold text-decoration-none">{{ i.nombre }}</a>
-                <div class="small text-muted">{{ i.get_tipo_display }} · {{ i.criterios.count }} criterio(s){% if i.compartido %} · compartido con el colegio{% endif %}</div></div>
-            <a class="btn btn-sm btn-outline-primary" href="{% url 'aula:instrumento' i.pk %}">Abrir</a>
-        </div>
-        {% empty %}<p class="text-muted mb-0">Todavía no tiene. Empiece con una plantilla o importe la tabla que ya tiene.</p>{% endfor %}
-    </div>
-    {% if compartidos %}
-    <div class="au-tarjeta">
-        <h6>Compartidos por otros docentes del colegio</h6>
-        {% for i in compartidos %}
-        <div class="d-flex justify-content-between align-items-center border-bottom py-2">
-            <div><a href="{% url 'aula:instrumento' i.pk %}" class="fw-semibold text-decoration-none">{{ i.nombre }}</a>
-                <div class="small text-muted">{{ i.get_tipo_display }} · {{ i.propietario.get_full_name }}</div></div>
-            <form method="post" action="{% url 'aula:instrumento_accion' i.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary" name="accion" value="duplicar">Usar una copia</button></form>
-        </div>
-        {% endfor %}
-    </div>
-    {% endif %}
-  </div>
-  <div class="col-lg-5">
-    <form method="post" class="au-tarjeta">{% csrf_token %}
-        <h6><i class="fas fa-wand-magic-sparkles me-1"></i>Empezar con una plantilla</h6>
-        <select name="plantilla" class="form-select mb-2">
-            {% for clave, p in plantillas.items %}<option value="{{ clave }}">{{ p.0 }} ({% if p.1 == 'lista' %}lista de chequeo{% else %}rúbrica{% endif %})</option>{% endfor %}
-        </select>
-        <div class="form-text mb-2">Trae criterios y descriptores sugeridos; usted los ajusta.</div>
-        <button class="btn au-oro w-100" name="accion" value="plantilla">Crear desde la plantilla</button>
-    </form>
-    <form method="post" class="au-tarjeta">{% csrf_token %}
-        <h6><i class="far fa-square-plus me-1"></i>En blanco</h6>
-        <div class="d-flex gap-2"><select name="tipo" class="form-select"><option value="rubrica">Rúbrica</option><option value="lista">Lista de chequeo</option></select>
-            <button class="btn btn-outline-primary" name="accion" value="blanco">Crear</button></div>
-    </form>
-    <form method="post" enctype="multipart/form-data" class="au-tarjeta">{% csrf_token %}
-        <h6><i class="fas fa-file-import me-1"></i>Importar (Excel, RubiStar, Word)</h6>
-        <input name="nombre" class="form-control mb-2" placeholder="Nombre de la rúbrica">
-        <label class="form-label small fw-bold mb-1">Archivo de Excel (.xlsx)</label>
-        <input type="file" name="archivo" accept=".xlsx" class="form-control mb-2">
-        <label class="form-label small fw-bold mb-1">o pegue la tabla</label>
-        <textarea name="tabla" rows="5" class="form-control mb-1" placeholder="Copie la tabla de RubiStar, Word o Excel y péguela aquí"></textarea>
-        <div class="form-text mb-2">Primera fila: <em>Criterio</em>, una columna opcional <em>Peso</em> y un encabezado por nivel (4, 3, 2, 1 o Superior, Alto…). Sin columnas de nivel queda como lista de chequeo.</div>
-        <button class="btn btn-outline-primary w-100" name="accion" value="importar">Importar</button>
-    </form>
-  </div>
+<div class="au ri">
+<div class="ri-acciones">
+  <button type="button" class="btn ri-crear" data-bs-toggle="modal" data-bs-target="#ri-modal"><i class="fas fa-plus me-1"></i>Crear rúbrica o lista</button>
+  <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#ri-importar"><i class="fas fa-file-import me-1"></i>Importar (Excel, RubiStar, Word)</button>
 </div>
+
+<h6 class="ri-tit">Mis instrumentos <span>({{ mios|length }})</span></h6>
+<div class="ri-grid">
+  {% for i in mios %}
+  <a class="ri-carta {% if i.tipo == 'lista' %}t-lista{% endif %}" href="{% url 'aula:instrumento' i.pk %}">
+    <span class="ri-ico"><i class="fas {% if i.tipo == 'lista' %}fa-square-check{% else %}fa-table-cells{% endif %}"></i></span>
+    <span class="ri-txt"><b>{{ i.nombre }}</b><small>{{ i.get_tipo_display }} · {{ i.criterios.count }} criterio{{ i.criterios.count|pluralize }}{% if i.compartido %} · compartido con el colegio{% endif %}</small></span>
+    <span class="ri-abrir">Abrir <i class="fas fa-chevron-right ms-1"></i></span>
+  </a>
+  {% empty %}
+  <div class="ri-vacio"><i class="fas fa-list-check fa-2x d-block mb-2"></i>Todavía no tiene rúbricas ni listas de chequeo.<br>
+    <button type="button" class="btn ri-crear mt-2" data-bs-toggle="modal" data-bs-target="#ri-modal"><i class="fas fa-plus me-1"></i>Crear la primera</button></div>
+  {% endfor %}
 </div>
+
+{% if compartidos %}
+<h6 class="ri-tit mt-4">Compartidos por otros docentes del colegio <span>({{ compartidos|length }})</span></h6>
+<div class="ri-grid">
+  {% for i in compartidos %}
+  <div class="ri-carta {% if i.tipo == 'lista' %}t-lista{% endif %}">
+    <span class="ri-ico"><i class="fas {% if i.tipo == 'lista' %}fa-square-check{% else %}fa-table-cells{% endif %}"></i></span>
+    <span class="ri-txt"><a href="{% url 'aula:instrumento' i.pk %}" class="text-decoration-none"><b>{{ i.nombre }}</b></a><small>{{ i.get_tipo_display }} · {{ i.propietario.get_full_name }}</small></span>
+    <form method="post" action="{% url 'aula:instrumento_accion' i.pk %}" class="m-0">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary text-nowrap" name="accion" value="duplicar">Usar una copia</button></form>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+</div>
+
+{# ── ¿Qué quiere crear? Plantillas con lo que traen, o en blanco ── #}
+<div class="modal fade" id="ri-modal" tabindex="-1" aria-labelledby="ri-modal-t" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title fw-bold" id="ri-modal-t">¿Con qué quiere empezar?</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body ri-pl">
+    <div class="ri-lista">
+      <div class="ri-grupo">Plantillas</div>
+      {% for clave, p in plantillas.items %}<button type="button" class="ri-item{% if forloop.first %} on{% endif %}{% if p.1 == 'lista' %} t-lista{% endif %}" data-k="{{ clave }}"><span class="ri-ico"><i class="fas {% if p.1 == 'lista' %}fa-square-check{% else %}fa-table-cells{% endif %}"></i></span>{{ p.0 }}</button>{% endfor %}
+      <div class="ri-grupo">En blanco</div>
+      <button type="button" class="ri-item" data-k="_rubrica"><span class="ri-ico"><i class="fas fa-table-cells"></i></span>Rúbrica en blanco</button>
+      <button type="button" class="ri-item t-lista" data-k="_lista"><span class="ri-ico"><i class="fas fa-square-check"></i></span>Lista de chequeo en blanco</button>
+    </div>
+    <div class="ri-detalle">
+      {% for clave, p in plantillas.items %}
+      <form method="post" class="ri-det" data-k="{{ clave }}" {% if not forloop.first %}hidden{% endif %}>{% csrf_token %}
+        <input type="hidden" name="plantilla" value="{{ clave }}">
+        <h5 class="fw-bold mb-1">{{ p.0 }}</h5>
+        <p class="text-muted mb-2">{% if p.1 == 'lista' %}Lista de chequeo: cada criterio se marca como cumplido o no.{% else %}Rúbrica: cada criterio tiene niveles con su descriptor y su valor, según su escala de valoración.{% endif %} Trae criterios sugeridos; usted los ajusta.</p>
+        <div class="ri-trae">Criterios que trae</div>
+        <ul class="ri-crit">{% for c in p.2 %}<li>{{ c }}</li>{% endfor %}</ul>
+        <button class="btn ri-crear w-100 mt-2" name="accion" value="plantilla"><i class="fas fa-plus me-1"></i>Crear desde esta plantilla</button>
+      </form>
+      {% endfor %}
+      <form method="post" class="ri-det" data-k="_rubrica" hidden>{% csrf_token %}<input type="hidden" name="tipo" value="rubrica">
+        <h5 class="fw-bold mb-1">Rúbrica en blanco</h5>
+        <p class="text-muted">Empieza con tres criterios vacíos y los niveles de su escala; escriba sus propios criterios y descriptores.</p>
+        <button class="btn ri-crear w-100" name="accion" value="blanco"><i class="fas fa-plus me-1"></i>Crear rúbrica</button>
+      </form>
+      <form method="post" class="ri-det" data-k="_lista" hidden>{% csrf_token %}<input type="hidden" name="tipo" value="lista">
+        <h5 class="fw-bold mb-1">Lista de chequeo en blanco</h5>
+        <p class="text-muted">Empieza con tres criterios vacíos que se marcan como cumplidos o no.</p>
+        <button class="btn ri-crear w-100" name="accion" value="blanco"><i class="fas fa-plus me-1"></i>Crear lista de chequeo</button>
+      </form>
+    </div>
+  </div>
+</div></div></div>
+
+<div class="modal fade" id="ri-importar" tabindex="-1" aria-labelledby="ri-importar-t" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    <div class="modal-header"><h5 class="modal-title fw-bold" id="ri-importar-t"><i class="fas fa-file-import me-1"></i>Importar (Excel, RubiStar, Word)</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+    <div class="modal-body">
+      <input name="nombre" class="form-control mb-2" placeholder="Nombre de la rúbrica" aria-label="Nombre de la rúbrica">
+      <label class="form-label small fw-bold mb-1">Archivo de Excel (.xlsx)</label>
+      <input type="file" name="archivo" accept=".xlsx" class="form-control mb-2" aria-label="Archivo de Excel">
+      <label class="form-label small fw-bold mb-1">o pegue la tabla</label>
+      <textarea name="tabla" rows="5" class="form-control mb-1" placeholder="Copie la tabla de RubiStar, Word o Excel y péguela aquí" aria-label="Tabla"></textarea>
+      <div class="form-text">Primera fila: <em>Criterio</em>, una columna opcional <em>Peso</em> y un encabezado por nivel (4, 3, 2, 1 o Superior, Alto…). Sin columnas de nivel queda como lista de chequeo.</div>
+    </div>
+    <div class="modal-footer"><button class="btn ri-crear w-100" name="accion" value="importar">Importar</button></div>
+  </form>
+</div></div></div>
+
+<style>
+.ri-acciones{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.ri-crear{background:#1f2f57;color:#fff;border-radius:10px;font-weight:600}.ri-crear:hover{background:#16213f;color:#fff}
+.ri-tit{font-weight:700;margin-bottom:10px}.ri-tit span{color:#64748b;font-weight:500}
+.ri-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ri-carta{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;color:#0f172a;text-decoration:none;box-shadow:0 1px 3px rgba(15,23,42,.05);transition:box-shadow .15s,border-color .15s}
+a.ri-carta:hover{border-color:#3b74c4;box-shadow:0 8px 20px rgba(15,23,42,.09);color:#0f172a}
+.ri-ico{flex:none;width:40px;height:40px;border-radius:10px;background:#fbe8b5;color:#a76a05;display:grid;place-items:center}
+.t-lista .ri-ico{background:#d5f0da;color:#2f7a45}
+.ri-txt{flex:1;min-width:0}.ri-txt b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#0f172a}.ri-txt small{color:#64748b}
+.ri-abrir{font-size:.85rem;font-weight:600;color:#1f2f57;white-space:nowrap}
+.ri-vacio{grid-column:1/-1;text-align:center;color:#64748b;padding:36px 12px;background:#fff;border:1px dashed #cbd5e1;border-radius:14px}
+.ri-pl{display:grid;grid-template-columns:minmax(220px,280px) 1fr;gap:18px}
+.ri-lista{display:flex;flex-direction:column;gap:2px}
+.ri-grupo{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#64748b;margin:12px 0 4px 6px}.ri-grupo:first-child{margin-top:0}
+.ri-item{display:flex;align-items:center;gap:10px;border:0;background:transparent;text-align:left;padding:6px 8px;border-radius:10px;font-weight:600;font-size:.92rem;color:#0f172a}
+.ri-item .ri-ico{width:30px;height:30px;font-size:.8rem}
+.ri-item:hover{background:#f1f5f9}.ri-item.on{background:#eef2ff}
+.ri-detalle{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:18px;align-self:start}
+.ri-trae{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#64748b}
+.ri-crit{margin:6px 0 0;padding-left:1.2rem;color:#334155}
+@media (max-width:767px){.ri-pl{grid-template-columns:1fr}.ri-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function () {
+  var m = document.getElementById('ri-modal');
+  m.querySelectorAll('.ri-item').forEach(function (b) {
+    b.addEventListener('click', function () {
+      m.querySelectorAll('.ri-item').forEach(function (x) { x.classList.toggle('on', x === b); });
+      m.querySelectorAll('.ri-det').forEach(function (d) { d.hidden = d.dataset.k !== b.dataset.k; });
+      if (window.matchMedia('(max-width: 767px)').matches) m.querySelector('.ri-detalle').scrollIntoView({behavior: 'smooth', block: 'start'});
+    });
+  });
+})();
+</script>
 {% endblock %}

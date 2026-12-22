@@ -13,6 +13,7 @@ from django.db.models import Q
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.safestring import mark_safe
 from django.views.decorators.http import require_POST
 
 from . import banco as banco_mod
@@ -443,11 +444,56 @@ def guias(request):
     ruta = _ruta_pedida(request)
     secciones = ['general'] + RUTAS[ruta]['componentes']
     todas = [g for g in Guia.objects.filter(activa=True, seccion__in=secciones) if _sirve(g, ruta, g.seccion)]
-    grupos = [{'id': s, 'nombre': SECCIONES_GUIA[s], 'guias': [g for g in todas if g.seccion == s]} for s in secciones]
+    leidas = _guias_leidas(request.user)
+    libros = []
+    for s in secciones:
+        gs = [g for g in todas if g.seccion == s]
+        if not gs:
+            continue
+        hechas = sum(1 for g in gs if str(g.pk) in leidas)
+        k = len(libros)
+        libros.append({'id': s, 'nombre': SECCIONES_GUIA[s], 'guias': gs, 'n': len(gs), 'leidas': hechas,
+                       'pct': round(100 * hechas / len(gs)), 'capitulo': k + 1,
+                       'color': COLORES_LIBRO[k % len(COLORES_LIBRO)], 'icono': ICONOS_LIBRO.get(s, 'fa-book'),
+                       'abrir': next((g for g in gs if str(g.pk) not in leidas), gs[0])})
     return render(request, 'concurso/guias.html', {
-        'base': _base(request), 'ruta': ruta, 'rutas': RUTAS, 'menu_rutas': MENU_RUTAS, 'grupos': [g for g in grupos if g['guias']],
+        'base': _base(request), 'ruta': ruta, 'rutas': RUTAS, 'menu_rutas': MENU_RUTAS, 'libros': libros,
+        'total': len(todas), 'total_leidas': sum(x['leidas'] for x in libros),
         'es_admin': request.user.is_superuser, 'pestana': 'guias',
     })
+
+
+# El estante de guías: cada unidad es un libro con su color y su ícono.
+COLORES_LIBRO = ['#4f46e5', '#0e7490', '#b45309', '#be185d', '#15803d', '#7c3aed', '#c2410c', '#0369a1', '#9f1239']
+ICONOS_LIBRO = {
+    'general': 'fa-compass', 'basicas': 'fa-calculator', 'lectura': 'fa-book-open-reader',
+    'pedagogica': 'fa-chalkboard-user', 'disciplinar': 'fa-square-root-variable', 'gestion': 'fa-sitemap',
+    'convivencia': 'fa-handshake', 'normativa': 'fa-scale-balanced', 'situacional': 'fa-people-arrows',
+    'orientacion': 'fa-hands-holding-child', 'disc_preescolar': 'fa-shapes', 'disc_primaria': 'fa-pencil',
+    'disc_lenguaje': 'fa-spell-check', 'disc_ingles': 'fa-language', 'disc_naturales': 'fa-leaf',
+    'disc_fisica': 'fa-atom', 'disc_quimica': 'fa-flask', 'disc_sociales': 'fa-earth-americas',
+    'disc_filosofia': 'fa-brain', 'disc_economia': 'fa-landmark', 'disc_deporte': 'fa-person-running',
+    'disc_artistica': 'fa-palette', 'disc_tecnologia': 'fa-microchip', 'disc_etica': 'fa-hand-holding-heart',
+    'disc_religion': 'fa-dove',
+}
+
+
+def _guias_leidas(usuario):
+    p = ProgresoConcurso.objects.filter(usuario=usuario).only('datos').first()
+    return set((p.datos.get('g') or {}).keys()) if p and isinstance(p.datos, dict) else set()
+
+
+_H3 = re.compile(r'<h3>(.*?)</h3>')
+
+
+def _con_apartados(html):
+    """Pone un ancla a cada subtítulo de la guía y devuelve la lista para el índice del libro."""
+    apartados = []
+
+    def poner(m):
+        apartados.append({'id': f'ap-{len(apartados) + 1}', 'titulo': re.sub(r'<[^>]+>', '', m.group(1))})
+        return f'<h3 id="{apartados[-1]["id"]}">{m.group(1)}</h3>'
+    return mark_safe(_H3.sub(poner, str(html))), apartados
 
 
 def _normas_guia(g):
@@ -486,8 +532,15 @@ def guia(request, pk):
     mismo_tema = [x for x in hermanas if g.tema and x.tema == g.tema and x.pk != g.pk]
     i = next((k for k, x in enumerate(hermanas) if x.pk == g.pk), 0)
     n_preg = Pregunta.objects.filter(activa=True, componente=g.seccion, tema=g.tema).count() if g.tema else 0
+    leidas = _guias_leidas(request.user)
+    html, apartados = _con_apartados(a_html(g.contenido))
+    secciones = ['general'] + RUTAS[ruta]['componentes']
+    k = secciones.index(g.seccion) if g.seccion in secciones else 0
     return render(request, 'concurso/guia.html', {
-        'base': _base(request), 'g': g, 'html': a_html(g.contenido), 'seccion': SECCIONES_GUIA.get(g.seccion, ''),
+        'base': _base(request), 'g': g, 'html': html, 'seccion': SECCIONES_GUIA.get(g.seccion, ''),
+        'apartados': apartados, 'leida': str(g.pk) in leidas, 'pagina': i + 1, 'paginas': len(hermanas),
+        'indice': [{'pk': x.pk, 'titulo': x.titulo, 'leida': str(x.pk) in leidas, 'actual': x.pk == g.pk} for x in hermanas],
+        'libro_color': COLORES_LIBRO[k % len(COLORES_LIBRO)], 'libro_icono': ICONOS_LIBRO.get(g.seccion, 'fa-book'),
         'anterior': hermanas[i - 1] if i > 0 else None, 'siguiente': hermanas[i + 1] if i + 1 < len(hermanas) else None,
         'n_preg': n_preg, 'ruta': ruta, 'mismo_tema': mismo_tema,
         'unidad_url': reverse('concurso:unidad', args=[ruta, g.seccion]) if g.seccion in RUTAS[ruta]['componentes'] else '',
