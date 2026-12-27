@@ -1,0 +1,38 @@
+{% extends base %}
+{% load static %}
+{% block page_title %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'concurso/camino.css' %}">
+<div class="mc-camino" id="camino" data-etapa="{{ etapa }}" data-preguntas="{% url 'concurso:camino_preguntas' etapa %}" data-guardar="{% url 'concurso:camino_guardar' %}" data-min-sim="10">
+  {% csrf_token %}
+  <div id="cm-portada">
+    <a class="cm-miga" href="{% url 'concurso:camino' %}?etapa={{ etapa }}"><i class="fas fa-arrow-left"></i>Mi camino al saber · {{ e.meta }}</a>
+    <header class="cm-unidad" style="--c: {{ a.color }}">
+      <div class="cm-area-ico"><i class="fas {{ a.icono }}"></i></div>
+      <div class="flex-grow-1">
+        <small>Etapa {{ e.nombre }}</small>
+        <h1>{{ a.nombre }}</h1>
+        <div class="cm-dom">
+          <div class="cm-dom-barra" role="img" aria-label="Dominio de la unidad: {{ dominio_pct }} %">{% for h in habilidades %}<span style="background: {{ h.nivel.color }}" title="{{ h.nombre }}: {{ h.nivel.nombre }}"></span>{% endfor %}</div>
+          <b>{{ dominio_pct }} % de dominio</b>
+        </div>
+      </div>
+      <button type="button" class="cm-btn cm-btn-area" data-accion="practicar" data-area="{{ area }}"><i class="fas fa-shuffle"></i>Practicar toda el área</button>
+    </header>
+
+    <ul class="cm-leyenda">{% for nv in niveles %}<li><span style="background: {{ nv.color }}"></span>{{ nv.nombre }}{% for k, v in cuenta.items %}{% if k == nv.id %} ({{ v }}){% endif %}{% endfor %}</li>{% endfor %}</ul>
+
+    <section class="cm-habilidades">
+      {% for h in habilidades %}<article class="cm-hab">
+        <span class="cm-hab-nivel" style="background: {{ h.nivel.color }}" title="{{ h.nivel.nombre }}"></span>
+        <div class="cm-hab-txt"><b>{{ h.nombre }}</b>
+          <small>{{ h.nivel.nombre }}{% if h.resp %} · {{ h.pct }} % en tus últimas {{ h.resp }} respuestas{% endif %} · {{ h.n }} preguntas</small></div>
+        <button type="button" class="cm-btn cm-btn-sec" data-accion="practicar" data-area="{{ area }}" data-comp="{{ h.nombre }}">Practicar</button>
+      </article>{% empty %}<p class="cm-vacio">Aún no hay preguntas en esta área.</p>{% endfor %}
+    </section>
+    <p class="cm-nota-pie"><i class="fas fa-circle-info"></i>El nivel de cada habilidad sale de tus últimas 8 respuestas: <b>Familiar</b> desde 50 %, <b>Competente</b> desde 70 % y <b>Dominado</b> con 90 % o más (al menos 4 respuestas).</p>
+  </div>
+  <section id="cm-juego" class="cm-juego" hidden aria-live="polite"></section>
+</div>
+<script src="{% static 'concurso/camino.js' %}"></script>
+{% endblock %}

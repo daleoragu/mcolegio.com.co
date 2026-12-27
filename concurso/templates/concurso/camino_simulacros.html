@@ -1,0 +1,46 @@
+{% extends base %}
+{% load static %}
+{% block page_title %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'concurso/camino.css' %}">
+<div class="mc-camino">
+  <a class="cm-miga" href="{% url 'concurso:camino' %}?etapa={{ etapa }}"><i class="fas fa-arrow-left"></i>Mi camino al saber</a>
+  <header class="cm-cabeza">
+    <div class="cm-sello"><i class="fas fa-clipboard-list"></i></div>
+    <div>
+      <h1>Simulacros para mis cursos</h1>
+      <p>Arme un simulacro con preguntas fijas: todos sus estudiantes presentan el mismo. Escoja la etapa, las áreas, las habilidades, la cantidad y el tiempo, y asígnelo a sus cursos. Luego verá los resultados por estudiante, por área y por pregunta.</p>
+    </div>
+  </header>
+
+  <nav class="cm-ruta cm-ruta-mini" aria-label="Etapa">{% for k, x in etapas.items %}<a href="?etapa={{ k }}" class="cm-paso{% if k == etapa %} activo{% endif %}"><b>{{ x.nombre }}</b><small>{{ x.meta }}</small></a>{% endfor %}</nav>
+
+  <form method="post" class="cm-form">{% csrf_token %}
+    <input type="hidden" name="etapa" value="{{ etapa }}">
+    {% if error %}<p class="cm-error"><i class="fas fa-triangle-exclamation"></i>{{ error }}</p>{% endif %}
+    <label class="cm-campo">Título<input name="titulo" maxlength="120" required placeholder="Ej.: Simulacro Saber 11 · primer periodo"></label>
+    <div class="cm-armar-areas">{% for a in areas %}<div class="cm-armar-area" style="--c: {{ a.color }}">
+      <label class="cm-check"><input type="checkbox" name="areas" value="{{ a.id }}" checked><i class="fas {{ a.icono }}"></i>{{ a.nombre }}</label>
+      <div class="cm-armar-comps"><small>Habilidades (si no marca ninguna, entran todas):</small>
+        {% for c in a.comps %}<label class="cm-chip-check"><input type="checkbox" name="comps" value="{{ a.id }}|{{ c }}">{{ c }}</label>{% endfor %}</div>
+    </div>{% endfor %}</div>
+    <div class="cm-armar-opc">
+      <label>Preguntas<select name="n"><option>10</option><option selected>20</option><option>30</option><option>40</option><option>60</option><option>100</option></select></label>
+      <label>Tiempo total<select name="minutos"><option value="0">Sin tiempo</option><option value="20">20 min</option><option value="30" selected>30 min</option><option value="45">45 min</option><option value="60">1 hora</option><option value="90">1 h 30 min</option><option value="120">2 horas</option></select></label>
+    </div>
+    <fieldset class="cm-cursos"><legend>Asignar a los cursos</legend>
+      {% for c in cursos %}<label class="cm-chip-check"><input type="checkbox" name="cursos" value="{{ c.pk }}">{{ c.nombre }}</label>{% empty %}<small>No hay cursos de esta etapa en el colegio (revise que los cursos tengan el grado). Puede crearlo igual y asignarlo después.</small>{% endfor %}
+    </fieldset>
+    <button class="cm-btn" type="submit"><i class="fas fa-wand-magic-sparkles"></i>Crear simulacro</button>
+  </form>
+
+  {% if mios %}<section class="cm-historial">
+    <h3>Mis simulacros</h3>
+    <ul>{% for x in mios %}<li>
+      <span><a href="{% url 'concurso:camino_simulacro' x.s.pk %}"><b>{{ x.s.titulo }}</b></a> · {{ x.meta }} · {{ x.n }} preguntas{% if not x.s.activo %} · <em>cerrado</em>{% endif %}</span>
+      <span class="cm-fecha">{% for c in x.s.cursos.all %}{{ c.nombre }}{% if not forloop.last %}, {% endif %}{% empty %}sin cursos{% endfor %}</span>
+      <b>{{ x.hechos }} lo presentaron</b>
+    </li>{% endfor %}</ul>
+  </section>{% endif %}
+</div>
+{% endblock %}

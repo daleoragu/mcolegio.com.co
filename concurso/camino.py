@@ -157,7 +157,16 @@ def inicio(request):
               'n_ctx': PreguntaCamino.objects.filter(q, etapa=etapa, area=a, activa=True).exclude(alcance='general').count()}
              for a in e['areas']]
     n_sim = sum(min(POR_AREA_SIM, x['n']) for x in areas)
+    dom = dominio(request.user, etapa)
+    comps = {}
+    for ar, c in PreguntaCamino.objects.filter(q, etapa=etapa, activa=True).values_list('area', 'competencia').distinct():
+        comps.setdefault(ar, set()).add(c)
+    for x in areas:
+        cs = sorted(comps.get(x['id'], []))
+        x['comps'] = cs
+        x['dominio'] = round(100 * sum(nivel_de(dom.get((x['id'], c), [])) for c in cs) / (4 * len(cs))) if cs else 0
     return render(request, 'concurso/camino.html', {
+        'asignados': simulacros_de_estudiante(request),
         'base': _base(request), 'etapas': ETAPAS_CAMINO, 'etapa': etapa, 'e': e, 'propia': propia, 'areas': areas,
         'n_sim': n_sim, 'min_sim': max(1, round(n_sim * MIN_POR_PREGUNTA / 60)),
         'historial': [{'fecha': it.creado, 'puntaje': it.puntaje, 'global': it.puntaje_global,
@@ -199,22 +208,66 @@ def _muestra(qs, n, de_contexto):
     return elegidas
 
 
+def _entero(v, lo, hi, defecto):
+    try:
+        return max(lo, min(hi, int(v)))
+    except (TypeError, ValueError):
+        return defecto
+
+
+def armar(base, etapa, areas, comps, n):
+    """Simulacro a la medida: n preguntas repartidas por igual entre las áreas (y habilidades) escogidas."""
+    areas = [a for a in ETAPAS_CAMINO[etapa]['areas'] if a in areas] or ETAPAS_CAMINO[etapa]['areas']
+    grupos = []
+    for a in areas:
+        qs = base.filter(area=a)
+        de_area = [c.split('|', 1)[1] for c in comps if c.startswith(a + '|')]
+        if de_area:
+            qs = qs.filter(competencia__in=de_area)
+        lista = list(qs)
+        random.shuffle(lista)
+        grupos.append(lista)
+    elegidas, i = [], 0
+    while len(elegidas) < n and any(grupos):
+        g = grupos[i % len(grupos)]
+        if g:
+            elegidas.append(g.pop())
+        i += 1
+    return elegidas  # quedan agrupadas por área en el orden de las rondas; se ordenan abajo
+
+
 @login_required
 def preguntas(request, etapa):
-    """Práctica (?area=) o simulacro: la muestra la escoge el servidor, según la zona del estudiante."""
+    """Práctica (?area=, opcional &comp=), simulacro de la etapa, simulacro armado (?armar=1) o asignado (?sim=)."""
     if etapa not in ETAPAS_CAMINO:
         raise Http404
+    orden = ETAPAS_CAMINO[etapa]['areas']
+    if request.GET.get('sim'):
+        sim = _simulacro_visible(request, request.GET['sim'])
+        if sim is None or sim.etapa != etapa:
+            raise Http404
+        por_id = {p.id: p for p in PreguntaCamino.objects.filter(id__in=sim.preguntas)}
+        elegidas = [por_id[i] for i in sim.preguntas if i in por_id]
+        return JsonResponse({'preguntas': [_dato(p) for p in elegidas], 'areas': {a: AREAS_CAMINO[a] for a in orden},
+                             'minutos': sim.minutos, 'titulo': sim.titulo, 'sim': sim.id})
     dep, mun, _ = zona_de(request)
     base = PreguntaCamino.objects.filter(filtro_zona(dep, mun), etapa=etapa, activa=True)
     area = request.GET.get('area')
-    if area in ETAPAS_CAMINO[etapa]['areas']:
-        elegidas = _muestra(base.filter(area=area), POR_PRACTICA, DE_CONTEXTO)
+    if request.GET.get('armar'):
+        n = _entero(request.GET.get('n'), 5, 120, 20)
+        elegidas = armar(base, etapa, request.GET.get('areas', '').split(','), request.GET.get('comps', '').split(','), n)
+        elegidas.sort(key=lambda p: orden.index(p.area))
+    elif area in orden:
+        qs = base.filter(area=area)
+        if request.GET.get('comp'):
+            qs = qs.filter(competencia=request.GET['comp'])
+        elegidas = _muestra(qs, POR_PRACTICA, DE_CONTEXTO)
     else:
         elegidas = []
-        for a in ETAPAS_CAMINO[etapa]['areas']:
+        for a in orden:
             elegidas += _muestra(base.filter(area=a), POR_AREA_SIM, POR_AREA_SIM // 3)
     return JsonResponse({'preguntas': [_dato(p) for p in elegidas],
-                         'areas': {a: AREAS_CAMINO[a] for a in ETAPAS_CAMINO[etapa]['areas']},
+                         'areas': {a: AREAS_CAMINO[a] for a in orden},
                          'seg_por_pregunta': MIN_POR_PREGUNTA})
 
 
@@ -226,20 +279,21 @@ def calificar(etapa, modo, respuestas):
             ids[int(r.get('id'))] = r.get('r')
         except (TypeError, ValueError, AttributeError):
             continue
-    areas = {}
+    areas, detalle = {}, {}
     for p in PreguntaCamino.objects.filter(etapa=etapa, id__in=ids):
         par = areas.setdefault(p.area, [0, 0])
         par[1] += 1
-        if ids[p.id] == p.correcta:
-            par[0] += 1
+        bien = ids[p.id] == p.correcta
+        par[0] += bien
+        detalle[str(p.id)] = int(bien)
     total = sum(t for _, t in areas.values())
     puntaje = round(100 * sum(c for c, _ in areas.values()) / total) if total else 0
     glob = None
-    if etapa == 'e11' and modo == 'simulacro' and set(areas) == set(PESOS_SABER11):
+    if etapa == 'e11' and modo in ('simulacro', 'armado') and set(areas) == set(PESOS_SABER11):
         suma = sum(PESOS_SABER11[a] * 100 * c / t for a, (c, t) in areas.items())
         glob = round(5 * suma / sum(PESOS_SABER11.values()))
         puntaje = round(glob / 5)
-    return areas, puntaje, glob
+    return areas, puntaje, glob, detalle
 
 
 @login_required
@@ -250,9 +304,15 @@ def guardar(request):
     except (ValueError, UnicodeDecodeError):
         return JsonResponse({'ok': False}, status=400)
     etapa, modo = d.get('etapa'), d.get('modo')
-    if etapa not in ETAPAS_CAMINO or modo not in ('practica', 'simulacro') or not isinstance(d.get('respuestas'), list):
+    if etapa not in ETAPAS_CAMINO or modo not in ('practica', 'simulacro', 'armado') or not isinstance(d.get('respuestas'), list):
         return JsonResponse({'ok': False}, status=400)
-    areas, puntaje, glob = calificar(etapa, modo, d['respuestas'])
+    sim = None
+    if d.get('sim'):
+        sim = _simulacro_visible(request, d.get('sim'))
+        if sim is None or sim.etapa != etapa:
+            return JsonResponse({'ok': False}, status=403)
+        modo = 'armado'
+    areas, puntaje, glob, detalle = calificar(etapa, modo, d['respuestas'])
     if not areas:
         return JsonResponse({'ok': False}, status=400)
     area = d.get('area') if modo == 'practica' and d.get('area') in areas else ''
@@ -260,8 +320,8 @@ def guardar(request):
         seg = max(0, min(36000, int(d.get('segundos') or 0)))
     except (TypeError, ValueError):
         seg = 0
-    IntentoCamino.objects.create(usuario=request.user, etapa=etapa, modo=modo, area=area, areas=areas,
-                                 puntaje=puntaje, puntaje_global=glob, segundos=seg)
+    IntentoCamino.objects.create(usuario=request.user, etapa=etapa, modo=modo, area=area, areas=areas, detalle=detalle,
+                                 puntaje=puntaje, puntaje_global=glob, segundos=seg, simulacro=sim)
     return JsonResponse({'ok': True, 'areas': {a: round(100 * c / t) for a, (c, t) in areas.items()},
                          'puntaje': puntaje, 'global': glob})
 
@@ -296,3 +356,186 @@ def informe(request):
                           'areas': [{'nombre': AREAS_CAMINO[a]['nombre'], 'color': AREAS_CAMINO[a]['color'],
                                      'p': round(100 * c / t) if t else None} for a, (c, t) in suma.items()]})
     return render(request, 'concurso/camino_informe.html', {'base': _base(request), 'filas': filas, 'colegio': colegio})
+
+
+# ------------------------------------------------------------------------------------------------------------------------
+# Dominio por habilidad (estilo Khan Academy): cada habilidad es una competencia del área.
+NIVELES = [
+    {'id': 0, 'nombre': 'Sin empezar', 'color': '#e2e8f0'},
+    {'id': 1, 'nombre': 'Intentado', 'color': '#fbbf24'},
+    {'id': 2, 'nombre': 'Familiar', 'color': '#fb923c'},
+    {'id': 3, 'nombre': 'Competente', 'color': '#60a5fa'},
+    {'id': 4, 'nombre': 'Dominado', 'color': '#4f46e5'},
+]
+ULTIMAS = 8  # respuestas recientes que cuentan para el nivel
+
+
+def nivel_de(aciertos):
+    if not aciertos:
+        return 0
+    pct = 100 * sum(aciertos) / len(aciertos)
+    if pct >= 90 and len(aciertos) >= 4:
+        return 4
+    return 3 if pct >= 70 else 2 if pct >= 50 else 1
+
+
+def dominio(usuario, etapa):
+    """{(area, competencia): [aciertos recientes, del más viejo al más nuevo]}."""
+    hist = {}
+    intentos = IntentoCamino.objects.filter(usuario=usuario, etapa=etapa).order_by('creado').only('detalle')[:1000]
+    ids = set()
+    lista = []
+    for it in intentos:
+        for k, v in (it.detalle or {}).items():
+            if str(k).isdigit():
+                ids.add(int(k))
+                lista.append((int(k), int(bool(v))))
+    comp = dict(((p['id'], (p['area'], p['competencia'])) for p in
+                 PreguntaCamino.objects.filter(id__in=ids).values('id', 'area', 'competencia')))
+    for pid, v in lista:
+        if pid in comp:
+            hist.setdefault(comp[pid], []).append(v)
+    return {k: v[-ULTIMAS:] for k, v in hist.items()}
+
+
+@login_required
+def area(request, etapa, area):
+    """La unidad del área: sus habilidades con el nivel de dominio de cada una, como en Khan Academy."""
+    if etapa not in ETAPAS_CAMINO or area not in ETAPAS_CAMINO[etapa]['areas']:
+        raise Http404
+    dep, mun, _ = zona_de(request)
+    base = PreguntaCamino.objects.filter(filtro_zona(dep, mun), etapa=etapa, area=area, activa=True)
+    dom = dominio(request.user, etapa)
+    comps = {}
+    for c in base.values_list('competencia', flat=True):
+        comps[c] = comps.get(c, 0) + 1
+    habilidades = []
+    for c, n in sorted(comps.items()):
+        ac = dom.get((area, c), [])
+        nv = nivel_de(ac)
+        habilidades.append({'nombre': c, 'n': n, 'nivel': NIVELES[nv], 'resp': len(ac),
+                            'pct': round(100 * sum(ac) / len(ac)) if ac else None})
+    puntos = sum(h['nivel']['id'] for h in habilidades)
+    total = 4 * len(habilidades) or 1
+    return render(request, 'concurso/camino_area.html', {
+        'base': _base(request), 'etapa': etapa, 'e': ETAPAS_CAMINO[etapa], 'area': area, 'a': AREAS_CAMINO[area],
+        'habilidades': habilidades, 'niveles': NIVELES, 'dominio_pct': round(100 * puntos / total),
+        'cuenta': {nv['id']: sum(1 for h in habilidades if h['nivel']['id'] == nv['id']) for nv in NIVELES},
+    })
+
+
+# ------------------------------------------------------------------------------------------------------------------------
+# Simulacros que arma el docente para sus cursos (preguntas fijas: todos presentan el mismo).
+def _simulacro_visible(request, sim_id):
+    from .models import SimulacroCamino
+    try:
+        sim = SimulacroCamino.objects.get(pk=int(sim_id), activo=True)
+    except (SimulacroCamino.DoesNotExist, TypeError, ValueError):
+        return None
+    if sim.creador_id == request.user.id:
+        return sim
+    colegio = getattr(request, 'colegio', None)
+    if colegio is None or sim.colegio_id != colegio.id:
+        return None
+    if _puede_ver_informe(request):
+        return sim
+    est = getattr(request.user, 'estudiante', None)
+    if est and est.curso_id and sim.cursos.filter(pk=est.curso_id).exists():
+        return sim
+    return None
+
+
+def simulacros_de_estudiante(request):
+    est = getattr(request.user, 'estudiante', None)
+    colegio = getattr(request, 'colegio', None)
+    if not est or not est.curso_id or colegio is None:
+        return []
+    from .models import SimulacroCamino
+    sims = list(SimulacroCamino.objects.filter(colegio=colegio, activo=True, cursos=est.curso_id).order_by('-creado')[:20])
+    hechos = {i.simulacro_id: i for i in IntentoCamino.objects.filter(usuario=request.user, simulacro__in=sims).order_by('creado')}
+    return [{'s': s, 'n': len(s.preguntas), 'hecho': hechos.get(s.id), 'meta': ETAPAS_CAMINO.get(s.etapa, {}).get('meta', '')}
+            for s in sims]
+
+
+@login_required
+def simulacros(request):
+    """El docente arma un simulacro (etapa, áreas, habilidades, cantidad, tiempo) y lo asigna a cursos de su colegio."""
+    from .models import SimulacroCamino
+    if not _puede_ver_informe(request):
+        return HttpResponseForbidden('Solo para docentes y directivos del colegio.')
+    colegio = getattr(request, 'colegio', None)
+    etapa = request.POST.get('etapa') or request.GET.get('etapa') or 'e11'
+    etapa = etapa if etapa in ETAPAS_CAMINO else 'e11'
+    cursos = []
+    if colegio is not None:
+        from notas.models import Curso
+        cursos = list(Curso.objects.filter(colegio=colegio, grado__in=ETAPAS_CAMINO[etapa]['grados']).order_by('orden', 'nombre'))
+    error = ''
+    if request.method == 'POST':
+        titulo = ' '.join((request.POST.get('titulo') or '').split())[:120]
+        n = _entero(request.POST.get('n'), 5, 120, 20)
+        minutos = _entero(request.POST.get('minutos'), 0, 300, 0)
+        base = PreguntaCamino.objects.filter(etapa=etapa, activa=True, alcance__in=['general', 'nacional'])
+        if colegio is not None:
+            dep, mun, _ = zona_de(request)
+            base = PreguntaCamino.objects.filter(filtro_zona(dep, mun), etapa=etapa, activa=True)
+        orden = ETAPAS_CAMINO[etapa]['areas']
+        elegidas = armar(base, etapa, request.POST.getlist('areas'), request.POST.getlist('comps'), n)
+        elegidas.sort(key=lambda p: orden.index(p.area))
+        sel_cursos = [c for c in cursos if str(c.pk) in request.POST.getlist('cursos')]
+        if not titulo:
+            error = 'Escriba un título para el simulacro.'
+        elif not elegidas:
+            error = 'No hay preguntas con esas áreas y habilidades.'
+        else:
+            sim = SimulacroCamino.objects.create(colegio=colegio, creador=request.user, titulo=titulo, etapa=etapa,
+                                                 preguntas=[p.id for p in elegidas], minutos=minutos)
+            sim.cursos.set(sel_cursos)
+            return redirect(reverse('concurso:camino_simulacro', args=[sim.pk]))
+    comps = {}
+    for a, c in PreguntaCamino.objects.filter(etapa=etapa, activa=True).values_list('area', 'competencia').distinct():
+        comps.setdefault(a, set()).add(c)
+    mios = SimulacroCamino.objects.filter(creador=request.user).prefetch_related('cursos')[:30]
+    return render(request, 'concurso/camino_simulacros.html', {
+        'base': _base(request), 'etapas': ETAPAS_CAMINO, 'etapa': etapa, 'cursos': cursos, 'error': error,
+        'areas': [{'id': a, **AREAS_CAMINO[a], 'comps': sorted(comps.get(a, []))} for a in ETAPAS_CAMINO[etapa]['areas']],
+        'mios': [{'s': s, 'n': len(s.preguntas), 'hechos': s.intentos.values('usuario').distinct().count(),
+                  'meta': ETAPAS_CAMINO.get(s.etapa, {}).get('nombre', '')} for s in mios],
+    })
+
+
+@login_required
+def simulacro(request, pk):
+    """Resultados de un simulacro asignado: por estudiante, su puntaje y por área; y el porcentaje de acierto de cada pregunta."""
+    from .models import SimulacroCamino
+    sim = SimulacroCamino.objects.filter(pk=pk, creador=request.user).first()
+    if sim is None and request.user.is_superuser:
+        sim = SimulacroCamino.objects.filter(pk=pk).first()
+    if sim is None:
+        raise Http404
+    if request.method == 'POST' and request.POST.get('accion') == 'cerrar':
+        sim.activo = not sim.activo
+        sim.save(update_fields=['activo'])
+        return redirect(request.path)
+    primeros = {}
+    for it in sim.intentos.select_related('usuario').order_by('creado'):
+        primeros.setdefault(it.usuario_id, it)  # cuenta el primer intento de cada estudiante
+    orden = ETAPAS_CAMINO[sim.etapa]['areas']
+    filas = [{'nombre': it.usuario.get_full_name() or it.usuario.username, 'puntaje': it.puntaje, 'global': it.puntaje_global,
+              'areas': [round(100 * it.areas[a][0] / it.areas[a][1]) if a in it.areas and it.areas[a][1] else None for a in orden]}
+             for it in primeros.values()]
+    filas.sort(key=lambda f: f['nombre'].lower())
+    por_id = {p.id: p for p in PreguntaCamino.objects.filter(id__in=sim.preguntas)}
+    preguntas = []
+    for i, pid in enumerate(sim.preguntas, 1):
+        p = por_id.get(pid)
+        if not p:
+            continue
+        r = [it.detalle.get(str(pid)) for it in primeros.values() if str(pid) in (it.detalle or {})]
+        preguntas.append({'n': i, 'p': p, 'area': AREAS_CAMINO[p.area]['nombre'],
+                          'pct': round(100 * sum(r) / len(r)) if r else None})
+    return render(request, 'concurso/camino_simulacro.html', {
+        'base': _base(request), 'sim': sim, 'filas': filas, 'preguntas': preguntas,
+        'areas': [AREAS_CAMINO[a]['nombre'] for a in orden], 'meta': ETAPAS_CAMINO[sim.etapa]['meta'],
+        'enlace': request.build_absolute_uri(reverse('concurso:camino') + f'?etapa={sim.etapa}'),
+    })

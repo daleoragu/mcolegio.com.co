@@ -387,19 +387,40 @@ class IntentoCamino(models.Model):
     """Una práctica de un área o un simulacro completo de una etapa."""
     usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='intentos_camino')
     etapa = models.CharField(max_length=4)
-    modo = models.CharField(max_length=10, choices=[('practica', 'Práctica'), ('simulacro', 'Simulacro')])
+    modo = models.CharField(max_length=10, choices=[('practica', 'Práctica'), ('simulacro', 'Simulacro'), ('armado', 'Simulacro armado')])
     area = models.CharField(max_length=12, blank=True)
     areas = models.JSONField(default=dict, blank=True)  # {area: [correctas, total]}
     puntaje = models.PositiveSmallIntegerField(default=0)  # 0 a 100
     puntaje_global = models.PositiveSmallIntegerField(null=True, blank=True)  # 0 a 500, solo simulacro Saber 11
     segundos = models.PositiveIntegerField(default=0)
     creado = models.DateTimeField(auto_now_add=True, db_index=True)
+    detalle = models.JSONField(default=dict, blank=True)  # {id de la pregunta: 1 si acertó, 0 si no}
+    simulacro = models.ForeignKey('SimulacroCamino', on_delete=models.SET_NULL, null=True, blank=True, related_name='intentos')
 
     class Meta:
         ordering = ['-creado']
 
     def __str__(self):
         return f'{self.usuario} {self.etapa} {self.modo}'
+
+
+class SimulacroCamino(models.Model):
+    """Un simulacro que arma un docente con preguntas fijas y asigna a uno o varios cursos de su colegio."""
+    colegio = models.ForeignKey('notas.Colegio', on_delete=models.CASCADE, null=True, blank=True, related_name='simulacros_camino')
+    creador = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='simulacros_camino')
+    titulo = models.CharField(max_length=120)
+    etapa = models.CharField(max_length=4)
+    preguntas = models.JSONField(default=list)  # ids, en el orden en que salen
+    minutos = models.PositiveSmallIntegerField(default=0)  # 0 = sin tiempo
+    cursos = models.ManyToManyField('notas.Curso', blank=True, related_name='simulacros_camino')
+    activo = models.BooleanField(default=True)
+    creado = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-creado']
+
+    def __str__(self):
+        return self.titulo
 
 
 class ZonaCamino(models.Model):

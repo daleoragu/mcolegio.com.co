@@ -1,4 +1,4 @@
-/* Mi camino al saber: práctica por área (con explicación inmediata) y simulacro con tiempo. */
+/* Mi camino al saber: práctica por área o habilidad, simulacro de la etapa, simulacro armado y simulacro asignado. */
 (function () {
   const raiz = document.getElementById('camino');
   if (!raiz) return;
@@ -9,26 +9,41 @@
   let datos = null, estado = null, reloj = null;
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const $ = s => raiz.querySelector(s);
 
-  async function cargar(area) {
-    const url = raiz.dataset.preguntas + (area ? '?area=' + encodeURIComponent(area) : '');
-    const r = await fetch(url, {credentials: 'same-origin'});
-    datos = await r.json();
-    return datos;
+  async function cargar(params) {
+    const r = await fetch(raiz.dataset.preguntas + '?' + new URLSearchParams(params), {credentials: 'same-origin'});
+    if (!r.ok) throw new Error('sin preguntas');
+    return r.json();
   }
 
-  function abrir() { portada.hidden = true; juego.hidden = false; window.scrollTo({top: raiz.offsetTop - 20, behavior: 'smooth'}); }
+  function abrir() { if (portada) portada.hidden = true; juego.hidden = false; window.scrollTo({top: raiz.offsetTop - 20, behavior: 'smooth'}); }
   function cerrar() { clearInterval(reloj); location.reload(); }
 
-  async function empezar(modo, area) {
-    const d = await cargar(modo === 'practica' ? area : '');
-    const lista = d.preguntas;
-    if (!lista.length) return;
-    estado = {modo, area, lista, i: 0, resp: [], ini: Date.now(), elegida: null};
-    if (modo === 'simulacro') {
-      estado.fin = Date.now() + parseInt(raiz.dataset.minSim, 10) * 60000;
-      reloj = setInterval(tic, 1000);
+  // modo: practica | simulacro | armado | asignado
+  async function empezar(modo, opc = {}) {
+    let params = {}, seg = 0, retro = modo === 'practica';
+    if (modo === 'practica') { params = {area: opc.area}; if (opc.comp) params.comp = opc.comp; }
+    else if (modo === 'asignado') params = {sim: opc.sim};
+    else if (modo === 'armado') {
+      const f = $('#cm-armar');
+      const areas = [...f.querySelectorAll('[name=areas]:checked')].map(x => x.value);
+      const comps = [...f.querySelectorAll('[name=comps]:checked')].map(x => x.value);
+      if (!areas.length) { alert('Escoja al menos un área.'); return; }
+      params = {armar: 1, areas: areas.join(','), comps: comps.join(','), n: f.querySelector('[name=n]').value};
+      seg = +f.querySelector('[name=t]').value;
+      retro = f.querySelector('[name=retro]').value === 'cada';
     }
+    try { datos = await cargar(params); } catch (e) { alert('No se pudieron cargar las preguntas.'); return; }
+    const lista = datos.preguntas;
+    if (!lista.length) { alert('Aún no hay preguntas para esa selección.'); return; }
+    estado = {modo, area: opc.area || '', comp: opc.comp || '', lista, i: 0, resp: [], ini: Date.now(), elegida: null, retro, sim: datos.sim || null,
+              titulo: datos.titulo || ''};
+    let ms = 0;
+    if (modo === 'simulacro') ms = parseInt(raiz.dataset.minSim, 10) * 60000;
+    else if (modo === 'armado' && seg) ms = seg * 1000 * lista.length;
+    else if (modo === 'asignado' && datos.minutos) ms = datos.minutos * 60000;
+    if (ms) { estado.fin = Date.now() + ms; reloj = setInterval(tic, 1000); }
     abrir(); pintar();
   }
 
@@ -41,14 +56,14 @@
 
   function pintar() {
     const p = estado.lista[estado.i], a = datos.areas[p.area];
-    const sim = estado.modo === 'simulacro';
     juego.style.setProperty('--c', a.color);
     juego.innerHTML = `
+      ${estado.titulo ? `<h2 class="cm-j-tit">${esc(estado.titulo)}</h2>` : ''}
       <div class="cm-j-barra">
         <button type="button" class="cm-btn cm-btn-sec" data-accion="salir"><i class="fas fa-xmark"></i>Salir</button>
         <span class="cm-j-area"><i class="fas ${esc(a.icono)}"></i>${esc(a.nombre)}${p.comp ? ' · ' + esc(p.comp) : ''}</span>
         <span class="cm-j-n">${estado.i + 1} de ${estado.lista.length}</span>
-        ${sim ? '<span class="cm-reloj" aria-label="Tiempo restante"></span>' : ''}
+        ${estado.fin ? '<span class="cm-reloj" aria-label="Tiempo restante"></span>' : ''}
       </div>
       <div class="cm-progreso"><span style="width:${100 * estado.i / estado.lista.length}%"></span></div>
       ${p.lugar ? `<span class="cm-lugar"><i class="fas fa-location-dot"></i>Contexto: ${esc(p.lugar)}</span>` : ''}
@@ -58,18 +73,18 @@
       <div class="cm-ops">${p.ops.map((o, k) => `<button type="button" class="cm-op" data-op="${k}"><b>${LETRAS[k]}</b><span>${esc(o)}</span></button>`).join('')}</div>
       <div class="cm-retro" hidden></div>
       <div class="cm-acciones">
-        ${sim ? '' : '<button type="button" class="cm-btn" data-accion="comprobar" disabled>Comprobar</button>'}
-        <button type="button" class="cm-btn" data-accion="siguiente" ${sim ? 'disabled' : 'hidden'}>${estado.i + 1 < estado.lista.length ? 'Siguiente' : 'Ver resultado'}</button>
+        ${estado.retro ? '<button type="button" class="cm-btn" data-accion="comprobar" disabled>Comprobar</button>' : ''}
+        <button type="button" class="cm-btn" data-accion="siguiente" ${estado.retro ? 'hidden' : 'disabled'}>${estado.i + 1 < estado.lista.length ? 'Siguiente' : 'Terminar'}</button>
       </div>`;
-    estado.elegida = null;
-    if (sim) tic();
+    estado.elegida = null; estado.revisada = false;
+    if (estado.fin) tic();
   }
 
   function elegir(k) {
     if (estado.revisada) return;
     estado.elegida = k;
     juego.querySelectorAll('.cm-op').forEach(b => b.classList.toggle('elegida', +b.dataset.op === k));
-    const btn = juego.querySelector(estado.modo === 'simulacro' ? '[data-accion=siguiente]' : '[data-accion=comprobar]');
+    const btn = juego.querySelector(estado.retro ? '[data-accion=comprobar]' : '[data-accion=siguiente]');
     if (btn) btn.disabled = false;
   }
 
@@ -90,41 +105,53 @@
 
   function siguiente() {
     estado.resp.push({id: estado.lista[estado.i].id, r: estado.elegida});
-    estado.revisada = false;
     estado.i += 1;
     if (estado.i < estado.lista.length) pintar(); else terminar();
   }
 
+  function revision() {
+    const r = {}; estado.resp.forEach(x => { r[x.id] = x.r; });
+    return estado.lista.map((p, i) => {
+      const dada = r[p.id], ok = dada === p.ok;
+      return `<li class="${ok ? 'bien' : 'mal'}"><div class="cm-rev-cab"><b>${i + 1}.</b> ${esc(p.enun)}<i class="fas ${ok ? 'fa-circle-check' : 'fa-circle-xmark'}"></i></div>
+        <p>Tu respuesta: <b>${dada == null ? 'sin responder' : LETRAS[dada] + '. ' + esc(p.ops[dada])}</b>${ok ? '' : ` · Correcta: <b>${LETRAS[p.ok]}. ${esc(p.ops[p.ok])}</b>`}</p>
+        <p class="cm-rev-expl">${esc(p.expl)}</p></li>`;
+    }).join('');
+  }
+
   async function terminar() {
     clearInterval(reloj);
-    // En el simulacro, las preguntas sin responder cuentan como incorrectas.
+    // Las preguntas sin responder cuentan como incorrectas.
     estado.lista.slice(estado.resp.length).forEach(p => estado.resp.push({id: p.id, r: null}));
+    estado.i = estado.lista.length;
     juego.innerHTML = '<p class="cm-cargando"><i class="fas fa-spinner fa-spin"></i>Calificando…</p>';
     let res = null;
     try {
       const r = await fetch(raiz.dataset.guardar, {method: 'POST', credentials: 'same-origin',
         headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf},
-        body: JSON.stringify({etapa: raiz.dataset.etapa, modo: estado.modo, area: estado.area, respuestas: estado.resp,
-                              segundos: Math.round((Date.now() - estado.ini) / 1000)})});
+        body: JSON.stringify({etapa: raiz.dataset.etapa, modo: estado.modo === 'asignado' ? 'armado' : estado.modo, area: estado.area,
+                              sim: estado.sim, respuestas: estado.resp, segundos: Math.round((Date.now() - estado.ini) / 1000)})});
       res = await r.json();
     } catch (e) { res = null; }
-    if (!res || !res.ok) { juego.innerHTML = '<p class="cm-vacio">No se pudo guardar el resultado. Revise su conexión e intente de nuevo.</p><button type="button" class="cm-btn" data-accion="salir">Volver</button>'; return; }
-    const barras = Object.entries(res.areas).map(([a, p]) => `
+    if (!res || !res.ok) { juego.innerHTML = '<p class="cm-vacio">No se pudo guardar el resultado. Revise su conexión e intente de nuevo.</p><div class="cm-acciones"><button type="button" class="cm-btn" data-accion="salir">Volver</button></div>'; return; }
+    const barras = Object.keys(datos.areas).filter(a => a in res.areas).map(a => [a, res.areas[a]]).map(([a, p]) => `
       <div class="cm-res-fila" style="--c:${datos.areas[a].color}"><span>${esc(datos.areas[a].nombre)}</span><div class="cm-barra"><span style="width:${p}%"></span></div><b>${p}</b></div>`).join('');
     const grande = res.global != null ? `${res.global}<small>/500</small>` : `${res.puntaje}<small>/100</small>`;
     const msg = res.puntaje >= 80 ? '¡Excelente! Vas muy bien en tu camino.' : res.puntaje >= 60 ? 'Buen trabajo. Repasa las explicaciones y vuelve a intentarlo.' : 'Cada intento cuenta: practica de nuevo y verás cómo mejoras.';
+    const practica = estado.modo === 'practica';
     juego.innerHTML = `
       <div class="cm-resultado">
-        <i class="fas ${estado.modo === 'simulacro' ? 'fa-flag-checkered' : 'fa-star'} cm-res-ico"></i>
+        <i class="fas ${practica ? 'fa-star' : 'fa-flag-checkered'} cm-res-ico"></i>
         <div class="cm-res-num">${grande}</div>
         <p>${msg}</p>
         <div class="cm-res-areas">${barras}</div>
         ${res.global != null ? '<p class="cm-nota">Puntaje global calculado como en Saber 11: las cuatro primeras pruebas pesan 3 e inglés pesa 1. Es una práctica, no un resultado oficial.</p>' : ''}
         <div class="cm-acciones">
-          ${estado.modo === 'practica' ? `<button type="button" class="cm-btn" data-accion="practicar" data-area="${esc(estado.area)}">Practicar otra vez</button>` : ''}
-          <button type="button" class="cm-btn cm-btn-sec" data-accion="salir">Volver al camino</button>
+          ${practica ? `<button type="button" class="cm-btn" data-accion="otra">Practicar otra vez</button>` : ''}
+          <button type="button" class="cm-btn cm-btn-sec" data-accion="salir">Volver</button>
         </div>
-      </div>`;
+      </div>
+      ${practica && estado.retro ? '' : `<section class="cm-revision"><h3>Revisa tus respuestas</h3><ol>${revision()}</ol></section>`}`;
   }
 
   raiz.addEventListener('click', e => {
@@ -133,10 +160,18 @@
     const b = e.target.closest('[data-accion]');
     if (!b || b.disabled) return;
     const acc = b.dataset.accion;
-    if (acc === 'practicar') empezar('practica', b.dataset.area);
+    if (acc === 'practicar') empezar('practica', {area: b.dataset.area, comp: b.dataset.comp || ''});
+    else if (acc === 'otra') empezar('practica', {area: estado.area, comp: estado.comp});
     else if (acc === 'simulacro') { if (confirm('El simulacro tiene tiempo y verás los resultados al final. ¿Empezamos?')) empezar('simulacro'); }
+    else if (acc === 'armar') { e.preventDefault(); empezar('armado'); }
+    else if (acc === 'asignado') { if (confirm('Vas a presentar «' + b.dataset.titulo + '». ¿Empezamos?')) empezar('asignado', {sim: b.dataset.sim}); }
     else if (acc === 'comprobar') comprobar();
     else if (acc === 'siguiente') siguiente();
     else if (acc === 'salir') { if (!estado || estado.i >= estado.lista.length || confirm('¿Salir? Se perderá este intento.')) cerrar(); }
+  });
+  // En «Arma tu simulacro», al marcar un área se muestran sus habilidades.
+  raiz.addEventListener('change', e => {
+    const ch = e.target.closest('[name=areas]');
+    if (ch) { const box = raiz.querySelector(`[data-comps-de="${ch.value}"]`); if (box) box.hidden = !ch.checked; }
   });
 })();

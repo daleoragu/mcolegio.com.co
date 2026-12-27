@@ -1,0 +1,34 @@
+{% extends base %}
+{% load static %}
+{% block page_title %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'concurso/camino.css' %}">
+<div class="mc-camino">
+  <a class="cm-miga" href="{% url 'concurso:camino_simulacros' %}?etapa={{ sim.etapa }}"><i class="fas fa-arrow-left"></i>Simulacros para mis cursos</a>
+  <header class="cm-cabeza">
+    <div class="cm-sello"><i class="fas fa-flag-checkered"></i></div>
+    <div>
+      <h1>{{ sim.titulo }}</h1>
+      <p>{{ meta }} · {{ sim.preguntas|length }} preguntas · {% if sim.minutos %}{{ sim.minutos }} min{% else %}sin tiempo{% endif %} ·
+        {% for c in sim.cursos.all %}{{ c.nombre }}{% if not forloop.last %}, {% endif %}{% empty %}sin cursos asignados{% endfor %}</p>
+      <p>Sus estudiantes lo encuentran en «Mi camino al saber», en <b>Simulacros de tu colegio</b>. Cuenta el primer intento de cada estudiante.</p>
+    </div>
+    <form method="post">{% csrf_token %}<input type="hidden" name="accion" value="cerrar">
+      <button class="cm-btn cm-btn-sec" type="submit">{% if sim.activo %}<i class="fas fa-lock"></i>Cerrar{% else %}<i class="fas fa-lock-open"></i>Abrir de nuevo{% endif %}</button></form>
+  </header>
+
+  <h3 class="cm-h3">Resultados por estudiante</h3>
+  {% if filas %}<div class="cm-tabla-caja"><table class="cm-tabla">
+    <thead><tr><th>Estudiante</th><th>Puntaje</th>{% for a in areas %}<th>{{ a }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for f in filas %}<tr><td>{{ f.nombre }}</td><td><b>{% if f.global is not None %}{{ f.global }}/500{% else %}{{ f.puntaje }}/100{% endif %}</b></td>
+      {% for v in f.areas %}<td>{% if v is None %}—{% else %}{{ v }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table></div>{% else %}<p class="cm-vacio">Todavía nadie lo ha presentado.</p>{% endif %}
+
+  <h3 class="cm-h3">Acierto por pregunta</h3>
+  <ol class="cm-preg-lista">{% for x in preguntas %}<li>
+    <div><small>{{ x.area }} · {{ x.p.competencia }}</small><span>{{ x.p.enunciado }}</span></div>
+    <b class="{% if x.pct is not None and x.pct < 50 %}bajo{% endif %}">{% if x.pct is None %}—{% else %}{{ x.pct }} %{% endif %}</b>
+  </li>{% endfor %}</ol>
+  <p class="cm-nota-pie"><i class="fas fa-circle-info"></i>Las preguntas con menos de 50 % de acierto salen en rojo: son buenas candidatas para repasar en clase.</p>
+</div>
+{% endblock %}

@@ -139,3 +139,65 @@ class Zonas(TestCase):
         self.assertEqual(url_imagen('no-existe'), '')
         claves = {c for cl, _, _ in IMAGENES.values() for c in cl}
         self.assertEqual(PreguntaCamino.objects.filter(clave__in=claves).count(), len(claves))
+
+
+class HabilidadesYSimulacros(TestCase):
+    def setUp(self):
+        self.u = User.objects.create_user('est', password='x')
+        self.client.login(username='est', password='x')
+
+    def _enviar(self, d):
+        return self.client.post(reverse('concurso:camino_guardar'), json.dumps(d), content_type='application/json').json()
+
+    def test_dominio_por_habilidad(self):
+        from concurso.camino import dominio, nivel_de
+        self.assertEqual([nivel_de(x) for x in ([], [0, 0], [1, 0], [1, 1, 1, 0], [1, 1, 1, 1], [1, 1, 1])], [0, 1, 2, 3, 4, 3])
+        qs = list(PreguntaCamino.objects.filter(etapa='e9', area='matematicas'))
+        self._enviar({'etapa': 'e9', 'modo': 'practica', 'area': 'matematicas', 'respuestas': [{'id': p.id, 'r': p.correcta} for p in qs]})
+        dom = dominio(self.u, 'e9')
+        self.assertTrue(all(v and all(v) for k, v in dom.items() if k[0] == 'matematicas'))
+        r = self.client.get(reverse('concurso:camino_area', args=['e9', 'matematicas']))
+        self.assertContains(r, 'Practicar toda el área')
+        self.assertContains(r, 'Resolución')
+        self.assertEqual(self.client.get(reverse('concurso:camino_area', args=['e9', 'ingles'])).status_code, 404)
+
+    def test_practica_por_habilidad_y_simulacro_armado(self):
+        url = reverse('concurso:camino_preguntas', args=['e11'])
+        d = self.client.get(url + '?area=lectura&comp=Crítica').json()
+        self.assertTrue(d['preguntas'] and all(p['comp'] == 'Crítica' for p in d['preguntas']))
+        d = self.client.get(url + '?armar=1&areas=matematicas,ingles&comps=ingles|Grammar&n=6').json()
+        areas = [p['area'] for p in d['preguntas']]
+        self.assertEqual(len(areas), 6)
+        self.assertEqual(areas, sorted(areas, key=['matematicas', 'ingles'].index))  # agrupadas en el orden de la prueba
+        self.assertTrue(all(p['comp'] == 'Grammar' for p in d['preguntas'] if p['area'] == 'ingles'))
+        res = self._enviar({'etapa': 'e11', 'modo': 'armado', 'respuestas': [{'id': p['id'], 'r': p['ok']} for p in d['preguntas']]})
+        self.assertEqual(res['puntaje'], 100)
+        self.assertEqual(IntentoCamino.objects.get(usuario=self.u).modo, 'armado')
+
+    def test_simulacro_del_docente_solo_para_sus_cursos(self):
+        from concurso.models import SimulacroCamino
+        self.assertEqual(self.client.get(reverse('concurso:camino_simulacros')).status_code, 403)
+        jefe = User.objects.create_superuser('jefe3', password='x')
+        sim = SimulacroCamino.objects.create(creador=jefe, titulo='Prueba', etapa='e5',
+                                             preguntas=list(PreguntaCamino.objects.filter(etapa='e5').values_list('id', flat=True)[:4]))
+        # Un estudiante sin ese curso no lo ve.
+        self.assertEqual(self.client.get(reverse('concurso:camino_preguntas', args=['e5']) + f'?sim={sim.pk}').status_code, 404)
+        self.assertEqual(self._enviar_sim(sim), 403)
+        self.client.login(username='jefe3', password='x')
+        r = self.client.post(reverse('concurso:camino_simulacros'), {'etapa': 'e7', 'titulo': 'Ensayo 7.°', 'areas': ['lectura', 'ciencias'],
+                                                                     'n': '10', 'minutos': '30'})
+        nuevo = SimulacroCamino.objects.get(titulo='Ensayo 7.°')
+        self.assertRedirects(r, reverse('concurso:camino_simulacro', args=[nuevo.pk]))
+        self.assertEqual(len(nuevo.preguntas), 10)
+        self.assertEqual({PreguntaCamino.objects.get(pk=i).area for i in nuevo.preguntas}, {'lectura', 'ciencias'})
+        d = self.client.get(reverse('concurso:camino_preguntas', args=['e7']) + f'?sim={nuevo.pk}').json()
+        self.assertEqual([p['id'] for p in d['preguntas']], nuevo.preguntas)
+        self.assertEqual(self._enviar_sim(nuevo, todas_bien=True), 200)
+        r = self.client.get(reverse('concurso:camino_simulacro', args=[nuevo.pk]))
+        self.assertContains(r, 'Acierto por pregunta')
+        self.assertContains(r, '100/100')
+
+    def _enviar_sim(self, sim, todas_bien=False):
+        resp = [{'id': i, 'r': PreguntaCamino.objects.get(pk=i).correcta if todas_bien else None} for i in sim.preguntas]
+        return self.client.post(reverse('concurso:camino_guardar'), json.dumps(
+            {'etapa': sim.etapa, 'modo': 'armado', 'sim': sim.pk, 'respuestas': resp}), content_type='application/json').status_code
