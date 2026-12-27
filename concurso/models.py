@@ -395,6 +395,7 @@ class IntentoCamino(models.Model):
     segundos = models.PositiveIntegerField(default=0)
     creado = models.DateTimeField(auto_now_add=True, db_index=True)
     detalle = models.JSONField(default=dict, blank=True)  # {id de la pregunta: 1 si acertó, 0 si no}
+    respuestas = models.JSONField(default=dict, blank=True)  # {id de la pregunta: opción marcada (0, 1, 2…) o None}
     simulacro = models.ForeignKey('SimulacroCamino', on_delete=models.SET_NULL, null=True, blank=True, related_name='intentos')
 
     class Meta:

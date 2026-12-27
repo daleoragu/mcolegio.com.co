@@ -292,3 +292,19 @@
 .cm-nota { color: var(--gris); }
 .cm-peso { align-self: flex-start; margin: .15rem 0; font-style: normal; font-size: .72rem; background: #eef2ff; color: #4338ca; border-radius: 999px; padding: .1rem .5rem; white-space: nowrap; }
 .cm-desc { display: block; color: var(--gris); font-size: .8rem; }
+/* Informes tipo Icfes y pasar nota */
+.cm-acciones-sim { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: .8rem; margin: 1rem 0; }
+.cm-accion { display: flex; gap: .8rem; background: #fff; border: 1px solid var(--borde); border-radius: 1rem; padding: 1rem; }
+.cm-accion > i { font-size: 1.4rem; color: #4f46e5; margin-top: .15rem; }
+.cm-accion small { display: block; color: var(--gris); margin: .2rem 0 .6rem; }
+.cm-botones { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.cm-chip-enl { font-size: .78rem; border: 1px solid var(--borde); border-radius: 999px; padding: .15rem .6rem; color: var(--texto); text-decoration: none; }
+.cm-chip-enl:hover { background: #eef2ff; }
+.cm-nota-form { display: flex; flex-wrap: wrap; gap: .8rem; background: #fff; border: 1px solid var(--borde); border-radius: 1rem; padding: 1rem; margin-bottom: 1rem; }
+.cm-nota-form label { display: flex; flex-direction: column; gap: .25rem; font-size: .8rem; color: var(--gris); min-width: 12rem; }
+.cm-nota-form label.ancho { flex: 1; min-width: 16rem; }
+.cm-nota-form select, .cm-nota-form input { border: 1px solid var(--borde); border-radius: .6rem; padding: .45rem .6rem; color: var(--texto); font-size: .95rem; }
+.cm-nota-pasar { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; margin-top: 1rem; }
+.cm-nota-pasar small { color: var(--gris); }
+.cm-alerta { color: #b91c1c !important; }
+.cm-ajeno [data-accion] { display: none !important; }

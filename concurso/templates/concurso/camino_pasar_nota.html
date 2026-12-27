@@ -1,0 +1,52 @@
+{% extends base %}
+{% load static %}
+{% block page_title %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'concurso/camino.css' %}">
+<div class="mc-camino">
+  <a class="cm-miga" href="{% url 'concurso:camino_simulacro' sim.pk %}"><i class="fas fa-arrow-left"></i>{{ sim.titulo }}</a>
+  <header class="cm-cabeza">
+    <div class="cm-sello"><i class="fas fa-table-list"></i></div>
+    <div><h1>Pasar la nota a la planilla</h1>
+      <p>{{ sim.titulo }} · {{ cursos_sim|join:", " }}. Cuenta el primer intento de cada estudiante.</p></div>
+  </header>
+
+  {% if not asignaciones %}
+  <p class="cm-vacio">No tiene asignaturas en los cursos de este simulacro ({{ cursos_sim|join:", " }}). Solo puede pasar notas a sus propias asignaturas.</p>
+  {% else %}
+  <form method="get" class="cm-nota-form">
+    <label>Asignatura y curso<select name="asignacion" onchange="this.form.submit()">
+      <option value="">Escoja…</option>
+      {% for a in asignaciones %}<option value="{{ a.pk }}"{% if asig and a.pk == asig.pk %} selected{% endif %}>{{ a.materia.nombre }} · {{ a.curso.nombre }}{% if request.user.is_superuser or request.user.es_admin_colegio %} ({{ a.docente.user.get_full_name }}){% endif %}</option>{% endfor %}
+    </select></label>
+    <label>Periodo<select name="periodo" onchange="this.form.submit()">
+      {% for p in periodos %}<option value="{{ p.pk }}"{% if periodo and p.pk == periodo.pk %} selected{% endif %}>{{ p.get_nombre_display }} {{ p.ano_lectivo }}{% if not p.esta_activo %} (cerrado){% endif %}</option>{% endfor %}
+    </select></label>
+    <label>Componente<select name="componente" onchange="this.form.submit()">
+      {% for c, n in componentes %}<option value="{{ c }}"{% if c == comp %} selected{% endif %}>{{ n }}</option>{% endfor %}
+    </select></label>
+    <label class="ancho">Nombre de la columna<input type="text" name="etiqueta" value="{{ etiqueta }}" maxlength="100"></label>
+    <noscript><button class="cm-btn cm-btn-sec" type="submit">Ver</button></noscript>
+  </form>
+
+  {% if asig %}
+  <p class="cm-sub"><i class="fas fa-scale-balanced"></i> Escala de {{ asig.materia.nombre }}: de {{ minima }} a {{ maxima }}. 0 % de aciertos = {{ minima }} y 100 % = {{ maxima }}. En Saber 11 se usa el puntaje global ÷ 5.</p>
+  {% if filas %}
+  <div class="cm-tabla-caja"><table class="cm-tabla">
+    <thead><tr><th>Estudiante</th><th>Aciertos</th><th>Nota</th></tr></thead>
+    <tbody>{% for f in filas %}<tr><td>{{ f.est.user.get_full_name }}</td><td>{{ f.pct }} %</td><td><b>{{ f.nota }}</b></td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% if sin_presentar %}<p class="cm-sub"><i class="fas fa-user-clock"></i> No lo han presentado ({{ sin_presentar|length }}): {% for e in sin_presentar %}{{ e.user.get_full_name }}{% if not forloop.last %}, {% endif %}{% endfor %}. A ellos no se les pone nota.</p>{% endif %}
+  <form method="post" class="cm-nota-pasar">{% csrf_token %}
+    <input type="hidden" name="accion" value="pasar"><input type="hidden" name="asignacion" value="{{ asig.pk }}">
+    <input type="hidden" name="periodo" value="{{ periodo.pk }}"><input type="hidden" name="componente" value="{{ comp }}">
+    <input type="hidden" name="etiqueta" value="{{ etiqueta }}">
+    <button class="cm-btn" type="submit"{% if not periodo.esta_activo %} disabled{% endif %}><i class="fas fa-arrow-right-to-bracket"></i>Pasar {{ filas|length }} nota{{ filas|length|pluralize }} a la planilla</button>
+    {% if not periodo.esta_activo %}<small class="cm-alerta">El periodo tiene el ingreso de notas cerrado.</small>{% endif %}
+    <small>Si ya la había pasado con el mismo nombre de columna, se reemplaza (no se duplica). Después abra la planilla y guárdela para que se actualice el promedio del periodo.</small>
+  </form>
+  {% else %}<p class="cm-vacio">Ningún estudiante de {{ asig.curso.nombre }} ha presentado el simulacro todavía.</p>{% endif %}
+  {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

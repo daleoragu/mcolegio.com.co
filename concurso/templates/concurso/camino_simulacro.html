@@ -17,11 +17,24 @@
       <button class="cm-btn cm-btn-sec" type="submit">{% if sim.activo %}<i class="fas fa-lock"></i>Cerrar{% else %}<i class="fas fa-lock-open"></i>Abrir de nuevo{% endif %}</button></form>
   </header>
 
+  {% if filas %}<section class="cm-acciones-sim">
+    <div class="cm-accion"><i class="fas fa-file-pdf"></i><div><b>Informes tipo Icfes</b>
+      <small>Los mismos de PuntoExacto: puntaje por área y global, niveles de desempeño, percentiles, competencias y preguntas.</small>
+      <div class="cm-botones">
+        <a class="cm-btn cm-btn-sec" href="{% url 'concurso:camino_sim_informe' sim.pk %}" target="_blank"><i class="fas fa-chart-column"></i>Informe general</a>
+        <a class="cm-btn cm-btn-sec" href="{% url 'concurso:camino_sim_estudiantes' sim.pk %}" target="_blank"><i class="fas fa-users"></i>Informes por estudiante</a>
+        {% for c in cursos_sim %}<a class="cm-chip-enl" href="{% url 'concurso:camino_sim_informe' sim.pk %}?curso={{ c.pk }}" target="_blank">General {{ c.nombre }}</a><a class="cm-chip-enl" href="{% url 'concurso:camino_sim_estudiantes' sim.pk %}?curso={{ c.pk }}" target="_blank">Estudiantes {{ c.nombre }}</a>{% endfor %}
+      </div></div></div>
+    {% if hay_colegio %}<div class="cm-accion"><i class="fas fa-table-list"></i><div><b>Pasar la nota a la planilla</b>
+      <small>El porcentaje de aciertos se convierte a la escala del colegio y entra como una columna del componente que escoja.</small>
+      <div class="cm-botones"><a class="cm-btn" href="{% url 'concurso:camino_sim_nota' sim.pk %}"><i class="fas fa-arrow-right-to-bracket"></i>Pasar nota</a></div></div></div>{% endif %}
+  </section>{% endif %}
+
   <h3 class="cm-h3">Resultados por estudiante</h3>
   {% if filas %}<div class="cm-tabla-caja"><table class="cm-tabla">
-    <thead><tr><th>Estudiante</th><th>Puntaje</th>{% for a in areas %}<th>{{ a }}</th>{% endfor %}</tr></thead>
-    <tbody>{% for f in filas %}<tr><td>{{ f.nombre }}</td><td><b>{% if f.global is not None %}{{ f.global }}/500{% else %}{{ f.puntaje }}/100{% endif %}</b></td>
-      {% for v in f.areas %}<td>{% if v is None %}—{% else %}{{ v }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    <thead><tr><th>Estudiante</th><th>Curso</th><th>Puntaje</th>{% for a in areas %}<th>{{ a }}</th>{% endfor %}<th>Informe</th></tr></thead>
+    <tbody>{% for f in filas %}<tr><td>{{ f.nombre }}</td><td>{{ f.curso }}</td><td><b>{% if f.global is not None %}{{ f.global }}/500{% else %}{{ f.puntaje }}/100{% endif %}</b></td>
+      {% for v in f.areas %}<td>{% if v is None %}—{% else %}{{ v }}{% endif %}</td>{% endfor %}<td><a href="{% url 'concurso:camino_sim_estudiante' sim.pk f.clave %}" target="_blank" title="Informe de {{ f.nombre }}"><i class="fas fa-file-pdf"></i> PDF</a></td></tr>{% endfor %}</tbody>
   </table></div>{% else %}<p class="cm-vacio">Todavía nadie lo ha presentado.</p>{% endif %}
 
   <h3 class="cm-h3">Acierto por pregunta</h3>

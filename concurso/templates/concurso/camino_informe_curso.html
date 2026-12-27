@@ -40,7 +40,7 @@
   <div class="cm-tabla-caja"><table class="cm-tabla">
     <thead><tr><th>Estudiante</th><th>Respuestas</th><th>Aciertos</th><th>Último simulacro</th><th>Última práctica</th></tr></thead>
     <tbody>{% for f in filas %}<tr class="{% if f.alerta %}cm-fila-alerta{% endif %}">
-      <td>{{ f.nombre }}</td><td>{{ f.n }}</td><td>{% if f.pct is None %}—{% else %}{{ f.pct }} %{% endif %}</td>
+      <td><a href="{% url 'concurso:camino_avance' %}?etapa={{ etapa }}&est={{ f.uid }}" title="Ver el avance de {{ f.nombre }}">{{ f.nombre }}</a></td><td>{{ f.n }}</td><td>{% if f.pct is None %}—{% else %}{{ f.pct }} %{% endif %}</td>
       <td>{% if f.sim %}{% if f.sim.puntaje_global is not None %}{{ f.sim.puntaje_global }}/500{% else %}{{ f.sim.puntaje }}/100{% endif %}{% else %}—{% endif %}</td>
       <td>{% if f.ult %}{{ f.ult|date:"j M Y" }}{% else %}<span class="cm-rojo">Nunca</span>{% endif %}{% if f.alerta and f.ult %} <i class="fas fa-triangle-exclamation cm-rojo" title="Más de 14 días sin practicar"></i>{% endif %}</td>
     </tr>{% empty %}<tr><td colspan="5">El curso no tiene estudiantes activos.</td></tr>{% endfor %}</tbody>

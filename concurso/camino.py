@@ -330,13 +330,14 @@ def calificar(etapa, modo, respuestas):
             ids[int(r.get('id'))] = r.get('r')
         except (TypeError, ValueError, AttributeError):
             continue
-    areas, detalle = {}, {}
+    areas, detalle, marcadas = {}, {}, {}
     for p in PreguntaCamino.objects.filter(etapa=etapa, id__in=ids):
         par = areas.setdefault(p.area, [0, 0])
         par[1] += 1
         bien = ids[p.id] == p.correcta
         par[0] += bien
         detalle[str(p.id)] = int(bien)
+        marcadas[str(p.id)] = ids[p.id] if isinstance(ids[p.id], int) and 0 <= ids[p.id] < len(p.opciones) else None
     total = sum(t for _, t in areas.values())
     puntaje = round(100 * sum(c for c, _ in areas.values()) / total) if total else 0
     glob = None
@@ -344,7 +345,7 @@ def calificar(etapa, modo, respuestas):
         suma = sum(PESOS_SABER11[a] * 100 * c / t for a, (c, t) in areas.items())
         glob = round(5 * suma / sum(PESOS_SABER11.values()))
         puntaje = round(glob / 5)
-    return areas, puntaje, glob, detalle
+    return areas, puntaje, glob, detalle, marcadas
 
 
 @login_required
@@ -363,7 +364,7 @@ def guardar(request):
         if sim is None or sim.etapa != etapa:
             return JsonResponse({'ok': False}, status=403)
         modo = 'armado'
-    areas, puntaje, glob, detalle = calificar(etapa, modo, d['respuestas'])
+    areas, puntaje, glob, detalle, marcadas = calificar(etapa, modo, d['respuestas'])
     if not areas:
         return JsonResponse({'ok': False}, status=400)
     area = d.get('area') if modo == 'practica' and d.get('area') in areas else ''
@@ -372,6 +373,7 @@ def guardar(request):
     except (TypeError, ValueError):
         seg = 0
     IntentoCamino.objects.create(usuario=request.user, etapa=etapa, modo=modo, area=area, areas=areas, detalle=detalle,
+                                 respuestas=marcadas,
                                  puntaje=puntaje, puntaje_global=glob, segundos=seg, simulacro=sim)
     return JsonResponse({'ok': True, 'areas': {a: round(100 * c / t) for a, (c, t) in areas.items()},
                          'puntaje': puntaje, 'global': glob})
@@ -565,12 +567,8 @@ def simulacros(request):
 @login_required
 def simulacro(request, pk):
     """Resultados de un simulacro asignado: por estudiante, su puntaje y por área; y el porcentaje de acierto de cada pregunta."""
-    from .models import SimulacroCamino
-    sim = SimulacroCamino.objects.filter(pk=pk, creador=request.user).first()
-    if sim is None and request.user.is_superuser:
-        sim = SimulacroCamino.objects.filter(pk=pk).first()
-    if sim is None:
-        raise Http404
+    from .camino_informes import _cursos_de, simulacro_de
+    sim = simulacro_de(request, pk)
     if request.method == 'POST' and request.POST.get('accion') == 'cerrar':
         sim.activo = not sim.activo
         sim.save(update_fields=['activo'])
@@ -579,10 +577,12 @@ def simulacro(request, pk):
     for it in sim.intentos.select_related('usuario').order_by('creado'):
         primeros.setdefault(it.usuario_id, it)  # cuenta el primer intento de cada estudiante
     orden = ETAPAS_CAMINO[sim.etapa]['areas']
+    cursos = _cursos_de(primeros.keys())
     filas = [{'nombre': it.usuario.get_full_name() or it.usuario.username, 'puntaje': it.puntaje, 'global': it.puntaje_global,
+              'clave': f'u{uid}', 'curso': cursos[uid].nombre if cursos.get(uid) else '—',
               'areas': [round(100 * it.areas[a][0] / it.areas[a][1]) if a in it.areas and it.areas[a][1] else None for a in orden]}
-             for it in primeros.values()]
-    filas.sort(key=lambda f: f['nombre'].lower())
+             for uid, it in primeros.items()]
+    filas.sort(key=lambda f: (f['curso'], f['nombre'].lower()))
     por_id = {p.id: p for p in PreguntaCamino.objects.filter(id__in=sim.preguntas)}
     preguntas = []
     for i, pid in enumerate(sim.preguntas, 1):
@@ -595,6 +595,7 @@ def simulacro(request, pk):
     return render(request, 'concurso/camino_simulacro.html', {
         'base': _base(request), 'sim': sim, 'filas': filas, 'preguntas': preguntas,
         'areas': [AREAS_CAMINO[a]['nombre'] for a in orden], 'meta': ETAPAS_CAMINO[sim.etapa]['meta'],
+        'cursos_sim': list(sim.cursos.all()), 'hay_colegio': getattr(request, 'colegio', None) is not None,
         'enlace': request.build_absolute_uri(reverse('concurso:camino') + f'?etapa={sim.etapa}'),
     })
 
@@ -682,12 +683,25 @@ def analisis(usuario, etapa):
 
 @login_required
 def avance(request):
-    grado = _grado(request.user)
+    """Mi avance del estudiante. Un docente o directivo del colegio puede ver el de uno de sus estudiantes (?est=)."""
+    usuario, ajeno = request.user, None
+    if request.GET.get('est'):
+        if not _puede_ver_informe(request):
+            return HttpResponseForbidden('Solo para docentes y directivos del colegio.')
+        from notas.models import Estudiante
+        q = Estudiante.objects.select_related('user', 'curso').filter(user_id=_entero(request.GET['est'], 0, 10**9, 0))
+        if not request.user.is_superuser:
+            q = q.filter(colegio=getattr(request, 'colegio', None))
+        ajeno = q.first()
+        if ajeno is None:
+            raise Http404
+        usuario = ajeno.user
+    grado = _grado(usuario)
     propia = etapa_de_grado(grado) if grado is not None else ''
     etapa = request.GET.get('etapa') if request.GET.get('etapa') in ETAPAS_CAMINO else (propia or 'e11')
     return render(request, 'concurso/camino_avance.html', {
         'base': _base(request), 'etapas': ETAPAS_CAMINO, 'etapa': etapa, 'e': ETAPAS_CAMINO[etapa], 'propia': propia,
-        'x': analisis(request.user, etapa), 'informe': _puede_ver_informe(request), 'pestana': 'avance',
+        'x': analisis(usuario, etapa), 'informe': _puede_ver_informe(request), 'pestana': 'avance', 'ajeno': ajeno,
     })
 
 
@@ -750,11 +764,11 @@ def informe_curso(request, curso):
     filas = []
     for e in sorted(ests, key=lambda e: (e.user.last_name or e.user.username).lower()):
         st = por_est.get(e.user_id)
-        filas.append({'nombre': e.user.get_full_name() or e.user.username, 'n': len(st['r']) if st else 0,
+        filas.append({'nombre': e.user.get_full_name() or e.user.username, 'uid': e.user_id, 'n': len(st['r']) if st else 0,
                       'pct': pct(st['r']) if st else None, 'ult': st['ult'] if st else None,
                       'sim': st['sim'] if st else None, 'alerta': not st or st['ult'] < hace})
     return render(request, 'concurso/camino_informe_curso.html', {
-        'base': _base(request), 'curso': c, 'e': ETAPAS_CAMINO[etapa], 'areas': areas, 'debiles': habs[:6],
+        'base': _base(request), 'curso': c, 'e': ETAPAS_CAMINO[etapa], 'etapa': etapa, 'areas': areas, 'debiles': habs[:6],
         'dificiles': dificiles, 'filas': filas, 'activos': sum(1 for f in filas if f['n']),
         'sin_practica': sum(1 for f in filas if f['alerta']), 'pct': pct([v for st in por_est.values() for v in st['r']]),
     })

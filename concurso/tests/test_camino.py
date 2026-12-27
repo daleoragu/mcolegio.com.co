@@ -268,3 +268,71 @@ class FormatoIcfes(TestCase):
         r = self.client.get(reverse('concurso:camino_area', args=['e11', 'matematicas']))
         self.assertContains(r, 'Formulación y ejecución')
         self.assertContains(r, '43 % de la prueba')
+
+
+from notas.tests.base import ColegioDePrueba  # noqa: E402
+
+
+class DocenteInformesYNota(ColegioDePrueba):
+    def setUp(self):
+        from concurso.models import SimulacroCamino
+        ids = list(PreguntaCamino.objects.filter(etapa='e7', area='lectura').values_list('id', flat=True)[:3]) + \
+            list(PreguntaCamino.objects.filter(etapa='e7', area='matematicas').values_list('id', flat=True)[:3])
+        self.sim = SimulacroCamino.objects.create(colegio=self.a, creador=self.u_docente, titulo='Ensayo 7', etapa='e7', preguntas=ids)
+        self.sim.cursos.set([self.curso])
+        ana, beto = self.estudiantes[0], self.estudiantes[1]
+        for est, bien in ((ana, True), (beto, False)):
+            c = self.cliente(est.user)
+            resp = [{'id': i, 'r': PreguntaCamino.objects.get(pk=i).correcta if bien else (PreguntaCamino.objects.get(pk=i).correcta + 1) % 3}
+                    for i in ids]
+            r = c.post(reverse('concurso:camino_guardar'), json.dumps({'etapa': 'e7', 'modo': 'armado', 'sim': self.sim.pk,
+                                                                       'respuestas': resp}), content_type='application/json')
+            self.assertEqual(r.status_code, 200)
+
+    def test_informes_tipo_icfes(self):
+        from concurso.camino_informes import construir
+        d = construir(self.sim)
+        self.assertEqual(len(d['personas']), 2)
+        self.assertEqual([a['nombre'] for a in d['areas']], ['Lectura', 'Matemáticas'])
+        self.assertEqual(d['personas'][0]['global'], 500)
+        self.assertTrue(all(m for m in d['personas'][1]['marcas'].values()))  # se guardó la opción marcada
+        c = self.cliente(self.u_docente)
+        r = c.get(reverse('concurso:camino_simulacro', args=[self.sim.pk]))
+        self.assertContains(r, 'Informes tipo Icfes')
+        self.assertContains(r, 'Pasar nota')
+        for url in (reverse('concurso:camino_sim_informe', args=[self.sim.pk]),
+                    reverse('concurso:camino_sim_estudiantes', args=[self.sim.pk]),
+                    reverse('concurso:camino_sim_estudiante', args=[self.sim.pk, f'u{self.estudiantes[0].user_id}'])):
+            r = c.get(url)
+            self.assertEqual(r['Content-Type'], 'application/pdf', url)
+        # Un estudiante no puede ver los informes.
+        self.assertEqual(self.cliente(self.estudiantes[0].user).get(reverse('concurso:camino_sim_informe', args=[self.sim.pk])).status_code, 404)
+
+    def test_pasar_nota_a_la_planilla(self):
+        from notas.models.academicos import NotaDetallada
+        c = self.cliente(self.u_docente)
+        url = reverse('concurso:camino_sim_nota', args=[self.sim.pk])
+        r = c.get(url + f'?asignacion={self.asig.pk}&periodo={self.p1.pk}&componente=SABER')
+        self.assertContains(r, '<b>5,00</b>')
+        self.assertContains(r, '<b>1,00</b>')
+        self.assertContains(r, 'Caro')  # no lo presentó
+        r = c.post(url, {'accion': 'pasar', 'asignacion': self.asig.pk, 'periodo': self.p1.pk, 'componente': 'SABER',
+                         'etiqueta': 'Simulacro 7'})
+        self.assertRedirects(r, reverse('concurso:camino_simulacro', args=[self.sim.pk]), fetch_redirect_response=False)
+        notas = {n.calificacion_promedio.estudiante.user.username: n.valor_nota
+                 for n in NotaDetallada.objects.filter(descripcion='Simulacro 7')}
+        self.assertEqual({k: str(v) for k, v in notas.items()}, {'ana': '5.00', 'beto': '1.00'})
+        c.post(url, {'accion': 'pasar', 'asignacion': self.asig.pk, 'periodo': self.p1.pk, 'componente': 'SABER',
+                     'etiqueta': 'Simulacro 7'})
+        self.assertEqual(NotaDetallada.objects.filter(descripcion='Simulacro 7').count(), 2)  # no se duplica
+
+    def test_docente_ve_el_avance_de_un_estudiante(self):
+        c = self.cliente(self.u_docente)
+        ana = self.estudiantes[0]
+        r = c.get(reverse('concurso:camino_avance') + f'?etapa=e7&est={ana.user_id}')
+        self.assertContains(r, 'Avance de Ana Prueba')
+        self.assertEqual(r.context['x']['total'], 6)
+        r = c.get(reverse('concurso:camino_informe_curso', args=[self.curso.pk]))
+        self.assertContains(r, f'est={ana.user_id}')
+        self.assertEqual(self.cliente(self.estudiantes[1].user).get(
+            reverse('concurso:camino_avance') + f'?est={ana.user_id}').status_code, 403)
