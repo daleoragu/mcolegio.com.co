@@ -326,6 +326,57 @@ class DocenteInformesYNota(ColegioDePrueba):
                      'etiqueta': 'Simulacro 7'})
         self.assertEqual(NotaDetallada.objects.filter(descripcion='Simulacro 7').count(), 2)  # no se duplica
 
+    def test_imprimir_cuadernillo_y_hojas_en_puntoexacto(self):
+        c = self.cliente(self.u_docente)
+        r = c.post(reverse('concurso:camino_sim_papel', args=[self.sim.pk]), {'destino': 'cuadernillo'})
+        self.sim.refresh_from_db()
+        ex = self.sim.examen_pe
+        self.assertRedirects(r, reverse('puntoexacto:cuadernillo', args=[ex.pk]), fetch_redirect_response=False)
+        self.assertEqual(ex.numero_preguntas, 6)
+        self.assertEqual([b.nombre for b in ex.bloques.all()], ['Lectura', 'Matemáticas'])
+        claves = [PreguntaCamino.objects.get(pk=i) for i in self.sim.preguntas]
+        self.assertEqual([p.correcta for p in ex.preguntas.order_by('numero')], ['ABCD'[q.correcta] for q in claves])
+        self.assertEqual(ex.preguntas.get(numero=1).etiquetas, claves[0].competencia)
+        self.assertEqual(ex.hojas.count(), 3)  # una por estudiante del 601
+        self.assertEqual(c.get(reverse('puntoexacto:cuadernillo', args=[ex.pk])).status_code, 200)
+        r = c.post(reverse('puntoexacto:cuadernillo_generar', args=[ex.pk]), {'formato': 'pdf'})
+        self.assertEqual(r['Content-Type'], 'application/pdf')
+        r = c.get(reverse('puntoexacto:imprimir', args=[ex.pk]))
+        self.assertEqual(r['Content-Type'], 'application/pdf')
+        # La segunda vez abre el mismo examen.
+        c.post(reverse('concurso:camino_sim_papel', args=[self.sim.pk]), {'destino': 'hojas'})
+        from puntoexacto.models import Examen
+        self.assertEqual(Examen.objects.count(), 1)
+
+    def test_el_cuadernillo_lleva_las_ilustraciones_del_banco(self):
+        import io, os
+        from PIL import Image
+        from django.conf import settings
+        from concurso import camino_informes as ci
+        carpeta = os.path.join(settings.BASE_DIR, 'concurso', 'static', 'concurso', 'camino', 'img')
+        ruta = os.path.join(carpeta, 'zz_prueba_cuadernillo.png')
+        Image.new('RGB', (40, 30), (200, 30, 30)).save(ruta)
+        self.addCleanup(os.remove, ruta)
+        p = PreguntaCamino.objects.get(pk=self.sim.preguntas[0])
+        p.imagen = 'zz_prueba_cuadernillo'
+        p.save(update_fields=['imagen'])
+        contenido = ci.contenido_cuadernillo(self.sim)
+        img = next(it for it in contenido['items'] if it['tipo'] == 'pregunta')['imagenes'][0]
+        self.assertEqual((img['proveedor'], img['ref']), ('plataforma', 'concurso/camino/img/zz_prueba_cuadernillo.png'))
+        from puntoexacto import cuadernillo as cmod
+        self.assertIn(img['id'], cmod.imagenes_de_plataforma(contenido))
+        # Una ruta escrita a mano fuera de la carpeta del banco no se acepta.
+        malo = cmod.limpiar({'items': [{'tipo': 'texto', 'texto': 'x', 'imagenes': [
+            {'id': 'a', 'proveedor': 'plataforma', 'ref': '../../config/settings.py'}]}]})
+        self.assertEqual(malo['items'][0]['imagenes'], [])
+        c = self.cliente(self.u_docente)
+        c.post(reverse('concurso:camino_sim_papel', args=[self.sim.pk]), {'destino': 'cuadernillo'})
+        self.sim.refresh_from_db()
+        r = c.post(reverse('puntoexacto:cuadernillo_generar', args=[self.sim.examen_pe.pk]), {'formato': 'docx'})
+        import zipfile
+        nombres = zipfile.ZipFile(io.BytesIO(r.content)).namelist()
+        self.assertTrue(any(n.startswith('word/media/') for n in nombres))
+
     def test_docente_ve_el_avance_de_un_estudiante(self):
         c = self.cliente(self.u_docente)
         ana = self.estudiantes[0]

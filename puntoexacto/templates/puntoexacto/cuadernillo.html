@@ -124,6 +124,7 @@ window.CUADERNILLO = {
     generar: "{% url 'puntoexacto:cuadernillo_generar' examen_id=examen.id %}",
     ayudante: "{% url 'puntoexacto:nube_ayudante' proveedor='PROV' %}",
     examen: {{ examen.id }},
+    estaticos: "{% get_static_prefix %}",
     titulo: "{{ examen.titulo|escapejs }}",
     opciones: {{ examen.numero_opciones|default:4 }},
     csrf: "{{ csrf_token }}"

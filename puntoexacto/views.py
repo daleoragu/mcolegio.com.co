@@ -2448,6 +2448,7 @@ def cuadernillo_generar(request, examen_id):
     modo = request.POST.get('nombre') if request.POST.get('nombre') in cmod.MODOS_NOMBRE else contenido['nombre']
     por_forma = request.POST.get('por_forma', '1') == '1'
     imagenes = cmod.leer_imagenes(request.FILES, contenido)
+    imagenes.update(cmod.imagenes_de_plataforma(contenido, imagenes))
     versiones = cmod.versiones(examen, contenido, modo=modo, por_forma=por_forma)
     if not versiones:
         return HttpResponse('No hay estudiantes para poner los nombres: el examen no tiene cursos con estudiantes '

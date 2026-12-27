@@ -414,6 +414,8 @@ class SimulacroCamino(models.Model):
     preguntas = models.JSONField(default=list)  # ids, en el orden en que salen
     minutos = models.PositiveSmallIntegerField(default=0)  # 0 = sin tiempo
     cursos = models.ManyToManyField('notas.Curso', blank=True, related_name='simulacros_camino')
+    # El examen de PuntoExacto con su cuadernillo y sus hojas de respuesta, si el docente lo quiere aplicar en papel.
+    examen_pe = models.ForeignKey('puntoexacto.Examen', on_delete=models.SET_NULL, null=True, blank=True, related_name='+')
     activo = models.BooleanField(default=True)
     creado = models.DateTimeField(auto_now_add=True)
 

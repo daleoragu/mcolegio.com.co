@@ -17,6 +17,7 @@ urlpatterns = [
     path('camino/simulacros/<int:pk>/informe/', camino_informes.informe_general, name='camino_sim_informe'),
     path('camino/simulacros/<int:pk>/estudiantes/', camino_informes.informes_estudiantes, name='camino_sim_estudiantes'),
     path('camino/simulacros/<int:pk>/estudiantes/<str:clave>/', camino_informes.informes_estudiantes, name='camino_sim_estudiante'),
+    path('camino/simulacros/<int:pk>/papel/', camino_informes.en_papel, name='camino_sim_papel'),
     path('camino/simulacros/<int:pk>/nota/', camino_informes.pasar_nota, name='camino_sim_nota'),
     path('camino/simulacros/<int:pk>/', camino.simulacro, name='camino_simulacro'),
     path('camino/<str:etapa>/<str:area>/', camino.area, name='camino_area'),

@@ -32,7 +32,10 @@ MAX_TEXTO = 6000
 MAX_OPCION = 1500
 MAX_IMAGENES = 6
 MIN_OPCIONES, MAX_OPCIONES = 2, 6
-PROVEEDORES = ('local', 'google', 'onedrive')
+PROVEEDORES = ('local', 'google', 'onedrive', 'plataforma')
+# Ilustraciones que ya trae la plataforma (p. ej. las del banco de Mi camino al saber): se leen de los
+# archivos estáticos, nunca de una ruta que escriba el usuario.
+RUTA_PLATAFORMA = re.compile(r'^concurso/camino/img/[A-Za-z0-9_-]{1,80}\.(webp|png|jpg)$')
 MODOS_NOMBRE = ('linea', 'lista', 'no')
 
 INSTRUCCIONES = ('Lea cada pregunta con atención y marque una sola respuesta en la hoja de respuestas, '
@@ -59,6 +62,8 @@ def _imagen(img):
     if not iid:
         return None
     proveedor = img.get('proveedor') if img.get('proveedor') in PROVEEDORES else 'local'
+    if proveedor == 'plataforma' and not RUTA_PLATAFORMA.match(str(img.get('ref') or '')):
+        return None
     try:
         ancho = int(img.get('ancho') or 60)
     except (TypeError, ValueError):
@@ -345,6 +350,37 @@ def leer_imagenes(archivos, contenido):
             buf = io.BytesIO()
             (im.convert('RGBA') if im.mode not in ('RGB', 'RGBA') else im).save(buf, 'PNG')
             salida[iid] = (buf.getvalue(), 'image/png')
+    return salida
+
+
+def imagenes_de_plataforma(contenido, ya=None):
+    """{id: (bytes, tipo)} de las ilustraciones de la plataforma que use el cuadernillo y no hayan llegado del
+    navegador. Las WEBP pasan a PNG porque Word no las lee."""
+    from django.contrib.staticfiles import finders
+    from PIL import Image
+    ya, salida = ya or {}, {}
+    for img in todas_las_imagenes(contenido):
+        if img['proveedor'] != 'plataforma' or img['id'] in ya or img['id'] in salida:
+            continue
+        ruta = finders.find(img['ref']) if RUTA_PLATAFORMA.match(img['ref']) else None
+        if not ruta:
+            continue
+        try:
+            with open(ruta, 'rb') as f:
+                datos = f.read()
+            im = Image.open(io.BytesIO(datos))
+            if im.size[0] * im.size[1] > MAX_PIXELES:
+                continue
+            im.load()
+        except Exception:
+            continue
+        formato = (im.format or '').upper()
+        if formato in ('PNG', 'JPEG'):
+            salida[img['id']] = (datos, 'image/png' if formato == 'PNG' else 'image/jpeg')
+        else:
+            buf = io.BytesIO()
+            (im.convert('RGBA') if im.mode not in ('RGB', 'RGBA') else im).save(buf, 'PNG')
+            salida[img['id']] = (buf.getvalue(), 'image/png')
     return salida
 
 

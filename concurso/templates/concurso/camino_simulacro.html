@@ -17,6 +17,16 @@
       <button class="cm-btn cm-btn-sec" type="submit">{% if sim.activo %}<i class="fas fa-lock"></i>Cerrar{% else %}<i class="fas fa-lock-open"></i>Abrir de nuevo{% endif %}</button></form>
   </header>
 
+  {% if hay_colegio %}<section class="cm-acciones-sim">
+    <div class="cm-accion"><i class="fas fa-print"></i><div><b>Aplicarlo en papel</b>
+      <small>Cuadernillo (PDF o Word, con formas A, B, C y D si quiere) y hojas de respuesta con el nombre de cada estudiante. Las hojas se leen con la cámara del celular en PuntoExacto, que saca los informes y pasa la nota.</small>
+      <form method="post" action="{% url 'concurso:camino_sim_papel' sim.pk %}" class="cm-botones">{% csrf_token %}
+        <button class="cm-btn cm-btn-sec" name="destino" value="cuadernillo"><i class="fas fa-book-open"></i>Imprimir cuadernillo</button>
+        <button class="cm-btn cm-btn-sec" name="destino" value="hojas"><i class="fas fa-table-cells"></i>Imprimir hojas de respuesta</button>
+        {% if sim.examen_pe %}<button class="cm-chip-enl" name="rehacer" value="1" onclick="return confirm('¿Crear de nuevo el examen en PuntoExacto con las preguntas actuales? El anterior queda en su lista.')">Crear de nuevo</button>{% endif %}
+      </form></div></div>
+  </section>{% endif %}
+
   {% if filas %}<section class="cm-acciones-sim">
     <div class="cm-accion"><i class="fas fa-file-pdf"></i><div><b>Informes tipo Icfes</b>
       <small>Los mismos de PuntoExacto: puntaje por área y global, niveles de desempeño, percentiles, competencias y preguntas.</small>

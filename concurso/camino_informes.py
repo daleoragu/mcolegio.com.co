@@ -255,3 +255,91 @@ def pasar_nota(request, pk):
         'componentes': componentes, 'comp': comp, 'etiqueta': etiqueta, 'filas': filas, 'minima': minima,
         'maxima': maxima, 'sin_presentar': sin_presentar, 'cursos_sim': [c.nombre for c in sim.cursos.all()],
     })
+
+
+# ------------------------------------------------------------------------------------------------- aplicarlo en papel
+def ruta_imagen(nombre):
+    """Ruta estática de la ilustración de una pregunta ('' si aún no se ha subido)."""
+    from django.contrib.staticfiles import finders
+    for ext in ('webp', 'png', 'jpg') if nombre else ():
+        ruta = f'concurso/camino/img/{nombre}.{ext}'
+        if finders.find(ruta):
+            return ruta
+    return ''
+
+
+def contenido_cuadernillo(sim):
+    """El cuadernillo de PuntoExacto con las preguntas del simulacro: el contexto va como texto antes de sus preguntas
+    (una sola vez si varias seguidas lo comparten) y un título por área."""
+    from puntoexacto.cuadernillo import limpiar
+    por_id = {p.id: p for p in PreguntaCamino.objects.filter(id__in=sim.preguntas)}
+    items, area, ctx = [], None, None
+    for pid in sim.preguntas:
+        p = por_id.get(pid)
+        if p is None:
+            continue
+        if p.area != area:
+            area, ctx = p.area, None
+            items.append({'tipo': 'texto', 'texto': AREAS_CAMINO[p.area]['nombre'].upper()})
+        if p.contexto and p.contexto != ctx:
+            items.append({'tipo': 'texto', 'texto': p.contexto})
+        ctx = p.contexto or ctx
+        img = ruta_imagen(p.imagen)
+        imagenes = [{'id': f'cam{p.id}', 'proveedor': 'plataforma', 'ref': img, 'nombre': p.imagen_alt, 'ancho': 60}] if img else []
+        items.append({'tipo': 'pregunta', 'enunciado': p.enunciado, 'imagenes': imagenes, 'opciones': [{'texto': o} for o in p.opciones],
+                      'correcta': LETRAS[p.correcta]})
+    return limpiar({'items': items, 'instrucciones': (
+        'Lea cada pregunta con atención y marque una sola respuesta en la hoja de respuestas, rellenando completamente '
+        'el círculo. Algunas preguntas comparten un texto o una situación: léalo antes de responderlas.'),
+        'columnas': 1, 'nombre': 'linea'})
+
+
+def crear_examen(sim, colegio, docente):
+    """Crea en PuntoExacto el examen del simulacro: clave, cuadernillo, un bloque por área (para los informes por área),
+    la competencia del Icfes como etiqueta de cada pregunta y una hoja de respuestas por estudiante de sus cursos."""
+    from puntoexacto.cuadernillo import sincronizar_clave
+    from puntoexacto.models import Bloque, Cuadernillo, Examen
+    from puntoexacto.views import _crear_hojas, _sincronizar_preguntas
+    contenido = contenido_cuadernillo(sim)
+    por_id = {p.id: p for p in PreguntaCamino.objects.filter(id__in=sim.preguntas)}
+    orden = [por_id[i] for i in sim.preguntas if i in por_id]
+    with transaction.atomic():
+        ex = Examen.objects.create(colegio=colegio, docente=docente, titulo=sim.titulo[:160], fecha=timezone.localdate(),
+                                   numero_preguntas=len(orden), numero_opciones=max(len(p.opciones) for p in orden),
+                                   hojas_por_pagina=1)
+        _sincronizar_preguntas(ex)
+        Cuadernillo.objects.create(examen=ex, contenido=contenido)
+        sincronizar_clave(ex, contenido)
+        bloques = {}
+        for i, a in enumerate(dict.fromkeys(p.area for p in orden), 1):
+            bloques[a] = Bloque.objects.create(examen=ex, orden=i, nombre=AREAS_CAMINO[a]['nombre'])
+        for n, p in enumerate(orden, 1):
+            ex.preguntas.filter(numero=n).update(bloque=bloques[p.area], etiquetas=(p.competencia or '')[:200])
+        _crear_hojas(ex, [c.pk for c in sim.cursos.all()], 0)
+        sim.examen_pe = ex
+        sim.save(update_fields=['examen_pe'])
+    return ex
+
+
+@login_required
+def en_papel(request, pk):
+    """Imprimir el cuadernillo y las hojas de respuesta: se hace en PuntoExacto (que también lee las hojas con la
+    cámara y saca los informes). La primera vez se crea el examen; después se abre el mismo."""
+    from notas.models import Docente
+    sim = simulacro_de(request, pk)
+    colegio = getattr(request, 'colegio', None)
+    if colegio is None or sim.colegio_id not in (None, colegio.id):
+        return HttpResponseForbidden('Para imprimir, entre por la cuenta de su colegio.')
+    if request.method != 'POST':
+        return redirect('concurso:camino_simulacro', pk=sim.pk)
+    ex = sim.examen_pe
+    if ex is None or request.POST.get('rehacer'):
+        docente = Docente.objects.filter(user=request.user, colegio=colegio).first()
+        ex = crear_examen(sim, colegio, docente)
+        messages.success(request, f'Se creó el examen «{ex.titulo}» en PuntoExacto con su cuadernillo, la clave, un bloque '
+                                  f'por área y una hoja de respuestas por estudiante. Desde aquí lo imprime y, al '
+                                  f'escanear las hojas, salen los informes.')
+    destino = request.POST.get('destino')
+    if destino == 'hojas':
+        return redirect('puntoexacto:hojas', examen_id=ex.pk)
+    return redirect('puntoexacto:cuadernillo', examen_id=ex.pk)
