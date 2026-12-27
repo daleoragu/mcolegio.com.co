@@ -51,6 +51,16 @@ def cargar_camino(modelo=None):
                                          enunciado=p['enun'], opciones=p['ops'], correcta=p['ok'], explicacion=p['expl'],
                                          tema=p.get('tema', ''), alcance=p.get('alcance', 'general'),
                                          zona=p.get('zona', '')))
+    from .datos.camino_preguntas_icfes import PREGUNTAS_ICFES
+    for etapa, areas in PREGUNTAS_ICFES.items():
+        for area, lista in areas.items():
+            for i, p in enumerate(lista, 1):
+                clave = f'{etapa}-{area[:3]}-i{i:02d}'
+                if clave not in existentes:
+                    existentes.add(clave)
+                    nuevas.append(modelo(clave=clave, etapa=etapa, area=area, competencia=p['comp'], contexto=p['ctx'],
+                                         enunciado=p['enun'], opciones=p['ops'], correcta=p['ok'], explicacion=p['expl'],
+                                         tema=p.get('tema', '')))
     modelo.objects.bulk_create(nuevas)
     asignar_imagenes(modelo)
     return len(nuevas)
@@ -165,7 +175,14 @@ def inicio(request):
         cs = sorted(comps.get(x['id'], []))
         x['comps'] = cs
         x['dominio'] = round(100 * sum(nivel_de(dom.get((x['id'], c), [])) for c in cs) / (4 * len(cs))) if cs else 0
+    from .datos.camino_icfes import FORMATO, GUIAS
+    fmt = FORMATO.get(etapa)
+    formato = None
+    if fmt:
+        formato = dict(fmt, filas=[{'nombre': AREAS_CAMINO[a]['nombre'], 'n': n} for a, n in fmt['pruebas'].items()],
+                       guias=GUIAS.get(etapa, []))
     return render(request, 'concurso/camino.html', {
+        'formato': formato,
         'asignados': simulacros_de_estudiante(request), 'pestana': 'practicar',
         'base': _base(request), 'etapas': ETAPAS_CAMINO, 'etapa': etapa, 'e': e, 'propia': propia, 'areas': areas,
         'n_sim': n_sim, 'min_sim': max(1, round(n_sim * MIN_POR_PREGUNTA / 60)),
@@ -204,6 +221,35 @@ def _muestra(qs, n, de_contexto):
     ctx = [p for p in lista if p.alcance != 'general'][:de_contexto]
     resto = [p for p in lista if p not in ctx]
     elegidas = (ctx + resto)[:n]
+    random.shuffle(elegidas)
+    return elegidas
+
+
+def reparto(n, pesos):
+    """Reparte n preguntas según los porcentajes oficiales (método del mayor residuo)."""
+    total = sum(pesos.values()) or 1
+    exactos = {c: n * p / total for c, p in pesos.items()}
+    cuantas = {c: int(x) for c, x in exactos.items()}
+    for c in sorted(exactos, key=lambda c: exactos[c] - cuantas[c], reverse=True)[:n - sum(cuantas.values())]:
+        cuantas[c] += 1
+    return cuantas
+
+
+def muestra_icfes(qs, n, etapa, area):
+    """Como en la prueba del Icfes: n preguntas repartidas por competencia según los porcentajes oficiales.
+    Si a una competencia le faltan preguntas, se completa con las de las demás."""
+    from .datos.camino_icfes import pesos
+    p = pesos(etapa, area)
+    if not p:
+        return _muestra(qs, n, n // 3)
+    lista = list(qs)
+    elegidas = []
+    for comp, k in reparto(n, p).items():
+        de_comp = [x for x in lista if x.competencia == comp]
+        elegidas += _muestra(de_comp, k, 1) if k else []
+    resto = [x for x in lista if x not in elegidas]
+    random.shuffle(resto)
+    elegidas += resto[:n - len(elegidas)]
     random.shuffle(elegidas)
     return elegidas
 
@@ -270,7 +316,7 @@ def preguntas(request, etapa):
     else:
         elegidas = []
         for a in orden:
-            elegidas += _muestra(base.filter(area=a), POR_AREA_SIM, POR_AREA_SIM // 3)
+            elegidas += muestra_icfes(base.filter(area=a), POR_AREA_SIM, etapa, a)
     return JsonResponse({'preguntas': [_dato(p) for p in elegidas],
                          'areas': {a: AREAS_CAMINO[a] for a in orden},
                          'seg_por_pregunta': MIN_POR_PREGUNTA})
@@ -415,12 +461,17 @@ def area(request, etapa, area):
     comps = {}
     for c in base.values_list('competencia', flat=True):
         comps[c] = comps.get(c, 0) + 1
+    from .datos.camino_icfes import COMPETENCIAS
+    oficiales = COMPETENCIAS.get(etapa, {}).get(area, [])
+    orden = {n: i for i, (n, _, _) in enumerate(oficiales)}
+    info = {n: (pc, d) for n, pc, d in oficiales}
     habilidades = []
-    for c, n in sorted(comps.items()):
+    for c, n in sorted(comps.items(), key=lambda x: (orden.get(x[0], 99), x[0])):
         ac = dom.get((area, c), [])
         nv = nivel_de(ac)
         habilidades.append({'nombre': c, 'n': n, 'nivel': NIVELES[nv], 'resp': len(ac),
-                            'pct': round(100 * sum(ac) / len(ac)) if ac else None})
+                            'pct': round(100 * sum(ac) / len(ac)) if ac else None,
+                            'peso': info.get(c, (None, ''))[0], 'desc': info.get(c, (None, ''))[1]})
     puntos = sum(h['nivel']['id'] for h in habilidades)
     total = 4 * len(habilidades) or 1
     return render(request, 'concurso/camino_area.html', {

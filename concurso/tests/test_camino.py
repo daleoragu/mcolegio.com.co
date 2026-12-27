@@ -163,13 +163,13 @@ class HabilidadesYSimulacros(TestCase):
 
     def test_practica_por_habilidad_y_simulacro_armado(self):
         url = reverse('concurso:camino_preguntas', args=['e11'])
-        d = self.client.get(url + '?area=lectura&comp=Crítica').json()
-        self.assertTrue(d['preguntas'] and all(p['comp'] == 'Crítica' for p in d['preguntas']))
-        d = self.client.get(url + '?armar=1&areas=matematicas,ingles&comps=ingles|Grammar&n=6').json()
+        d = self.client.get(url + '?area=lectura&comp=Reflexión y evaluación').json()
+        self.assertTrue(d['preguntas'] and all(p['comp'] == 'Reflexión y evaluación' for p in d['preguntas']))
+        d = self.client.get(url + '?armar=1&areas=matematicas,ingles&comps=ingles|Parte 4: gramática en texto&n=6').json()
         areas = [p['area'] for p in d['preguntas']]
         self.assertEqual(len(areas), 6)
         self.assertEqual(areas, sorted(areas, key=['matematicas', 'ingles'].index))  # agrupadas en el orden de la prueba
-        self.assertTrue(all(p['comp'] == 'Grammar' for p in d['preguntas'] if p['area'] == 'ingles'))
+        self.assertTrue(all(p['comp'] == 'Parte 4: gramática en texto' for p in d['preguntas'] if p['area'] == 'ingles'))
         res = self._enviar({'etapa': 'e11', 'modo': 'armado', 'respuestas': [{'id': p['id'], 'r': p['ok']} for p in d['preguntas']]})
         self.assertEqual(res['puntaje'], 100)
         self.assertEqual(IntentoCamino.objects.get(usuario=self.u).modo, 'armado')
@@ -246,3 +246,25 @@ class MiAvanceConcurso(TestCase):
         self.assertContains(r, 'fallada 2 veces')
         self.assertEqual(r.context['x']['pct'], 33)
         self.assertContains(r, 'class="cm-linea"')
+
+
+class FormatoIcfes(TestCase):
+    def test_competencias_oficiales_y_reparto(self):
+        from concurso.camino import muestra_icfes, reparto
+        from concurso.datos.camino_icfes import COMPETENCIAS
+        for p in PreguntaCamino.objects.all():
+            self.assertIn(p.competencia, [c for c, _, _ in COMPETENCIAS[p.etapa][p.area]], p.clave)
+        self.assertEqual(reparto(10, {'a': 34, 'b': 43, 'c': 23}), {'a': 4, 'b': 4, 'c': 2})
+        self.assertEqual(sum(reparto(50, {'a': 34, 'b': 43, 'c': 23}).values()), 50)
+        qs = PreguntaCamino.objects.filter(etapa='e11', area='matematicas')
+        self.assertEqual(len(muestra_icfes(qs, 10, 'e11', 'matematicas')), 10)
+
+    def test_portada_muestra_formato_y_guias(self):
+        User.objects.create_user('lector', password='x')
+        self.client.login(username='lector', password='x')
+        r = self.client.get(reverse('concurso:camino') + '?etapa=e11')
+        self.assertContains(r, 'Formato de la prueba del Icfes')
+        self.assertContains(r, 'guia-orientacion-saber-11-2026-2.pdf')
+        r = self.client.get(reverse('concurso:camino_area', args=['e11', 'matematicas']))
+        self.assertContains(r, 'Formulación y ejecución')
+        self.assertContains(r, '43 % de la prueba')

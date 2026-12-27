@@ -30,6 +30,17 @@
       </div>
     </section>
 
+    {% if formato %}<details class="cm-icfes">
+      <summary><i class="fas fa-clipboard-list"></i><span><b>Formato de la prueba del Icfes</b><small>{{ formato.prueba }} · según la {{ formato.fuente }}</small></span><i class="fas fa-chevron-down cm-flecha"></i></summary>
+      <div class="cm-icfes-cuerpo">
+        <div class="cm-icfes-pruebas">{% for f in formato.filas %}<div><b>{{ f.n }}</b><span>{{ f.nombre }}</span></div>{% endfor %}</div>
+        <p class="cm-sub"><i class="fas fa-clock"></i> Tiempo: {{ formato.tiempo }}.{% if formato.nota %} {{ formato.nota }}{% endif %}</p>
+        <p class="cm-sub">Las preguntas de mcolegio son propias y siguen las competencias y los porcentajes de las guías del Icfes; el simulacro reparte las preguntas con esos mismos porcentajes. Consulte el material oficial:</p>
+        <ul class="cm-icfes-guias">{% for t, u in formato.guias %}<li><a href="{{ u }}" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>{{ t }}<i class="fas fa-arrow-up-right-from-square"></i></a></li>{% endfor %}</ul>
+        <small class="cm-nota">Enlaces a www.icfes.gov.co. mcolegio no está afiliado al Icfes.</small>
+      </div>
+    </details>{% endif %}
+
     <section class="cm-zona">
       <i class="fas fa-location-dot"></i>
       <div class="cm-zona-txt"><small>Contexto de tus preguntas</small><b>{{ zona.texto }}</b>

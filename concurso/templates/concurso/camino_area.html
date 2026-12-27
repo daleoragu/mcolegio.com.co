@@ -25,7 +25,7 @@
     <section class="cm-habilidades">
       {% for h in habilidades %}<article class="cm-hab">
         <span class="cm-hab-nivel" style="background: {{ h.nivel.color }}" title="{{ h.nivel.nombre }}"></span>
-        <div class="cm-hab-txt"><b>{{ h.nombre }}</b>
+        <div class="cm-hab-txt"><b>{{ h.nombre }}</b>{% if h.peso %}<em class="cm-peso" title="Porcentaje aproximado de preguntas en la prueba del Icfes">{{ h.peso }} % de la prueba</em>{% endif %}{% if h.desc %}<small class="cm-desc">{{ h.desc }}</small>{% endif %}
           <small>{{ h.nivel.nombre }}{% if h.resp %} · {{ h.pct }} % en tus últimas {{ h.resp }} respuestas{% endif %} · {{ h.n }} preguntas</small></div>
         <button type="button" class="cm-btn cm-btn-sec" data-accion="practicar" data-area="{{ area }}" data-comp="{{ h.nombre }}">Practicar</button>
       </article>{% empty %}<p class="cm-vacio">Aún no hay preguntas en esta área.</p>{% endfor %}
