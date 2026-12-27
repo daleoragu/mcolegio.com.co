@@ -9,6 +9,7 @@ urlpatterns = [
     path('camino/', camino.inicio, name='camino'),
     path('camino/preguntas/<str:etapa>/', camino.preguntas, name='camino_preguntas'),
     path('camino/guardar/', camino.guardar, name='camino_guardar'),
+    path('camino/zona/', camino.guardar_zona, name='camino_zona'),
     path('camino/informe/', camino.informe, name='camino_informe'),
     path('capacitaciones/', views.escoger, name='escoger'),
     path('curso/<str:ruta>/', views.curso, name='curso'),

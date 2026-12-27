@@ -30,12 +30,31 @@
       </div>
     </section>
 
+    <section class="cm-zona">
+      <i class="fas fa-location-dot"></i>
+      <div class="cm-zona-txt"><small>Contexto de tus preguntas</small><b>{{ zona.texto }}</b>
+        {% if zona.fuente == 'colegio' %}<span>Lo toma de la ficha del colegio. Además de las preguntas de Colombia, verás algunas de tu región, departamento y municipio.</span>
+        {% elif zona.fuente == 'propia' %}<span>Además de las preguntas de Colombia, verás algunas de tu región, departamento y municipio.</span>
+        {% else %}<span>Escoge dónde vives para ver también preguntas con situaciones de tu región.{% if informe %} En la cuenta del colegio basta con escribir el departamento y la ciudad en la ficha del colegio.{% endif %}</span>{% endif %}
+      </div>
+      {% if zona.fuente != 'colegio' %}<details class="cm-zona-cambiar"{% if not zona.fuente %} open{% endif %}>
+        <summary>{% if zona.fuente %}Cambiar{% else %}Escoger mi zona{% endif %}</summary>
+        <form method="post" action="{% url 'concurso:camino_zona' %}" class="cm-zona-form">{% csrf_token %}
+          <input type="hidden" name="etapa" value="{{ etapa }}">
+          <label>Departamento<select name="departamento" required><option value="">Escoja…</option>{% for k, n in departamentos %}<option value="{{ k }}"{% if k == zona.dep %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+          <label>Municipio<input name="municipio" maxlength="80" value="{{ zona.mun }}" placeholder="Ej.: Soledad"></label>
+          <button class="cm-btn" type="submit">Guardar</button>
+        </form>
+      </details>{% endif %}
+    </section>
+
     <section class="cm-areas">
       {% for a in areas %}<article class="cm-area" style="--c: {{ a.color }}">
         <div class="cm-area-ico"><i class="fas {{ a.icono }}"></i></div>
         <h3>{{ a.nombre }}</h3>
         <div class="cm-barra" role="img" aria-label="Mejor puntaje: {{ a.mejor|default:0 }} de 100"><span style="width: {{ a.mejor|default:0 }}%"></span></div>
         <p>{% if a.veces %}Mejor: <b>{{ a.mejor }}</b> · Último: {{ a.ultimo }}{% else %}Aún sin practicar{% endif %}</p>
+        <p class="cm-cuenta">{{ a.n }} preguntas{% if a.n_ctx %} · <span><i class="fas fa-location-dot"></i>{{ a.n_ctx }} de Colombia y tu zona</span>{% endif %}</p>
         <button type="button" class="cm-btn cm-btn-area" data-accion="practicar" data-area="{{ a.id }}"{% if not a.n %} disabled{% endif %}>Practicar</button>
       </article>{% endfor %}
     </section>

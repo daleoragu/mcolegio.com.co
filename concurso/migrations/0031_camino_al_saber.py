@@ -6,9 +6,24 @@ from django.db import migrations, models
 
 
 def cargar(apps, schema_editor):
-    """Mi camino al saber: preguntas propias por etapa (1.° a 11.°) y área."""
-    from concurso.camino import cargar_camino
-    cargar_camino(apps.get_model('concurso', 'PreguntaCamino'))
+    """Mi camino al saber: preguntas propias por etapa (1.° a 11.°) y área.
+
+    Solo con los campos que existen en esta migración (tema, zona e imagen llegan en la 0032)."""
+    from concurso.datos.camino_preguntas import PREGUNTAS
+    modelo = apps.get_model('concurso', 'PreguntaCamino')
+    existentes = set(modelo.objects.values_list('clave', flat=True))
+    nuevas = []
+    for etapa, areas in PREGUNTAS.items():
+        for area, lista in areas.items():
+            for i, p in enumerate(lista, 1):
+                if isinstance(p, dict):
+                    continue  # las preguntas con zona las carga la migración que las trae
+                comp, ctx, enun, ops, ok, expl = p
+                clave = f'{etapa}-{area[:3]}-{i:02d}'
+                if clave not in existentes:
+                    nuevas.append(modelo(clave=clave, etapa=etapa, area=area, competencia=comp, contexto=ctx,
+                                         enunciado=enun, opciones=ops, correcta=ok, explicacion=expl))
+    modelo.objects.bulk_create(nuevas)
 
 
 class Migration(migrations.Migration):

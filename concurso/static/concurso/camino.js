@@ -10,11 +10,10 @@
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
-  async function cargar() {
-    if (!datos) {
-      const r = await fetch(raiz.dataset.preguntas, {credentials: 'same-origin'});
-      datos = await r.json();
-    }
+  async function cargar(area) {
+    const url = raiz.dataset.preguntas + (area ? '?area=' + encodeURIComponent(area) : '');
+    const r = await fetch(url, {credentials: 'same-origin'});
+    datos = await r.json();
     return datos;
   }
 
@@ -22,10 +21,8 @@
   function cerrar() { clearInterval(reloj); location.reload(); }
 
   async function empezar(modo, area) {
-    const d = await cargar();
-    let lista = d.preguntas.slice();
-    if (modo === 'practica') lista = lista.filter(p => p.area === area).slice(0, 5);
-    else { const orden = Object.keys(d.areas); lista.sort((a, b) => orden.indexOf(a.area) - orden.indexOf(b.area)); }
+    const d = await cargar(modo === 'practica' ? area : '');
+    const lista = d.preguntas;
     if (!lista.length) return;
     estado = {modo, area, lista, i: 0, resp: [], ini: Date.now(), elegida: null};
     if (modo === 'simulacro') {
@@ -54,7 +51,9 @@
         ${sim ? '<span class="cm-reloj" aria-label="Tiempo restante"></span>' : ''}
       </div>
       <div class="cm-progreso"><span style="width:${100 * estado.i / estado.lista.length}%"></span></div>
-      ${p.ctx ? `<div class="cm-ctx">${esc(p.ctx)}</div>` : ''}
+      ${p.lugar ? `<span class="cm-lugar"><i class="fas fa-location-dot"></i>Contexto: ${esc(p.lugar)}</span>` : ''}
+      ${p.img ? `<img class="cm-img" src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy">` : ''}
+      ${p.ctxh ? `<div class="cm-ctx">${p.ctxh}</div>` : ''}
       <p class="cm-enun">${esc(p.enun)}</p>
       <div class="cm-ops">${p.ops.map((o, k) => `<button type="button" class="cm-op" data-op="${k}"><b>${LETRAS[k]}</b><span>${esc(o)}</span></button>`).join('')}</div>
       <div class="cm-retro" hidden></div>

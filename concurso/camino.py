@@ -6,32 +6,101 @@ Las preguntas son propias de mcolegio (concurso/datos/camino_preguntas.py).
 """
 import json
 import random
+from functools import lru_cache
 
 from django.contrib.auth.decorators import login_required
+from django.contrib.staticfiles import finders
+from django.db.models import Q
 from django.http import Http404, HttpResponseForbidden, JsonResponse
-from django.shortcuts import render
+from django.shortcuts import redirect, render
+from django.templatetags.static import static
+from django.urls import reverse
 from django.views.decorators.http import require_POST
 
-from .models import AREAS_CAMINO, ETAPAS_CAMINO, PESOS_SABER11, IntentoCamino, PreguntaCamino, etapa_de_grado
+from . import zonas
+from .models import (AREAS_CAMINO, ETAPAS_CAMINO, PESOS_SABER11, IntentoCamino, PreguntaCamino, ZonaCamino,
+                     etapa_de_grado)
+from .texto import a_html
 
 MIN_POR_PREGUNTA = 90  # segundos por pregunta en el simulacro
+POR_PRACTICA = 5       # preguntas en cada práctica de un área
+DE_CONTEXTO = 2        # de ellas, cuántas de la zona del estudiante (si hay)
+POR_AREA_SIM = 10      # preguntas por área en el simulacro
 
 
 def cargar_camino(modelo=None):
-    """Agrega las preguntas base que falten (por su clave). Devuelve cuántas agregó."""
+    """Agrega las preguntas base que falten (por su clave) y les pone su ilustración. Devuelve cuántas agregó.
+
+    Cada pregunta del archivo es una tupla (competencia, contexto, enunciado, opciones, correcta, explicación) o un
+    diccionario con esas llaves en inglés corto (comp, ctx, enun, ops, ok, expl) y, si quiere, clave, tema, alcance y zona.
+    """
+    from .datos.camino_imagenes import asignar_imagenes
     from .datos.camino_preguntas import PREGUNTAS
     modelo = modelo or PreguntaCamino
     existentes = set(modelo.objects.values_list('clave', flat=True))
     nuevas = []
     for etapa, areas in PREGUNTAS.items():
         for area, lista in areas.items():
-            for i, (comp, ctx, enun, ops, ok, expl) in enumerate(lista, 1):
-                clave = f'{etapa}-{area[:3]}-{i:02d}'
+            for i, p in enumerate(lista, 1):
+                if not isinstance(p, dict):
+                    p = dict(zip(('comp', 'ctx', 'enun', 'ops', 'ok', 'expl'), p))
+                clave = p.get('clave') or f'{etapa}-{area[:3]}-{i:02d}'
                 if clave not in existentes:
-                    nuevas.append(modelo(clave=clave, etapa=etapa, area=area, competencia=comp, contexto=ctx,
-                                         enunciado=enun, opciones=ops, correcta=ok, explicacion=expl))
+                    existentes.add(clave)
+                    nuevas.append(modelo(clave=clave, etapa=etapa, area=area, competencia=p['comp'], contexto=p['ctx'],
+                                         enunciado=p['enun'], opciones=p['ops'], correcta=p['ok'], explicacion=p['expl'],
+                                         tema=p.get('tema', ''), alcance=p.get('alcance', 'general'),
+                                         zona=p.get('zona', '')))
     modelo.objects.bulk_create(nuevas)
+    asignar_imagenes(modelo)
     return len(nuevas)
+
+
+@lru_cache(maxsize=512)
+def url_imagen(nombre):
+    """URL de la ilustración si el archivo existe (webp, png o jpg); '' si todavía no se ha subido."""
+    if not nombre:
+        return ''
+    for ext in ('webp', 'png', 'jpg'):
+        ruta = f'concurso/camino/img/{nombre}.{ext}'
+        if finders.find(ruta):
+            return static(ruta)
+    return ''
+
+
+def zona_de(request):
+    """(departamento, municipio, fuente): del colegio si su ficha lo tiene; si no, la que escogió la persona."""
+    colegio = getattr(request, 'colegio', None)
+    if colegio is not None:
+        dep = zonas.departamento_de(colegio.departamento) or zonas.departamento_de_ciudad(colegio.ciudad)
+        if dep:
+            return dep, (colegio.ciudad or '').strip(), 'colegio'
+    z = ZonaCamino.objects.filter(usuario=request.user).first()
+    if z and z.departamento in zonas.DEPARTAMENTOS:
+        return z.departamento, z.municipio, 'propia'
+    return '', '', ''
+
+
+def filtro_zona(dep, mun):
+    """Preguntas que le sirven a quien está en esa zona: generales, de Colombia y las de su región, departamento y municipio."""
+    q = Q(alcance__in=['general', 'nacional'])
+    if dep in zonas.DEPARTAMENTOS:
+        q |= Q(alcance='region', zona=zonas.DEPARTAMENTOS[dep][1]) | Q(alcance='departamento', zona=dep)
+        if mun:
+            q |= Q(alcance='municipio', zona=f'{dep}:{zonas.slug(mun)}')
+    return q
+
+
+def etiqueta_contexto(p):
+    if p.alcance == 'nacional':
+        return 'Colombia'
+    if p.alcance == 'region':
+        return zonas.REGIONES.get(p.zona, '')
+    if p.alcance == 'departamento':
+        return zonas.DEPARTAMENTOS.get(p.zona, ('',))[0]
+    if p.alcance == 'municipio':
+        return p.zona.split(':', 1)[-1].replace('-', ' ').title()
+    return ''
 
 
 def _grado(user):
@@ -71,16 +140,23 @@ def _resumen(usuario, etapa):
     return res
 
 
+def _cuantas(etapa, area, q):
+    return PreguntaCamino.objects.filter(q, etapa=etapa, area=area, activa=True).count()
+
+
 @login_required
 def inicio(request):
     grado = _grado(request.user)
     propia = etapa_de_grado(grado) if grado is not None else ''
     etapa = request.GET.get('etapa') if request.GET.get('etapa') in ETAPAS_CAMINO else (propia or 'e11')
     e = ETAPAS_CAMINO[etapa]
+    dep, mun, fuente = zona_de(request)
+    q = filtro_zona(dep, mun)
     resumen = _resumen(request.user, etapa)
-    areas = [{'id': a, **AREAS_CAMINO[a], **resumen[a],
-              'n': PreguntaCamino.objects.filter(etapa=etapa, area=a, activa=True).count()} for a in e['areas']]
-    n_sim = sum(x['n'] for x in areas)
+    areas = [{'id': a, **AREAS_CAMINO[a], **resumen[a], 'n': _cuantas(etapa, a, q),
+              'n_ctx': PreguntaCamino.objects.filter(q, etapa=etapa, area=a, activa=True).exclude(alcance='general').count()}
+             for a in e['areas']]
+    n_sim = sum(min(POR_AREA_SIM, x['n']) for x in areas)
     return render(request, 'concurso/camino.html', {
         'base': _base(request), 'etapas': ETAPAS_CAMINO, 'etapa': etapa, 'e': e, 'propia': propia, 'areas': areas,
         'n_sim': n_sim, 'min_sim': max(1, round(n_sim * MIN_POR_PREGUNTA / 60)),
@@ -89,18 +165,56 @@ def inicio(request):
                        'simulacro': it.modo == 'simulacro'}
                       for it in IntentoCamino.objects.filter(usuario=request.user, etapa=etapa)[:8]],
         'informe': _puede_ver_informe(request),
+        'zona': {'dep': dep, 'mun': mun, 'fuente': fuente, 'texto': zonas.describir(dep, mun)},
+        'departamentos': sorted(((k, v[0]) for k, v in zonas.DEPARTAMENTOS.items()), key=lambda x: zonas.slug(x[1])),
     })
 
 
 @login_required
+@require_POST
+def guardar_zona(request):
+    """Quien no tiene la zona por su colegio escoge departamento y municipio."""
+    dep = request.POST.get('departamento', '')
+    dep = dep if dep in zonas.DEPARTAMENTOS else ''
+    mun = ' '.join((request.POST.get('municipio') or '').split())[:80] if dep else ''
+    ZonaCamino.objects.update_or_create(usuario=request.user, defaults={'departamento': dep, 'municipio': mun})
+    etapa = request.POST.get('etapa')
+    return redirect(reverse('concurso:camino') + (f'?etapa={etapa}' if etapa in ETAPAS_CAMINO else ''))
+
+
+def _dato(p):
+    return {'id': p.id, 'area': p.area, 'comp': p.competencia, 'ctxh': str(a_html(p.contexto)) if p.contexto else '',
+            'enun': p.enunciado, 'ops': p.opciones, 'ok': p.correcta, 'expl': p.explicacion,
+            'img': url_imagen(p.imagen), 'alt': p.imagen_alt, 'lugar': etiqueta_contexto(p)}
+
+
+def _muestra(qs, n, de_contexto):
+    """n preguntas al azar; si hay de la zona (o de Colombia), hasta de_contexto salen de ellas."""
+    lista = list(qs)
+    random.shuffle(lista)
+    ctx = [p for p in lista if p.alcance != 'general'][:de_contexto]
+    resto = [p for p in lista if p not in ctx]
+    elegidas = (ctx + resto)[:n]
+    random.shuffle(elegidas)
+    return elegidas
+
+
+@login_required
 def preguntas(request, etapa):
+    """Práctica (?area=) o simulacro: la muestra la escoge el servidor, según la zona del estudiante."""
     if etapa not in ETAPAS_CAMINO:
         raise Http404
-    qs = PreguntaCamino.objects.filter(etapa=etapa, activa=True)
-    datos = [{'id': p.id, 'area': p.area, 'comp': p.competencia, 'ctx': p.contexto, 'enun': p.enunciado,
-              'ops': p.opciones, 'ok': p.correcta, 'expl': p.explicacion} for p in qs]
-    random.shuffle(datos)
-    return JsonResponse({'preguntas': datos, 'areas': {a: AREAS_CAMINO[a] for a in ETAPAS_CAMINO[etapa]['areas']},
+    dep, mun, _ = zona_de(request)
+    base = PreguntaCamino.objects.filter(filtro_zona(dep, mun), etapa=etapa, activa=True)
+    area = request.GET.get('area')
+    if area in ETAPAS_CAMINO[etapa]['areas']:
+        elegidas = _muestra(base.filter(area=area), POR_PRACTICA, DE_CONTEXTO)
+    else:
+        elegidas = []
+        for a in ETAPAS_CAMINO[etapa]['areas']:
+            elegidas += _muestra(base.filter(area=a), POR_AREA_SIM, POR_AREA_SIM // 3)
+    return JsonResponse({'preguntas': [_dato(p) for p in elegidas],
+                         'areas': {a: AREAS_CAMINO[a] for a in ETAPAS_CAMINO[etapa]['areas']},
                          'seg_por_pregunta': MIN_POR_PREGUNTA})
 
 

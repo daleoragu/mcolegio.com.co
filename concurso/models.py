@@ -350,6 +350,10 @@ def etapa_de_grado(grado):
     return ''
 
 
+ALCANCES_CAMINO = [('general', 'General'), ('nacional', 'Colombia'), ('region', 'Región'),
+                   ('departamento', 'Departamento'), ('municipio', 'Municipio')]
+
+
 class PreguntaCamino(models.Model):
     clave = models.CharField(max_length=20, unique=True)
     etapa = models.CharField(max_length=4, choices=[(k, v['nombre']) for k, v in ETAPAS_CAMINO.items()], db_index=True)
@@ -361,6 +365,14 @@ class PreguntaCamino(models.Model):
     correcta = models.PositiveSmallIntegerField(default=0)
     explicacion = models.TextField(blank=True)
     activa = models.BooleanField(default=True)
+    tema = models.CharField(max_length=80, blank=True)
+    # De dónde es el contexto: general (sin lugar), nacional (Colombia, para todos), o de una región, un departamento o
+    # un municipio (zona = 'caribe', 'atlantico' o 'atlantico:barranquilla').
+    alcance = models.CharField(max_length=12, default='general', choices=ALCANCES_CAMINO)
+    zona = models.CharField(max_length=80, blank=True, db_index=True)
+    # Nombre base de la ilustración (sin extensión) en concurso/static/concurso/camino/img/; se muestra si existe.
+    imagen = models.CharField(max_length=60, blank=True)
+    imagen_alt = models.CharField(max_length=200, blank=True)
 
     class Meta:
         ordering = ['etapa', 'area', 'clave']
@@ -388,3 +400,13 @@ class IntentoCamino(models.Model):
 
     def __str__(self):
         return f'{self.usuario} {self.etapa} {self.modo}'
+
+
+class ZonaCamino(models.Model):
+    """La zona que escoge quien no tiene colegio (o no tiene el departamento en la ficha del colegio)."""
+    usuario = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='zona_camino')
+    departamento = models.CharField(max_length=30, blank=True)
+    municipio = models.CharField(max_length=80, blank=True)
+
+    def __str__(self):
+        return f'{self.usuario}: {self.departamento} {self.municipio}'

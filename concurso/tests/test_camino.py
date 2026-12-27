@@ -44,8 +44,12 @@ class Uso(TestCase):
         self.assertContains(r, 'Mi camino al saber')
         self.assertContains(r, 'Quiero Ser, Quiero Saber de 5.°')
         self.assertContains(r, 'Competencias ciudadanas')
-        d = self.client.get(reverse('concurso:camino_preguntas', args=['e5'])).json()
-        self.assertEqual(len(d['preguntas']), PreguntaCamino.objects.filter(etapa='e5').count())
+        d = self.client.get(reverse('concurso:camino_preguntas', args=['e5'])).json()  # simulacro: 10 por área como máximo
+        self.assertEqual(len(d['preguntas']), sum(min(10, PreguntaCamino.objects.filter(etapa='e5', area=a).count())
+                                                  for a in ETAPAS_CAMINO['e5']['areas']))
+        d = self.client.get(reverse('concurso:camino_preguntas', args=['e5']) + '?area=ciencias').json()
+        self.assertEqual({p['area'] for p in d['preguntas']}, {'ciencias'})
+        self.assertEqual(len(d['preguntas']), 5)
         self.assertEqual(self.client.get(reverse('concurso:camino_preguntas', args=['x'])).status_code, 404)
 
     def _enviar(self, etapa, modo, respuestas, area=''):
@@ -78,3 +82,60 @@ class Uso(TestCase):
         User.objects.create_superuser('jefe', password='x')
         self.client.login(username='jefe', password='x')
         self.assertContains(self.client.get(reverse('concurso:camino_informe')), 'desde la cuenta del colegio')
+
+
+class Zonas(TestCase):
+    def setUp(self):
+        self.u = User.objects.create_user('lejos', password='x')
+        self.client.login(username='lejos', password='x')
+        base = dict(etapa='e9', area='ciencias', competencia='Contexto', enunciado='¿?', opciones=['a', 'b', 'c', 'd'])
+        PreguntaCamino.objects.create(clave='t-col', alcance='nacional', **base)
+        PreguntaCamino.objects.create(clave='t-car', alcance='region', zona='caribe', **base)
+        PreguntaCamino.objects.create(clave='t-atl', alcance='departamento', zona='atlantico', **base)
+        PreguntaCamino.objects.create(clave='t-sol', alcance='municipio', zona='atlantico:soledad', **base)
+        PreguntaCamino.objects.create(clave='t-ama', alcance='region', zona='amazonia', **base)
+
+    def test_departamentos_escritos_a_mano(self):
+        from concurso.zonas import DEPARTAMENTOS, REGIONES, departamento_de
+        self.assertEqual(len(DEPARTAMENTOS), 33)
+        self.assertTrue({r for _, r in DEPARTAMENTOS.values()} == set(REGIONES))
+        casos = {'Atlántico': 'atlantico', 'BOGOTA D.C.': 'bogota', 'Valle': 'valle-del-cauca', 'Guajira': 'la-guajira',
+                 'Departamento del Meta': 'meta', 'San Andrés y Providencia': 'san-andres', 'Narnia': '', '': ''}
+        for txt, dep in casos.items():
+            self.assertEqual(departamento_de(txt), dep, txt)
+
+    def _claves(self):
+        from concurso.camino import filtro_zona, zona_de
+        from django.test import RequestFactory
+        r = RequestFactory().get('/')
+        r.user, r.colegio = self.u, None
+        dep, mun, _ = zona_de(r)
+        return set(PreguntaCamino.objects.filter(filtro_zona(dep, mun), clave__startswith='t-').values_list('clave', flat=True))
+
+    def test_sin_zona_solo_colombia_y_con_zona_las_de_su_lugar(self):
+        self.assertEqual(self._claves(), {'t-col'})
+        r = self.client.post(reverse('concurso:camino_zona'), {'departamento': 'atlantico', 'municipio': 'Soledad', 'etapa': 'e9'})
+        self.assertRedirects(r, reverse('concurso:camino') + '?etapa=e9', fetch_redirect_response=False)
+        self.assertEqual(self._claves(), {'t-col', 't-car', 't-atl', 't-sol'})
+        self.assertContains(self.client.get(reverse('concurso:camino') + '?etapa=e9'), 'Región Caribe · Atlántico · Soledad')
+        self.client.post(reverse('concurso:camino_zona'), {'departamento': 'inventado'})
+        self.assertEqual(self._claves(), {'t-col'})
+
+    def test_colegio_con_departamento_en_la_ficha(self):
+        from types import SimpleNamespace
+        from concurso.camino import zona_de
+        from django.test import RequestFactory
+        r = RequestFactory().get('/')
+        r.user, r.colegio = self.u, SimpleNamespace(departamento='Amazonas', ciudad='Leticia')
+        self.assertEqual(zona_de(r), ('amazonas', 'Leticia', 'colegio'))
+        r.colegio = SimpleNamespace(departamento=None, ciudad='Ibagué')  # solo la ciudad capital
+        self.assertEqual(zona_de(r), ('tolima', 'Ibagué', 'colegio'))
+
+    def test_imagenes_asignadas_y_sin_archivo_no_se_muestran(self):
+        from concurso.camino import url_imagen
+        from concurso.datos.camino_imagenes import IMAGENES
+        p = PreguntaCamino.objects.get(clave='e5-lec-01')
+        self.assertEqual(p.imagen, 'e5-colibri')
+        self.assertEqual(url_imagen('no-existe'), '')
+        claves = {c for cl, _, _ in IMAGENES.values() for c in cl}
+        self.assertEqual(PreguntaCamino.objects.filter(clave__in=claves).count(), len(claves))
