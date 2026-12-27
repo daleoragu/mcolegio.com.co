@@ -1,11 +1,15 @@
 from django.urls import path
 
-from . import views
+from . import camino, views
 
 app_name = 'concurso'
 
 urlpatterns = [
     path('', views.inicio, name='inicio'),
+    path('camino/', camino.inicio, name='camino'),
+    path('camino/preguntas/<str:etapa>/', camino.preguntas, name='camino_preguntas'),
+    path('camino/guardar/', camino.guardar, name='camino_guardar'),
+    path('camino/informe/', camino.informe, name='camino_informe'),
     path('capacitaciones/', views.escoger, name='escoger'),
     path('curso/<str:ruta>/', views.curso, name='curso'),
     path('unidad/<str:ruta>/<str:comp>/', views.unidad, name='unidad'),

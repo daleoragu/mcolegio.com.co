@@ -1,0 +1,52 @@
+{% extends base %}
+{% load static %}
+{% block page_title %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'concurso/camino.css' %}">
+<div class="mc-camino" id="camino" data-etapa="{{ etapa }}" data-preguntas="{% url 'concurso:camino_preguntas' etapa %}" data-guardar="{% url 'concurso:camino_guardar' %}" data-min-sim="{{ min_sim }}">
+  {% csrf_token %}
+  <header class="cm-cabeza">
+    <div class="cm-sello"><i class="fas fa-route"></i></div>
+    <div>
+      <h1>Mi camino al saber</h1>
+      <p>De 1.° a 11.°, paso a paso, en las áreas que evalúan las pruebas Saber del ICFES. Como en PISA, cada pregunta parte de una situación real: no se trata de memorizar, sino de usar lo que sabes.</p>
+    </div>
+    {% if informe %}<a class="cm-btn cm-btn-sec" href="{% url 'concurso:camino_informe' %}"><i class="fas fa-chart-column"></i>Informe del colegio</a>{% endif %}
+  </header>
+
+  <nav class="cm-ruta" aria-label="Etapas del camino">
+    {% for k, x in etapas.items %}<a href="?etapa={{ k }}" class="cm-paso{% if k == etapa %} activo{% endif %}{% if k == propia %} propio{% endif %}"{% if k == etapa %} aria-current="step"{% endif %}>
+      <span class="cm-punto">{{ forloop.counter }}</span>
+      <b>{{ x.nombre }}</b><small>{{ x.meta }}</small>{% if k == propia %}<em>Tu grado</em>{% endif %}
+    </a>{% endfor %}
+  </nav>
+
+  <div id="cm-portada">
+    <section class="cm-meta">
+      <div><small>Etapa {{ e.nombre }}</small><h2>{{ e.meta }}</h2></div>
+      <div class="cm-sim">
+        <span><i class="fas fa-stopwatch"></i>{{ n_sim }} preguntas · {{ min_sim }} min</span>
+        <button type="button" class="cm-btn" data-accion="simulacro"{% if not n_sim %} disabled{% endif %}><i class="fas fa-flag-checkered"></i>Hacer simulacro</button>
+      </div>
+    </section>
+
+    <section class="cm-areas">
+      {% for a in areas %}<article class="cm-area" style="--c: {{ a.color }}">
+        <div class="cm-area-ico"><i class="fas {{ a.icono }}"></i></div>
+        <h3>{{ a.nombre }}</h3>
+        <div class="cm-barra" role="img" aria-label="Mejor puntaje: {{ a.mejor|default:0 }} de 100"><span style="width: {{ a.mejor|default:0 }}%"></span></div>
+        <p>{% if a.veces %}Mejor: <b>{{ a.mejor }}</b> · Último: {{ a.ultimo }}{% else %}Aún sin practicar{% endif %}</p>
+        <button type="button" class="cm-btn cm-btn-area" data-accion="practicar" data-area="{{ a.id }}"{% if not a.n %} disabled{% endif %}>Practicar</button>
+      </article>{% endfor %}
+    </section>
+
+    {% if historial %}<section class="cm-historial">
+      <h3>Tus últimos resultados</h3>
+      <ul>{% for h in historial %}<li><span><i class="fas {% if h.simulacro %}fa-flag-checkered{% else %}fa-pencil{% endif %}"></i>{{ h.que }}</span><span class="cm-fecha">{{ h.fecha|date:"j M Y" }}</span><b>{% if h.global is not None %}{{ h.global }}/500{% else %}{{ h.puntaje }}/100{% endif %}</b></li>{% endfor %}</ul>
+    </section>{% endif %}
+  </div>
+
+  <section id="cm-juego" class="cm-juego" hidden aria-live="polite"></section>
+</div>
+<script src="{% static 'concurso/camino.js' %}"></script>
+{% endblock %}
