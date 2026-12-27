@@ -4,7 +4,6 @@
 {% block content %}
 <link rel="stylesheet" href="{% static 'concurso/camino.css' %}">
 <div class="mc-camino">
-  <a class="cm-miga" href="{% url 'concurso:camino' %}?etapa={{ etapa }}"><i class="fas fa-arrow-left"></i>Mi camino al saber</a>
   <header class="cm-cabeza">
     <div class="cm-sello"><i class="fas fa-clipboard-list"></i></div>
     <div>
@@ -12,6 +11,7 @@
       <p>Arme un simulacro con preguntas fijas: todos sus estudiantes presentan el mismo. Escoja la etapa, las áreas, las habilidades, la cantidad y el tiempo, y asígnelo a sus cursos. Luego verá los resultados por estudiante, por área y por pregunta.</p>
     </div>
   </header>
+  {% include 'concurso/includes/_camino_tabs.html' %}
 
   <nav class="cm-ruta cm-ruta-mini" aria-label="Etapa">{% for k, x in etapas.items %}<a href="?etapa={{ k }}" class="cm-paso{% if k == etapa %} activo{% endif %}"><b>{{ x.nombre }}</b><small>{{ x.meta }}</small></a>{% endfor %}</nav>
 

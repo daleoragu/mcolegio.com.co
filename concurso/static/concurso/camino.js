@@ -23,7 +23,8 @@
   // modo: practica | simulacro | armado | asignado
   async function empezar(modo, opc = {}) {
     let params = {}, seg = 0, retro = modo === 'practica';
-    if (modo === 'practica') { params = {area: opc.area}; if (opc.comp) params.comp = opc.comp; }
+    if (opc.repaso) params = {repaso: 1};
+    else if (modo === 'practica') { params = {area: opc.area}; if (opc.comp) params.comp = opc.comp; }
     else if (modo === 'asignado') params = {sim: opc.sim};
     else if (modo === 'armado') {
       const f = $('#cm-armar');
@@ -38,7 +39,7 @@
     const lista = datos.preguntas;
     if (!lista.length) { alert('Aún no hay preguntas para esa selección.'); return; }
     estado = {modo, area: opc.area || '', comp: opc.comp || '', lista, i: 0, resp: [], ini: Date.now(), elegida: null, retro, sim: datos.sim || null,
-              titulo: datos.titulo || ''};
+              titulo: datos.titulo || (opc.repaso ? 'Repaso de mis errores' : ''), repaso: !!opc.repaso};
     let ms = 0;
     if (modo === 'simulacro') ms = parseInt(raiz.dataset.minSim, 10) * 60000;
     else if (modo === 'armado' && seg) ms = seg * 1000 * lista.length;
@@ -161,7 +162,8 @@
     if (!b || b.disabled) return;
     const acc = b.dataset.accion;
     if (acc === 'practicar') empezar('practica', {area: b.dataset.area, comp: b.dataset.comp || ''});
-    else if (acc === 'otra') empezar('practica', {area: estado.area, comp: estado.comp});
+    else if (acc === 'otra') empezar('practica', estado.repaso ? {repaso: 1} : {area: estado.area, comp: estado.comp});
+    else if (acc === 'repaso') empezar('practica', {repaso: 1});
     else if (acc === 'simulacro') { if (confirm('El simulacro tiene tiempo y verás los resultados al final. ¿Empezamos?')) empezar('simulacro'); }
     else if (acc === 'armar') { e.preventDefault(); empezar('armado'); }
     else if (acc === 'asignado') { if (confirm('Vas a presentar «' + b.dataset.titulo + '». ¿Empezamos?')) empezar('asignado', {sim: b.dataset.sim}); }

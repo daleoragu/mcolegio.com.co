@@ -166,7 +166,7 @@ def inicio(request):
         x['comps'] = cs
         x['dominio'] = round(100 * sum(nivel_de(dom.get((x['id'], c), [])) for c in cs) / (4 * len(cs))) if cs else 0
     return render(request, 'concurso/camino.html', {
-        'asignados': simulacros_de_estudiante(request),
+        'asignados': simulacros_de_estudiante(request), 'pestana': 'practicar',
         'base': _base(request), 'etapas': ETAPAS_CAMINO, 'etapa': etapa, 'e': e, 'propia': propia, 'areas': areas,
         'n_sim': n_sim, 'min_sim': max(1, round(n_sim * MIN_POR_PREGUNTA / 60)),
         'historial': [{'fecha': it.creado, 'puntaje': it.puntaje, 'global': it.puntaje_global,
@@ -253,7 +253,12 @@ def preguntas(request, etapa):
     dep, mun, _ = zona_de(request)
     base = PreguntaCamino.objects.filter(filtro_zona(dep, mun), etapa=etapa, activa=True)
     area = request.GET.get('area')
-    if request.GET.get('armar'):
+    if request.GET.get('repaso'):
+        ids = falladas_ids(request.user, etapa)
+        elegidas = list(PreguntaCamino.objects.filter(id__in=ids, activa=True))
+        random.shuffle(elegidas)
+        elegidas = elegidas[:10]
+    elif request.GET.get('armar'):
         n = _entero(request.GET.get('n'), 5, 120, 20)
         elegidas = armar(base, etapa, request.GET.get('areas', '').split(','), request.GET.get('comps', '').split(','), n)
         elegidas.sort(key=lambda p: orden.index(p.area))
@@ -355,7 +360,8 @@ def informe(request):
             filas.append({'curso': curso, 'etapa': ETAPAS_CAMINO[etapa], 'total': len(usuarios), 'activos': len(activos),
                           'areas': [{'nombre': AREAS_CAMINO[a]['nombre'], 'color': AREAS_CAMINO[a]['color'],
                                      'p': round(100 * c / t) if t else None} for a, (c, t) in suma.items()]})
-    return render(request, 'concurso/camino_informe.html', {'base': _base(request), 'filas': filas, 'colegio': colegio})
+    return render(request, 'concurso/camino_informe.html', {'base': _base(request), 'filas': filas, 'colegio': colegio,
+                                                            'informe': True, 'pestana': 'informe'})
 
 
 # ------------------------------------------------------------------------------------------------------------------------
@@ -498,6 +504,7 @@ def simulacros(request):
     mios = SimulacroCamino.objects.filter(creador=request.user).prefetch_related('cursos')[:30]
     return render(request, 'concurso/camino_simulacros.html', {
         'base': _base(request), 'etapas': ETAPAS_CAMINO, 'etapa': etapa, 'cursos': cursos, 'error': error,
+        'informe': True, 'pestana': 'simulacros',
         'areas': [{'id': a, **AREAS_CAMINO[a], 'comps': sorted(comps.get(a, []))} for a in ETAPAS_CAMINO[etapa]['areas']],
         'mios': [{'s': s, 'n': len(s.preguntas), 'hechos': s.intentos.values('usuario').distinct().count(),
                   'meta': ETAPAS_CAMINO.get(s.etapa, {}).get('nombre', '')} for s in mios],
@@ -538,4 +545,165 @@ def simulacro(request, pk):
         'base': _base(request), 'sim': sim, 'filas': filas, 'preguntas': preguntas,
         'areas': [AREAS_CAMINO[a]['nombre'] for a in orden], 'meta': ETAPAS_CAMINO[sim.etapa]['meta'],
         'enlace': request.build_absolute_uri(reverse('concurso:camino') + f'?etapa={sim.etapa}'),
+    })
+
+
+# ------------------------------------------------------------------------------------------------------------------------
+# Mi avance: estadísticas, qué estudiar, en qué falla y cómo ha evolucionado.
+def _racha(fechas):
+    """Días seguidos con práctica, contando hasta hoy (o ayer, si hoy aún no ha practicado)."""
+    import datetime
+    dias = set(fechas)
+    d = datetime.date.today()
+    if d not in dias:
+        d -= datetime.timedelta(days=1)
+    n = 0
+    while d in dias:
+        n += 1
+        d -= datetime.timedelta(days=1)
+    return n
+
+
+def puntos_linea(valores, ancho=640, alto=180, maximo=100):
+    """Coordenadas de una línea simple (para la gráfica de evolución en SVG)."""
+    if not valores:
+        return []
+    paso = (ancho - 40) / max(1, len(valores) - 1)
+    # Como texto con punto decimal: con el idioma en español, Django escribiría «20,5» y el SVG se dañaría.
+    return [{'x': f'{20 + i * paso:.1f}', 'y': f'{alto - 20 - (alto - 40) * v / maximo:.1f}', 'v': v}
+            for i, v in enumerate(valores)]
+
+
+def analisis(usuario, etapa):
+    from django.utils import timezone
+    intentos = list(IntentoCamino.objects.filter(usuario=usuario, etapa=etapa).order_by('creado')[:2000])
+    resp = []  # (id, acierto) en orden
+    for it in intentos:
+        resp += [(int(k), int(bool(v))) for k, v in (it.detalle or {}).items() if str(k).isdigit()]
+    preg = {p.id: p for p in PreguntaCamino.objects.filter(id__in={i for i, _ in resp})}
+    por_area, por_hab, ultima, fallos = {}, {}, {}, {}
+    for pid, v in resp:
+        p = preg.get(pid)
+        if not p:
+            continue
+        por_area.setdefault(p.area, []).append(v)
+        por_hab.setdefault((p.area, p.competencia), []).append(v)
+        ultima[pid] = v
+        if not v:
+            fallos[pid] = fallos.get(pid, 0) + 1
+    orden = ETAPAS_CAMINO[etapa]['areas']
+    areas = []
+    for a in orden:
+        r = por_area.get(a, [])
+        reciente, antes = r[-20:], r[-40:-20]
+        tend = None
+        if len(reciente) >= 5 and len(antes) >= 5:
+            tend = round(100 * sum(reciente) / len(reciente) - 100 * sum(antes) / len(antes))
+        areas.append({'id': a, **AREAS_CAMINO[a], 'n': len(r), 'pct': round(100 * sum(r) / len(r)) if r else None, 'tend': tend})
+    habs = []
+    for (a, c), r in por_hab.items():
+        rec = r[-ULTIMAS:]
+        habs.append({'area': a, 'area_nombre': AREAS_CAMINO[a]['nombre'], 'color': AREAS_CAMINO[a]['color'], 'nombre': c,
+                     'n': len(r), 'pct': round(100 * sum(rec) / len(rec)), 'nivel': NIVELES[nivel_de(rec)]})
+    # Habilidades sin empezar (hay preguntas, pero nunca las ha respondido).
+    hechas = set(por_hab)
+    sin_empezar = [{'area': a, 'area_nombre': AREAS_CAMINO[a]['nombre'], 'color': AREAS_CAMINO[a]['color'], 'nombre': c}
+                   for a, c in PreguntaCamino.objects.filter(etapa=etapa, activa=True).values_list('area', 'competencia').distinct()
+                   if (a, c) not in hechas]
+    estudiar = sorted([h for h in habs if h['nivel']['id'] < 3], key=lambda h: (h['pct'], -h['n']))[:5]
+    fuertes = sorted([h for h in habs if h['nivel']['id'] >= 3], key=lambda h: -h['pct'])[:5]
+    falladas = [{'p': preg[pid], 'veces': fallos[pid], 'area': AREAS_CAMINO[preg[pid].area]['nombre']}
+                for pid in sorted(fallos, key=lambda i: -fallos[i]) if ultima.get(pid) == 0][:8]
+    sims = [it for it in intentos if it.modo in ('simulacro', 'armado')]
+    fechas = [timezone.localtime(it.creado).date() for it in intentos]
+    total = len(resp)
+    return {
+        'total': total, 'aciertos': sum(v for _, v in resp), 'pct': round(100 * sum(v for _, v in resp) / total) if total else None,
+        'minutos': round(sum(it.segundos for it in intentos) / 60), 'dias': len(set(fechas)), 'racha': _racha(fechas),
+        'n_sim': len(sims), 'areas': areas, 'estudiar': estudiar, 'sin_empezar': sin_empezar[:6], 'fuertes': fuertes,
+        'falladas': falladas, 'n_falladas': sum(1 for pid, v in ultima.items() if v == 0),
+        'evolucion': puntos_linea([it.puntaje for it in sims[-12:]]),
+        'evolucion_tabla': [{'fecha': it.creado, 'puntaje': it.puntaje, 'global': it.puntaje_global,
+                             'que': it.simulacro.titulo if it.simulacro_id else ('Simulacro de la etapa' if it.modo == 'simulacro' else 'Simulacro armado')}
+                            for it in sims[-12:]][::-1],
+    }
+
+
+@login_required
+def avance(request):
+    grado = _grado(request.user)
+    propia = etapa_de_grado(grado) if grado is not None else ''
+    etapa = request.GET.get('etapa') if request.GET.get('etapa') in ETAPAS_CAMINO else (propia or 'e11')
+    return render(request, 'concurso/camino_avance.html', {
+        'base': _base(request), 'etapas': ETAPAS_CAMINO, 'etapa': etapa, 'e': ETAPAS_CAMINO[etapa], 'propia': propia,
+        'x': analisis(request.user, etapa), 'informe': _puede_ver_informe(request), 'pestana': 'avance',
+    })
+
+
+def falladas_ids(usuario, etapa):
+    """Preguntas cuya última respuesta fue incorrecta (para «Repasar mis errores»)."""
+    ultima = {}
+    for it in IntentoCamino.objects.filter(usuario=usuario, etapa=etapa).order_by('creado')[:2000]:
+        for k, v in (it.detalle or {}).items():
+            if str(k).isdigit():
+                ultima[int(k)] = int(bool(v))
+    return [i for i, v in ultima.items() if v == 0]
+
+
+@login_required
+def informe_curso(request, curso):
+    """Informe de un curso: en qué falla el grupo, qué preguntas cuestan más y cómo va cada estudiante."""
+    import datetime
+    from django.utils import timezone
+    if not _puede_ver_informe(request):
+        return HttpResponseForbidden('Solo para docentes y directivos del colegio.')
+    colegio = getattr(request, 'colegio', None)
+    if colegio is None:
+        raise Http404
+    from notas.models import Curso, Estudiante
+    c = Curso.objects.filter(pk=curso, colegio=colegio).first()
+    etapa = etapa_de_grado(c.grado) if c and c.grado is not None else ''
+    if not etapa:
+        raise Http404
+    ests = list(Estudiante.objects.filter(colegio=colegio, curso=c, is_active=True).select_related('user'))
+    uid = {e.user_id: e for e in ests}
+    intentos = list(IntentoCamino.objects.filter(usuario_id__in=uid, etapa=etapa).order_by('creado'))
+    ids = set()
+    for it in intentos:
+        ids |= {int(k) for k in (it.detalle or {}) if str(k).isdigit()}
+    preg = {p.id: p for p in PreguntaCamino.objects.filter(id__in=ids)}
+    por_area, por_hab, por_preg, por_est = {}, {}, {}, {}
+    for it in intentos:
+        st = por_est.setdefault(it.usuario_id, {'r': [], 'ult': None, 'sim': None})
+        st['ult'] = it.creado
+        if it.modo in ('simulacro', 'armado'):
+            st['sim'] = it
+        for k, v in (it.detalle or {}).items():
+            p = preg.get(int(k)) if str(k).isdigit() else None
+            if not p:
+                continue
+            v = int(bool(v))
+            st['r'].append(v)
+            por_area.setdefault(p.area, []).append(v)
+            por_hab.setdefault((p.area, p.competencia), []).append(v)
+            por_preg.setdefault(p.id, []).append(v)
+    pct = lambda r: round(100 * sum(r) / len(r)) if r else None  # noqa: E731
+    orden = ETAPAS_CAMINO[etapa]['areas']
+    areas = [{'nombre': AREAS_CAMINO[a]['nombre'], 'color': AREAS_CAMINO[a]['color'], 'pct': pct(por_area.get(a, [])),
+              'n': len(por_area.get(a, []))} for a in orden]
+    habs = sorted([{'area': AREAS_CAMINO[a]['nombre'], 'color': AREAS_CAMINO[a]['color'], 'nombre': h, 'pct': pct(r), 'n': len(r)}
+                   for (a, h), r in por_hab.items() if len(r) >= 3], key=lambda x: x['pct'])
+    dificiles = sorted([{'p': preg[i], 'pct': pct(r), 'n': len(r), 'area': AREAS_CAMINO[preg[i].area]['nombre']}
+                        for i, r in por_preg.items() if len(r) >= 3], key=lambda x: x['pct'])[:10]
+    hace = timezone.now() - datetime.timedelta(days=14)
+    filas = []
+    for e in sorted(ests, key=lambda e: (e.user.last_name or e.user.username).lower()):
+        st = por_est.get(e.user_id)
+        filas.append({'nombre': e.user.get_full_name() or e.user.username, 'n': len(st['r']) if st else 0,
+                      'pct': pct(st['r']) if st else None, 'ult': st['ult'] if st else None,
+                      'sim': st['sim'] if st else None, 'alerta': not st or st['ult'] < hace})
+    return render(request, 'concurso/camino_informe_curso.html', {
+        'base': _base(request), 'curso': c, 'e': ETAPAS_CAMINO[etapa], 'areas': areas, 'debiles': habs[:6],
+        'dificiles': dificiles, 'filas': filas, 'activos': sum(1 for f in filas if f['n']),
+        'sin_practica': sum(1 for f in filas if f['alerta']), 'pct': pct([v for st in por_est.values() for v in st['r']]),
     })

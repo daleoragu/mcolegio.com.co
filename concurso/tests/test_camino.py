@@ -201,3 +201,48 @@ class HabilidadesYSimulacros(TestCase):
         resp = [{'id': i, 'r': PreguntaCamino.objects.get(pk=i).correcta if todas_bien else None} for i in sim.preguntas]
         return self.client.post(reverse('concurso:camino_guardar'), json.dumps(
             {'etapa': sim.etapa, 'modo': 'armado', 'sim': sim.pk, 'respuestas': resp}), content_type='application/json').status_code
+
+
+class MiAvance(TestCase):
+    def setUp(self):
+        self.u = User.objects.create_user('avanza', password='x')
+        self.client.login(username='avanza', password='x')
+
+    def test_mi_avance_del_estudiante(self):
+        r = self.client.get(reverse('concurso:camino_avance') + '?etapa=e9')
+        self.assertContains(r, 'Aún no has practicado en esta etapa')
+        qs = list(PreguntaCamino.objects.filter(etapa='e9', area='matematicas'))
+        resp = [{'id': p.id, 'r': p.correcta if i else (p.correcta + 1) % 4} for i, p in enumerate(qs)]  # falla la primera
+        self.client.post(reverse('concurso:camino_guardar'), json.dumps({'etapa': 'e9', 'modo': 'practica', 'area': 'matematicas',
+                                                                        'respuestas': resp, 'segundos': 120}), content_type='application/json')
+        r = self.client.get(reverse('concurso:camino_avance') + '?etapa=e9')
+        for txt in ('Qué estudiar ahora', 'En qué fallas', 'Repasar mis errores', 'Por área', 'Evolución en los simulacros',
+                    qs[0].enunciado, 'sin empezar'):
+            self.assertContains(r, txt)
+        self.assertEqual(r.context['x']['total'], len(qs))
+        self.assertEqual(r.context['x']['racha'], 1)
+        d = self.client.get(reverse('concurso:camino_preguntas', args=['e9']) + '?repaso=1').json()
+        self.assertEqual([p['id'] for p in d['preguntas']], [qs[0].id])
+
+    def test_informe_por_curso_solo_docentes(self):
+        self.assertEqual(self.client.get(reverse('concurso:camino_informe_curso', args=[1])).status_code, 403)
+
+
+class MiAvanceConcurso(TestCase):
+    def test_mi_avance_del_docente(self):
+        from concurso.models import Pregunta, ProgresoConcurso
+        u = User.objects.create_user('profe9', password='x')
+        self.client.login(username='profe9', password='x')
+        r = self.client.get(reverse('concurso:avance') + '?ruta=matematicas')
+        self.assertContains(r, 'Aún no ha practicado')
+        self.assertContains(r, 'Mi avance')
+        q = Pregunta.objects.filter(rutas__contains='matematicas', componente='disciplinar').first()
+        ProgresoConcurso.objects.create(usuario=u, datos={'p': {str(q.id): {'c': 0, 'a': 1, 'i': 3}},
+                                                          'sim': [{'f': '2026-12-01', 'r': 'matematicas', 'n': 10, 'a': 6},
+                                                                  {'f': '2026-12-08', 'r': 'matematicas', 'n': 10, 'a': 8}]})
+        r = self.client.get(reverse('concurso:avance') + '?ruta=matematicas')
+        self.assertContains(r, 'Qué estudiar ahora')
+        self.assertContains(r, q.tema)
+        self.assertContains(r, 'fallada 2 veces')
+        self.assertEqual(r.context['x']['pct'], 33)
+        self.assertContains(r, 'class="cm-linea"')

@@ -11,8 +11,8 @@
       <h1>Mi camino al saber</h1>
       <p>De 1.° a 11.°, paso a paso, en las áreas que evalúan las pruebas Saber del ICFES. Como en PISA, cada pregunta parte de una situación real: no se trata de memorizar, sino de usar lo que sabes.</p>
     </div>
-    {% if informe %}<div class="cm-cab-btns"><a class="cm-btn" href="{% url 'concurso:camino_simulacros' %}?etapa={{ etapa }}"><i class="fas fa-clipboard-list"></i>Simulacros para mis cursos</a><a class="cm-btn cm-btn-sec" href="{% url 'concurso:camino_informe' %}"><i class="fas fa-chart-column"></i>Informe del colegio</a></div>{% endif %}
   </header>
+  {% include 'concurso/includes/_camino_tabs.html' %}
 
   <nav class="cm-ruta" aria-label="Etapas del camino">
     {% for k, x in etapas.items %}<a href="?etapa={{ k }}" class="cm-paso{% if k == etapa %} activo{% endif %}{% if k == propia %} propio{% endif %}"{% if k == etapa %} aria-current="step"{% endif %}>

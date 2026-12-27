@@ -1,0 +1,80 @@
+{% extends base %}
+{% load static %}
+{% block page_title %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'concurso/concurso.css' %}">
+<link rel="stylesheet" href="{% static 'concurso/camino.css' %}">
+<div class="cd">
+  {% include 'concurso/includes/_cabeza.html' %}
+  <div class="mc-camino cm-dentro">
+    <form method="get" class="cm-ruta-sel">
+      <label>Capacitación<select name="ruta" onchange="this.form.submit()">{% for k, n in rutas %}<option value="{{ k }}"{% if k == ruta %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+      <noscript><button class="cm-btn" type="submit">Ver</button></noscript>
+    </form>
+
+    {% if not x.intentos %}
+    <section class="cm-vacio-grande"><i class="fas fa-seedling"></i><h2>Aún no ha practicado en esta capacitación</h2>
+      <p>Cuando responda sus primeras preguntas, aquí verá qué estudiar, en qué falla y cómo va mejorando.</p>
+      <a class="cm-btn" href="{% url 'concurso:curso' ruta %}">Empezar a practicar</a></section>
+    {% else %}
+    <section class="cm-stats">
+      <div><b>{{ x.vistas }} de {{ x.banco }}</b><span>preguntas del banco vistas</span></div>
+      <div><b>{{ x.pct }} %</b><span>de aciertos en {{ x.intentos }} respuestas</span></div>
+      <div><b>{{ x.minutos }}</b><span>minutos de estudio</span></div>
+      <div><b>{{ x.dias }}</b><span>días de estudio</span></div>
+      <div><b><i class="fas fa-fire"></i>{{ x.racha }}</b><span>{% if x.racha == 1 %}día seguido{% else %}días seguidos{% endif %}</span></div>
+      <div><b>{{ x.n_sim }}</b><span>simulacros</span></div>
+    </section>
+
+    <div class="cm-dos">
+      <section class="cm-tarjeta">
+        <h3><i class="fas fa-bullseye"></i>Qué estudiar ahora</h3>
+        {% if x.estudiar or x.sin_empezar %}<ul class="cm-lista">
+          {% for t in x.estudiar %}<li style="--c: #dc2626"><span class="cm-punto-c"></span><div><b>{{ t.tema }}</b><small>{{ t.comp }} · {{ t.pct }} % de aciertos en {{ t.n }} respuestas</small></div></li>{% endfor %}
+          {% for t in x.sin_empezar %}<li style="--c: #94a3b8"><span class="cm-punto-c vacio"></span><div><b>{{ t.tema }}</b><small>{{ t.comp }} · sin empezar</small></div></li>{% endfor %}
+        </ul>
+        <a class="cm-btn cm-btn-sec mt-2" href="{% url 'concurso:curso' ruta %}"><i class="fas fa-pen-to-square"></i>Ir a practicar</a>
+        {% else %}<p class="cm-ok"><i class="fas fa-trophy"></i>¡Muy bien! No tiene temas por debajo de 70 %. Haga un simulacro para comprobarlo.</p>{% endif %}
+      </section>
+      <section class="cm-tarjeta">
+        <h3><i class="fas fa-circle-xmark"></i>En qué falla</h3>
+        {% if x.falladas %}<p class="cm-sub">Tiene <b>{{ x.n_falladas }}</b> preguntas falladas que aún no domina.</p>
+        <ul class="cm-fallas">{% for f in x.falladas %}<li><small>{{ f.comp }} · {{ f.q.tema }}{% if f.fallos > 1 %} · fallada {{ f.fallos }} veces{% endif %}</small><span>{{ f.q.enunciado|truncatechars:180 }}</span></li>{% endfor %}</ul>
+        <a class="cm-btn" href="{% url 'concurso:curso' ruta %}"><i class="fas fa-rotate"></i>Repasar falladas</a>
+        <p class="cm-sub mt-1">En Practicar, use el botón «Repasar falladas».</p>
+        {% else %}<p class="cm-ok"><i class="fas fa-check"></i>No tiene preguntas falladas pendientes.</p>{% endif %}
+      </section>
+    </div>
+
+    <section class="cm-tarjeta">
+      <h3><i class="fas fa-layer-group"></i>Por unidad</h3>
+      <div class="cm-areas-avance">{% for c in x.comps %}<div class="cm-av-area" style="--c: #4f46e5">
+        <div class="cm-av-cab"><b>{{ c.nombre }}</b></div>
+        <div class="cm-barra"><span style="width: {{ c.pct|default:0 }}%"></span></div>
+        <small>{% if c.pct is None %}Sin respuestas{% else %}{{ c.pct }} % de aciertos{% endif %} · vistas {{ c.vistas }} de {{ c.banco }} ({{ c.cobertura }} %)</small>
+        <a class="cm-ver-hab" href="{% url 'concurso:unidad' ruta c.id %}">Ir a la unidad<i class="fas fa-chevron-right"></i></a>
+      </div>{% endfor %}</div>
+    </section>
+
+    {% if x.fuertes %}<section class="cm-tarjeta"><h3><i class="fas fa-star"></i>Sus fortalezas</h3>
+      <div class="cm-chips">{% for t in x.fuertes %}<span class="cm-chip" style="--c: #16a34a">{{ t.tema }} <b>{{ t.pct }} %</b></span>{% endfor %}</div></section>{% endif %}
+
+    <section class="cm-tarjeta">
+      <h3><i class="fas fa-chart-line"></i>Evolución en los simulacros</h3>
+      {% if x.evolucion|length > 1 %}
+      <svg class="cm-graf" viewBox="0 0 640 180" role="img" aria-label="Porcentaje de aciertos de sus últimos simulacros">
+        <line x1="20" x2="620" y1="20" y2="20" class="cm-grid"/><line x1="20" x2="620" y1="90" y2="90" class="cm-grid"/><line x1="20" x2="620" y1="160" y2="160" class="cm-eje"/>
+        <text x="0" y="24" class="cm-eje-t">100</text><text x="4" y="94" class="cm-eje-t">50</text><text x="10" y="164" class="cm-eje-t">0</text>
+        <polyline points="{% for p in x.evolucion %}{{ p.x }},{{ p.y }} {% endfor %}" class="cm-linea"/>
+        {% for p in x.evolucion %}<g class="cm-pt"><circle cx="{{ p.x }}" cy="{{ p.y }}" r="12" class="cm-hit"/><circle cx="{{ p.x }}" cy="{{ p.y }}" r="4.5" class="cm-marca"/><title>Simulacro {{ forloop.counter }}: {{ p.v }} %</title></g>{% endfor %}
+        {% with u=x.evolucion|last %}<text x="{{ u.x }}" y="{{ u.y }}" dy="-12" text-anchor="end" class="cm-etq">{{ u.v }} %</text>{% endwith %}
+      </svg>
+      {% elif x.evolucion %}<p class="cm-sub">Lleva un simulacro. Con dos o más verá aquí su línea de evolución.</p>
+      {% else %}<p class="cm-sub">Aún no ha hecho simulacros en esta capacitación.</p>{% endif %}
+      {% if x.evolucion_tabla %}<table class="cm-tabla cm-tabla-mini"><thead><tr><th>Fecha</th><th>Aciertos</th><th>Porcentaje</th></tr></thead>
+        <tbody>{% for s in x.evolucion_tabla %}<tr><td>{{ s.fecha|date:"j M Y"|default:"—" }}</td><td>{{ s.a }} de {{ s.n }}</td><td><b>{{ s.pct }} %</b></td></tr>{% endfor %}</tbody></table>{% endif %}
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

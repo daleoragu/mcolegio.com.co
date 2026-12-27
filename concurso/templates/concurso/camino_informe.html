@@ -10,14 +10,14 @@
       <h1>Mi camino al saber · Informe del colegio</h1>
       <p>Promedio de aciertos por área en las prácticas y simulacros de los estudiantes de cada curso, según la etapa de su grado. Sirve para ver a tiempo qué reforzar, antes de las pruebas oficiales.</p>
     </div>
-    <a class="cm-btn cm-btn-sec" href="{% url 'concurso:camino' %}"><i class="fas fa-route"></i>Ir al camino</a>
   </header>
+  {% include 'concurso/includes/_camino_tabs.html' %}
   {% if not colegio %}<p class="cm-vacio">El informe se ve desde la cuenta del colegio.</p>
   {% elif not filas %}<p class="cm-vacio">Aún no hay cursos con grado de 1.° a 11.°.</p>
   {% else %}<div class="cm-tabla-caja"><table class="cm-tabla">
     <thead><tr><th>Curso</th><th>Etapa</th><th>Practican</th><th>Promedio por área</th></tr></thead>
     <tbody>{% for f in filas %}<tr>
-      <td><b>{{ f.curso.nombre }}</b></td><td>{{ f.etapa.meta }}</td><td>{{ f.activos }} de {{ f.total }}</td>
+      <td><a href="{% url 'concurso:camino_informe_curso' f.curso.pk %}"><b>{{ f.curso.nombre }}</b></a></td><td>{{ f.etapa.meta }}</td><td>{{ f.activos }} de {{ f.total }}</td>
       <td class="cm-celdas">{% for a in f.areas %}<span class="cm-chip" style="--c: {{ a.color }}" title="{{ a.nombre }}">{{ a.nombre }} <b>{% if a.p is None %}—{% else %}{{ a.p }}{% endif %}</b></span>{% endfor %}</td>
     </tr>{% endfor %}</tbody>
   </table></div>{% endif %}
