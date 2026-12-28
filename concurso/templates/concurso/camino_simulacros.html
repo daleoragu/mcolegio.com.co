@@ -28,9 +28,13 @@
       <label>Preguntas<select name="n"><option>10</option><option selected>20</option><option>30</option><option>40</option><option>60</option><option>100</option></select></label>
       <label>Tiempo total<select name="minutos"><option value="0">Sin tiempo</option><option value="20">20 min</option><option value="30" selected>30 min</option><option value="45">45 min</option><option value="60">1 hora</option><option value="90">1 h 30 min</option><option value="120">2 horas</option></select></label>
     </div>
+    {% if individual %}<fieldset class="cm-cursos"><legend>Para mis grupos</legend>
+      {% for g in grupos %}<label class="cm-chip-check"><input type="checkbox" name="grupos" value="{{ g.pk }}">{{ g.nombre }}</label>{% empty %}<small>Aún no tiene grupos en Mis Estudiantes. Puede crearlo igual.</small>{% endfor %}
+      <small class="d-block mt-1">En el plan individual el simulacro se aplica en papel: cuadernillo y hojas con el nombre de cada integrante, que se leen con la cámara en PuntoExacto.</small>
+    </fieldset>{% else %}
     <fieldset class="cm-cursos"><legend>Asignar a los cursos</legend>
       {% for c in cursos %}<label class="cm-chip-check"><input type="checkbox" name="cursos" value="{{ c.pk }}">{{ c.nombre }}</label>{% empty %}<small>No hay cursos de esta etapa en el colegio (revise que los cursos tengan el grado). Puede crearlo igual y asignarlo después.</small>{% endfor %}
-    </fieldset>
+    </fieldset>{% endif %}
     <button class="cm-btn" type="submit"><i class="fas fa-wand-magic-sparkles"></i>Crear simulacro</button>
   </form>
 
@@ -38,7 +42,7 @@
     <h3>Mis simulacros</h3>
     <ul>{% for x in mios %}<li>
       <span><a href="{% url 'concurso:camino_simulacro' x.s.pk %}"><b>{{ x.s.titulo }}</b></a> · {{ x.meta }} · {{ x.n }} preguntas{% if not x.s.activo %} · <em>cerrado</em>{% endif %}</span>
-      <span class="cm-fecha">{% for c in x.s.cursos.all %}{{ c.nombre }}{% if not forloop.last %}, {% endif %}{% empty %}sin cursos{% endfor %}</span>
+      <span class="cm-fecha">{% for c in x.s.cursos.all %}{{ c.nombre }}{% if not forloop.last %}, {% endif %}{% empty %}{% for g in x.s.grupos.all %}{{ g.nombre }}{% if not forloop.last %}, {% endif %}{% empty %}sin cursos{% endfor %}{% endfor %}</span>
       <b>{{ x.hechos }} lo presentaron</b>
     </li>{% endfor %}</ul>
   </section>{% endif %}

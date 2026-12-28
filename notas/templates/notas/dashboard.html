@@ -89,6 +89,10 @@
                     <i class="fas fa-list-check"></i>
                     <span>PuntoExacto</span>
                 </a>
+                <a href="{% url 'concurso:camino_simulacros' %}">
+                    <i class="fas fa-route"></i>
+                    <span>Pruebas tipo Icfes</span>
+                </a>
             {% elif user.groups.all.0.name == 'Estudiantes' %}
                 <a href="{% url 'notas:mi_boletin' %}">
                     <i class="fas fa-file-lines"></i>
@@ -97,6 +101,10 @@
                 <a href="{% url 'notas:mi_observador' %}">
                     <i class="fas fa-book-open-reader"></i>
                     <span>Mi Observador</span>
+                </a>
+                <a href="{% url 'concurso:camino' %}">
+                    <i class="fas fa-route"></i>
+                    <span>Pruebas tipo Icfes</span>
                 </a>
             {% else %}
                 <p>Bienvenido, Administrador. Puede gestionar el sistema desde el panel.</p>

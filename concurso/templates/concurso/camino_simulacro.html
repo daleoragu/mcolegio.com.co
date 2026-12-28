@@ -10,14 +10,14 @@
     <div>
       <h1>{{ sim.titulo }}</h1>
       <p>{{ meta }} · {{ sim.preguntas|length }} preguntas · {% if sim.minutos %}{{ sim.minutos }} min{% else %}sin tiempo{% endif %} ·
-        {% for c in sim.cursos.all %}{{ c.nombre }}{% if not forloop.last %}, {% endif %}{% empty %}sin cursos asignados{% endfor %}</p>
+        {% for c in sim.cursos.all %}{{ c.nombre }}{% if not forloop.last %}, {% endif %}{% empty %}{% for g in sim.grupos.all %}{{ g.nombre }}{% if not forloop.last %}, {% endif %}{% empty %}sin cursos asignados{% endfor %}{% endfor %}</p>
       <p>Sus estudiantes lo encuentran en «Mi camino al saber», en <b>Simulacros de tu colegio</b>. Cuenta el primer intento de cada estudiante.</p>
     </div>
     <form method="post">{% csrf_token %}<input type="hidden" name="accion" value="cerrar">
       <button class="cm-btn cm-btn-sec" type="submit">{% if sim.activo %}<i class="fas fa-lock"></i>Cerrar{% else %}<i class="fas fa-lock-open"></i>Abrir de nuevo{% endif %}</button></form>
   </header>
 
-  {% if hay_colegio %}<section class="cm-acciones-sim">
+  {% if en_papel %}<section class="cm-acciones-sim">
     <div class="cm-accion"><i class="fas fa-print"></i><div><b>Aplicarlo en papel</b>
       <small>Cuadernillo (PDF o Word, con formas A, B, C y D si quiere) y hojas de respuesta con el nombre de cada estudiante. Las hojas se leen con la cámara del celular en PuntoExacto, que saca los informes y pasa la nota.</small>
       <form method="post" action="{% url 'concurso:camino_sim_papel' sim.pk %}" class="cm-botones">{% csrf_token %}
@@ -27,7 +27,7 @@
       </form></div></div>
   </section>{% endif %}
 
-  {% if filas %}<section class="cm-acciones-sim">
+  {% if filas and hay_colegio %}<section class="cm-acciones-sim">
     <div class="cm-accion"><i class="fas fa-file-pdf"></i><div><b>Informes tipo Icfes</b>
       <small>Los mismos de PuntoExacto: puntaje por área y global, niveles de desempeño, percentiles, competencias y preguntas.</small>
       <div class="cm-botones">

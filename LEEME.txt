@@ -1,22 +1,52 @@
-MEJORAS MCOLEGIO - PAQUETE 0242
+MEJORAS MCOLEGIO - PAQUETE 0243
 ================================
 
 ANTES DE NADA
-- Requiere los paquetes 0240 y 0241. No trae migraciones.
+- Requiere los paquetes 0240, 0241 y 0242.
+- Trae una migración nueva (concurso 0038). Después de copiar, ejecute:
+      python manage.py migrate
+  primero en su equipo y después en DigitalOcean.
 
 QUÉ TRAE
-Ingreso más visible a las pruebas tipo Icfes en el Menú Principal:
-- Estudiantes: Académico > «Mi camino al saber · pruebas tipo Icfes».
-- Docentes y administrador:
-    * Académico > «Mi camino al saber · pruebas tipo Icfes» (practicar, informes del colegio);
-    * Notas y evaluación > «Simulacros tipo Icfes» (crear simulacros, imprimir cuadernillo y
-      hojas, informes y pasar la nota), junto a PuntoExacto.
-- Escribiendo «icfes» en el buscador del menú aparecen las dos.
+«Mi camino al saber» (pruebas tipo Icfes) dentro de Mi Salón Virtual:
+
+Estudiantes del colegio
+- Tarjeta «Mi camino al saber» en su panel (Académico, junto a Mi Salón Virtual).
+- Tarjeta grande arriba de sus clases, dentro de Mi Salón Virtual.
+
+Docentes del colegio
+- Menú Principal > Mi salón y portal > «Pruebas tipo Icfes (planeación)».
+- Botón «Pruebas tipo Icfes» en la pantalla de inicio del docente.
+
+Cuenta individual (Mi Salón Virtual sin colegio)
+- Docente: en Planeación aparece la pestaña «Pruebas tipo Icfes» y en el menú lateral el
+  grupo «Pruebas tipo Icfes» (Simulacros y Practicar). También en los accesos rápidos de la
+  Pizarra.
+- El docente arma el simulacro para SUS GRUPOS y lo imprime (cuadernillo y hojas con el
+  nombre de cada integrante) con PuntoExacto.
+- Estudiantes de los grupos (los que entran con el código del grupo): tarjeta
+  «Mi camino al saber» en «Mis clases» y en su menú. Practican, presentan los simulacros
+  de su grupo y ven su avance; todo queda guardado a su nombre y el docente ve los resultados.
 
 ARCHIVOS MODIFICADOS
+  aula/templates/aula/_cabecera_estudiante.html
+  aula/templates/aula/inicio.html
+  aula/templates/aula/mis_clases_estudiante.html
+  concurso/camino.py
+  concurso/camino_informes.py
+  concurso/models.py
+  concurso/templates/concurso/camino_simulacro.html
+  concurso/templates/concurso/camino_simulacros.html
+  concurso/templates/concurso/includes/_camino_tabs.html
+  notas/templates/notas/dashboard.html
+  notas/templates/notas/estudiante/_iconos_estudiante.html
   notas/templates/notas/includes/_topbar.html
+  salon_digital/espacios.py
 
-ARCHIVOS NUEVOS / ELIMINADOS
+ARCHIVOS NUEVOS
+  concurso/migrations/0038_camino_plan_individual.py
+
+ARCHIVOS ELIMINADOS
   (ninguno)
 
 NOTAS
