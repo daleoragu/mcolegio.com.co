@@ -33,7 +33,8 @@ SECCIONES = {
                    ('Rúbricas', 'fa-list-check', 'aula:instrumentos', 'rubricas'),
                    ('Banco de preguntas', 'fa-box-archive', 'aula:banco', 'banco'),
                    ('Mi escala', 'fa-scale-balanced', 'aula:escala', 'escala'),
-                   ('Compartido conmigo', 'fa-inbox', 'aula:compartidos', 'compartidos')],
+                   ('Compartido conmigo', 'fa-inbox', 'aula:compartidos', 'compartidos'),
+                   ('Pruebas tipo Icfes', 'fa-route', 'concurso:camino_simulacros', 'icfes')],
     # Evaluaciones no lleva pestañas: la lista de PuntoExacto ya tiene sus botones (Nuevo examen, Unir exámenes,
     # Ver archivados) y cada página interna su botón «Mis exámenes»; las pestañas los repetían.
     'evaluaciones': [],
@@ -87,6 +88,9 @@ def ubicar(request):
             return 'evaluaciones', 'archivados'
         return 'evaluaciones', 'examenes'
     if app == 'concurso':
+        # Mi camino al saber (pruebas tipo Icfes) es material para los estudiantes: va en Planeación.
+        if nombre and nombre.startswith('camino'):
+            return 'planeacion', 'icfes'
         return 'capacitaciones', ''
     if app == 'aula':
         if nombre and nombre.startswith('evento'):
@@ -106,6 +110,7 @@ LATERAL = {
                              ('Mis documentos', 'fa-folder-open', '/materiales/?ver=banco&abrir=1', True),
                              ('Mis clases', 'fa-chalkboard-user', 'aula:inicio', True),
                              ('Mis exámenes', 'fa-clipboard-check', 'puntoexacto:lista', True),
+                             ('Pruebas tipo Icfes', 'fa-route', 'concurso:camino_simulacros', True),
                              ('Muro de la Sala', 'fa-newspaper', '/chat/colegas/muro/', True),
                              ('Capacitaciones', 'fa-graduation-cap', 'concurso:inicio', True)]),
     ],
@@ -119,6 +124,8 @@ LATERAL = {
                     ('Mis juegos', 'fa-puzzle-piece', 'materiales:juegos', True),
                     ('Rúbricas', 'fa-list-check', 'aula:instrumentos', True),
                     ('Banco de preguntas', 'fa-box-archive', 'aula:banco', True)]),
+        ('Pruebas tipo Icfes', [('Simulacros tipo Icfes', 'fa-clipboard-list', 'concurso:camino_simulacros', True),
+                                ('Practicar (Mi camino al saber)', 'fa-route', 'concurso:camino', True)]),
         ('Compartir', [('Compartido conmigo', 'fa-inbox', 'aula:compartidos', True),
                        ('Biblioteca comunitaria', 'fa-book-bookmark', 'materiales:biblioteca', True)]),
         ('Ajustes', [('Mi escala', 'fa-scale-balanced', 'aula:escala', True)]),

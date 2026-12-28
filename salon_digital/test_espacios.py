@@ -196,7 +196,7 @@ class Espacios(TestCase):
             return [x['nombre'] for g in grupos for x in g['items'] if x['on']]
 
         g = lateral('/materiales/')
-        self.assertEqual([x['titulo'] for x in g], ['Crear', 'Lo mío', 'Compartir', 'Ajustes'])
+        self.assertEqual([x['titulo'] for x in g], ['Crear', 'Lo mío', 'Pruebas tipo Icfes', 'Compartir', 'Ajustes'])
         self.assertEqual(activos(lateral('/materiales/?ver=banco&abrir=1')), ['Mis documentos'])
         self.assertEqual(activos(lateral('/materiales/?ver=crear')), [])    # los atajos de Crear no se marcan
         self.assertEqual(activos(lateral('/aula/instrumentos/')), ['Rúbricas'])

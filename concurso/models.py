@@ -385,7 +385,11 @@ class PreguntaCamino(models.Model):
 
 class IntentoCamino(models.Model):
     """Una práctica de un área o un simulacro completo de una etapa."""
-    usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='intentos_camino')
+    usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='intentos_camino',
+                                null=True, blank=True)
+    # Plan individual: el estudiante de un grupo de Mi Salón Virtual (entra con el código del grupo, sin usuario).
+    integrante = models.ForeignKey('salon_digital.Integrante', on_delete=models.CASCADE, null=True, blank=True,
+                                   related_name='intentos_camino')
     etapa = models.CharField(max_length=4)
     modo = models.CharField(max_length=10, choices=[('practica', 'Práctica'), ('simulacro', 'Simulacro'), ('armado', 'Simulacro armado')])
     area = models.CharField(max_length=12, blank=True)
@@ -414,6 +418,8 @@ class SimulacroCamino(models.Model):
     preguntas = models.JSONField(default=list)  # ids, en el orden en que salen
     minutos = models.PositiveSmallIntegerField(default=0)  # 0 = sin tiempo
     cursos = models.ManyToManyField('notas.Curso', blank=True, related_name='simulacros_camino')
+    # Plan individual (Mi Salón Virtual): los grupos del docente, para imprimir el cuadernillo y las hojas.
+    grupos = models.ManyToManyField('salon_digital.Grupo', blank=True, related_name='simulacros_camino')
     # El examen de PuntoExacto con su cuadernillo y sus hojas de respuesta, si el docente lo quiere aplicar en papel.
     examen_pe = models.ForeignKey('puntoexacto.Examen', on_delete=models.SET_NULL, null=True, blank=True, related_name='+')
     activo = models.BooleanField(default=True)

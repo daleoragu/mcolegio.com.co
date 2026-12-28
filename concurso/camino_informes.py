@@ -294,17 +294,17 @@ def contenido_cuadernillo(sim):
         'columnas': 1, 'nombre': 'linea'})
 
 
-def crear_examen(sim, colegio, docente):
+def crear_examen(sim, colegio, docente, cuenta=None):
     """Crea en PuntoExacto el examen del simulacro: clave, cuadernillo, un bloque por área (para los informes por área),
     la competencia del Icfes como etiqueta de cada pregunta y una hoja de respuestas por estudiante de sus cursos."""
     from puntoexacto.cuadernillo import sincronizar_clave
     from puntoexacto.models import Bloque, Cuadernillo, Examen
-    from puntoexacto.views import _crear_hojas, _sincronizar_preguntas
+    from puntoexacto.views import _crear_hojas, _crear_hojas_grupos, _sincronizar_preguntas
     contenido = contenido_cuadernillo(sim)
     por_id = {p.id: p for p in PreguntaCamino.objects.filter(id__in=sim.preguntas)}
     orden = [por_id[i] for i in sim.preguntas if i in por_id]
     with transaction.atomic():
-        ex = Examen.objects.create(colegio=colegio, docente=docente, titulo=sim.titulo[:160], fecha=timezone.localdate(),
+        ex = Examen.objects.create(colegio=colegio, docente=docente, cuenta=cuenta, titulo=sim.titulo[:160], fecha=timezone.localdate(),
                                    numero_preguntas=len(orden), numero_opciones=max(len(p.opciones) for p in orden),
                                    hojas_por_pagina=1)
         _sincronizar_preguntas(ex)
@@ -315,7 +315,10 @@ def crear_examen(sim, colegio, docente):
             bloques[a] = Bloque.objects.create(examen=ex, orden=i, nombre=AREAS_CAMINO[a]['nombre'])
         for n, p in enumerate(orden, 1):
             ex.preguntas.filter(numero=n).update(bloque=bloques[p.area], etiquetas=(p.competencia or '')[:200])
-        _crear_hojas(ex, [c.pk for c in sim.cursos.all()], 0)
+        if cuenta is not None:
+            _crear_hojas_grupos(ex, cuenta, [g.pk for g in sim.grupos.all()], 0)
+        else:
+            _crear_hojas(ex, [c.pk for c in sim.cursos.all()], 0)
         sim.examen_pe = ex
         sim.save(update_fields=['examen_pe'])
     return ex
@@ -326,16 +329,20 @@ def en_papel(request, pk):
     """Imprimir el cuadernillo y las hojas de respuesta: se hace en PuntoExacto (que también lee las hojas con la
     cámara y saca los informes). La primera vez se crea el examen; después se abre el mismo."""
     from notas.models import Docente
+    from .camino import _cuenta_individual
     sim = simulacro_de(request, pk)
     colegio = getattr(request, 'colegio', None)
-    if colegio is None or sim.colegio_id not in (None, colegio.id):
-        return HttpResponseForbidden('Para imprimir, entre por la cuenta de su colegio.')
+    cuenta = _cuenta_individual(request)
+    if colegio is None and cuenta is None:
+        return HttpResponseForbidden('Para imprimir, entre por la cuenta de su colegio o por Mi Salón Virtual.')
+    if colegio is not None and sim.colegio_id not in (None, colegio.id):
+        return HttpResponseForbidden('Este simulacro es de otro colegio.')
     if request.method != 'POST':
         return redirect('concurso:camino_simulacro', pk=sim.pk)
     ex = sim.examen_pe
     if ex is None or request.POST.get('rehacer'):
-        docente = Docente.objects.filter(user=request.user, colegio=colegio).first()
-        ex = crear_examen(sim, colegio, docente)
+        docente = Docente.objects.filter(user=request.user, colegio=colegio).first() if colegio else None
+        ex = crear_examen(sim, colegio, docente, cuenta)
         messages.success(request, f'Se creó el examen «{ex.titulo}» en PuntoExacto con su cuadernillo, la clave, un bloque '
                                   f'por área y una hoja de respuestas por estudiante. Desde aquí lo imprime y, al '
                                   f'escanear las hojas, salen los informes.')

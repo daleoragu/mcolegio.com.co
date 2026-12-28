@@ -387,3 +387,100 @@ class DocenteInformesYNota(ColegioDePrueba):
         self.assertContains(r, f'est={ana.user_id}')
         self.assertEqual(self.cliente(self.estudiantes[1].user).get(
             reverse('concurso:camino_avance') + f'?est={ana.user_id}').status_code, 403)
+
+
+from django.test import Client  # noqa: E402
+
+
+class CaminoPlanIndividual(TestCase):
+    """El docente de Mi Salón Virtual (sin colegio) arma el simulacro para sus grupos y lo imprime con PuntoExacto."""
+
+    @classmethod
+    def setUpTestData(cls):
+        from django.contrib.auth.models import User
+        from salon_digital.models import Cuenta, Grupo, Integrante
+        from concurso.camino import cargar_camino
+        cargar_camino()
+        cls.u = User.objects.create_user('profe_ind', password='x')
+        cls.cuenta = Cuenta.objects.create(usuario=cls.u, slug='profeind', nombre_publico='Profe', estado='verificada',
+                                           plan='ilimitado')
+        cls.grupo = Grupo.objects.create(propietario=cls.cuenta, nombre='11-01')
+        for a, n in (('Rojas', 'Ana'), ('Pérez', 'Luis')):
+            Integrante.objects.create(grupo=cls.grupo, apellidos=a, nombres=n)
+
+    def test_simulacro_para_grupos_y_en_papel(self):
+        c = Client()
+        c.force_login(self.u)
+        r = c.get(reverse('concurso:camino_simulacros') + '?etapa=e11')
+        self.assertContains(r, 'Para mis grupos')
+        self.assertContains(r, '11-01')
+        c.post(reverse('concurso:camino_simulacros'), {'etapa': 'e11', 'titulo': 'Saber 11 · grupo', 'n': '10',
+                                                       'grupos': [self.grupo.pk]})
+        from concurso.models import SimulacroCamino
+        sim = SimulacroCamino.objects.get(titulo='Saber 11 · grupo')
+        self.assertEqual(list(sim.grupos.all()), [self.grupo])
+        self.assertContains(c.get(reverse('concurso:camino_simulacro', args=[sim.pk])), 'Imprimir cuadernillo')
+        r = c.post(reverse('concurso:camino_sim_papel', args=[sim.pk]), {'destino': 'hojas'})
+        sim.refresh_from_db()
+        ex = sim.examen_pe
+        self.assertEqual((ex.cuenta, ex.colegio), (self.cuenta, None))
+        self.assertEqual(ex.hojas.count(), 2)
+        self.assertRedirects(r, reverse('puntoexacto:hojas', args=[ex.pk]), fetch_redirect_response=False)
+
+    def test_planeacion_lleva_las_pruebas_tipo_icfes(self):
+        c = Client()
+        c.force_login(self.u)
+        r = c.get(reverse('concurso:camino_simulacros'))
+        self.assertEqual(r.context['espacio_actual'], 'planeacion')
+        self.assertContains(r, 'Pruebas tipo Icfes')
+        self.assertContains(c.get(reverse('materiales:lista')), reverse('concurso:camino_simulacros'))
+
+
+class CaminoIntegrante(TestCase):
+    """El estudiante de un grupo del plan individual entra con el código del grupo (sin usuario) y practica."""
+
+    @classmethod
+    def setUpTestData(cls):
+        from django.contrib.auth.models import User
+        from salon_digital.models import Cuenta, Grupo, Integrante
+        from concurso.camino import cargar_camino
+        cargar_camino()
+        u = User.objects.create_user('profe_int', password='x')
+        cuenta = Cuenta.objects.create(usuario=u, slug='profeint', nombre_publico='Profe', estado='verificada', plan='ilimitado')
+        cls.grupo = Grupo.objects.create(propietario=cuenta, nombre='9-02')
+        cls.integ = Integrante.objects.create(grupo=cls.grupo, apellidos='Rojas', nombres='Ana')
+        cls.profe = u
+
+    def _cliente(self):
+        from salon_digital import identidad
+        c = Client()
+        s = c.session
+        s[identidad.CLAVE_SESION] = {'integrante': self.integ.pk}
+        s.save()
+        return c
+
+    def test_practica_y_avance_a_nombre_del_integrante(self):
+        import json
+        from concurso.models import IntentoCamino, SimulacroCamino
+        c = self._cliente()
+        self.assertEqual(c.get(reverse('concurso:camino') + '?etapa=e9').status_code, 200)
+        d = c.get(reverse('concurso:camino_preguntas', args=['e9']) + '?area=matematicas').json()
+        resp = [{'id': p['id'], 'r': 0} for p in d['preguntas']]
+        r = c.post(reverse('concurso:camino_guardar'), json.dumps({'etapa': 'e9', 'modo': 'practica', 'area': 'matematicas',
+                                                                     'respuestas': resp}), content_type='application/json')
+        self.assertTrue(r.json()['ok'])
+        it = IntentoCamino.objects.get()
+        self.assertEqual((it.integrante, it.usuario), (self.integ, None))
+        self.assertEqual(c.get(reverse('concurso:camino_avance') + '?etapa=e9').status_code, 200)
+        # El simulacro del profe para su grupo le aparece y el profe ve el resultado con el nombre.
+        sim = SimulacroCamino.objects.create(creador=self.profe, titulo='Sim 9', etapa='e9', preguntas=[p['id'] for p in d['preguntas']])
+        sim.grupos.add(self.grupo)
+        self.assertContains(c.get(reverse('concurso:camino') + '?etapa=e9'), 'Sim 9')
+        c.post(reverse('concurso:camino_guardar'), json.dumps({'etapa': 'e9', 'modo': 'practica', 'sim': sim.pk,
+                                                               'respuestas': resp}), content_type='application/json')
+        p = Client()
+        p.force_login(self.profe)
+        self.assertContains(p.get(reverse('concurso:camino_simulacro', args=[sim.pk])), 'Ana')
+
+    def test_sin_codigo_pide_entrar(self):
+        self.assertEqual(Client().get(reverse('concurso:camino')).status_code, 302)
