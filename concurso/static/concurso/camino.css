@@ -308,3 +308,45 @@
 .cm-nota-pasar small { color: var(--gris); }
 .cm-alerta { color: #b91c1c !important; }
 .cm-ajeno [data-accion] { display: none !important; }
+
+/* --- Estilo Khan (como Capacitaciones): barra lateral, cuadros de habilidades y retos --- */
+.mc-camino.cd{max-width:1320px}
+.cm-k{margin-top:14px}
+.cm-k .cd-lado{top:76px}
+.cm-k .cd-uk-fila .cd-cu{width:26px;height:26px}
+.cm-acciones-rapidas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.cm-k .cd-desafio{margin-top:22px}
+.cm-sim{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.cm-sim span{color:#475569;font-weight:600}
+.cm-sim span i{margin-right:6px}
+.cm-crear-enl{display:flex;align-items:center;gap:14px;margin:14px 0;padding:14px 18px;border:1px dashed #a5b4fc;border-radius:14px;background:#f8faff;color:#1e1b4b;text-decoration:none}
+.cm-crear-enl>i:first-child{font-size:1.3rem;color:#4f46e5}
+.cm-crear-enl span{flex:1;display:flex;flex-direction:column}
+.cm-crear-enl small{color:#64748b}
+.cm-crear-enl:hover{background:#eef2ff;border-style:solid}
+.cm-retos{list-style:none;margin:0;padding:0;border:1px solid #e2e8f0;border-radius:14px;background:#fff;overflow:hidden}
+.cm-reto{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.cm-reto+.cm-reto{border-top:1px solid #f1f5f9}
+.cm-reto-cu{width:30px!important;height:30px!important;border-radius:6px!important}
+.cm-reto-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cm-reto-txt small{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#64748b}
+.cm-reto-txt b{font-size:1rem;color:#0f172a}
+.cm-reto-est{font-size:.8rem;color:#64748b}
+.cm-reto-unidad{background:#fffbeb}
+.cm-retos .cm-peso{align-self:flex-start}
+@media (max-width:600px){.cm-reto{flex-wrap:wrap}.cm-reto .cm-btn{width:100%}}
+/* Crear simulacro */
+.cm-ensayos{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.cm-ensayo .cm-btn{flex:none}
+.cm-ensayo{--c:#4f46e5;display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #e2e8f0;border-left:5px solid var(--c);border-radius:14px;background:#fff}
+.cm-ensayo>i{font-size:1.4rem;color:var(--c);width:30px;text-align:center}
+.cm-ensayo>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.cm-ensayo small{color:#64748b;font-size:.8rem}
+.cm-ensayo-full{--c:#16a34a;grid-column:1/-1;background:linear-gradient(90deg,#f0fdf4,#fff)}
+.cm-ensayo-debil{--c:#ea580c;grid-column:1/-1;background:linear-gradient(90deg,#fff7ed,#fff)}
+.cm-armar-pasos{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px}
+.cm-armar-pasos fieldset{margin-bottom:14px}
+.cm-armar-pasos legend{font-size:1rem;font-weight:800;color:#0f172a;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.cm-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#4f46e5;color:#fff;font-size:.85rem}
+.cm-chip-check .cd-cu{width:9px;height:9px;border-radius:50%;margin-right:2px;border-width:1px}
+.cm-btn-grande{font-size:1.05rem;padding:10px 22px}

@@ -1,5 +1,6 @@
 <nav class="cm-tabs" aria-label="Secciones de Mi camino al saber">
   <a href="{% url 'concurso:camino' %}{% if etapa %}?etapa={{ etapa }}{% endif %}" class="{% if pestana == 'practicar' %}activa{% endif %}"><i class="fas fa-pen-to-square"></i>Practicar</a>
+  <a href="{% url 'concurso:camino_crear' %}{% if etapa %}?etapa={{ etapa }}{% endif %}" class="{% if pestana == 'crear' %}activa{% endif %}"><i class="fas fa-sliders"></i>Crear simulacro</a>
   <a href="{% url 'concurso:camino_avance' %}{% if etapa %}?etapa={{ etapa }}{% endif %}" class="{% if pestana == 'avance' %}activa{% endif %}"><i class="fas fa-chart-line"></i>Mi avance</a>
   {% if informe or not request.colegio and request.user.cuenta_salon %}<a href="{% url 'concurso:camino_simulacros' %}{% if etapa %}?etapa={{ etapa }}{% endif %}" class="{% if pestana == 'simulacros' %}activa{% endif %}"><i class="fas fa-clipboard-list"></i>Simulacros para mis cursos</a>{% endif %}
   {% if informe %}  <a href="{% url 'concurso:camino_informe' %}" class="{% if pestana == 'informe' %}activa{% endif %}"><i class="fas fa-chart-column"></i>Informe del colegio</a>{% endif %}

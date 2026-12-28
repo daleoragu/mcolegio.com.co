@@ -1,54 +1,49 @@
-MEJORAS MCOLEGIO - PAQUETE 0243
+MEJORAS MCOLEGIO - PAQUETE 0244
 ================================
 
 ANTES DE NADA
-- Requiere los paquetes 0240, 0241 y 0242.
-- Trae una migración nueva (concurso 0038). Después de copiar, ejecute:
-      python manage.py migrate
-  primero en su equipo y después en DigitalOcean.
+- Requiere el paquete 0243 (con su migración concurso 0038 ya corrida).
+- Este paquete NO trae migraciones.
 
 QUÉ TRAE
-«Mi camino al saber» (pruebas tipo Icfes) dentro de Mi Salón Virtual:
+«Mi camino al saber» con el estilo de Khan Academy de Capacitaciones:
 
-Estudiantes del colegio
-- Tarjeta «Mi camino al saber» en su panel (Académico, junto a Mi Salón Virtual).
-- Tarjeta grande arriba de sus clases, dentro de Mi Salón Virtual.
+Pestaña «Practicar» (retos)
+- Barra lateral como la de Capacitaciones: la etapa es el curso y cada área es una unidad,
+  con su barra de dominio. Abajo: «Desafío de la etapa» y «Crear simulacro».
+- Cuadrícula de unidades: cada cuadro es una habilidad del Icfes y su color muestra el nivel
+  (Sin empezar, Intentado, Familiar, Competente, Dominado). Al tocarlo empieza su RETO.
+  La estrella es el reto de la unidad (toda el área).
+- «¡A continuación para ti!» marca la unidad recomendada; botones «Siguiente reto recomendado»
+  y «Repasar mis errores».
+- Desafío de la etapa: el simulacro tipo Icfes con reloj.
+- La página de cada unidad muestra sus retos en orden (lección 1, 2, 3…), con el porcentaje
+  de la prueba, la descripción, el nivel y el botón Empezar / Seguir / Repasar.
 
-Docentes del colegio
-- Menú Principal > Mi salón y portal > «Pruebas tipo Icfes (planeación)».
-- Botón «Pruebas tipo Icfes» en la pantalla de inicio del docente.
-
-Cuenta individual (Mi Salón Virtual sin colegio)
-- Docente: en Planeación aparece la pestaña «Pruebas tipo Icfes» y en el menú lateral el
-  grupo «Pruebas tipo Icfes» (Simulacros y Practicar). También en los accesos rápidos de la
-  Pizarra.
-- El docente arma el simulacro para SUS GRUPOS y lo imprime (cuadernillo y hojas con el
-  nombre de cada integrante) con PuntoExacto.
-- Estudiantes de los grupos (los que entran con el código del grupo): tarjeta
-  «Mi camino al saber» en «Mis clases» y en su menú. Practican, presentan los simulacros
-  de su grupo y ven su avance; todo queda guardado a su nombre y el docente ve los resultados.
+Pestaña nueva «Crear simulacro» (como los ensayos de Puntaje Nacional)
+- Ensayos listos: Ensayo completo de la etapa, «Refuerza lo que más te cuesta» (solo las
+  habilidades que aún no domina) y un ensayo por cada área.
+- Arma el tuyo, por pasos: 1) áreas y temas (cada tema con el color de su nivel),
+  2) cantidad, tiempo y cuándo ver las respuestas. Botón «Crear y empezar».
+- «Mis simulacros creados» con fecha, áreas, preguntas y resultado.
 
 ARCHIVOS MODIFICADOS
-  aula/templates/aula/_cabecera_estudiante.html
-  aula/templates/aula/inicio.html
-  aula/templates/aula/mis_clases_estudiante.html
   concurso/camino.py
-  concurso/camino_informes.py
-  concurso/models.py
-  concurso/templates/concurso/camino_simulacro.html
-  concurso/templates/concurso/camino_simulacros.html
+  concurso/static/concurso/camino.css
+  concurso/static/concurso/camino.js
+  concurso/templates/concurso/camino.html
+  concurso/templates/concurso/camino_area.html
   concurso/templates/concurso/includes/_camino_tabs.html
-  notas/templates/notas/dashboard.html
-  notas/templates/notas/estudiante/_iconos_estudiante.html
-  notas/templates/notas/includes/_topbar.html
-  salon_digital/espacios.py
+  concurso/urls.py
 
 ARCHIVOS NUEVOS
-  concurso/migrations/0038_camino_plan_individual.py
+  concurso/templates/concurso/camino_crear.html
+  concurso/templates/concurso/includes/_camino_etapas.html
+  concurso/templates/concurso/includes/_camino_lado.html
 
 ARCHIVOS ELIMINADOS
   (ninguno)
 
 NOTAS
-- Refresque con Ctrl+F5.
+- Cambiaron archivos CSS y JavaScript: refresque con Ctrl+F5.
 - No incluye config/settings.py: conserve el suyo.

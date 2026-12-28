@@ -10,6 +10,7 @@ urlpatterns = [
     path('camino/preguntas/<str:etapa>/', camino.preguntas, name='camino_preguntas'),
     path('camino/guardar/', camino.guardar, name='camino_guardar'),
     path('camino/zona/', camino.guardar_zona, name='camino_zona'),
+    path('camino/crear/', camino.crear, name='camino_crear'),
     path('camino/avance/', camino.avance, name='camino_avance'),
     path('camino/informe/', camino.informe, name='camino_informe'),
     path('camino/informe/<int:curso>/', camino.informe_curso, name='camino_informe_curso'),

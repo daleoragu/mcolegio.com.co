@@ -197,6 +197,32 @@ def _resumen(usuario, etapa):
     return res
 
 
+def _dom_etapa(lista):
+    habs = [h for u in lista for h in u['habs']]
+    return round(100 * sum(h['nivel']['id'] for h in habs) / (4 * len(habs))) if habs else 0
+
+
+@con_acceso
+def crear(request):
+    """Crear simulacro (como los ensayos de los preuniversitarios): áreas, habilidades, cantidad, tiempo y cuándo ver las
+    respuestas; además ensayos listos (completo tipo Icfes, por área y «refuerza lo que más te cuesta»)."""
+    grado = _grado(request.user) if request.user.is_authenticated else None
+    propia = etapa_de_grado(grado) if grado is not None else ''
+    etapa = request.GET.get('etapa') if request.GET.get('etapa') in ETAPAS_CAMINO else (propia or 'e11')
+    lista = unidades(request, etapa)
+    debiles = [f"{u['id']}|{h['nombre']}" for u in lista for h in u['habs'] if h['nivel']['id'] <= 2 and h['n']]
+    from .datos.camino_icfes import FORMATO
+    fmt = FORMATO.get(etapa) or {}
+    hechos = [{'fecha': it.creado, 'puntaje': it.puntaje, 'global': it.puntaje_global, 'n': sum(t for _, t in it.areas.values()),
+               'areas': ', '.join(AREAS_CAMINO[a]['nombre'] for a in it.areas if a in AREAS_CAMINO)}
+              for it in IntentoCamino.objects.filter(**quien(request), etapa=etapa, modo='armado', simulacro__isnull=True)[:12]]
+    return render(request, 'concurso/camino_crear.html', {
+        'base': _base(request), 'etapas': ETAPAS_CAMINO, 'etapa': etapa, 'e': ETAPAS_CAMINO[etapa], 'propia': propia,
+        'areas': lista, 'unidades': lista, 'dom_etapa': _dom_etapa(lista), 'debiles': ','.join(debiles), 'n_debiles': len(debiles),
+        'formato': fmt, 'hechos': hechos, 'pestana': 'crear', 'informe': _puede_ver_informe(request),
+    })
+
+
 def _cuantas(etapa, area, q):
     return PreguntaCamino.objects.filter(q, etapa=etapa, area=area, activa=True).count()
 
@@ -210,19 +236,10 @@ def inicio(request):
     dep, mun, fuente = zona_de(request)
     q = filtro_zona(dep, mun)
     yo = quien(request)
-    resumen = _resumen(yo, etapa)
-    areas = [{'id': a, **AREAS_CAMINO[a], **resumen[a], 'n': _cuantas(etapa, a, q),
-              'n_ctx': PreguntaCamino.objects.filter(q, etapa=etapa, area=a, activa=True).exclude(alcance='general').count()}
-             for a in e['areas']]
-    n_sim = sum(min(POR_AREA_SIM, x['n']) for x in areas)
-    dom = dominio(yo, etapa)
-    comps = {}
-    for ar, c in PreguntaCamino.objects.filter(q, etapa=etapa, activa=True).values_list('area', 'competencia').distinct():
-        comps.setdefault(ar, set()).add(c)
+    areas = unidades(request, etapa)
     for x in areas:
-        cs = sorted(comps.get(x['id'], []))
-        x['comps'] = cs
-        x['dominio'] = round(100 * sum(nivel_de(dom.get((x['id'], c), [])) for c in cs) / (4 * len(cs))) if cs else 0
+        x['comps'] = [h['nombre'] for h in x['habs']]
+    n_sim = sum(min(POR_AREA_SIM, x['n']) for x in areas)
     from .datos.camino_icfes import FORMATO, GUIAS
     fmt = FORMATO.get(etapa)
     formato = None
@@ -238,7 +255,8 @@ def inicio(request):
                        'que': AREAS_CAMINO[it.area]['nombre'] if it.area in AREAS_CAMINO else 'Simulacro completo',
                        'simulacro': it.modo == 'simulacro'}
                       for it in IntentoCamino.objects.filter(**yo, etapa=etapa)[:8]],
-        'informe': _puede_ver_informe(request),
+        'informe': _puede_ver_informe(request), 'niveles': NIVELES, 'dom_etapa': _dom_etapa(areas), 'unidades': areas,
+        'hay_fallas': bool(falladas_ids(yo, etapa)),
         'zona': {'dep': dep, 'mun': mun, 'fuente': fuente, 'texto': zonas.describir(dep, mun)},
         'departamentos': sorted(((k, v[0]) for k, v in zonas.DEPARTAMENTOS.items()), key=lambda x: zonas.slug(x[1])),
     })
@@ -500,16 +518,10 @@ def dominio(usuario, etapa):
     return {k: v[-ULTIMAS:] for k, v in hist.items()}
 
 
-@con_acceso
-def area(request, etapa, area):
-    """La unidad del área: sus habilidades con el nivel de dominio de cada una, como en Khan Academy."""
-    if etapa not in ETAPAS_CAMINO or area not in ETAPAS_CAMINO[etapa]['areas']:
-        raise Http404
-    dep, mun, _ = zona_de(request)
-    base = PreguntaCamino.objects.filter(filtro_zona(dep, mun), etapa=etapa, area=area, activa=True)
-    dom = dominio(quien(request), etapa)
+def habilidades_de(etapa, area, q, dom):
+    """Las habilidades del área en el orden oficial del Icfes, cada una con su nivel de dominio (cuadros estilo Khan)."""
     comps = {}
-    for c in base.values_list('competencia', flat=True):
+    for c in PreguntaCamino.objects.filter(q, etapa=etapa, area=area, activa=True).values_list('competencia', flat=True):
         comps[c] = comps.get(c, 0) + 1
     from .datos.camino_icfes import COMPETENCIAS
     oficiales = COMPETENCIAS.get(etapa, {}).get(area, [])
@@ -522,11 +534,44 @@ def area(request, etapa, area):
         habilidades.append({'nombre': c, 'n': n, 'nivel': NIVELES[nv], 'resp': len(ac),
                             'pct': round(100 * sum(ac) / len(ac)) if ac else None,
                             'peso': info.get(c, (None, ''))[0], 'desc': info.get(c, (None, ''))[1]})
+    return habilidades
+
+
+def unidades(request, etapa, dom=None):
+    """Las áreas de la etapa como unidades del curso: habilidades con su nivel, dominio y último resultado de la unidad."""
+    dep, mun, _ = zona_de(request)
+    q = filtro_zona(dep, mun)
+    yo = quien(request)
+    dom = dominio(yo, etapa) if dom is None else dom
+    resumen = _resumen(yo, etapa)
+    salida = []
+    for i, a in enumerate(ETAPAS_CAMINO[etapa]['areas'], 1):
+        habs = habilidades_de(etapa, a, q, dom)
+        total = 4 * len(habs)
+        pct = round(100 * sum(h['nivel']['id'] for h in habs) / total) if total else 0
+        salida.append({'id': a, 'i': i, **AREAS_CAMINO[a], **resumen[a], 'habs': habs, 'dominio': pct,
+                       'n': sum(h['n'] for h in habs),
+                       'n_ctx': PreguntaCamino.objects.filter(q, etapa=etapa, area=a, activa=True).exclude(alcance='general').count()})
+    pend = [u for u in salida if u['n'] and u['dominio'] < 100]
+    if pend:
+        min(pend, key=lambda u: u['dominio'])['rec'] = True
+    return salida
+
+
+@con_acceso
+def area(request, etapa, area):
+    """La unidad del área: sus habilidades con el nivel de dominio de cada una, como en Khan Academy."""
+    if etapa not in ETAPAS_CAMINO or area not in ETAPAS_CAMINO[etapa]['areas']:
+        raise Http404
+    lista = unidades(request, etapa)
+    u = next(x for x in lista if x['id'] == area)
+    habilidades = u['habs']
     puntos = sum(h['nivel']['id'] for h in habilidades)
     total = 4 * len(habilidades) or 1
     return render(request, 'concurso/camino_area.html', {
         'base': _base(request), 'etapa': etapa, 'e': ETAPAS_CAMINO[etapa], 'area': area, 'a': AREAS_CAMINO[area],
-        'habilidades': habilidades, 'niveles': NIVELES, 'dominio_pct': round(100 * puntos / total),
+        'habilidades': habilidades, 'niveles': NIVELES, 'dominio_pct': round(100 * puntos / total), 'u': u,
+        'unidades': lista, 'dom_etapa': _dom_etapa(lista), 'pestana': 'practicar', 'informe': _puede_ver_informe(request),
         'cuenta': {nv['id']: sum(1 for h in habilidades if h['nivel']['id'] == nv['id']) for nv in NIVELES},
     })
 
