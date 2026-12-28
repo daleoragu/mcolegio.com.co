@@ -746,7 +746,7 @@
               <div class="cd-portada-arte" aria-hidden="true"><span class="f1"></span><span class="f2"></span><span class="f3"></span><em class="s1">π</em><em class="s2">√</em><em class="s3">%</em><em class="s4">∑</em>
                 ${pj && raiz.dataset.personajes ? `<img src="${raiz.dataset.personajes}personaje-${pj}-${expr}.webp" alt="">` : ''}</div>
             </div>
-            <div class="cd-portada-pie"><span class="small text-muted">${sim ? 'Sin pistas, como en la prueba real.' : 'Puede pedir pistas en cada pregunta.'}</span>
+            <div class="cd-portada-pie"><span class="small text-muted">${sim ? 'Sin pistas, como en la prueba real.' : 'Puede pedir pistas en cada pregunta; si usa una, esa pregunta no suma al dominio (como en Khan Academy).'}</span>
               <button type="button" class="btn btn-primary btn-lg px-4" data-accion="vamos">Vamos</button></div>
           </div>`;
         const b = $('[data-accion="vamos"]'); if (b) b.focus({preventScroll: true});
@@ -760,7 +760,7 @@
     const fmt = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
     function pintarReloj() { const r = $('#cd-reloj'); if (r && prueba) { const q = prueba.hasta - Date.now(); r.textContent = fmt(q); r.classList.toggle('poco', q < 300000); } }
     // Pistas como en Khan Academy: primero las escritas para la pregunta y luego se descartan dos opciones incorrectas
-    // con su razón. Responder bien con pista cuenta como medio acierto en el reto y no sube la caja de repaso.
+    // con su razón. Como en Khan Academy, responder bien con pista no suma al dominio y no sube la caja de repaso.
     function pistasDe(it) {
         if (it.pistas) return it.pistas;
         const q = it.q, letras = 'ABCD', l = (q.pi || []).map(x => ({t: x}));
@@ -803,7 +803,7 @@
         const ps = sim ? [] : pistasDe(it), pv = it.pv || 0;
         const pistasHtml = !sim && ps.length ? `<div class="cd-pistas">${ps.slice(0, pv).map((p, i) => `<div class="cd-pista"><i class="fas fa-lightbulb me-1"></i><b>Pista ${i + 1}.</b> ${texto(p.t)}</div>`).join('')}
             ${!resp && pv < ps.length ? `<button class="btn btn-sm btn-outline-warning" data-accion="pista"><i class="fas fa-lightbulb me-1"></i>${pv ? 'Otra pista' : 'Pedir una pista'} (${pv + 1} de ${ps.length})</button>` : ''}</div>` : '';
-        const fb = !sim && resp ? `<div class="cd-fb ${it.resp === q.k ? 'bien' : 'mal'}"><b>${it.resp === q.k ? `<i class="fas fa-check me-1"></i>¡Correcto${pv ? ', con ayuda de ' + (pv === 1 ? 'una pista' : pv + ' pistas') : ''}!` : `<i class="fas fa-xmark me-1"></i>La respuesta es la ${letras[it.orden.indexOf(q.k)]}.`}</b>${porqueHtml(it)}${guiaDe(q) ? `<a class="cd-fb-guia" href="${guiaDe(q)}" target="_blank" rel="noopener"><i class="fas fa-book-open me-1"></i>Estudiar la guía de ${esc(q.t)}</a>` : ''}</div>` : '';
+        const fb = !sim && resp ? `<div class="cd-fb ${it.resp === q.k ? 'bien' : 'mal'}"><b>${it.resp === q.k ? `<i class="fas fa-check me-1"></i>¡Correcto${pv ? ', con ayuda de ' + (pv === 1 ? 'una pista' : pv + ' pistas') : ''}!${pv ? '<small class="d-block fw-normal">Con pista no suma al dominio: cuando la responda sin ayuda, sí contará.</small>' : ''}` : `<i class="fas fa-xmark me-1"></i>La respuesta es la ${letras[it.orden.indexOf(q.k)]}.`}</b>${porqueHtml(it)}${guiaDe(q) ? `<a class="cd-fb-guia" href="${guiaDe(q)}" target="_blank" rel="noopener"><i class="fas fa-book-open me-1"></i>Estudiar la guía de ${esc(q.t)}</a>` : ''}</div>` : '';
         $('#cd-prueba').innerHTML = `<div class="cd-barra-prueba">
             <button class="btn btn-sm btn-outline-secondary" data-accion="salir"><i class="fas fa-arrow-left me-1"></i>Salir</button>
             <span class="flex-grow-1 small fw-semibold">${esc(P.titulo)} · Pregunta ${P.idx + 1} de ${P.items.length}</span>
@@ -892,7 +892,7 @@
         const cambios = [];
         if (P.dominio) {
             const porT = {};
-            for (const it of P.items) if (it.q.t) { const k = it.q.c + '|' + it.q.t, x = porT[k] = porT[k] || [0, 0, it.q.t]; x[1]++; if (it.resp === it.q.k) x[0] += it.pv ? 0.5 : 1; }
+            for (const it of P.items) if (it.q.t) { const k = it.q.c + '|' + it.q.t, x = porT[k] = porT[k] || [0, 0, it.q.t]; x[1]++; if (it.resp === it.q.k && !it.pv) x[0] += 1; }
             for (const [k, [a, n, t]] of Object.entries(porT)) {
                 if (P.dominio === 'reto' ? k !== P.reto : n < 2) continue;
                 const antes = nivel(k); anotarTema(k, a / n * 100); cambios.push({t, antes, despues: nivel(k)});
@@ -911,7 +911,7 @@
         const debil = Object.entries(comp).filter(([, [a, n]]) => n >= 3).sort((x, y) => x[1][0] / x[1][1] - y[1][0] / y[1][1])[0];
         $('#cd-prueba').innerHTML = `<div class="cd-resultado">
             <div class="cd-res-cifra ${pct >= 80 ? 'bien' : pct >= 60 ? 'medio' : 'bajo'}">${pct}%</div>
-            <div class="fw-bold">${bien} de ${P.items.length} correctas${sim ? ` · ${Math.round(seg / 60)} min` : ''}${P.items.some(x => x.pv && x.resp === x.q.k) ? ` <span class="small text-muted">(${P.items.filter(x => x.pv && x.resp === x.q.k).length} con pista)</span>` : ''}</div>
+            <div class="fw-bold">${bien} de ${P.items.length} correctas${sim ? ` · ${Math.round(seg / 60)} min` : ''}${P.items.some(x => x.pv && x.resp === x.q.k) ? ` <span class="small text-muted">(${P.items.filter(x => x.pv && x.resp === x.q.k).length} con pista: no suman al dominio)</span>` : ''}</div>
             ${P.cnsc ? cnscHtml(P) : ''}
             ${cambios.length ? `<div class="cd-cambios">${cambios.map(c => `<div class="${c.despues > c.antes ? 'sube' : c.despues < c.antes ? 'baja' : ''}"><span>${esc(c.t)}</span>${insignia(c.antes, true)}<i class="fas fa-arrow-right"></i>${insignia(c.despues)}${c.despues > c.antes && c.despues >= 2 ? '<b class="ms-1">¡Subió de nivel!</b>' : ''}</div>`).join('')}</div>` : ''}
             ${P.dominio === 'reto' && cambios.length && cambios[0].despues < 4 ? `<div class="small text-muted mt-1">${cambios[0].despues >= 3 ? 'Para «Dominado» necesita 90% o más en el próximo reto.' : 'Repase la guía del tema y vuelva a intentarlo: cada reto trae preguntas en otro orden.'}</div>` : ''}

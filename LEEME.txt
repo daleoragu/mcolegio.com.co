@@ -1,49 +1,39 @@
-MEJORAS MCOLEGIO - PAQUETE 0244
+MEJORAS MCOLEGIO · PAQUETE 0246
 ================================
 
-ANTES DE NADA
-- Requiere el paquete 0243 (con su migración concurso 0038 ya corrida).
-- Este paquete NO trae migraciones.
+ANTES DE EMPEZAR
+- Este paquete va después del 0245 (que trae la migración 0039). Si no lo ha instalado, instálelo primero.
+- Después de copiar los archivos ejecute, primero en su computador y luego en DigitalOcean:
+      python manage.py migrate
+  Debe aparecer: Applying concurso.0040_camino_mat_grados... OK
 
 QUÉ TRAE
-«Mi camino al saber» con el estilo de Khan Academy de Capacitaciones:
-
-Pestaña «Practicar» (retos)
-- Barra lateral como la de Capacitaciones: la etapa es el curso y cada área es una unidad,
-  con su barra de dominio. Abajo: «Desafío de la etapa» y «Crear simulacro».
-- Cuadrícula de unidades: cada cuadro es una habilidad del Icfes y su color muestra el nivel
-  (Sin empezar, Intentado, Familiar, Competente, Dominado). Al tocarlo empieza su RETO.
-  La estrella es el reto de la unidad (toda el área).
-- «¡A continuación para ti!» marca la unidad recomendada; botones «Siguiente reto recomendado»
-  y «Repasar mis errores».
-- Desafío de la etapa: el simulacro tipo Icfes con reloj.
-- La página de cada unidad muestra sus retos en orden (lección 1, 2, 3…), con el porcentaje
-  de la prueba, la descripción, el nivel y el botón Empezar / Seguir / Repasar.
-
-Pestaña nueva «Crear simulacro» (como los ensayos de Puntaje Nacional)
-- Ensayos listos: Ensayo completo de la etapa, «Refuerza lo que más te cuesta» (solo las
-  habilidades que aún no domina) y un ensayo por cada área.
-- Arma el tuyo, por pasos: 1) áreas y temas (cada tema con el color de su nivel),
-  2) cantidad, tiempo y cuándo ver las respuestas. Botón «Crear y empezar».
-- «Mis simulacros creados» con fecha, áreas, preguntas y resultado.
-
-ARCHIVOS MODIFICADOS
-  concurso/camino.py
-  concurso/static/concurso/camino.css
-  concurso/static/concurso/camino.js
-  concurso/templates/concurso/camino.html
-  concurso/templates/concurso/camino_area.html
-  concurso/templates/concurso/includes/_camino_tabs.html
-  concurso/urls.py
+Mi camino al saber · Matemáticas de 1.° a 9.°
+- 450 preguntas nuevas y propias: 90 por etapa (1.° y 2.°, 3.°, 4.° y 5.°, 6.° y 7.°, 8.° y 9.°).
+- En cada etapa: 30 preguntas por competencia (comunicación y representación, razonamiento y argumentación,
+  resolución de problemas) y 10 por componente (numérico-variacional, geométrico-métrico y aleatorio).
+- Cada pregunta trae pistas al estilo Khan Academy y, cuando la situación lo pide, gráfica de barras, de línea,
+  tabla, pictograma o plano cartesiano.
+- La dificultad va con el grado: en 1.° y 2.° conteos, decenas y sumas; en 8.° y 9.° notación científica,
+  ecuaciones, Pitágoras, probabilidad y medidas de tendencia central.
+- Las preguntas de Matemáticas que ya existían en esos grados quedan agrupadas en su componente, así que en cada
+  reto se ven las tres temáticas (con su número de preguntas).
+- El plano cartesiano ahora muestra el nombre de cada punto y una cuadrícula para leer las coordenadas.
+- En el cuadernillo impreso el plano sale como tabla con el nombre de cada punto.
 
 ARCHIVOS NUEVOS
-  concurso/templates/concurso/camino_crear.html
-  concurso/templates/concurso/includes/_camino_etapas.html
-  concurso/templates/concurso/includes/_camino_lado.html
+- concurso/datos/camino_banco_mat_grados.py
+- concurso/migrations/0040_camino_mat_grados.py
 
-ARCHIVOS ELIMINADOS
-  (ninguno)
+ARCHIVOS MODIFICADOS
+- concurso/datos/camino_bancos.py
+- concurso/camino_informes.py
+- concurso/static/concurso/camino_grafica.js
+- concurso/static/concurso/camino.css
 
-NOTAS
-- Cambiaron archivos CSS y JavaScript: refresque con Ctrl+F5.
-- No incluye config/settings.py: conserve el suyo.
+ARCHIVOS BORRADOS
+- Ninguno.
+
+DESPUÉS DE INSTALAR
+- Recargue la página con Ctrl+F5 para que el navegador tome el JavaScript y el CSS nuevos.
+- Este paquete NO incluye config/settings.py: no reemplace el suyo.
