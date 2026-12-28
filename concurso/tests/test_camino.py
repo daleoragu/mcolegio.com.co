@@ -7,7 +7,7 @@ from django.urls import reverse
 
 from concurso.camino import cargar_camino
 from concurso.datos.camino_preguntas import PREGUNTAS
-from concurso.models import AREAS_CAMINO, ETAPAS_CAMINO, IntentoCamino, PreguntaCamino, etapa_de_grado
+from concurso.models import AREAS_CAMINO, ETAPAS_CAMINO, PESOS_SABER11, IntentoCamino, PreguntaCamino, etapa_de_grado
 
 
 class Banco(TestCase):
@@ -66,11 +66,13 @@ class Uso(TestCase):
         self.assertEqual((it.area, it.areas), ('matematicas', {'matematicas': [3, 5]}))
 
     def test_simulacro_saber11_da_puntaje_global(self):
-        resp = [{'id': p.id, 'r': p.correcta} for p in PreguntaCamino.objects.filter(etapa='e11')]
+        # Un simulacro trae unas cuantas preguntas por área (el servidor califica hasta 200 respuestas).
+        qs = [p for a in PESOS_SABER11 for p in PreguntaCamino.objects.filter(etapa='e11', area=a)[:10]]
+        resp = [{'id': p.id, 'r': p.correcta} for p in qs]
         d = self._enviar('e11', 'simulacro', resp)
         self.assertEqual((d['global'], d['puntaje']), (500, 100))
         # Inglés pesa 1 y las demás 3: todo bien menos inglés da 5 · 12·100/13 ≈ 462.
-        resp = [{'id': p.id, 'r': p.correcta if p.area != 'ingles' else None} for p in PreguntaCamino.objects.filter(etapa='e11')]
+        resp = [{'id': p.id, 'r': p.correcta if p.area != 'ingles' else None} for p in qs]
         self.assertEqual(self._enviar('e11', 'simulacro', resp)['global'], 462)
 
     def test_datos_invalidos(self):
@@ -195,6 +197,29 @@ class HabilidadesYSimulacros(TestCase):
         # La página de la unidad muestra los componentes como temáticas.
         r = self.client.get(reverse('concurso:camino_area', args=['e7', 'matematicas']))
         self.assertContains(r, 'Geométrico-métrico')
+
+    def test_banco_lectura_de_1_a_11_por_competencia_y_tipo_de_texto(self):
+        from collections import Counter
+        for etapa in ['e12', 'e3', 'e5', 'e7', 'e9', 'e11']:
+            qs = PreguntaCamino.objects.filter(etapa=etapa, area='lectura', activa=True)
+            por_comp = Counter(qs.values_list('competencia', flat=True))
+            banco = qs.filter(clave__contains='-b')
+            por_tema = Counter(banco.values_list('competencia', 'tema'))
+            self.assertEqual(len(por_comp), 3, etapa)
+            self.assertTrue(all(n >= 30 for n in por_comp.values()), (etapa, por_comp))
+            self.assertEqual(len(por_tema), 9, etapa)
+            self.assertTrue(all(n == 10 for n in por_tema.values()), (etapa, por_tema))
+            for p in banco:
+                self.assertEqual(len(set(p.opciones)), 4, p.clave)
+                self.assertTrue(0 <= p.correcta < 4 and len(p.pistas) >= 2, p.clave)
+                self.assertTrue(p.contexto.startswith('### '), p.clave)
+            # La respuesta correcta no se delata por ser siempre la opción más larga.
+            mas_larga = sum(len(p.opciones[p.correcta]) > max(len(o) for i, o in enumerate(p.opciones) if i != p.correcta)
+                            for p in banco)
+            self.assertLess(mas_larga, 45, etapa)
+        self.assertFalse(PreguntaCamino.objects.filter(etapa='e5', area='lectura', tema='Carta').exists())
+        r = self.client.get(reverse('concurso:camino_area', args=['e3', 'lectura']))
+        self.assertContains(r, 'Textos informativos')
 
     def test_pistas_en_la_practica_y_no_en_el_simulacro(self):
         url = reverse('concurso:camino_preguntas', args=['e11'])
