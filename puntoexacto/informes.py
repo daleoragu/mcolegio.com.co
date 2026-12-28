@@ -193,6 +193,14 @@ def construir(examenes, titulo=None, areas_fijas=None, incluir=None):
             per['hojas'][ex.pk] = h
             per['marcas'].update({r.pregunta_id: r.marcada for r in h.respuestas.all()})
 
+    return completar(areas, por_area_preguntas, personas, titulo or (examenes[0].titulo if len(examenes) == 1 else 'Prueba unida'),
+                     examenes)
+
+
+def completar(areas, por_area_preguntas, personas, titulo, examenes):
+    """Puntajes, niveles, percentiles y análisis por pregunta a partir de las áreas, sus preguntas y las personas
+    ({clave: {'clave', 'nombre', 'documento', 'curso', 'grado', 'hojas': {examen.pk: …}, 'marcas': {pregunta.id: marca}}}).
+    Lo usan PuntoExacto y Mi camino al saber (concurso/camino_informes.py), que le pasa sus propias preguntas."""
     # Puntajes por área y por persona
     for per in personas.values():
         per['areas'] = {}
@@ -279,7 +287,7 @@ def construir(examenes, titulo=None, areas_fijas=None, incluir=None):
                     'promedio': round(_prom([p['global'] for p in lista if p['curso'] == c]), 1)} for c in cursos],
         'hay_grupos': hay_grupos,
     }
-    return {'titulo': titulo or (examenes[0].titulo if len(examenes) == 1 else 'Prueba unida'), 'examenes': examenes,
+    return {'titulo': titulo, 'examenes': examenes,
             'areas': areas, 'personas': lista, 'preguntas': preguntas_info, 'competencias': comp, 'resumen': resumen,
             'por_area_preguntas': por_area_preguntas, '_orden': orden_global}
 

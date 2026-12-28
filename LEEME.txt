@@ -1,14 +1,27 @@
-MEJORAS MCOLEGIO 0231 — Tres videos de pizarra más para el concurso
+MEJORAS MCOLEGIO - PAQUETE 0241
+================================
 
-Sin migraciones: copie el archivo y publique.
+ANTES DE NADA
+- Requiere haber copiado el paquete 0240 (y haber corrido su migración concurso 0037).
+- Este paquete NO trae migraciones: no hace falta correr migrate.
 
 QUÉ TRAE
-- Normativa: El Fondo de Servicios Educativos (y la gratuidad).
-- Normativa: Lineamientos, estándares y DBA (referentes de calidad del MEN).
-- Juicio situacional: Atender un reclamo por una nota (Decreto 1290).
-Aparecen solos en la guía de cada tema, con sus pausas para preguntas.
-Los MP4 narrados van en videos-voz-t7-d.zip.
+Las 60 ilustraciones de las preguntas de «Mi camino al saber», en
+  concurso/static/concurso/camino/img/
+(formato .webp, 1200 x 800, unos 115 KB cada una, 6,9 MB en total).
 
-ARCHIVO NUEVO
-- concurso/guiones/normativa4.py
-No incluye config/settings.py.
+- Salen solas en las preguntas del estudiante (práctica y simulacros) y en el cuadernillo
+  impreso (PDF y Word), porque cada pregunta ya tenía asignado el nombre de su imagen.
+- Del lote 1 llegaron dos versiones de cada imagen: se dejó la que mejor sigue el prompt.
+- Ninguna trae letras, números ni marcas.
+
+ARCHIVOS NUEVOS
+  concurso/static/concurso/camino/img/*.webp  (60 imágenes)
+
+ARCHIVOS MODIFICADOS / ELIMINADOS
+  (ninguno)
+
+NOTAS
+- Son archivos estáticos: refresque con Ctrl+F5. En DigitalOcean el despliegue corre
+  collectstatic y quedan publicadas.
+- No incluye config/settings.py: conserve el suyo.

@@ -1,0 +1,111 @@
+{% extends base %}
+{% load static %}
+{% block page_title %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'concurso/camino.css' %}">
+<div class="mc-camino" id="camino" data-etapa="{{ etapa }}" data-preguntas="{% url 'concurso:camino_preguntas' etapa %}" data-guardar="{% url 'concurso:camino_guardar' %}" data-min-sim="{{ min_sim }}">
+  {% csrf_token %}
+  <header class="cm-cabeza">
+    <div class="cm-sello"><i class="fas fa-route"></i></div>
+    <div>
+      <h1>Mi camino al saber</h1>
+      <p>De 1.° a 11.°, paso a paso, en las áreas que evalúan las pruebas Saber del ICFES. Como en PISA, cada pregunta parte de una situación real: no se trata de memorizar, sino de usar lo que sabes.</p>
+    </div>
+  </header>
+  {% include 'concurso/includes/_camino_tabs.html' %}
+
+  <nav class="cm-ruta" aria-label="Etapas del camino">
+    {% for k, x in etapas.items %}<a href="?etapa={{ k }}" class="cm-paso{% if k == etapa %} activo{% endif %}{% if k == propia %} propio{% endif %}"{% if k == etapa %} aria-current="step"{% endif %}>
+      <span class="cm-punto">{{ forloop.counter }}</span>
+      <b>{{ x.nombre }}</b><small>{{ x.meta }}</small>{% if k == propia %}<em>Tu grado</em>{% endif %}
+    </a>{% endfor %}
+  </nav>
+
+  <div id="cm-portada">
+    <section class="cm-meta">
+      <div><small>Etapa {{ e.nombre }}</small><h2>{{ e.meta }}</h2></div>
+      <div class="cm-sim">
+        <span><i class="fas fa-stopwatch"></i>{{ n_sim }} preguntas · {{ min_sim }} min</span>
+        <button type="button" class="cm-btn" data-accion="simulacro"{% if not n_sim %} disabled{% endif %}><i class="fas fa-flag-checkered"></i>Hacer simulacro</button>
+      </div>
+    </section>
+
+    {% if formato %}<details class="cm-icfes">
+      <summary><i class="fas fa-clipboard-list"></i><span><b>Formato de la prueba del Icfes</b><small>{{ formato.prueba }} · según la {{ formato.fuente }}</small></span><i class="fas fa-chevron-down cm-flecha"></i></summary>
+      <div class="cm-icfes-cuerpo">
+        <div class="cm-icfes-pruebas">{% for f in formato.filas %}<div><b>{{ f.n }}</b><span>{{ f.nombre }}</span></div>{% endfor %}</div>
+        <p class="cm-sub"><i class="fas fa-clock"></i> Tiempo: {{ formato.tiempo }}.{% if formato.nota %} {{ formato.nota }}{% endif %}</p>
+        <p class="cm-sub">Las preguntas de mcolegio son propias y siguen las competencias y los porcentajes de las guías del Icfes; el simulacro reparte las preguntas con esos mismos porcentajes. Consulte el material oficial:</p>
+        <ul class="cm-icfes-guias">{% for t, u in formato.guias %}<li><a href="{{ u }}" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>{{ t }}<i class="fas fa-arrow-up-right-from-square"></i></a></li>{% endfor %}</ul>
+        <small class="cm-nota">Enlaces a www.icfes.gov.co. mcolegio no está afiliado al Icfes.</small>
+      </div>
+    </details>{% endif %}
+
+    <section class="cm-zona">
+      <i class="fas fa-location-dot"></i>
+      <div class="cm-zona-txt"><small>Contexto de tus preguntas</small><b>{{ zona.texto }}</b>
+        {% if zona.fuente == 'colegio' %}<span>Lo toma de la ficha del colegio. Además de las preguntas de Colombia, verás algunas de tu región, departamento y municipio.</span>
+        {% elif zona.fuente == 'propia' %}<span>Además de las preguntas de Colombia, verás algunas de tu región, departamento y municipio.</span>
+        {% else %}<span>Escoge dónde vives para ver también preguntas con situaciones de tu región.{% if informe %} En la cuenta del colegio basta con escribir el departamento y la ciudad en la ficha del colegio.{% endif %}</span>{% endif %}
+      </div>
+      {% if zona.fuente != 'colegio' %}<details class="cm-zona-cambiar"{% if not zona.fuente %} open{% endif %}>
+        <summary>{% if zona.fuente %}Cambiar{% else %}Escoger mi zona{% endif %}</summary>
+        <form method="post" action="{% url 'concurso:camino_zona' %}" class="cm-zona-form">{% csrf_token %}
+          <input type="hidden" name="etapa" value="{{ etapa }}">
+          <label>Departamento<select name="departamento" required><option value="">Escoja…</option>{% for k, n in departamentos %}<option value="{{ k }}"{% if k == zona.dep %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+          <label>Municipio<input name="municipio" maxlength="80" value="{{ zona.mun }}" placeholder="Ej.: Soledad"></label>
+          <button class="cm-btn" type="submit">Guardar</button>
+        </form>
+      </details>{% endif %}
+    </section>
+
+    <section class="cm-areas">
+      {% for a in areas %}<article class="cm-area" style="--c: {{ a.color }}">
+        <div class="cm-area-ico"><i class="fas {{ a.icono }}"></i></div>
+        <h3><a href="{% url 'concurso:camino_area' etapa a.id %}">{{ a.nombre }}</a></h3>
+        <div class="cm-barra" role="img" aria-label="Dominio del área: {{ a.dominio }} %"><span style="width: {{ a.dominio }}%"></span></div>
+        <p>Dominio <b>{{ a.dominio }} %</b>{% if a.veces %} · Mejor: {{ a.mejor }}{% endif %}</p>
+        <p class="cm-cuenta">{{ a.comps|length }} habilidades · {{ a.n }} preguntas{% if a.n_ctx %} · <span><i class="fas fa-location-dot"></i>{{ a.n_ctx }} de Colombia y tu zona</span>{% endif %}</p>
+        <button type="button" class="cm-btn cm-btn-area" data-accion="practicar" data-area="{{ a.id }}"{% if not a.n %} disabled{% endif %}>Practicar</button>
+        <a class="cm-ver-hab" href="{% url 'concurso:camino_area' etapa a.id %}">Ver habilidades<i class="fas fa-chevron-right"></i></a>
+      </article>{% endfor %}
+    </section>
+
+    {% if asignados %}<section class="cm-asignados">
+      <h3><i class="fas fa-school"></i>Simulacros de tu colegio</h3>
+      <ul>{% for x in asignados %}<li>
+        <div><b>{{ x.s.titulo }}</b><small>{{ x.meta }} · {{ x.n }} preguntas · {% if x.s.minutos %}{{ x.s.minutos }} min{% else %}sin tiempo{% endif %}</small></div>
+        {% if x.hecho %}<span class="cm-hecho"><i class="fas fa-check"></i>{% if x.hecho.puntaje_global is not None %}{{ x.hecho.puntaje_global }}/500{% else %}{{ x.hecho.puntaje }}/100{% endif %}</span>{% endif %}
+        {% if x.s.etapa == etapa %}<button type="button" class="cm-btn" data-accion="asignado" data-sim="{{ x.s.pk }}" data-titulo="{{ x.s.titulo }}">{% if x.hecho %}Repetir{% else %}Presentar{% endif %}</button>
+        {% else %}<a class="cm-btn cm-btn-sec" href="?etapa={{ x.s.etapa }}">Ir a la etapa</a>{% endif %}
+      </li>{% endfor %}</ul>
+    </section>{% endif %}
+
+    <details class="cm-armar-caja">
+      <summary><i class="fas fa-sliders"></i><span><b>Arma tu simulacro</b><small>Escoge áreas, habilidades, cantidad de preguntas y tiempo.</small></span><i class="fas fa-chevron-down"></i></summary>
+      <form id="cm-armar" class="cm-armar">
+        <div class="cm-armar-areas">{% for a in areas %}<div class="cm-armar-area" style="--c: {{ a.color }}">
+          <label class="cm-check"><input type="checkbox" name="areas" value="{{ a.id }}" checked><i class="fas {{ a.icono }}"></i>{{ a.nombre }}</label>
+          <div class="cm-armar-comps" data-comps-de="{{ a.id }}"><small>Habilidades (si no marca ninguna, entran todas):</small>
+            {% for c in a.comps %}<label class="cm-chip-check"><input type="checkbox" name="comps" value="{{ a.id }}|{{ c }}">{{ c }}</label>{% endfor %}
+          </div>
+        </div>{% endfor %}</div>
+        <div class="cm-armar-opc">
+          <label>Preguntas<select name="n"><option>10</option><option selected>20</option><option>30</option><option>40</option><option>60</option></select></label>
+          <label>Tiempo<select name="t"><option value="0">Sin tiempo</option><option value="60">1 min por pregunta</option><option value="90" selected>1,5 min por pregunta</option><option value="120">2 min por pregunta</option></select></label>
+          <label>Respuestas<select name="retro"><option value="final" selected>Al final, como en la prueba</option><option value="cada">Después de cada pregunta</option></select></label>
+          <button type="button" class="cm-btn" data-accion="armar"><i class="fas fa-play"></i>Armar y empezar</button>
+        </div>
+      </form>
+    </details>
+
+    {% if historial %}<section class="cm-historial">
+      <h3>Tus últimos resultados</h3>
+      <ul>{% for h in historial %}<li><span><i class="fas {% if h.simulacro %}fa-flag-checkered{% else %}fa-pencil{% endif %}"></i>{{ h.que }}</span><span class="cm-fecha">{{ h.fecha|date:"j M Y" }}</span><b>{% if h.global is not None %}{{ h.global }}/500{% else %}{{ h.puntaje }}/100{% endif %}</b></li>{% endfor %}</ul>
+    </section>{% endif %}
+  </div>
+
+  <section id="cm-juego" class="cm-juego" hidden aria-live="polite"></section>
+</div>
+<script src="{% static 'concurso/camino.js' %}"></script>
+{% endblock %}

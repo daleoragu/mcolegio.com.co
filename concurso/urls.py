@@ -1,12 +1,28 @@
 from django.urls import path
 
-from . import views
+from . import avance, camino, camino_informes, views
 
 app_name = 'concurso'
 
 urlpatterns = [
     path('', views.inicio, name='inicio'),
+    path('camino/', camino.inicio, name='camino'),
+    path('camino/preguntas/<str:etapa>/', camino.preguntas, name='camino_preguntas'),
+    path('camino/guardar/', camino.guardar, name='camino_guardar'),
+    path('camino/zona/', camino.guardar_zona, name='camino_zona'),
+    path('camino/avance/', camino.avance, name='camino_avance'),
+    path('camino/informe/', camino.informe, name='camino_informe'),
+    path('camino/informe/<int:curso>/', camino.informe_curso, name='camino_informe_curso'),
+    path('camino/simulacros/', camino.simulacros, name='camino_simulacros'),
+    path('camino/simulacros/<int:pk>/informe/', camino_informes.informe_general, name='camino_sim_informe'),
+    path('camino/simulacros/<int:pk>/estudiantes/', camino_informes.informes_estudiantes, name='camino_sim_estudiantes'),
+    path('camino/simulacros/<int:pk>/estudiantes/<str:clave>/', camino_informes.informes_estudiantes, name='camino_sim_estudiante'),
+    path('camino/simulacros/<int:pk>/papel/', camino_informes.en_papel, name='camino_sim_papel'),
+    path('camino/simulacros/<int:pk>/nota/', camino_informes.pasar_nota, name='camino_sim_nota'),
+    path('camino/simulacros/<int:pk>/', camino.simulacro, name='camino_simulacro'),
+    path('camino/<str:etapa>/<str:area>/', camino.area, name='camino_area'),
     path('capacitaciones/', views.escoger, name='escoger'),
+    path('mi-avance/', avance.avance, name='avance'),
     path('curso/<str:ruta>/', views.curso, name='curso'),
     path('unidad/<str:ruta>/<str:comp>/', views.unidad, name='unidad'),
     path('preguntas/<str:ruta>/', views.preguntas, name='preguntas'),

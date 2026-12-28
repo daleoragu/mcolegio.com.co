@@ -13,7 +13,7 @@
     var datos = JSON.parse(document.getElementById('cu-contenido').textContent);
     var LETRAS = 'ABCDEFGHIJ';
     var MIN_OP = 2, MAX_OP = 6;
-    var NOMBRE_NUBE = { google: 'Google Drive', onedrive: 'OneDrive', local: 'este navegador' };
+    var NOMBRE_NUBE = { google: 'Google Drive', onedrive: 'OneDrive', local: 'este navegador', plataforma: 'la plataforma' };
     var CARPETA = 'mcolegio-examenes';
 
     var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -215,6 +215,9 @@
         if (buscando[img.id]) return buscando[img.id];
         buscando[img.id] = bdLeer(img.id).then(function (blob) {
             if (blob) return blob;
+            if (img.proveedor === 'plataforma') {
+                return fetch((CFG.estaticos || '/static/') + img.ref).then(function (r) { return r.ok ? r.blob() : null; });
+            }
             if (img.proveedor === 'local' || !token(img.proveedor)) return null;
             return bajarDeNube(img).then(function (b) { bdGuardar(img.id, b); return b; });
         }).catch(function () { return null; }).then(function (b) {
@@ -318,7 +321,7 @@
             acciones.appendChild(tam);
         }
         acciones.appendChild(el('span', { class: 'ms-auto pe-gris', title: 'Dónde está',
-            text: img.proveedor === 'local' ? '💻' : (img.proveedor === 'google' ? 'Drive' : 'OneDrive') }));
+            text: img.proveedor === 'local' ? '💻' : (img.proveedor === 'plataforma' ? 'Plataforma' : img.proveedor === 'google' ? 'Drive' : 'OneDrive') }));
         acciones.appendChild(el('button', { type: 'button', class: 'btn btn-link btn-sm text-danger p-0', title: 'Quitar',
             text: '✕', onclick: quitar }));
         caja.appendChild(acciones);

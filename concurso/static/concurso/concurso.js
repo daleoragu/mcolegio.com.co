@@ -400,6 +400,42 @@
             <span title="Preguntas respondidas hoy"><i class="fas fa-circle-check"></i><b>${n}</b> ${n === 1 ? 'pregunta' : 'preguntas'} hoy</span>`;
     }
 
+    // «Arme su simulacro»: unidades y temas a escoger, cantidad, tiempo y cuándo ver las respuestas.
+    function pintarArmar(r, qs) {
+        const caja = $('#cd-armar');
+        if (!caja) return;
+        const temas = {};
+        qs.forEach(q => { (temas[q.c] = temas[q.c] || {})[q.t] = (temas[q.c][q.t] || 0) + 1; });
+        const unidades = r.componentes.filter(c => temas[c.id]);
+        caja.innerHTML = `<div class="cd-armar-unidades">${unidades.map(c => `<div class="cd-armar-u">
+              <label class="fw-semibold"><input type="checkbox" class="form-check-input me-1" name="armar-c" value="${esc(c.id)}" checked>${esc(c.nombre)}</label>
+              <div class="cd-armar-temas" data-temas-de="${esc(c.id)}"><small class="text-muted d-block">Temas (si no marca ninguno, entran todos):</small>
+                ${Object.keys(temas[c.id]).sort().map(t => `<label class="cd-armar-chip"><input type="checkbox" name="armar-t" value="${esc(c.id + '|' + t)}">${esc(t)} <span class="text-muted">(${temas[c.id][t]})</span></label>`).join('')}</div>
+            </div>`).join('')}</div>
+            <div class="cd-sim mt-2">
+              <select class="form-select form-select-sm" id="cd-armar-n" aria-label="Preguntas"><option value="10">10 preguntas</option><option value="20" selected>20 preguntas</option><option value="40">40 preguntas</option><option value="60">60 preguntas</option><option value="100">100 preguntas</option></select>
+              <select class="form-select form-select-sm" id="cd-armar-t" aria-label="Tiempo"><option value="0">Sin tiempo</option><option value="90">1,5 min por pregunta</option><option value="120" selected>2 min por pregunta</option><option value="180">3 min por pregunta</option></select>
+              <select class="form-select form-select-sm" id="cd-armar-r" aria-label="Respuestas"><option value="final" selected>Respuestas al final</option><option value="cada">Respuesta después de cada pregunta</option></select>
+              <button class="btn btn-success btn-sm" data-accion="armar"><i class="fas fa-play me-1"></i>Armar y empezar</button>
+            </div>`;
+    }
+    function armarSimulacro(qs) {
+        const comps = [...raiz.querySelectorAll('[name="armar-c"]:checked')].map(x => x.value);
+        const temas = [...raiz.querySelectorAll('[name="armar-t"]:checked')].map(x => x.value);
+        if (!comps.length) { alert('Escoja al menos una unidad.'); return; }
+        const n = +$('#cd-armar-n').value, t = +$('#cd-armar-t').value, cada = $('#cd-armar-r').value === 'cada';
+        // Por unidad, solo los temas marcados de esa unidad (o todos si no marcó ninguno); luego se reparte por igual.
+        const grupos = comps.map(c => {
+            const ts = temas.filter(x => x.startsWith(c + '|')).map(x => x.slice(c.length + 1));
+            return mezclar(qs.filter(q => q.c === c && (!ts.length || ts.includes(q.t))));
+        });
+        const sel = [];
+        for (let i = 0; sel.length < n && grupos.some(g => g.length); i++) { const g = grupos[i % grupos.length]; if (g.length) sel.push(g.shift()); }
+        if (!sel.length) { alert('No hay preguntas con esa selección.'); return; }
+        sel.sort((a, b) => comps.indexOf(a.c) - comps.indexOf(b.c));
+        if (cada) empezar('practica', sel, {titulo: 'Mi simulacro (con respuesta en cada pregunta)'});
+        else empezar('simulacro', sel, {seg: t, titulo: 'Mi simulacro'});
+    }
     async function pintarPanel() {
         raiz.querySelectorAll('[data-ruta]').forEach(b => b.classList.toggle('activa', b.dataset.ruta === ruta));
         RUTAS.forEach(x => { const e = raiz.querySelector(`[data-ruta-pct="${x.id}"]`); if (e) e.textContent = dominio(x).pct + '%'; });
@@ -426,6 +462,7 @@
                 ${esRec ? `<a class="btn btn-primary btn-sm" href="${urlUnidad(c.id)}" data-unidad="${esc(c.id)}">Ir a la unidad<i class="fas fa-chevron-right ms-1"></i></a>` : ''}
               </div>`;
         }).join('');
+        pintarArmar(r, qs);
         $('#cd-sim-ult').innerHTML = ult ? `Último simulacro: <b>${Math.round(ult.a / ult.n * 100)}%</b> (${ult.a} de ${ult.n}) el ${fechaCorta(ult.f)}.` : '<span class="text-muted">Aún no ha hecho simulacros en este curso.</span>';
         // Temas a practicar: los intentados más bajos primero, luego los que no ha empezado.
         const orden = D.ts.map(x => ({x, n: nivel(x.k), h: ultimo((prog.t[x.k] || {}).h) || 0}))
@@ -993,6 +1030,7 @@
         else if (a === 'comp') empezar('practica', priorizar(qs.filter(q => q.c === b.dataset.comp)).slice(0, 10), {titulo: 'Prueba de la unidad · ' + nombreComp(b.dataset.comp), dominio: 'unidad', comp: b.dataset.comp});
         else if (a === 'tema') empezar('practica', priorizar(qs.filter(q => q.c === b.dataset.comp && q.t === b.dataset.tema)).slice(0, 10), {titulo: b.dataset.tema});
         else if (a === 'repaso') empezar('practica', mezclar(qs.filter(q => { const s = prog.p[q.id]; return s && s.c < 5 && s.n && s.n <= HOY && s.a < s.i; })).slice(0, 20), {titulo: 'Repaso de falladas'});
+        else if (a === 'armar') armarSimulacro(qs);
         else if (a === 'sim-cnsc') {
             // Simulacro tipo prueba escrita: los cuatro componentes del Anexo Técnico, en bloques y en ese orden.
             const n = Math.min(+$('#cd-sim-n').value || qs.length, qs.length), t = +$('#cd-sim-t').value;
@@ -1031,6 +1069,8 @@
         else if (e.key === 'Enter' || e.key === 'ArrowRight') { const b = raiz.querySelector('[data-accion="sig"]:not([disabled]),.cd-nav [data-accion="terminar"]:not([disabled])'); if (b) b.click(); }
     });
     raiz.addEventListener('change', e => {
+        const uc = e.target.closest('[name="armar-c"]');
+        if (uc) { const box = raiz.querySelector(`[data-temas-de="${CSS.escape(uc.value)}"]`); if (box) box.hidden = !uc.checked; return; }
         if (e.target.id === 'cd-meta') { prog.meta = +e.target.value || 20; guardar(); pintarHoy(); }
         if (e.target.id === 'cd-nivel-sel') { const v = +e.target.value; if (v) prog.niv[ruta] = v; else delete prog.niv[ruta]; guardar(); pintarNivel(banco[ruta] || []); }
     });

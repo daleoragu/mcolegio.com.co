@@ -313,3 +313,124 @@ class Documento(models.Model):
 
     def lista_rutas(self):
         return [r for r in self.rutas.split() if r in RUTAS] or list(RUTAS)
+
+
+# ------------------------------------------------------------------------------------------------------------------------
+# Mi camino al saber: preparación de los estudiantes, de 1.° a 11.°, en las áreas de las pruebas Saber del ICFES.
+ETAPAS_CAMINO = {
+    'e12': {'nombre': '1.° y 2.°', 'grados': [1, 2], 'meta': 'Bases para llegar listo a 3.°',
+            'areas': ['lectura', 'matematicas']},
+    'e3': {'nombre': '3.°', 'grados': [3], 'meta': 'Quiero Ser, Quiero Saber de 3.°',
+           'areas': ['lectura', 'matematicas']},
+    'e5': {'nombre': '4.° y 5.°', 'grados': [4, 5], 'meta': 'Quiero Ser, Quiero Saber de 5.°',
+           'areas': ['lectura', 'matematicas', 'ciencias', 'ciudadanas']},
+    'e7': {'nombre': '6.° y 7.°', 'grados': [6, 7], 'meta': 'Quiero Ser, Quiero Saber de 7.°',
+           'areas': ['lectura', 'matematicas', 'ciencias', 'ciudadanas']},
+    'e9': {'nombre': '8.° y 9.°', 'grados': [8, 9], 'meta': 'Quiero Ser, Quiero Saber de 9.°',
+           'areas': ['lectura', 'matematicas', 'ciencias', 'ciudadanas']},
+    'e11': {'nombre': '10.° y 11.°', 'grados': [10, 11], 'meta': 'Saber 11',
+            'areas': ['lectura', 'matematicas', 'sociales', 'ciencias', 'ingles']},
+}
+AREAS_CAMINO = {
+    'lectura': {'nombre': 'Lectura', 'icono': 'fa-book-open', 'color': '#2563eb'},
+    'matematicas': {'nombre': 'Matemáticas', 'icono': 'fa-square-root-variable', 'color': '#dc2626'},
+    'ciencias': {'nombre': 'Ciencias naturales', 'icono': 'fa-flask', 'color': '#16a34a'},
+    'ciudadanas': {'nombre': 'Competencias ciudadanas', 'icono': 'fa-people-group', 'color': '#ea580c'},
+    'sociales': {'nombre': 'Sociales y ciudadanas', 'icono': 'fa-landmark', 'color': '#ea580c'},
+    'ingles': {'nombre': 'Inglés', 'icono': 'fa-language', 'color': '#7c3aed'},
+}
+# En Saber 11 el puntaje global (0 a 500) pondera con 3 las cuatro primeras pruebas y con 1 la de inglés.
+PESOS_SABER11 = {'lectura': 3, 'matematicas': 3, 'sociales': 3, 'ciencias': 3, 'ingles': 1}
+
+
+def etapa_de_grado(grado):
+    for clave, e in ETAPAS_CAMINO.items():
+        if grado in e['grados']:
+            return clave
+    return ''
+
+
+ALCANCES_CAMINO = [('general', 'General'), ('nacional', 'Colombia'), ('region', 'Región'),
+                   ('departamento', 'Departamento'), ('municipio', 'Municipio')]
+
+
+class PreguntaCamino(models.Model):
+    clave = models.CharField(max_length=20, unique=True)
+    etapa = models.CharField(max_length=4, choices=[(k, v['nombre']) for k, v in ETAPAS_CAMINO.items()], db_index=True)
+    area = models.CharField(max_length=12, choices=[(k, v['nombre']) for k, v in AREAS_CAMINO.items()])
+    competencia = models.CharField(max_length=60, blank=True)
+    contexto = models.TextField(blank=True)
+    enunciado = models.TextField()
+    opciones = models.JSONField(default=list)
+    correcta = models.PositiveSmallIntegerField(default=0)
+    explicacion = models.TextField(blank=True)
+    activa = models.BooleanField(default=True)
+    tema = models.CharField(max_length=80, blank=True)
+    # De dónde es el contexto: general (sin lugar), nacional (Colombia, para todos), o de una región, un departamento o
+    # un municipio (zona = 'caribe', 'atlantico' o 'atlantico:barranquilla').
+    alcance = models.CharField(max_length=12, default='general', choices=ALCANCES_CAMINO)
+    zona = models.CharField(max_length=80, blank=True, db_index=True)
+    # Nombre base de la ilustración (sin extensión) en concurso/static/concurso/camino/img/; se muestra si existe.
+    imagen = models.CharField(max_length=60, blank=True)
+    imagen_alt = models.CharField(max_length=200, blank=True)
+
+    class Meta:
+        ordering = ['etapa', 'area', 'clave']
+        verbose_name = 'pregunta de Mi camino al saber'
+        verbose_name_plural = 'preguntas de Mi camino al saber'
+
+    def __str__(self):
+        return self.clave
+
+
+class IntentoCamino(models.Model):
+    """Una práctica de un área o un simulacro completo de una etapa."""
+    usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='intentos_camino')
+    etapa = models.CharField(max_length=4)
+    modo = models.CharField(max_length=10, choices=[('practica', 'Práctica'), ('simulacro', 'Simulacro'), ('armado', 'Simulacro armado')])
+    area = models.CharField(max_length=12, blank=True)
+    areas = models.JSONField(default=dict, blank=True)  # {area: [correctas, total]}
+    puntaje = models.PositiveSmallIntegerField(default=0)  # 0 a 100
+    puntaje_global = models.PositiveSmallIntegerField(null=True, blank=True)  # 0 a 500, solo simulacro Saber 11
+    segundos = models.PositiveIntegerField(default=0)
+    creado = models.DateTimeField(auto_now_add=True, db_index=True)
+    detalle = models.JSONField(default=dict, blank=True)  # {id de la pregunta: 1 si acertó, 0 si no}
+    respuestas = models.JSONField(default=dict, blank=True)  # {id de la pregunta: opción marcada (0, 1, 2…) o None}
+    simulacro = models.ForeignKey('SimulacroCamino', on_delete=models.SET_NULL, null=True, blank=True, related_name='intentos')
+
+    class Meta:
+        ordering = ['-creado']
+
+    def __str__(self):
+        return f'{self.usuario} {self.etapa} {self.modo}'
+
+
+class SimulacroCamino(models.Model):
+    """Un simulacro que arma un docente con preguntas fijas y asigna a uno o varios cursos de su colegio."""
+    colegio = models.ForeignKey('notas.Colegio', on_delete=models.CASCADE, null=True, blank=True, related_name='simulacros_camino')
+    creador = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='simulacros_camino')
+    titulo = models.CharField(max_length=120)
+    etapa = models.CharField(max_length=4)
+    preguntas = models.JSONField(default=list)  # ids, en el orden en que salen
+    minutos = models.PositiveSmallIntegerField(default=0)  # 0 = sin tiempo
+    cursos = models.ManyToManyField('notas.Curso', blank=True, related_name='simulacros_camino')
+    # El examen de PuntoExacto con su cuadernillo y sus hojas de respuesta, si el docente lo quiere aplicar en papel.
+    examen_pe = models.ForeignKey('puntoexacto.Examen', on_delete=models.SET_NULL, null=True, blank=True, related_name='+')
+    activo = models.BooleanField(default=True)
+    creado = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-creado']
+
+    def __str__(self):
+        return self.titulo
+
+
+class ZonaCamino(models.Model):
+    """La zona que escoge quien no tiene colegio (o no tiene el departamento en la ficha del colegio)."""
+    usuario = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='zona_camino')
+    departamento = models.CharField(max_length=30, blank=True)
+    municipio = models.CharField(max_length=80, blank=True)
+
+    def __str__(self):
+        return f'{self.usuario}: {self.departamento} {self.municipio}'
