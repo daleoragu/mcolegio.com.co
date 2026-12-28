@@ -245,6 +245,29 @@ class HabilidadesYSimulacros(TestCase):
         r = self.client.get(reverse('concurso:camino_area', args=['e11', 'ciencias']))
         self.assertContains(r, 'Química')
 
+    def test_banco_ciudadanas_de_4_a_9_por_competencia_y_eje(self):
+        from collections import Counter
+        for etapa in ['e5', 'e7', 'e9']:
+            qs = PreguntaCamino.objects.filter(etapa=etapa, area='ciudadanas', activa=True)
+            banco = qs.filter(clave__contains='-b')
+            por_comp = Counter(qs.values_list('competencia', flat=True))
+            por_tema = Counter(banco.values_list('competencia', 'tema'))
+            self.assertEqual(set(por_comp), {'Conocimientos', 'Multiperspectivismo', 'Pensamiento sistémico', 'Argumentación'})
+            self.assertTrue(all(n >= 30 for n in por_comp.values()), (etapa, por_comp))
+            self.assertEqual(len(por_tema), 12, etapa)
+            self.assertTrue(all(n == 10 for n in por_tema.values()), (etapa, por_tema))
+            for p in banco:
+                self.assertEqual(len(set(p.opciones)), 4, p.clave)
+                self.assertTrue(0 <= p.correcta < 4 and len(p.pistas) >= 2, p.clave)
+            mas_larga = sum(len(p.opciones[p.correcta]) > max(len(o) for i, o in enumerate(p.opciones) if i != p.correcta)
+                            for p in banco)
+            self.assertLess(mas_larga, 45, etapa)
+            self.assertTrue(banco.exclude(grafica={}).count() >= 4, etapa)
+            self.assertEqual(set(qs.values_list('tema', flat=True)),
+                             {'Convivencia y paz', 'Participación y democracia', 'Pluralidad e identidad'}, etapa)
+        r = self.client.get(reverse('concurso:camino_area', args=['e7', 'ciudadanas']))
+        self.assertContains(r, 'Convivencia y paz')
+
     def test_pistas_en_la_practica_y_no_en_el_simulacro(self):
         url = reverse('concurso:camino_preguntas', args=['e11'])
         d = self.client.get(url, {'area': 'matematicas', 'comp': 'Interpretación y representación'}).json()
