@@ -1,39 +1,54 @@
-MEJORAS MCOLEGIO · PAQUETE 0246
+MEJORAS MCOLEGIO · PAQUETE 0248
 ================================
 
 ANTES DE EMPEZAR
-- Este paquete va después del 0245 (que trae la migración 0039). Si no lo ha instalado, instálelo primero.
-- Después de copiar los archivos ejecute, primero en su computador y luego en DigitalOcean:
-      python manage.py migrate
-  Debe aparecer: Applying concurso.0040_camino_mat_grados... OK
+- Este paquete va después del 0247. Si no lo ha instalado, instálelo primero.
+- Este paquete NO trae migraciones: no hace falta ejecutar migrate (si lo ejecuta, no pasa nada).
+- IMPORTANTE: copie TODOS los archivos, también los de templates. Las páginas cargan tres archivos nuevos
+  (foco.css, pizarra_mano.js y pizarra_mano.css); si falta alguno, el modo foco se ve sin estilo.
 
 QUÉ TRAE
-Mi camino al saber · Matemáticas de 1.° a 9.°
-- 450 preguntas nuevas y propias: 90 por etapa (1.° y 2.°, 3.°, 4.° y 5.°, 6.° y 7.°, 8.° y 9.°).
-- En cada etapa: 30 preguntas por competencia (comunicación y representación, razonamiento y argumentación,
-  resolución de problemas) y 10 por componente (numérico-variacional, geométrico-métrico y aleatorio).
-- Cada pregunta trae pistas al estilo Khan Academy y, cuando la situación lo pide, gráfica de barras, de línea,
-  tabla, pictograma o plano cartesiano.
-- La dificultad va con el grado: en 1.° y 2.° conteos, decenas y sumas; en 8.° y 9.° notación científica,
-  ecuaciones, Pitágoras, probabilidad y medidas de tendencia central.
-- Las preguntas de Matemáticas que ya existían en esos grados quedan agrupadas en su componente, así que en cada
-  reto se ven las tres temáticas (con su número de preguntas).
-- El plano cartesiano ahora muestra el nombre de cada punto y una cuadrícula para leer las coordenadas.
-- En el cuadernillo impreso el plano sale como tabla con el nombre de cada punto.
+Concurso docente · modo foco a pantalla completa
+- La práctica, los retos, la prueba de la unidad y los simulacros se responden en pantalla completa,
+  sin el menú ni la barra lateral. La portada («¿Todo listo para practicar?» y «Vamos») sigue igual.
+- Arriba: X para salir, barra de avance con un segmento por pregunta (verde = correcta, amarillo = correcta con
+  pista, rojo = incorrecta), número de la pregunta, reloj en los simulacros y botón de pantalla completa.
+  En el simulacro los segmentos solo marcan las respondidas y se pueden tocar para ir a esa pregunta.
+- En el centro: la pregunta en una hoja blanca con letra más grande; el porqué de cada opción sale debajo al responder.
+- Abajo, fijos: «Pedir una pista», anterior, «Siguiente» (o «Ver resultados») y, en el simulacro, «Terminar».
+  Al responder, la franja de abajo se pone verde o roja.
+- El resultado final también se ve en el modo foco, con los segmentos de cada pregunta ya en verde o rojo.
+- Teclado en computador: A, B, C, D para responder y Enter o flecha derecha para seguir.
+
+Pizarra para procesos a mano en el concurso
+- Aparece el botón «Pizarra» en razonamiento cuantitativo (en todos los cursos) y en los saberes de los cursos de
+  matemáticas, física, química y ciencias naturales.
+- Es la misma de Mi camino al saber: hoja cuadriculada, 4 colores, borrador, deshacer y limpiar. A la derecha en
+  computador; debajo de la pregunta en el celular. Se limpia al pasar de pregunta; Esc o la X la cierran.
+
+Mi camino al saber
+- No cambia nada para el estudiante: el modo foco y la pizarra ahora salen de los archivos compartidos.
 
 ARCHIVOS NUEVOS
-- concurso/datos/camino_banco_mat_grados.py
-- concurso/migrations/0040_camino_mat_grados.py
+- concurso/static/concurso/foco.css
+- concurso/static/concurso/pizarra_mano.css
+- concurso/static/concurso/pizarra_mano.js
 
 ARCHIVOS MODIFICADOS
-- concurso/datos/camino_bancos.py
-- concurso/camino_informes.py
-- concurso/static/concurso/camino_grafica.js
+- concurso/static/concurso/concurso.js
+- concurso/static/concurso/camino.js
 - concurso/static/concurso/camino.css
+- concurso/templates/concurso/inicio.html
+- concurso/templates/concurso/camino.html
+- concurso/templates/concurso/camino_area.html
+- concurso/templates/concurso/camino_avance.html
+- concurso/templates/concurso/camino_crear.html
 
 ARCHIVOS BORRADOS
 - Ninguno.
 
 DESPUÉS DE INSTALAR
-- Recargue la página con Ctrl+F5 para que el navegador tome el JavaScript y el CSS nuevos.
+- En DigitalOcean el despliegue ejecuta collectstatic; en su computador, si usa archivos estáticos recolectados,
+  ejecute: python manage.py collectstatic
+- Recargue con Ctrl+F5 para que el navegador tome el JavaScript y el CSS nuevos.
 - Este paquete NO incluye config/settings.py: no reemplace el suyo.

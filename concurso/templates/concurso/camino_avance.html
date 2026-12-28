@@ -3,6 +3,8 @@
 {% block page_title %}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'concurso/camino.css' %}">
+<link rel="stylesheet" href="{% static 'concurso/foco.css' %}">
+<link rel="stylesheet" href="{% static 'concurso/pizarra_mano.css' %}">
 <div class="mc-camino{% if ajeno %} cm-ajeno{% endif %}" id="camino" data-etapa="{{ etapa }}" data-preguntas="{% url 'concurso:camino_preguntas' etapa %}" data-guardar="{% url 'concurso:camino_guardar' %}" data-min-sim="10">
   {% csrf_token %}
   <header class="cm-cabeza">
@@ -84,5 +86,6 @@
   <section id="cm-juego" class="cm-juego" hidden aria-live="polite"></section>
 </div>
 <script src="{% static 'concurso/camino_grafica.js' %}"></script>
+<script src="{% static 'concurso/pizarra_mano.js' %}"></script>
 <script src="{% static 'concurso/camino.js' %}"></script>
 {% endblock %}
