@@ -54,6 +54,7 @@
     if (!piz) piz = crearPizarra();
     piz.abierta = abrirla == null ? !piz.abierta : abrirla;
     if (piz.abierta && !piz.el.isConnected) juego.appendChild(piz.el);
+    if (!piz.abierta) piz.el.remove();  // al cerrar se quita (los trazos se guardan hasta la siguiente pregunta)
     juego.classList.toggle('piz-on', piz.abierta);
     const b = juego.querySelector('.cm-f-cab [data-accion=pizarra]');
     if (b) b.classList.toggle('activo', piz.abierta);

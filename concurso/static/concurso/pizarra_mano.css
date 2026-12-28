@@ -17,6 +17,7 @@
 .cm-piz-herr button.activo { border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; }
 .cm-piz-color::before { content: ''; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: var(--pc); }
 .cm-piz-cerrar { margin-left: .3rem; }
+:not(.piz-on) > .cm-piz { display: none; }  /* respaldo: cerrada nunca se ve */
 .cm-piz-lienzo { position: relative; flex: 1; min-height: 0;
   background-color: #fffef8; background-image: linear-gradient(#e8edf5 1px, transparent 1px), linear-gradient(90deg, #e8edf5 1px, transparent 1px);
   background-size: 24px 24px; }

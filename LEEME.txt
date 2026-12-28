@@ -1,29 +1,24 @@
-MEJORAS MCOLEGIO · PAQUETE 0257
+MEJORAS MCOLEGIO · PAQUETE 0258
 ================================
 
 ANTES DE COPIAR
-- Debe tener instalado el paquete 0256 (migración 0044).
+- Debe tener instalado el paquete 0257.
 
 QUÉ TRAE
-- 37 ilustraciones de Mi camino al saber para Saber 11: 20 de Sociales y ciudadanas y 17 de Inglés.
-  Son .webp de 1200 x 800 y van en concurso/static/concurso/camino/img/.
-- Con este paquete quedan 302 ilustraciones en los bancos ampliados.
+- Corrección de la pizarra de las pruebas: al tocar la X (o la tecla Escape), la pizarra ahora sí se cierra.
+  Antes quedaba en pantalla, en el iPad y también en el computador.
+- Aplica a Mi camino al saber y a las prácticas del concurso docente.
+- Si se vuelve a abrir en la misma pregunta, conserva lo que se había escrito.
 
-MIGRACIÓN (OBLIGATORIA)
-- Primero en su equipo:   python manage.py migrate
-- Luego en DigitalOcean:  python manage.py migrate
-- Aplica concurso 0045_camino_imagenes_saber11, que asigna cada imagen a su pregunta.
-
-ARCHIVOS NUEVOS
-- concurso/migrations/0045_camino_imagenes_saber11.py
-- 37 imágenes: concurso/static/concurso/camino/img/e11-soc-b*.webp y e11-ing-b*.webp
+MIGRACIÓN
+- No hace falta.
 
 ARCHIVOS MODIFICADOS
-- concurso/datos/camino_imagenes_b.py
-
-ARCHIVOS BORRADOS
-- Ninguno.
+- concurso/static/concurso/camino.js
+- concurso/static/concurso/concurso.js
+- concurso/static/concurso/pizarra_mano.css
 
 DESPUÉS DE COPIAR
-- En el navegador, presione Ctrl+F5.
+- En el navegador, presione Ctrl+F5. En el iPad, cierre la pestaña y ábrala de nuevo (o borre la caché de Safari)
+  para que tome los archivos nuevos.
 - Este paquete NO trae config/settings.py: no lo reemplace.
