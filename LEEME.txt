@@ -1,34 +1,31 @@
-MEJORAS MCOLEGIO 0249 · Banco de Lectura de Mi camino al saber
-================================================================
+MEJORAS MCOLEGIO 0250 · Banco de Ciencias naturales de Mi camino al saber
+==========================================================================
 
 ANTES DE COPIAR
-- Debe tener instalados los zip anteriores (hasta el 0248), porque este necesita la migración 0040.
+- Debe tener instalados los zip anteriores (hasta el 0249), porque este necesita la migración 0041.
 
 QUÉ TRAE
-- Banco nuevo de Lectura para Mi camino al saber, de 1.° a 11.° (e12, e3, e5, e7, e9 y e11):
-  90 preguntas por etapa (540 en total), estilo Khan.
-  * 15 textos propios por etapa (5 por tipo de texto), cada uno con 6 preguntas.
-  * 30 preguntas por competencia y 10 por temática.
-      - Básica: Literal / Inferencial / Crítica.
-      - Saber 11: Contenidos locales / Sentido global / Reflexión y evaluación.
-  * Temáticas por tipo de texto:
-      - Primaria: Textos narrativos, Textos informativos, Textos de la vida diaria.
-      - Secundaria: Textos literarios, Textos informativos, Textos argumentativos.
-  * Cada pregunta trae una pista de estrategia, una pista sobre el texto y la explicación final.
-  * Algunos textos traen tablas (horario de ruta, tabla de puntos) y gráficas (infografía en 9.°, gráfica en 11.°).
+- Banco nuevo de Ciencias naturales para Mi camino al saber, en las etapas que tienen esta prueba:
+  4.° y 5.°, 6.° y 7.°, 8.° y 9.°, y Saber 11. Son 90 preguntas por etapa (360 en total), estilo Khan.
+  * 30 preguntas por competencia: Uso comprensivo del conocimiento, Explicación de fenómenos e Indagación.
+  * 10 por temática:
+      - 4.° a 9.°: Entorno vivo, Entorno físico y Ciencia, tecnología y sociedad.
+      - Saber 11: Biología, Física y Química.
+  * Cada pregunta trae una pista de estrategia, una pista propia y la explicación final.
+  * Las preguntas de indagación traen gráficas de barras, de línea y tablas
+    (entre 13 y 17 por etapa). En las tablas los decimales van con coma.
   * Las opciones tienen largos parejos para que la respuesta correcta no se note por ser la más larga.
-- Las preguntas de Lectura que ya existían y tenían un tipo de texto claro (Cuento, Carta, Argumentación...)
+  * En Ciencias aparece el botón de pizarra para hacer cálculos a mano.
+- Las preguntas de Ciencias que ya existían y tenían un tema claro (Célula, Fuerzas, Cinemática...)
   pasan a la temática que corresponde.
 
 ARCHIVOS NUEVOS
-- concurso/datos/camino_banco_lectura.py
-- concurso/datos/camino_lec_e12.py
-- concurso/datos/camino_lec_e3.py
-- concurso/datos/camino_lec_e5.py
-- concurso/datos/camino_lec_e7.py
-- concurso/datos/camino_lec_e9.py
-- concurso/datos/camino_lec_e11.py
-- concurso/migrations/0041_camino_lectura.py
+- concurso/datos/camino_banco_ciencias.py
+- concurso/datos/camino_cie_e5.py
+- concurso/datos/camino_cie_e7.py
+- concurso/datos/camino_cie_e9.py
+- concurso/datos/camino_cie_e11.py
+- concurso/migrations/0042_camino_ciencias.py
 
 ARCHIVOS MODIFICADOS
 - concurso/datos/camino_bancos.py
@@ -38,7 +35,7 @@ ARCHIVOS BORRADOS
 
 DESPUÉS DE COPIAR
 1. Ejecute en su equipo:   python manage.py migrate
-   (aplica 0041_camino_lectura, que carga las 540 preguntas). Luego haga lo mismo en DigitalOcean.
+   (aplica 0042_camino_ciencias, que carga las 360 preguntas). Luego haga lo mismo en DigitalOcean.
 2. En el navegador pulse Ctrl+F5.
 
 NOTA: config/settings.py no viene en este zip; deje el suyo como está.
