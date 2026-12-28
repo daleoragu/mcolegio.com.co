@@ -268,6 +268,21 @@ def ruta_imagen(nombre):
     return ''
 
 
+def grafica_texto(g):
+    """La gráfica de una pregunta como tabla de texto, para el cuadernillo impreso."""
+    if g.get('tipo') == 'tabla':
+        filas = ([g['cols']] if g.get('cols') else []) + list(g.get('filas') or [])
+    elif g.get('tipo') == 'puntos':
+        filas = [[g.get('ejeX') or 'x', g.get('ejeY') or 'y']] + [[str(x), str(y)] for x, y in g.get('pts') or []]
+    else:
+        series = g.get('series') or [{'nombre': g.get('ejeY') or 'Valor', 'v': g.get('y') or []}]
+        fmt = lambda v: str(v).replace('.', ',')
+        filas = [[g.get('ejeX') or ''] + [s.get('nombre', '') for s in series]]
+        filas += [[str(x)] + [fmt(s['v'][i]) + (g.get('unidad') or '') for s in series] for i, x in enumerate(g.get('x') or [])]
+    lineas = [g.get('titulo') or 'Datos'] + [' | '.join(str(c) for c in f) for f in filas]
+    return '\n'.join(lineas)
+
+
 def contenido_cuadernillo(sim):
     """El cuadernillo de PuntoExacto con las preguntas del simulacro: el contexto va como texto antes de sus preguntas
     (una sola vez si varias seguidas lo comparten) y un título por área."""
@@ -283,6 +298,8 @@ def contenido_cuadernillo(sim):
             items.append({'tipo': 'texto', 'texto': AREAS_CAMINO[p.area]['nombre'].upper()})
         if p.contexto and p.contexto != ctx:
             items.append({'tipo': 'texto', 'texto': p.contexto})
+        if p.grafica:
+            items.append({'tipo': 'texto', 'texto': grafica_texto(p.grafica)})
         ctx = p.contexto or ctx
         img = ruta_imagen(p.imagen)
         imagenes = [{'id': f'cam{p.id}', 'proveedor': 'plataforma', 'ref': img, 'nombre': p.imagen_alt, 'ancho': 60}] if img else []

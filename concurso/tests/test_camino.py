@@ -49,7 +49,7 @@ class Uso(TestCase):
                                                   for a in ETAPAS_CAMINO['e5']['areas']))
         d = self.client.get(reverse('concurso:camino_preguntas', args=['e5']) + '?area=ciencias').json()
         self.assertEqual({p['area'] for p in d['preguntas']}, {'ciencias'})
-        self.assertEqual(len(d['preguntas']), 5)
+        self.assertEqual(len(d["preguntas"]), 10)  # reto de la unidad
         self.assertEqual(self.client.get(reverse('concurso:camino_preguntas', args=['x'])).status_code, 404)
 
     def _enviar(self, etapa, modo, respuestas, area=''):
@@ -162,6 +162,55 @@ class HabilidadesYSimulacros(TestCase):
         self.assertContains(r, 'cd-cu n4')  # todo bien: habilidades dominadas
         self.assertContains(r, 'Resolución')
         self.assertEqual(self.client.get(reverse('concurso:camino_area', args=['e9', 'ingles'])).status_code, 404)
+
+    def test_banco_saber11_matematicas_por_competencia_y_tematica(self):
+        from collections import Counter
+        qs = PreguntaCamino.objects.filter(etapa='e11', area='matematicas', activa=True)
+        por_comp = Counter(qs.values_list('competencia', flat=True))
+        por_tema = Counter(qs.values_list('competencia', 'tema'))
+        self.assertTrue(all(n >= 25 for n in por_comp.values()), por_comp)
+        self.assertEqual(len(por_tema), 9)
+        self.assertTrue(all(n >= 10 for n in por_tema.values()), por_tema)
+        self.assertGreaterEqual(qs.exclude(grafica={}).count(), 30)
+        ventas = qs.get(clave='e11-mat-i01')
+        self.assertEqual(ventas.grafica['tipo'], 'barras')
+
+    def test_pistas_en_la_practica_y_no_en_el_simulacro(self):
+        url = reverse('concurso:camino_preguntas', args=['e11'])
+        d = self.client.get(url, {'area': 'matematicas', 'comp': 'Interpretación y representación'}).json()
+        self.assertEqual(len(d['preguntas']), 7)
+        for p in d['preguntas']:
+            self.assertTrue(p['pistas'])
+            self.assertTrue(p['pistas'][-1].get('final'))
+        self.assertEqual(len(self.client.get(url, {'area': 'matematicas'}).json()['preguntas']), 10)
+        sim = self.client.get(url).json()
+        self.assertTrue(all(p['pistas'] == [] for p in sim['preguntas']))
+        # Una pregunta sin pistas propias arma la primera con la estrategia de su competencia.
+        from concurso.camino import pistas_de
+        p = PreguntaCamino.objects.filter(etapa='e5', area='lectura', competencia='Literal', pistas=[]).first()
+        self.assertIn('texto', pistas_de(p)[0]['t'])
+
+    def test_con_pista_no_sube_el_dominio(self):
+        from concurso.camino import dominio
+        qs = list(PreguntaCamino.objects.filter(etapa='e11', area='matematicas', competencia='Argumentación')[:6])
+        r = self._enviar({'etapa': 'e11', 'modo': 'practica', 'area': 'matematicas',
+                          'respuestas': [{'id': p.id, 'r': p.correcta, 'p': 1} for p in qs]})
+        self.assertEqual(r['puntaje'], 100)
+        self.assertEqual(r['con_pista'], 6)
+        self.assertEqual(dominio(self.u, 'e11')[('matematicas', 'Argumentación')], [0] * 6)
+        # En «Repasar mis errores» vuelven las que se respondieron con pista.
+        d = self.client.get(reverse('concurso:camino_preguntas', args=['e11']), {'repaso': 1}).json()
+        self.assertEqual({p['id'] for p in d['preguntas']}, {p.id for p in qs})
+        self._enviar({'etapa': 'e11', 'modo': 'practica', 'area': 'matematicas',
+                      'respuestas': [{'id': p.id, 'r': p.correcta} for p in qs]})
+        self.assertEqual(dominio(self.u, 'e11')[('matematicas', 'Argumentación')][-6:], [1] * 6)
+
+    def test_cuadernillo_trae_la_grafica_como_tabla(self):
+        from concurso.camino_informes import grafica_texto
+        g = PreguntaCamino.objects.get(clave='e11-mat-i01').grafica
+        txt = grafica_texto(g)
+        self.assertIn('Ventas de la tienda', txt)
+        self.assertIn('Marzo | 2,5', txt)
 
     def test_portada_estilo_khan_y_crear_simulacro(self):
         r = self.client.get(reverse('concurso:camino') + '?etapa=e9')

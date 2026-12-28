@@ -10,6 +10,7 @@
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const $ = s => raiz.querySelector(s);
+  const graf = g => (window.caminoGrafica && g ? window.caminoGrafica(g) : '');
 
   async function cargar(params) {
     const r = await fetch(raiz.dataset.preguntas + '?' + new URLSearchParams(params), {credentials: 'same-origin'});
@@ -76,15 +77,33 @@
       ${p.lugar ? `<span class="cm-lugar"><i class="fas fa-location-dot"></i>Contexto: ${esc(p.lugar)}</span>` : ''}
       ${p.img ? `<img class="cm-img" src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy">` : ''}
       ${p.ctxh ? `<div class="cm-ctx">${p.ctxh}</div>` : ''}
+      ${graf(p.graf)}
       <p class="cm-enun">${esc(p.enun)}</p>
       <div class="cm-ops">${p.ops.map((o, k) => `<button type="button" class="cm-op" data-op="${k}"><b>${LETRAS[k]}</b><span>${esc(o)}</span></button>`).join('')}</div>
+      <div class="cm-pistas"></div>
       <div class="cm-retro" hidden></div>
       <div class="cm-acciones">
+        ${conPistas(p) ? `<button type="button" class="cm-btn cm-btn-pista" data-accion="pista"><i class="fas fa-lightbulb"></i>Pedir una pista</button>` : ''}
         ${estado.retro ? '<button type="button" class="cm-btn" data-accion="comprobar" disabled>Comprobar</button>' : ''}
         <button type="button" class="cm-btn" data-accion="siguiente" ${estado.retro ? 'hidden' : 'disabled'}>${estado.i + 1 < estado.lista.length ? 'Siguiente' : 'Terminar'}</button>
       </div>`;
-    estado.elegida = null; estado.revisada = false;
+    estado.elegida = null; estado.revisada = false; estado.pv = 0;
     if (estado.fin) tic();
+  }
+
+  // Pistas como en Khan Academy: se piden una a una y, si usa alguna, la pregunta no suma al dominio.
+  const conPistas = p => estado.retro && p.pistas && p.pistas.length > 0;
+  function pista() {
+    const p = estado.lista[estado.i], ps = p.pistas || [];
+    if (estado.revisada || estado.pv >= ps.length) return;
+    estado.pv += 1;
+    const caja = juego.querySelector('.cm-pistas');
+    caja.innerHTML = (estado.pv === 1 ? '<p class="cm-pista-aviso"><i class="fas fa-circle-info"></i>Usaste una pista: esta pregunta ya no suma a tu dominio, pero te ayuda a aprender.</p>' : '') +
+      ps.slice(0, estado.pv).map((x, i) => `<div class="cm-pista ${x.final ? 'final' : ''}"><b><i class="fas fa-lightbulb"></i>${x.final ? 'Última pista' : 'Pista ' + (i + 1)}</b>${x.t ? `<p>${esc(x.t)}</p>` : ''}${graf(x.graf)}</div>`).join('');
+    const b = juego.querySelector('[data-accion=pista]');
+    if (estado.pv >= ps.length) b.remove();
+    else b.innerHTML = `<i class="fas fa-lightbulb"></i>Otra pista (${estado.pv + 1} de ${ps.length})`;
+    caja.lastElementChild.scrollIntoView({block: 'nearest', behavior: 'smooth'});
   }
 
   function elegir(k) {
@@ -104,14 +123,15 @@
     });
     const r = juego.querySelector('.cm-retro');
     r.hidden = false; r.className = 'cm-retro ' + (ok ? 'bien' : 'mal');
-    r.innerHTML = `<b><i class="fas ${ok ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>${ok ? '¡Correcto!' : 'La respuesta correcta es la ' + LETRAS[p.ok]}</b><p>${esc(p.expl)}</p>`;
+    r.innerHTML = `<b><i class="fas ${ok ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>${ok ? (estado.pv ? '¡Correcto, con pista!' : '¡Correcto!') : 'La respuesta correcta es la ' + LETRAS[p.ok]}</b>${ok && estado.pv ? '<small>Con pista no suma al dominio. Cuando la sepas sin ayuda, sí contará.</small>' : ''}<p>${esc(p.expl)}</p>`;
     juego.querySelector('[data-accion=comprobar]').hidden = true;
+    const bp = juego.querySelector('[data-accion=pista]'); if (bp) bp.remove();
     juego.querySelector('[data-accion=siguiente]').hidden = false;
     juego.querySelector('.cm-acciones').scrollIntoView({block: 'nearest', behavior: 'smooth'});
   }
 
   function siguiente() {
-    estado.resp.push({id: estado.lista[estado.i].id, r: estado.elegida});
+    estado.resp.push({id: estado.lista[estado.i].id, r: estado.elegida, p: estado.pv || 0});
     estado.i += 1;
     if (estado.i < estado.lista.length) pintar(); else terminar();
   }
@@ -122,7 +142,7 @@
       const dada = r[p.id], ok = dada === p.ok;
       return `<li class="${ok ? 'bien' : 'mal'}"><div class="cm-rev-cab"><b>${i + 1}.</b> ${esc(p.enun)}<i class="fas ${ok ? 'fa-circle-check' : 'fa-circle-xmark'}"></i></div>
         <p>Tu respuesta: <b>${dada == null ? 'sin responder' : LETRAS[dada] + '. ' + esc(p.ops[dada])}</b>${ok ? '' : ` · Correcta: <b>${LETRAS[p.ok]}. ${esc(p.ops[p.ok])}</b>`}</p>
-        <p class="cm-rev-expl">${esc(p.expl)}</p></li>`;
+        ${graf(p.graf)}<p class="cm-rev-expl">${esc(p.expl)}</p></li>`;
     }).join('');
   }
 
@@ -151,6 +171,7 @@
         <i class="fas ${practica ? 'fa-star' : 'fa-flag-checkered'} cm-res-ico"></i>
         <div class="cm-res-num">${grande}</div>
         <p>${msg}</p>
+        ${res.con_pista ? `<p class="cm-nota"><i class="fas fa-lightbulb"></i> ${res.con_pista} ${res.con_pista === 1 ? 'acierto fue' : 'aciertos fueron'} con pista: cuentan en el puntaje, pero no suben tu dominio. Vuelve a intentarlo sin ayuda.</p>` : ''}
         <div class="cm-res-areas">${barras}</div>
         ${res.global != null ? '<p class="cm-nota">Puntaje global calculado como en Saber 11: las cuatro primeras pruebas pesan 3 e inglés pesa 1. Es una práctica, no un resultado oficial.</p>' : ''}
         <div class="cm-acciones">
@@ -177,6 +198,7 @@
     else if (acc === 'lado-movil') { const l = b.closest('.cd-lado'); const ab = !l.classList.contains('abierto'); l.classList.toggle('abierto', ab); b.setAttribute('aria-expanded', String(ab)); }
     else if (acc === 'asignado') { if (confirm('Vas a presentar «' + b.dataset.titulo + '». ¿Empezamos?')) empezar('asignado', {sim: b.dataset.sim}); }
     else if (acc === 'comprobar') comprobar();
+    else if (acc === 'pista') pista();
     else if (acc === 'siguiente') siguiente();
     else if (acc === 'salir') { if (!estado || estado.i >= estado.lista.length || confirm('¿Salir? Se perderá este intento.')) cerrar(); }
   });

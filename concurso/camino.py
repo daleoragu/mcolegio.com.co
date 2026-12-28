@@ -23,7 +23,8 @@ from .models import (AREAS_CAMINO, ETAPAS_CAMINO, PESOS_SABER11, IntentoCamino, 
 from .texto import a_html
 
 MIN_POR_PREGUNTA = 90  # segundos por pregunta en el simulacro
-POR_PRACTICA = 5       # preguntas en cada práctica de un área
+POR_PRACTICA = 7       # preguntas en cada reto de una habilidad
+POR_UNIDAD = 10        # preguntas en el reto de la unidad (toda el área)
 DE_CONTEXTO = 2        # de ellas, cuántas de la zona del estudiante (si hay)
 POR_AREA_SIM = 10      # preguntas por área en el simulacro
 
@@ -63,7 +64,10 @@ def cargar_camino(modelo=None):
                                          tema=p.get('tema', '')))
     modelo.objects.bulk_create(nuevas)
     asignar_imagenes(modelo)
-    return len(nuevas)
+    from .datos.camino_bancos import aplicar_ajustes, cargar_bancos
+    n = cargar_bancos(modelo)
+    aplicar_ajustes(modelo)
+    return len(nuevas) + n
 
 
 @lru_cache(maxsize=512)
@@ -274,10 +278,30 @@ def guardar_zona(request):
     return redirect(reverse('concurso:camino') + (f'?etapa={etapa}' if etapa in ETAPAS_CAMINO else ''))
 
 
-def _dato(p):
+def pistas_de(p):
+    """Las pistas de la pregunta (como en Khan Academy): las escritas para ella o, si no tiene, la estrategia de su
+    competencia; siempre termina con la explicación, que muestra la respuesta."""
+    from .datos.camino_estrategias import estrategia
+    lista = []
+    for x in (p.pistas or [])[:4]:
+        if isinstance(x, str) and x.strip():
+            lista.append({'t': x.strip()})
+        elif isinstance(x, dict) and (x.get('t') or x.get('graf')):
+            lista.append({'t': str(x.get('t') or ''), 'graf': x.get('graf') or None})
+    if not lista:
+        e = estrategia(p.area, p.competencia)
+        if e:
+            lista.append({'t': e})
+    if p.explicacion:
+        lista.append({'t': p.explicacion, 'final': True})
+    return lista
+
+
+def _dato(p, con_pistas=True):
     return {'id': p.id, 'area': p.area, 'comp': p.competencia, 'ctxh': str(a_html(p.contexto)) if p.contexto else '',
             'enun': p.enunciado, 'ops': p.opciones, 'ok': p.correcta, 'expl': p.explicacion,
-            'img': url_imagen(p.imagen), 'alt': p.imagen_alt, 'lugar': etiqueta_contexto(p)}
+            'img': url_imagen(p.imagen), 'alt': p.imagen_alt, 'lugar': etiqueta_contexto(p),
+            'graf': p.grafica or None, 'pistas': pistas_de(p) if con_pistas else []}
 
 
 def _muestra(qs, n, de_contexto):
@@ -360,7 +384,7 @@ def preguntas(request, etapa):
             raise Http404
         por_id = {p.id: p for p in PreguntaCamino.objects.filter(id__in=sim.preguntas)}
         elegidas = [por_id[i] for i in sim.preguntas if i in por_id]
-        return JsonResponse({'preguntas': [_dato(p) for p in elegidas], 'areas': {a: AREAS_CAMINO[a] for a in orden},
+        return JsonResponse({'preguntas': [_dato(p, False) for p in elegidas], 'areas': {a: AREAS_CAMINO[a] for a in orden},
                              'minutos': sim.minutos, 'titulo': sim.titulo, 'sim': sim.id})
     dep, mun, _ = zona_de(request)
     base = PreguntaCamino.objects.filter(filtro_zona(dep, mun), etapa=etapa, activa=True)
@@ -378,24 +402,31 @@ def preguntas(request, etapa):
         qs = base.filter(area=area)
         if request.GET.get('comp'):
             qs = qs.filter(competencia=request.GET['comp'])
-        elegidas = _muestra(qs, POR_PRACTICA, DE_CONTEXTO)
+            elegidas = _muestra(qs, POR_PRACTICA, DE_CONTEXTO)
+        else:
+            elegidas = _muestra(qs, POR_UNIDAD, DE_CONTEXTO)
     else:
         elegidas = []
         for a in orden:
             elegidas += muestra_icfes(base.filter(area=a), POR_AREA_SIM, etapa, a)
-    return JsonResponse({'preguntas': [_dato(p) for p in elegidas],
+    # Pistas solo en la práctica y en los simulacros armados (con respuesta después de cada pregunta, lo decide el JS);
+    # el simulacro de la etapa es como la prueba real: sin pistas.
+    pistas = bool(area in orden or request.GET.get('repaso') or request.GET.get('armar'))
+    return JsonResponse({'preguntas': [_dato(p, pistas) for p in elegidas],
                          'areas': {a: AREAS_CAMINO[a] for a in orden},
                          'seg_por_pregunta': MIN_POR_PREGUNTA})
 
 
 def calificar(etapa, modo, respuestas):
     """Califica en el servidor: {area: [correctas, total]}, puntaje 0-100 y, en el simulacro de Saber 11, el global."""
-    ids = {}
+    ids, pista = {}, set()
     for r in respuestas[:200]:
         try:
             ids[int(r.get('id'))] = r.get('r')
         except (TypeError, ValueError, AttributeError):
             continue
+        if modo != 'simulacro' and r.get('p'):
+            pista.add(int(r.get('id')))
     areas, detalle, marcadas = {}, {}, {}
     for p in PreguntaCamino.objects.filter(etapa=etapa, id__in=ids):
         par = areas.setdefault(p.area, [0, 0])
@@ -411,7 +442,7 @@ def calificar(etapa, modo, respuestas):
         suma = sum(PESOS_SABER11[a] * 100 * c / t for a, (c, t) in areas.items())
         glob = round(5 * suma / sum(PESOS_SABER11.values()))
         puntaje = round(glob / 5)
-    return areas, puntaje, glob, detalle, marcadas
+    return areas, puntaje, glob, detalle, marcadas, sorted(i for i in pista if str(i) in detalle)
 
 
 @con_acceso
@@ -430,7 +461,7 @@ def guardar(request):
         if sim is None or sim.etapa != etapa:
             return JsonResponse({'ok': False}, status=403)
         modo = 'armado'
-    areas, puntaje, glob, detalle, marcadas = calificar(etapa, modo, d['respuestas'])
+    areas, puntaje, glob, detalle, marcadas, con_pista = calificar(etapa, modo, d['respuestas'])
     if not areas:
         return JsonResponse({'ok': False}, status=400)
     area = d.get('area') if modo == 'practica' and d.get('area') in areas else ''
@@ -439,10 +470,11 @@ def guardar(request):
     except (TypeError, ValueError):
         seg = 0
     IntentoCamino.objects.create(**quien(request), etapa=etapa, modo=modo, area=area, areas=areas, detalle=detalle,
-                                 respuestas=marcadas,
+                                 respuestas=marcadas, con_pista=con_pista,
                                  puntaje=puntaje, puntaje_global=glob, segundos=seg, simulacro=sim)
     return JsonResponse({'ok': True, 'areas': {a: round(100 * c / t) for a, (c, t) in areas.items()},
-                         'puntaje': puntaje, 'global': glob})
+                         'puntaje': puntaje, 'global': glob,
+                         'con_pista': sum(1 for i in con_pista if detalle.get(str(i)))})
 
 
 @login_required
@@ -502,14 +534,16 @@ def nivel_de(aciertos):
 def dominio(usuario, etapa):
     """{(area, competencia): [aciertos recientes, del más viejo al más nuevo]}."""
     hist = {}
-    intentos = IntentoCamino.objects.filter(**_filtro(usuario), etapa=etapa).order_by('creado').only('detalle')[:1000]
+    intentos = IntentoCamino.objects.filter(**_filtro(usuario), etapa=etapa).order_by('creado').only('detalle', 'con_pista')[:1000]
     ids = set()
     lista = []
     for it in intentos:
+        pista = set(it.con_pista or [])
         for k, v in (it.detalle or {}).items():
             if str(k).isdigit():
                 ids.add(int(k))
-                lista.append((int(k), int(bool(v))))
+                # Como en Khan Academy: acertar con pista no suma al dominio.
+                lista.append((int(k), 0 if int(k) in pista else int(bool(v))))
     comp = dict(((p['id'], (p['area'], p['competencia'])) for p in
                  PreguntaCamino.objects.filter(id__in=ids).values('id', 'area', 'competencia')))
     for pid, v in lista:
@@ -520,9 +554,11 @@ def dominio(usuario, etapa):
 
 def habilidades_de(etapa, area, q, dom):
     """Las habilidades del área en el orden oficial del Icfes, cada una con su nivel de dominio (cuadros estilo Khan)."""
-    comps = {}
-    for c in PreguntaCamino.objects.filter(q, etapa=etapa, area=area, activa=True).values_list('competencia', flat=True):
+    comps, temas = {}, {}
+    for c, tm in PreguntaCamino.objects.filter(q, etapa=etapa, area=area, activa=True).values_list('competencia', 'tema'):
         comps[c] = comps.get(c, 0) + 1
+        if tm:
+            temas.setdefault(c, {})[tm] = temas.setdefault(c, {}).get(tm, 0) + 1
     from .datos.camino_icfes import COMPETENCIAS
     oficiales = COMPETENCIAS.get(etapa, {}).get(area, [])
     orden = {n: i for i, (n, _, _) in enumerate(oficiales)}
@@ -533,7 +569,9 @@ def habilidades_de(etapa, area, q, dom):
         nv = nivel_de(ac)
         habilidades.append({'nombre': c, 'n': n, 'nivel': NIVELES[nv], 'resp': len(ac),
                             'pct': round(100 * sum(ac) / len(ac)) if ac else None,
-                            'peso': info.get(c, (None, ''))[0], 'desc': info.get(c, (None, ''))[1]})
+                            'peso': info.get(c, (None, ''))[0], 'desc': info.get(c, (None, ''))[1],
+                            # Temáticas con 10 o más preguntas (las del banco ampliado); las sueltas no se listan.
+                            'temas': sorted((tm, k) for tm, k in temas.get(c, {}).items() if k >= 10)})
     return habilidades
 
 
@@ -817,12 +855,13 @@ def avance(request):
 
 
 def falladas_ids(usuario, etapa):
-    """Preguntas cuya última respuesta fue incorrecta (para «Repasar mis errores»)."""
+    """Preguntas cuya última respuesta fue incorrecta o con pista (para «Repasar mis errores»)."""
     ultima = {}
     for it in IntentoCamino.objects.filter(**_filtro(usuario), etapa=etapa).order_by('creado')[:2000]:
+        pista = set(it.con_pista or [])
         for k, v in (it.detalle or {}).items():
             if str(k).isdigit():
-                ultima[int(k)] = int(bool(v))
+                ultima[int(k)] = 0 if int(k) in pista else int(bool(v))
     return [i for i, v in ultima.items() if v == 0]
 
 

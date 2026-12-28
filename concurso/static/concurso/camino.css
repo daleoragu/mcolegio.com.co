@@ -350,3 +350,35 @@
 .cm-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#4f46e5;color:#fff;font-size:.85rem}
 .cm-chip-check .cd-cu{width:9px;height:9px;border-radius:50%;margin-right:2px;border-width:1px}
 .cm-btn-grande{font-size:1.05rem;padding:10px 22px}
+
+/* Gráficas de las preguntas */
+.cmg{margin:12px 0 16px;padding:12px 14px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;max-width:620px}
+.cmg figcaption{font-weight:700;color:#191919;margin-bottom:6px;font-size:.95rem}
+.cmg-svg{width:100%;height:auto;display:block}
+.cmg-rej{stroke:#eef1f5;stroke-width:1}
+.cmg-base{stroke:#94a3b8;stroke-width:1}
+.cmg-txt{font-size:16px;fill:#666}
+.cmg-eje{font-size:16px;fill:#475569;font-weight:600}
+.cmg-val{font-size:17px;fill:#191919;font-weight:700}
+.cmg-pt{stroke:#fff;stroke-width:2}
+.cmg-ley{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:#334155;margin-bottom:4px}
+.cmg-ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cmg-tabla-caja{overflow-x:auto}
+.cmg-tabla{border-collapse:collapse;width:100%;font-size:.95rem}
+.cmg-tabla th,.cmg-tabla td{border:1px solid #e2e8f0;padding:6px 10px;text-align:center}
+.cmg-tabla thead th{background:#f1f5f9;color:#191919}
+.cmg-tabla tbody th{text-align:left;font-weight:600;background:#fafbfc}
+/* Pistas */
+.cm-btn-pista{background:#fff7e6!important;color:#8a5a00!important;border:1px solid #f2c46d!important;margin-right:auto}
+.cm-pistas:empty{display:none}
+.cm-pistas{margin:12px 0}
+.cm-pista{border-left:4px solid #f2a600;background:#fffbeb;border-radius:10px;padding:10px 14px;margin-bottom:8px}
+.cm-pista b{color:#8a5a00;display:flex;align-items:center;gap:6px}
+.cm-pista p{margin:4px 0 0;color:#1f2937}
+.cm-pista.final{border-left-color:#257de0;background:#eff6ff}
+.cm-pista.final b{color:#1b64be}
+.cm-pista-aviso{font-size:.85rem;color:#64748b;margin:0 0 8px}
+.cm-pista-aviso i{margin-right:6px}
+.cm-retro small{display:block;color:#8a5a00;margin-top:2px}
+.cm-temas{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0}
+.cm-temas i{font-style:normal;font-size:.72rem;background:#f1f5f9;color:#334155;border-radius:999px;padding:1px 8px}

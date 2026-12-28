@@ -373,6 +373,11 @@ class PreguntaCamino(models.Model):
     # Nombre base de la ilustración (sin extensión) en concurso/static/concurso/camino/img/; se muestra si existe.
     imagen = models.CharField(max_length=60, blank=True)
     imagen_alt = models.CharField(max_length=200, blank=True)
+    # Gráfica o tabla de la situación, dibujada en el navegador: {'tipo': 'barras'|'linea'|'puntos'|'tabla', ...}.
+    grafica = models.JSONField(default=dict, blank=True)
+    # Pistas como en Khan Academy: textos o {'t': texto, 'graf': gráfica}. Si no hay, se arman con la estrategia de
+    # la competencia y la explicación (la última pista muestra la respuesta).
+    pistas = models.JSONField(default=list, blank=True)
 
     class Meta:
         ordering = ['etapa', 'area', 'clave']
@@ -400,6 +405,8 @@ class IntentoCamino(models.Model):
     creado = models.DateTimeField(auto_now_add=True, db_index=True)
     detalle = models.JSONField(default=dict, blank=True)  # {id de la pregunta: 1 si acertó, 0 si no}
     respuestas = models.JSONField(default=dict, blank=True)  # {id de la pregunta: opción marcada (0, 1, 2…) o None}
+    # Preguntas en las que pidió pista: como en Khan Academy, no suman al dominio aunque las acierte.
+    con_pista = models.JSONField(default=list, blank=True)
     simulacro = models.ForeignKey('SimulacroCamino', on_delete=models.SET_NULL, null=True, blank=True, related_name='intentos')
 
     class Meta:

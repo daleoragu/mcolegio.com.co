@@ -25,6 +25,7 @@
         <span class="cd-cu n{{ h.nivel.id }} cm-reto-cu" title="{{ h.nivel.nombre }}"></span>
         <div class="cm-reto-txt"><small>Lección {{ forloop.counter }}</small><b>{{ h.nombre }}</b>{% if h.peso %}<em class="cm-peso" title="Porcentaje aproximado de preguntas en la prueba del Icfes">{{ h.peso }} % de la prueba</em>{% endif %}
           {% if h.desc %}<span class="cm-desc">{{ h.desc }}</span>{% endif %}
+          {% if h.temas %}<span class="cm-temas">{% for tm, k in h.temas %}<i>{{ tm }} · {{ k }}</i>{% endfor %}</span>{% endif %}
           <span class="cm-reto-est">{{ h.nivel.nombre }}{% if h.resp %} · {{ h.pct }} % en tus últimas {{ h.resp }} respuestas{% endif %} · {{ h.n }} preguntas</span></div>
         <button type="button" class="cm-btn{% if h.nivel.id >= 3 %} cm-btn-sec{% endif %}" data-accion="practicar" data-area="{{ area }}" data-comp="{{ h.nombre }}"><i class="fas fa-bolt"></i>{% if h.nivel.id == 0 %}Empezar reto{% elif h.nivel.id == 4 %}Repasar{% else %}Seguir el reto{% endif %}</button>
       </li>{% empty %}<li class="cm-vacio">Aún no hay preguntas en esta unidad.</li>{% endfor %}
@@ -40,5 +41,6 @@
   <section id="cm-juego" class="cm-juego" hidden aria-live="polite"></section>
   </div></div>
 </div>
+<script src="{% static 'concurso/camino_grafica.js' %}"></script>
 <script src="{% static 'concurso/camino.js' %}"></script>
 {% endblock %}
