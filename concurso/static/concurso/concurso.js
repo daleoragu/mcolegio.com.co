@@ -812,6 +812,7 @@
         piz.abierta = abrirla == null ? !piz.abierta : abrirla;
         const c = caja();
         if (piz.abierta && !piz.el.isConnected) c.appendChild(piz.el);
+        if (!piz.abierta) piz.el.remove();  // al cerrar se quita (los trazos se guardan hasta la siguiente pregunta)
         c.classList.toggle('piz-on', piz.abierta);
         const b = c.querySelector('.cm-f-cab [data-accion=pizarra]'); if (b) b.classList.toggle('activo', piz.abierta);
         if (piz.abierta) requestAnimationFrame(ajustarPizarra);
