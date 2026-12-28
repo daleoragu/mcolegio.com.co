@@ -1,59 +1,29 @@
-MEJORAS MCOLEGIO · PAQUETE 0251
+MEJORAS MCOLEGIO · PAQUETE 0257
 ================================
 
 ANTES DE COPIAR
-- Debe tener instalados los paquetes anteriores, hasta el 0250 (banco de Ciencias, migración 0042).
+- Debe tener instalado el paquete 0256 (migración 0044).
 
 QUÉ TRAE
-1. Mi camino al saber · Banco de Competencias ciudadanas de 4.° a 9.°
-   - 120 preguntas propias por etapa (4.°-5.°, 6.°-7.° y 8.°-9.°): 360 en total.
-   - Tres ejes (Convivencia y paz, Participación y democracia, Pluralidad e identidad)
-     por las cuatro competencias (Conocimientos, Multiperspectivismo, Pensamiento sistémico
-     y Argumentación), 10 preguntas por casilla, con pistas y gráficas.
-   - Las preguntas de ciudadanas que ya estaban pasan a su eje.
-
-2. Las preguntas de Mi camino en los bancos de preguntas de los docentes
-   - Banco de juegos (Gamificación > Banco de preguntas > «Bancos listos»): nuevo bloque
-     «Mi camino al saber (tipo Icfes)». Se escoge el grado y el área (o todas).
-   - Banco de Mis materiales (Mis materiales > Banco): nuevo cuadro «Agregar preguntas de
-     Mi camino al saber». Llegan con su explicación como solución, listas para guías y evaluaciones.
-   - Las gráficas llegan como datos en el texto. Si se agrega dos veces, no se repiten.
-
-3. Ilustraciones de los bancos ampliados (265 imágenes por subir)
-   - Lectura: una por texto. Ciencias: las preguntas con una situación. Ciudadanas y
-     Matemáticas de 1.° a 5.°: 20 por etapa.
-   - Los prompts van aparte, en 4 archivos .txt (uno por área, en lotes de 20).
-   - Cada imagen se guarda con su nombre en concurso/static/concurso/camino/img/ (.webp, .png
-     o .jpg, 1200 x 800). La pregunta la muestra sola en cuanto el archivo existe.
+- 37 ilustraciones de Mi camino al saber para Saber 11: 20 de Sociales y ciudadanas y 17 de Inglés.
+  Son .webp de 1200 x 800 y van en concurso/static/concurso/camino/img/.
+- Con este paquete quedan 302 ilustraciones en los bancos ampliados.
 
 MIGRACIÓN (OBLIGATORIA)
-  Primero en su computador (Windows):   python manage.py migrate
-  Después en DigitalOcean (consola):     python manage.py migrate
-  Debe aparecer: Applying concurso.0043_camino_ciudadanas... OK
+- Primero en su equipo:   python manage.py migrate
+- Luego en DigitalOcean:  python manage.py migrate
+- Aplica concurso 0045_camino_imagenes_saber11, que asigna cada imagen a su pregunta.
 
 ARCHIVOS NUEVOS
-  concurso/camino_docente.py
-  concurso/datos/camino_banco_ciudadanas.py
-  concurso/datos/camino_ciu_e5.py
-  concurso/datos/camino_ciu_e7.py
-  concurso/datos/camino_ciu_e9.py
-  concurso/datos/camino_imagenes_b.py
-  concurso/migrations/0043_camino_ciudadanas.py
+- concurso/migrations/0045_camino_imagenes_saber11.py
+- 37 imágenes: concurso/static/concurso/camino/img/e11-soc-b*.webp y e11-ing-b*.webp
 
 ARCHIVOS MODIFICADOS
-  aula/templates/aula/banco.html
-  aula/views_banco.py
-  concurso/camino.py
-  concurso/datos/camino_bancos.py
-  concurso/datos/camino_imagenes.py
-  concurso/static/concurso/camino/img/LEEME.txt
-  materiales/templates/materiales/banco.html
-  materiales/urls.py
-  materiales/views_banco.py
+- concurso/datos/camino_imagenes_b.py
 
 ARCHIVOS BORRADOS
-  Ninguno.
+- Ninguno.
 
 DESPUÉS DE COPIAR
-- En el navegador, presione Ctrl+F5 para recargar estilos y scripts.
+- En el navegador, presione Ctrl+F5.
 - Este paquete NO trae config/settings.py: no lo reemplace.
