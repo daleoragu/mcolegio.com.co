@@ -9,6 +9,7 @@ from .camino_banco_lectura import PREGUNTAS as LECTURA
 from .camino_banco_ciencias import PREGUNTAS as CIENCIAS
 from .camino_banco_ciudadanas import PREGUNTAS as CIUDADANAS
 from .camino_banco_saber11 import PREGUNTAS as SABER11
+from .camino_regional import BANCO as REGIONAL
 
 BANCOS = [
     ('b', E11_MAT),
@@ -17,6 +18,7 @@ BANCOS = [
     ('b', CIENCIAS),  # Ciencias de 4.° a 11.° (e5, e7, e9, e11): 90 por etapa.
     ('b', CIUDADANAS),  # Ciudadanas de 4.° a 9.° (e5, e7, e9): 120 por etapa.
     ('b', SABER11),  # Sociales y ciudadanas e Inglés de Saber 11: 90 cada una.
+    ('r', REGIONAL),  # Contextos regionales: 6 regiones × 5.°, 9.° y 11.° × 3 áreas × 2 (alcance «region»).
 ]
 
 EST, ALG, GEO = 'Estadística', 'Álgebra y cálculo', 'Geometría'
@@ -119,6 +121,7 @@ def cargar_bancos(modelo):
                         existentes.add(clave)
                         nuevas.append(modelo(clave=clave, etapa=etapa, area=area, competencia=p['comp'], contexto=p.get('ctx', ''),
                                              enunciado=p['enun'], opciones=p['ops'], correcta=p['ok'], explicacion=p['expl'],
-                                             tema=p.get('tema', ''), grafica=p.get('graf') or {}, pistas=p.get('pistas') or []))
+                                             tema=p.get('tema', ''), grafica=p.get('graf') or {}, pistas=p.get('pistas') or [],
+                                             alcance=p.get('alcance', 'general'), zona=p.get('zona', '')))
     modelo.objects.bulk_create(nuevas)
     return len(nuevas)

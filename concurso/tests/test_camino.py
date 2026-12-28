@@ -271,7 +271,7 @@ class HabilidadesYSimulacros(TestCase):
         self.assertEqual(PreguntaCamino.objects.get(clave='e5-lec-b001').imagen, 'e5-lec-t01')
         from concurso.camino import url_imagen
         from concurso.datos.camino_imagenes_b import IMAGENES
-        self.assertTrue(all(url_imagen(n) for n in IMAGENES))  # las 302 ilustraciones de los bancos ampliados ya están
+        self.assertTrue(all(url_imagen(n) for n in IMAGENES if '-r' not in n))  # faltan las de los contextos regionales
         self.assertEqual(PreguntaCamino.objects.filter(etapa='e11', area__in=['sociales', 'ingles'], clave__contains='-b').exclude(imagen='').count(), 37)
         self.assertEqual(PreguntaCamino.objects.filter(etapa='e9', area='ciudadanas', clave__contains='-b').exclude(imagen='').count(), 20)
 
@@ -302,6 +302,25 @@ class HabilidadesYSimulacros(TestCase):
         self.assertContains(r, 'Historia y memoria')
         r = self.client.get(reverse('concurso:camino_area', args=['e11', 'ingles']))
         self.assertContains(r, 'Parte 2: avisos')
+
+    def test_contextos_regionales(self):
+        from concurso.camino import etiqueta_contexto, filtro_zona
+        reg = PreguntaCamino.objects.filter(clave__contains='-r', alcance='region')
+        self.assertEqual(reg.count(), 108)
+        self.assertEqual(set(reg.values_list('zona', flat=True)),
+                         {'caribe', 'andina', 'pacifica', 'orinoquia', 'amazonia', 'insular'})
+        self.assertEqual(reg.exclude(imagen='').count(), 108)
+        caribe = PreguntaCamino.objects.filter(filtro_zona('atlantico', ''), clave__contains='-r')
+        self.assertEqual(set(caribe.values_list('zona', flat=True)), {'caribe'})
+        self.assertEqual(caribe.count(), 18)
+        p = caribe.filter(etapa='e5', area='matematicas').first()
+        self.assertEqual(etiqueta_contexto(p), 'Región Caribe')
+        self.assertTrue(p.competencia in ('Resolución de problemas', 'Comunicación y representación') and p.tema)
+        for q in reg:
+            self.assertEqual(len(set(q.opciones)), 4, q.clave)
+            self.assertTrue(len(q.pistas) == 2, q.clave)
+        # Sin zona, no salen
+        self.assertFalse(PreguntaCamino.objects.filter(filtro_zona('', ''), clave__contains='-r').exists())
 
     def test_pistas_en_la_practica_y_no_en_el_simulacro(self):
         url = reverse('concurso:camino_preguntas', args=['e11'])
