@@ -1,27 +1,24 @@
-MEJORAS MCOLEGIO - PAQUETE 0241
+MEJORAS MCOLEGIO - PAQUETE 0242
 ================================
 
 ANTES DE NADA
-- Requiere haber copiado el paquete 0240 (y haber corrido su migración concurso 0037).
-- Este paquete NO trae migraciones: no hace falta correr migrate.
+- Requiere los paquetes 0240 y 0241. No trae migraciones.
 
 QUÉ TRAE
-Las 60 ilustraciones de las preguntas de «Mi camino al saber», en
-  concurso/static/concurso/camino/img/
-(formato .webp, 1200 x 800, unos 115 KB cada una, 6,9 MB en total).
+Ingreso más visible a las pruebas tipo Icfes en el Menú Principal:
+- Estudiantes: Académico > «Mi camino al saber · pruebas tipo Icfes».
+- Docentes y administrador:
+    * Académico > «Mi camino al saber · pruebas tipo Icfes» (practicar, informes del colegio);
+    * Notas y evaluación > «Simulacros tipo Icfes» (crear simulacros, imprimir cuadernillo y
+      hojas, informes y pasar la nota), junto a PuntoExacto.
+- Escribiendo «icfes» en el buscador del menú aparecen las dos.
 
-- Salen solas en las preguntas del estudiante (práctica y simulacros) y en el cuadernillo
-  impreso (PDF y Word), porque cada pregunta ya tenía asignado el nombre de su imagen.
-- Del lote 1 llegaron dos versiones de cada imagen: se dejó la que mejor sigue el prompt.
-- Ninguna trae letras, números ni marcas.
+ARCHIVOS MODIFICADOS
+  notas/templates/notas/includes/_topbar.html
 
-ARCHIVOS NUEVOS
-  concurso/static/concurso/camino/img/*.webp  (60 imágenes)
-
-ARCHIVOS MODIFICADOS / ELIMINADOS
+ARCHIVOS NUEVOS / ELIMINADOS
   (ninguno)
 
 NOTAS
-- Son archivos estáticos: refresque con Ctrl+F5. En DigitalOcean el despliegue corre
-  collectstatic y quedan publicadas.
+- Refresque con Ctrl+F5.
 - No incluye config/settings.py: conserve el suyo.
