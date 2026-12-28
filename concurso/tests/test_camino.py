@@ -274,6 +274,34 @@ class HabilidadesYSimulacros(TestCase):
         self.assertTrue(all(url_imagen(n) for n in IMAGENES))  # las 265 ilustraciones de los bancos ampliados ya están
         self.assertEqual(PreguntaCamino.objects.filter(etapa='e9', area='ciudadanas', clave__contains='-b').exclude(imagen='').count(), 20)
 
+    def test_banco_sociales_e_ingles_de_saber11(self):
+        from collections import Counter
+        from concurso.datos.camino_bancos import PARTES_INGLES
+        soc = PreguntaCamino.objects.filter(etapa='e11', area='sociales', activa=True)
+        banco = soc.filter(clave__contains='-b')
+        self.assertEqual(banco.count(), 90)
+        self.assertEqual(Counter(banco.values_list('competencia', 'tema')).most_common()[-1][1], 10)
+        self.assertEqual(len(set(banco.values_list('competencia', 'tema'))), 9)
+        self.assertEqual(set(soc.values_list('tema', flat=True)),
+                         {'Historia y memoria', 'Estado, Constitución y ciudadanía', 'Economía, ambiente y territorio'})
+        self.assertTrue(banco.exclude(grafica={}).count() >= 4)
+        ing = PreguntaCamino.objects.filter(etapa='e11', area='ingles', activa=True)
+        self.assertEqual(ing.filter(clave__contains='-b').count(), 90)
+        self.assertEqual(set(ing.values_list('tema', flat=True)), set(PARTES_INGLES))
+        self.assertTrue(all(n >= 12 for n in Counter(ing.values_list('competencia', flat=True)).values()))
+        for qs in (banco, ing.filter(clave__contains='-b')):
+            for p in qs:
+                self.assertEqual(len(set(p.opciones)), 4, p.clave)
+                self.assertTrue(0 <= p.correcta < 4 and len(p.pistas) >= 2, p.clave)
+            self.assertEqual(len(set(qs.values_list('correcta', flat=True))), 4)
+            mas_larga = sum(len(p.opciones[p.correcta]) > max(len(o) for i, o in enumerate(p.opciones) if i != p.correcta)
+                            for p in qs)
+            self.assertLess(mas_larga, 45)
+        r = self.client.get(reverse('concurso:camino_area', args=['e11', 'sociales']))
+        self.assertContains(r, 'Historia y memoria')
+        r = self.client.get(reverse('concurso:camino_area', args=['e11', 'ingles']))
+        self.assertContains(r, 'Parte 2: avisos')
+
     def test_pistas_en_la_practica_y_no_en_el_simulacro(self):
         url = reverse('concurso:camino_preguntas', args=['e11'])
         d = self.client.get(url, {'area': 'matematicas', 'comp': 'Interpretación y representación'}).json()

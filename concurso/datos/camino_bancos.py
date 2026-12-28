@@ -8,6 +8,7 @@ from .camino_banco_mat_grados import PREGUNTAS as MAT_GRADOS
 from .camino_banco_lectura import PREGUNTAS as LECTURA
 from .camino_banco_ciencias import PREGUNTAS as CIENCIAS
 from .camino_banco_ciudadanas import PREGUNTAS as CIUDADANAS
+from .camino_banco_saber11 import PREGUNTAS as SABER11
 
 BANCOS = [
     ('b', E11_MAT),
@@ -15,6 +16,7 @@ BANCOS = [
     ('b', LECTURA),  # Lectura de 1.° a 11.°: 90 por etapa (15 textos propios, 6 preguntas cada uno).
     ('b', CIENCIAS),  # Ciencias de 4.° a 11.° (e5, e7, e9, e11): 90 por etapa.
     ('b', CIUDADANAS),  # Ciudadanas de 4.° a 9.° (e5, e7, e9): 120 por etapa.
+    ('b', SABER11),  # Sociales y ciudadanas e Inglés de Saber 11: 90 cada una.
 ]
 
 EST, ALG, GEO = 'Estadística', 'Álgebra y cálculo', 'Geometría'
@@ -77,6 +79,16 @@ TEMAS_CIUDADANAS = [
 ]
 
 
+TEMAS_SOCIALES_11 = [
+    ('Historia y memoria', ['Historia de Colombia', 'Pensamiento histórico', 'Fuentes históricas']),
+    ('Estado, Constitución y ciudadanía', ['Conocimientos', 'Constitución de 1991', 'Organización del Estado',
+                                           'Análisis de posturas', 'Multiperspectiva', 'Intereses de los actores', '']),
+    ('Economía, ambiente y territorio', ['Efectos de las decisiones', 'Pensamiento sistémico', 'Problemas urbanos']),
+]
+PARTES_INGLES = ['Parte 1: vocabulario', 'Parte 2: avisos', 'Parte 3: conversaciones', 'Parte 4: gramática en texto',
+                 'Parte 5: lectura literal', 'Parte 6: lectura inferencial', 'Parte 7: vocabulario y gramática']
+
+
 def aplicar_ajustes(modelo):
     for clave, cambios in AJUSTES.items():
         modelo.objects.filter(clave=clave).update(**cambios)
@@ -88,6 +100,10 @@ def aplicar_ajustes(modelo):
         modelo.objects.filter(etapa__in=etapas, area='ciencias', tema__in=viejos).update(tema=tema)
     for tema, viejos in TEMAS_CIUDADANAS:
         modelo.objects.filter(etapa__in=['e5', 'e7', 'e9'], area='ciudadanas', tema__in=viejos).update(tema=tema)
+    for tema, viejos in TEMAS_SOCIALES_11:
+        modelo.objects.filter(etapa='e11', area='sociales', tema__in=viejos).update(tema=tema)
+    for parte in PARTES_INGLES:  # en Inglés la temática es la parte de la prueba
+        modelo.objects.filter(etapa='e11', area='ingles', competencia=parte).exclude(tema=parte).update(tema=parte)
 
 
 def cargar_bancos(modelo):
