@@ -269,6 +269,9 @@ class HabilidadesYSimulacros(TestCase):
         self.assertContains(r, 'Convivencia y paz')
         # Ilustraciones de los bancos ampliados: una por texto de lectura y 20 por etapa en ciudadanas
         self.assertEqual(PreguntaCamino.objects.get(clave='e5-lec-b001').imagen, 'e5-lec-t01')
+        from concurso.camino import url_imagen
+        from concurso.datos.camino_imagenes_b import IMAGENES
+        self.assertTrue(all(url_imagen(n) for n in IMAGENES if '-lec-' in n))  # las 90 de lectura ya están
         self.assertEqual(PreguntaCamino.objects.filter(etapa='e9', area='ciudadanas', clave__contains='-b').exclude(imagen='').count(), 20)
 
     def test_pistas_en_la_practica_y_no_en_el_simulacro(self):
