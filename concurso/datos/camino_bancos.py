@@ -5,10 +5,12 @@ Cada entrada es (etiqueta de la clave, {etapa: {área: [preguntas]}}). La clave 
 """
 from .camino_banco_e11_mat import PREGUNTAS as E11_MAT
 from .camino_banco_mat_grados import PREGUNTAS as MAT_GRADOS
+from .camino_banco_lectura import PREGUNTAS as LECTURA
 
 BANCOS = [
     ('b', E11_MAT),
     ('b', MAT_GRADOS),  # Matemáticas de 1.° a 9.° (e12, e3, e5, e7, e9): 90 por etapa.
+    ('b', LECTURA),  # Lectura de 1.° a 11.°: 90 por etapa (15 textos propios, 6 preguntas cada uno).
 ]
 
 EST, ALG, GEO = 'Estadística', 'Álgebra y cálculo', 'Geometría'
@@ -37,12 +39,27 @@ COMPONENTES_MAT = {
     'Aleatorio': ['Datos', 'Promedio', 'Probabilidad', 'Aleatorio', 'Estadística', 'Conteo'],
 }
 
+# En Lectura la temática es el tipo de texto; las preguntas ya publicadas con un tipo claro pasan a esa temática.
+PRIMARIA, SECUNDARIA = ['e12', 'e3', 'e5'], ['e7', 'e9', 'e11']
+TEMAS_LECTURA = [
+    (PRIMARIA, 'Textos narrativos', ['Cuento', 'Poema']),
+    (PRIMARIA, 'Textos informativos', ['Texto informativo', 'Texto expositivo']),
+    (PRIMARIA, 'Textos de la vida diaria', ['Carta']),
+    (SECUNDARIA, 'Textos literarios', ['Literatura', 'Figuras literarias', 'Cuento', 'Poema']),
+    (SECUNDARIA, 'Textos informativos', ['Texto informativo', 'Texto expositivo']),
+    (SECUNDARIA, 'Textos argumentativos', ['Argumentación', 'Texto argumentativo', 'Posturas', 'Evaluación de evidencias',
+                                           'Tesis', 'Estructura argumentativa', 'Evaluación de argumentos',
+                                           'Validez de la evidencia']),
+]
+
 
 def aplicar_ajustes(modelo):
     for clave, cambios in AJUSTES.items():
         modelo.objects.filter(clave=clave).update(**cambios)
     for componente, temas in COMPONENTES_MAT.items():
         modelo.objects.filter(etapa__in=['e12', 'e3', 'e5', 'e7', 'e9'], area='matematicas', tema__in=temas).update(tema=componente)
+    for etapas, tema, viejos in TEMAS_LECTURA:
+        modelo.objects.filter(etapa__in=etapas, area='lectura', tema__in=viejos).update(tema=tema)
 
 
 def cargar_bancos(modelo):

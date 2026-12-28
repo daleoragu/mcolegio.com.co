@@ -1,54 +1,44 @@
-MEJORAS MCOLEGIO · PAQUETE 0248
-================================
+MEJORAS MCOLEGIO 0249 · Banco de Lectura de Mi camino al saber
+================================================================
 
-ANTES DE EMPEZAR
-- Este paquete va después del 0247. Si no lo ha instalado, instálelo primero.
-- Este paquete NO trae migraciones: no hace falta ejecutar migrate (si lo ejecuta, no pasa nada).
-- IMPORTANTE: copie TODOS los archivos, también los de templates. Las páginas cargan tres archivos nuevos
-  (foco.css, pizarra_mano.js y pizarra_mano.css); si falta alguno, el modo foco se ve sin estilo.
+ANTES DE COPIAR
+- Debe tener instalados los zip anteriores (hasta el 0248), porque este necesita la migración 0040.
 
 QUÉ TRAE
-Concurso docente · modo foco a pantalla completa
-- La práctica, los retos, la prueba de la unidad y los simulacros se responden en pantalla completa,
-  sin el menú ni la barra lateral. La portada («¿Todo listo para practicar?» y «Vamos») sigue igual.
-- Arriba: X para salir, barra de avance con un segmento por pregunta (verde = correcta, amarillo = correcta con
-  pista, rojo = incorrecta), número de la pregunta, reloj en los simulacros y botón de pantalla completa.
-  En el simulacro los segmentos solo marcan las respondidas y se pueden tocar para ir a esa pregunta.
-- En el centro: la pregunta en una hoja blanca con letra más grande; el porqué de cada opción sale debajo al responder.
-- Abajo, fijos: «Pedir una pista», anterior, «Siguiente» (o «Ver resultados») y, en el simulacro, «Terminar».
-  Al responder, la franja de abajo se pone verde o roja.
-- El resultado final también se ve en el modo foco, con los segmentos de cada pregunta ya en verde o rojo.
-- Teclado en computador: A, B, C, D para responder y Enter o flecha derecha para seguir.
-
-Pizarra para procesos a mano en el concurso
-- Aparece el botón «Pizarra» en razonamiento cuantitativo (en todos los cursos) y en los saberes de los cursos de
-  matemáticas, física, química y ciencias naturales.
-- Es la misma de Mi camino al saber: hoja cuadriculada, 4 colores, borrador, deshacer y limpiar. A la derecha en
-  computador; debajo de la pregunta en el celular. Se limpia al pasar de pregunta; Esc o la X la cierran.
-
-Mi camino al saber
-- No cambia nada para el estudiante: el modo foco y la pizarra ahora salen de los archivos compartidos.
+- Banco nuevo de Lectura para Mi camino al saber, de 1.° a 11.° (e12, e3, e5, e7, e9 y e11):
+  90 preguntas por etapa (540 en total), estilo Khan.
+  * 15 textos propios por etapa (5 por tipo de texto), cada uno con 6 preguntas.
+  * 30 preguntas por competencia y 10 por temática.
+      - Básica: Literal / Inferencial / Crítica.
+      - Saber 11: Contenidos locales / Sentido global / Reflexión y evaluación.
+  * Temáticas por tipo de texto:
+      - Primaria: Textos narrativos, Textos informativos, Textos de la vida diaria.
+      - Secundaria: Textos literarios, Textos informativos, Textos argumentativos.
+  * Cada pregunta trae una pista de estrategia, una pista sobre el texto y la explicación final.
+  * Algunos textos traen tablas (horario de ruta, tabla de puntos) y gráficas (infografía en 9.°, gráfica en 11.°).
+  * Las opciones tienen largos parejos para que la respuesta correcta no se note por ser la más larga.
+- Las preguntas de Lectura que ya existían y tenían un tipo de texto claro (Cuento, Carta, Argumentación...)
+  pasan a la temática que corresponde.
 
 ARCHIVOS NUEVOS
-- concurso/static/concurso/foco.css
-- concurso/static/concurso/pizarra_mano.css
-- concurso/static/concurso/pizarra_mano.js
+- concurso/datos/camino_banco_lectura.py
+- concurso/datos/camino_lec_e12.py
+- concurso/datos/camino_lec_e3.py
+- concurso/datos/camino_lec_e5.py
+- concurso/datos/camino_lec_e7.py
+- concurso/datos/camino_lec_e9.py
+- concurso/datos/camino_lec_e11.py
+- concurso/migrations/0041_camino_lectura.py
 
 ARCHIVOS MODIFICADOS
-- concurso/static/concurso/concurso.js
-- concurso/static/concurso/camino.js
-- concurso/static/concurso/camino.css
-- concurso/templates/concurso/inicio.html
-- concurso/templates/concurso/camino.html
-- concurso/templates/concurso/camino_area.html
-- concurso/templates/concurso/camino_avance.html
-- concurso/templates/concurso/camino_crear.html
+- concurso/datos/camino_bancos.py
 
 ARCHIVOS BORRADOS
 - Ninguno.
 
-DESPUÉS DE INSTALAR
-- En DigitalOcean el despliegue ejecuta collectstatic; en su computador, si usa archivos estáticos recolectados,
-  ejecute: python manage.py collectstatic
-- Recargue con Ctrl+F5 para que el navegador tome el JavaScript y el CSS nuevos.
-- Este paquete NO incluye config/settings.py: no reemplace el suyo.
+DESPUÉS DE COPIAR
+1. Ejecute en su equipo:   python manage.py migrate
+   (aplica 0041_camino_lectura, que carga las 540 preguntas). Luego haga lo mismo en DigitalOcean.
+2. En el navegador pulse Ctrl+F5.
+
+NOTA: config/settings.py no viene en este zip; deje el suyo como está.
