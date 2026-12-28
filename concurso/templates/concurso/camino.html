@@ -2,8 +2,9 @@
 {% load static %}
 {% block page_title %}{% endblock %}
 {% block content %}
+<link rel="stylesheet" href="{% static 'concurso/concurso.css' %}">
 <link rel="stylesheet" href="{% static 'concurso/camino.css' %}">
-<div class="mc-camino" id="camino" data-etapa="{{ etapa }}" data-preguntas="{% url 'concurso:camino_preguntas' etapa %}" data-guardar="{% url 'concurso:camino_guardar' %}" data-min-sim="{{ min_sim }}">
+<div class="cd mc-camino" id="camino" data-etapa="{{ etapa }}" data-preguntas="{% url 'concurso:camino_preguntas' etapa %}" data-guardar="{% url 'concurso:camino_guardar' %}" data-min-sim="{{ min_sim }}">
   {% csrf_token %}
   <header class="cm-cabeza">
     <div class="cm-sello"><i class="fas fa-route"></i></div>
@@ -14,21 +15,56 @@
   </header>
   {% include 'concurso/includes/_camino_tabs.html' %}
 
-  <nav class="cm-ruta" aria-label="Etapas del camino">
-    {% for k, x in etapas.items %}<a href="?etapa={{ k }}" class="cm-paso{% if k == etapa %} activo{% endif %}{% if k == propia %} propio{% endif %}"{% if k == etapa %} aria-current="step"{% endif %}>
-      <span class="cm-punto">{{ forloop.counter }}</span>
-      <b>{{ x.nombre }}</b><small>{{ x.meta }}</small>{% if k == propia %}<em>Tu grado</em>{% endif %}
-    </a>{% endfor %}
-  </nav>
+  {% include 'concurso/includes/_camino_etapas.html' %}
 
+  <div class="cd-k cm-k">
+  {% include 'concurso/includes/_camino_lado.html' %}
+  <div class="cd-k-main">
   <div id="cm-portada">
-    <section class="cm-meta">
-      <div><small>Etapa {{ e.nombre }}</small><h2>{{ e.meta }}</h2></div>
-      <div class="cm-sim">
-        <span><i class="fas fa-stopwatch"></i>{{ n_sim }} preguntas · {{ min_sim }} min</span>
-        <button type="button" class="cm-btn" data-accion="simulacro"{% if not n_sim %} disabled{% endif %}><i class="fas fa-flag-checkered"></i>Hacer simulacro</button>
+
+    <header class="cd-k-cab">
+      <nav class="cd-k-migas" aria-label="Ubicación"><span>Mi camino al saber</span><i class="fas fa-chevron-right"></i><span>Etapa {{ e.nombre }}</span></nav>
+      <h2 class="cd-k-h">{{ e.meta }}</h2>
+      <div class="cd-k-dom">Dominio de la etapa: <b>{{ dom_etapa }}%</b> <span class="text-muted">· cada cuadro es una habilidad: tócalo para hacer su reto</span></div>
+    </header>
+    <div class="cd-ley">{% for nv in niveles %}<span><i class="cd-cu n{{ nv.id }}"></i>{{ nv.nombre }}</span>{% endfor %}<span><i class="fas fa-star cd-ley-est"></i>Reto de la unidad</span></div>
+    <div class="cd-uk-grid">
+      {% for a in areas %}<div class="cd-uk{% if a.rec %} rec{% endif %}">
+        {% if a.rec %}<div class="cd-uk-rec"><i class="fas fa-location-arrow me-1"></i>¡A continuación para ti!</div>{% endif %}
+        <a class="cd-uk-tit" href="{% url 'concurso:camino_area' etapa a.id %}"><b><i class="fas {{ a.icono }} me-1" style="color:{{ a.color }}"></i>Unidad {{ a.i }}</b><span>{{ a.nombre }} · {{ a.dominio }}% de dominio</span></a>
+        {% if a.n %}<div class="cd-uk-fila">{% for h in a.habs %}<button type="button" class="cd-cu n{{ h.nivel.id }}" data-accion="practicar" data-area="{{ a.id }}" data-comp="{{ h.nombre }}" title="Reto: {{ h.nombre }} · {{ h.nivel.nombre }}{% if h.pct is not None %} · {{ h.pct }}%{% endif %}" aria-label="Reto de {{ h.nombre }}: {{ h.nivel.nombre }}"></button>{% endfor %}<button type="button" class="cd-estrella{% if a.ultimo is not None %}{% if a.ultimo >= 80 %} hecha{% else %} intento{% endif %}{% endif %}" data-accion="practicar" data-area="{{ a.id }}" title="Reto de la unidad (toda el área){% if a.ultimo is not None %} · último {{ a.ultimo }}%{% endif %}" aria-label="Reto de la unidad {{ a.nombre }}"><i class="fas fa-star"></i></button></div>
+        <small class="text-muted">{{ a.habs|length }} habilidades · {{ a.n }} preguntas{% if a.n_ctx %} · <i class="fas fa-location-dot"></i> {{ a.n_ctx }} de Colombia y tu zona{% endif %}</small>
+        {% else %}<small class="text-muted">Aún no hay preguntas en esta unidad.</small>{% endif %}
+      </div>{% endfor %}
+    </div>
+
+    <h2 class="cd-k-sub">Mi práctica</h2>
+    <div class="cm-acciones-rapidas">
+      <button type="button" class="cm-btn" data-accion="practicar" data-area="{% for a in areas %}{% if a.rec %}{{ a.id }}{% endif %}{% endfor %}"{% if not areas %} disabled{% endif %}><i class="fas fa-bolt"></i>Siguiente reto recomendado</button>
+      <button type="button" class="cm-btn cm-btn-sec" data-accion="repaso"{% if not hay_fallas %} disabled title="Aún no tienes preguntas falladas"{% endif %}><i class="fas fa-rotate"></i>Repasar mis errores</button>
+    </div>
+
+    {% if asignados %}<section class="cm-asignados">
+      <h3><i class="fas fa-school"></i>Simulacros de tu colegio</h3>
+      <ul>{% for x in asignados %}<li>
+        <div><b>{{ x.s.titulo }}</b><small>{{ x.meta }} · {{ x.n }} preguntas · {% if x.s.minutos %}{{ x.s.minutos }} min{% else %}sin tiempo{% endif %}</small></div>
+        {% if x.hecho %}<span class="cm-hecho"><i class="fas fa-check"></i>{% if x.hecho.puntaje_global is not None %}{{ x.hecho.puntaje_global }}/500{% else %}{{ x.hecho.puntaje }}/100{% endif %}</span>{% endif %}
+        {% if x.s.etapa == etapa %}<button type="button" class="cm-btn" data-accion="asignado" data-sim="{{ x.s.pk }}" data-titulo="{{ x.s.titulo }}">{% if x.hecho %}Repetir{% else %}Presentar{% endif %}</button>
+        {% else %}<a class="cm-btn cm-btn-sec" href="?etapa={{ x.s.etapa }}">Ir a la etapa</a>{% endif %}
+      </li>{% endfor %}</ul>
+    </section>{% endif %}
+
+    <section class="cd-desafio" id="cm-desafio" aria-label="Desafío de la etapa">
+      <div class="cd-desafio-ic"><i class="fas fa-trophy"></i></div>
+      <div class="flex-grow-1">
+        <small class="cd-k-etq">Desafío de la etapa</small>
+        <h3>Simulacro tipo Icfes · {{ e.meta }}</h3>
+        <p class="small text-muted mb-2">Preguntas de todas las áreas repartidas con los porcentajes del Icfes, con reloj. Las respuestas se ven al final.</p>
+        <div class="cm-sim"><span><i class="fas fa-stopwatch"></i>{{ n_sim }} preguntas · {{ min_sim }} min</span>
+          <button type="button" class="cm-btn" data-accion="simulacro"{% if not n_sim %} disabled{% endif %}><i class="fas fa-flag-checkered"></i>Empezar el simulacro</button></div>
       </div>
     </section>
+    <a class="cm-crear-enl" href="{% url 'concurso:camino_crear' %}?etapa={{ etapa }}"><i class="fas fa-sliders"></i><span><b>Crear simulacro</b><small>Escoge áreas, temas, cantidad de preguntas y tiempo, o usa un ensayo listo.</small></span><i class="fas fa-chevron-right"></i></a>
 
     {% if formato %}<details class="cm-icfes">
       <summary><i class="fas fa-clipboard-list"></i><span><b>Formato de la prueba del Icfes</b><small>{{ formato.prueba }} · según la {{ formato.fuente }}</small></span><i class="fas fa-chevron-down cm-flecha"></i></summary>
@@ -59,46 +95,6 @@
       </details>{% endif %}
     </section>
 
-    <section class="cm-areas">
-      {% for a in areas %}<article class="cm-area" style="--c: {{ a.color }}">
-        <div class="cm-area-ico"><i class="fas {{ a.icono }}"></i></div>
-        <h3><a href="{% url 'concurso:camino_area' etapa a.id %}">{{ a.nombre }}</a></h3>
-        <div class="cm-barra" role="img" aria-label="Dominio del área: {{ a.dominio }} %"><span style="width: {{ a.dominio }}%"></span></div>
-        <p>Dominio <b>{{ a.dominio }} %</b>{% if a.veces %} · Mejor: {{ a.mejor }}{% endif %}</p>
-        <p class="cm-cuenta">{{ a.comps|length }} habilidades · {{ a.n }} preguntas{% if a.n_ctx %} · <span><i class="fas fa-location-dot"></i>{{ a.n_ctx }} de Colombia y tu zona</span>{% endif %}</p>
-        <button type="button" class="cm-btn cm-btn-area" data-accion="practicar" data-area="{{ a.id }}"{% if not a.n %} disabled{% endif %}>Practicar</button>
-        <a class="cm-ver-hab" href="{% url 'concurso:camino_area' etapa a.id %}">Ver habilidades<i class="fas fa-chevron-right"></i></a>
-      </article>{% endfor %}
-    </section>
-
-    {% if asignados %}<section class="cm-asignados">
-      <h3><i class="fas fa-school"></i>Simulacros de tu colegio</h3>
-      <ul>{% for x in asignados %}<li>
-        <div><b>{{ x.s.titulo }}</b><small>{{ x.meta }} · {{ x.n }} preguntas · {% if x.s.minutos %}{{ x.s.minutos }} min{% else %}sin tiempo{% endif %}</small></div>
-        {% if x.hecho %}<span class="cm-hecho"><i class="fas fa-check"></i>{% if x.hecho.puntaje_global is not None %}{{ x.hecho.puntaje_global }}/500{% else %}{{ x.hecho.puntaje }}/100{% endif %}</span>{% endif %}
-        {% if x.s.etapa == etapa %}<button type="button" class="cm-btn" data-accion="asignado" data-sim="{{ x.s.pk }}" data-titulo="{{ x.s.titulo }}">{% if x.hecho %}Repetir{% else %}Presentar{% endif %}</button>
-        {% else %}<a class="cm-btn cm-btn-sec" href="?etapa={{ x.s.etapa }}">Ir a la etapa</a>{% endif %}
-      </li>{% endfor %}</ul>
-    </section>{% endif %}
-
-    <details class="cm-armar-caja">
-      <summary><i class="fas fa-sliders"></i><span><b>Arma tu simulacro</b><small>Escoge áreas, habilidades, cantidad de preguntas y tiempo.</small></span><i class="fas fa-chevron-down"></i></summary>
-      <form id="cm-armar" class="cm-armar">
-        <div class="cm-armar-areas">{% for a in areas %}<div class="cm-armar-area" style="--c: {{ a.color }}">
-          <label class="cm-check"><input type="checkbox" name="areas" value="{{ a.id }}" checked><i class="fas {{ a.icono }}"></i>{{ a.nombre }}</label>
-          <div class="cm-armar-comps" data-comps-de="{{ a.id }}"><small>Habilidades (si no marca ninguna, entran todas):</small>
-            {% for c in a.comps %}<label class="cm-chip-check"><input type="checkbox" name="comps" value="{{ a.id }}|{{ c }}">{{ c }}</label>{% endfor %}
-          </div>
-        </div>{% endfor %}</div>
-        <div class="cm-armar-opc">
-          <label>Preguntas<select name="n"><option>10</option><option selected>20</option><option>30</option><option>40</option><option>60</option></select></label>
-          <label>Tiempo<select name="t"><option value="0">Sin tiempo</option><option value="60">1 min por pregunta</option><option value="90" selected>1,5 min por pregunta</option><option value="120">2 min por pregunta</option></select></label>
-          <label>Respuestas<select name="retro"><option value="final" selected>Al final, como en la prueba</option><option value="cada">Después de cada pregunta</option></select></label>
-          <button type="button" class="cm-btn" data-accion="armar"><i class="fas fa-play"></i>Armar y empezar</button>
-        </div>
-      </form>
-    </details>
-
     {% if historial %}<section class="cm-historial">
       <h3>Tus últimos resultados</h3>
       <ul>{% for h in historial %}<li><span><i class="fas {% if h.simulacro %}fa-flag-checkered{% else %}fa-pencil{% endif %}"></i>{{ h.que }}</span><span class="cm-fecha">{{ h.fecha|date:"j M Y" }}</span><b>{% if h.global is not None %}{{ h.global }}/500{% else %}{{ h.puntaje }}/100{% endif %}</b></li>{% endfor %}</ul>
@@ -106,6 +102,7 @@
   </div>
 
   <section id="cm-juego" class="cm-juego" hidden aria-live="polite"></section>
+  </div></div>
 </div>
 <script src="{% static 'concurso/camino.js' %}"></script>
 {% endblock %}

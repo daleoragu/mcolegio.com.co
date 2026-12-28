@@ -157,9 +157,22 @@ class HabilidadesYSimulacros(TestCase):
         dom = dominio(self.u, 'e9')
         self.assertTrue(all(v and all(v) for k, v in dom.items() if k[0] == 'matematicas'))
         r = self.client.get(reverse('concurso:camino_area', args=['e9', 'matematicas']))
-        self.assertContains(r, 'Practicar toda el área')
+        self.assertContains(r, 'Reto de la unidad')
+        self.assertContains(r, 'Retos de la unidad')
+        self.assertContains(r, 'cd-cu n4')  # todo bien: habilidades dominadas
         self.assertContains(r, 'Resolución')
         self.assertEqual(self.client.get(reverse('concurso:camino_area', args=['e9', 'ingles'])).status_code, 404)
+
+    def test_portada_estilo_khan_y_crear_simulacro(self):
+        r = self.client.get(reverse('concurso:camino') + '?etapa=e9')
+        self.assertContains(r, 'cd-lado')
+        self.assertContains(r, 'Desafío de la etapa')
+        self.assertContains(r, 'data-accion="practicar" data-area="matematicas" data-comp=')
+        r = self.client.get(reverse('concurso:camino_crear') + '?etapa=e9')
+        self.assertContains(r, 'Ensayos listos')
+        self.assertContains(r, 'Ensayo de Matemáticas')
+        self.assertContains(r, 'Refuerza lo que más te cuesta')
+        self.assertContains(r, 'id="cm-armar"')
 
     def test_practica_por_habilidad_y_simulacro_armado(self):
         url = reverse('concurso:camino_preguntas', args=['e11'])

@@ -26,6 +26,12 @@
     if (opc.repaso) params = {repaso: 1};
     else if (modo === 'practica') { params = {area: opc.area}; if (opc.comp) params.comp = opc.comp; }
     else if (modo === 'asignado') params = {sim: opc.sim};
+    else if (modo === 'armado' && opc.preset) {
+      const d = opc.preset;
+      params = {armar: 1, areas: d.areas || '', comps: d.comps || '', n: d.n || 20};
+      seg = +(d.t || 0);
+      retro = d.retro === 'cada';
+    }
     else if (modo === 'armado') {
       const f = $('#cm-armar');
       const areas = [...f.querySelectorAll('[name=areas]:checked')].map(x => x.value);
@@ -158,6 +164,7 @@
   raiz.addEventListener('click', e => {
     const op = e.target.closest('.cm-op');
     if (op && !op.disabled) { elegir(+op.dataset.op); return; }
+    if (e.target.closest('a[href]')) return;
     const b = e.target.closest('[data-accion]');
     if (!b || b.disabled) return;
     const acc = b.dataset.accion;
@@ -166,6 +173,8 @@
     else if (acc === 'repaso') empezar('practica', {repaso: 1});
     else if (acc === 'simulacro') { if (confirm('El simulacro tiene tiempo y verás los resultados al final. ¿Empezamos?')) empezar('simulacro'); }
     else if (acc === 'armar') { e.preventDefault(); empezar('armado'); }
+    else if (acc === 'ensayo') empezar('armado', {preset: b.dataset});
+    else if (acc === 'lado-movil') { const l = b.closest('.cd-lado'); const ab = !l.classList.contains('abierto'); l.classList.toggle('abierto', ab); b.setAttribute('aria-expanded', String(ab)); }
     else if (acc === 'asignado') { if (confirm('Vas a presentar «' + b.dataset.titulo + '». ¿Empezamos?')) empezar('asignado', {sim: b.dataset.sim}); }
     else if (acc === 'comprobar') comprobar();
     else if (acc === 'siguiente') siguiente();
