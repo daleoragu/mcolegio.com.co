@@ -74,6 +74,7 @@ urlpatterns = [
     path('banco/buscar/', views_banco.banco, name='banco'),
     path('banco/guardar/', views_banco.banco_guardar, name='banco_guardar'),
     path('banco/usar/', views_banco.banco_usar, name='banco_usar'),
+    path('banco/camino/', views_banco.banco_camino, name='banco_camino'),
     path('banco/<int:pk>/', views_banco.banco_accion, name='banco_accion'),
     path('biblioteca/', vb.biblioteca, name='biblioteca'),
     path('biblioteca/revision/', vb.revision, name='revision'),

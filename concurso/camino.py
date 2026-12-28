@@ -63,10 +63,10 @@ def cargar_camino(modelo=None):
                                          enunciado=p['enun'], opciones=p['ops'], correcta=p['ok'], explicacion=p['expl'],
                                          tema=p.get('tema', '')))
     modelo.objects.bulk_create(nuevas)
-    asignar_imagenes(modelo)
     from .datos.camino_bancos import aplicar_ajustes, cargar_bancos
     n = cargar_bancos(modelo)
     aplicar_ajustes(modelo)
+    asignar_imagenes(modelo)
     return len(nuevas) + n
 
 

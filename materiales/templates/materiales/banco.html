@@ -10,6 +10,24 @@
   <a href="{% url 'materiales:lista' %}" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Mis materiales</a>
   <span class="small text-muted ms-auto">{{ mias }} guardada{{ mias|pluralize }} por usted</span>
 </div>
+<details class="mm-tarjeta mb-2"><summary class="fw-bold small">🧭 Agregar preguntas de Mi camino al saber (tipo Icfes, de 1.º a 11.º)</summary>
+  <p class="small text-muted mt-2 mb-2">Las preguntas de práctica de los estudiantes, con su contexto, sus opciones y la explicación como solución.
+    Las gráficas llegan como datos en el enunciado. Quedan en su banco con el tema «Mi camino · …» para insertarlas en guías y evaluaciones.</p>
+  <form method="post" action="{% url 'materiales:banco_camino' %}" class="d-flex flex-wrap gap-2 align-items-center">{% csrf_token %}
+    <select name="etapa" class="form-select form-select-sm" style="max-width:170px" aria-label="Grado" id="mc-etapa">
+      {% for k, nombre, areas in camino %}<option value="{{ k }}">{{ nombre }}</option>{% endfor %}</select>
+    <select name="area" class="form-select form-select-sm" style="max-width:240px" aria-label="Área" id="mc-area">
+      <option value="">Todas las áreas del grado</option>
+      {% for k, nombre, areas in camino %}{% for a, an in areas %}<option value="{{ a }}" data-etapa="{{ k }}">{{ an }}</option>{% endfor %}{% endfor %}</select>
+    <button class="btn btn-sm mm-oro">Agregar a mi banco</button>
+  </form>
+  <script>(function () {
+    var e = document.getElementById('mc-etapa'), a = document.getElementById('mc-area');
+    function ver() { [].forEach.call(a.options, function (o) { if (o.dataset.etapa) o.hidden = o.dataset.etapa !== e.value; });
+      if (a.selectedOptions[0] && a.selectedOptions[0].hidden) a.value = ''; }
+    e.addEventListener('change', ver); ver();
+  })();</script>
+</details>
 <form class="mm-tarjeta row g-2 align-items-end" method="get">
   <div class="col-md-4"><label class="small fw-bold mb-1" for="b-q">Buscar</label><input id="b-q" name="q" value="{{ filtro.q }}" class="form-control form-control-sm" placeholder="fracciones, fotosíntesis…"></div>
   <div class="col-md-2"><label class="small fw-bold mb-1" for="b-area">Área</label><input id="b-area" name="area" value="{{ filtro.area }}" class="form-control form-control-sm"></div>

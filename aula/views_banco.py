@@ -95,6 +95,15 @@ def banco(request):
         elif accion == 'calculo':
             n = _guardar_con_grado(request.user, colegio, [dict(p, tema=f"Cálculo {p['grado']}.º · {p['tema']}") for p in planilla_preguntas.banco_calculo()], 'Cálculo')
             messages.success(request, f'Se agregaron {n} pregunta(s) del banco de 10.º y 11.º (tema «Cálculo 11.º · Derivadas»…).')
+        elif accion == 'camino':
+            from concurso import camino_docente
+            etapa, area = request.POST.get('etapa'), request.POST.get('area') or ''
+            if etapa not in dict((k, n) for k, n, _ in camino_docente.opciones_etapas()):
+                messages.warning(request, 'Escoja el grado.')
+            else:
+                n = guardar_de_camino(request.user, colegio, camino_docente.para_aula(etapa, [area] if area else None))
+                messages.success(request, f'Se agregaron {n} pregunta(s) de Mi camino al saber (tema «Mi camino …»).'
+                                 if n else 'Esas preguntas de Mi camino ya estaban en su banco.')
         elif accion == 'borrar_tema':
             n, _ = PreguntaBanco.objects.filter(propietario=request.user, tema=request.POST.get('tema', '')).delete()
             messages.success(request, f'Se borraron {n} pregunta(s).')
@@ -105,7 +114,27 @@ def banco(request):
     return render(request, 'aula/banco.html', {
         'base': base, 'colegio': colegio, 'lista': lista, 'temas': temas, 'total': todas.count(),
         'tema': request.GET.get('tema', ''), 'q': request.GET.get('q', ''), 'de': request.GET.get('de', ''),
-        'grados': [(g, f'{g}.º' if g > 0 else ('Transición' if g == 0 else 'Preescolar')) for g in range(-2, 12)]})
+        'grados': [(g, f'{g}.º' if g > 0 else ('Transición' if g == 0 else 'Preescolar')) for g in range(-2, 12)],
+        'camino': _etapas_camino()})
+
+
+def _etapas_camino():
+    from concurso.camino_docente import opciones_etapas
+    return opciones_etapas()
+
+
+def guardar_de_camino(user, colegio, preguntas):
+    """Guarda las preguntas de Mi camino al saber (texto largo con su contexto). Las que ya están no se repiten."""
+    ya = set(PreguntaBanco.objects.filter(propietario=user, tema__startswith='Mi camino').values_list('tema', 'texto'))
+    nuevas = []
+    for p in preguntas:
+        if (p['tema'], p['texto']) in ya:
+            continue
+        ya.add((p['tema'], p['texto']))
+        nuevas.append(PreguntaBanco(propietario=user, colegio=colegio, tema=p['tema'], competencia=p['competencia'],
+                                    grado=p['grado'], texto=p['texto'], opciones=p['opciones']))
+    PreguntaBanco.objects.bulk_create(nuevas, batch_size=500)
+    return len(nuevas)
 
 
 def _guardar_con_grado(user, colegio, preguntas, tema_defecto, compartida=False):

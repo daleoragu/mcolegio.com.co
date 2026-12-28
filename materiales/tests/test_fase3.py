@@ -187,6 +187,32 @@ class BancoDePreguntas(ColegioDePrueba):
     def _post(self, cliente, url, datos):
         return cliente.post(url, json.dumps(datos), content_type='application/json').json()
 
+    def test_agregar_preguntas_de_mi_camino(self):
+        profe = self.cliente(self.u_docente)
+        self.assertContains(profe.get('/materiales/banco/'), 'Mi camino al saber')
+        r = profe.post('/materiales/banco/camino/', {'etapa': 'e7', 'area': 'ciudadanas'})
+        self.assertEqual(r.status_code, 302)
+        qs = PreguntaBanco.objects.filter(propietario=self.u_docente)
+        n = qs.count()
+        self.assertGreaterEqual(n, 120)
+        self.assertEqual(set(qs.values_list('area', 'grado')), {('Ciencias Sociales', '7')})
+        p = qs.exclude(bloque__solucion='').first()
+        self.assertEqual(p.modo, 'unica')
+        self.assertEqual(len(p.bloque['opciones']), 4)
+        self.assertTrue(p.tema.startswith('Mi camino · '))
+        # Una con gráfica trae los datos en el enunciado
+        self.assertTrue(any('2021: 4' in p.bloque['enunciado'] for p in qs))
+        # Otra vez no se repiten
+        profe.post('/materiales/banco/camino/', {'etapa': 'e7', 'area': 'ciudadanas'})
+        self.assertEqual(qs.count(), n)
+        self.assertGreater(len(profe.get('/materiales/banco/buscar/?q=Mi camino&grado=7').json()['preguntas']), 0)
+        # Todas las gráficas pasan a texto (también los puntos con nombre del plano)
+        from concurso.camino_docente import grafica_texto
+        from concurso.models import PreguntaCamino
+        for p in PreguntaCamino.objects.exclude(grafica={}):
+            self.assertTrue(grafica_texto(p.grafica), p.clave)
+        self.assertIn('A (7; 5)', grafica_texto(PreguntaCamino.objects.get(clave='e5-mat-b013').grafica))
+
     def test_guardar_buscar_compartir_y_usar(self):
         profe = self.cliente(self.u_docente)
         profe.post('/materiales/imagen/', {'imagen': png()})

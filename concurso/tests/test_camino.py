@@ -267,6 +267,9 @@ class HabilidadesYSimulacros(TestCase):
                              {'Convivencia y paz', 'Participación y democracia', 'Pluralidad e identidad'}, etapa)
         r = self.client.get(reverse('concurso:camino_area', args=['e7', 'ciudadanas']))
         self.assertContains(r, 'Convivencia y paz')
+        # Ilustraciones de los bancos ampliados: una por texto de lectura y 20 por etapa en ciudadanas
+        self.assertEqual(PreguntaCamino.objects.get(clave='e5-lec-b001').imagen, 'e5-lec-t01')
+        self.assertEqual(PreguntaCamino.objects.filter(etapa='e9', area='ciudadanas', clave__contains='-b').exclude(imagen='').count(), 20)
 
     def test_pistas_en_la_practica_y_no_en_el_simulacro(self):
         url = reverse('concurso:camino_preguntas', args=['e11'])
