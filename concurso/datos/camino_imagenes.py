@@ -161,7 +161,8 @@ IMAGENES = {
 
 def asignar_imagenes(modelo):
     """Pone el nombre de la ilustración en las preguntas que la usan (solo si aún no tienen una). Devuelve cuántas cambió."""
+    from .camino_imagenes_b import IMAGENES as IMAGENES_B
     n = 0
-    for nombre, (claves, alt, _prompt) in IMAGENES.items():
+    for nombre, (claves, alt, _prompt) in {**IMAGENES, **IMAGENES_B}.items():
         n += modelo.objects.filter(clave__in=claves, imagen='').update(imagen=nombre, imagen_alt=alt)
     return n

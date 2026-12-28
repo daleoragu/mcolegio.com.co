@@ -1,3 +1,5 @@
 Ilustraciones de Mi camino al saber.
 Cada archivo se llama como la imagen en concurso/datos/camino_imagenes.py (por ejemplo e5-colibri.webp).
 Formatos: .webp, .png o .jpg, de 1200 x 800 px. La pregunta la muestra sola en cuanto el archivo existe.
+Las de los bancos ampliados (lote b) están en concurso/datos/camino_imagenes_b.py: e5-lec-t01 (una por texto de lectura),
+e7-ciu-b011, e3-mat-b001… (la clave de la pregunta). Sus prompts se arman solos a partir de la situación de cada pregunta.

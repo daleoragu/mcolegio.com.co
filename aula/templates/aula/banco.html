@@ -93,6 +93,25 @@
         <p class="small text-muted mb-2">240 preguntas de matemáticas (40 por grado) en los pensamientos numérico, geométrico y aleatorio, con su grado y su tema.</p>
         <button class="btn btn-sm btn-success w-100">Agregarlas a mi banco</button>
       </form>
+      <form method="post" class="bc-listo">{% csrf_token %}<input type="hidden" name="accion" value="camino">
+        <h6 class="mb-1">🧭 Mi camino al saber (tipo Icfes)</h6>
+        <p class="small text-muted mb-2">Las preguntas de práctica de los estudiantes, de 1.º a 11.º: lectura, matemáticas, ciencias, ciudadanas,
+          sociales e inglés, con su competencia y su temática. Las gráficas llegan como datos en el texto.</p>
+        <div class="d-flex flex-wrap gap-2 mb-2">
+          <select name="etapa" class="form-select form-select-sm" style="max-width:180px" aria-label="Grado" required id="bc-cam-etapa">
+            {% for k, nombre, areas in camino %}<option value="{{ k }}">{{ nombre }}</option>{% endfor %}</select>
+          <select name="area" class="form-select form-select-sm" style="max-width:240px" aria-label="Área" id="bc-cam-area">
+            <option value="">Todas las áreas del grado</option>
+            {% for k, nombre, areas in camino %}{% for a, an in areas %}<option value="{{ a }}" data-etapa="{{ k }}">{{ an }}</option>{% endfor %}{% endfor %}</select>
+        </div>
+        <button class="btn btn-sm btn-success w-100">Agregarlas a mi banco</button>
+      </form>
+      <script>(function () {
+        var e = document.getElementById('bc-cam-etapa'), a = document.getElementById('bc-cam-area');
+        function ver() { [].forEach.call(a.options, function (o) { if (o.dataset.etapa) o.hidden = o.dataset.etapa !== e.value; });
+          if (a.selectedOptions[0] && a.selectedOptions[0].hidden) a.value = ''; }
+        e.addEventListener('change', ver); ver();
+      })();</script>
       <form method="post" class="bc-listo">{% csrf_token %}<input type="hidden" name="accion" value="calculo">
         <h6 class="mb-1">📈 Banco 10.º y 11.º: funciones, límites y derivadas</h6>
         <p class="small text-muted mb-2">123 preguntas sin integrales: funciones, lineal y cuadrática, logaritmos, trigonometría, geometría analítica (10.º);

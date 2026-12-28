@@ -8,6 +8,7 @@ from django.core.files.base import ContentFile
 from django.db.models import Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from . import bloques as B
@@ -193,7 +194,39 @@ def banco_pagina(request, a):
     return render(request, 'materiales/banco.html', {
         'base': a.base, 'acceso': a, 'preguntas': preguntas, 'total': qs.count(), 'filtro': request.GET,
         'modos': [(k, v) for k, v in B.MODOS_PREGUNTA.items() if k != 'hoja'],
-        'mias': PreguntaBanco.objects.filter(propietario=request.user, colegio=a.colegio).count()})
+        'mias': PreguntaBanco.objects.filter(propietario=request.user, colegio=a.colegio).count(),
+        'camino': _etapas_camino()})
+
+
+def _etapas_camino():
+    from concurso.camino_docente import opciones_etapas
+    return opciones_etapas()
+
+
+@require_POST
+@vista
+def banco_camino(request, a):
+    """Agrega al banco las preguntas de Mi camino al saber de un grado (y un área), con su explicación como solución."""
+    from concurso import camino_docente
+    etapa, area = request.POST.get('etapa'), request.POST.get('area') or ''
+    if etapa not in {k for k, _, _ in camino_docente.opciones_etapas()}:
+        messages.warning(request, 'Escoja el grado.')
+        return redirect('materiales:banco_pagina')
+    ya = set(PreguntaBanco.objects.filter(propietario=request.user, colegio=a.colegio, tema__startswith='Mi camino')
+             .values_list('texto', flat=True))
+    nuevas = []
+    for d in camino_docente.para_materiales(etapa, [area] if area else None):
+        limpio = dict(B._limpiar_pregunta(d['bloque'], set()), tipo='pregunta')
+        texto = texto_de(limpio, d['tema'])
+        if texto in ya:
+            continue
+        ya.add(texto)
+        nuevas.append(PreguntaBanco(propietario=request.user, colegio=a.colegio, area=d['area'], grado=d['grado'],
+                                    tema=d['tema'], modo=limpio['modo'], bloque=limpio, texto=texto))
+    PreguntaBanco.objects.bulk_create(nuevas, batch_size=500)
+    messages.success(request, f'Se agregaron {len(nuevas)} pregunta(s) de Mi camino al saber a su banco (tema «Mi camino · …»).'
+                     if nuevas else 'Esas preguntas de Mi camino ya estaban en su banco.')
+    return redirect(reverse('materiales:banco_pagina') + f'?q=Mi+camino&grado={camino_docente.grado_de(etapa)}')
 
 
 @require_POST

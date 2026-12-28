@@ -7,12 +7,14 @@ from .camino_banco_e11_mat import PREGUNTAS as E11_MAT
 from .camino_banco_mat_grados import PREGUNTAS as MAT_GRADOS
 from .camino_banco_lectura import PREGUNTAS as LECTURA
 from .camino_banco_ciencias import PREGUNTAS as CIENCIAS
+from .camino_banco_ciudadanas import PREGUNTAS as CIUDADANAS
 
 BANCOS = [
     ('b', E11_MAT),
     ('b', MAT_GRADOS),  # Matemáticas de 1.° a 9.° (e12, e3, e5, e7, e9): 90 por etapa.
     ('b', LECTURA),  # Lectura de 1.° a 11.°: 90 por etapa (15 textos propios, 6 preguntas cada uno).
     ('b', CIENCIAS),  # Ciencias de 4.° a 11.° (e5, e7, e9, e11): 90 por etapa.
+    ('b', CIUDADANAS),  # Ciudadanas de 4.° a 9.° (e5, e7, e9): 120 por etapa.
 ]
 
 EST, ALG, GEO = 'Estadística', 'Álgebra y cálculo', 'Geometría'
@@ -65,6 +67,15 @@ TEMAS_CIENCIAS = [
     (['e11'], 'Química', ['Estequiometría', 'Ácidos y bases', 'Cambios de estado']),
 ]
 
+# En Ciudadanas la temática es el eje: Convivencia y paz, Participación y democracia, Pluralidad e identidad.
+TEMAS_CIUDADANAS = [
+    ('Convivencia y paz', ['Convivencia', 'Conflictos', 'Falacias', 'Multiperspectiva', 'Perspectivas', '']),
+    ('Participación y democracia', ['Participación', 'Democracia', 'Constitución', 'Derechos', 'Gobierno escolar',
+                                    'Ramas del poder', 'Mecanismos de protección', 'Ambiente', 'Ambiente y economía',
+                                    'Dimensiones de un problema']),
+    ('Pluralidad e identidad', ['Pluralidad', 'Diversidad']),
+]
+
 
 def aplicar_ajustes(modelo):
     for clave, cambios in AJUSTES.items():
@@ -75,6 +86,8 @@ def aplicar_ajustes(modelo):
         modelo.objects.filter(etapa__in=etapas, area='lectura', tema__in=viejos).update(tema=tema)
     for etapas, tema, viejos in TEMAS_CIENCIAS:
         modelo.objects.filter(etapa__in=etapas, area='ciencias', tema__in=viejos).update(tema=tema)
+    for tema, viejos in TEMAS_CIUDADANAS:
+        modelo.objects.filter(etapa__in=['e5', 'e7', 'e9'], area='ciudadanas', tema__in=viejos).update(tema=tema)
 
 
 def cargar_bancos(modelo):
