@@ -6,11 +6,13 @@ Cada entrada es (etiqueta de la clave, {etapa: {área: [preguntas]}}). La clave 
 from .camino_banco_e11_mat import PREGUNTAS as E11_MAT
 from .camino_banco_mat_grados import PREGUNTAS as MAT_GRADOS
 from .camino_banco_lectura import PREGUNTAS as LECTURA
+from .camino_banco_ciencias import PREGUNTAS as CIENCIAS
 
 BANCOS = [
     ('b', E11_MAT),
     ('b', MAT_GRADOS),  # Matemáticas de 1.° a 9.° (e12, e3, e5, e7, e9): 90 por etapa.
     ('b', LECTURA),  # Lectura de 1.° a 11.°: 90 por etapa (15 textos propios, 6 preguntas cada uno).
+    ('b', CIENCIAS),  # Ciencias de 4.° a 11.° (e5, e7, e9, e11): 90 por etapa.
 ]
 
 EST, ALG, GEO = 'Estadística', 'Álgebra y cálculo', 'Geometría'
@@ -52,6 +54,17 @@ TEMAS_LECTURA = [
                                            'Validez de la evidencia']),
 ]
 
+# En Ciencias la temática es el componente (Entorno vivo, Entorno físico, CTS) o, en Saber 11, la disciplina.
+BASICA_CIE = ['e5', 'e7', 'e9']
+TEMAS_CIENCIAS = [
+    (BASICA_CIE, 'Entorno vivo', ['Cuerpo humano', 'Ecosistemas', 'Célula', 'Genética']),
+    (BASICA_CIE, 'Entorno físico', ['Estados de la materia', 'Tierra y universo', 'Atmósfera', 'Mezclas', 'Átomo', 'Fuerzas',
+                                    'Reacciones químicas']),
+    (['e11'], 'Biología', ['Biología celular', 'Ecología']),
+    (['e11'], 'Física', ['Cinemática', 'Electrostática']),
+    (['e11'], 'Química', ['Estequiometría', 'Ácidos y bases', 'Cambios de estado']),
+]
+
 
 def aplicar_ajustes(modelo):
     for clave, cambios in AJUSTES.items():
@@ -60,6 +73,8 @@ def aplicar_ajustes(modelo):
         modelo.objects.filter(etapa__in=['e12', 'e3', 'e5', 'e7', 'e9'], area='matematicas', tema__in=temas).update(tema=componente)
     for etapas, tema, viejos in TEMAS_LECTURA:
         modelo.objects.filter(etapa__in=etapas, area='lectura', tema__in=viejos).update(tema=tema)
+    for etapas, tema, viejos in TEMAS_CIENCIAS:
+        modelo.objects.filter(etapa__in=etapas, area='ciencias', tema__in=viejos).update(tema=tema)
 
 
 def cargar_bancos(modelo):

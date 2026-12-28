@@ -221,6 +221,30 @@ class HabilidadesYSimulacros(TestCase):
         r = self.client.get(reverse('concurso:camino_area', args=['e3', 'lectura']))
         self.assertContains(r, 'Textos informativos')
 
+    def test_banco_ciencias_de_4_a_11_por_competencia_y_componente(self):
+        from collections import Counter
+        for etapa in ['e5', 'e7', 'e9', 'e11']:
+            qs = PreguntaCamino.objects.filter(etapa=etapa, area='ciencias', activa=True)
+            banco = qs.filter(clave__contains='-b')
+            por_comp = Counter(qs.values_list('competencia', flat=True))
+            por_tema = Counter(banco.values_list('competencia', 'tema'))
+            self.assertEqual(len(por_comp), 3, etapa)
+            self.assertTrue(all(n >= 30 for n in por_comp.values()), (etapa, por_comp))
+            self.assertEqual(len(por_tema), 9, etapa)
+            self.assertTrue(all(n == 10 for n in por_tema.values()), (etapa, por_tema))
+            for p in banco:
+                self.assertEqual(len(set(p.opciones)), 4, p.clave)
+                self.assertTrue(0 <= p.correcta < 4 and len(p.pistas) >= 2, p.clave)
+            mas_larga = sum(len(p.opciones[p.correcta]) > max(len(o) for i, o in enumerate(p.opciones) if i != p.correcta)
+                            for p in banco)
+            self.assertLess(mas_larga, 40, etapa)
+            self.assertTrue(banco.exclude(grafica={}).count() >= 10, etapa)
+        self.assertFalse(PreguntaCamino.objects.filter(etapa='e11', area='ciencias', tema='Cinemática').exists())
+        r = self.client.get(reverse('concurso:camino_area', args=['e9', 'ciencias']))
+        self.assertContains(r, 'Entorno físico')
+        r = self.client.get(reverse('concurso:camino_area', args=['e11', 'ciencias']))
+        self.assertContains(r, 'Química')
+
     def test_pistas_en_la_practica_y_no_en_el_simulacro(self):
         url = reverse('concurso:camino_preguntas', args=['e11'])
         d = self.client.get(url, {'area': 'matematicas', 'comp': 'Interpretación y representación'}).json()
