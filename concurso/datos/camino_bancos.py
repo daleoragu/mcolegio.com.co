@@ -4,9 +4,11 @@ Cada entrada es (etiqueta de la clave, {etapa: {área: [preguntas]}}). La clave 
 «etapa-are-<etiqueta><número>», así que no se debe cambiar el orden de las preguntas ya publicadas: solo agregar al final.
 """
 from .camino_banco_e11_mat import PREGUNTAS as E11_MAT
+from .camino_banco_mat_grados import PREGUNTAS as MAT_GRADOS
 
 BANCOS = [
     ('b', E11_MAT),
+    ('b', MAT_GRADOS),  # Matemáticas de 1.° a 9.° (e12, e3, e5, e7, e9): 90 por etapa.
 ]
 
 EST, ALG, GEO = 'Estadística', 'Álgebra y cálculo', 'Geometría'
@@ -26,9 +28,21 @@ AJUSTES = {
 }
 
 
+# En 1.° a 9.° la temática de Matemáticas es el componente del Icfes; las preguntas ya publicadas tenían temas sueltos.
+COMPONENTES_MAT = {
+    'Numérico-variacional': ['Suma', 'Resta', 'Valor posicional', 'Patrones', 'Multiplicación', 'Pares e impares', 'Fracciones',
+                             'División', 'Decimales', 'Porcentajes', 'Proporcionalidad', 'Funciones lineales',
+                             'Proporcionalidad inversa', 'Pendiente', 'Porcentajes sucesivos'],
+    'Geométrico-métrico': ['Medición', 'Figuras', 'Área', 'Geometría', 'Teorema de Pitágoras', 'Área y escala'],
+    'Aleatorio': ['Datos', 'Promedio', 'Probabilidad', 'Aleatorio', 'Estadística', 'Conteo'],
+}
+
+
 def aplicar_ajustes(modelo):
     for clave, cambios in AJUSTES.items():
         modelo.objects.filter(clave=clave).update(**cambios)
+    for componente, temas in COMPONENTES_MAT.items():
+        modelo.objects.filter(etapa__in=['e12', 'e3', 'e5', 'e7', 'e9'], area='matematicas', tema__in=temas).update(tema=componente)
 
 
 def cargar_bancos(modelo):

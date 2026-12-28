@@ -273,7 +273,10 @@ def grafica_texto(g):
     if g.get('tipo') == 'tabla':
         filas = ([g['cols']] if g.get('cols') else []) + list(g.get('filas') or [])
     elif g.get('tipo') == 'puntos':
-        filas = [[g.get('ejeX') or 'x', g.get('ejeY') or 'y']] + [[str(x), str(y)] for x, y in g.get('pts') or []]
+        pts = g.get('pts') or []
+        con_nombre = any(len(p) > 2 for p in pts)
+        filas = [([''] if con_nombre else []) + [g.get('ejeX') or 'x', g.get('ejeY') or 'y']]
+        filas += [([str(p[2]) if len(p) > 2 else ''] if con_nombre else []) + [str(p[0]), str(p[1])] for p in pts]
     else:
         series = g.get('series') or [{'nombre': g.get('ejeY') or 'Valor', 'v': g.get('y') or []}]
         fmt = lambda v: str(v).replace('.', ',')

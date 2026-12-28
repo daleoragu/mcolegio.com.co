@@ -175,6 +175,27 @@ class HabilidadesYSimulacros(TestCase):
         ventas = qs.get(clave='e11-mat-i01')
         self.assertEqual(ventas.grafica['tipo'], 'barras')
 
+    def test_banco_matematicas_de_1_a_9_por_competencia_y_componente(self):
+        from collections import Counter
+        for etapa in ['e12', 'e3', 'e5', 'e7', 'e9']:
+            qs = PreguntaCamino.objects.filter(etapa=etapa, area='matematicas', activa=True)
+            por_comp = Counter(qs.values_list('competencia', flat=True))
+            por_tema = Counter(qs.filter(clave__contains='-b').values_list('competencia', 'tema'))
+            self.assertEqual(len(por_comp), 3, etapa)
+            self.assertTrue(all(n >= 30 for n in por_comp.values()), (etapa, por_comp))
+            self.assertEqual(len(por_tema), 9, etapa)
+            self.assertTrue(all(n == 10 for n in por_tema.values()), (etapa, por_tema))
+            for p in qs.filter(clave__contains='-b'):
+                self.assertEqual(len(set(p.opciones)), 4, p.clave)
+                self.assertTrue(0 <= p.correcta < 4 and len(p.pistas) >= 2, p.clave)
+        # Las preguntas que ya existían quedan en su componente, y el plano cartesiano trae sus puntos con nombre.
+        self.assertFalse(PreguntaCamino.objects.filter(etapa='e5', area='matematicas', tema='Fracciones').exists())
+        plano = PreguntaCamino.objects.filter(etapa='e5', grafica__tipo='puntos').first()
+        self.assertEqual(len(plano.grafica['pts'][0]), 3)
+        # La página de la unidad muestra los componentes como temáticas.
+        r = self.client.get(reverse('concurso:camino_area', args=['e7', 'matematicas']))
+        self.assertContains(r, 'Geométrico-métrico')
+
     def test_pistas_en_la_practica_y_no_en_el_simulacro(self):
         url = reverse('concurso:camino_preguntas', args=['e11'])
         d = self.client.get(url, {'area': 'matematicas', 'comp': 'Interpretación y representación'}).json()

@@ -22,7 +22,9 @@ window.caminoGrafica = (function () {
     const series = g.series || [{nombre: '', v: g.y || []}];
     const pts = g.pts || [];
     const todos = g.tipo === 'puntos' ? pts.map(p => p[1]) : series.flatMap(s => s.v);
-    const ey = escala(Math.min(...todos), Math.max(...todos));
+    // Un plano cartesiano puede fijar su rango y su paso (min, max, paso) para leer coordenadas exactas.
+    const fija = g.tipo === 'puntos' && g.paso ? {lo: g.min || 0, hi: g.max, d: g.paso} : null;
+    const ey = fija || escala(Math.min(...todos), Math.max(...todos));
     const ancho = W - m.i - m.d, alto = H - m.a - m.b;
     const Y = v => m.a + alto * (1 - (v - ey.lo) / (ey.hi - ey.lo));
     let s = '';
@@ -30,10 +32,11 @@ window.caminoGrafica = (function () {
       s += `<line x1="${m.i}" x2="${W - m.d}" y1="${Y(v)}" y2="${Y(v)}" class="cmg-rej"/><text x="${m.i - 8}" y="${Y(v) + 4}" text-anchor="end" class="cmg-txt">${num(v)}</text>`;
     s += `<line x1="${m.i}" x2="${W - m.d}" y1="${Y(Math.max(0, ey.lo))}" y2="${Y(Math.max(0, ey.lo))}" class="cmg-base"/>`;
     if (g.tipo === 'puntos') {
-      const xs = pts.map(p => p[0]), ex = escala(Math.min(...xs), Math.max(...xs));
+      const xs = pts.map(p => p[0]), ex = fija || escala(Math.min(...xs), Math.max(...xs));
       const X = v => m.i + ancho * (v - ex.lo) / (ex.hi - ex.lo);
-      for (let v = ex.lo; v <= ex.hi + 1e-9; v += ex.d) s += `<text x="${X(v)}" y="${H - m.b + 22}" text-anchor="middle" class="cmg-txt">${num(v)}</text>`;
-      pts.forEach(p => { s += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" class="cmg-pt" style="fill:${SERIES[0]}"><title>(${num(p[0])}, ${num(p[1])})</title></circle>`; });
+      for (let v = ex.lo; v <= ex.hi + 1e-9; v += ex.d) s += (fija ? `<line x1="${X(v)}" x2="${X(v)}" y1="${m.a}" y2="${H - m.b}" class="cmg-rej"/>` : '') + `<text x="${X(v)}" y="${H - m.b + 22}" text-anchor="middle" class="cmg-txt">${num(v)}</text>`;
+      pts.forEach(p => { s += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" class="cmg-pt" style="fill:${SERIES[0]}"><title>${p[2] ? esc(p[2]) : `(${num(p[0])}, ${num(p[1])})`}</title></circle>`
+        + (p[2] ? `<text x="${X(p[0]) + 9}" y="${Y(p[1]) - 9}" class="cmg-txt cmg-etq">${esc(p[2])}</text>` : ''); });
     } else {
       const x = g.x || [], n = x.length, banda = ancho / Math.max(1, n);
       x.forEach((e, i) => { s += `<text x="${m.i + banda * (i + .5)}" y="${H - m.b + 22}" text-anchor="middle" class="cmg-txt">${esc(e)}</text>`; });
