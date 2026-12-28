@@ -666,6 +666,7 @@
     function mostrar() {
         raiz.classList.toggle('en-unidad', !!unidad);
         const act = $('#cd-exp-actual'); if (act) act.textContent = rutaAct().nombre;
+        ponerFoco(false);
         $('#cd-prueba').classList.add('d-none');
         $('#cd-panel').classList.toggle('d-none', !!unidad);
         $('#cd-unidad').classList.toggle('d-none', !unidad);
@@ -709,7 +710,7 @@
             reto: opc.reto || '', comp: opc.comp || '', plan: !!opc.plan, cnsc: opc.cnsc || '', dominio: opc.dominio || (opc.reto ? 'reto' : modo === 'simulacro' ? 'sim' : ''),
             items: qs.map(q => ({q, orden: mezclar([0, 1, 2, 3]), resp: null}))};
         $('#cd-panel').classList.add('d-none'); $('#cd-unidad').classList.add('d-none'); $('#cd-prueba').classList.remove('d-none');
-        ladoAbierto = false;
+        ladoAbierto = false; ponerFoco(false); if (piz) piz.limpiar();
         pintarLado(); pintarPortada();
         $('.cd-k').scrollIntoView({behavior: 'smooth', block: 'start'});
     }
@@ -788,6 +789,63 @@
             ${fuente ? `<div class="cd-pq-fuente">${texto(fuente)}</div>` : ''}</div>`;
     }
 
+    // --- Modo foco: la pregunta ocupa toda la pantalla, sin menús; arriba salir y el avance, abajo los botones. ---------
+    const caja = () => $('#cd-prueba');
+    const PANTALLA = !!(document.fullscreenEnabled && document.documentElement.requestFullscreen);
+    let piz = null;
+    function ponerFoco(si) {
+        const c = caja();
+        c.classList.toggle('cm-juego', si); c.classList.toggle('cm-foco', si); c.classList.toggle('cd-foco', si);
+        document.body.classList.toggle('cm-foco-on', si);
+        if (!si) {
+            c.classList.remove('piz-on');
+            if (piz) { piz.abierta = false; piz.el.remove(); }
+            if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        }
+    }
+    // Pizarra para hacer cuentas: razonamiento cuantitativo y los saberes de matemáticas, física, química y naturales.
+    const CON_CUENTAS = ['matematicas', 'fisica', 'quimica', 'naturales'];
+    const conPizarra = q => !!q && (q.c === 'basicas' || (CON_CUENTAS.includes(ruta) && q.c === 'disciplinar'));
+    function pizarra(abrirla) {
+        if (!window.PizarraMano) return;
+        if (!piz) { piz = window.PizarraMano.crear(); piz.idx = prueba ? prueba.idx : 0; }
+        piz.abierta = abrirla == null ? !piz.abierta : abrirla;
+        const c = caja();
+        if (piz.abierta && !piz.el.isConnected) c.appendChild(piz.el);
+        c.classList.toggle('piz-on', piz.abierta);
+        const b = c.querySelector('.cm-f-cab [data-accion=pizarra]'); if (b) b.classList.toggle('activo', piz.abierta);
+        if (piz.abierta) requestAnimationFrame(ajustarPizarra);
+    }
+    function ajustarPizarra() {
+        const cab = caja().querySelector('.cm-f-cab');
+        if (cab) piz.el.style.top = cab.offsetHeight + 'px';
+        piz.redibujar();
+    }
+    document.addEventListener('fullscreenchange', () => {
+        const i = caja() && caja().querySelector('[data-accion=pantalla] i');
+        if (i) i.className = 'fas ' + (document.fullscreenElement ? 'fa-compress' : 'fa-expand');
+    });
+    // Un segmento por pregunta: verde, amarillo (con pista) o rojo; en el simulacro solo marca las respondidas.
+    function segmentos(P, fin) {
+        const sim = P.modo === 'simulacro' && !fin;
+        return P.items.map((x, i) => {
+            let m = '';
+            if (x.resp !== null || fin) m = sim ? 'hecha' : x.resp !== x.q.k ? 'mal' : x.pv ? 'pista' : 'bien';
+            if (i === P.idx && !fin) m += ' actual';
+            return sim ? `<button type="button" class="${m}" data-ir="${i}" aria-label="Ir a la pregunta ${i + 1}"></button>` : `<span class="${m}"></span>`;
+        }).join('');
+    }
+    function cabFoco(P, q, fin) {
+        return `<header class="cm-f-cab">
+            <button type="button" class="cm-f-ico" data-accion="salir" aria-label="Salir" title="Salir"><i class="fas fa-xmark"></i></button>
+            <div class="cm-f-prog">${segmentos(P, fin)}</div>
+            ${fin ? '' : `<span class="cm-j-n">${P.idx + 1}/${P.items.length}</span>`}
+            ${!fin && P.hasta ? '<span class="cd-reloj" id="cd-reloj"></span>' : ''}
+            ${!fin && conPizarra(q) && window.PizarraMano ? `<button type="button" class="cm-f-piz${piz && piz.abierta ? ' activo' : ''}" data-accion="pizarra" title="Abrir una pizarra para hacer procesos a mano"><i class="fas fa-pen-ruler"></i><span>Pizarra</span></button>` : ''}
+            ${PANTALLA ? `<button type="button" class="cm-f-ico" data-accion="pantalla" aria-label="Pantalla completa" title="Pantalla completa"><i class="fas ${document.fullscreenElement ? 'fa-compress' : 'fa-expand'}"></i></button>` : ''}
+          </header>`;
+    }
+
     function pintarPrueba() {
         const P = prueba, it = P.items[P.idx], q = it.q, sim = P.modo === 'simulacro';
         const resp = it.resp !== null, letras = 'ABCD';
@@ -801,27 +859,37 @@
         }).join('');
         const respondidas = P.items.filter(x => x.resp !== null).length;
         const ps = sim ? [] : pistasDe(it), pv = it.pv || 0;
-        const pistasHtml = !sim && ps.length ? `<div class="cd-pistas">${ps.slice(0, pv).map((p, i) => `<div class="cd-pista"><i class="fas fa-lightbulb me-1"></i><b>Pista ${i + 1}.</b> ${texto(p.t)}</div>`).join('')}
-            ${!resp && pv < ps.length ? `<button class="btn btn-sm btn-outline-warning" data-accion="pista"><i class="fas fa-lightbulb me-1"></i>${pv ? 'Otra pista' : 'Pedir una pista'} (${pv + 1} de ${ps.length})</button>` : ''}</div>` : '';
         const fb = !sim && resp ? `<div class="cd-fb ${it.resp === q.k ? 'bien' : 'mal'}"><b>${it.resp === q.k ? `<i class="fas fa-check me-1"></i>¡Correcto${pv ? ', con ayuda de ' + (pv === 1 ? 'una pista' : pv + ' pistas') : ''}!${pv ? '<small class="d-block fw-normal">Con pista no suma al dominio: cuando la responda sin ayuda, sí contará.</small>' : ''}` : `<i class="fas fa-xmark me-1"></i>La respuesta es la ${letras[it.orden.indexOf(q.k)]}.`}</b>${porqueHtml(it)}${guiaDe(q) ? `<a class="cd-fb-guia" href="${guiaDe(q)}" target="_blank" rel="noopener"><i class="fas fa-book-open me-1"></i>Estudiar la guía de ${esc(q.t)}</a>` : ''}</div>` : '';
-        $('#cd-prueba').innerHTML = `<div class="cd-barra-prueba">
-            <button class="btn btn-sm btn-outline-secondary" data-accion="salir"><i class="fas fa-arrow-left me-1"></i>Salir</button>
-            <span class="flex-grow-1 small fw-semibold">${esc(P.titulo)} · Pregunta ${P.idx + 1} de ${P.items.length}</span>
-            ${P.hasta ? '<span class="cd-reloj" id="cd-reloj"></span>' : ''}
-            ${sim ? `<button class="btn btn-sm btn-success" data-accion="terminar">Terminar (${respondidas}/${P.items.length})</button>` : ''}</div>
-          <div class="cd-progreso"><span style="width:${Math.round((sim ? respondidas : P.idx + (resp ? 1 : 0)) / P.items.length * 100)}%"></span></div>
-          <div class="cd-preg">
-            <div class="cd-etq">${esc(nombreComp(q.c))}${q.t ? ' · ' + esc(q.t) : ''} · ${q.d === 4 ? '<span class="cd-experto"><i class="fas fa-crown me-1"></i>experto</span>' : ['', 'fácil', 'media', 'difícil'][q.d] || ''}</div>
+        const pistaBtn = !sim && !resp && pv < ps.length ? `<button class="btn btn-outline-warning cd-f-pista" data-accion="pista"><i class="fas fa-lightbulb me-1"></i>${pv ? 'Otra pista' : 'Pedir una pista'} (${pv + 1} de ${ps.length})</button>` : '';
+        const pistasHtml = !sim && pv ? `<div class="cd-pistas">${ps.slice(0, pv).map((p, i) => `<div class="cd-pista"><i class="fas fa-lightbulb me-1"></i><b>Pista ${i + 1}.</b> ${texto(p.t)}</div>`).join('')}</div>` : '';
+        const ultima = P.idx >= P.items.length - 1;
+        ponerFoco(true);
+        caja().innerHTML = `${cabFoco(P, q)}
+          <div class="cm-f-cuerpo"><article class="cm-f-hoja cd-preg">
+            <div class="cm-f-tema"><span class="cm-f-chip">${esc(P.titulo || nombreComp(q.c))}</span>
+              <span>${esc(nombreComp(q.c))}${q.t ? ' · ' + esc(q.t) : ''} · ${q.d === 4 ? '<span class="cd-experto"><i class="fas fa-crown me-1"></i>experto</span>' : ['', 'fácil', 'media', 'difícil'][q.d] || ''}</span></div>
             ${q.x ? `<div class="cd-contexto">${texto(q.x)}</div>` : ''}
             <div class="cd-enunciado">${texto(q.e)}</div>
             <div class="cd-ops">${opciones}</div>${pistasHtml}${fb}
-            <div class="cd-nav">
-              <button class="btn btn-outline-secondary" data-accion="ant" ${P.idx ? '' : 'disabled'}><i class="fas fa-chevron-left"></i></button>
-              ${P.idx < P.items.length - 1 ? `<button class="btn btn-primary" data-accion="sig" ${!sim && !resp ? 'disabled' : ''}>Siguiente <i class="fas fa-chevron-right ms-1"></i></button>`
-                : `<button class="btn btn-success" data-accion="terminar" ${!sim && !resp ? 'disabled' : ''}>Ver resultados</button>`}
-            </div>
             ${sim ? `<div class="cd-mapa">${P.items.map((x, i) => `<button data-ir="${i}" class="${x.resp !== null ? 'hecha' : ''} ${i === P.idx ? 'actual' : ''}">${i + 1}</button>`).join('')}</div>` : ''}
-          </div>`;
+          </article></div>
+          <footer class="cm-f-pie ${!sim && resp ? (it.resp === q.k ? 'bien' : 'mal') : ''}">
+            <div class="cm-acciones">
+              ${pistaBtn}
+              <button class="btn btn-outline-secondary cd-f-ant" data-accion="ant" ${P.idx ? '' : 'disabled'} aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+              ${sim ? `<button class="btn btn-outline-success" data-accion="terminar">Terminar (${respondidas}/${P.items.length})</button>` : ''}
+              ${!ultima ? `<button class="btn btn-primary cd-f-sig" data-accion="sig" ${!sim && !resp ? 'disabled' : ''}>Siguiente <i class="fas fa-arrow-right ms-1"></i></button>`
+                : `<button class="btn btn-success cd-f-sig" data-accion="terminar" ${!sim && !resp ? 'disabled' : ''}>Ver resultados <i class="fas fa-flag-checkered ms-1"></i></button>`}
+            </div>
+          </footer>`;
+        // La pizarra se limpia en cada pregunta y sigue abierta si la estaba usando (solo donde hay cuentas).
+        if (piz) {
+            if (P.idx !== piz.idx) { piz.limpiar(); piz.idx = P.idx; }
+            if (piz.abierta && conPizarra(q)) { caja().appendChild(piz.el); caja().classList.add('piz-on'); requestAnimationFrame(ajustarPizarra); }
+            else caja().classList.remove('piz-on');
+        }
+        if (P.idx !== P.vista) { P.vista = P.idx; caja().querySelector('.cm-f-cuerpo').scrollTop = 0; }
+        else if (!sim && resp) { const f = caja().querySelector('.cd-fb'); if (f) f.scrollIntoView({block: 'nearest'}); }
         pintarReloj();
     }
     function anotar(q, bien, conPista) {
@@ -909,7 +977,8 @@
         const malas = P.items.filter(x => x.resp !== x.q.k);
         const letras = 'ABCD';
         const debil = Object.entries(comp).filter(([, [a, n]]) => n >= 3).sort((x, y) => x[1][0] / x[1][1] - y[1][0] / y[1][1])[0];
-        $('#cd-prueba').innerHTML = `<div class="cd-resultado">
+        caja().classList.remove('piz-on'); if (piz) { piz.abierta = false; piz.el.remove(); }
+        caja().innerHTML = `${cabFoco(P, null, true)}<div class="cm-f-cuerpo"><div class="cm-f-hoja"><div class="cd-resultado">
             <div class="cd-res-cifra ${pct >= 80 ? 'bien' : pct >= 60 ? 'medio' : 'bajo'}">${pct}%</div>
             <div class="fw-bold">${bien} de ${P.items.length} correctas${sim ? ` · ${Math.round(seg / 60)} min` : ''}${P.items.some(x => x.pv && x.resp === x.q.k) ? ` <span class="small text-muted">(${P.items.filter(x => x.pv && x.resp === x.q.k).length} con pista: no suman al dominio)</span>` : ''}</div>
             ${P.cnsc ? cnscHtml(P) : ''}
@@ -924,7 +993,8 @@
           ${malas.length ? `<h3 class="h6 fw-bold mt-3">Revise las que falló</h3>${malas.map(it => `<div class="cd-revisa">
               ${it.q.x ? `<div class="cd-contexto small">${texto(it.q.x)}</div>` : ''}<div class="fw-semibold">${texto(it.q.e)}</div>
               <div class="small mt-1">${it.resp === null ? '<span class="text-muted">Sin responder.</span>' : `<span class="text-danger"><i class="fas fa-xmark me-1"></i>Usted (${'ABCD'[it.orden.indexOf(it.resp)]}): ${texto(it.q.o[it.resp])}</span>`}<br><span class="text-success"><i class="fas fa-check me-1"></i>Correcta (${'ABCD'[it.orden.indexOf(it.q.k)]}): ${texto(it.q.o[it.q.k])}</span></div>
-              <div class="small">${porqueHtml(it)}</div>${guiaDe(it.q) ? `<a class="small" href="${guiaDe(it.q)}" target="_blank" rel="noopener"><i class="fas fa-book-open me-1"></i>Guía: ${esc(it.q.t)}</a>` : ''}</div>`).join('')}` : ''}`;
+              <div class="small">${porqueHtml(it)}</div>${guiaDe(it.q) ? `<a class="small" href="${guiaDe(it.q)}" target="_blank" rel="noopener"><i class="fas fa-book-open me-1"></i>Guía: ${esc(it.q.t)}</a>` : ''}</div>`).join('')}` : ''}
+          </div></div>`;
         prueba = {modo: 'fin', malas: malas.map(x => x.q), reto: P.reto, comp: P.comp, dominio: P.dominio};
         pintarLado(); pintarTira();
     }
@@ -1003,6 +1073,11 @@
             if (sigPaso.ext) window.open(sigPaso.href, '_blank', 'noopener'); else location.href = sigPaso.href;
             return;
         }
+        if (b.dataset.accion === 'pizarra') return pizarra();
+        if (b.dataset.accion === 'pantalla') {
+            if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else caja().requestFullscreen().catch(() => {});
+            return;
+        }
         const a = b.dataset.accion, qs = banco[ruta] || await cargar(ruta);
         // Se prefieren las que aún no ha visto o que falló; luego las demás.
         const priorizar = priorizarQs;
@@ -1062,11 +1137,12 @@
     document.addEventListener('click', e => { if (!e.target.closest('.cd-explorar')) cerrarExplorar(); });
     document.addEventListener('keydown', e => {
         if (e.key === 'Escape') { const m = menuExp(); if (m && !m.hidden) { cerrarExplorar(); botonExp().focus(); return; } }
-        if (!prueba || !prueba.items || /input|select|textarea/i.test(e.target.tagName)) return;
+        if (!prueba || !prueba.items || /input|select|textarea/i.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === 'Escape' && piz && piz.abierta) { pizarra(false); return; }
         if (!prueba.listo) { if (e.key === 'Enter' && !/^(button|a)$/i.test(e.target.tagName)) { e.preventDefault(); vamos(); } return; }
         const n = 'abcd'.indexOf(e.key.toLowerCase());
         if (n >= 0) { const b = raiz.querySelectorAll('.cd-op')[n]; if (b && !b.disabled) b.click(); }
-        else if (e.key === 'Enter' || e.key === 'ArrowRight') { const b = raiz.querySelector('[data-accion="sig"]:not([disabled]),.cd-nav [data-accion="terminar"]:not([disabled])'); if (b) b.click(); }
+        else if ((e.key === 'Enter' && !/^(button|a)$/i.test(e.target.tagName)) || e.key === 'ArrowRight') { const b = raiz.querySelector('.cd-f-sig:not([disabled])'); if (b) { e.preventDefault(); b.click(); } }
     });
     raiz.addEventListener('change', e => {
         const uc = e.target.closest('[name="armar-c"]');

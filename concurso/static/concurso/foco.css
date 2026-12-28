@@ -1,0 +1,94 @@
+/* Modo foco (Mi camino al saber y concurso docente): cada pregunta en pantalla completa, sin menús.
+   Arriba salir y avance; en el centro la hoja con la pregunta; abajo los botones. */
+body.cm-foco-on { overflow: hidden; }
+.cm-juego.cm-foco { position: fixed; inset: 0; z-index: 2000; max-width: none; margin: 0; display: flex; flex-direction: column;
+  background: #f4f6fb; color: var(--texto); --borde: #e5e7eb; --suave: #f8fafc; --texto: #0f172a; --gris: #64748b; }
+.cm-juego.cm-foco[hidden] { display: none; }
+.cm-f-cab { flex: none; display: flex; align-items: center; gap: .8rem; padding: .7rem max(1rem, env(safe-area-inset-left)) .7rem;
+  background: #fff; border-bottom: 1px solid var(--borde); }
+.cm-f-ico { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 0; background: transparent; color: var(--gris);
+  font-size: 1.2rem; display: grid; place-items: center; cursor: pointer; }
+.cm-f-ico:hover, .cm-f-ico:focus-visible { background: var(--suave); color: var(--texto); }
+.cm-f-prog { flex: 1; display: flex; gap: 4px; max-width: 760px; margin: 0 auto; }
+.cm-f-prog span { flex: 1; height: .55rem; border-radius: 1rem; background: #e2e8f0; transition: background .25s, transform .25s; }
+.cm-f-prog span.actual { background: color-mix(in srgb, var(--c) 35%, #e2e8f0); transform: scaleY(1.35); }
+.cm-f-prog span.hecha { background: var(--c); }
+.cm-f-prog span.bien { background: #16a34a; }
+.cm-f-prog span.pista { background: #f59e0b; }
+.cm-f-prog span.mal { background: #dc2626; }
+.cm-foco .cm-j-n { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--gris); }
+.cm-f-cuerpo { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 1.5rem 1rem 2rem; scroll-behavior: smooth; }
+.cm-f-hoja { max-width: 760px; margin: 0 auto; background: #fff; border-radius: 1.25rem; padding: 1.6rem 1.6rem 1.4rem;
+  box-shadow: 0 1px 2px rgba(15,23,42,.05), 0 8px 28px rgba(15,23,42,.07); animation: cm-entra .28s ease-out; }
+@keyframes cm-entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.cm-f-tema { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; font-size: .82rem; color: var(--gris);
+  font-weight: 600; margin-bottom: 1.1rem; }
+.cm-f-chip { display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .7rem; border-radius: 1rem; color: var(--c);
+  background: color-mix(in srgb, var(--c) 10%, #fff); font-weight: 700; }
+.cm-f-tit { width: 100%; color: var(--texto); font-size: .95rem; }
+.cm-foco .cm-ctx { font-size: 1.02rem; }
+.cm-foco .cmg { max-width: none; margin: 4px 0 18px; }
+.cm-foco .cm-enun { font-size: 1.3rem; font-weight: 700; line-height: 1.4; margin: .4rem 0 1.2rem; }
+.cm-foco .cm-op { padding: 1rem 1.1rem; border-radius: .95rem; font-size: 1.05rem; background: #fff;
+  transition: border-color .15s, background .15s, transform .1s; }
+.cm-foco .cm-op:active:not(:disabled) { transform: scale(.99); }
+.cm-foco .cm-op b { width: 2.2rem; height: 2.2rem; border: 1px solid var(--borde); }
+.cm-foco .cm-op.elegida { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent); }
+.cm-foco .cm-pistas { margin-top: .4rem; }
+.cm-f-pie { flex: none; background: #fff; border-top: 1px solid var(--borde); padding: .8rem 1rem calc(.8rem + env(safe-area-inset-bottom));
+  transition: background .2s; }
+.cm-f-pie.bien { background: #ecfdf3; border-top-color: #86efac; }
+.cm-f-pie.mal { background: #fef2f2; border-top-color: #fca5a5; }
+.cm-f-pie .cm-retro { max-width: 760px; margin: 0 auto .7rem; padding: 0; background: none; max-height: 34vh; overflow-y: auto; }
+.cm-f-pie .cm-retro b { font-size: 1.1rem; }
+.cm-f-pie .cm-acciones { max-width: 760px; margin: 0 auto; justify-content: flex-end; }
+.cm-f-pie .cm-btn { padding: .8rem 1.6rem; font-size: 1.02rem; border-radius: .85rem; }
+.cm-f-pie .cm-btn-pista { margin-right: auto; }
+.cm-f-pie .cm-btn i.fa-arrow-right { order: 2; }
+.cm-foco .cm-resultado { padding-top: .5rem; }
+.cm-foco .cm-revision { margin-top: 1.5rem; }
+@media (max-width: 600px) {
+  .cm-f-cab { gap: .5rem; padding: .55rem .6rem; }
+  .cm-f-cuerpo { padding: .8rem .6rem 1.2rem; }
+  .cm-f-hoja { padding: 1.1rem 1rem 1rem; border-radius: 1rem; }
+  .cm-foco .cm-enun { font-size: 1.15rem; }
+  .cm-foco .cm-op { padding: .85rem .9rem; font-size: 1rem; }
+  .cm-f-pie .cm-btn { flex: 1; justify-content: center; padding: .8rem 1rem; }
+  .cm-f-pie .cm-btn-pista { flex: none; }
+}
+/* La selección y la pregunta actual van en azul neutro: el rojo/verde queda solo para mal/bien. */
+.cm-juego.cm-foco { --sel: #2563eb; }
+.cm-f-prog span.actual { background: #93c5fd; }
+.cm-foco .cm-op:hover:not(:disabled) { border-color: var(--sel); }
+.cm-foco .cm-op.elegida { border-color: var(--sel); background: #eff6ff; box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+.cm-foco .cm-op.elegida b { background: var(--sel); color: #fff; border-color: var(--sel); }
+
+.cm-f-pie .cm-acciones { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+
+/* Concurso docente dentro del modo foco: el color de la marca y opciones más amplias. */
+.cd-foco.cm-foco { --c: #1e3a8a; }
+.cd-foco .cm-f-hoja.cd-preg { border: 0; }
+.cd-foco .cm-f-prog button { flex: 1; height: .55rem; border-radius: 1rem; background: #e2e8f0; border: 0; padding: 0; cursor: pointer; }
+.cd-foco .cm-f-prog button.hecha { background: var(--c); }
+.cd-foco .cm-f-prog button.actual { background: #93c5fd; transform: scaleY(1.35); }
+.cd-foco .cm-f-prog button.hecha.actual { background: #1d4ed8; }
+.cd-foco .cd-contexto { font-size: 1rem; line-height: 1.6; }
+.cd-foco .cd-enunciado { font-size: 1.25rem; font-weight: 700; line-height: 1.4; margin: .4rem 0 1.1rem; }
+.cd-foco .cd-ops { display: grid; gap: .6rem; }
+.cd-foco .cd-op { padding: .95rem 1.1rem; border-radius: .95rem; font-size: 1.03rem; align-items: center; transition: border-color .15s, background .15s; }
+.cd-foco .cd-op .l { width: 2.2rem; height: 2.2rem; }
+.cd-foco .cd-op:hover:not(:disabled) { border-color: #2563eb; }
+.cd-foco .cd-op.elegida { border-color: #2563eb; background: #eff6ff; box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+.cd-foco .cd-op.elegida .l { background: #2563eb; }
+.cd-foco .cd-fb { font-size: .95rem; margin-top: 1rem; }
+.cd-foco .cm-f-pie .btn { padding: .75rem 1.4rem; font-weight: 700; border-radius: .85rem; }
+.cd-foco .cm-f-pie .cd-f-pista { margin-right: auto; }
+.cd-foco .cm-f-pie .cd-f-ant:first-child { margin-right: auto; }
+.cd-foco .cd-reloj { flex: none; }
+.cd-foco .cd-resultado { padding-top: .25rem; }
+@media (max-width: 600px) {
+  .cd-foco .cd-enunciado { font-size: 1.1rem; }
+  .cd-foco .cm-f-pie .btn { padding: .7rem .9rem; }
+  .cd-foco .cm-f-pie .cd-f-sig { flex: 1; }
+  .cd-foco .cm-f-pie .cd-f-pista { font-size: .9rem; }
+}
