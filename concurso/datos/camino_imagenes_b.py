@@ -3,6 +3,8 @@
 - Lectura: una imagen por texto (la comparten las 6 preguntas del texto): 15 por etapa.
 - Ciencias: las preguntas con una situación (sin tabla ni gráfica, que las dibuja la plataforma).
 - Ciudadanas y Matemáticas (1.° a 5.°): 20 por etapa, repartidas entre temáticas y competencias.
+- Sociales e Inglés (Saber 11): 20 cada una. En Inglés no se ilustran las preguntas de inferencia (la imagen daría la
+  respuesta), ni las de vocabulario y gramática, ni los avisos (el aviso es el texto).
 
 El prompt sale de la situación de la pregunta, así que no hay que escribirlo a mano. El nombre del archivo es estable
 (sale de la clave de la pregunta), de modo que basta con guardar <nombre>.webp en concurso/static/concurso/camino/img/.
@@ -13,7 +15,7 @@ from .camino_bancos import BANCOS
 
 GRADOS = {'e12': '1.° y 2.°', 'e3': '3.°', 'e5': '4.° y 5.°', 'e7': '6.° y 7.°', 'e9': '8.° y 9.°', 'e11': '10.° y 11.°'}
 AREAS = {'lectura': 'Lectura', 'ciencias': 'Ciencias naturales', 'ciudadanas': 'Competencias ciudadanas',
-         'matematicas': 'Matemáticas'}
+         'matematicas': 'Matemáticas', 'sociales': 'Sociales y ciudadanas', 'ingles': 'Inglés'}
 POR_ETAPA = 20
 CUIDADO = {
     'lectura': 'Que la escena muestre el tema del texto sin revelar el final ni la respuesta a las preguntas.',
@@ -22,7 +24,11 @@ CUIDADO = {
                   'que no se pueda reconocer a ninguna persona real.',
     'matematicas': 'Que NO se vea una cantidad exacta de objetos ni números: la imagen ambienta la situación, '
                    'los datos están en el enunciado.',
+    'sociales': 'Escena respetuosa, sin violencia explícita, armas, sangre ni símbolos de partidos o grupos armados; '
+                'que no se pueda reconocer a ninguna persona ni lugar real.',
+    'ingles': 'Que la escena ambiente la situación sin mostrar la respuesta; sin palabras ni letreros en la imagen.',
 }
+SIN_IMAGEN = {'Parte 2: avisos', 'Parte 6: lectura inferencial', 'Parte 7: vocabulario y gramática'}
 
 
 def _plano(md):
@@ -46,7 +52,7 @@ def _titulo(md):
 
 def _apta(q):
     ctx = q.get('ctx') or ''
-    return len(ctx) >= 60 and not q.get('graf') and '|' not in ctx
+    return len(ctx) >= 60 and not q.get('graf') and '|' not in ctx and q.get('comp') not in SIN_IMAGEN
 
 
 def _repartir(lista, n):
@@ -61,7 +67,8 @@ def _armar():
     for etiqueta, banco in BANCOS:
         for etapa, areas in banco.items():
             for area, lista in areas.items():
-                if area not in AREAS or (area == 'matematicas' and etapa not in ('e12', 'e3', 'e5')):
+                if area not in AREAS or (area == 'matematicas' and etapa not in ('e12', 'e3', 'e5')) or \
+                        (area in ('sociales', 'ingles') and etapa != 'e11'):
                     continue
                 cortas = area[:3]
                 numeradas = [(i, q) for i, q in enumerate(lista, 1)]
@@ -83,7 +90,7 @@ def _armar():
                     aptas = _repartir(aptas, POR_ETAPA)
                 for i, q in aptas:
                     clave = f'{etapa}-{cortas}-{etiqueta}{i:03d}'
-                    escena = _corto(_plano(q['ctx']), 380)
+                    escena = _corto(_plano(q['ctx']).replace(' _ ', ' … '), 380)
                     imagenes[clave] = (
                         [clave], f'Ilustración de la situación: {_corto(escena, 150)}'[:200],
                         f'Ilustración para una pregunta de {AREAS[area]} de {GRADOS[etapa]} ({q.get("tema", "")}). '
