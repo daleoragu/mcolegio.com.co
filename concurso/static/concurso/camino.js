@@ -45,12 +45,93 @@
       return `<span class="${m}"></span>`;
     }).join('');
   }
+  // Pizarra para hacer procesos a mano (como el borrador de Khan Academy), en las áreas con cuentas.
+  const AREAS_PIZARRA = ['matematicas', 'ciencias'];
+  const conPizarra = p => !!p && AREAS_PIZARRA.includes(p.area);
+  const COLORES_PIZ = ['#1f2937', '#2563eb', '#dc2626', '#16a34a'];
+  let piz = null;
+  function crearPizarra() {
+    const el = document.createElement('aside');
+    el.className = 'cm-piz'; el.setAttribute('aria-label', 'Pizarra');
+    el.innerHTML = `<div class="cm-piz-barra">
+        <b><i class="fas fa-pen-ruler"></i>Pizarra</b>
+        <div class="cm-piz-herr">
+          ${COLORES_PIZ.map((c, k) => `<button type="button" class="cm-piz-color${k ? '' : ' activo'}" data-piz="color" data-c="${c}" style="--pc:${c}" aria-label="Color ${k + 1}"></button>`).join('')}
+          <button type="button" data-piz="borrar" title="Borrador" aria-label="Borrador"><i class="fas fa-eraser"></i></button>
+          <button type="button" data-piz="deshacer" title="Deshacer" aria-label="Deshacer"><i class="fas fa-rotate-left"></i></button>
+          <button type="button" data-piz="limpiar" title="Limpiar todo" aria-label="Limpiar todo"><i class="fas fa-trash-can"></i></button>
+          <button type="button" data-accion="pizarra" class="cm-piz-cerrar" title="Cerrar pizarra" aria-label="Cerrar pizarra"><i class="fas fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="cm-piz-lienzo"><canvas></canvas><p class="cm-piz-vacia">Haz aquí tus cuentas y dibujos con el dedo, el lápiz o el mouse.</p></div>`;
+    const cv = el.querySelector('canvas'), ctx = cv.getContext('2d');
+    const st = {el, cv, ctx, trazos: [], color: COLORES_PIZ[0], borra: false, actual: null, abierta: false};
+    const dib = t => {
+      ctx.globalCompositeOperation = t.borra ? 'destination-out' : 'source-over';
+      ctx.strokeStyle = t.c; ctx.lineWidth = t.borra ? 22 : 3; ctx.lineCap = ctx.lineJoin = 'round';
+      ctx.beginPath(); t.pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+      if (t.pts.length === 1) ctx.lineTo(t.pts[0][0] + .1, t.pts[0][1]);
+      ctx.stroke();
+    };
+    st.redibujar = () => {
+      const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      if (!r.width) return;
+      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, r.width, r.height);
+      st.trazos.forEach(dib);
+      el.classList.toggle('con-trazos', st.trazos.length > 0);
+    };
+    st.limpiar = () => { st.trazos = []; st.redibujar(); };
+    const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    cv.addEventListener('pointerdown', e => {
+      e.preventDefault(); cv.setPointerCapture(e.pointerId);
+      st.actual = {c: st.color, borra: st.borra, pts: [pos(e)]}; st.trazos.push(st.actual);
+      el.classList.add('con-trazos'); dib(st.actual);
+    });
+    cv.addEventListener('pointermove', e => {
+      if (!st.actual) return;
+      const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+      const t = st.actual, desde = t.pts[t.pts.length - 1];
+      evs.forEach(x => t.pts.push(pos(x)));
+      dib({c: t.c, borra: t.borra, pts: [desde, ...t.pts.slice(-evs.length)]});
+    });
+    const fin = () => { st.actual = null; };
+    cv.addEventListener('pointerup', fin); cv.addEventListener('pointercancel', fin);
+    el.addEventListener('click', e => {
+      const b = e.target.closest('[data-piz]'); if (!b) return;
+      const a = b.dataset.piz;
+      if (a === 'color' || a === 'borrar') {
+        st.borra = a === 'borrar'; if (a === 'color') st.color = b.dataset.c;
+        el.querySelectorAll('[data-piz=color],[data-piz=borrar]').forEach(x => x.classList.toggle('activo', x === b));
+      } else if (a === 'deshacer') { st.trazos.pop(); st.redibujar(); }
+      else if (a === 'limpiar') st.limpiar();
+    });
+    new ResizeObserver(() => st.redibujar()).observe(el.querySelector('.cm-piz-lienzo'));
+    return st;
+  }
+  function pizarra(abrirla) {
+    if (!piz) piz = crearPizarra();
+    piz.abierta = abrirla == null ? !piz.abierta : abrirla;
+    if (piz.abierta && !piz.el.isConnected) juego.appendChild(piz.el);
+    juego.classList.toggle('piz-on', piz.abierta);
+    const b = juego.querySelector('.cm-f-cab [data-accion=pizarra]');
+    if (b) b.classList.toggle('activo', piz.abierta);
+    if (piz.abierta) requestAnimationFrame(ajustarPizarra);
+  }
+  function ajustarPizarra() {
+    const cab = juego.querySelector('.cm-f-cab');
+    if (cab) piz.el.style.top = cab.offsetHeight + 'px';
+    piz.redibujar();
+  }
+
   function cabecera(conN = true) {
+    const p = estado.lista[estado.i];
     return `<header class="cm-f-cab">
         <button type="button" class="cm-f-ico" data-accion="salir" aria-label="Salir" title="Salir"><i class="fas fa-xmark"></i></button>
         <div class="cm-f-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${estado.lista.length}" aria-valuenow="${Math.min(estado.i, estado.lista.length)}">${segmentos()}</div>
         ${conN ? `<span class="cm-j-n">${Math.min(estado.i + 1, estado.lista.length)}/${estado.lista.length}</span>` : ''}
         ${estado.fin ? '<span class="cm-reloj" aria-label="Tiempo restante"></span>' : ''}
+        ${conN && conPizarra(p) ? `<button type="button" class="cm-f-piz${piz && piz.abierta ? ' activo' : ''}" data-accion="pizarra" title="Abrir una pizarra para hacer procesos a mano"><i class="fas fa-pen-ruler"></i><span>Pizarra</span></button>` : ''}
         ${PANTALLA ? `<button type="button" class="cm-f-ico" data-accion="pantalla" aria-label="Pantalla completa" title="Pantalla completa"><i class="fas ${document.fullscreenElement ? 'fa-compress' : 'fa-expand'}"></i></button>` : ''}
       </header>`;
   }
@@ -123,6 +204,8 @@
         </div>
       </footer>`;
     juego.querySelector('.cm-f-cuerpo').scrollTop = 0;
+    // La pizarra se limpia en cada pregunta y sigue abierta si el estudiante la estaba usando.
+    if (piz) { piz.limpiar(); if (conPizarra(p) && piz.abierta) { juego.appendChild(piz.el); juego.classList.add('piz-on'); requestAnimationFrame(ajustarPizarra); } else juego.classList.remove('piz-on'); }
     estado.elegida = null; estado.revisada = false; estado.pv = 0;
     if (estado.fin) tic();
   }
@@ -190,6 +273,7 @@
     // Las preguntas sin responder cuentan como incorrectas.
     estado.lista.slice(estado.resp.length).forEach(p => estado.resp.push({id: p.id, r: null}));
     estado.i = estado.lista.length;
+    juego.classList.remove('piz-on');
     juego.innerHTML = cabecera(false) + '<div class="cm-f-cuerpo"><p class="cm-cargando"><i class="fas fa-spinner fa-spin"></i>Calificando…</p></div>';
     let res = null;
     try {
@@ -241,12 +325,14 @@
     else if (acc === 'pista') pista();
     else if (acc === 'siguiente') siguiente();
     else if (acc === 'pantalla') pantallaCompleta();
+    else if (acc === 'pizarra') pizarra();
     else if (acc === 'salir') { if (!estado || estado.i >= estado.lista.length || confirm('¿Salir? Se perderá este intento.')) cerrar(); }
   });
   // Teclado en el modo foco: A-D o 1-4 eligen; Enter comprueba o pasa a la siguiente.
   document.addEventListener('keydown', e => {
     if (!juego.classList.contains('cm-foco') || !estado || estado.i >= estado.lista.length) return;
     if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === 'Escape' && piz && piz.abierta) { pizarra(false); return; }
     const k = 'abcd'.indexOf(e.key.toLowerCase()), n = '1234'.indexOf(e.key);
     const op = k >= 0 ? k : n;
     if (op >= 0 && op < estado.lista[estado.i].ops.length) { e.preventDefault(); elegir(op); return; }
