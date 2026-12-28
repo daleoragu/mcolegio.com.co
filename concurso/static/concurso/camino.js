@@ -18,8 +18,42 @@
     return r.json();
   }
 
-  function abrir() { if (portada) portada.hidden = true; juego.hidden = false; window.scrollTo({top: raiz.offsetTop - 20, behavior: 'smooth'}); }
-  function cerrar() { clearInterval(reloj); location.reload(); }
+  // Modo foco: la pregunta ocupa toda la pantalla, sin menús ni distracciones; solo salir, el avance y la pregunta.
+  function abrir() {
+    if (portada) portada.hidden = true;
+    juego.hidden = false; juego.classList.add('cm-foco'); document.body.classList.add('cm-foco-on');
+  }
+  function cerrar() {
+    clearInterval(reloj);
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    location.reload();
+  }
+  const PANTALLA = !!(document.fullscreenEnabled && juego.requestFullscreen);
+  function pantallaCompleta() {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else juego.requestFullscreen().catch(() => {});
+  }
+  document.addEventListener('fullscreenchange', () => {
+    const b = juego.querySelector('[data-accion=pantalla] i');
+    if (b) b.className = 'fas ' + (document.fullscreenElement ? 'fa-compress' : 'fa-expand');
+  });
+
+  // Barra de avance por segmentos: uno por pregunta, de color según cómo le fue (en simulacro no revela si acertó).
+  function segmentos() {
+    return estado.lista.map((_, k) => {
+      const m = estado.marcas[k] || (k === estado.i ? 'actual' : '');
+      return `<span class="${m}"></span>`;
+    }).join('');
+  }
+  function cabecera(conN = true) {
+    return `<header class="cm-f-cab">
+        <button type="button" class="cm-f-ico" data-accion="salir" aria-label="Salir" title="Salir"><i class="fas fa-xmark"></i></button>
+        <div class="cm-f-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${estado.lista.length}" aria-valuenow="${Math.min(estado.i, estado.lista.length)}">${segmentos()}</div>
+        ${conN ? `<span class="cm-j-n">${Math.min(estado.i + 1, estado.lista.length)}/${estado.lista.length}</span>` : ''}
+        ${estado.fin ? '<span class="cm-reloj" aria-label="Tiempo restante"></span>' : ''}
+        ${PANTALLA ? `<button type="button" class="cm-f-ico" data-accion="pantalla" aria-label="Pantalla completa" title="Pantalla completa"><i class="fas ${document.fullscreenElement ? 'fa-compress' : 'fa-expand'}"></i></button>` : ''}
+      </header>`;
+  }
 
   // modo: practica | simulacro | armado | asignado
   async function empezar(modo, opc = {}) {
@@ -46,7 +80,7 @@
     const lista = datos.preguntas;
     if (!lista.length) { alert('Aún no hay preguntas para esa selección.'); return; }
     estado = {modo, area: opc.area || '', comp: opc.comp || '', lista, i: 0, resp: [], ini: Date.now(), elegida: null, retro, sim: datos.sim || null,
-              titulo: datos.titulo || (opc.repaso ? 'Repaso de mis errores' : ''), repaso: !!opc.repaso};
+              titulo: datos.titulo || (opc.repaso ? 'Repaso de mis errores' : ''), repaso: !!opc.repaso, marcas: []};
     let ms = 0;
     if (modo === 'simulacro') ms = parseInt(raiz.dataset.minSim, 10) * 60000;
     else if (modo === 'armado' && seg) ms = seg * 1000 * lista.length;
@@ -66,27 +100,29 @@
     const p = estado.lista[estado.i], a = datos.areas[p.area];
     juego.style.setProperty('--c', a.color);
     juego.innerHTML = `
-      ${estado.titulo ? `<h2 class="cm-j-tit">${esc(estado.titulo)}</h2>` : ''}
-      <div class="cm-j-barra">
-        <button type="button" class="cm-btn cm-btn-sec" data-accion="salir"><i class="fas fa-xmark"></i>Salir</button>
-        <span class="cm-j-area"><i class="fas ${esc(a.icono)}"></i>${esc(a.nombre)}${p.comp ? ' · ' + esc(p.comp) : ''}</span>
-        <span class="cm-j-n">${estado.i + 1} de ${estado.lista.length}</span>
-        ${estado.fin ? '<span class="cm-reloj" aria-label="Tiempo restante"></span>' : ''}
-      </div>
-      <div class="cm-progreso"><span style="width:${100 * estado.i / estado.lista.length}%"></span></div>
-      ${p.lugar ? `<span class="cm-lugar"><i class="fas fa-location-dot"></i>Contexto: ${esc(p.lugar)}</span>` : ''}
-      ${p.img ? `<img class="cm-img" src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy">` : ''}
-      ${p.ctxh ? `<div class="cm-ctx">${p.ctxh}</div>` : ''}
-      ${graf(p.graf)}
-      <p class="cm-enun">${esc(p.enun)}</p>
-      <div class="cm-ops">${p.ops.map((o, k) => `<button type="button" class="cm-op" data-op="${k}"><b>${LETRAS[k]}</b><span>${esc(o)}</span></button>`).join('')}</div>
-      <div class="cm-pistas"></div>
-      <div class="cm-retro" hidden></div>
-      <div class="cm-acciones">
-        ${conPistas(p) ? `<button type="button" class="cm-btn cm-btn-pista" data-accion="pista"><i class="fas fa-lightbulb"></i>Pedir una pista</button>` : ''}
-        ${estado.retro ? '<button type="button" class="cm-btn" data-accion="comprobar" disabled>Comprobar</button>' : ''}
-        <button type="button" class="cm-btn" data-accion="siguiente" ${estado.retro ? 'hidden' : 'disabled'}>${estado.i + 1 < estado.lista.length ? 'Siguiente' : 'Terminar'}</button>
-      </div>`;
+      ${cabecera()}
+      <div class="cm-f-cuerpo"><article class="cm-f-hoja">
+        <div class="cm-f-tema">
+          <span class="cm-f-chip"><i class="fas ${esc(a.icono)}"></i>${esc(a.nombre)}</span>
+          ${p.comp ? `<span>${esc(p.comp)}</span>` : ''}${estado.titulo ? `<span class="cm-f-tit">${esc(estado.titulo)}</span>` : ''}
+        </div>
+        ${p.lugar ? `<span class="cm-lugar"><i class="fas fa-location-dot"></i>Contexto: ${esc(p.lugar)}</span>` : ''}
+        ${p.img ? `<img class="cm-img" src="${esc(p.img)}" alt="${esc(p.alt)}" loading="lazy">` : ''}
+        ${p.ctxh ? `<div class="cm-ctx">${p.ctxh}</div>` : ''}
+        ${graf(p.graf)}
+        <p class="cm-enun">${esc(p.enun)}</p>
+        <div class="cm-ops">${p.ops.map((o, k) => `<button type="button" class="cm-op" data-op="${k}"><b>${LETRAS[k]}</b><span>${esc(o)}</span></button>`).join('')}</div>
+        <div class="cm-pistas"></div>
+      </article></div>
+      <footer class="cm-f-pie">
+        <div class="cm-retro" hidden></div>
+        <div class="cm-acciones">
+          ${conPistas(p) ? `<button type="button" class="cm-btn cm-btn-pista" data-accion="pista"><i class="fas fa-lightbulb"></i>Pedir una pista</button>` : ''}
+          ${estado.retro ? '<button type="button" class="cm-btn" data-accion="comprobar" disabled>Comprobar</button>' : ''}
+          <button type="button" class="cm-btn" data-accion="siguiente" ${estado.retro ? 'hidden' : 'disabled'}>${estado.i + 1 < estado.lista.length ? 'Siguiente' : 'Terminar'}<i class="fas fa-arrow-right"></i></button>
+        </div>
+      </footer>`;
+    juego.querySelector('.cm-f-cuerpo').scrollTop = 0;
     estado.elegida = null; estado.revisada = false; estado.pv = 0;
     if (estado.fin) tic();
   }
@@ -123,15 +159,18 @@
     });
     const r = juego.querySelector('.cm-retro');
     r.hidden = false; r.className = 'cm-retro ' + (ok ? 'bien' : 'mal');
+    estado.marcas[estado.i] = ok ? (estado.pv ? 'pista' : 'bien') : 'mal';
+    juego.querySelector('.cm-f-pie').className = 'cm-f-pie ' + (ok ? 'bien' : 'mal');
+    juego.querySelector('.cm-f-prog').innerHTML = segmentos();
     r.innerHTML = `<b><i class="fas ${ok ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>${ok ? (estado.pv ? '¡Correcto, con pista!' : '¡Correcto!') : 'La respuesta correcta es la ' + LETRAS[p.ok]}</b>${ok && estado.pv ? '<small>Con pista no suma al dominio. Cuando la sepas sin ayuda, sí contará.</small>' : ''}<p>${esc(p.expl)}</p>`;
     juego.querySelector('[data-accion=comprobar]').hidden = true;
     const bp = juego.querySelector('[data-accion=pista]'); if (bp) bp.remove();
-    juego.querySelector('[data-accion=siguiente]').hidden = false;
-    juego.querySelector('.cm-acciones').scrollIntoView({block: 'nearest', behavior: 'smooth'});
+    const sig = juego.querySelector('[data-accion=siguiente]'); sig.hidden = false; sig.disabled = false; sig.focus({preventScroll: true});
   }
 
   function siguiente() {
     estado.resp.push({id: estado.lista[estado.i].id, r: estado.elegida, p: estado.pv || 0});
+    if (!estado.marcas[estado.i]) estado.marcas[estado.i] = 'hecha';
     estado.i += 1;
     if (estado.i < estado.lista.length) pintar(); else terminar();
   }
@@ -151,7 +190,7 @@
     // Las preguntas sin responder cuentan como incorrectas.
     estado.lista.slice(estado.resp.length).forEach(p => estado.resp.push({id: p.id, r: null}));
     estado.i = estado.lista.length;
-    juego.innerHTML = '<p class="cm-cargando"><i class="fas fa-spinner fa-spin"></i>Calificando…</p>';
+    juego.innerHTML = cabecera(false) + '<div class="cm-f-cuerpo"><p class="cm-cargando"><i class="fas fa-spinner fa-spin"></i>Calificando…</p></div>';
     let res = null;
     try {
       const r = await fetch(raiz.dataset.guardar, {method: 'POST', credentials: 'same-origin',
@@ -160,13 +199,13 @@
                               sim: estado.sim, respuestas: estado.resp, segundos: Math.round((Date.now() - estado.ini) / 1000)})});
       res = await r.json();
     } catch (e) { res = null; }
-    if (!res || !res.ok) { juego.innerHTML = '<p class="cm-vacio">No se pudo guardar el resultado. Revise su conexión e intente de nuevo.</p><div class="cm-acciones"><button type="button" class="cm-btn" data-accion="salir">Volver</button></div>'; return; }
+    if (!res || !res.ok) { juego.innerHTML = cabecera(false) + '<div class="cm-f-cuerpo"><p class="cm-vacio">No se pudo guardar el resultado. Revise su conexión e intente de nuevo.</p><div class="cm-acciones"><button type="button" class="cm-btn" data-accion="salir">Volver</button></div></div>'; return; }
     const barras = Object.keys(datos.areas).filter(a => a in res.areas).map(a => [a, res.areas[a]]).map(([a, p]) => `
       <div class="cm-res-fila" style="--c:${datos.areas[a].color}"><span>${esc(datos.areas[a].nombre)}</span><div class="cm-barra"><span style="width:${p}%"></span></div><b>${p}</b></div>`).join('');
     const grande = res.global != null ? `${res.global}<small>/500</small>` : `${res.puntaje}<small>/100</small>`;
     const msg = res.puntaje >= 80 ? '¡Excelente! Vas muy bien en tu camino.' : res.puntaje >= 60 ? 'Buen trabajo. Repasa las explicaciones y vuelve a intentarlo.' : 'Cada intento cuenta: practica de nuevo y verás cómo mejoras.';
     const practica = estado.modo === 'practica';
-    juego.innerHTML = `
+    juego.innerHTML = `${cabecera(false)}<div class="cm-f-cuerpo"><div class="cm-f-hoja">
       <div class="cm-resultado">
         <i class="fas ${practica ? 'fa-star' : 'fa-flag-checkered'} cm-res-ico"></i>
         <div class="cm-res-num">${grande}</div>
@@ -179,7 +218,8 @@
           <button type="button" class="cm-btn cm-btn-sec" data-accion="salir">Volver</button>
         </div>
       </div>
-      ${practica && estado.retro ? '' : `<section class="cm-revision"><h3>Revisa tus respuestas</h3><ol>${revision()}</ol></section>`}`;
+      ${practica && estado.retro ? '' : `<section class="cm-revision"><h3>Revisa tus respuestas</h3><ol>${revision()}</ol></section>`}
+      </div></div>`;
   }
 
   raiz.addEventListener('click', e => {
@@ -200,7 +240,20 @@
     else if (acc === 'comprobar') comprobar();
     else if (acc === 'pista') pista();
     else if (acc === 'siguiente') siguiente();
+    else if (acc === 'pantalla') pantallaCompleta();
     else if (acc === 'salir') { if (!estado || estado.i >= estado.lista.length || confirm('¿Salir? Se perderá este intento.')) cerrar(); }
+  });
+  // Teclado en el modo foco: A-D o 1-4 eligen; Enter comprueba o pasa a la siguiente.
+  document.addEventListener('keydown', e => {
+    if (!juego.classList.contains('cm-foco') || !estado || estado.i >= estado.lista.length) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    const k = 'abcd'.indexOf(e.key.toLowerCase()), n = '1234'.indexOf(e.key);
+    const op = k >= 0 ? k : n;
+    if (op >= 0 && op < estado.lista[estado.i].ops.length) { e.preventDefault(); elegir(op); return; }
+    if (e.key === 'Enter' && !e.target.closest('button')) {
+      const b = [...juego.querySelectorAll('[data-accion=comprobar],[data-accion=siguiente]')].find(x => !x.hidden && !x.disabled);
+      if (b) { e.preventDefault(); b.click(); }
+    }
   });
   // En «Arma tu simulacro», al marcar un área se muestran sus habilidades.
   raiz.addEventListener('change', e => {
