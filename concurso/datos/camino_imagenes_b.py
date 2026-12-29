@@ -5,6 +5,7 @@
 - Ciudadanas y Matemáticas (1.° a 5.°): 20 por etapa, repartidas entre temáticas y competencias.
 - Sociales e Inglés (Saber 11): 20 cada una. En Inglés no se ilustran las preguntas de inferencia (la imagen daría la
   respuesta), ni las de vocabulario y gramática, ni los avisos (el aviso es el texto).
+- Contextos regionales (lote r): una por pregunta, con el paisaje y la vida de su región; los prompts van por región.
 
 El prompt sale de la situación de la pregunta, así que no hay que escribirlo a mano. El nombre del archivo es estable
 (sale de la clave de la pregunta), de modo que basta con guardar <nombre>.webp en concurso/static/concurso/camino/img/.
@@ -27,6 +28,14 @@ CUIDADO = {
     'sociales': 'Escena respetuosa, sin violencia explícita, armas, sangre ni símbolos de partidos o grupos armados; '
                 'que no se pueda reconocer a ninguna persona ni lugar real.',
     'ingles': 'Que la escena ambiente la situación sin mostrar la respuesta; sin palabras ni letreros en la imagen.',
+}
+PAISAJE = {
+    'caribe': 'paisaje del Caribe colombiano (playas, ciénagas, manglares, calor, casas coloridas, palmeras)',
+    'andina': 'paisaje andino colombiano (montañas verdes, cafetales, páramos con frailejones, pueblos de tejas)',
+    'pacifica': 'paisaje del Pacífico colombiano (selva húmeda, ríos, manglares, casas de madera sobre pilotes, lluvia)',
+    'orinoquia': 'paisaje de los Llanos Orientales (sabanas planas, morichales, ganado, atardeceres amplios)',
+    'amazonia': 'paisaje de la Amazonía colombiana (selva espesa, grandes ríos, canoas, malocas y chagras)',
+    'insular': 'paisaje de San Andrés y Providencia (mar de varios azules, arrecifes, casas de madera de colores)',
 }
 SIN_IMAGEN = {'Parte 2: avisos', 'Parte 6: lectura inferencial', 'Parte 7: vocabulario y gramática'}
 
@@ -67,6 +76,15 @@ def _armar():
     for etiqueta, banco in BANCOS:
         for etapa, areas in banco.items():
             for area, lista in areas.items():
+                if etiqueta == 'r':  # contextos regionales: todas las preguntas, con el paisaje de su región
+                    for i, q in enumerate(lista, 1):
+                        clave = f'{etapa}-{area[:3]}-{etiqueta}{i:03d}'
+                        escena = _corto(_plano(q['ctx']), 380)
+                        imagenes[clave] = (
+                            [clave], f'Ilustración de la situación: {_corto(escena, 150)}'[:200],
+                            f'Ilustración para una pregunta de {AREAS[area]} de {GRADOS[etapa]} ({q.get("tema", "")}), '
+                            f'ambientada en el {PAISAJE[q["zona"]]}. Situación: {escena} {CUIDADO[area]}')
+                    continue
                 if area not in AREAS or (area == 'matematicas' and etapa not in ('e12', 'e3', 'e5')) or \
                         (area in ('sociales', 'ingles') and etapa != 'e11'):
                     continue
@@ -102,6 +120,21 @@ IMAGENES = _armar()
 
 
 def lotes(area, tam=20):
-    """[(número de lote, [(nombre, prompt)])] del área, en el orden de las etapas."""
-    lista = [(k, v[2]) for k, v in IMAGENES.items() if k.split('-')[1] == area[:3]]
+    """[(número de lote, [(nombre, prompt)])] del área, en el orden de las etapas (sin los contextos regionales)."""
+    lista = [(k, v[2]) for k, v in IMAGENES.items() if k.split('-')[1] == area[:3] and '-r' not in k]
     return [(n // tam + 1, lista[n:n + tam]) for n in range(0, len(lista), tam)]
+
+
+def lotes_region():
+    """{región: [(nombre, prompt)]} de los contextos regionales: un lote por región."""
+    from .camino_bancos import BANCOS as _B
+    por = {}
+    for etiqueta, banco in _B:
+        if etiqueta != 'r':
+            continue
+        for etapa, areas in banco.items():
+            for area, lista in areas.items():
+                for i, q in enumerate(lista, 1):
+                    k = f'{etapa}-{area[:3]}-r{i:03d}'
+                    por.setdefault(q['zona'], []).append((k, IMAGENES[k][2]))
+    return por

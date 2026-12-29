@@ -1,24 +1,31 @@
-MEJORAS MCOLEGIO · PAQUETE 0258
+MEJORAS MCOLEGIO · PAQUETE 0259
 ================================
 
 ANTES DE COPIAR
-- Debe tener instalado el paquete 0257.
+- Debe tener instalados los paquetes 0257 (migración 0045) y 0258.
 
 QUÉ TRAE
-- Corrección de la pizarra de las pruebas: al tocar la X (o la tecla Escape), la pizarra ahora sí se cierra.
-  Antes quedaba en pantalla, en el iPad y también en el computador.
-- Aplica a Mi camino al saber y a las prácticas del concurso docente.
-- Si se vuelve a abrir en la misma pregunta, conserva lo que se había escrito.
+- Mi camino al saber: 108 preguntas propias con contexto regional.
+  Son 6 regiones (Caribe, Andina, Pacífica, Orinoquía, Amazonía e Insular), 18 por región.
+  Cubren 4.°-5.°, 8.°-9.° y Saber 11, en Matemáticas, Ciencias y Ciudadanas o Sociales.
+- A cada estudiante le salen las de su región (según el departamento del colegio, o la zona que escoja),
+  hasta 2 por reto, mezcladas con las generales y con la etiqueta de la región.
+- Cada pregunta tiene pista y explicación, y ya tiene previsto el nombre de su ilustración.
+  La imagen aparece en cuanto se sube el archivo.
 
-MIGRACIÓN
-- No hace falta.
+MIGRACIÓN (OBLIGATORIA)
+- Primero en su equipo:   python manage.py migrate
+- Luego en DigitalOcean:  python manage.py migrate
+- Aplica concurso 0046_camino_regional.
+
+ARCHIVOS NUEVOS
+- concurso/datos/camino_regional.py
+- concurso/migrations/0046_camino_regional.py
 
 ARCHIVOS MODIFICADOS
-- concurso/static/concurso/camino.js
-- concurso/static/concurso/concurso.js
-- concurso/static/concurso/pizarra_mano.css
+- concurso/datos/camino_bancos.py
+- concurso/datos/camino_imagenes_b.py
 
 DESPUÉS DE COPIAR
-- En el navegador, presione Ctrl+F5. En el iPad, cierre la pestaña y ábrala de nuevo (o borre la caché de Safari)
-  para que tome los archivos nuevos.
+- En el navegador, presione Ctrl+F5.
 - Este paquete NO trae config/settings.py: no lo reemplace.
