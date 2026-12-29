@@ -271,7 +271,7 @@ class HabilidadesYSimulacros(TestCase):
         self.assertEqual(PreguntaCamino.objects.get(clave='e5-lec-b001').imagen, 'e5-lec-t01')
         from concurso.camino import url_imagen
         from concurso.datos.camino_imagenes_b import IMAGENES
-        self.assertTrue(all(url_imagen(n) for n in IMAGENES if '-r' not in n))  # faltan las de los contextos regionales
+        self.assertTrue(all(url_imagen(n) for n in IMAGENES))  # las 410 ilustraciones de los bancos ampliados ya están
         self.assertEqual(PreguntaCamino.objects.filter(etapa='e11', area__in=['sociales', 'ingles'], clave__contains='-b').exclude(imagen='').count(), 37)
         self.assertEqual(PreguntaCamino.objects.filter(etapa='e9', area='ciudadanas', clave__contains='-b').exclude(imagen='').count(), 20)
 
