@@ -514,6 +514,7 @@
         pintarHoy(); pintarTira();
         const r = rutaAct();
         $('#cd-curso-tit').textContent = r.nombre;
+        const cc = $('#cd-cuad-curso'); if (cc) cc.href = raiz.dataset.urlCuadernilloCurso.replace('RUTA', ruta);
         $('#cd-comps').innerHTML = '<div class="text-muted small"><i class="fas fa-spinner fa-spin me-1"></i>Cargando preguntas…</div>';
         const qs = await cargar(ruta), e = estad(qs), D = dominio(r);
         pintarLado(); pintarNivel(qs); pintarPlan(qs);

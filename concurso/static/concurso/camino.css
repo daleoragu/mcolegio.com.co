@@ -393,3 +393,5 @@
 .cm-material-ic{width:40px;height:40px;border-radius:12px;background:#4f46e5;color:#fff;display:grid;place-items:center;font-size:1.1rem}
 .cm-reto-bots{display:flex;gap:8px;flex:none}
 @media (max-width:600px){.cm-reto-bots{width:100%}.cm-reto-bots .cm-btn{flex:1}}
+
+.cd-u-tit{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}

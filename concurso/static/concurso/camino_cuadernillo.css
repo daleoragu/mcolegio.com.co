@@ -85,3 +85,8 @@ body { margin: 0; background: #e5e7eb; font-family: 'Nunito', 'Segoe UI', Arial,
 .cq-pr-q { font-weight: 700; margin: 0; }
 .cq-pr-r { margin: .2em 0 0; font-size: 9.5pt; color: #166534; }
 .cq-normas li { margin: .35em 0; }
+.cq-sep { text-align: center; padding-top: 7cm !important; }
+.cq-sep small { color: #6b7280; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+.cq-sep h1 { font-size: 34pt; margin: .2em 0 0; color: var(--acento); }
+.cq-sep h2 { font-size: 20pt; margin: .2em 0; }
+.cq-ind-u { text-align: left; font-size: 12pt; margin: 1em 0 .2em; color: var(--acento); }

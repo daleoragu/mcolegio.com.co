@@ -20,6 +20,7 @@ from .models import AREAS_CAMINO, ETAPAS_CAMINO, PreguntaCamino
 
 EJEMPLOS = 2          # ejemplos resueltos por habilidad en la presentación
 POR_HABILIDAD = 6     # preguntas de práctica por habilidad en el cuadernillo (se puede pedir de 3 a 12)
+POR_ETAPA = 4         # en el cuadernillo de toda la etapa (de 2 a 12)
 
 
 def _orden(p, sal=''):
@@ -101,16 +102,9 @@ def leccion(request, etapa, area, n):
     })
 
 
-@con_acceso
-def cuadernillo(request, etapa, area):
-    """El cuadernillo para imprimir del área: lección, ejemplo resuelto y práctica por habilidad, y la clave al final."""
-    _validar(etapa, area)
-    try:
-        por = max(3, min(12, int(request.GET.get('n', POR_HABILIDAD))))
-    except ValueError:
-        por = POR_HABILIDAD
+def _area_cuadernillo(request, etapa, area, por, clave):
+    """Un área del cuadernillo: lección, ejemplo y práctica por habilidad; agrega sus preguntas a la clave."""
     habs = material(request, etapa, area)
-    num, clave = 0, []
     for h in habs:
         ej = ejemplos_de(h['qs'], 1)
         h['ejemplo'] = _con_grafica(_dato(ej[0])) if ej else None
@@ -126,11 +120,11 @@ def cuadernillo(request, etapa, area):
                     elegidas.append(grupos[tm].pop(0))
         h['practica'] = []
         for p in elegidas:
-            num += 1
             d = _con_grafica(_dato(p, con_pistas=False))
-            d['num'] = num
+            d['num'] = len(clave) + 1
             h['practica'].append(d)
-            clave.append({'num': num, 'letra': 'ABCD'[p.correcta], 'expl': p.explicacion, 'hab': h['nombre']})
+            clave.append({'num': d['num'], 'letra': 'ABCD'[p.correcta], 'expl': p.explicacion, 'hab': h['nombre'],
+                          'area': AREAS_CAMINO[area]['nombre']})
         del h['qs']
     # Las temáticas se repiten entre habilidades: en el cuadernillo van una sola vez, antes de las lecciones.
     temas, vistos = [], set()
@@ -139,7 +133,36 @@ def cuadernillo(request, etapa, area):
             if t['nombre'] not in vistos:
                 vistos.add(t['nombre'])
                 temas.append(t)
+    return {'id': area, 'a': AREAS_CAMINO[area], 'habs': habs, 'temas': temas}
+
+
+def _por(request, defecto, minimo):
+    try:
+        return max(minimo, min(12, int(request.GET.get('n', defecto))))
+    except ValueError:
+        return defecto
+
+
+@con_acceso
+def cuadernillo(request, etapa, area):
+    """El cuadernillo para imprimir del área: lección, ejemplo resuelto y práctica por habilidad, y la clave al final."""
+    _validar(etapa, area)
+    por, clave = _por(request, POR_HABILIDAD, 3), []
+    areas = [_area_cuadernillo(request, etapa, area, por, clave)]
     return render(request, 'concurso/camino_cuadernillo.html', {
-        'temas': temas, 'etapa': etapa, 'e': ETAPAS_CAMINO[etapa], 'area': area, 'a': AREAS_CAMINO[area], 'habs': habs,
-        'clave': clave, 'por': por, 'colegio': getattr(request, 'colegio', None),
+        'etapa': etapa, 'e': ETAPAS_CAMINO[etapa], 'area': area, 'a': AREAS_CAMINO[area], 'areas': areas,
+        'habs': areas[0]['habs'], 'temas': areas[0]['temas'], 'clave': clave, 'por': por, 'colegio': getattr(request, 'colegio', None),
+    })
+
+
+@con_acceso
+def cuadernillo_etapa(request, etapa):
+    """El cuadernillo de toda la etapa: todas las áreas seguidas, con una sola clave al final."""
+    if etapa not in ETAPAS_CAMINO:
+        raise Http404
+    por, clave = _por(request, POR_ETAPA, 2), []
+    areas = [x for x in (_area_cuadernillo(request, etapa, a, por, clave) for a in ETAPAS_CAMINO[etapa]['areas']) if x['habs']]
+    return render(request, 'concurso/camino_cuadernillo.html', {
+        'etapa': etapa, 'e': ETAPAS_CAMINO[etapa], 'areas': areas, 'clave': clave, 'por': por, 'toda': True,
+        'colegio': getattr(request, 'colegio', None),
     })

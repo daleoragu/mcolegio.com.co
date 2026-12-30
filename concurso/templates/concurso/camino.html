@@ -26,7 +26,8 @@
 
     <header class="cd-k-cab">
       <nav class="cd-k-migas" aria-label="Ubicación"><span>Mi camino al saber</span><i class="fas fa-chevron-right"></i><span>Etapa {{ e.nombre }}</span></nav>
-      <h2 class="cd-k-h">{{ e.meta }}</h2>
+      <div class="cd-u-tit"><h2 class="cd-k-h">{{ e.meta }}</h2>
+        <a class="cm-btn cm-btn-sec" href="{% url 'concurso:camino_cuadernillo_etapa' etapa %}" target="_blank" rel="noopener" title="Todas las áreas de la etapa para imprimir o guardar en PDF"><i class="fas fa-print"></i>Cuadernillo de la etapa</a></div>
       <div class="cd-k-dom">Dominio de la etapa: <b>{{ dom_etapa }}%</b> <span class="text-muted">· cada cuadro es una habilidad: tócalo para hacer su reto</span></div>
     </header>
     <div class="cd-ley">{% for nv in niveles %}<span><i class="cd-cu n{{ nv.id }}"></i>{{ nv.nombre }}</span>{% endfor %}<span><i class="fas fa-star cd-ley-est"></i>Reto de la unidad</span></div>

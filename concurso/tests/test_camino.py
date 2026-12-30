@@ -745,3 +745,18 @@ class MaterialExplicativo(TestCase):
         # El mismo cuadernillo cada vez que se imprime.
         r2 = self.client.get(reverse('concurso:camino_cuadernillo', args=['e11', 'matematicas']), {'n': 4})
         self.assertEqual(ids, [p['id'] for h in r2.context['habs'] for p in h['practica']])
+
+    def test_cuadernillo_de_toda_la_etapa(self):
+        from concurso.camino import ETAPAS_CAMINO
+        r = self.client.get(reverse('concurso:camino', ) + '?etapa=e9')
+        self.assertContains(r, reverse('concurso:camino_cuadernillo_etapa', args=['e9']))
+        r = self.client.get(reverse('concurso:camino_cuadernillo_etapa', args=['e9']), {'n': 2})
+        self.assertEqual(r.status_code, 200)
+        areas = r.context['areas']
+        self.assertEqual([a['id'] for a in areas], [a for a in ETAPAS_CAMINO['e9']['areas'] if a in {x['id'] for x in areas}])
+        self.assertGreater(len(areas), 2)
+        n = sum(len(h['practica']) for a in areas for h in a['habs'])
+        self.assertEqual(len(r.context['clave']), n)
+        self.assertEqual([c['num'] for c in r.context['clave']], list(range(1, n + 1)))
+        self.assertContains(r, 'Todas las áreas')
+        self.assertEqual(self.client.get(reverse('concurso:camino_cuadernillo_etapa', args=['e99'])).status_code, 404)

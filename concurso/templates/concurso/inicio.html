@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="{% static 'concurso/concurso.css' %}">
 <link rel="stylesheet" href="{% static 'concurso/foco.css' %}">
 <link rel="stylesheet" href="{% static 'concurso/pizarra_mano.css' %}">
-<div class="cd{% if not ruta_elegida %} sin-elegir{% endif %}" id="cd" data-preguntas="{% url 'concurso:preguntas' 'RUTA' %}" data-guardar="{% url 'concurso:guardar' %}" data-hoy="{{ hoy }}" data-url-inicio="{% url 'concurso:inicio' %}" data-url-unidad="{% url 'concurso:unidad' 'RUTA' 'COMP' %}" data-url-cuadernillo="{% url 'concurso:cuadernillo' 'RUTA' 'COMP' %}" data-url-curso="{% url 'concurso:curso' 'RUTA' %}" data-url-guias="{% url 'concurso:guias' %}" data-url-documentos="{% url 'concurso:documentos' %}" data-url-normas="{% url 'concurso:normas' %}" data-ruta-ini="{{ ruta_ini }}" data-unidad-ini="{{ unidad_ini }}" data-personajes="{% static 'materiales/presentaciones/personajes/' %}">
+<div class="cd{% if not ruta_elegida %} sin-elegir{% endif %}" id="cd" data-preguntas="{% url 'concurso:preguntas' 'RUTA' %}" data-guardar="{% url 'concurso:guardar' %}" data-hoy="{{ hoy }}" data-url-inicio="{% url 'concurso:inicio' %}" data-url-unidad="{% url 'concurso:unidad' 'RUTA' 'COMP' %}" data-url-cuadernillo="{% url 'concurso:cuadernillo' 'RUTA' 'COMP' %}" data-url-cuadernillo-curso="{% url 'concurso:cuadernillo_curso' 'RUTA' %}" data-url-curso="{% url 'concurso:curso' 'RUTA' %}" data-url-guias="{% url 'concurso:guias' %}" data-url-documentos="{% url 'concurso:documentos' %}" data-url-normas="{% url 'concurso:normas' %}" data-ruta-ini="{{ ruta_ini }}" data-unidad-ini="{{ unidad_ini }}" data-personajes="{% static 'materiales/presentaciones/personajes/' %}">
   {% csrf_token %}
   {% include 'concurso/includes/_cabeza.html' %}
 
@@ -43,7 +43,8 @@
       <div id="cd-panel">
         <header class="cd-k-cab">
           <nav class="cd-k-migas" aria-label="Ubicación"><span>Concurso docente</span></nav>
-          <h2 class="cd-k-h" id="cd-curso-tit"></h2>
+          <div class="cd-u-tit"><h2 class="cd-k-h" id="cd-curso-tit"></h2>
+            <a class="btn btn-outline-primary btn-sm" id="cd-cuad-curso" href="#" target="_blank" rel="noopener" title="Todas las unidades del curso para imprimir o guardar en PDF"><i class="fas fa-print me-1"></i>Cuadernillo del curso</a></div>
           <div class="cd-k-dom" id="cd-dom-pct"></div>
         </header>
         <div id="cd-material"></div>

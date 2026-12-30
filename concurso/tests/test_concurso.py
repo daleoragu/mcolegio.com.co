@@ -70,13 +70,28 @@ class Acceso(TestCase):
         self.assertContains(r, 'Fondos de Servicios Educativos y gratuidad')
         self.assertContains(r, 'class="cq-pr"')            # la práctica de la guía, con su respuesta, en papel
         self.assertNotContains(r, '<details')
-        bloques, clave = r.context['bloques'], r.context['clave']
+        bloques, clave = r.context['unidades'][0]['bloques'], r.context['clave']
         self.assertEqual(len(clave), sum(len(b['practica']) for b in bloques))
         self.assertTrue(all(len(b['practica']) <= 3 for b in bloques))
         # La unidad debe ser de la capacitación pedida.
         self.assertEqual(self.client.get(reverse('concurso:cuadernillo', args=['matematicas', 'gestion'])).status_code, 404)
         self.client.logout()
         self.assertEqual(self.client.get(reverse('concurso:cuadernillo', args=['coordinador', 'gestion'])).status_code, 302)
+
+    def test_cuadernillo_del_curso_completo(self):
+        from django.urls import reverse
+        from concurso.models import RUTAS
+        self.client.force_login(self.doc)
+        r = self.client.get(reverse('concurso:cuadernillo_curso', args=['coordinador']), {'n': 1})
+        self.assertEqual(r.status_code, 200)
+        us = r.context['unidades']
+        self.assertGreater(len(us), 3)
+        self.assertTrue({u['id'] for u in us} <= set(RUTAS['coordinador']['componentes']))
+        self.assertEqual(len(r.context['clave']), sum(len(b['practica']) for u in us for b in u['bloques']))
+        self.assertEqual([c['num'] for c in r.context['clave']], list(range(1, len(r.context['clave']) + 1)))
+        self.assertContains(r, 'Cuadernillo del curso completo')
+        self.assertNotContains(r, '<details')
+        self.assertEqual(self.client.get(reverse('concurso:cuadernillo_curso', args=['inventada'])).status_code, 404)
 
     def test_sin_sesion_va_al_login(self):
         self.assertEqual(self.client.get('/concurso/').status_code, 302)
