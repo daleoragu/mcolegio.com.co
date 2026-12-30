@@ -9,7 +9,7 @@
   "contexto": "",
   "enunciado": "Según la Ley 115 de 1994, ¿cuántos grados tiene la educación básica primaria?",
   "opciones": [
-   "Seis grados, incluido transición.",
+   "Seis grados, incluido el de transición.",
    "Nueve grados.",
    "Cinco grados, de primero a quinto.",
    "Cuatro grados."
@@ -38,8 +38,8 @@
   "contexto": "",
   "enunciado": "La Ley 115 establece áreas obligatorias y fundamentales. ¿Cuál de estas NO es una de ellas?",
   "opciones": [
-   "Educación artística.",
-   "Emprendimiento financiero como área independiente.",
+   "Educación artística y cultural.",
+   "Emprendimiento como área independiente.",
    "Educación ética y en valores humanos.",
    "Tecnología e informática."
   ],
@@ -67,10 +67,10 @@
   "contexto": "Una docente de tercero organiza la semana con una hora diaria de lectura en voz alta, aunque eso reduce un poco el tiempo de sociales.",
   "enunciado": "¿Qué principio de la Ley 115 justifica dar prioridad a la lectura en la primaria?",
   "opciones": [
-   "Que la primaria debe desarrollar las habilidades comunicativas básicas para leer, comprender, escribir, escuchar y hablar.",
-   "Que las ciencias sociales no son obligatorias.",
+   "Que la primaria debe desarrollar las habilidades para leer, comprender, escribir, escuchar y hablar.",
+   "Que las ciencias sociales no son obligatorias en primaria y pueden ceder su tiempo a otras áreas.",
    "Que la lectura reemplaza las demás áreas.",
-   "Que el docente decide sin seguir el plan de estudios."
+   "Que el docente de primaria organiza el horario sin seguir el plan de estudios institucional."
   ],
   "correcta": 0,
   "explicacion": "La lectura atraviesa el aprendizaje de todas las áreas.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -96,10 +96,10 @@
   "contexto": "",
   "enunciado": "¿Qué son los Derechos Básicos de Aprendizaje (DBA)?",
   "opciones": [
-   "El currículo obligatorio que reemplaza el plan de estudios.",
+   "El currículo obligatorio por grado que reemplaza el plan de estudios de cada colegio.",
    "Una prueba que se aplica cada año.",
-   "La lista de temas que deben dictarse en orden.",
-   "Un conjunto de aprendizajes estructurantes por grado, que sirve de referencia para planear."
+   "La lista de temas que cada docente debe dictar en orden durante el año escolar.",
+   "Aprendizajes estructurantes por grado, que sirven de referencia para planear."
   ],
   "correcta": 3,
   "explicacion": "Los DBA orientan; el colegio construye su plan de estudios con autonomía.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -125,10 +125,10 @@
   "contexto": "Un docente de cuarto quiere planear una unidad de matemáticas con los estándares básicos de competencias.",
   "enunciado": "¿Cómo están organizados los estándares para la primaria?",
   "opciones": [
-   "Un estándar distinto para cada mes del año.",
+   "Por grados, con un estándar distinto para cada período del año escolar.",
    "Solo para quinto grado.",
-   "Por conjuntos de grados: primero a tercero y cuarto a quinto.",
-   "Por períodos académicos."
+   "Por conjuntos de grados: de primero a tercero y de cuarto a quinto.",
+   "Por áreas integradas, sin distinguir grados dentro de la primaria."
   ],
   "correcta": 2,
   "explicacion": "Por eso el plan de área distribuye los estándares entre los grados del conjunto.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -154,10 +154,10 @@
   "contexto": "Una docente nota que su plan de área de segundo grado tiene 40 temas y nunca alcanza a terminarlo.",
   "enunciado": "¿Qué ajuste es más coherente con el uso de estándares y DBA?",
   "opciones": [
-   "Dictar más rápido para cubrir todos los temas.",
+   "Dictar los temas más rápido y dejar los ejercicios para la casa, para cubrir todo el plan.",
    "Priorizar los aprendizajes estructurantes y organizar el plan alrededor de ellos.",
    "Quitar las evaluaciones.",
-   "Pasar los temas faltantes a tercero sin revisarlos."
+   "Pasar los temas que no alcanzó al plan de tercero para que se vean el año siguiente."
   ],
   "correcta": 1,
   "explicacion": "Los DBA ayudan a priorizar lo esencial.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -183,10 +183,10 @@
   "contexto": "En primero, un niño reconoce todas las letras pero lee sílaba por sílaba sin entender lo que lee.",
   "enunciado": "¿Qué debería trabajar la docente?",
   "opciones": [
-   "Fluidez y comprensión: lectura repetida de textos cortos y preguntas sobre su sentido.",
-   "Volver a enseñar el abecedario.",
+   "Fluidez y comprensión: relectura de textos cortos y preguntas sobre su sentido.",
+   "Volver a enseñar el abecedario y los sonidos de cada letra desde el principio del año.",
    "Esperar a que madure.",
-   "Hacer planas de sílabas."
+   "Hacer planas de sílabas y palabras para que gane velocidad al leer."
   ],
   "correcta": 0,
   "explicacion": "La lectura combina decodificación, fluidez, vocabulario y comprensión.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -212,10 +212,10 @@
   "contexto": "",
   "enunciado": "¿Cuál actividad favorece MÁS la comprensión lectora en segundo grado?",
   "opciones": [
-   "Copiar el cuento en el cuaderno.",
+   "Copiar el cuento en el cuaderno con buena letra para fijar las palabras nuevas.",
    "Contar las palabras del cuento.",
-   "Leer en silencio sin propósito.",
-   "Leer un cuento, hacer predicciones antes y conversar después sobre lo que pasó y por qué."
+   "Leer el cuento en silencio varias veces hasta que lo puedan contar de memoria.",
+   "Leer un cuento, hacer predicciones antes y conversar después sobre lo que pasó."
   ],
   "correcta": 3,
   "explicacion": "Activa saberes previos, inferencias y diálogo.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -241,9 +241,9 @@
   "contexto": "Un estudiante de tercero escribe «el perro corio por el parke».",
   "enunciado": "¿Cuál es la mejor forma de retroalimentar?",
   "opciones": [
-   "Tachar en rojo y poner una mala nota.",
-   "No corregir para no desmotivarlo.",
-   "Valorar que el mensaje se entiende y trabajar con él las palabras con c, q y rr en un texto propio.",
+   "Marcar en rojo cada error de ortografía y pedirle que repita la frase corregida.",
+   "No corregir la ortografía todavía, para no desmotivarlo mientras aprende a escribir textos.",
+   "Valorar que el mensaje se entiende y trabajar las palabras con c, q y rr en su texto.",
    "Pedir que repita la frase diez veces."
   ],
   "correcta": 2,
@@ -270,9 +270,9 @@
   "contexto": "En segundo, un niño resuelve 25 + 18 = 313.",
   "enunciado": "¿Qué revela el error?",
   "opciones": [
-   "Que no sabe sumar.",
+   "Que no sabe sumar con números de dos cifras y debe volver a las de una cifra.",
    "Que suma las columnas por separado sin entender el valor posicional.",
-   "Que se equivocó por descuido.",
+   "Que se equivocó por descuido al escribir el resultado de la suma.",
    "Que necesita memorizar tablas."
   ],
   "correcta": 1,
@@ -301,8 +301,8 @@
   "opciones": [
    "Repartir objetos o figuras en partes iguales y nombrar las partes.",
    "Memorizar la definición.",
-   "Sumar fracciones con distinto denominador.",
-   "Hacer ejercicios de mínimo común múltiplo."
+   "Sumar fracciones con igual denominador usando la regla de los numeradores.",
+   "Representar fracciones en la recta numérica desde la primera clase."
   ],
   "correcta": 0,
   "explicacion": "Parte de lo concreto y del reparto equitativo.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -328,10 +328,10 @@
   "contexto": "Una docente de quinto propone: «En la tienda escolar, ¿qué conviene más: 3 panes por $2.400 o 5 por $3.750?».",
   "enunciado": "¿Qué pensamiento matemático trabaja principalmente?",
   "opciones": [
-   "Pensamiento espacial.",
+   "Pensamiento métrico y sistemas de medidas.",
    "Pensamiento aleatorio.",
-   "Pensamiento métrico.",
-   "Pensamiento numérico y variacional (proporcionalidad)."
+   "Pensamiento aleatorio y de datos.",
+   "Pensamiento numérico y variacional."
   ],
   "correcta": 3,
   "explicacion": "Los estándares de matemáticas organizan cinco pensamientos.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -357,9 +357,9 @@
   "contexto": "Para enseñar el ciclo del agua en cuarto, una docente propone un experimento con una bolsa de agua pegada a la ventana.",
   "enunciado": "¿Qué paso es clave para que sea una actividad de indagación?",
   "opciones": [
-   "Que la docente explique antes lo que va a pasar.",
-   "Que copien el resultado del libro.",
-   "Que los estudiantes formulen predicciones, observen y expliquen lo que pasó.",
+   "Que la docente explique antes el ciclo del agua para que sepan qué observar.",
+   "Que copien en el cuaderno el resultado del experimento que trae el libro.",
+   "Que los estudiantes predigan, observen y expliquen lo que pasó.",
    "Que solo miren la bolsa."
   ],
   "correcta": 2,
@@ -386,10 +386,10 @@
   "contexto": "En sociales de tercero se estudia el barrio.",
   "enunciado": "¿Qué actividad conecta mejor el tema con el entorno de los estudiantes?",
   "opciones": [
-   "Leer la definición de barrio.",
-   "Hacer un recorrido, dibujar un mapa del barrio y entrevistar a un vecino sobre cómo era antes.",
+   "Leer la definición de barrio y escribir una lista de los barrios que conocen.",
+   "Hacer un recorrido, dibujar un mapa del barrio y entrevistar a un vecino.",
    "Memorizar los barrios de la capital.",
-   "Ver un video de otro país."
+   "Ver un video sobre cómo son los barrios en otras ciudades y compararlos."
   ],
   "correcta": 1,
   "explicacion": "Combina espacio, historia y fuentes orales.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -415,10 +415,10 @@
   "contexto": "Varias docentes de primaria quieren integrar áreas alrededor de la huerta escolar.",
   "enunciado": "¿Qué caracteriza un buen proyecto pedagógico integrado?",
   "opciones": [
-   "Una pregunta o problema común que se trabaja desde varias áreas con productos que se socializan.",
-   "Que cada área haga su tema sin relación.",
+   "Una pregunta común que se trabaja desde varias áreas, con productos que se socializan.",
+   "Que cada área desarrolle su propio tema sobre la huerta, sin relación entre ellas.",
    "Que dure un solo día.",
-   "Que solo participe ciencias."
+   "Que lo lidere el área de ciencias naturales y las demás áreas apoyen con actividades sueltas."
   ],
   "correcta": 0,
   "explicacion": "Ley 115, art. 36: proyectos pedagógicos.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -444,10 +444,10 @@
   "contexto": "",
   "enunciado": "Según la Ley 115, ¿qué temas son de enseñanza obligatoria en todos los niveles, además de las áreas?",
   "opciones": [
-   "Solo el inglés.",
-   "Solo la religión.",
+   "El inglés, la informática, el emprendimiento, la educación financiera y la vial.",
+   "La religión, la urbanidad, el civismo y la historia patria.",
    "La contabilidad.",
-   "La Constitución e instrucción cívica, el aprovechamiento del tiempo libre, la protección del ambiente, la educación para la justicia y la paz, y la educación sexual."
+   "La Constitución, el tiempo libre, el ambiente, la justicia y la paz, y la educación sexual."
   ],
   "correcta": 3,
   "explicacion": "Ley 115 de 1994, art. 14.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -473,9 +473,9 @@
   "contexto": "Un niño de segundo saca bajo en una evaluación escrita, pero explica bien el tema oralmente.",
   "enunciado": "¿Qué debería considerar la docente?",
   "opciones": [
-   "Darle la nota baja porque así lo dice el examen.",
-   "Eximirlo de los exámenes.",
-   "Usar distintas formas de evaluar, porque la escrita puede estar midiendo lectura y escritura más que el tema.",
+   "Dejarle la nota baja, porque la evaluación escrita es la evidencia oficial del período académico.",
+   "Eximirlo de los exámenes escritos y evaluarlo solo de forma oral el resto del año.",
+   "Usar distintas formas de evaluar, porque la escrita puede medir más la lectura que el tema.",
    "Pedirle que estudie más."
   ],
   "correcta": 2,
@@ -502,10 +502,10 @@
   "contexto": "",
   "enunciado": "¿Quién define los criterios de promoción de los estudiantes?",
   "opciones": [
-   "El MEN para todos los colegios.",
-   "Cada institución en su Sistema Institucional de Evaluación (SIEE).",
+   "El MEN, igual para todos los colegios.",
+   "Cada institución en su SIEE.",
    "Cada docente por su cuenta.",
-   "La secretaría de educación."
+   "La secretaría de educación de cada ente territorial."
   ],
   "correcta": 1,
   "explicacion": "Decreto 1290 de 2009.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -531,10 +531,10 @@
   "contexto": "En primero, una niña con discapacidad visual baja se sienta lejos del tablero y casi no participa.",
   "enunciado": "¿Qué es lo más adecuado?",
   "opciones": [
-   "Hacer ajustes razonables (ubicación, letra grande, material táctil) e incluirlos en su PIAR.",
-   "Esperar a que la familia la cambie de colegio.",
+   "Hacer ajustes razonables (ubicación, letra grande, material táctil) en su PIAR.",
+   "Esperar a que la familia busque un colegio especializado en discapacidad visual.",
    "Dejarla solo escuchando.",
-   "Ponerle actividades distintas a las del grupo sin objetivo."
+   "Ponerle actividades distintas a las del grupo mientras llega un docente de apoyo."
   ],
   "correcta": 0,
   "explicacion": "Decreto 1421 de 2017.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -560,10 +560,10 @@
   "contexto": "Dos niños de cuarto pelean a la hora del descanso por un turno en el columpio.",
   "enunciado": "¿Qué respuesta forma mejor en ciudadanía?",
   "opciones": [
-   "Castigar a los dos sin descanso.",
+   "Dejar a los dos sin descanso al día siguiente para que aprendan a compartir.",
    "Quitar el columpio.",
-   "Decir quién tiene la razón.",
-   "Mediar para que cada uno cuente lo que pasó, reconozca cómo se sintió el otro y acuerden turnos."
+   "Escuchar a ambos, decidir quién tenía la razón y anunciarlo, para que no se repita la pelea.",
+   "Mediar para que cada uno cuente lo que pasó, reconozca al otro y acuerden turnos."
   ],
   "correcta": 3,
   "explicacion": "Forma en empatía y manejo de conflictos.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -589,10 +589,10 @@
   "contexto": "",
   "enunciado": "Según la Ley 115 de 1994, ¿cuántos grados de preescolar son obligatorios como mínimo en los colegios estatales?",
   "opciones": [
-   "Tres.",
-   "Ninguno.",
+   "Tres: prejardín, jardín y transición.",
+   "Ninguno obligatorio.",
    "Uno, el grado de transición.",
-   "Dos."
+   "Dos: jardín y transición."
   ],
   "correcta": 2,
   "explicacion": "Ley 115 de 1994, art. 17.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -647,10 +647,10 @@
   "contexto": "Un rector propone que transición tenga planas diarias de letras para «prepararlos para primero».",
   "enunciado": "¿Qué responde mejor al sentido del preescolar?",
   "opciones": [
-   "El preescolar no es un primero anticipado: se aprende a través del juego, el arte, la literatura y la exploración.",
-   "Aceptar, porque así aprenden más rápido.",
+   "Que el preescolar no es un primero anticipado: se aprende con juego, arte, literatura y exploración.",
+   "Aceptar la propuesta, porque así los niños llegan a primero leyendo y escribiendo con más facilidad.",
    "Eliminar toda relación con las letras.",
-   "Hacerlo solo en el segundo semestre."
+   "Hacer las planas solo en el segundo semestre, cuando los niños tienen más madurez."
   ],
   "correcta": 0,
   "explicacion": "Responde a los principios y actividades rectoras.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -678,7 +678,7 @@
   "opciones": [
    "Disciplina, orden y obediencia.",
    "Lectura, escritura y cálculo.",
-   "Autonomía, evaluación y promoción.",
+   "Autonomía, evaluación permanente y promoción.",
    "Integralidad, participación y lúdica."
   ],
   "correcta": 3,
@@ -734,10 +734,10 @@
   "contexto": "",
   "enunciado": "¿Qué significa el principio de lúdica en preescolar?",
   "opciones": [
-   "Que todo debe ser recreación sin propósito.",
-   "Que el juego es un medio y un derecho para aprender y desarrollarse.",
+   "Que todo debe ser recreación libre, sin intención pedagógica.",
+   "Que el juego es un medio y un derecho para aprender.",
    "Que solo se juega en el descanso.",
-   "Que se premia al que gana."
+   "Que se premia a los niños que ganan en los juegos."
   ],
   "correcta": 1,
   "explicacion": "El juego es central.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -793,8 +793,8 @@
   "enunciado": "¿Qué dimensión se observa principalmente?",
   "opciones": [
    "Ética.",
-   "Espiritual.",
-   "Comunicativa.",
+   "Comunicativa (lenguaje).",
+   "Estética y artística.",
    "Corporal (motricidad fina)."
   ],
   "correcta": 3,
@@ -821,8 +821,8 @@
   "contexto": "",
   "enunciado": "¿Cuáles son las actividades rectoras de la primera infancia?",
   "opciones": [
-   "Lectura, escritura, cálculo y ciencias.",
-   "Disciplina, aseo, orden y silencio.",
+   "La lectura, la escritura, el cálculo y las ciencias.",
+   "El orden, el aseo, la disciplina y las rutinas diarias del aula.",
    "El juego, el arte, la literatura y la exploración del medio.",
    "Tareas, exámenes y notas."
   ],
@@ -879,9 +879,9 @@
   "contexto": "",
   "enunciado": "¿Qué es lo más importante en una actividad de exploración del medio con niños de 5 años?",
   "opciones": [
-   "Que observen, manipulen, pregunten y expliquen a su manera lo que descubren.",
-   "Que copien el nombre de lo que vieron.",
-   "Que escuchen una explicación larga.",
+   "Que observen, manipulen, pregunten y expliquen lo que descubren.",
+   "Que copien en el cuaderno el nombre de lo que observaron en la salida.",
+   "Que escuchen con atención la explicación de la docente sobre lo observado.",
    "Que respondan un cuestionario."
   ],
   "correcta": 0,
@@ -908,10 +908,10 @@
   "contexto": "",
   "enunciado": "¿Cuál de estos es uno de los propósitos de la educación inicial en los DBA de transición?",
   "opciones": [
-   "Los niños leen textos largos con fluidez.",
+   "Los niños leen textos cortos con fluidez y escriben oraciones completas.",
    "Los niños resuelven ecuaciones.",
-   "Los niños presentan pruebas escritas.",
-   "Los niños disfrutan aprender, exploran y se relacionan con el mundo para comprenderlo."
+   "Los niños resuelven problemas de suma y resta con números hasta el cien.",
+   "Los niños disfrutan aprender, exploran y se relacionan con el mundo."
   ],
   "correcta": 3,
   "explicacion": "Es uno de los tres propósitos.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -937,8 +937,8 @@
   "contexto": "",
   "enunciado": "Otro propósito de los DBA de transición es que los niños:",
   "opciones": [
-   "Memoricen el himno nacional.",
-   "Escriban su nombre completo en cursiva.",
+   "Memoricen los símbolos patrios y su significado histórico.",
+   "Escriban su nombre completo con letra cursiva.",
    "Construyan su identidad en relación con los otros.",
    "Aprendan las tablas."
   ],
@@ -966,10 +966,10 @@
   "contexto": "Un niño de transición «escribe» una carta con garabatos y letras sueltas y dice lo que puso.",
   "enunciado": "¿Cómo se debe valorar?",
   "opciones": [
-   "Como un error que hay que corregir.",
-   "Como escritura emergente: tiene intención comunicativa y hay que acompañarla.",
+   "Como un error que hay que corregir para que aprenda la forma correcta de las letras.",
+   "Como escritura emergente con intención comunicativa, que hay que acompañar.",
    "Como algo sin valor.",
-   "Pidiéndole que copie bien las letras."
+   "Pidiéndole que copie bien las letras del modelo antes de escribir cartas."
   ],
   "correcta": 1,
   "explicacion": "Es una etapa del proceso.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -996,8 +996,8 @@
   "enunciado": "¿Qué práctica favorece más el lenguaje oral en preescolar?",
   "opciones": [
    "Asambleas en que los niños cuentan experiencias y escuchan a otros.",
-   "Silencio durante toda la jornada.",
-   "Repetir oraciones sin sentido.",
+   "Mantener el silencio en el aula para que los niños escuchen a la docente.",
+   "Repetir en coro oraciones y rimas que la docente dice en voz alta.",
    "Ver televisión."
   ],
   "correcta": 0,
@@ -1024,8 +1024,8 @@
   "contexto": "",
   "enunciado": "En las orientaciones del MEN para educación inicial, ¿cuáles son los momentos de la planeación pedagógica?",
   "opciones": [
-   "Explicar, copiar, memorizar y evaluar.",
-   "Diagnóstico, examen y nota.",
+   "Explicar, practicar, memorizar y evaluar.",
+   "Diagnosticar, enseñar, practicar, evaluar y calificar.",
    "Inicio, desarrollo y castigo.",
    "Indagar, proyectar, vivir la experiencia y valorar."
   ],
@@ -1053,8 +1053,8 @@
   "contexto": "Al indagar, una docente nota que a los niños les intrigan las hormigas del patio.",
   "enunciado": "¿Qué sigue según el proceso de planeación?",
   "opciones": [
-   "Ignorarlo y seguir el plan fijo.",
-   "Hacer un examen sobre hormigas.",
+   "Seguir el plan fijo y retomar el tema de las hormigas al final del año.",
+   "Preparar una evaluación sobre las hormigas para ver qué saben.",
    "Proyectar experiencias a partir de ese interés.",
    "Fumigar el patio."
   ],
@@ -1082,10 +1082,10 @@
   "contexto": "",
   "enunciado": "¿Cómo se valora el desarrollo en preescolar?",
   "opciones": [
-   "Con exámenes escritos por período.",
-   "Con observación continua y descripción de procesos, no con notas numéricas para aprobar o reprobar.",
+   "Con pruebas escritas sencillas al final de cada período y un informe de logros.",
+   "Con observación continua y descripción de procesos, sin notas para reprobar.",
    "Con una nota de 1 a 5.",
-   "Comparando a los niños entre sí."
+   "Comparando el avance de cada niño con el promedio del grupo en cada dimensión."
   ],
   "correcta": 1,
   "explicacion": "Decreto 2247 de 1997, art. 10.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -1112,9 +1112,9 @@
   "enunciado": "¿Qué acción favorece una transición armónica?",
   "opciones": [
    "Visitas a primero, encuentros con las docentes y continuidad de rutinas de juego.",
-   "Aplicar un examen de admisión.",
+   "Aplicar una prueba de admisión para ubicar a cada niño en el primero que le corresponde.",
    "No hacer nada.",
-   "Adelantar el programa de primero."
+   "Adelantar en transición los contenidos de primero para que lleguen preparados."
   ],
   "correcta": 0,
   "explicacion": "Acompaña el cambio.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -1140,10 +1140,10 @@
   "contexto": "Una familia pregunta por qué su hija «solo juega» en el jardín.",
   "enunciado": "¿Qué responde mejor la docente?",
   "opciones": [
-   "Decirle que no se preocupe.",
-   "Darle planas para la casa.",
+   "Decirle que no se preocupe, porque en primero empezarán las clases de verdad.",
+   "Enviarle planas de letras para la casa, para que vea que la niña también trabaja.",
    "Prometer exámenes.",
-   "Mostrar con ejemplos qué aprende la niña en cada juego y cómo apoyarla en casa."
+   "Mostrar con ejemplos qué aprende la niña en cada juego y cómo apoyarla."
   ],
   "correcta": 3,
   "explicacion": "Hace visible el aprendizaje.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -1169,10 +1169,10 @@
   "contexto": "",
   "enunciado": "¿Cuáles son los factores en que se organizan los Estándares Básicos de Competencias en Lenguaje?",
   "opciones": [
-   "Gramática, ortografía, caligrafía y vocabulario.",
+   "Gramática; ortografía y puntuación; vocabulario; caligrafía y presentación de textos; expresión oral en público.",
    "Leer, escribir y hablar.",
-   "Producción textual; comprensión e interpretación textual; literatura; medios de comunicación y otros sistemas simbólicos; ética de la comunicación.",
-   "Literatura colombiana, latinoamericana y universal."
+   "Producción textual; comprensión e interpretación textual; literatura; medios y otros sistemas simbólicos; ética de la comunicación.",
+   "Literatura colombiana; literatura latinoamericana; literatura universal; géneros literarios; análisis de obras clásicas y modernas."
   ],
   "correcta": 2,
   "explicacion": "Estándares Básicos de Competencias en Lenguaje (MEN, 2006).\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -1198,9 +1198,9 @@
   "contexto": "",
   "enunciado": "¿Qué enfoque proponen los Lineamientos Curriculares de Lengua Castellana?",
   "opciones": [
-   "Un enfoque normativo basado en reglas gramaticales.",
-   "Un enfoque centrado en la significación, más allá de la sola competencia gramatical.",
-   "Un enfoque solo literario.",
+   "Un enfoque normativo, basado en reglas gramaticales y ortográficas.",
+   "Un enfoque centrado en la significación, más allá de la gramática.",
+   "Un enfoque literario, centrado en la lectura de obras clásicas.",
    "Un enfoque basado en dictados."
   ],
   "correcta": 1,
@@ -1228,8 +1228,8 @@
   "enunciado": "¿Qué competencia se fortalece principalmente al tener en cuenta a quién va dirigida la carta?",
   "opciones": [
    "La pragmática: adecuar el texto a la situación y al interlocutor.",
-   "La ortográfica.",
-   "La literaria.",
+   "La ortográfica: escribir sin errores para causar buena impresión.",
+   "La literaria: usar figuras retóricas para convencer al alcalde.",
    "La caligráfica."
   ],
   "correcta": 0,
@@ -1256,10 +1256,10 @@
   "contexto": "",
   "enunciado": "¿Cuál actividad trabaja mejor la competencia comunicativa?",
   "opciones": [
-   "Conjugar verbos en una tabla.",
-   "Copiar definiciones.",
+   "Conjugar verbos en una tabla y usarlos luego en oraciones propias.",
+   "Copiar definiciones de los tipos de texto y dar un ejemplo de cada uno.",
    "Subrayar sustantivos.",
-   "Un debate preparado en el que los estudiantes argumentan, escuchan y responden."
+   "Un debate preparado en el que los estudiantes argumentan y responden."
   ],
   "correcta": 3,
   "explicacion": "Uso real de la lengua.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -1314,9 +1314,9 @@
   "contexto": "",
   "enunciado": "¿Cuál pregunta corresponde a una lectura crítica?",
   "opciones": [
-   "¿Cómo se llama el personaje?",
-   "¿Estás de acuerdo con la posición del autor? ¿Qué razones da y son suficientes?",
-   "¿Dónde ocurre la historia?",
+   "¿Cómo se llama el personaje principal y qué hace al final?",
+   "¿Estás de acuerdo con el autor? ¿Sus razones son suficientes?",
+   "¿Dónde y cuándo ocurre exactamente la historia que se narra en el texto?",
    "¿Qué pasó primero?"
   ],
   "correcta": 1,
@@ -1344,9 +1344,9 @@
   "enunciado": "¿Qué estrategia ayuda más?",
   "opciones": [
    "Identificar la tesis y los argumentos con un organizador gráfico antes de resumir.",
-   "Pedir resúmenes más largos.",
+   "Pedir resúmenes más largos para que no omitan ninguna idea importante del texto leído.",
    "Prohibir el resumen.",
-   "Dar el resumen hecho."
+   "Dar un resumen hecho como modelo para que lo copien y aprendan la forma."
   ],
   "correcta": 0,
   "explicacion": "Ayuda a ver la estructura.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -1372,8 +1372,8 @@
   "contexto": "",
   "enunciado": "¿Qué secuencia favorece más la producción de textos?",
   "opciones": [
-   "Escribir una sola vez y entregar.",
-   "Copiar un modelo.",
+   "Escribir el texto de una sola vez en clase y entregarlo para la calificación.",
+   "Copiar un modelo de texto y cambiar algunas palabras para hacerlo propio.",
    "Escribir solo en exámenes.",
    "Planear, escribir un borrador, revisar con retroalimentación y reescribir."
   ],
@@ -1402,9 +1402,9 @@
   "enunciado": "¿Qué alternativa es más formativa?",
   "opciones": [
    "No corregir nada.",
-   "Bajar la nota por cada error.",
-   "Señalar pocos aspectos prioritarios y pedir al estudiante que los corrija él mismo.",
-   "Reescribir el texto por él."
+   "Bajar la nota por cada error para que el estudiante revise con más cuidado.",
+   "Señalar pocos aspectos prioritarios y pedirle que los corrija él mismo.",
+   "Reescribir el texto corregido para que el estudiante vea cómo debe quedar."
   ],
   "correcta": 2,
   "explicacion": "Retroalimentación focalizada y autorregulación.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -1430,10 +1430,10 @@
   "contexto": "",
   "enunciado": "¿Qué estrategia favorece la formación de lectores literarios?",
   "opciones": [
-   "Imponer siempre la misma obra con examen de detalles.",
+   "Asignar la misma obra a todos y evaluar los detalles con un examen.",
    "Ofrecer variedad de obras, dejar elegir y conversar sobre lo leído.",
    "Leer solo fragmentos del libro de texto.",
-   "Hacer resúmenes obligatorios de cada capítulo."
+   "Pedir un resumen escrito de cada capítulo para verificar la lectura."
   ],
   "correcta": 1,
   "explicacion": "Promueve el gusto y la interpretación.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -1459,9 +1459,9 @@
   "contexto": "En décimo se lee un cuento de autor colombiano.",
   "enunciado": "¿Qué pregunta lleva a una lectura literaria más profunda?",
   "opciones": [
-   "¿Qué recursos usa el autor para crear el ambiente y qué efecto producen en el lector?",
-   "¿Cuántas páginas tiene?",
-   "¿Dónde nació el autor?",
+   "¿Qué recursos usa el autor para crear el ambiente y qué efecto producen?",
+   "¿Cuántos personajes aparecen en el cuento, cómo se llama cada uno y qué hace?",
+   "¿En qué año y en qué ciudad colombiana nació el autor del cuento?",
    "¿Cuál es el título?"
   ],
   "correcta": 0,
@@ -1489,8 +1489,8 @@
   "enunciado": "¿Qué actividad trabaja el factor «medios de comunicación y otros sistemas simbólicos»?",
   "opciones": [
    "Conjugar verbos.",
-   "Leer un poema en voz alta.",
-   "Hacer un dictado.",
+   "Leer un poema en voz alta con buena entonación frente al grupo.",
+   "Hacer un dictado con palabras y frases tomadas de la publicidad del barrio.",
    "Analizar cómo un anuncio combina imagen, color y texto para persuadir."
   ],
   "correcta": 3,
@@ -1517,10 +1517,10 @@
   "contexto": "Los estudiantes comparten en clase una noticia viral que resultó falsa.",
   "enunciado": "¿Qué es lo más formativo?",
   "opciones": [
-   "Prohibir las redes.",
+   "Prohibir que compartan noticias de las redes sociales durante las clases del área.",
    "Ignorarlo.",
    "Analizar con ellos cómo verificar la fuente, la fecha y otras versiones.",
-   "Sancionar a quien la compartió."
+   "Sancionar a quien la compartió para que el grupo sea más cuidadoso."
   ],
   "correcta": 2,
   "explicacion": "Desarrolla lectura crítica de medios.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -1546,9 +1546,9 @@
   "contexto": "",
   "enunciado": "¿Qué busca el factor «ética de la comunicación»?",
   "opciones": [
-   "Que hablen sin errores.",
-   "Que los estudiantes reconozcan al otro, respeten la diversidad y usen el lenguaje con responsabilidad.",
-   "Que no hablen en clase.",
+   "Que hablen y escriban sin errores, según las normas de la lengua estándar y de la RAE.",
+   "Que reconozcan al otro, respeten la diversidad y usen el lenguaje con responsabilidad.",
+   "Que respeten los turnos y guarden silencio mientras el docente habla.",
    "Que escriban con buena letra."
   ],
   "correcta": 1,
@@ -1575,10 +1575,10 @@
   "contexto": "Un estudiante se burla de la forma de hablar de un compañero que viene de otra región.",
   "enunciado": "¿Qué respuesta del docente es más coherente con el área?",
   "opciones": [
-   "Trabajar la diversidad lingüística: las variedades del español son legítimas y enriquecen la lengua.",
-   "Corregir la forma de hablar del compañero.",
+   "Trabajar la diversidad lingüística: las variedades del español son legítimas.",
+   "Corregir la forma de hablar del compañero para que se adapte al habla local del grupo.",
    "Ignorarlo.",
-   "Prohibir los acentos."
+   "Pedir a todos que usen el español estándar en clase para evitar burlas."
   ],
   "correcta": 0,
   "explicacion": "Reconoce la diversidad.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -1604,8 +1604,8 @@
   "contexto": "",
   "enunciado": "En Colombia, además del castellano, son oficiales en sus territorios:",
   "opciones": [
-   "El inglés.",
-   "Ninguna otra lengua.",
+   "El inglés, por la Ley de bilingüismo.",
+   "Ninguna otra: solo el castellano es lengua oficial.",
    "El latín.",
    "Las lenguas y dialectos de los grupos étnicos."
   ],
@@ -1633,9 +1633,9 @@
   "contexto": "",
   "enunciado": "¿Qué es la metacognición en lectura?",
   "opciones": [
-   "Leer muy rápido.",
-   "Memorizar el texto.",
-   "Que el lector sea consciente de cómo comprende y ajuste sus estrategias cuando no entiende.",
+   "Que el lector lea más rápido sin perder la idea general del texto.",
+   "Que el lector memorice las ideas principales del texto para recordarlas después.",
+   "Que el lector sea consciente de cómo comprende y ajuste sus estrategias.",
    "Leer en voz alta."
   ],
   "correcta": 2,
@@ -1663,9 +1663,9 @@
   "enunciado": "¿Qué desarrolla?",
   "opciones": [
    "La caligrafía.",
-   "Estrategias metacognitivas de monitoreo de la comprensión.",
-   "La velocidad.",
-   "La memoria."
+   "Estrategias metacognitivas de monitoreo.",
+   "La velocidad de la lectura en silencio.",
+   "La memoria de las ideas del texto."
   ],
   "correcta": 1,
   "explicacion": "Monitorear y regular.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -1692,9 +1692,9 @@
   "enunciado": "¿Por qué conviene enseñar gramática a partir de los textos que escriben los estudiantes?",
   "opciones": [
    "Porque la gramática cobra sentido cuando sirve para comunicar mejor.",
-   "Porque así se evita enseñarla.",
+   "Porque así se evita dedicar clases completas solo a la gramática.",
    "Porque es más rápido.",
-   "Porque lo exige el ICFES."
+   "Porque así lo exigen las pruebas de lectura del ICFES."
   ],
   "correcta": 0,
   "explicacion": "Uso con sentido.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -1720,10 +1720,10 @@
   "contexto": "",
   "enunciado": "¿Cuál consigna de escritura es MÁS completa?",
   "opciones": [
-   "«Escribe sobre el celular.»",
+   "«Escribe un texto de una página sobre el celular, con buena ortografía y letra clara.»",
    "«Escribe una página.»",
-   "«Escribe lo que quieras.»",
-   "«Escribe un artículo de opinión para el periódico escolar, dirigido a tus compañeros, sobre el uso del celular en clase.»"
+   "«Escribe lo que quieras sobre el celular, como si se lo contaras a un amigo.»",
+   "«Escribe un artículo de opinión para el periódico escolar sobre el celular en clase.»"
   ],
   "correcta": 3,
   "explicacion": "Define tipo, propósito, destinatario y tema.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -1778,10 +1778,10 @@
   "contexto": "",
   "enunciado": "¿Qué documento del MEN contiene los Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés?",
   "opciones": [
-   "La Guía 34.",
+   "La Guía 34, «Guía para el mejoramiento institucional» del MEN.",
    "La Guía 22, «Formar en lenguas extranjeras: ¡el reto!».",
    "El Decreto 1290.",
-   "Los DBA de transición."
+   "Los DBA de inglés de transición a quinto grado."
   ],
   "correcta": 1,
   "explicacion": "Es el documento de estándares de inglés.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -1865,8 +1865,8 @@
   "contexto": "",
   "enunciado": "En los estándares de inglés, la competencia comunicativa incluye las competencias:",
   "opciones": [
-   "Oral y escrita.",
-   "Gramatical y ortográfica.",
+   "Oral, escrita, auditiva y lectora.",
+   "Gramatical, léxica, fonética y ortográfica.",
    "Lingüística, pragmática y sociolingüística.",
    "Lectora y matemática."
   ],
@@ -1894,9 +1894,9 @@
   "contexto": "Un estudiante dice «Give me water» a un adulto desconocido.",
   "enunciado": "¿Qué competencia necesita fortalecer?",
   "opciones": [
-   "La gramatical.",
-   "La sociolingüística: adecuar el registro con fórmulas de cortesía como «Could I have some water, please?».",
-   "La lectora.",
+   "La gramatical: usar correctamente los tiempos verbales.",
+   "La sociolingüística: adecuar el registro con fórmulas de cortesía.",
+   "La lingüística: ampliar su vocabulario sobre comidas y bebidas.",
    "La ortográfica."
   ],
   "correcta": 1,
@@ -1923,9 +1923,9 @@
   "contexto": "",
   "enunciado": "Antes de escuchar un audio en inglés, ¿qué actividad favorece la comprensión?",
   "opciones": [
-   "Anticipar el tema, presentar vocabulario clave y dar un propósito de escucha.",
-   "Ponerlo sin decir nada.",
-   "Leer la transcripción completa antes.",
+   "Anticipar el tema, presentar vocabulario clave y dar un propósito.",
+   "Ponerlo completo sin explicaciones, para simular una situación real.",
+   "Leer la transcripción completa antes, para que entiendan todo.",
    "Traducirlo."
   ],
   "correcta": 0,
@@ -1952,10 +1952,10 @@
   "contexto": "Un docente pide a sus estudiantes buscar en un texto las fechas y lugares sin leerlo todo.",
   "enunciado": "¿Qué estrategia de lectura trabaja?",
   "opciones": [
-   "Skimming (idea general).",
-   "Lectura intensiva.",
-   "Traducción.",
-   "Scanning (búsqueda de información específica)."
+   "Skimming (captar la idea general).",
+   "Lectura intensiva palabra por palabra.",
+   "Traducción al español.",
+   "Scanning (buscar un dato específico)."
   ],
   "correcta": 3,
   "explicacion": "Buscar datos puntuales.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -1981,8 +1981,8 @@
   "contexto": "",
   "enunciado": "¿Qué actividad favorece la conversación en inglés?",
   "opciones": [
-   "Repetir diálogos sin sentido.",
-   "Conjugar verbos.",
+   "Repetir en parejas los diálogos del libro hasta memorizarlos.",
+   "Conjugar verbos en presente y en pasado antes de cada conversación en clase.",
    "Un juego de roles con una tarea comunicativa, como pedir indicaciones.",
    "Copiar vocabulario."
   ],
@@ -2010,10 +2010,10 @@
   "contexto": "Un estudiante comete errores de gramática al hablar pero logra comunicarse.",
   "enunciado": "¿Qué es lo más adecuado?",
   "opciones": [
-   "Interrumpirlo en cada error.",
-   "Valorar la comunicación y retroalimentar los errores importantes sin interrumpir la fluidez.",
+   "Interrumpirlo en cada error para que no se le fijen formas incorrectas de hablar en inglés.",
+   "Valorar la comunicación y retroalimentar los errores importantes sin cortar la fluidez.",
    "Ignorar todos los errores.",
-   "Pedirle que hable en español."
+   "Pedirle que primero escriba lo que quiere decir y luego lo lea en voz alta."
   ],
   "correcta": 1,
   "explicacion": "Equilibra fluidez y precisión.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2040,8 +2040,8 @@
   "enunciado": "¿Para qué grados publicó el MEN los DBA de inglés?",
   "opciones": [
    "De transición a quinto y de sexto a undécimo.",
-   "Solo para 11.°.",
-   "Solo para primaria.",
+   "Solo para la educación media, de décimo a undécimo.",
+   "Solo para la básica primaria, de primero a quinto.",
    "Para la universidad."
   ],
   "correcta": 0,
@@ -2068,10 +2068,10 @@
   "contexto": "Una docente de séptimo planea su unidad en inglés.",
   "enunciado": "¿Cómo usar mejor los DBA?",
   "opciones": [
-   "Como lista de gramática para dictar.",
-   "Como examen final.",
+   "Como lista de temas gramaticales para dictar en el orden del documento.",
+   "Como banco de preguntas para el examen final de cada período.",
    "Ignorarlos.",
-   "Para definir lo que los estudiantes deben lograr y diseñar tareas que lo evidencien."
+   "Para definir lo que deben lograr y diseñar tareas que lo evidencien."
   ],
   "correcta": 3,
   "explicacion": "Orientan el diseño.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2097,10 +2097,10 @@
   "contexto": "",
   "enunciado": "¿Qué propone el Currículo Sugerido de Inglés del MEN (6.° a 11.°)?",
   "opciones": [
-   "Un libro de gramática por grado.",
+   "Un libro de gramática por grado, con ejercicios de práctica, lecturas y exámenes.",
    "Solo exámenes.",
-   "Organizar el aprendizaje en ejes temáticos con enfoques de tareas, proyectos y problemas.",
-   "Traducción de textos."
+   "Organizar el aprendizaje en ejes temáticos con tareas, proyectos y problemas.",
+   "La traducción de textos auténticos como base del trabajo en clase."
   ],
   "correcta": 2,
   "explicacion": "Así está organizado.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2126,9 +2126,9 @@
   "contexto": "",
   "enunciado": "¿Qué caracteriza el aprendizaje basado en tareas?",
   "opciones": [
-   "Que hacen muchas tareas para la casa.",
-   "Que los estudiantes usan la lengua para lograr un resultado concreto.",
-   "Que se centra en la gramática.",
+   "Que hacen muchas tareas para la casa en inglés.",
+   "Que usan la lengua para lograr un resultado concreto.",
+   "Que practican las estructuras gramaticales por tareas.",
    "Que no usa la lengua."
   ],
   "correcta": 1,
@@ -2156,8 +2156,8 @@
   "enunciado": "¿Qué forma de evaluación es más coherente con el enfoque comunicativo?",
   "opciones": [
    "Tareas de desempeño con rúbricas: presentar, conversar, escribir un correo.",
-   "Solo exámenes de llenar espacios.",
-   "Dictados de palabras.",
+   "Exámenes escritos de completar espacios con la forma correcta del verbo.",
+   "Dictados de palabras y oraciones del vocabulario de la unidad.",
    "Traducción literal."
   ],
   "correcta": 0,
@@ -2184,10 +2184,10 @@
   "contexto": "Un docente habla casi toda la clase en español y solo usa inglés para el vocabulario.",
   "enunciado": "¿Qué ajuste es más recomendable?",
   "opciones": [
-   "Hablar solo inglés desde el primer día sin apoyos.",
+   "Hablar solo en inglés desde el primer día, sin traducir ni dar apoyos.",
    "Seguir igual.",
-   "Usar solo traducción.",
-   "Aumentar progresivamente el uso del inglés en clase, con apoyos visuales y gestos."
+   "Seguir usando el español y traducir siempre las instrucciones al inglés.",
+   "Aumentar poco a poco el uso del inglés en clase, con apoyos visuales."
   ],
   "correcta": 3,
   "explicacion": "Más exposición con andamiaje.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2213,10 +2213,10 @@
   "contexto": "",
   "enunciado": "¿Qué es la autoevaluación en inglés?",
   "opciones": [
-   "Que se ponga la nota que quiera.",
+   "Que el estudiante se ponga la nota que cree merecer al final del período.",
    "Que el docente no evalúe.",
-   "Que el estudiante valore su propio avance frente a criterios claros, por ejemplo con descriptores «I can…».",
-   "Que copie las respuestas."
+   "Que el estudiante valore su avance frente a criterios claros, como «I can…».",
+   "Que el estudiante revise sus respuestas con la clave que entrega el docente."
   ],
   "correcta": 2,
   "explicacion": "Promueve autonomía.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2242,9 +2242,9 @@
   "contexto": "",
   "enunciado": "¿Qué es skimming?",
   "opciones": [
-   "Buscar un dato puntual.",
-   "Leer rápidamente para captar la idea general.",
-   "Traducir palabra por palabra.",
+   "Buscar un dato puntual sin leer todo.",
+   "Leer rápido para captar la idea general.",
+   "Traducir palabra por palabra todo el texto.",
    "Leer en voz alta."
   ],
   "correcta": 1,
@@ -2272,9 +2272,9 @@
   "enunciado": "¿Qué apoyo ayuda a un estudiante de nivel A2 a escribir un correo?",
   "opciones": [
    "Un modelo con estructura (saludo, propósito, despedida) y frases útiles.",
-   "Pedirle un ensayo de 500 palabras.",
+   "Pedirle un texto largo para que practique más vocabulario y gramática.",
    "Nada.",
-   "Que lo traduzca de internet."
+   "Que lo escriba en español y lo traduzca con una herramienta de internet."
   ],
   "correcta": 0,
   "explicacion": "Andamiaje.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2329,8 +2329,8 @@
   "contexto": "",
   "enunciado": "¿Cuál es el propósito central del área de ciencias naturales en la educación básica?",
   "opciones": [
-   "Memorizar conceptos.",
-   "Formar científicos profesionales.",
+   "Que los estudiantes dominen los conceptos de biología, química y física de cada grado.",
+   "Formar desde la escuela a los futuros científicos e investigadores del país.",
    "Formar pensamiento científico para comprender el mundo y actuar con responsabilidad.",
    "Preparar para el laboratorio."
   ],
@@ -2358,10 +2358,10 @@
   "contexto": "",
   "enunciado": "Los estándares de ciencias naturales organizan los «conocimientos propios» en tres entornos. ¿Cuáles?",
   "opciones": [
-   "Biología, química y física.",
+   "Biología, química, física y ciencias de la Tierra y el espacio.",
    "Entorno vivo, entorno físico y ciencia, tecnología y sociedad.",
    "Tierra, agua y aire.",
-   "Laboratorio, aula y campo."
+   "Seres vivos, materia y energía, y la Tierra en el universo."
   ],
   "correcta": 1,
   "explicacion": "Estándares Básicos de Competencias en Ciencias Naturales (MEN, 2004).\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2387,10 +2387,10 @@
   "contexto": "",
   "enunciado": "¿Cuáles son las tres columnas de los estándares de ciencias naturales?",
   "opciones": [
-   "Me aproximo al conocimiento como científico natural; manejo conocimientos propios de las ciencias naturales; desarrollo compromisos personales y sociales.",
-   "Observo, mido y concluyo.",
+   "Me aproximo como científico natural; manejo conocimientos propios; desarrollo compromisos personales y sociales.",
+   "Observo y pregunto; formulo hipótesis y experimento; registro mis datos, concluyo y comunico mis resultados.",
    "Leo, escribo y calculo.",
-   "Teoría, práctica y evaluación."
+   "Comprendo la teoría; aplico en el laboratorio; evalúo mis aprendizajes con pruebas escritas."
   ],
   "correcta": 0,
   "explicacion": "Son las tres.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2416,10 +2416,10 @@
   "contexto": "En una clase, un estudiante pregunta por qué las plantas de la ventana crecen inclinadas.",
   "enunciado": "¿Qué respuesta del docente favorece más la indagación?",
   "opciones": [
-   "Explicar de inmediato el fototropismo.",
+   "Explicar de inmediato el fototropismo para aprovechar la curiosidad.",
    "Decir que es un tema de otro grado.",
-   "Mandar a buscar en internet.",
-   "Preguntar qué creen que pasa y diseñar con ellos un experimento para comprobarlo."
+   "Pedir que busquen la respuesta en internet y la expongan en clase.",
+   "Preguntar qué creen que pasa y diseñar con ellos un experimento."
   ],
   "correcta": 3,
   "explicacion": "Convierte la pregunta en indagación.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2474,9 +2474,9 @@
   "contexto": "",
   "enunciado": "¿Por qué en un experimento se deben controlar las demás variables?",
   "opciones": [
-   "Para que dure menos.",
+   "Para que el experimento dure menos y sea más fácil de repetir.",
    "Para atribuir el efecto solo a la variable que se cambió.",
-   "Para que salga lo esperado.",
+   "Para que el resultado coincida con lo que dice la teoría.",
    "Porque lo exige el libro."
   ],
   "correcta": 1,
@@ -2503,10 +2503,10 @@
   "contexto": "",
   "enunciado": "¿Qué proceso realizan las plantas para producir su alimento?",
   "opciones": [
-   "La fotosíntesis, usando luz, agua y dióxido de carbono.",
-   "La respiración solamente.",
+   "La fotosíntesis, con luz, agua y dióxido de carbono.",
+   "La respiración, que toma oxígeno y libera energía.",
    "La digestión.",
-   "La transpiración."
+   "La transpiración, que absorbe agua y nutrientes del suelo."
   ],
   "correcta": 0,
   "explicacion": "Producen glucosa y liberan oxígeno.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2532,10 +2532,10 @@
   "contexto": "Un estudiante dice que «las plantas respiran solo de noche».",
   "enunciado": "¿Cómo abordar esta idea previa?",
   "opciones": [
-   "Decirle que está mal y seguir.",
+   "Decirle que está mal y explicar el concepto correcto para que lo copie en el cuaderno de ciencias.",
    "Ignorarla.",
-   "Aceptarla.",
-   "Reconocerla y contrastarla con evidencias: las plantas respiran siempre; de día además hacen fotosíntesis."
+   "Aceptarla, porque de noche no hay luz y por eso es cuando las plantas pueden respirar.",
+   "Contrastarla con evidencias: las plantas respiran siempre y de día también hacen fotosíntesis."
   ],
   "correcta": 3,
   "explicacion": "Trabaja el cambio conceptual.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2561,10 +2561,10 @@
   "contexto": "",
   "enunciado": "Al disolver sal en agua, ¿qué tipo de cambio ocurre?",
   "opciones": [
-   "Un cambio químico.",
+   "Un cambio químico: la sal reacciona y forma una sustancia nueva.",
    "Una reacción nuclear.",
-   "Un cambio físico: se forma una mezcla y la sal se puede recuperar al evaporar el agua.",
-   "Ningún cambio."
+   "Un cambio físico: la sal se recupera al evaporar el agua.",
+   "Ningún cambio, porque la sal sigue presente en el agua."
   ],
   "correcta": 2,
   "explicacion": "No hay nueva sustancia.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2590,9 +2590,9 @@
   "contexto": "",
   "enunciado": "Si se empuja una caja con la misma fuerza sobre dos superficies, una lisa y una rugosa, ¿en cuál se mueve más fácil?",
   "opciones": [
-   "En la rugosa.",
+   "En la rugosa, porque la caja se agarra mejor.",
    "En la lisa, porque hay menos fricción.",
-   "Igual en ambas.",
+   "Igual en ambas, porque la fuerza es la misma.",
    "En ninguna."
   ],
   "correcta": 1,
@@ -2620,8 +2620,8 @@
   "enunciado": "¿Qué concepto ilustra?",
   "opciones": [
    "Que la combustión necesita oxígeno.",
-   "Que el vidrio apaga el fuego.",
-   "Que el calor sube.",
+   "Que el vidrio absorbe el calor de la llama.",
+   "Que el aire caliente sube y apaga la llama.",
    "Que la vela se derrite."
   ],
   "correcta": 0,
@@ -2648,10 +2648,10 @@
   "contexto": "",
   "enunciado": "¿Qué actividad trabaja el entorno «ciencia, tecnología y sociedad»?",
   "opciones": [
-   "Memorizar la tabla periódica.",
+   "Memorizar la tabla periódica y las propiedades de los elementos.",
    "Dibujar una célula.",
-   "Medir la temperatura.",
-   "Analizar ventajas y riesgos del uso de plaguicidas en los cultivos de la región."
+   "Medir la temperatura de distintas sustancias en el laboratorio.",
+   "Analizar ventajas y riesgos del uso de plaguicidas en la región."
   ],
   "correcta": 3,
   "explicacion": "Relaciona ciencia, tecnología y sociedad.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2677,9 +2677,9 @@
   "contexto": "",
   "enunciado": "¿Por qué es importante discutir en clase dilemas como la minería en zonas de páramo?",
   "opciones": [
-   "Porque se debe dar una respuesta única.",
-   "Para memorizar la ley.",
-   "Porque forma ciudadanos que toman decisiones informadas sobre ciencia y ambiente.",
+   "Porque los estudiantes deben aprender la respuesta correcta que da la ciencia al tema.",
+   "Porque permite memorizar las leyes ambientales que protegen los páramos del país.",
+   "Porque forma ciudadanos que deciden de manera informada sobre ciencia y ambiente.",
    "Para evitar el tema."
   ],
   "correcta": 2,
@@ -2736,9 +2736,9 @@
   "enunciado": "¿Qué lo hace pertinente?",
   "opciones": [
    "Partir de un problema ambiental del contexto y vincular a la comunidad.",
-   "Hacer una campaña de reciclaje de un día.",
+   "Hacer cada año una campaña de reciclaje con concurso entre los cursos.",
    "Copiar el de otro colegio.",
-   "Dejarlo solo a cargo de ciencias."
+   "Que lo diseñe y ejecute el área de ciencias naturales con sus proyectos."
   ],
   "correcta": 0,
   "explicacion": "Contextualizado y participativo.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2793,8 +2793,8 @@
   "contexto": "",
   "enunciado": "¿Cuál evaluación es más coherente con el desarrollo de competencias científicas?",
   "opciones": [
-   "Preguntar definiciones de memoria.",
-   "Verdadero o falso sobre fechas.",
+   "Preguntar las definiciones de los conceptos vistos en el período.",
+   "Proponer preguntas de verdadero o falso sobre los temas del libro y del cuaderno.",
    "Pedir que interpreten datos de un experimento y expliquen sus conclusiones.",
    "Copiar el informe de otro grupo."
   ],
@@ -2822,10 +2822,10 @@
   "contexto": "Un colegio no tiene laboratorio.",
   "enunciado": "¿Qué es lo más adecuado?",
   "opciones": [
-   "Enseñar solo teoría.",
+   "Enseñar la teoría y dejar la práctica para cuando el colegio tenga laboratorio.",
    "Hacer experiencias con materiales cotidianos y aprovechar el entorno.",
    "Esperar a tener laboratorio.",
-   "Ver videos únicamente."
+   "Mostrar videos de experimentos y pedir un informe de cada uno."
   ],
   "correcta": 1,
   "explicacion": "Se puede indagar sin laboratorio.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2851,9 +2851,9 @@
   "contexto": "",
   "enunciado": "¿Qué es una idea previa (preconcepto) en ciencias?",
   "opciones": [
-   "Una explicación que el estudiante ya tiene, a veces distinta de la científica, y que hay que tener en cuenta al enseñar.",
-   "Un error que se debe castigar.",
-   "Una definición del libro.",
+   "Una explicación que el estudiante ya trae, a veces distinta de la científica.",
+   "Un error del estudiante que se debe corregir antes de empezar a enseñar el tema.",
+   "La definición que el estudiante leyó en el libro antes de la clase.",
    "Una hipótesis comprobada."
   ],
   "correcta": 0,
@@ -2938,9 +2938,9 @@
   "contexto": "",
   "enunciado": "¿Qué enfoque proponen los Lineamientos Curriculares de Ciencias Sociales?",
   "opciones": [
-   "Memorizar fechas y nombres.",
-   "Un enfoque problematizador, con preguntas y ejes generadores que integran disciplinas.",
-   "Enseñar historia y geografía por separado.",
+   "Un enfoque cronológico, que recorre la historia desde la Colonia hasta hoy.",
+   "Un enfoque problematizador, con preguntas y ejes que integran disciplinas.",
+   "Un enfoque disciplinar, con historia, geografía y cívica por separado.",
    "Leer el libro de texto en orden."
   ],
   "correcta": 1,
@@ -2967,10 +2967,10 @@
   "contexto": "",
   "enunciado": "¿Cuál es una buena pregunta problematizadora para una unidad sobre el conflicto por la tierra en Colombia?",
   "opciones": [
-   "¿Por qué la distribución de la tierra ha generado conflictos en distintas épocas y qué alternativas se han propuesto?",
-   "¿En qué año se fundó Bogotá?",
+   "¿Por qué la distribución de la tierra ha generado conflictos y qué alternativas ha habido?",
+   "¿En qué año se expidió la primera ley de tierras en Colombia y quién era el presidente?",
    "¿Qué es la tierra?",
-   "¿Cuántos departamentos hay?"
+   "¿Cuántas hectáreas de tierra cultivable tiene Colombia y en qué regiones se ubican?"
   ],
   "correcta": 0,
   "explicacion": "Abierta, histórica y que integra.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2996,10 +2996,10 @@
   "contexto": "",
   "enunciado": "En los estándares de ciencias sociales, los «conocimientos propios» se organizan en tres relaciones. ¿Cuáles?",
   "opciones": [
-   "Historia, geografía y economía.",
+   "Historia de Colombia, geografía física y humana, y economía y política nacional e internacional.",
    "Pasado, presente y futuro.",
-   "Local, nacional y mundial.",
-   "Relaciones con la historia y la cultura, relaciones espaciales y ambientales, y relaciones ético-políticas."
+   "Relaciones locales, regionales y nacionales, y relaciones con el mundo actual.",
+   "Relaciones con la historia y la cultura, espaciales y ambientales, y ético-políticas."
   ],
   "correcta": 3,
   "explicacion": "Son las tres.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3025,8 +3025,8 @@
   "contexto": "",
   "enunciado": "¿Cuál es la primera columna de los estándares de ciencias sociales?",
   "opciones": [
-   "Memorizo la historia.",
-   "Conozco la Constitución.",
+   "Conozco y memorizo los hechos de la historia.",
+   "Manejo los conceptos básicos de la Constitución Política.",
    "Me aproximo al conocimiento como científico social.",
    "Ubico países."
   ],
@@ -3054,10 +3054,10 @@
   "contexto": "Un docente de noveno pide comparar dos fuentes sobre el Bogotazo: un periódico de la época y un testimonio.",
   "enunciado": "¿Qué habilidad de pensamiento histórico desarrolla?",
   "opciones": [
-   "La memorización de fechas.",
+   "La memorización de fechas y de personajes.",
    "El análisis de fuentes y de perspectivas.",
    "La caligrafía.",
-   "El cálculo."
+   "La redacción de resúmenes de historia."
   ],
   "correcta": 1,
   "explicacion": "Comparar fuentes.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3083,10 +3083,10 @@
   "contexto": "",
   "enunciado": "¿Qué significa pensar históricamente?",
   "opciones": [
-   "Comprender causas, cambios y continuidades, y que los hechos se interpretan desde distintas perspectivas.",
-   "Saber muchas fechas.",
+   "Comprender causas, cambios y continuidades, y que hay distintas perspectivas.",
+   "Saber las fechas y los personajes más importantes de cada época de la historia nacional.",
    "Leer biografías.",
-   "Juzgar el pasado con valores de hoy."
+   "Juzgar los hechos del pasado con los valores y derechos que tenemos hoy."
   ],
   "correcta": 0,
   "explicacion": "Pensamiento histórico.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3141,9 +3141,9 @@
   "contexto": "",
   "enunciado": "¿Qué actividad trabaja las relaciones espaciales y ambientales?",
   "opciones": [
-   "Colorear el mapa de Colombia.",
-   "Memorizar capitales.",
-   "Analizar en un mapa cómo el relieve influye en la ubicación de las ciudades y los cultivos.",
+   "Colorear el mapa político de Colombia con sus departamentos, capitales y principales ríos.",
+   "Memorizar los ríos, montañas y capitales de cada región del país.",
+   "Analizar en un mapa cómo el relieve influye en la ubicación de ciudades y cultivos.",
    "Copiar la definición de clima."
   ],
   "correcta": 2,
@@ -3170,9 +3170,9 @@
   "contexto": "",
   "enunciado": "¿Qué es la escala de un mapa?",
   "opciones": [
-   "El tamaño del papel.",
-   "La relación entre una distancia en el mapa y la distancia real.",
-   "La leyenda.",
+   "El tamaño del papel o de la pantalla en que se ve el mapa.",
+   "La relación entre una distancia en el mapa y la real.",
+   "La leyenda que explica los símbolos del mapa.",
    "La orientación."
   ],
   "correcta": 1,
@@ -3199,10 +3199,10 @@
   "contexto": "En una región, la deforestación ha aumentado las inundaciones.",
   "enunciado": "¿Qué tipo de análisis es más propio de las ciencias sociales?",
   "opciones": [
-   "Relacionar las causas económicas y sociales de la deforestación con sus efectos en la población.",
-   "Solo medir la lluvia.",
+   "Relacionar las causas sociales de la deforestación con sus efectos en la población.",
+   "Medir la cantidad de lluvia y compararla con la de los años anteriores en la misma región.",
    "Contar los árboles.",
-   "Culpar a los habitantes."
+   "Identificar a los responsables de la tala para que respondan por los daños."
   ],
   "correcta": 0,
   "explicacion": "Integra lo social y lo ambiental.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3228,10 +3228,10 @@
   "contexto": "",
   "enunciado": "Según la Constitución de 1991, Colombia es:",
   "opciones": [
-   "Una república federal.",
+   "Una república federal, en la que cada departamento tiene su propia constitución, sus leyes, sus jueces y su autonomía plena.",
    "Una monarquía constitucional.",
-   "Un Estado confesional.",
-   "Un Estado social de derecho, organizado como república unitaria, descentralizada, con autonomía de sus entidades territoriales, democrática, participativa y pluralista."
+   "Un Estado confesional y centralista, que reconoce una religión oficial y concentra el poder en la capital.",
+   "Un Estado social de derecho, organizado como república unitaria, descentralizada, democrática, participativa y pluralista."
   ],
   "correcta": 3,
   "explicacion": "Constitución Política, art. 1.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3344,10 +3344,10 @@
   "contexto": "",
   "enunciado": "¿Qué norma establece la Cátedra de Estudios Afrocolombianos?",
   "opciones": [
-   "La Ley 1732 de 2014.",
-   "La Ley 1620 de 2013.",
+   "La Ley 1732 de 2014 y su Decreto 1038 de 2015.",
+   "La Ley 1874 de 2017 sobre la enseñanza de la historia de Colombia.",
    "La Ley 715 de 2001.",
-   "La Ley 70 de 1993 (art. 39), reglamentada por el Decreto 1122 de 1998."
+   "La Ley 70 de 1993 (art. 39) y el Decreto 1122 de 1998."
   ],
   "correcta": 3,
   "explicacion": "Son su base legal.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3373,10 +3373,10 @@
   "contexto": "Un colegio quiere implementar la Cátedra de la Paz.",
   "enunciado": "¿Cuál es la forma más adecuada?",
   "opciones": [
-   "Una charla al año.",
+   "Una jornada anual por la paz, con actos culturales, charlas de invitados externos y una exposición.",
    "Un examen de memoria.",
-   "Integrarla al currículo con proyectos y en las áreas, con temas como convivencia, memoria y resolución de conflictos.",
-   "Dejarla solo a sociales sin plan."
+   "Integrarla al currículo con proyectos y en las áreas, con temas como convivencia y memoria.",
+   "Asignarla al área de sociales como un tema más del plan de estudios del período."
   ],
   "correcta": 2,
   "explicacion": "Transversal y con sentido.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3402,9 +3402,9 @@
   "contexto": "",
   "enunciado": "¿Qué evaluación es más coherente con el enfoque de competencias en sociales?",
   "opciones": [
-   "Llenar fechas en una línea de tiempo de memoria.",
+   "Completar de memoria una línea de tiempo con fechas y hechos.",
    "Analizar un caso o una fuente y argumentar una posición con evidencias.",
-   "Copiar el resumen del libro.",
+   "Elaborar un resumen escrito del capítulo del libro con las ideas principales.",
    "Colorear un mapa."
   ],
   "correcta": 1,
@@ -3431,10 +3431,10 @@
   "contexto": "Durante un debate sobre un tema polémico, dos estudiantes se insultan.",
   "enunciado": "¿Qué debe hacer el docente?",
   "opciones": [
-   "Detener el debate, recordar las reglas de respeto y retomar con argumentos, no ataques personales.",
-   "Suspender los debates para siempre.",
+   "Detener el debate, recordar las reglas de respeto y retomar con argumentos.",
+   "Suspender los debates en el curso para evitar que se repitan los insultos.",
    "Dejar que sigan.",
-   "Dar la razón a uno."
+   "Dar la razón al estudiante con mejores argumentos para cerrar la discusión."
   ],
   "correcta": 0,
   "explicacion": "Forma en deliberación.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3460,10 +3460,10 @@
   "contexto": "",
   "enunciado": "¿Cuál es el papel del docente frente a temas controversiales en clase?",
   "opciones": [
-   "Imponer su opinión.",
-   "Evitar los temas.",
+   "Dar su opinión con argumentos, para que los estudiantes tengan una guía clara.",
+   "Evitar los temas controversiales para no generar conflictos en el aula.",
    "Dar una sola versión.",
-   "Ofrecer distintas perspectivas y fuentes para que los estudiantes construyan su propio criterio."
+   "Ofrecer distintas perspectivas y fuentes para que formen su propio criterio."
   ],
   "correcta": 3,
   "explicacion": "Pluralismo.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",

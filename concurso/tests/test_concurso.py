@@ -83,6 +83,17 @@ class BaseDePreguntas(TestCase):
         fu = set(fuentes('sociales', 'pedagogica'))
         self.assertTrue(all(set(q['rutas']) & fu for q in datos))
 
+    def test_la_correcta_no_es_siempre_la_mas_larga(self):
+        import json
+        from concurso.banco import AREAS_2, AREAS_3, COMUNES, PEDAGOGICA_2
+        for archivo in (COMUNES, AREAS_2, AREAS_3, PEDAGOGICA_2):
+            datos = json.loads(archivo.read_text(encoding='utf-8'))
+            largas = [q for q in datos if len(q['opciones'][q['correcta']]) > max(len(o) for i, o in enumerate(q['opciones']) if i != q['correcta'])]
+            self.assertLessEqual(len(largas), len(datos) // 3, archivo.name)
+            # Y en la base quedan las opciones del archivo.
+            q = datos[-1]
+            self.assertEqual(Pregunta.objects.get(clave=q['clave']).opcion_a, q['opciones'][0])
+
     def test_cada_tema_con_preguntas_tiene_su_guia(self):
         # Ningún tema debe quedar «En preparación»: si hay preguntas de un tema, hay una guía de ese tema en su unidad.
         from concurso.models import Guia

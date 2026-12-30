@@ -9,8 +9,8 @@
   "contexto": "",
   "enunciado": "¿Qué documento del MEN orienta la enseñanza de la física en la educación media?",
   "opciones": [
-   "Unos estándares de física independientes publicados solo para la media técnica.",
-   "Los Estándares Básicos de Competencias en Ciencias Naturales, en el apartado de procesos físicos para 10.° y 11.°.",
+   "Unos estándares de física independientes, publicados por el MEN solo para la media técnica.",
+   "Los Estándares de Ciencias Naturales, en los procesos físicos de 10.° y 11.°.",
    "Los lineamientos de tecnología e informática, porque la física es una ciencia aplicada.",
    "La Guía 22, que agrupa los estándares de todas las ciencias exactas."
   ],
@@ -38,7 +38,7 @@
   "contexto": "Un docente de física de 10.° quiere justificar ante el consejo académico por qué incluir prácticas de laboratorio.",
   "enunciado": "¿Qué argumento es más coherente con los estándares?",
   "opciones": [
-   "Que la columna «me aproximo al conocimiento como científico natural» exige observar, formular preguntas, experimentar y analizar datos.",
+   "Que la columna «me aproximo como científico natural» pide observar, preguntar, experimentar y analizar.",
    "Que el laboratorio permite subir el promedio de notas porque los estudiantes disfrutan más las prácticas.",
    "Que el ICFES evalúa principalmente el manejo de instrumentos de laboratorio en la prueba de ciencias.",
    "Que los estándares obligan a dedicar la mitad del tiempo de clase al laboratorio en cada período."
@@ -156,8 +156,8 @@
   "opciones": [
    "La fuerza neta es cero: el peso se equilibra con la fuerza normal de la mesa.",
    "No actúa ninguna fuerza sobre el libro, porque no se mueve.",
-   "Solo actúa el peso, y la mesa impide el movimiento sin ejercer fuerza.",
-   "La fuerza normal es mayor que el peso, por eso el libro no cae."
+   "Solo actúa el peso, y la mesa impide el movimiento sin ejercer ninguna fuerza sobre el libro.",
+   "La fuerza normal es mayor que el peso, y por eso el libro no cae a través de la mesa."
   ],
   "correcta": 0,
   "explicacion": "Primera ley: reposo implica fuerza neta nula.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -183,10 +183,10 @@
   "contexto": "",
   "enunciado": "Un estudiante dice: «Si un objeto se mueve, es porque hay una fuerza empujándolo en la dirección del movimiento». ¿Qué idea de Newton contradice?",
   "opciones": [
-   "La tercera ley: toda acción tiene una reacción igual y opuesta.",
+   "La tercera ley: a toda acción corresponde una reacción igual y opuesta.",
    "La ley de gravitación: dos masas se atraen.",
-   "La segunda ley: la fuerza es igual a la masa por la velocidad.",
-   "La primera ley: un objeto puede moverse con velocidad constante sin fuerza neta."
+   "La segunda ley: la fuerza es igual a la masa multiplicada por la velocidad.",
+   "La primera ley: puede moverse con velocidad constante sin fuerza neta."
   ],
   "correcta": 3,
   "explicacion": "Inercia.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -271,9 +271,9 @@
   "enunciado": "¿Con qué velocidad llega al suelo, aproximadamente?",
   "opciones": [
    "Unos 9,9 m/s, porque v = √(2·g·h) = √98.",
-   "49 m/s, porque v = g·h.",
-   "98 m/s, porque v = 2·g·h.",
-   "Unos 3,1 m/s, porque v = √(2·h)."
+   "49 m/s, porque la velocidad es v = g·h = 9,8·5.",
+   "98 m/s, porque la velocidad es v = 2·g·h = 2·9,8·5.",
+   "Unos 3,1 m/s, porque v = √(2·h) = √10, sin la gravedad."
   ],
   "correcta": 0,
   "explicacion": "Conservación de la energía.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -301,8 +301,8 @@
   "opciones": [
    "Porque el acero pierde densidad cuando está en contacto con el agua salada.",
    "Porque el motor genera una fuerza hacia arriba que lo mantiene a flote.",
-   "Porque la presión atmosférica empuja el barco hacia arriba con más fuerza que el agua.",
-   "Porque su forma desplaza un volumen de agua cuyo peso iguala el peso del barco (principio de Arquímedes)."
+   "Porque la presión atmosférica empuja el barco hacia arriba con más fuerza que el agua del mar.",
+   "Porque desplaza un volumen de agua cuyo peso iguala el suyo (Arquímedes)."
   ],
   "correcta": 3,
   "explicacion": "Empuje.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -358,7 +358,7 @@
   "enunciado": "¿Cuál es la explicación física más precisa?",
   "opciones": [
    "La chaqueta produce energía térmica al rozar con el cuerpo durante el día.",
-   "La chaqueta es aislante: reduce la transferencia de calor del cuerpo al ambiente.",
+   "Es aislante: reduce la transferencia de calor del cuerpo al ambiente.",
    "La chaqueta absorbe el frío del ambiente y lo transforma en calor.",
    "La chaqueta aumenta la temperatura del aire que la rodea por conducción."
   ],
@@ -502,9 +502,9 @@
   "contexto": "Antes de enseñar caída libre, un docente pregunta: «Si suelto una piedra y una hoja de papel arrugada, ¿cuál cae primero?».",
   "enunciado": "¿Para qué sirve esta pregunta?",
   "opciones": [
-   "Para conocer las ideas previas de los estudiantes y planear cómo confrontarlas con la experiencia.",
-   "Para calificar a quienes ya saben la respuesta correcta antes de la explicación.",
-   "Para demostrar que los objetos pesados siempre caen más rápido que los livianos.",
+   "Para conocer las ideas previas y planear cómo confrontarlas con la experiencia.",
+   "Para calificar a quienes ya saben la respuesta correcta antes de la explicación teórica.",
+   "Para demostrar al grupo que los objetos pesados siempre caen más rápido que los livianos.",
    "Para reemplazar la explicación teórica por una actividad recreativa."
   ],
   "correcta": 0,
@@ -533,8 +533,8 @@
   "opciones": [
    "Pedir que escriban de memoria las fórmulas del movimiento uniformemente acelerado.",
    "Pedir que copien la definición de velocidad tal como está en el libro.",
-   "Pedir que resuelvan veinte ejercicios idénticos cambiando solo los números.",
-   "Pedir que interpreten una gráfica de posición contra tiempo de un caso real y expliquen qué ocurrió."
+   "Pedir que resuelvan veinte ejercicios idénticos en los que solo cambian los números.",
+   "Pedir que interpreten una gráfica de posición contra tiempo de un caso real."
   ],
   "correcta": 3,
   "explicacion": "Uso del conocimiento.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -560,9 +560,9 @@
   "contexto": "En una práctica, los datos de un grupo no coinciden con la teoría.",
   "enunciado": "¿Qué es lo más formativo?",
   "opciones": [
-   "Pedirles que ajusten los datos para que coincidan con el valor esperado.",
-   "Calificar la práctica como perdida porque el resultado no fue el correcto.",
-   "Analizar con ellos las posibles fuentes de error y qué cambiarían en el procedimiento.",
+   "Pedirles que ajusten los datos del informe para que coincidan con el valor esperado.",
+   "Calificar la práctica como perdida porque el resultado obtenido no fue el correcto.",
+   "Analizar con ellos las fuentes de error y qué cambiarían en el procedimiento.",
    "Repetir la práctica el docente para mostrar el resultado correcto."
   ],
   "correcta": 2,
@@ -589,9 +589,9 @@
   "contexto": "",
   "enunciado": "¿En qué documento del MEN se encuentran los referentes para enseñar química en 10.° y 11.°?",
   "opciones": [
-   "En unos lineamientos curriculares exclusivos de química publicados para la media.",
-   "En los Estándares Básicos de Competencias en Ciencias Naturales, en los procesos químicos del entorno físico.",
-   "En la Guía 30, que define las competencias en ciencias exactas.",
+   "En unos lineamientos curriculares exclusivos de química, publicados por el MEN para la media.",
+   "En los Estándares de Ciencias Naturales, en los procesos químicos del entorno físico.",
+   "En la Guía 30, que define las competencias en ciencias exactas y tecnología.",
    "En los DBA de ciencias naturales de transición a quinto."
   ],
   "correcta": 1,
@@ -647,8 +647,8 @@
   "contexto": "",
   "enunciado": "¿Qué método es más adecuado para separar el agua de la sal disuelta en ella?",
   "opciones": [
-   "Filtración.",
-   "Decantación.",
+   "Filtración con papel de filtro.",
+   "Decantación en un embudo.",
    "Imantación.",
    "Evaporación o destilación."
   ],
@@ -677,8 +677,8 @@
   "enunciado": "Cuando el hielo se funde, ¿qué ocurre?",
   "opciones": [
    "Un cambio químico: se forma una sustancia nueva con otras propiedades.",
-   "Una reacción de descomposición del agua en hidrógeno y oxígeno.",
-   "Un cambio físico: el agua pasa de sólido a líquido sin cambiar su composición.",
+   "Una reacción de descomposición del agua en hidrógeno y en oxígeno gaseosos.",
+   "Un cambio físico: pasa de sólido a líquido sin cambiar su composición.",
    "Una combustión lenta que libera energía al ambiente."
   ],
   "correcta": 2,
@@ -734,9 +734,9 @@
   "contexto": "",
   "enunciado": "En la tabla periódica, ¿qué tienen en común los elementos de un mismo grupo?",
   "opciones": [
-   "El mismo número de electrones de valencia y, por eso, propiedades químicas parecidas.",
-   "El mismo número de niveles de energía ocupados por sus electrones.",
-   "La misma masa atómica aproximada y el mismo número de neutrones.",
+   "El mismo número de electrones de valencia y, por eso, propiedades parecidas.",
+   "El mismo número de niveles de energía ocupados por sus electrones en el átomo.",
+   "La misma masa atómica aproximada y el mismo número de neutrones en el núcleo.",
    "El mismo estado de agregación a temperatura ambiente."
   ],
   "correcta": 0,
@@ -764,7 +764,7 @@
   "enunciado": "¿Qué es un isótopo?",
   "opciones": [
    "Un átomo del mismo elemento con distinto número de protones.",
-   "Un átomo que ganó o perdió electrones.",
+   "Un átomo que ganó o perdió electrones y quedó con carga eléctrica.",
    "Una molécula formada por átomos iguales.",
    "Un átomo del mismo elemento con distinto número de neutrones."
   ],
@@ -908,10 +908,10 @@
   "contexto": "",
   "enunciado": "¿Qué ley se cumple al balancear una ecuación química?",
   "opciones": [
-   "La ley de los gases ideales: el volumen se conserva en la reacción.",
+   "La ley de los gases ideales: el volumen total se conserva en la reacción.",
    "La ley de Ohm: la corriente es proporcional al voltaje.",
-   "La ley de conservación de la masa: hay los mismos átomos de cada elemento antes y después.",
-   "La ley de acción y reacción: los reactivos empujan a los productos."
+   "La ley de conservación de la masa: los mismos átomos antes y después.",
+   "La ley de acción y reacción: los reactivos empujan a los productos que se forman."
   ],
   "correcta": 2,
   "explicacion": "Lavoisier.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -966,9 +966,9 @@
   "contexto": "",
   "enunciado": "Si se calienta un gas en un recipiente rígido cerrado, ¿qué pasa con su presión?",
   "opciones": [
-   "Aumenta, porque las partículas se mueven más rápido y chocan más con las paredes.",
-   "Disminuye, porque el gas se expande dentro del recipiente.",
-   "Se mantiene igual, porque el volumen no cambia.",
+   "Aumenta, porque las partículas se mueven más rápido y chocan más.",
+   "Disminuye, porque el gas se expande y ocupa más espacio dentro del recipiente.",
+   "Se mantiene igual, porque el volumen del recipiente rígido no cambia.",
    "Se vuelve cero, porque el gas se convierte en líquido."
   ],
   "correcta": 0,
@@ -995,9 +995,9 @@
   "contexto": "",
   "enunciado": "¿Qué significa que una solución esté saturada?",
   "opciones": [
-   "Que tiene más solvente que soluto.",
+   "Que tiene más cantidad de solvente que de soluto disuelto.",
    "Que el soluto es sólido.",
-   "Que la solución tiene color intenso.",
+   "Que la solución tiene un color intenso por la cantidad de soluto.",
    "Que ya no puede disolver más soluto a esa temperatura."
   ],
   "correcta": 3,
@@ -1056,7 +1056,7 @@
    "Agua, sales minerales, oxígeno y dióxido de carbono.",
    "Carbohidratos, lípidos, proteínas y ácidos nucleicos.",
    "Metales, ácidos, bases y sales.",
-   "Vitaminas, hormonas, enzimas y minerales."
+   "Vitaminas, hormonas, enzimas y minerales esenciales."
   ],
   "correcta": 1,
   "explicacion": "Las cuatro grandes.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -1082,7 +1082,7 @@
   "contexto": "Un estudiante quiere oler directamente un reactivo en el laboratorio.",
   "enunciado": "¿Qué debe indicarle el docente?",
   "opciones": [
-   "Que acerque los vapores con la mano, sin inhalar directamente del recipiente.",
+   "Que acerque los vapores con la mano, sin inhalar directamente.",
    "Que lo huela con cuidado y por poco tiempo, con la cara cerca del frasco.",
    "Que pruebe una pequeña cantidad para identificarlo por el sabor.",
    "Que lo caliente primero para que el olor sea más fácil de percibir."
@@ -1111,10 +1111,10 @@
   "contexto": "",
   "enunciado": "¿Qué actividad relaciona la química con un problema ambiental del entorno?",
   "opciones": [
-   "Memorizar la tabla periódica completa con sus masas atómicas.",
+   "Memorizar la tabla periódica completa con los símbolos y las masas atómicas.",
    "Copiar las reglas de nomenclatura del libro.",
-   "Resolver ejercicios de estequiometría sin contexto.",
-   "Medir el pH del agua de una quebrada cercana y discutir las posibles causas de lo encontrado."
+   "Resolver ejercicios de estequiometría del libro sin relación con el contexto.",
+   "Medir el pH del agua de una quebrada cercana y discutir las posibles causas."
   ],
   "correcta": 3,
   "explicacion": "Química contextualizada.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -1140,10 +1140,10 @@
   "contexto": "",
   "enunciado": "¿Cómo se deben desechar los residuos químicos de una práctica?",
   "opciones": [
-   "Por el desagüe con abundante agua, para diluirlos.",
+   "Por el desagüe del laboratorio con abundante agua, para diluirlos bien.",
    "En la caneca de basura común, bien tapados.",
-   "Según su tipo, en recipientes rotulados para su manejo adecuado, nunca todos por el desagüe.",
-   "Mezclados en un solo frasco para ahorrar espacio."
+   "Según su tipo, en recipientes rotulados, nunca todos por el desagüe.",
+   "Mezclados en un solo frasco grande para ahorrar espacio en el laboratorio."
   ],
   "correcta": 2,
   "explicacion": "Manejo de residuos.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -1314,9 +1314,9 @@
   "contexto": "Todos los mamíferos respiran por pulmones. La ballena es un mamífero. Luego, la ballena respira por pulmones.",
   "enunciado": "¿Qué tipo de razonamiento es?",
   "opciones": [
-   "Deductivo: si las premisas son verdaderas, la conclusión lo es necesariamente.",
-   "Inductivo: generaliza a partir de casos.",
-   "Abductivo: busca la mejor explicación.",
+   "Deductivo: si las premisas son verdaderas, la conclusión también.",
+   "Inductivo: generaliza a partir de varios casos particulares observados.",
+   "Abductivo: busca la mejor explicación posible para un hecho observado.",
    "Analógico: compara dos casos parecidos."
   ],
   "correcta": 0,
@@ -1343,8 +1343,8 @@
   "contexto": "",
   "enunciado": "¿Qué propuso Karl Popper como criterio para distinguir una teoría científica?",
   "opciones": [
-   "La verificación definitiva mediante observaciones repetidas.",
-   "El consenso de la mayoría de científicos de una época.",
+   "La verificación definitiva mediante observaciones repetidas y controladas.",
+   "El consenso de la mayoría de los científicos de una época determinada.",
    "La autoridad de los textos clásicos de la ciencia.",
    "La falsabilidad: que pueda ser puesta a prueba y, en principio, refutada."
   ],
@@ -1401,9 +1401,9 @@
   "contexto": "",
   "enunciado": "¿De qué se ocupa la estética como rama de la filosofía?",
   "opciones": [
-   "Del bien y la acción correcta.",
+   "Del bien, la virtud y la acción moralmente correcta.",
    "De la belleza, la experiencia sensible y el arte.",
-   "De las reglas del razonamiento válido.",
+   "De las reglas y formas del razonamiento válido.",
    "Del origen del conocimiento."
   ],
   "correcta": 1,
@@ -1430,10 +1430,10 @@
   "contexto": "Los estudiantes discuten si un grafiti en una pared pública puede considerarse arte.",
   "enunciado": "¿Qué hace más filosófica la discusión?",
   "opciones": [
-   "Que busquen criterios para definir qué es arte y los pongan a prueba con ejemplos.",
-   "Que voten y gane la posición con más apoyo del grupo.",
+   "Que busquen criterios para definir qué es arte y los pongan a prueba.",
+   "Que voten y gane la posición que tenga más apoyo dentro del grupo.",
    "Que consulten el reglamento de la ciudad sobre grafitis.",
-   "Que el docente dé la definición correcta al inicio."
+   "Que el docente dé la definición correcta de arte al inicio de la clase."
   ],
   "correcta": 0,
   "explicacion": "Reflexión conceptual.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -1459,8 +1459,8 @@
   "contexto": "",
   "enunciado": "¿Qué sostiene la ética de Aristóteles sobre la virtud?",
   "opciones": [
-   "Que es cumplir el deber sin importar las consecuencias.",
-   "Que es lo que produce mayor felicidad para el mayor número.",
+   "Que es cumplir el deber por el deber, sin importar las consecuencias.",
+   "Que es lo que produce mayor felicidad para el mayor número de personas.",
    "Que es obedecer las leyes de la ciudad.",
    "Que es un hábito que busca el término medio entre dos extremos."
   ],
@@ -1488,8 +1488,8 @@
   "contexto": "",
   "enunciado": "¿Qué caracteriza la ética de Kant?",
   "opciones": [
-   "Actuar buscando las mejores consecuencias para la mayoría.",
-   "Actuar según las costumbres de la propia comunidad.",
+   "Actuar buscando las mejores consecuencias para la mayoría de las personas.",
+   "Actuar según las costumbres y tradiciones de la propia comunidad.",
    "Actuar por deber, según máximas que puedan valer como ley universal.",
    "Actuar buscando el placer y evitando el dolor."
   ],
@@ -1547,8 +1547,8 @@
   "enunciado": "¿Qué idea defiende el contractualismo?",
   "opciones": [
    "Que la autoridad política se legitima por un acuerdo entre las personas.",
-   "Que el poder proviene de la voluntad divina.",
-   "Que el más fuerte tiene derecho a gobernar.",
+   "Que el poder político proviene de la voluntad divina y no de los súbditos.",
+   "Que el más fuerte tiene derecho natural a gobernar sobre los demás.",
    "Que el Estado debe desaparecer."
   ],
   "correcta": 0,
@@ -1575,8 +1575,8 @@
   "contexto": "",
   "enunciado": "¿En qué se fundamentan los derechos humanos según la Declaración Universal de 1948?",
   "opciones": [
-   "En la nacionalidad de cada persona.",
-   "En las leyes de cada Estado.",
+   "En la nacionalidad y la ciudadanía de cada persona.",
+   "En las leyes y la constitución de cada Estado.",
    "En los méritos de cada persona.",
    "En la dignidad inherente a todos los seres humanos."
   ],
@@ -1605,8 +1605,8 @@
   "enunciado": "¿Qué metodología favorece más la enseñanza de la filosofía en la media?",
   "opciones": [
    "Recorrer la historia de la filosofía en orden cronológico con fechas y autores.",
-   "Dictar resúmenes de cada filósofo para memorizar.",
-   "Partir de preguntas y problemas cercanos, y leer textos filosóficos para pensarlos.",
+   "Dictar resúmenes de cada filósofo para que los estudiantes los memoricen.",
+   "Partir de preguntas cercanas y leer textos filosóficos para pensarlas.",
    "Evitar los textos originales porque son difíciles."
   ],
   "correcta": 2,
@@ -1633,9 +1633,9 @@
   "contexto": "",
   "enunciado": "¿Cuál es una buena forma de evaluar la competencia crítica en filosofía?",
   "opciones": [
-   "Pedir la fecha de nacimiento de los filósofos estudiados.",
+   "Pedir la fecha de nacimiento y las obras principales de los filósofos.",
    "Pedir un ensayo breve que evalúe un argumento y proponga objeciones.",
-   "Pedir que copien citas célebres.",
+   "Pedir que copien y memoricen citas célebres de los autores estudiados.",
    "Pedir un resumen de un capítulo del libro."
   ],
   "correcta": 1,
@@ -1662,9 +1662,9 @@
   "contexto": "",
   "enunciado": "¿Qué es el escepticismo metódico de Descartes?",
   "opciones": [
-   "Dudar de todo lo que pueda ponerse en duda para encontrar una verdad indudable.",
-   "Negar que exista cualquier verdad.",
-   "Aceptar lo que dice la tradición.",
+   "Dudar de todo lo que pueda ponerse en duda para hallar una verdad indudable.",
+   "Negar que exista cualquier verdad y suspender todo juicio sobre el mundo.",
+   "Aceptar lo que dice la tradición mientras no se demuestre lo contrario.",
    "Confiar solo en los sentidos."
   ],
   "correcta": 0,
@@ -1691,7 +1691,7 @@
   "contexto": "«Si permitimos que lleguen 5 minutos tarde, luego llegarán una hora tarde y al final nadie vendrá.»",
   "enunciado": "¿Qué falacia es?",
   "opciones": [
-   "Ad hominem.",
+   "Ataque personal (ad hominem).",
    "Ad verecundiam.",
    "Falso dilema.",
    "Pendiente resbaladiza."
@@ -1720,9 +1720,9 @@
   "contexto": "",
   "enunciado": "¿Qué es la desobediencia civil?",
   "opciones": [
-   "Cualquier delito cometido por motivos políticos.",
-   "La negativa a pagar impuestos por razones económicas.",
-   "Incumplir públicamente una norma considerada injusta, sin violencia, para cambiarla.",
+   "Cualquier delito que una persona comete por motivos políticos o ideológicos.",
+   "La negativa a pagar impuestos por razones económicas o de conveniencia.",
+   "Incumplir públicamente y sin violencia una norma injusta, para cambiarla.",
    "La rebelión armada contra el Estado."
   ],
   "correcta": 2,
@@ -1749,10 +1749,10 @@
   "contexto": "",
   "enunciado": "Según la Ley 115 de 1994, ¿en qué nivel son obligatorias las ciencias económicas y políticas?",
   "opciones": [
-   "En la básica primaria.",
+   "Desde la básica primaria.",
    "En la educación media académica.",
    "En el preescolar.",
-   "Solo en la media técnica."
+   "Solo en la media técnica comercial."
   ],
   "correcta": 1,
   "explicacion": "Art. 31.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -1778,9 +1778,9 @@
   "contexto": "",
   "enunciado": "¿Qué es el costo de oportunidad?",
   "opciones": [
-   "El valor de la mejor alternativa a la que se renuncia al tomar una decisión.",
-   "El precio que se paga por un bien en el mercado.",
-   "El costo de producir una unidad adicional.",
+   "El valor de la mejor alternativa a la que se renuncia al decidir.",
+   "El precio que se paga por un bien o un servicio en el mercado.",
+   "El costo de producir una unidad adicional de un bien.",
    "La ganancia que se obtiene al vender."
   ],
   "correcta": 0,
@@ -1807,9 +1807,9 @@
   "contexto": "",
   "enunciado": "¿Qué problema básico estudia la economía?",
   "opciones": [
-   "Cómo imprimir dinero suficiente para todos.",
+   "Cómo imprimir el dinero suficiente para todas las personas.",
    "Cómo eliminar el comercio.",
-   "Cómo fijar los precios por ley.",
+   "Cómo fijar por ley los precios de los bienes y servicios.",
    "Cómo asignar recursos escasos para satisfacer necesidades."
   ],
   "correcta": 3,
@@ -1836,8 +1836,8 @@
   "contexto": "",
   "enunciado": "Si el precio de un bien sube y todo lo demás permanece igual, ¿qué pasa con la cantidad demandada?",
   "opciones": [
-   "Aumenta.",
-   "No cambia.",
+   "Aumenta, porque el bien vale más.",
+   "No cambia, porque se necesita igual.",
    "Disminuye (ley de la demanda).",
    "Se vuelve cero."
   ],
@@ -1894,10 +1894,10 @@
   "contexto": "",
   "enunciado": "¿Qué mide el PIB?",
   "opciones": [
-   "El valor de los bienes y servicios finales producidos en un país en un período.",
-   "El dinero que tiene el gobierno en sus cuentas.",
+   "El valor de los bienes y servicios finales producidos en un país.",
+   "El dinero que tiene el gobierno nacional en sus cuentas del banco central.",
    "La cantidad de dinero en circulación.",
-   "Las exportaciones menos las importaciones."
+   "Las exportaciones menos las importaciones de un país durante un año."
   ],
   "correcta": 0,
   "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -1981,9 +1981,9 @@
   "contexto": "",
   "enunciado": "¿Qué es el desarrollo sostenible?",
   "opciones": [
-   "Crecer económicamente lo más rápido posible.",
-   "Satisfacer las necesidades del presente sin comprometer las de las generaciones futuras.",
-   "Dejar de producir para proteger el ambiente.",
+   "Crecer económicamente lo más rápido posible para que el país salga de la pobreza.",
+   "Satisfacer las necesidades actuales sin comprometer las de las generaciones futuras.",
+   "Dejar de producir y de consumir para proteger el ambiente de las actividades humanas.",
    "Exportar más de lo que se importa."
   ],
   "correcta": 1,
@@ -2011,9 +2011,9 @@
   "enunciado": "¿Cuál es un efecto de la globalización?",
   "opciones": [
    "Mayor interdependencia económica y cultural entre países.",
-   "El fin del comercio internacional.",
+   "El fin del comercio internacional entre las grandes potencias.",
    "La desaparición de las empresas multinacionales.",
-   "El aislamiento de las economías nacionales."
+   "El aislamiento económico y cultural de las economías nacionales."
   ],
   "correcta": 0,
   "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2068,9 +2068,9 @@
   "contexto": "",
   "enunciado": "¿Qué recomendación de educación financiera es más adecuada para un joven?",
   "opciones": [
-   "Usar la tarjeta de crédito para todos los gastos y pagar el mínimo.",
-   "Invertir en cualquier negocio que prometa ganancias rápidas.",
-   "Hacer un presupuesto, separar una parte para ahorro y comparar costos antes de endeudarse.",
+   "Usar la tarjeta de crédito para todos los gastos del mes y pagar solo el mínimo.",
+   "Invertir los ahorros en cualquier negocio que prometa ganancias muy rápidas.",
+   "Hacer un presupuesto, ahorrar una parte y comparar costos antes de endeudarse.",
    "Guardar todo el dinero sin planear gastos."
   ],
   "correcta": 2,
@@ -2155,10 +2155,10 @@
   "contexto": "",
   "enunciado": "¿Qué es el poder según la ciencia política?",
   "opciones": [
-   "La fuerza física de un ejército.",
-   "El dinero de una persona.",
+   "La fuerza física de un ejército para imponerse sobre la población.",
+   "La cantidad de dinero y de bienes que acumula una persona.",
    "El cargo público.",
-   "La capacidad de influir en las decisiones y en la conducta de otros."
+   "La capacidad de influir en las decisiones y la conducta de otros."
   ],
   "correcta": 3,
   "explicacion": "Definición general.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2184,9 +2184,9 @@
   "contexto": "",
   "enunciado": "¿Qué caracteriza a una democracia participativa como la de la Constitución de 1991?",
   "opciones": [
-   "Que solo el Congreso toma decisiones en nombre de los ciudadanos.",
-   "Que los ciudadanos votan cada año todas las leyes.",
-   "Que los ciudadanos, además de elegir, participan en decisiones mediante mecanismos como la consulta y el cabildo.",
+   "Que solo el Congreso toma las decisiones en nombre de todos los ciudadanos.",
+   "Que los ciudadanos votan cada año, uno por uno, todos los proyectos de ley.",
+   "Que los ciudadanos, además de elegir, participan con mecanismos como la consulta.",
    "Que los partidos eligen a los gobernantes."
   ],
   "correcta": 2,
@@ -2213,9 +2213,9 @@
   "contexto": "",
   "enunciado": "¿Qué actividad acerca la economía a la vida de los estudiantes?",
   "opciones": [
-   "Memorizar definiciones de un glosario económico.",
+   "Memorizar las definiciones de un glosario económico y presentarlas en un examen.",
    "Analizar el presupuesto de un hogar o de la tienda escolar con datos reales.",
-   "Copiar gráficas del libro.",
+   "Copiar las gráficas económicas del libro y explicar qué muestra cada una.",
    "Ver un documental sin discusión."
   ],
   "correcta": 1,
@@ -2243,9 +2243,9 @@
   "enunciado": "¿Qué evaluación es más coherente con el área?",
   "opciones": [
    "Analizar una noticia económica y explicar sus efectos con conceptos del área.",
-   "Repetir la definición de PIB.",
+   "Repetir la definición de PIB y de inflación tal como aparecen en el libro.",
    "Dibujar billetes.",
-   "Responder fechas de crisis."
+   "Responder preguntas sobre las fechas de las principales crisis económicas."
   ],
   "correcta": 0,
   "explicacion": "Aplicación.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2271,9 +2271,9 @@
   "contexto": "",
   "enunciado": "Si los precios suben 5 % en un año y el salario de una persona sube 3 %, ¿qué pasa con su poder adquisitivo?",
   "opciones": [
-   "Aumenta, porque recibe más dinero.",
+   "Aumenta, porque recibe más dinero que el año anterior.",
    "Se mantiene igual.",
-   "No se puede saber.",
+   "No se puede saber sin conocer sus gastos del año.",
    "Disminuye, porque su salario crece menos que los precios."
   ],
   "correcta": 3,
@@ -2300,10 +2300,10 @@
   "contexto": "",
   "enunciado": "¿Qué es un monopolio?",
   "opciones": [
-   "Un mercado con muchos vendedores.",
+   "Un mercado con muchos vendedores de productos parecidos.",
    "Un mercado sin compradores.",
-   "Un mercado con un solo vendedor de un bien sin sustitutos cercanos.",
-   "Un acuerdo entre países."
+   "Un mercado con un solo vendedor de un bien sin sustitutos.",
+   "Un acuerdo comercial entre países para fijar aranceles."
   ],
   "correcta": 2,
   "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2359,9 +2359,9 @@
   "enunciado": "Según las Orientaciones pedagógicas para la educación física del MEN, ¿cuáles son las competencias específicas del área?",
   "opciones": [
    "Motriz, expresiva corporal y axiológica corporal.",
-   "Física, técnica y táctica.",
+   "Física, técnica, táctica y reglamentaria.",
    "Fuerza, velocidad y resistencia.",
-   "Recreativa, competitiva y formativa."
+   "Recreativa, competitiva y formativa deportiva."
   ],
   "correcta": 0,
   "explicacion": "Son las tres.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2387,10 +2387,10 @@
   "contexto": "",
   "enunciado": "¿Cuál es el propósito central de la educación física escolar?",
   "opciones": [
-   "Seleccionar a los mejores deportistas para las competencias.",
+   "Seleccionar a los mejores deportistas para las competencias escolares.",
    "Ocupar el tiempo de los estudiantes con actividad física.",
-   "Enseñar el reglamento de los deportes olímpicos.",
-   "La formación integral a través del cuerpo y el movimiento, no solo el rendimiento deportivo."
+   "Enseñar la técnica y el reglamento de los deportes olímpicos.",
+   "La formación integral a través del cuerpo y el movimiento."
   ],
   "correcta": 3,
   "explicacion": "Sentido del área.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2416,9 +2416,9 @@
   "contexto": "",
   "enunciado": "¿Qué desarrolla la competencia motriz?",
   "opciones": [
-   "La capacidad de expresar emociones con el cuerpo.",
-   "La capacidad de valorar el cuidado del cuerpo.",
-   "La capacidad de usar el cuerpo con eficiencia, coordinación y adaptación a distintas situaciones.",
+   "La capacidad de expresar emociones e ideas por medio del cuerpo.",
+   "La capacidad de valorar y cuidar el propio cuerpo y el de los demás.",
+   "La capacidad de usar el cuerpo con eficiencia, coordinación y adaptación.",
    "La capacidad de memorizar reglamentos."
   ],
   "correcta": 2,
@@ -2474,9 +2474,9 @@
   "contexto": "",
   "enunciado": "¿Qué actividad trabaja la competencia expresiva corporal?",
   "opciones": [
-   "Crear una coreografía en grupo que comunique una emoción o una historia.",
-   "Correr 1.000 metros cronometrados.",
-   "Practicar lanzamientos de baloncesto.",
+   "Crear en grupo una coreografía que comunique una emoción o una historia.",
+   "Correr 1.000 metros cronometrados y registrar el tiempo de cada estudiante.",
+   "Practicar lanzamientos de baloncesto desde distintas posiciones de la cancha.",
    "Aprender las reglas del voleibol."
   ],
   "correcta": 0,
@@ -2503,10 +2503,10 @@
   "contexto": "",
   "enunciado": "¿Qué busca la competencia axiológica corporal?",
   "opciones": [
-   "Que el estudiante gane todas las competencias deportivas.",
-   "Que el estudiante memorice los músculos del cuerpo.",
+   "Que el estudiante gane las competencias deportivas en que participa.",
+   "Que el estudiante memorice los músculos y huesos que usa en cada deporte.",
    "Que el estudiante practique un solo deporte.",
-   "Que el estudiante valore y cuide su cuerpo y el de los demás, con hábitos saludables y respeto."
+   "Que valore y cuide su cuerpo y el de los demás, con hábitos saludables."
   ],
   "correcta": 3,
   "explicacion": "Valores y cuerpo.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2532,9 +2532,9 @@
   "contexto": "En un partido de la clase, un estudiante se burla de un compañero con sobrepeso.",
   "enunciado": "¿Qué debe hacer el docente?",
   "opciones": [
-   "Seguir el partido para no interrumpir la clase.",
-   "Sacar al compañero del partido para evitar burlas.",
-   "Detener la actividad, abordar el respeto por los distintos cuerpos y seguir el manual de convivencia.",
+   "Seguir el partido para no interrumpir la clase y hablar con el estudiante al final.",
+   "Sacar al compañero afectado del partido para evitar que se sigan burlando de él.",
+   "Detener la actividad, abordar el respeto por los distintos cuerpos y aplicar el manual.",
    "Pedir al compañero que no se tome las cosas tan a pecho."
   ],
   "correcta": 2,
@@ -2561,9 +2561,9 @@
   "contexto": "",
   "enunciado": "¿Qué diferencia la recreación del deporte competitivo?",
   "opciones": [
-   "La recreación es solo para niños y el deporte para adultos.",
-   "La recreación busca el disfrute y el bienestar; el deporte competitivo busca el resultado con reglas y rendimiento.",
-   "La recreación no tiene reglas y el deporte sí.",
+   "La recreación es una actividad solo para niños y el deporte es para jóvenes y adultos.",
+   "La recreación busca el disfrute y el bienestar; el deporte competitivo, el resultado.",
+   "La recreación no tiene ninguna regla y el deporte sí tiene reglamentos oficiales.",
    "No hay diferencia."
   ],
   "correcta": 1,
@@ -2591,9 +2591,9 @@
   "enunciado": "¿Por qué la Ley 115 incluye el aprovechamiento del tiempo libre como tema obligatorio?",
   "opciones": [
    "Porque contribuye a la salud, la convivencia y la formación integral.",
-   "Porque reemplaza la clase de educación física.",
+   "Porque reemplaza la clase de educación física en los grados de la media.",
    "Porque permite reducir la jornada escolar.",
-   "Porque es una exigencia del deporte competitivo."
+   "Porque es una exigencia de las ligas del deporte competitivo escolar."
   ],
   "correcta": 0,
   "explicacion": "Art. 14.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2648,9 +2648,9 @@
   "contexto": "",
   "enunciado": "¿Por qué se hace calentamiento antes de la actividad física?",
   "opciones": [
-   "Para cansar a los estudiantes antes de la actividad principal.",
-   "Para cumplir un requisito del reglamento deportivo.",
-   "Para preparar el cuerpo, aumentar la temperatura muscular y reducir el riesgo de lesiones.",
+   "Para cansar a los estudiantes antes de la actividad principal y que se calmen.",
+   "Para cumplir un requisito del reglamento deportivo de las competencias.",
+   "Para preparar el cuerpo, subir la temperatura muscular y reducir lesiones.",
    "Para ocupar el tiempo inicial de la clase."
   ],
   "correcta": 2,
@@ -2677,9 +2677,9 @@
   "contexto": "Un estudiante dice que siente dolor en el pecho y mareo durante una carrera.",
   "enunciado": "¿Qué debe hacer el docente?",
   "opciones": [
-   "Animarlo a terminar la carrera para no perder la nota.",
-   "Detener la actividad del estudiante, atenderlo y activar el protocolo de primeros auxilios.",
-   "Pedirle que camine para que se le pase.",
+   "Animarlo a terminar la carrera para que no pierda la nota de la prueba.",
+   "Detener su actividad, atenderlo y activar el protocolo de primeros auxilios.",
+   "Pedirle que camine un poco por la cancha para que se le pase el malestar.",
    "Esperar al final de la clase para revisar."
   ],
   "correcta": 1,
@@ -2706,10 +2706,10 @@
   "contexto": "",
   "enunciado": "¿Qué evaluación es más coherente con el enfoque por competencias en educación física?",
   "opciones": [
-   "Observar el progreso de cada estudiante con criterios claros, además del resultado final.",
-   "Calificar solo por el tiempo en la prueba de velocidad.",
+   "Observar el progreso de cada estudiante con criterios claros.",
+   "Calificar solo por el tiempo obtenido en la prueba de velocidad.",
    "Calificar por la marca del uniforme.",
-   "Calificar según el puesto en la competencia."
+   "Calificar según el puesto obtenido en la competencia final."
   ],
   "correcta": 0,
   "explicacion": "Evaluación de procesos.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2735,10 +2735,10 @@
   "contexto": "En el curso hay un estudiante en silla de ruedas.",
   "enunciado": "¿Qué es lo más adecuado?",
   "opciones": [
-   "Eximirlo de la clase y ponerle un trabajo escrito.",
-   "Ponerlo a llevar el marcador todo el año.",
+   "Eximirlo de la clase práctica y asignarle un trabajo escrito sobre el tema.",
+   "Ponerlo a llevar el marcador y a arbitrar los partidos durante todo el año.",
    "Pedir a la familia que lo retire del área.",
-   "Adaptar las actividades para que participe con los demás, con ajustes en reglas y espacio."
+   "Adaptar las actividades para que participe, con ajustes en reglas y espacio."
   ],
   "correcta": 3,
   "explicacion": "Inclusión.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2764,9 +2764,9 @@
   "contexto": "",
   "enunciado": "¿Qué estrategia aumenta la participación de todos en un juego?",
   "opciones": [
-   "Que los mejores elijan a sus equipos.",
-   "Que juegue solo un equipo mientras los demás miran.",
-   "Juegos con equipos rotativos, reglas que obliguen a pasar a todos y menos tiempo de espera.",
+   "Que los estudiantes más hábiles elijan a sus equipos al comienzo de cada clase.",
+   "Que juegue un equipo a la vez mientras los demás esperan su turno y observan.",
+   "Juegos con equipos rotativos, reglas que obliguen a pasar a todos y poca espera.",
    "Que el docente juegue para nivelar."
   ],
   "correcta": 2,
@@ -2793,10 +2793,10 @@
   "contexto": "",
   "enunciado": "¿Cuál de estas es una meta de formación del área según las orientaciones del MEN?",
   "opciones": [
-   "Formar atletas de alto rendimiento para las ligas.",
-   "Formar en el cuidado de sí, la interacción con otros y la relación con el entorno a través del movimiento.",
+   "Formar atletas de alto rendimiento para las ligas y los juegos intercolegiados.",
+   "Formar en el cuidado de sí, la relación con otros y con el entorno por el movimiento.",
    "Formar en la reparación de implementos deportivos.",
-   "Formar árbitros profesionales."
+   "Formar jueces y árbitros que conozcan los reglamentos de los deportes."
   ],
   "correcta": 1,
   "explicacion": "Metas del área.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2823,8 +2823,8 @@
   "enunciado": "¿Qué ejemplo corresponde a la expresión corporal?",
   "opciones": [
    "Representar con mímica una situación cotidiana.",
-   "Medir la frecuencia cardíaca.",
-   "Hacer abdominales.",
+   "Medir la frecuencia cardíaca antes y después.",
+   "Hacer series de abdominales y flexiones.",
    "Correr una posta."
   ],
   "correcta": 0,
@@ -2851,10 +2851,10 @@
   "contexto": "",
   "enunciado": "¿Qué es la lateralidad?",
   "opciones": [
-   "La capacidad de correr de lado.",
+   "La capacidad de correr de lado y cambiar de dirección sin perder el equilibrio.",
    "La fuerza de los brazos.",
-   "La flexibilidad de la cintura.",
-   "El predominio de un lado del cuerpo (mano, pie, ojo) y el reconocimiento de derecha e izquierda."
+   "La flexibilidad de la cintura y la cadera al girar el tronco hacia un lado.",
+   "El predominio de un lado del cuerpo y el reconocimiento de derecha e izquierda."
   ],
   "correcta": 3,
   "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -2880,9 +2880,9 @@
   "contexto": "",
   "enunciado": "¿Qué actividad del colegio aprovecha mejor el tiempo libre de los estudiantes?",
   "opciones": [
-   "Tareas adicionales para la casa los fines de semana.",
-   "Ampliar las horas de clase teórica.",
-   "Clubes deportivos y artísticos abiertos en la jornada contraria, con participación voluntaria.",
+   "Tareas adicionales de actividad física para la casa durante los fines de semana.",
+   "Ampliar las horas de clase teórica de educación física en todos los grados.",
+   "Clubes deportivos y artísticos en la jornada contraria, de participación voluntaria.",
    "Prohibir el uso de las canchas en el descanso."
   ],
   "correcta": 2,
@@ -2967,8 +2967,8 @@
   "contexto": "",
   "enunciado": "Según las orientaciones del MEN, ¿cuáles son las competencias específicas de la educación artística?",
   "opciones": [
-   "Dibujo, pintura y escultura.",
-   "Creatividad, técnica y disciplina.",
+   "Dibujo, pintura, escultura y artes gráficas.",
+   "Creatividad, técnica, disciplina y talento.",
    "Música, danza y teatro.",
    "Sensibilidad, apreciación estética y comunicación."
   ],
@@ -2996,9 +2996,9 @@
   "contexto": "Un docente de artes dedica todas sus clases a que los estudiantes copien láminas con buena técnica.",
   "enunciado": "¿Qué limitación tiene ese enfoque?",
   "opciones": [
-   "Ninguna: la técnica es lo único que se evalúa en artes.",
-   "Que copiar láminas está prohibido por los derechos de autor.",
-   "Reduce el área a la destreza técnica y deja de lado la sensibilidad, la apreciación y la creación propia.",
+   "Ninguna: la técnica es lo único que se puede evaluar con objetividad en artes.",
+   "Que copiar láminas está prohibido en el colegio por las normas de derechos de autor.",
+   "Reduce el área a la destreza técnica y deja de lado la sensibilidad y la creación.",
    "Que los estudiantes no necesitan técnica en artes."
   ],
   "correcta": 2,
@@ -3025,10 +3025,10 @@
   "contexto": "",
   "enunciado": "¿Qué actividad desarrolla la sensibilidad?",
   "opciones": [
-   "Memorizar las biografías de pintores famosos.",
-   "Explorar sonidos, texturas y movimientos y describir lo que se percibe y se siente.",
+   "Memorizar las biografías y las obras más conocidas de pintores famosos.",
+   "Explorar sonidos, texturas y movimientos y describir lo que se percibe.",
    "Copiar un dibujo con cuadrícula.",
-   "Contestar un cuestionario de historia del arte."
+   "Contestar un cuestionario de historia del arte sobre los movimientos."
   ],
   "correcta": 1,
   "explicacion": "Percepción y afectividad.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3054,10 +3054,10 @@
   "contexto": "",
   "enunciado": "¿Qué implica la apreciación estética?",
   "opciones": [
-   "Comprender, interpretar y valorar obras y manifestaciones artísticas con criterios.",
-   "Decidir si una obra es bonita o fea según el gusto personal sin razones.",
+   "Comprender, interpretar y valorar obras artísticas con criterios.",
+   "Decidir si una obra es bonita o fea según el gusto personal, sin dar razones.",
    "Comprar obras de arte.",
-   "Reproducir obras famosas."
+   "Reproducir con fidelidad obras famosas de distintos periodos."
   ],
   "correcta": 0,
   "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3112,8 +3112,8 @@
   "contexto": "",
   "enunciado": "¿Qué desarrolla la competencia de comunicación en artes?",
   "opciones": [
-   "La capacidad de redactar textos argumentativos sobre arte.",
-   "La capacidad de leer partituras.",
+   "La capacidad de redactar textos argumentativos sobre las obras de arte.",
+   "La capacidad de leer partituras y tocar un instrumento musical.",
    "La capacidad de producir y presentar obras que expresen ideas y emociones.",
    "La capacidad de hablar en público."
   ],
@@ -3199,10 +3199,10 @@
   "contexto": "",
   "enunciado": "¿Por qué es importante incluir el patrimonio cultural local en la clase de artes?",
   "opciones": [
-   "Porque el arte local es más fácil de enseñar que el universal.",
+   "Porque el arte local es más fácil de enseñar que el arte universal.",
    "Porque lo exige la prueba Saber.",
-   "Porque el arte universal no es pertinente.",
-   "Porque fortalece la identidad y el reconocimiento de las expresiones de la propia comunidad."
+   "Porque el arte universal no es pertinente para los estudiantes del país.",
+   "Porque fortalece la identidad y el reconocimiento de la propia comunidad."
   ],
   "correcta": 3,
   "explicacion": "Contexto.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3228,10 +3228,10 @@
   "contexto": "",
   "enunciado": "¿Cómo contribuye la educación artística a las competencias básicas?",
   "opciones": [
-   "Reemplaza el aprendizaje de lenguaje y matemáticas.",
+   "Reemplaza el aprendizaje de lenguaje y matemáticas en los primeros grados de primaria.",
    "No tiene relación con otras áreas.",
-   "Desarrolla pensamiento creativo, comunicación y convivencia que sirven en todas las áreas.",
-   "Solo sirve a los estudiantes que serán artistas."
+   "Desarrolla pensamiento creativo, comunicación y convivencia útiles en todas las áreas.",
+   "Solo sirve a los estudiantes que van a estudiar una carrera artística profesional."
   ],
   "correcta": 2,
   "explicacion": "Transversal.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3257,9 +3257,9 @@
   "contexto": "",
   "enunciado": "¿Qué evaluación es más coherente con el área?",
   "opciones": [
-   "Calificar solo el resultado final según lo parecido al modelo.",
-   "Valorar el proceso con bitácora o portafolio y retroalimentación, además del producto.",
-   "Calificar por los materiales que compró el estudiante.",
+   "Calificar solo el resultado final según lo parecido que quede al modelo.",
+   "Valorar el proceso con bitácora o portafolio, además del producto.",
+   "Calificar por la calidad de los materiales que compró el estudiante.",
    "Calificar por la asistencia."
   ],
   "correcta": 1,
@@ -3287,8 +3287,8 @@
   "enunciado": "¿Qué es lo más adecuado?",
   "opciones": [
    "Usar la voz, la percusión corporal y objetos reciclados para crear sonidos.",
-   "Eliminar la música del plan del área.",
-   "Pedir a cada familia que compre un instrumento.",
+   "Eliminar la música del plan del área hasta que el colegio compre instrumentos.",
+   "Pedir a cada familia que compre un instrumento musical para su hijo.",
    "Enseñar música solo con teoría."
   ],
   "correcta": 0,
@@ -3315,10 +3315,10 @@
   "contexto": "",
   "enunciado": "¿Por qué conviene que los estudiantes exploren distintos lenguajes artísticos?",
   "opciones": [
-   "Porque así descubren rápido cuál deben estudiar profesionalmente.",
-   "Porque el currículo exige dedicar el mismo tiempo a cada uno.",
+   "Porque así los estudiantes descubren rápido cuál deben estudiar profesionalmente.",
+   "Porque el currículo nacional exige dedicar el mismo tiempo a cada lenguaje artístico.",
    "Porque así el docente no tiene que especializarse.",
-   "Porque cada lenguaje (plástico, musical, escénico, audiovisual) desarrolla formas distintas de percibir y expresar."
+   "Porque cada lenguaje artístico desarrolla formas distintas de percibir y expresar."
   ],
   "correcta": 3,
   "explicacion": "Diversidad.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3344,8 +3344,8 @@
   "contexto": "",
   "enunciado": "¿Qué consigna favorece la creación propia?",
   "opciones": [
-   "«Copia esta lámina con los mismos colores.»",
-   "«Colorea sin salirte de la línea.»",
+   "«Copia esta lámina con los mismos colores y la misma técnica del modelo original.»",
+   "«Colorea el dibujo sin salirte de la línea y con los colores que indica la guía.»",
    "«Crea una obra que muestre cómo te sientes en tu barrio, con la técnica que elijas.»",
    "«Dibuja lo que está en el tablero.»"
   ],
@@ -3373,10 +3373,10 @@
   "contexto": "",
   "enunciado": "¿Qué relación hay entre la educación artística y la formación integral?",
   "opciones": [
-   "Solo aporta al desarrollo motriz fino.",
+   "Solo aporta al desarrollo de la motricidad fina en los primeros grados.",
    "Aporta al desarrollo sensible, crítico y creativo de la persona.",
    "Ninguna, porque es un área de descanso.",
-   "Solo aporta a la decoración del colegio."
+   "Solo aporta a la decoración del colegio y a los actos institucionales."
   ],
   "correcta": 1,
   "explicacion": "Integralidad.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3403,8 +3403,8 @@
   "enunciado": "En el proceso de recepción, el estudiante:",
   "opciones": [
    "Percibe, interpreta y reflexiona sobre obras propias y ajenas.",
-   "Produce obras nuevas.",
-   "Exhibe sus obras.",
+   "Produce obras nuevas con distintas técnicas y materiales.",
+   "Exhibe sus obras ante el público en muestras y exposiciones.",
    "Vende obras."
   ],
   "correcta": 0,
@@ -3431,10 +3431,10 @@
   "contexto": "",
   "enunciado": "¿Qué actividad conecta el arte con el contexto de los estudiantes?",
   "opciones": [
-   "Reproducir obras de museos europeos.",
+   "Reproducir en clase obras de los museos europeos más conocidos.",
    "Dibujar figuras geométricas.",
-   "Ver un video de arte abstracto.",
-   "Investigar con mayores de la comunidad las músicas y danzas tradicionales y recrearlas."
+   "Ver un video de arte abstracto y escribir una opinión personal.",
+   "Investigar con mayores de la comunidad las músicas y danzas tradicionales."
   ],
   "correcta": 3,
   "explicacion": "Patrimonio vivo.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3460,9 +3460,9 @@
   "contexto": "",
   "enunciado": "¿Qué caracteriza un buen plan de área de artística?",
   "opciones": [
-   "Una lista de manualidades por fecha.",
-   "Las mismas actividades en todos los grados.",
-   "Progresión de las competencias por grados, articulada con el PEI y con espacios para crear y mostrar.",
+   "Una lista de manualidades organizada por las fechas especiales del año.",
+   "Las mismas actividades en todos los grados para facilitar la planeación.",
+   "Progresión de las competencias por grados, articulada con el PEI.",
    "Solo actividades para eventos institucionales."
   ],
   "correcta": 2,
@@ -3489,9 +3489,9 @@
   "contexto": "",
   "enunciado": "¿Qué documento del MEN contiene las orientaciones para la educación en tecnología?",
   "opciones": [
-   "La Guía 22, que define los estándares de tecnología e inglés.",
+   "La Guía 22, que define los estándares de tecnología, informática e inglés para la básica.",
    "La Guía 30, «Ser competente en tecnología: ¡una necesidad para el desarrollo!».",
-   "Los Lineamientos de informática de 1994 para la media técnica.",
+   "Los Lineamientos de informática de 1994, publicados para la media técnica del país.",
    "Las Orientaciones pedagógicas para la educación artística."
   ],
   "correcta": 1,
@@ -3518,9 +3518,9 @@
   "contexto": "",
   "enunciado": "En la Guía 30, ¿cuáles son los componentes del área?",
   "opciones": [
-   "Naturaleza y evolución de la tecnología; apropiación y uso; solución de problemas con tecnología; tecnología y sociedad.",
-   "Hardware, software, redes e internet.",
-   "Dibujo técnico, electricidad, mecánica y programación.",
+   "Naturaleza y evolución; apropiación y uso; solución de problemas; tecnología y sociedad.",
+   "Hardware y mantenimiento; software y ofimática; redes e internet; seguridad informática.",
+   "Dibujo técnico; electricidad y electrónica; mecánica y máquinas simples; programación.",
    "Ofimática, diseño gráfico, robótica y videojuegos."
   ],
   "correcta": 0,
@@ -3547,10 +3547,10 @@
   "contexto": "",
   "enunciado": "¿Cuál es la diferencia entre ciencia y tecnología?",
   "opciones": [
-   "La ciencia usa computadores y la tecnología no.",
+   "La ciencia usa computadores y laboratorios, y la tecnología trabaja solo con herramientas.",
    "No hay diferencia: son sinónimos.",
-   "La tecnología es solo la informática.",
-   "La ciencia busca comprender el mundo; la tecnología busca transformarlo para resolver problemas y necesidades."
+   "La tecnología es solo la informática, y la ciencia incluye todas las demás disciplinas.",
+   "La ciencia busca comprender el mundo; la tecnología, transformarlo para resolver problemas."
   ],
   "correcta": 3,
   "explicacion": "Propósitos distintos.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3605,9 +3605,9 @@
   "contexto": "",
   "enunciado": "¿Qué es un sistema tecnológico?",
   "opciones": [
-   "Un programa de computador.",
-   "Un conjunto de elementos que interactúan para cumplir una función, como el acueducto.",
-   "Un objeto aislado.",
+   "Un programa de computador que controla las funciones de un aparato.",
+   "Elementos que interactúan para cumplir una función, como el acueducto.",
+   "Un objeto aislado que cumple una sola función, como un martillo.",
    "Una red social."
   ],
   "correcta": 1,
@@ -3634,10 +3634,10 @@
   "contexto": "",
   "enunciado": "¿Qué diferencia hay entre invención e innovación?",
   "opciones": [
-   "La invención crea algo nuevo; la innovación mejora o aplica de forma nueva algo existente.",
-   "Son lo mismo.",
+   "La invención crea algo nuevo; la innovación mejora o aplica de otro modo lo existente.",
+   "Son lo mismo: las dos palabras nombran la creación de artefactos tecnológicos nuevos.",
    "La innovación solo se da en informática.",
-   "La invención es descubrir algo natural."
+   "La invención es descubrir algo natural y la innovación es fabricarlo en serie."
   ],
   "correcta": 0,
   "explicacion": "Distinción de la Guía 30.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3663,10 +3663,10 @@
   "contexto": "Los estudiantes de 8.° deben diseñar una solución para el agua que se encharca en el patio.",
   "enunciado": "¿Qué secuencia sigue un proceso de diseño?",
   "opciones": [
-   "Comprar una solución en internet.",
-   "Construir directamente sin planear.",
+   "Comprar en internet una solución ya probada y explicar cómo funciona en el aula.",
+   "Construir directamente una solución sin planear, para aprender del ensayo y error.",
    "Investigar solo la historia de los desagües.",
-   "Identificar el problema, proponer alternativas, construir un prototipo, probar y mejorar."
+   "Identificar el problema, proponer alternativas, construir un prototipo y probarlo."
   ],
   "correcta": 3,
   "explicacion": "Proceso de diseño.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3692,9 +3692,9 @@
   "contexto": "",
   "enunciado": "¿Es correcto reducir el área de tecnología e informática a clases de ofimática?",
   "opciones": [
-   "Sí: la ofimática es el contenido obligatorio del área.",
-   "Sí, en la secundaria; en primaria no hay área.",
-   "No: la informática es parte del área, pero el área abarca la comprensión y solución de problemas con tecnología.",
+   "Sí: la ofimática es el contenido obligatorio del área según los lineamientos del MEN.",
+   "Sí, en la secundaria; en la primaria el área no existe y se trabaja en otras áreas.",
+   "No: la informática es parte del área, que abarca la solución de problemas con tecnología.",
    "No, porque la informática no hace parte del área."
   ],
   "correcta": 2,
@@ -3721,10 +3721,10 @@
   "contexto": "",
   "enunciado": "¿Qué es el pensamiento computacional?",
   "opciones": [
-   "Saber usar muchos programas.",
-   "Resolver problemas descomponiéndolos, reconociendo patrones, abstrayendo y diseñando algoritmos.",
+   "Saber usar muchos programas y aplicaciones del computador con rapidez y seguridad.",
+   "Resolver problemas descomponiéndolos, hallando patrones, abstrayendo y con algoritmos.",
    "Escribir rápido en el teclado.",
-   "Reparar computadores."
+   "Reparar computadores y celulares sin ayuda, identificando las fallas del equipo."
   ],
   "correcta": 1,
   "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3750,10 +3750,10 @@
   "contexto": "",
   "enunciado": "¿Qué significa alfabetización tecnológica?",
   "opciones": [
-   "Que las personas comprendan, usen y evalúen la tecnología de manera crítica y responsable.",
-   "Que aprendan a leer en computador.",
+   "Que las personas comprendan, usen y evalúen la tecnología con criterio.",
+   "Que las personas aprendan a leer y escribir usando el computador.",
    "Que tengan un celular.",
-   "Que sepan programar."
+   "Que las personas sepan programar en al menos un lenguaje de computador."
   ],
   "correcta": 0,
   "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3779,9 +3779,9 @@
   "contexto": "",
   "enunciado": "Un ciudadano tecnológicamente alfabetizado puede:",
   "opciones": [
-   "Comprar los aparatos más nuevos.",
+   "Comprar los aparatos más nuevos y aprender a usar todas sus funciones.",
    "Reparar cualquier aparato.",
-   "Programar en varios lenguajes.",
+   "Programar en varios lenguajes y crear aplicaciones para el celular.",
    "Tomar decisiones informadas sobre el uso de la tecnología y sus efectos."
   ],
   "correcta": 3,
@@ -3809,7 +3809,7 @@
   "enunciado": "¿Qué componente trabaja?",
   "opciones": [
    "Tecnología y sociedad.",
-   "Naturaleza y evolución.",
+   "Naturaleza y evolución de la tecnología.",
    "Apropiación y uso de la tecnología.",
    "Ninguno."
   ],
@@ -3837,9 +3837,9 @@
   "contexto": "",
   "enunciado": "¿Qué actividad trabaja tecnología y sociedad?",
   "opciones": [
-   "Armar un circuito eléctrico.",
+   "Armar un circuito eléctrico en serie y otro en paralelo y comparar cómo funcionan.",
    "Debatir los efectos de la basura electrónica en el ambiente y proponer acciones.",
-   "Dibujar un plano.",
+   "Dibujar el plano de una vivienda a escala con las convenciones del dibujo técnico.",
    "Escribir en el teclado."
   ],
   "correcta": 1,
@@ -3867,9 +3867,9 @@
   "enunciado": "¿Qué aspecto de tecnología y ética se debe trabajar?",
   "opciones": [
    "El respeto a la intimidad y la responsabilidad en el uso de redes.",
-   "La resolución de la cámara del celular.",
+   "La resolución de la cámara del celular con que se tomó la foto.",
    "La velocidad de internet.",
-   "El diseño de la red social."
+   "El diseño y las opciones de privacidad de la red social usada."
   ],
   "correcta": 0,
   "explicacion": "Ética digital.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3895,10 +3895,10 @@
   "contexto": "",
   "enunciado": "¿Por qué es importante enseñar sobre la huella digital?",
   "opciones": [
-   "Porque permite identificar a los usuarios por sus huellas dactilares.",
+   "Porque permite identificar a los usuarios por sus huellas dactilares en el equipo.",
    "Porque mejora la velocidad de navegación.",
-   "Porque es un requisito para crear cuentas.",
-   "Porque lo que se publica en internet puede permanecer y afectar a la persona en el futuro."
+   "Porque es un requisito obligatorio para crear cuentas en las redes sociales.",
+   "Porque lo que se publica en internet puede permanecer y afectar a la persona."
   ],
   "correcta": 3,
   "explicacion": "Huella digital.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3924,9 +3924,9 @@
   "contexto": "",
   "enunciado": "¿Qué estrategia es más coherente con la Guía 30?",
   "opciones": [
-   "Dictar la historia de los computadores.",
-   "Copiar definiciones.",
-   "Proyectos en los que los estudiantes resuelvan problemas reales con tecnología.",
+   "Dictar la historia de los computadores desde el ábaco hasta los celulares.",
+   "Copiar las definiciones de los conceptos del área en el cuaderno.",
+   "Proyectos en los que los estudiantes resuelven problemas reales con tecnología.",
    "Hacer exámenes de memoria."
   ],
   "correcta": 2,
@@ -3953,10 +3953,10 @@
   "contexto": "",
   "enunciado": "¿Qué evaluación es más adecuada en tecnología?",
   "opciones": [
-   "Calificar solo si el prototipo funciona.",
-   "Valorar el proceso de diseño y el prototipo con una rúbrica, incluida la justificación de las decisiones.",
+   "Calificar solo si el prototipo funciona el día de la entrega, sin mirar el proceso.",
+   "Valorar el proceso de diseño y el prototipo con una rúbrica que incluya la justificación.",
    "Calificar el costo de los materiales.",
-   "Calificar la presentación visual."
+   "Calificar la presentación visual del prototipo y la calidad de los acabados."
   ],
   "correcta": 1,
   "explicacion": "Proceso y producto.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -3982,9 +3982,9 @@
   "contexto": "La sala de sistemas no funciona.",
   "enunciado": "¿Qué es lo más adecuado?",
   "opciones": [
-   "Trabajar componentes que no requieren computador, como diseño, artefactos y tecnología y sociedad.",
-   "Suspender las clases del área.",
-   "Dictar teoría de ofimática.",
+   "Trabajar componentes que no requieren computador, como diseño y artefactos.",
+   "Suspender las clases del área hasta que se reparen los computadores de la sala.",
+   "Dictar teoría de ofimática para que la practiquen cuando haya equipos.",
    "Dar horas libres."
   ],
   "correcta": 0,
@@ -4011,8 +4011,8 @@
   "contexto": "",
   "enunciado": "¿Qué es un descubrimiento?",
   "opciones": [
-   "Crear un objeto nuevo.",
-   "Mejorar un producto.",
+   "Crear un objeto nuevo que no existía antes en el mundo.",
+   "Mejorar un producto que ya existe para que funcione mejor.",
    "Copiar un diseño.",
    "Encontrar algo que ya existía en la naturaleza y no se conocía."
   ],
@@ -4069,9 +4069,9 @@
   "contexto": "",
   "enunciado": "¿Qué documento del MEN orienta el área de ética y valores humanos?",
   "opciones": [
-   "Los Estándares Básicos de Competencias en Ética, por grados.",
+   "Los Estándares Básicos de Competencias en Ética, organizados por grados.",
    "Los Lineamientos curriculares de educación ética y valores humanos.",
-   "La Guía 30.",
+   "La Guía 30 del MEN, que reúne las orientaciones de las áreas obligatorias.",
    "Las Orientaciones de filosofía."
   ],
   "correcta": 1,
@@ -4098,9 +4098,9 @@
   "contexto": "",
   "enunciado": "¿Qué es una ética de mínimos?",
   "opciones": [
-   "Los principios compartidos que una sociedad plural exige a todos, como la justicia y el respeto a la dignidad.",
-   "Las normas mínimas para aprobar el área.",
-   "Los ideales de felicidad de cada religión.",
+   "Los principios compartidos que una sociedad plural exige a todos.",
+   "Las normas mínimas de comportamiento que se exigen para aprobar el área.",
+   "Los ideales de felicidad que propone cada religión a sus creyentes.",
    "El conjunto de prohibiciones del manual."
   ],
   "correcta": 0,
@@ -4127,10 +4127,10 @@
   "contexto": "",
   "enunciado": "¿Qué son las éticas de máximos?",
   "opciones": [
-   "Las normas más severas del colegio.",
+   "Las normas más severas del colegio, que se aplican ante las faltas graves.",
    "Las leyes del Estado.",
-   "Los mínimos de convivencia.",
-   "Propuestas de vida buena o felicidad que cada persona o grupo puede elegir y proponer, sin imponerlas."
+   "Los mínimos de convivencia que todos deben cumplir para vivir en sociedad.",
+   "Propuestas de vida buena que cada persona o grupo puede proponer sin imponerlas."
   ],
   "correcta": 3,
   "explicacion": "Máximos de felicidad.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -4156,9 +4156,9 @@
   "contexto": "",
   "enunciado": "¿Qué significa formar una persona moralmente autónoma?",
   "opciones": [
-   "Que haga lo que quiera sin importar los demás.",
-   "Que obedezca siempre a la autoridad.",
-   "Que actúe según principios que ha comprendido y asumido, no solo por miedo al castigo.",
+   "Que haga lo que quiera sin tener en cuenta lo que piensan los demás.",
+   "Que obedezca siempre a la autoridad, porque ella sabe lo que es correcto.",
+   "Que actúe por principios que ha comprendido, no solo por miedo al castigo.",
    "Que memorice los valores."
   ],
   "correcta": 2,
@@ -4214,9 +4214,9 @@
   "contexto": "",
   "enunciado": "¿Para qué sirven los dilemas morales en clase?",
   "opciones": [
-   "Para que los estudiantes argumenten, escuchen otras posturas y avancen en su razonamiento moral.",
-   "Para que el docente diga cuál es la respuesta correcta.",
-   "Para calificar quién es más bueno.",
+   "Para que argumenten, escuchen otras posturas y avancen en su juicio moral.",
+   "Para que el docente diga al final cuál es la respuesta correcta del dilema.",
+   "Para calificar quién es más bueno y quién tiene mejores valores en el grupo.",
    "Para entretener al grupo."
   ],
   "correcta": 0,
@@ -4243,9 +4243,9 @@
   "contexto": "Un estudiante dice: «No hago trampa porque si todos la hicieran, la evaluación no tendría sentido».",
   "enunciado": "¿Qué tipo de razonamiento muestra?",
   "opciones": [
-   "Razonamiento basado en evitar el castigo.",
+   "Razonamiento basado en evitar el castigo de las autoridades.",
    "Razonamiento basado en obtener un premio.",
-   "Razonamiento basado en la opinión de sus amigos.",
+   "Razonamiento basado en la opinión y la aprobación de sus amigos.",
    "Razonamiento basado en principios que se pueden universalizar."
   ],
   "correcta": 3,
@@ -4272,10 +4272,10 @@
   "contexto": "",
   "enunciado": "¿Qué relación tiene el proyecto de vida con la ética?",
   "opciones": [
-   "Es solo escoger una carrera profesional.",
+   "Es solo escoger una carrera profesional y la universidad donde estudiarla.",
    "Es un trabajo escrito sin relación con la ética.",
-   "Ayuda a que el estudiante piense qué persona quiere ser y cómo vivir bien con otros.",
-   "Es decidir por el estudiante su futuro."
+   "Ayuda a que piense qué persona quiere ser y cómo vivir bien con otros.",
+   "Es que el colegio decida con la familia el futuro profesional del estudiante."
   ],
   "correcta": 2,
   "explicacion": "Autorrealización.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -4301,10 +4301,10 @@
   "contexto": "",
   "enunciado": "Según los lineamientos, ¿cuál de estos es un componente de la formación ética y moral?",
   "opciones": [
-   "La memorización de normas.",
+   "La memorización de las normas del manual.",
    "La conciencia, confianza y valoración de sí mismo.",
    "La caligrafía.",
-   "El rendimiento académico."
+   "El rendimiento académico en todas las áreas."
   ],
   "correcta": 1,
   "explicacion": "Componente.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -4330,9 +4330,9 @@
   "contexto": "",
   "enunciado": "¿Qué es el juicio moral?",
   "opciones": [
-   "La capacidad de razonar sobre lo correcto e incorrecto en situaciones concretas.",
-   "La sanción que impone el colegio.",
-   "La opinión de la mayoría.",
+   "La capacidad de razonar sobre lo correcto en situaciones concretas.",
+   "La sanción que impone el colegio a quien comete una falta grave.",
+   "La opinión de la mayoría del grupo sobre lo que está bien o mal.",
    "Una nota de comportamiento."
   ],
   "correcta": 0,
@@ -4359,10 +4359,10 @@
   "contexto": "",
   "enunciado": "¿Qué es el currículo oculto?",
   "opciones": [
-   "Los temas que el docente no alcanza a dictar.",
+   "Los temas del plan de estudios que el docente no alcanza a dictar en el año.",
    "El plan de estudios secreto.",
-   "Los contenidos del examen final.",
-   "Lo que la escuela enseña sin decirlo explícitamente, con sus prácticas, normas y relaciones."
+   "Los contenidos que se evalúan en el examen final y no se anuncian antes.",
+   "Lo que la escuela enseña sin decirlo, con sus prácticas, normas y relaciones."
   ],
   "correcta": 3,
   "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -4388,8 +4388,8 @@
   "contexto": "Un docente habla de respeto en clase pero grita y humilla a los estudiantes.",
   "enunciado": "¿Qué enseña realmente?",
   "opciones": [
-   "Respeto, porque lo explica bien.",
-   "Nada, porque los estudiantes no se dan cuenta.",
+   "Respeto por la autoridad, porque el docente explica bien la importancia del tema.",
+   "Nada distinto, porque los estudiantes no se dan cuenta de esas actitudes.",
    "Que la autoridad puede humillar, por el currículo oculto de su ejemplo.",
    "Disciplina, que es lo más importante."
   ],
@@ -4417,9 +4417,9 @@
   "contexto": "",
   "enunciado": "¿Por qué se dice que la ética es responsabilidad de toda la escuela?",
   "opciones": [
-   "Porque el docente de ética no tiene tiempo suficiente.",
-   "Porque se forma en todas las interacciones y espacios, no solo en la clase de ética.",
-   "Porque lo exige el manual de convivencia.",
+   "Porque el docente de ética no tiene tiempo suficiente para todos los temas.",
+   "Porque se forma en todas las interacciones y espacios, no solo en ética.",
+   "Porque así lo exige el manual de convivencia en sus capítulos de deberes.",
    "Porque así se reparten las notas."
   ],
   "correcta": 1,
@@ -4446,9 +4446,9 @@
   "contexto": "",
   "enunciado": "¿Qué metodología es más coherente con el área?",
   "opciones": [
-   "Discusión de dilemas, análisis de casos y proyectos de servicio a la comunidad.",
-   "Dictado de definiciones de valores.",
-   "Sermones sobre buen comportamiento.",
+   "Discusión de dilemas, análisis de casos y proyectos de servicio.",
+   "Dictado de definiciones de los valores y ejemplos de cada uno.",
+   "Charlas y reflexiones sobre el buen comportamiento en el colegio.",
    "Exámenes de memoria."
   ],
   "correcta": 0,
@@ -4475,10 +4475,10 @@
   "contexto": "",
   "enunciado": "¿Cómo evaluar la ética sin calificar si el estudiante «es bueno»?",
   "opciones": [
-   "Ponerle nota según su comportamiento en el colegio.",
-   "Calificar según sus creencias religiosas.",
+   "Ponerle la nota según su comportamiento en el colegio durante el período.",
+   "Calificar según qué tan cercanas son sus creencias a los valores del colegio.",
    "No evaluar.",
-   "Valorar la calidad de sus argumentos, su participación y su reflexión sobre casos."
+   "Valorar la calidad de sus argumentos, su participación y su reflexión."
   ],
   "correcta": 3,
   "explicacion": "Evalúa competencias.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -4504,9 +4504,9 @@
   "contexto": "",
   "enunciado": "¿Qué papel tienen las emociones en la formación moral?",
   "opciones": [
-   "Ninguno: la moral es solo razón.",
-   "Deben eliminarse.",
-   "Son parte del juicio moral: la empatía y la indignación ante la injusticia mueven a actuar.",
+   "Ninguno: la moral es solo razón y las emociones nublan el buen juicio.",
+   "Deben controlarse y dejarse por fuera de las decisiones morales importantes.",
+   "Son parte del juicio moral: la empatía y la indignación mueven a actuar.",
    "Solo importan en preescolar."
   ],
   "correcta": 2,
@@ -4533,9 +4533,9 @@
   "contexto": "En un curso hay estudiantes de distintas religiones y sin religión.",
   "enunciado": "¿Qué base común debe guiar la clase de ética?",
   "opciones": [
-   "La religión de la mayoría del curso.",
+   "Los valores de la religión que profesa la mayoría del curso.",
    "Los mínimos compartidos: dignidad, respeto, justicia y diálogo.",
-   "Las creencias del docente.",
+   "Las creencias y convicciones personales del docente de ética.",
    "Ninguna, cada uno decide."
   ],
   "correcta": 1,
@@ -4562,9 +4562,9 @@
   "contexto": "",
   "enunciado": "¿Qué es la autorrealización en los lineamientos de ética?",
   "opciones": [
-   "El desarrollo de las propias capacidades en un proyecto de vida con sentido.",
-   "Ganar mucho dinero.",
-   "Tener éxito sin importar cómo.",
+   "El desarrollo de las propias capacidades en un proyecto de vida.",
+   "Ganar mucho dinero y tener los bienes que se desean.",
+   "Tener éxito y reconocimiento social a cualquier costo.",
    "Ser mejor que los demás."
   ],
   "correcta": 0,
@@ -4591,9 +4591,9 @@
   "contexto": "",
   "enunciado": "Según la Ley 115, la educación ética y en valores humanos es:",
   "opciones": [
-   "Una cátedra optativa.",
+   "Una cátedra optativa de la básica.",
    "Un proyecto de la media.",
-   "Parte de religión.",
+   "Un componente del área de religión.",
    "Un área obligatoria y fundamental."
   ],
   "correcta": 3,
@@ -4620,10 +4620,10 @@
   "contexto": "Dos estudiantes discuten un caso de corrupción en el municipio.",
   "enunciado": "¿Qué hace el docente para que sea formativo?",
   "opciones": [
-   "Decir quién tiene la razón.",
+   "Decir quién tiene la razón para que el grupo tenga claro lo que está bien.",
    "Cambiar de tema.",
-   "Pedir razones, contrastar posiciones y relacionarlo con sus propias decisiones cotidianas.",
-   "Pedir un resumen de la noticia."
+   "Pedir razones, contrastar posiciones y relacionarlo con sus propias decisiones.",
+   "Pedir un resumen escrito de la noticia con las ideas principales del caso."
   ],
   "correcta": 2,
   "explicacion": "Reflexión.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -4707,8 +4707,8 @@
   "contexto": "",
   "enunciado": "¿Qué caracteriza al Estado colombiano frente a las religiones desde 1991?",
   "opciones": [
-   "Tiene una religión oficial que se enseña en todos los colegios.",
-   "Prohíbe la enseñanza religiosa en los colegios oficiales.",
+   "Tiene una religión oficial que se enseña en todos los colegios del país.",
+   "Prohíbe toda enseñanza religiosa en los colegios oficiales y privados.",
    "Solo reconoce las religiones cristianas.",
    "Es un Estado laico que garantiza la igualdad de todas las confesiones."
   ],
@@ -4736,9 +4736,9 @@
   "contexto": "",
   "enunciado": "Según la Ley 115 y su reglamentación, la educación religiosa:",
   "opciones": [
-   "Es optativa: el colegio decide si la incluye.",
-   "Es obligatoria para todos los estudiantes sin excepción.",
-   "Es área obligatoria que se ofrece, pero ningún estudiante puede ser obligado a recibirla.",
+   "Es optativa: cada colegio decide si la incluye o no en su plan de estudios.",
+   "Es obligatoria para todos los estudiantes, sin excepción y en todos los grados.",
+   "Es área obligatoria que se ofrece, pero nadie puede ser obligado a recibirla.",
    "Solo se ofrece en colegios privados confesionales."
   ],
   "correcta": 2,
@@ -4765,10 +4765,10 @@
   "contexto": "Una familia pide que su hijo no reciba la clase de religión por sus creencias.",
   "enunciado": "¿Qué debe hacer el colegio?",
   "opciones": [
-   "Exigir que asista porque es área obligatoria.",
-   "Respetar la decisión y ofrecer al estudiante un programa alternativo, sin afectar su evaluación.",
+   "Exigir que asista a la clase porque religión es un área obligatoria y fundamental.",
+   "Respetar la decisión y ofrecer un programa alternativo, sin afectar su evaluación.",
    "Dejarlo sin actividad en la biblioteca.",
-   "Pedirle un certificado de su iglesia."
+   "Pedirle a la familia un certificado de su iglesia para autorizar la excepción."
   ],
   "correcta": 1,
   "explicacion": "Libertad de optar.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -4795,8 +4795,8 @@
   "enunciado": "¿Quién manifiesta la decisión de no recibir educación religiosa en el caso de un menor de edad?",
   "opciones": [
    "Sus padres o acudientes, y el estudiante si es mayor de edad.",
-   "El rector, según la religión de la mayoría.",
-   "El docente de religión.",
+   "El rector, según la religión que profese la mayoría del colegio.",
+   "El docente de religión, después de conocer al estudiante.",
    "La secretaría de educación."
   ],
   "correcta": 0,
@@ -4823,10 +4823,10 @@
   "contexto": "",
   "enunciado": "¿Qué debe garantizar el docente de educación religiosa?",
   "opciones": [
-   "La conversión de los estudiantes a su credo.",
-   "Que todos los estudiantes recen en clase.",
+   "La conversión de los estudiantes a su credo por medio de la enseñanza.",
+   "Que todos los estudiantes recen en clase las oraciones de su tradición.",
    "Que los estudiantes asistan a su iglesia.",
-   "Respeto por la diversidad de creencias y ausencia de proselitismo o adoctrinamiento forzado."
+   "Respeto por la diversidad de creencias, sin proselitismo ni adoctrinamiento."
   ],
   "correcta": 3,
   "explicacion": "Libertad religiosa.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -4852,9 +4852,9 @@
   "contexto": "Un docente de religión baja la nota a un estudiante por no asistir a la misa del colegio.",
   "enunciado": "¿Qué se puede decir?",
   "opciones": [
-   "Es válido porque la misa hace parte del área.",
-   "Es válido si el colegio es oficial.",
-   "Vulnera la libertad religiosa: la evaluación no puede depender de prácticas de culto.",
+   "Es válido, porque la asistencia a la misa hace parte de los contenidos del área.",
+   "Es válido si el colegio es oficial y la mayoría de las familias es católica.",
+   "Vulnera la libertad religiosa: la nota no puede depender de prácticas de culto.",
    "Es válido si los padres no se quejan."
   ],
   "correcta": 2,
@@ -4881,10 +4881,10 @@
   "contexto": "",
   "enunciado": "¿Qué estudia el área cuando aborda el hecho religioso?",
   "opciones": [
-   "Solo la doctrina de una iglesia.",
+   "Solo la doctrina y los sacramentos de una iglesia en particular.",
    "Las manifestaciones religiosas como fenómeno humano, cultural e histórico.",
    "La astrología.",
-   "Las supersticiones."
+   "Las supersticiones y creencias populares de cada región del país."
   ],
   "correcta": 1,
   "explicacion": "Hecho religioso.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -4911,9 +4911,9 @@
   "enunciado": "¿Qué es la dimensión trascendente de la persona?",
   "opciones": [
    "La búsqueda de sentido y de lo que va más allá de lo inmediato.",
-   "La práctica obligatoria de una religión.",
+   "La práctica obligatoria de una religión y de sus ritos.",
    "La capacidad física.",
-   "La inteligencia lógica."
+   "La inteligencia lógica para resolver problemas abstractos."
   ],
   "correcta": 0,
   "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -4939,10 +4939,10 @@
   "contexto": "",
   "enunciado": "¿Qué actividad promueve el pluralismo en el área?",
   "opciones": [
-   "Comparar las religiones para demostrar cuál es la verdadera.",
-   "Estudiar solo la religión del docente.",
+   "Comparar las religiones del mundo para demostrar cuál de ellas es la verdadera.",
+   "Estudiar a fondo solo la religión del docente, que es la que mejor conoce.",
    "Evitar hablar de otras religiones.",
-   "Conocer festividades y símbolos de distintas tradiciones religiosas y dialogar con respeto."
+   "Conocer festividades y símbolos de distintas tradiciones y dialogar con respeto."
   ],
   "correcta": 3,
   "explicacion": "Diálogo.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -4968,9 +4968,9 @@
   "contexto": "Un estudiante se burla de la vestimenta religiosa de una compañera.",
   "enunciado": "¿Qué debe hacer el docente?",
   "opciones": [
-   "Pedirle a la compañera que no use esa vestimenta.",
-   "Ignorarlo.",
-   "Intervenir, explicar el respeto por la libertad religiosa y seguir el manual de convivencia.",
+   "Pedirle a la compañera que no use esa vestimenta en el colegio para evitar burlas.",
+   "Ignorar el comentario para no darle importancia y que no se repita.",
+   "Intervenir, explicar el respeto por la libertad religiosa y aplicar el manual.",
    "Reírse para bajar la tensión."
   ],
   "correcta": 2,
@@ -4997,9 +4997,9 @@
   "contexto": "",
   "enunciado": "¿Qué evaluación es adecuada en educación religiosa?",
   "opciones": [
-   "Calificar según la fe que profese.",
-   "Valorar comprensión, análisis y reflexión sobre el hecho religioso, no la fe del estudiante.",
-   "Calificar la asistencia a cultos.",
+   "Calificar según la fe que profese el estudiante y su vida de oración.",
+   "Valorar la comprensión y la reflexión sobre el hecho religioso, no la fe.",
+   "Calificar la asistencia a cultos y celebraciones religiosas del colegio.",
    "Calificar por rezar de memoria."
   ],
   "correcta": 1,
@@ -5026,9 +5026,9 @@
   "contexto": "",
   "enunciado": "¿Qué metodología es más coherente con un enfoque plural?",
   "opciones": [
-   "Trabajar preguntas de sentido, textos de distintas tradiciones y diálogo respetuoso.",
-   "Catequesis de una sola confesión para todos.",
-   "Dictado de oraciones.",
+   "Preguntas de sentido, textos de distintas tradiciones y diálogo respetuoso.",
+   "Catequesis de una sola confesión para todos los estudiantes del curso.",
+   "Dictado de oraciones y de la doctrina para memorizar en cada período.",
    "Ver películas sin discusión."
   ],
   "correcta": 0,
@@ -5055,10 +5055,10 @@
   "contexto": "",
   "enunciado": "Según la reglamentación (Decreto 1075 de 2015), el colegio debe ofrecer educación religiosa:",
   "opciones": [
-   "Solo si los estudiantes lo piden por escrito.",
-   "Como actividad extracurricular.",
+   "Solo si los estudiantes la piden por escrito al comienzo del año escolar.",
+   "Como una actividad extracurricular en la jornada contraria, voluntaria.",
    "Solo en la media.",
-   "En el plan de estudios, con docentes idóneos y respetando la libertad de los estudiantes."
+   "En el plan de estudios, con docentes idóneos y respetando la libertad."
   ],
   "correcta": 3,
   "explicacion": "Reglamentación.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -5084,9 +5084,9 @@
   "contexto": "",
   "enunciado": "¿Qué derecho relacionado con la religión reconoce el artículo 68 de la Constitución?",
   "opciones": [
-   "Que la religión es obligatoria en los colegios.",
-   "Que los colegios deben ser confesionales.",
-   "Que en los establecimientos del Estado ninguna persona puede ser obligada a recibir educación religiosa.",
+   "Que la educación religiosa es obligatoria para todos los estudiantes de los colegios del país.",
+   "Que los colegios oficiales deben ser confesionales y elegir la religión de la mayoría.",
+   "Que en los establecimientos del Estado nadie puede ser obligado a recibir educación religiosa.",
    "Que el Estado elige la religión de los colegios."
   ],
   "correcta": 2,
@@ -5113,10 +5113,10 @@
   "contexto": "",
   "enunciado": "¿Por qué la educación religiosa puede aportar a la convivencia?",
   "opciones": [
-   "Porque une a todos en una sola religión.",
+   "Porque une a todos los estudiantes alrededor de una sola religión.",
    "Porque enseña a conocer y respetar las creencias de los demás.",
    "Porque castiga a quienes no creen.",
-   "Porque reemplaza el manual de convivencia."
+   "Porque reemplaza las normas del manual de convivencia del colegio."
   ],
   "correcta": 1,
   "explicacion": "Diálogo.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -5143,9 +5143,9 @@
   "enunciado": "¿Qué formación debe tener el docente de educación religiosa?",
   "opciones": [
    "Formación idónea en el área, según la reglamentación.",
-   "Ser ministro de culto.",
+   "Ser ministro de culto de una iglesia reconocida.",
    "Ninguna en particular.",
-   "Ser de la religión de la mayoría."
+   "Profesar la religión de la mayoría de los estudiantes."
   ],
   "correcta": 0,
   "explicacion": "Idoneidad.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -5171,10 +5171,10 @@
   "contexto": "",
   "enunciado": "¿Qué pregunta trabaja la dimensión trascendente en la adolescencia?",
   "opciones": [
-   "¿Cuál es la fecha de una festividad?",
-   "¿Cuántos libros tiene la Biblia?",
+   "¿En qué fecha se celebra cada festividad religiosa del año?",
+   "¿Cuántos libros tiene la Biblia y cómo se agrupan?",
    "¿Qué color tiene un símbolo?",
-   "¿Qué le da sentido a mi vida y qué tipo de persona quiero ser?"
+   "¿Qué le da sentido a mi vida y qué persona quiero ser?"
   ],
   "correcta": 3,
   "explicacion": "Sentido.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -5200,9 +5200,9 @@
   "contexto": "Un colegio oficial organiza una celebración religiosa en horario de clase.",
   "enunciado": "¿Qué debe garantizar?",
   "opciones": [
-   "Que asistan todos los estudiantes.",
-   "Que se califique la asistencia.",
-   "Que la participación sea voluntaria y que haya actividad para quienes no participen.",
+   "Que asistan todos los estudiantes, porque es una actividad institucional del colegio.",
+   "Que se califique la asistencia en el área de religión para motivar la participación.",
+   "Que la participación sea voluntaria y haya actividad para quienes no participen.",
    "Que los no creyentes se queden en casa."
   ],
   "correcta": 2,
@@ -5229,10 +5229,10 @@
   "contexto": "",
   "enunciado": "¿Cuál es el propósito del servicio de orientación escolar?",
   "opciones": [
-   "Sancionar a los estudiantes con problemas de disciplina.",
-   "Contribuir al desarrollo integral de los estudiantes y al bienestar de la comunidad educativa.",
+   "Atender y sancionar a los estudiantes que presentan problemas de disciplina en el aula.",
+   "Contribuir al desarrollo integral de los estudiantes y al bienestar de la comunidad.",
    "Reemplazar a los docentes en la atención de los cursos.",
-   "Hacer terapia clínica a todos los estudiantes."
+   "Hacer terapia clínica a todos los estudiantes que presenten dificultades emocionales."
   ],
   "correcta": 1,
   "explicacion": "Sentido del servicio.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -5259,8 +5259,8 @@
   "enunciado": "¿Cuál es un enfoque adecuado del trabajo del orientador?",
   "opciones": [
    "Preventivo y de promoción, además de la atención de casos.",
-   "Solo atender casos cuando ya hay crisis.",
-   "Solo hacer charlas masivas.",
+   "Solo atender casos individuales cuando ya hay una crisis.",
+   "Solo hacer charlas masivas a los cursos sobre temas de riesgo.",
    "Solo trabajar con los docentes."
   ],
   "correcta": 0,
@@ -5287,9 +5287,9 @@
   "contexto": "",
   "enunciado": "¿Qué papel tiene el orientador en el Comité Escolar de Convivencia?",
   "opciones": [
-   "Lo preside en lugar del rector.",
+   "Lo preside en lugar del rector, porque conoce mejor los casos.",
    "No participa en el comité.",
-   "Solo asiste cuando hay casos tipo III.",
+   "Solo asiste cuando hay situaciones tipo III que requieren remisión.",
    "Es integrante del comité, como docente con función de orientación."
   ],
   "correcta": 3,
@@ -5316,8 +5316,8 @@
   "contexto": "Se presenta una situación tipo II de acoso escolar.",
   "enunciado": "¿Qué aporta especialmente el orientador?",
   "opciones": [
-   "Decidir la sanción del agresor.",
-   "Llamar directamente a la policía.",
+   "Decidir la sanción del agresor según el manual y comunicarla a las familias.",
+   "Llamar directamente a la policía para que se haga cargo de los dos estudiantes.",
    "Atención psicosocial a los involucrados, acompañamiento a las familias y seguimiento.",
    "Investigar como un juez."
   ],
@@ -5345,10 +5345,10 @@
   "contexto": "Un docente reporta que un estudiante tiene marcas en los brazos y evita hablar.",
   "enunciado": "¿Qué debe hacer el orientador?",
   "opciones": [
-   "Pedir al estudiante que muestre los brazos al grupo.",
-   "Entrevistar con cuidado al estudiante, valorar el riesgo y activar la ruta y las remisiones necesarias.",
+   "Pedir al estudiante que muestre los brazos frente al grupo para verificar.",
+   "Entrevistarlo con cuidado, valorar el riesgo y activar la ruta y las remisiones.",
    "Esperar a que el estudiante busque ayuda.",
-   "Llamar a la familia y contar todo sin valorar el riesgo."
+   "Llamar a la familia y contarle todo de inmediato sin valorar antes el riesgo."
   ],
   "correcta": 1,
   "explicacion": "Protocolo.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -5374,9 +5374,9 @@
   "contexto": "",
   "enunciado": "Ante una sospecha de abuso sexual de un estudiante, ¿qué debe hacer el colegio?",
   "opciones": [
-   "Proteger al estudiante y reportar a las autoridades competentes (ICBF, Fiscalía, Policía de Infancia).",
-   "Investigar internamente antes de reportar.",
-   "Confrontar al presunto agresor con la víctima.",
+   "Proteger al estudiante y reportar a las autoridades competentes (ICBF, Fiscalía).",
+   "Investigar internamente el caso y reunir pruebas antes de reportar a las autoridades.",
+   "Confrontar al presunto agresor con la víctima para aclarar lo que pasó en realidad.",
    "Esperar a tener pruebas."
   ],
   "correcta": 0,
@@ -5403,10 +5403,10 @@
   "contexto": "",
   "enunciado": "¿Qué es una remisión adecuada?",
   "opciones": [
-   "Entregar a la familia una lista de teléfonos.",
+   "Entregar a la familia una lista de teléfonos de entidades para que busque ayuda.",
    "Enviar al estudiante solo al hospital.",
-   "Pasar el caso a otro docente.",
-   "Derivar al estudiante a la entidad competente con información clara y hacer seguimiento."
+   "Pasar el caso al director de grupo para que él haga el acompañamiento.",
+   "Derivar al estudiante a la entidad competente con información clara y seguimiento."
   ],
   "correcta": 3,
   "explicacion": "Remisión con seguimiento.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -5432,9 +5432,9 @@
   "contexto": "",
   "enunciado": "¿Cuál es el límite de la confidencialidad en orientación escolar?",
   "opciones": [
-   "Nunca se puede romper bajo ninguna circunstancia.",
-   "Se rompe siempre que lo pida un docente.",
-   "Cuando hay riesgo para la vida o integridad del estudiante o de otros, se debe informar y activar la ruta.",
+   "Nunca se puede romper, bajo ninguna circunstancia, por ética profesional.",
+   "Se rompe siempre que lo pida un docente o un directivo del colegio.",
+   "Cuando hay riesgo para la vida o integridad del estudiante o de otros.",
    "Se rompe cuando el estudiante tiene bajo rendimiento."
   ],
   "correcta": 2,
@@ -5461,10 +5461,10 @@
   "contexto": "",
   "enunciado": "¿Cómo deben manejarse los registros de atención?",
   "opciones": [
-   "En la cartelera de la sala de profesores.",
-   "Con reserva, guardados de forma segura y con acceso solo de quien corresponde.",
+   "En la cartelera de la sala de profesores para que todos estén al tanto.",
+   "Con reserva, guardados de forma segura y con acceso restringido.",
    "En el grupo de WhatsApp de docentes.",
-   "En el observador visible para todos."
+   "En el observador del estudiante, visible para todos los docentes."
   ],
   "correcta": 1,
   "explicacion": "Protección de datos.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -5491,8 +5491,8 @@
   "enunciado": "¿Por qué es importante el seguimiento de los casos?",
   "opciones": [
    "Para verificar que las acciones funcionen y ajustar el acompañamiento.",
-   "Para tener más papeles en el archivo.",
-   "Para sancionar si no mejora.",
+   "Para tener más evidencias escritas en el archivo del caso del estudiante.",
+   "Para sancionar al estudiante si su situación no mejora en el plazo.",
    "Para cerrar el caso rápido."
   ],
   "correcta": 0,
@@ -5519,10 +5519,10 @@
   "contexto": "",
   "enunciado": "¿Qué es la orientación socio-ocupacional?",
   "opciones": [
-   "Decidir por el estudiante qué carrera estudiar.",
-   "Aplicar un test que define su futuro.",
+   "Decidir con la familia qué carrera debe estudiar cada estudiante según sus notas.",
+   "Aplicar un test vocacional que define el futuro profesional de cada estudiante.",
    "Conseguir empleo a los egresados.",
-   "Acompañar a los estudiantes a conocerse, explorar opciones de formación y trabajo y tomar decisiones."
+   "Acompañar a los estudiantes a conocerse, explorar opciones y tomar decisiones."
   ],
   "correcta": 3,
   "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -5548,8 +5548,8 @@
   "contexto": "Un estudiante de 11.° quiere estudiar algo que su familia rechaza.",
   "enunciado": "¿Qué debe hacer el orientador?",
   "opciones": [
-   "Decirle que obedezca a su familia.",
-   "Decirle a la familia que el estudiante decide solo.",
+   "Decirle que obedezca a su familia, porque ellos pagarán los estudios universitarios.",
+   "Decirle a la familia que el estudiante tiene derecho a decidir solo su carrera.",
    "Acompañarlo a analizar sus intereses y opciones y facilitar el diálogo con la familia.",
    "No intervenir."
   ],
@@ -5577,9 +5577,9 @@
   "contexto": "",
   "enunciado": "¿Qué norma fundamenta la educación para la sexualidad en la escuela?",
   "opciones": [
-   "La Ley 181 de 1995.",
-   "La Ley 115 (art. 14) y la Ley 1620 de 2013, que incluye los derechos sexuales y reproductivos.",
-   "La Ley 1651 de 2013.",
+   "La Ley 181 de 1995 y su decreto reglamentario.",
+   "La Ley 115 (art. 14) y la Ley 1620 de 2013.",
+   "La Ley 1651 de 2013 y la Ley 1098 de 2006.",
    "El Decreto 1290 de 2009."
   ],
   "correcta": 1,
@@ -5607,8 +5607,8 @@
   "enunciado": "¿Qué enfoque es adecuado en educación para la sexualidad?",
   "opciones": [
    "Un enfoque de derechos, con información científica y apropiada a la edad.",
-   "Evitar el tema hasta 11.°.",
-   "Solo hablar de riesgos y enfermedades.",
+   "Evitar el tema hasta el grado once, cuando los estudiantes son mayores.",
+   "Hablar solo de los riesgos y las enfermedades de transmisión sexual.",
    "Dejarlo solo a las familias."
   ],
   "correcta": 0,
@@ -5635,10 +5635,10 @@
   "contexto": "",
   "enunciado": "¿Qué aporta el orientador al PIAR?",
   "opciones": [
-   "Lo elabora solo y lo entrega a los docentes.",
-   "Diagnostica la discapacidad del estudiante.",
+   "Lo elabora solo, sin los docentes, y luego lo entrega para que lo apliquen.",
+   "Diagnostica la discapacidad del estudiante para que se pueda hacer el plan.",
    "No tiene relación con el PIAR.",
-   "Participa en la valoración y en los ajustes, y acompaña a la familia y a los docentes."
+   "Participa en la valoración y los ajustes, y acompaña a familia y docentes."
   ],
   "correcta": 3,
   "explicacion": "Trabajo conjunto.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -5664,10 +5664,10 @@
   "contexto": "Un docente dice que un estudiante con TDAH «no debería estar en el colegio».",
   "enunciado": "¿Qué hace el orientador?",
   "opciones": [
-   "Apoyar el traslado del estudiante.",
+   "Apoyar el traslado del estudiante a un colegio con más recursos de apoyo.",
    "Ignorar el comentario.",
-   "Acompañar al docente con estrategias y ajustes razonables, desde el enfoque de inclusión.",
-   "Pedir que medicaran al estudiante."
+   "Acompañar al docente con estrategias y ajustes razonables, desde la inclusión.",
+   "Recomendar a la familia que consulte para que medicaran al estudiante."
   ],
   "correcta": 2,
   "explicacion": "Inclusión.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -5722,9 +5722,9 @@
   "contexto": "",
   "enunciado": "¿Qué hace más efectiva una escuela para padres?",
   "opciones": [
-   "Temas pertinentes a sus necesidades, horarios accesibles y metodologías participativas.",
-   "Charlas largas sobre el reglamento.",
-   "Asistencia obligatoria con multa.",
+   "Temas pertinentes, horarios accesibles y metodologías participativas.",
+   "Charlas largas sobre el reglamento y los deberes de los padres de familia.",
+   "Asistencia obligatoria a todas las sesiones, con compromiso firmado.",
    "Un solo encuentro al año."
   ],
   "correcta": 0,
@@ -5751,10 +5751,10 @@
   "contexto": "Una familia no acepta que su hijo necesita apoyo emocional.",
   "enunciado": "¿Qué es lo más adecuado?",
   "opciones": [
-   "Reportar a la familia ante el ICBF de inmediato.",
+   "Reportar a la familia ante el ICBF de inmediato por negarse a colaborar.",
    "Dejar de atender al estudiante.",
-   "Atenderlo a escondidas de la familia.",
-   "Escucharla, explicar con evidencias lo observado y construir acuerdos de acompañamiento."
+   "Seguir atendiendo al estudiante a escondidas de la familia, por su bien.",
+   "Escucharla, explicar con evidencias lo observado y construir acuerdos."
   ],
   "correcta": 3,
   "explicacion": "Alianza con la familia.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
@@ -5780,8 +5780,8 @@
   "contexto": "",
   "enunciado": "¿Con quiénes trabaja el orientador escolar?",
   "opciones": [
-   "Solo con estudiantes con problemas.",
-   "Solo con los directivos.",
+   "Solo con los estudiantes que presentan problemas.",
+   "Principalmente con los directivos y los docentes.",
    "Con estudiantes, familias, docentes y directivos.",
    "Solo con las familias."
   ],
