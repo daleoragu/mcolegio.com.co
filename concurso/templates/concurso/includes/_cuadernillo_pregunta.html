@@ -1,0 +1,12 @@
+{% comment %}Una pregunta del cuadernillo de Mi camino al saber: contexto, imagen o gráfica, enunciado y opciones A-D.{% endcomment %}
+<article class="cq-preg">
+  {% if num %}<span class="cq-num">{{ num }}</span>{% endif %}
+  <div class="cq-preg-cuerpo">
+    {% if p.lugar %}<span class="cq-lugar">{{ p.lugar }}</span>{% endif %}
+    {% if p.ctxh %}<div class="cq-ctx">{{ p.ctxh|safe }}</div>{% endif %}
+    {% if p.img %}<img class="cq-img" src="{{ p.img }}" alt="{{ p.alt }}">{% endif %}
+    {% if p.graf_json %}<div class="cq-graf" data-graf="{{ p.graf_json }}"></div>{% endif %}
+    <p class="cq-enun">{{ p.enun }}</p>
+    <ol class="cq-ops" type="A">{% for o in p.ops %}<li>{{ o }}</li>{% endfor %}</ol>
+  </div>
+</article>

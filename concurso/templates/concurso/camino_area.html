@@ -18,6 +18,12 @@
       <h2 class="cd-k-h"><i class="fas {{ a.icono }} me-2" style="color:{{ a.color }}"></i>{{ a.nombre }}</h2>
       <div class="cd-k-dom">Dominio de la unidad: <b>{{ dominio_pct }}%</b> <span class="text-muted">· {{ habilidades|length }} habilidades · {{ u.n }} preguntas</span></div>
     </header>
+    {% if habilidades %}<div class="cm-material">
+      <span class="cm-material-ic"><i class="fas fa-book-open-reader"></i></span>
+      <div><b>Material de estudio de la unidad</b><small>Una presentación explicativa por habilidad (con ejemplos resueltos) y un cuadernillo para imprimir con práctica y clave.</small></div>
+      <a class="cm-btn cm-btn-sec" href="{% url 'concurso:camino_leccion' etapa area 1 %}"><i class="fas fa-chalkboard-user"></i>Empezar lección 1</a>
+      <a class="cm-btn cm-btn-sec" href="{% url 'concurso:camino_cuadernillo' etapa area %}" target="_blank" rel="noopener"><i class="fas fa-print"></i>Cuadernillo</a>
+    </div>{% endif %}
     <div class="cd-uk-fila grande">{% for h in habilidades %}<button type="button" class="cd-cu n{{ h.nivel.id }}" data-accion="practicar" data-area="{{ area }}" data-comp="{{ h.nombre }}" title="Reto: {{ h.nombre }} · {{ h.nivel.nombre }}" aria-label="Reto de {{ h.nombre }}: {{ h.nivel.nombre }}"></button>{% endfor %}<button type="button" class="cd-estrella{% if u.ultimo is not None %}{% if u.ultimo >= 80 %} hecha{% else %} intento{% endif %}{% endif %}" data-accion="practicar" data-area="{{ area }}" title="Reto de la unidad" aria-label="Reto de la unidad"><i class="fas fa-star"></i></button></div>
     <div class="cd-ley">{% for nv in niveles %}<span><i class="cd-cu n{{ nv.id }}"></i>{{ nv.nombre }}{% for k, v in cuenta.items %}{% if k == nv.id %} ({{ v }}){% endif %}{% endfor %}</span>{% endfor %}</div>
 
@@ -29,7 +35,8 @@
           {% if h.desc %}<span class="cm-desc">{{ h.desc }}</span>{% endif %}
           {% if h.temas %}<span class="cm-temas">{% for tm, k in h.temas %}<i>{{ tm }} · {{ k }}</i>{% endfor %}</span>{% endif %}
           <span class="cm-reto-est">{{ h.nivel.nombre }}{% if h.resp %} · {{ h.pct }} % en tus últimas {{ h.resp }} respuestas{% endif %} · {{ h.n }} preguntas</span></div>
-        <button type="button" class="cm-btn{% if h.nivel.id >= 3 %} cm-btn-sec{% endif %}" data-accion="practicar" data-area="{{ area }}" data-comp="{{ h.nombre }}"><i class="fas fa-bolt"></i>{% if h.nivel.id == 0 %}Empezar reto{% elif h.nivel.id == 4 %}Repasar{% else %}Seguir el reto{% endif %}</button>
+        <div class="cm-reto-bots"><a class="cm-btn cm-btn-sec" href="{% url 'concurso:camino_leccion' etapa area forloop.counter %}" title="Presentación explicativa de {{ h.nombre }}"><i class="fas fa-chalkboard-user"></i>Aprende</a>
+        <button type="button" class="cm-btn{% if h.nivel.id >= 3 %} cm-btn-sec{% endif %}" data-accion="practicar" data-area="{{ area }}" data-comp="{{ h.nombre }}"><i class="fas fa-bolt"></i>{% if h.nivel.id == 0 %}Empezar reto{% elif h.nivel.id == 4 %}Repasar{% else %}Seguir el reto{% endif %}</button></div>
       </li>{% empty %}<li class="cm-vacio">Aún no hay preguntas en esta unidad.</li>{% endfor %}
       {% if habilidades %}<li class="cm-reto cm-reto-unidad">
         <span class="cd-estrella grande{% if u.ultimo is not None %}{% if u.ultimo >= 80 %} hecha{% else %} intento{% endif %}{% endif %}"><i class="fas fa-star"></i></span>

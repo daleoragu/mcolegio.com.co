@@ -693,3 +693,55 @@ class CaminoIntegrante(TestCase):
 
     def test_sin_codigo_pide_entrar(self):
         self.assertEqual(Client().get(reverse('concurso:camino')).status_code, 302)
+
+
+class MaterialExplicativo(TestCase):
+    """Presentación explicativa por habilidad y cuadernillo para imprimir de cada área."""
+
+    def setUp(self):
+        User.objects.create_user('est2', password='x')
+        self.client.login(username='est2', password='x')
+
+    def test_cada_habilidad_y_tematica_tiene_su_texto(self):
+        from concurso.datos.camino_lecciones import LECCIONES
+        from concurso.datos.camino_tematicas import ideas
+        habs = set(PreguntaCamino.objects.filter(activa=True).values_list('area', 'competencia'))
+        self.assertEqual({h for h in habs if h not in LECCIONES}, set())
+        for lec in LECCIONES.values():
+            self.assertTrue(lec['idea'] and lec['que'] and lec['senales'] and len(lec['pasos']) >= 2 and lec['trampas'] and lec['consejo'])
+        from collections import Counter
+        temas = Counter(PreguntaCamino.objects.filter(activa=True).exclude(area='ingles').values_list('etapa', 'area', 'tema'))
+        faltan = {(e, a, t) for (e, a, t), k in temas.items() if k >= 10 and not ideas(a, t, e)}
+        self.assertEqual(faltan, set())
+
+    def test_presentacion_de_cada_habilidad(self):
+        for etapa, area in (('e3', 'lectura'), ('e5', 'ciencias'), ('e9', 'ciudadanas'), ('e11', 'matematicas'), ('e11', 'ingles')):
+            r = self.client.get(reverse('concurso:camino_area', args=[etapa, area]))
+            self.assertContains(r, reverse('concurso:camino_cuadernillo', args=[etapa, area]))
+            n = len(r.context['habilidades'])
+            for k in range(1, n + 1):
+                r = self.client.get(reverse('concurso:camino_leccion', args=[etapa, area, k]))
+                self.assertEqual(r.status_code, 200)
+                tipos = [d['t'] for d in r.context['diapos']]
+                self.assertEqual(tipos[0], 'portada')
+                self.assertEqual(tipos[-1], 'cierre')
+                self.assertIn('pasos', tipos)
+                self.assertGreaterEqual(tipos.count('ejemplo'), 1)
+            self.assertEqual(self.client.get(reverse('concurso:camino_leccion', args=[etapa, area, n + 1])).status_code, 404)
+        self.assertEqual(self.client.get(reverse('concurso:camino_leccion', args=['e5', 'ingles', 1])).status_code, 404)
+
+    def test_cuadernillo_con_practica_y_clave(self):
+        r = self.client.get(reverse('concurso:camino_cuadernillo', args=['e11', 'matematicas']), {'n': 4})
+        self.assertEqual(r.status_code, 200)
+        habs = r.context['habs']
+        self.assertEqual(len(r.context['clave']), 4 * len(habs))
+        self.assertTrue(all(h['ejemplo'] for h in habs))
+        # Las preguntas de práctica no repiten el ejemplo resuelto ni se repiten entre sí.
+        ids = [p['id'] for h in habs for p in h['practica']]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertFalse({h['ejemplo']['id'] for h in habs} & set(ids))
+        self.assertContains(r, 'Clave de respuestas')
+        self.assertContains(r, 'Lo que debes saber')
+        # El mismo cuadernillo cada vez que se imprime.
+        r2 = self.client.get(reverse('concurso:camino_cuadernillo', args=['e11', 'matematicas']), {'n': 4})
+        self.assertEqual(ids, [p['id'] for h in r2.context['habs'] for p in h['practica']])

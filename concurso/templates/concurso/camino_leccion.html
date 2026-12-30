@@ -1,0 +1,25 @@
+{% extends base %}
+{% load static %}
+{% block page_title %}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'concurso/camino.css' %}">
+<link rel="stylesheet" href="{% static 'concurso/camino_leccion.css' %}">
+<div class="lc" id="lc" style="--acento:{{ a.color }}" data-practicar="{% url 'concurso:camino_area' etapa area %}?reto={{ h.nombre|urlencode }}"
+     data-siguiente="{% if siguiente %}{% url 'concurso:camino_leccion' etapa area siguiente %}{% endif %}">
+  <header class="lc-barra">
+    <a class="lc-volver" href="{% url 'concurso:camino_area' etapa area %}" title="Volver a la unidad"><i class="fas fa-arrow-left"></i><span>Volver</span></a>
+    <div class="lc-tit"><small>{{ e.meta }} · {{ a.nombre }} · Lección {{ n }} de {{ total }}</small><b>{{ h.nombre }}</b></div>
+    <a class="lc-imp" href="{% url 'concurso:camino_cuadernillo' etapa area %}" target="_blank" rel="noopener" title="Cuadernillo para imprimir"><i class="fas fa-print"></i><span>Cuadernillo</span></a>
+  </header>
+  <div class="lc-prog" aria-hidden="true"><b id="lc-prog"></b></div>
+  <main class="lc-escena" id="lc-escena" aria-live="polite" tabindex="-1"></main>
+  <footer class="lc-pie">
+    <button type="button" class="lc-nav" data-ir="-1" aria-label="Diapositiva anterior"><i class="fas fa-chevron-left"></i></button>
+    <div class="lc-puntos" id="lc-puntos" role="tablist" aria-label="Diapositivas"></div>
+    <button type="button" class="lc-nav lc-nav-sig" data-ir="1" aria-label="Siguiente"><span>Siguiente</span><i class="fas fa-chevron-right"></i></button>
+  </footer>
+</div>
+{{ diapos|json_script:"lc-datos" }}
+<script src="{% static 'concurso/camino_grafica.js' %}"></script>
+<script src="{% static 'concurso/camino_leccion.js' %}"></script>
+{% endblock %}

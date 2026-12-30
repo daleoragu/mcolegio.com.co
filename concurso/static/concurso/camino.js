@@ -270,6 +270,12 @@
     else if (acc === 'pizarra') pizarra();
     else if (acc === 'salir') { if (!estado || estado.i >= estado.lista.length || confirm('¿Salir? Se perderá este intento.')) cerrar(); }
   });
+  // Desde la lección (presentación) se llega con ?reto=<habilidad>: el reto de esa habilidad empieza solo.
+  (function () {
+    const reto = new URLSearchParams(location.search).get('reto');
+    const b = reto && [...raiz.querySelectorAll('[data-accion="practicar"][data-comp]')].find(x => x.dataset.comp === reto);
+    if (b) { history.replaceState(null, '', location.pathname); empezar('practica', {area: b.dataset.area, comp: reto}); }
+  })();
   // Teclado en el modo foco: A-D o 1-4 eligen; Enter comprueba o pasa a la siguiente.
   document.addEventListener('keydown', e => {
     if (!juego.classList.contains('cm-foco') || !estado || estado.i >= estado.lista.length) return;

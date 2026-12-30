@@ -1,0 +1,85 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuadernillo de {{ a.nombre }} · {{ e.meta }} · Mi camino al saber</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="{% static 'concurso/camino.css' %}">
+<link rel="stylesheet" href="{% static 'concurso/camino_cuadernillo.css' %}">
+</head>
+<body style="--acento:{{ a.color }}">
+<div class="cq-herr no-imp">
+  <a href="{% url 'concurso:camino_area' etapa area %}"><i class="fas fa-arrow-left"></i> Volver</a>
+  <form method="get" class="cq-n"><label>Preguntas por habilidad
+    <select name="n" onchange="this.form.submit()">{% for k in "3456789"|make_list %}<option value="{{ k }}"{% if por|stringformat:"s" == k %} selected{% endif %}>{{ k }}</option>{% endfor %}<option value="10"{% if por == 10 %} selected{% endif %}>10</option><option value="12"{% if por == 12 %} selected{% endif %}>12</option></select></label></form>
+  <label class="cq-chk"><input type="checkbox" id="cq-clave" checked> Incluir la clave al final</label>
+  <button type="button" onclick="window.print()"><i class="fas fa-print"></i> Imprimir o guardar en PDF</button>
+</div>
+
+<section class="cq-hoja cq-portada">
+  <p class="cq-marca"><i class="fas fa-route"></i> Mi camino al saber</p>
+  <h1>Cuadernillo de {{ a.nombre }}</h1>
+  <p class="cq-etapa">{{ e.meta }}</p>
+  {% if colegio %}<p class="cq-colegio">{{ colegio.nombre }}</p>{% endif %}
+  <div class="cq-datos"><span>Nombre: ______________________________________</span><span>Curso: __________</span><span>Fecha: __________</span></div>
+  <h2>Contenido</h2>
+  <ol class="cq-indice">{% if temas %}<li><b>Lo que debes saber</b><small> · ideas clave de {{ temas|length }} temáticas</small></li>{% endif %}{% for h in habs %}<li><b>{{ h.nombre }}</b>{% if h.peso %} <small>· cerca del {{ h.peso }} % de la prueba</small>{% endif %}<small> · {{ h.practica|length }} preguntas de práctica</small></li>{% endfor %}
+    <li class="cq-clave-ind"><b>Clave de respuestas</b></li></ol>
+  <div class="cq-como"><h3>Cómo usar este cuadernillo</h3>
+    <ol><li>Lee la lección de cada habilidad: qué evalúa, cómo reconocer la pregunta y el paso a paso.</li>
+      <li>Estudia el ejemplo resuelto: primero intenta responderlo y luego lee las pistas.</li>
+      <li>Resuelve la práctica sin mirar la clave y marca tus respuestas en la tabla de cada sección.</li>
+      <li>Al final, revisa la clave y lee la explicación de las que fallaste.</li></ol></div>
+  <p class="cq-pie">Preguntas y explicaciones propias de mcolegio para practicar. Los datos de las situaciones son inventados.</p>
+</section>
+
+{% if temas %}<section class="cq-hoja cq-hab">
+  <header class="cq-hab-cab"><small>{{ a.nombre }}</small><h2>Lo que debes saber</h2><p>Las ideas clave de cada temática de la unidad, antes de empezar las lecciones.</p></header>
+  <div class="cq-temas">{% for t in temas %}<div class="cq-caja"><h3><i class="fas fa-book-open"></i> {{ t.nombre }}</h3><ul>{% for x in t.ideas %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endfor %}</div>
+</section>{% endif %}
+
+{% for h in habs %}
+<section class="cq-hoja cq-hab">
+  <header class="cq-hab-cab"><small>{{ a.nombre }} · Lección {{ h.i }}</small><h2>{{ h.nombre }}</h2>{% if h.desc %}<p>{{ h.desc }}</p>{% endif %}</header>
+  {% if h.leccion %}
+  <div class="cq-dos">
+    <div class="cq-caja"><h3><i class="fas fa-bullseye"></i> Qué evalúa</h3><p>{{ h.leccion.que }}</p></div>
+    <div class="cq-caja"><h3><i class="fas fa-magnifying-glass"></i> Cómo reconocer la pregunta</h3><ul>{% for x in h.leccion.senales %}<li>{{ x }}</li>{% endfor %}</ul></div>
+  </div>
+  <div class="cq-caja cq-pasos"><h3><i class="fas fa-shoe-prints"></i> Paso a paso</h3><ol>{% for x in h.leccion.pasos %}<li>{{ x }}</li>{% endfor %}</ol></div>
+  {% endif %}
+  {% if h.leccion %}<div class="cq-caja cq-trampas"><h3><i class="fas fa-triangle-exclamation"></i> Cuidado con estas trampas</h3><ul>{% for x in h.leccion.trampas %}<li>{{ x }}</li>{% endfor %}</ul>
+    <p class="cq-consejo"><i class="fas fa-star"></i> {{ h.leccion.consejo }}</p></div>{% endif %}
+
+  {% if h.ejemplo %}{% with p=h.ejemplo %}
+  <div class="cq-ejemplo"><h3><i class="fas fa-pen-to-square"></i> Ejemplo resuelto</h3>
+    {% include 'concurso/includes/_cuadernillo_pregunta.html' with p=p num='' %}
+    <div class="cq-ej-sol">{% for x in p.pistas_txt %}<p><b>Pista {{ forloop.counter }}.</b> {{ x.t }}</p>{% endfor %}
+      <p class="cq-ej-resp"><b>Respuesta: {{ p.letra }}.</b> {{ p.expl }}</p></div>
+  </div>{% endwith %}{% endif %}
+
+  {% if h.practica %}
+  <div class="cq-practica"><h3><i class="fas fa-bolt"></i> Practica: {{ h.nombre }}</h3>
+    {% for p in h.practica %}{% include 'concurso/includes/_cuadernillo_pregunta.html' with p=p num=p.num %}{% endfor %}
+    <table class="cq-hoja-resp"><caption>Marca tus respuestas</caption><tbody>{% for p in h.practica %}<tr><th>{{ p.num }}</th>{% for l in "ABCD"|make_list %}<td><span>{{ l }}</span></td>{% endfor %}</tr>{% endfor %}</tbody></table>
+  </div>{% endif %}
+</section>
+{% endfor %}
+
+<section class="cq-hoja cq-clave" id="cq-sec-clave">
+  <h2>Clave de respuestas</h2>
+  <table><thead><tr><th>N.°</th><th>Resp.</th><th>Habilidad</th><th>Por qué</th></tr></thead>
+    <tbody>{% for c in clave %}<tr><td>{{ c.num }}</td><td class="cq-letra">{{ c.letra }}</td><td>{{ c.hab }}</td><td>{{ c.expl }}</td></tr>{% endfor %}</tbody></table>
+</section>
+
+<script src="{% static 'concurso/camino_grafica.js' %}"></script>
+<script>
+  document.querySelectorAll('[data-graf]').forEach(el => {
+    try { el.innerHTML = window.caminoGrafica(JSON.parse(el.dataset.graf)); } catch (e) { el.remove(); }
+  });
+  const chk = document.getElementById('cq-clave'), sec = document.getElementById('cq-sec-clave');
+  chk.addEventListener('change', () => { sec.hidden = !chk.checked; document.querySelector('.cq-clave-ind').hidden = !chk.checked; });
+</script>
+</body>
+</html>

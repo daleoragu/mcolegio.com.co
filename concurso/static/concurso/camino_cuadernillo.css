@@ -1,0 +1,72 @@
+/* Cuadernillo para imprimir de Mi camino al saber (carta o A4). */
+:root { --acento: #4f46e5; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #e5e7eb; font-family: 'Nunito', 'Segoe UI', Arial, sans-serif; color: #111827; font-size: 11.5pt; line-height: 1.45; }
+.cq-herr { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center;
+  padding: 10px 14px; background: #111827; color: #fff; }
+.cq-herr a, .cq-herr button { color: #fff; text-decoration: none; font-weight: 700; }
+.cq-herr button { background: var(--acento); border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.cq-herr select { margin-left: 6px; }
+.cq-n, .cq-chk { margin: 0; font-size: .9rem; }
+.cq-hoja { background: #fff; width: 21.59cm; max-width: 100%; margin: 18px auto; padding: 1.6cm 1.7cm; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.cq-portada { text-align: center; }
+.cq-marca { color: var(--acento); font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.cq-portada h1 { font-size: 26pt; margin: .3em 0 .1em; }
+.cq-etapa { font-size: 15pt; color: #374151; margin: 0; }
+.cq-colegio { font-weight: 700; }
+.cq-datos { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center; margin: 1.4em 0; }
+.cq-portada h2 { text-align: left; border-bottom: 2px solid var(--acento); padding-bottom: 4px; margin-top: 1.4em; }
+.cq-indice, .cq-como { text-align: left; }
+.cq-indice li { margin: .35em 0; }
+.cq-indice small { color: #6b7280; }
+.cq-como { background: #f8fafc; border-radius: 10px; padding: 10px 16px; margin-top: 1.2em; }
+.cq-como h3 { margin: .3em 0; }
+.cq-pie { color: #6b7280; font-size: 9pt; margin-top: 2em; }
+.cq-hab-cab { border-left: 6px solid var(--acento); padding-left: 12px; margin-bottom: 14px; }
+.cq-hab-cab small { color: #6b7280; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; }
+.cq-hab-cab h2 { margin: .1em 0; font-size: 19pt; }
+.cq-hab-cab p { margin: 0; color: #374151; }
+.cq-dos, .cq-temas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cq-caja { border: 1px solid #e5e7eb; border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; break-inside: avoid; }
+.cq-caja h3 { font-size: 12pt; margin: .2em 0 .4em; }
+.cq-caja h3 i { color: var(--acento); margin-right: 4px; }
+.cq-caja ul, .cq-caja ol { margin: 0; padding-left: 1.2em; }
+.cq-caja li { margin: .2em 0; }
+.cq-trampas { background: #fff7ed; border-color: #fed7aa; }
+.cq-trampas h3 i { color: #ea580c; }
+.cq-consejo { margin: .6em 0 0; font-weight: 700; }
+.cq-consejo i { color: #f59e0b; }
+.cq-ejemplo { border: 2px solid var(--acento); border-radius: 12px; padding: 10px 14px; margin: 14px 0; break-inside: avoid; }
+.cq-ejemplo > h3, .cq-practica > h3 { margin: .2em 0 .6em; }
+.cq-ej-sol { background: #f0fdf4; border-radius: 8px; padding: 6px 12px; }
+.cq-ej-sol p { margin: .35em 0; }
+.cq-practica > h3 { border-bottom: 2px solid var(--acento); padding-bottom: 4px; margin-top: 1em; }
+.cq-preg { display: flex; gap: 10px; margin: 12px 0; break-inside: avoid; }
+.cq-num { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--acento); color: #fff; display: grid; place-items: center; font-weight: 800; }
+.cq-preg-cuerpo { flex: 1; min-width: 0; }
+.cq-lugar { font-size: 9pt; color: #0f766e; font-weight: 700; }
+.cq-ctx { background: #f8fafc; border-radius: 8px; padding: 6px 10px; margin-bottom: 6px; }
+.cq-ctx p { margin: .3em 0; }
+.cq-img { display: block; max-width: 11cm; max-height: 6.5cm; object-fit: contain; margin: 4px 0 6px; border-radius: 6px; }
+.cq-graf { max-width: 12cm; }
+.cq-enun { font-weight: 700; margin: .3em 0; }
+.cq-ops { margin: 0; padding-left: 1.5em; }
+.cq-ops li { margin: .15em 0; }
+.cq-hoja-resp { border-collapse: collapse; margin: 14px 0 0; break-inside: avoid; }
+.cq-hoja-resp caption { text-align: left; font-weight: 700; margin-bottom: 4px; }
+.cq-hoja-resp th { padding: 2px 8px 2px 0; text-align: right; }
+.cq-hoja-resp td { padding: 2px 4px; }
+.cq-hoja-resp td span { display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid #374151; border-radius: 50%; font-size: 9pt; }
+.cq-clave table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+.cq-clave th, .cq-clave td { border: 1px solid #d1d5db; padding: 4px 6px; vertical-align: top; text-align: left; }
+.cq-clave thead th { background: #f3f4f6; }
+.cq-letra { font-weight: 800; text-align: center !important; }
+@media (max-width: 700px) { .cq-hoja { padding: 18px; } .cq-dos, .cq-temas { grid-template-columns: 1fr; } }
+@page { size: letter; margin: 1.4cm 1.5cm; }
+@media print {
+  body { background: #fff; }
+  .no-imp { display: none !important; }
+  .cq-hoja { box-shadow: none; margin: 0; padding: 0; width: auto; break-after: page; }
+  .cq-hoja:last-of-type { break-after: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
