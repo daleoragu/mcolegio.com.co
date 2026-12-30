@@ -1,0 +1,4787 @@
+[
+ {
+  "clave": "cb2-001",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Porcentajes",
+  "contexto": "Una institución tiene 840 estudiantes matriculados.",
+  "enunciado": "Si el 15 % de ellos cumple una condición, ¿cuántos la cumplen?",
+  "opciones": [
+   "126",
+   "714",
+   "1.260",
+   "56"
+  ],
+  "correcta": 0,
+  "explicacion": "El 15 % de una cantidad es la cantidad por 15/100: 840 × 15/100 = 126.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 2,
+  "por_que": [
+   "15 % de 840 = 840 × 15 ÷ 100 = 126.",
+   "Ese es el número que NO cumple la condición (840 − 126).",
+   "Se dividió entre 10 en lugar de 100.",
+   "Se dividió 840 entre 15; el porcentaje se calcula multiplicando por 15 y dividiendo entre 100."
+  ],
+  "pistas": [
+   "Porcentaje significa «de cada 100».",
+   "Calcule 840 × 15 y divida entre 100."
+  ]
+ },
+ {
+  "clave": "cb2-002",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Porcentajes",
+  "contexto": "Una institución tiene 1.250 libros de la biblioteca.",
+  "enunciado": "Si el 8 % de ellos cumple una condición, ¿cuántos la cumplen?",
+  "opciones": [
+   "1.150",
+   "100",
+   "1.000",
+   "156,2"
+  ],
+  "correcta": 1,
+  "explicacion": "El 8 % de una cantidad es la cantidad por 8/100: 1.250 × 8/100 = 100.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 2,
+  "por_que": [
+   "Ese es el número que NO cumple la condición (1.250 − 100).",
+   "8 % de 1.250 = 1.250 × 8 ÷ 100 = 100.",
+   "Se dividió entre 10 en lugar de 100.",
+   "Se dividió 1.250 entre 8; el porcentaje se calcula multiplicando por 8 y dividiendo entre 100."
+  ],
+  "pistas": [
+   "Porcentaje significa «de cada 100».",
+   "Calcule 1.250 × 8 y divida entre 100."
+  ]
+ },
+ {
+  "clave": "cb2-003",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Porcentajes",
+  "contexto": "Una institución tiene 360 familias encuestadas.",
+  "enunciado": "Si el 35 % de ellos cumple una condición, ¿cuántos la cumplen?",
+  "opciones": [
+   "234",
+   "1.260",
+   "126",
+   "10,3"
+  ],
+  "correcta": 2,
+  "explicacion": "El 35 % de una cantidad es la cantidad por 35/100: 360 × 35/100 = 126.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 2,
+  "por_que": [
+   "Ese es el número que NO cumple la condición (360 − 126).",
+   "Se dividió entre 10 en lugar de 100.",
+   "35 % de 360 = 360 × 35 ÷ 100 = 126.",
+   "Se dividió 360 entre 35; el porcentaje se calcula multiplicando por 35 y dividiendo entre 100."
+  ],
+  "pistas": [
+   "Porcentaje significa «de cada 100».",
+   "Calcule 360 × 35 y divida entre 100."
+  ]
+ },
+ {
+  "clave": "cb2-004",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Porcentajes",
+  "contexto": "Una institución tiene 2.400 almuerzos del PAE servidos en el mes.",
+  "enunciado": "Si el 12 % de ellos cumple una condición, ¿cuántos la cumplen?",
+  "opciones": [
+   "2.112",
+   "2.880",
+   "200",
+   "288"
+  ],
+  "correcta": 3,
+  "explicacion": "El 12 % de una cantidad es la cantidad por 12/100: 2.400 × 12/100 = 288.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 2,
+  "por_que": [
+   "Ese es el número que NO cumple la condición (2.400 − 288).",
+   "Se dividió entre 10 en lugar de 100.",
+   "Se dividió 2.400 entre 12; el porcentaje se calcula multiplicando por 12 y dividiendo entre 100.",
+   "12 % de 2.400 = 2.400 × 12 ÷ 100 = 288."
+  ],
+  "pistas": [
+   "Porcentaje significa «de cada 100».",
+   "Calcule 2.400 × 12 y divida entre 100."
+  ]
+ },
+ {
+  "clave": "cb2-005",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Porcentajes",
+  "contexto": "Una institución tiene 75 docentes de la institución.",
+  "enunciado": "Si el 60 % de ellos cumple una condición, ¿cuántos la cumplen?",
+  "opciones": [
+   "45",
+   "30",
+   "450",
+   "1,2"
+  ],
+  "correcta": 0,
+  "explicacion": "El 60 % de una cantidad es la cantidad por 60/100: 75 × 60/100 = 45.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 2,
+  "por_que": [
+   "60 % de 75 = 75 × 60 ÷ 100 = 45.",
+   "Ese es el número que NO cumple la condición (75 − 45).",
+   "Se dividió entre 10 en lugar de 100.",
+   "Se dividió 75 entre 60; el porcentaje se calcula multiplicando por 60 y dividiendo entre 100."
+  ],
+  "pistas": [
+   "Porcentaje significa «de cada 100».",
+   "Calcule 75 × 60 y divida entre 100."
+  ]
+ },
+ {
+  "clave": "cb2-006",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Porcentajes",
+  "contexto": "En un colegio, la matrícula pasó de 400 a 460 de un año a otro.",
+  "enunciado": "¿En qué porcentaje aumentó?",
+  "opciones": [
+   "13 %",
+   "15 %",
+   "60 %",
+   "115 %"
+  ],
+  "correcta": 1,
+  "explicacion": "El cambio porcentual es la diferencia dividida entre el valor inicial, por 100.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Se dividió entre el valor final; el cambio porcentual se mide sobre el valor inicial.",
+   "Variación = (460 − 400) ÷ 400 × 100 = 15 %.",
+   "Se tomó la diferencia absoluta como si fuera porcentaje.",
+   "Ese es el valor final como porcentaje del inicial, no el cambio."
+  ],
+  "pistas": [
+   "Primero halle la diferencia entre los dos valores.",
+   "Divida esa diferencia entre el valor de partida."
+  ]
+ },
+ {
+  "clave": "cb2-007",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Porcentajes",
+  "contexto": "En un colegio, los casos de inasistencia pasó de 250 a 200 de un año a otro.",
+  "enunciado": "¿En qué porcentaje disminuyó?",
+  "opciones": [
+   "25 %",
+   "50 %",
+   "20 %",
+   "80 %"
+  ],
+  "correcta": 2,
+  "explicacion": "El cambio porcentual es la diferencia dividida entre el valor inicial, por 100.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Se dividió entre el valor final; el cambio porcentual se mide sobre el valor inicial.",
+   "Se tomó la diferencia absoluta como si fuera porcentaje.",
+   "Variación = (200 − 250) ÷ 250 × 100 = 20 %.",
+   "Ese es el valor final como porcentaje del inicial, no el cambio."
+  ],
+  "pistas": [
+   "Primero halle la diferencia entre los dos valores.",
+   "Divida esa diferencia entre el valor de partida."
+  ]
+ },
+ {
+  "clave": "cb2-008",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Porcentajes",
+  "contexto": "En un colegio, el puntaje promedio pasó de 80 a 92 de un año a otro.",
+  "enunciado": "¿En qué porcentaje aumentó?",
+  "opciones": [
+   "13 %",
+   "12 %",
+   "115 %",
+   "15 %"
+  ],
+  "correcta": 3,
+  "explicacion": "El cambio porcentual es la diferencia dividida entre el valor inicial, por 100.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Se dividió entre el valor final; el cambio porcentual se mide sobre el valor inicial.",
+   "Se tomó la diferencia absoluta como si fuera porcentaje.",
+   "Ese es el valor final como porcentaje del inicial, no el cambio.",
+   "Variación = (92 − 80) ÷ 80 × 100 = 15 %."
+  ],
+  "pistas": [
+   "Primero halle la diferencia entre los dos valores.",
+   "Divida esa diferencia entre el valor de partida."
+  ]
+ },
+ {
+  "clave": "cb2-009",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Porcentajes",
+  "contexto": "En un colegio, el gasto en fotocopias pasó de 1.500 a 1.200 de un año a otro.",
+  "enunciado": "¿En qué porcentaje disminuyó?",
+  "opciones": [
+   "20 %",
+   "25 %",
+   "300 %",
+   "80 %"
+  ],
+  "correcta": 0,
+  "explicacion": "El cambio porcentual es la diferencia dividida entre el valor inicial, por 100.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Variación = (1.200 − 1.500) ÷ 1.500 × 100 = 20 %.",
+   "Se dividió entre el valor final; el cambio porcentual se mide sobre el valor inicial.",
+   "Se tomó la diferencia absoluta como si fuera porcentaje.",
+   "Ese es el valor final como porcentaje del inicial, no el cambio."
+  ],
+  "pistas": [
+   "Primero halle la diferencia entre los dos valores.",
+   "Divida esa diferencia entre el valor de partida."
+  ]
+ },
+ {
+  "clave": "cb2-010",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Porcentajes",
+  "contexto": "En un colegio, los estudiantes que leen en casa pasó de 64 a 80 de un año a otro.",
+  "enunciado": "¿En qué porcentaje aumentó?",
+  "opciones": [
+   "20 %",
+   "25 %",
+   "16 %",
+   "125 %"
+  ],
+  "correcta": 1,
+  "explicacion": "El cambio porcentual es la diferencia dividida entre el valor inicial, por 100.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Se dividió entre el valor final; el cambio porcentual se mide sobre el valor inicial.",
+   "Variación = (80 − 64) ÷ 64 × 100 = 25 %.",
+   "Se tomó la diferencia absoluta como si fuera porcentaje.",
+   "Ese es el valor final como porcentaje del inicial, no el cambio."
+  ],
+  "pistas": [
+   "Primero halle la diferencia entre los dos valores.",
+   "Divida esa diferencia entre el valor de partida."
+  ]
+ },
+ {
+  "clave": "cb2-011",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Porcentajes",
+  "contexto": "Un uniforme cuesta $80.000. La tienda aplica un descuento del 20 % y, sobre ese nuevo precio, otro del 10 %.",
+  "enunciado": "¿Cuál es el descuento total sobre el precio original?",
+  "opciones": [
+   "30 %",
+   "72 %",
+   "28 %",
+   "20 %"
+  ],
+  "correcta": 2,
+  "explicacion": "Precio final = 80.000 × 0.8 × 0.9 = $57.600; descuento total = 28 %.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "Los descuentos sucesivos no se suman: el segundo se aplica sobre un precio ya rebajado.",
+   "Ese es el porcentaje que se paga, no el que se descuenta.",
+   "Queda el 80 % del 90 %: 72 % del precio; el descuento total es 28 %.",
+   "Solo se tuvo en cuenta el primer descuento."
+  ],
+  "pistas": [
+   "Calcule primero el precio después del primer descuento.",
+   "Aplique el segundo descuento sobre ese precio."
+  ]
+ },
+ {
+  "clave": "cb2-012",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Porcentajes",
+  "contexto": "Un uniforme cuesta $150.000. La tienda aplica un descuento del 30 % y, sobre ese nuevo precio, otro del 20 %.",
+  "enunciado": "¿Cuál es el descuento total sobre el precio original?",
+  "opciones": [
+   "50 %",
+   "56 %",
+   "30 %",
+   "44 %"
+  ],
+  "correcta": 3,
+  "explicacion": "Precio final = 150.000 × 0.7 × 0.8 = $84.000; descuento total = 44 %.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "Los descuentos sucesivos no se suman: el segundo se aplica sobre un precio ya rebajado.",
+   "Ese es el porcentaje que se paga, no el que se descuenta.",
+   "Solo se tuvo en cuenta el primer descuento.",
+   "Queda el 70 % del 80 %: 56 % del precio; el descuento total es 44 %."
+  ],
+  "pistas": [
+   "Calcule primero el precio después del primer descuento.",
+   "Aplique el segundo descuento sobre ese precio."
+  ]
+ },
+ {
+  "clave": "cb2-013",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Porcentajes",
+  "contexto": "Un uniforme cuesta $60.000. La tienda aplica un descuento del 25 % y, sobre ese nuevo precio, otro del 10 %.",
+  "enunciado": "¿Cuál es el descuento total sobre el precio original?",
+  "opciones": [
+   "32,5 %",
+   "35 %",
+   "67,5 %",
+   "25 %"
+  ],
+  "correcta": 0,
+  "explicacion": "Precio final = 60.000 × 0.75 × 0.9 = $40.500; descuento total = 32,5 %.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "Queda el 75 % del 90 %: 67,5 % del precio; el descuento total es 32,5 %.",
+   "Los descuentos sucesivos no se suman: el segundo se aplica sobre un precio ya rebajado.",
+   "Ese es el porcentaje que se paga, no el que se descuenta.",
+   "Solo se tuvo en cuenta el primer descuento."
+  ],
+  "pistas": [
+   "Calcule primero el precio después del primer descuento.",
+   "Aplique el segundo descuento sobre ese precio."
+  ]
+ },
+ {
+  "clave": "cb2-014",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Promedios",
+  "contexto": "Un estudiante tiene estas notas: 3,5, 4, 2,8. Le falta una nota más y todas valen lo mismo.",
+  "enunciado": "¿Qué nota necesita en la última para que el promedio sea exactamente 3,6?",
+  "opciones": [
+   "3,6",
+   "4,1",
+   "3,77",
+   "3,43"
+  ],
+  "correcta": 1,
+  "explicacion": "Promedio × número de notas = suma de notas. Se despeja la nota que falta.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Sacar la nota del promedio deseado no basta si las anteriores están por debajo (o por encima) de ella.",
+   "La suma necesaria es 3,6 × 4 = 14,4; tiene 10,3; le faltan 4,1.",
+   "Se compensó contra el promedio actual como si valiera una sola nota; cada nota anterior pesa por separado.",
+   "Ese es el promedio actual, no la nota que falta."
+  ],
+  "pistas": [
+   "Piense en la suma total que deben tener las notas.",
+   "Multiplique 3,6 por 4."
+  ]
+ },
+ {
+  "clave": "cb2-015",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Promedios",
+  "contexto": "Un estudiante tiene estas notas: 4,2, 3,1, 3,9, 2,6. Le falta una nota más y todas valen lo mismo.",
+  "enunciado": "¿Qué nota necesita en la última para que el promedio sea exactamente 3,5?",
+  "opciones": [
+   "3,5",
+   "3,55",
+   "3,7",
+   "3,45"
+  ],
+  "correcta": 2,
+  "explicacion": "Promedio × número de notas = suma de notas. Se despeja la nota que falta.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Sacar la nota del promedio deseado no basta si las anteriores están por debajo (o por encima) de ella.",
+   "Se compensó contra el promedio actual como si valiera una sola nota; cada nota anterior pesa por separado.",
+   "La suma necesaria es 3,5 × 5 = 17,5; tiene 13,8; le faltan 3,7.",
+   "Ese es el promedio actual, no la nota que falta."
+  ],
+  "pistas": [
+   "Piense en la suma total que deben tener las notas.",
+   "Multiplique 3,5 por 5."
+  ]
+ },
+ {
+  "clave": "cb2-016",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Promedios",
+  "contexto": "Un estudiante tiene estas notas: 2,9, 3,4. Le falta una nota más y todas valen lo mismo.",
+  "enunciado": "¿Qué nota necesita en la última para que el promedio sea exactamente 3,5?",
+  "opciones": [
+   "3,5",
+   "3,85",
+   "3,15",
+   "4,2"
+  ],
+  "correcta": 3,
+  "explicacion": "Promedio × número de notas = suma de notas. Se despeja la nota que falta.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Sacar la nota del promedio deseado no basta si las anteriores están por debajo (o por encima) de ella.",
+   "Se compensó contra el promedio actual como si valiera una sola nota; cada nota anterior pesa por separado.",
+   "Ese es el promedio actual, no la nota que falta.",
+   "La suma necesaria es 3,5 × 3 = 10,5; tiene 6,3; le faltan 4,2."
+  ],
+  "pistas": [
+   "Piense en la suma total que deben tener las notas.",
+   "Multiplique 3,5 por 3."
+  ]
+ },
+ {
+  "clave": "cb2-017",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Promedios",
+  "contexto": "Un estudiante tiene estas notas: 3, 3,8, 4,4. Le falta una nota más y todas valen lo mismo.",
+  "enunciado": "¿Qué nota necesita en la última para que el promedio sea exactamente 3,8?",
+  "opciones": [
+   "4",
+   "3,8",
+   "3,87",
+   "3,73"
+  ],
+  "correcta": 0,
+  "explicacion": "Promedio × número de notas = suma de notas. Se despeja la nota que falta.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "La suma necesaria es 3,8 × 4 = 15,2; tiene 11,2; le faltan 4.",
+   "Sacar la nota del promedio deseado no basta si las anteriores están por debajo (o por encima) de ella.",
+   "Se compensó contra el promedio actual como si valiera una sola nota; cada nota anterior pesa por separado.",
+   "Ese es el promedio actual, no la nota que falta."
+  ],
+  "pistas": [
+   "Piense en la suma total que deben tener las notas.",
+   "Multiplique 3,8 por 4."
+  ]
+ },
+ {
+  "clave": "cb2-018",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Promedios",
+  "contexto": "El grupo A, de 30 estudiantes, obtuvo promedio 3,8; el grupo B, de 20, obtuvo 3,2.",
+  "enunciado": "¿Cuál es el promedio de los dos grupos juntos?",
+  "opciones": [
+   "3,5",
+   "3,56",
+   "3,44",
+   "7"
+  ],
+  "correcta": 1,
+  "explicacion": "Promedio ponderado: suma de (promedio × tamaño) entre el total de estudiantes.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Promediar los dos promedios ignora que los grupos tienen distinto número de estudiantes.",
+   "(3,8 × 30 + 3,2 × 20) ÷ 50 = 3,56: cada grupo pesa según su tamaño.",
+   "Se cruzaron los tamaños: cada promedio se multiplicó por el tamaño del otro grupo.",
+   "Se sumaron los promedios sin dividir."
+  ],
+  "pistas": [
+   "¿Los dos grupos tienen el mismo tamaño?",
+   "Halle la suma de notas de cada grupo."
+  ]
+ },
+ {
+  "clave": "cb2-019",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Promedios",
+  "contexto": "El grupo A, de 25 estudiantes, obtuvo promedio 4; el grupo B, de 15, obtuvo 3.",
+  "enunciado": "¿Cuál es el promedio de los dos grupos juntos?",
+  "opciones": [
+   "3,5",
+   "3,38",
+   "3,62",
+   "7"
+  ],
+  "correcta": 2,
+  "explicacion": "Promedio ponderado: suma de (promedio × tamaño) entre el total de estudiantes.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Promediar los dos promedios ignora que los grupos tienen distinto número de estudiantes.",
+   "Se cruzaron los tamaños: cada promedio se multiplicó por el tamaño del otro grupo.",
+   "(4 × 25 + 3 × 15) ÷ 40 = 3,62: cada grupo pesa según su tamaño.",
+   "Se sumaron los promedios sin dividir."
+  ],
+  "pistas": [
+   "¿Los dos grupos tienen el mismo tamaño?",
+   "Halle la suma de notas de cada grupo."
+  ]
+ },
+ {
+  "clave": "cb2-020",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Promedios",
+  "contexto": "El grupo A, de 40 estudiantes, obtuvo promedio 3,5; el grupo B, de 10, obtuvo 4,1.",
+  "enunciado": "¿Cuál es el promedio de los dos grupos juntos?",
+  "opciones": [
+   "3,8",
+   "3,98",
+   "7,6",
+   "3,62"
+  ],
+  "correcta": 3,
+  "explicacion": "Promedio ponderado: suma de (promedio × tamaño) entre el total de estudiantes.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Promediar los dos promedios ignora que los grupos tienen distinto número de estudiantes.",
+   "Se cruzaron los tamaños: cada promedio se multiplicó por el tamaño del otro grupo.",
+   "Se sumaron los promedios sin dividir.",
+   "(3,5 × 40 + 4,1 × 10) ÷ 50 = 3,62: cada grupo pesa según su tamaño."
+  ],
+  "pistas": [
+   "¿Los dos grupos tienen el mismo tamaño?",
+   "Halle la suma de notas de cada grupo."
+  ]
+ },
+ {
+  "clave": "cb2-021",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Proporcionalidad",
+  "contexto": "4 docentes revisan todas las pruebas de un simulacro en 6 horas, trabajando al mismo ritmo.",
+  "enunciado": "¿Cuántas horas tardarían 8 docentes?",
+  "opciones": [
+   "3",
+   "12",
+   "2",
+   "6"
+  ],
+  "correcta": 0,
+  "explicacion": "Cuando una magnitud aumenta y la otra disminuye en la misma proporción, su producto es constante.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Es proporcionalidad inversa: 4 × 6 = 24 horas-docente; 24 ÷ 8 = 3.",
+   "Se trató como directa: más docentes no tardan más.",
+   "Se restó o sumó la diferencia de docentes a las horas; la relación es multiplicativa.",
+   "El tiempo cambia si cambia el número de personas."
+  ],
+  "pistas": [
+   "¿Más docentes tardan más o menos?",
+   "Calcule el trabajo total en horas-docente."
+  ]
+ },
+ {
+  "clave": "cb2-022",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Proporcionalidad",
+  "contexto": "3 docentes revisan todas las pruebas de un simulacro en 10 horas, trabajando al mismo ritmo.",
+  "enunciado": "¿Cuántas horas tardarían 5 docentes?",
+  "opciones": [
+   "16,67",
+   "6",
+   "8",
+   "10"
+  ],
+  "correcta": 1,
+  "explicacion": "Cuando una magnitud aumenta y la otra disminuye en la misma proporción, su producto es constante.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Se trató como directa: más docentes no tardan más.",
+   "Es proporcionalidad inversa: 3 × 10 = 30 horas-docente; 30 ÷ 5 = 6.",
+   "Se restó o sumó la diferencia de docentes a las horas; la relación es multiplicativa.",
+   "El tiempo cambia si cambia el número de personas."
+  ],
+  "pistas": [
+   "¿Más docentes tardan más o menos?",
+   "Calcule el trabajo total en horas-docente."
+  ]
+ },
+ {
+  "clave": "cb2-023",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Proporcionalidad",
+  "contexto": "6 docentes revisan todas las pruebas de un simulacro en 8 horas, trabajando al mismo ritmo.",
+  "enunciado": "¿Cuántas horas tardarían 4 docentes?",
+  "opciones": [
+   "5,33",
+   "10",
+   "12",
+   "8"
+  ],
+  "correcta": 2,
+  "explicacion": "Cuando una magnitud aumenta y la otra disminuye en la misma proporción, su producto es constante.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Se trató como directa: más docentes no tardan más.",
+   "Se restó o sumó la diferencia de docentes a las horas; la relación es multiplicativa.",
+   "Es proporcionalidad inversa: 6 × 8 = 48 horas-docente; 48 ÷ 4 = 12.",
+   "El tiempo cambia si cambia el número de personas."
+  ],
+  "pistas": [
+   "¿Más docentes tardan más o menos?",
+   "Calcule el trabajo total en horas-docente."
+  ]
+ },
+ {
+  "clave": "cb2-024",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Proporcionalidad",
+  "contexto": "Por 12 cuadernos se pagaron $54.000.",
+  "enunciado": "Al mismo precio por unidad, ¿cuánto se paga por 20 cuadernos?",
+  "opciones": [
+   "$54.000",
+   "$32.400",
+   "$36.000",
+   "$90.000"
+  ],
+  "correcta": 3,
+  "explicacion": "Proporcionalidad directa: se halla el valor de una unidad y se multiplica.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 2,
+  "por_que": [
+   "Se usó solo la parte entera de cuántas veces cabe la cantidad inicial en la nueva.",
+   "Se aplicó una relación inversa: a más cuadernos, más costo.",
+   "Ese es solo el costo de los cuadernos adicionales.",
+   "Precio unitario $4.500; por 20: $90.000."
+  ],
+  "pistas": [
+   "Halle cuánto vale un cuaderno."
+  ]
+ },
+ {
+  "clave": "cb2-025",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Proporcionalidad",
+  "contexto": "Por 8 cuadernos se pagaron $36.000.",
+  "enunciado": "Al mismo precio por unidad, ¿cuánto se paga por 30 cuadernos?",
+  "opciones": [
+   "$135.000",
+   "$108.000",
+   "$9.600",
+   "$99.000"
+  ],
+  "correcta": 0,
+  "explicacion": "Proporcionalidad directa: se halla el valor de una unidad y se multiplica.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 2,
+  "por_que": [
+   "Precio unitario $4.500; por 30: $135.000.",
+   "Se usó solo la parte entera de cuántas veces cabe la cantidad inicial en la nueva.",
+   "Se aplicó una relación inversa: a más cuadernos, más costo.",
+   "Ese es solo el costo de los cuadernos adicionales."
+  ],
+  "pistas": [
+   "Halle cuánto vale un cuaderno."
+  ]
+ },
+ {
+  "clave": "cb2-026",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Proporcionalidad",
+  "contexto": "Por 25 cuadernos se pagaron $95.000.",
+  "enunciado": "Al mismo precio por unidad, ¿cuánto se paga por 40 cuadernos?",
+  "opciones": [
+   "$95.000",
+   "$152.000",
+   "$59.375",
+   "$57.000"
+  ],
+  "correcta": 1,
+  "explicacion": "Proporcionalidad directa: se halla el valor de una unidad y se multiplica.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 2,
+  "por_que": [
+   "Se usó solo la parte entera de cuántas veces cabe la cantidad inicial en la nueva.",
+   "Precio unitario $3.800; por 40: $152.000.",
+   "Se aplicó una relación inversa: a más cuadernos, más costo.",
+   "Ese es solo el costo de los cuadernos adicionales."
+  ],
+  "pistas": [
+   "Halle cuánto vale un cuaderno."
+  ]
+ },
+ {
+  "clave": "cb2-027",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Razones",
+  "contexto": "En un curso hay 18 niñas y 12 niños.",
+  "enunciado": "¿Cuál es la razón entre niñas y total de estudiantes, simplificada?",
+  "opciones": [
+   "3:2",
+   "2:5",
+   "3:5",
+   "5:3"
+  ],
+  "correcta": 2,
+  "explicacion": "Una razón compara dos cantidades en el orden en que se nombran; se simplifica dividiendo por el máximo común divisor.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 2,
+  "por_que": [
+   "Esa es la razón niñas : niños, no niñas : total.",
+   "Esa es la razón niños : total.",
+   "Niñas : total = 18:30, que se simplifica a 3:5.",
+   "Se invirtió el orden: total : niñas."
+  ],
+  "pistas": [
+   "Halle primero el total de estudiantes.",
+   "Respete el orden: primero niñas, luego total."
+  ]
+ },
+ {
+  "clave": "cb2-028",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Razones",
+  "contexto": "En un curso hay 21 niñas y 14 niños.",
+  "enunciado": "¿Cuál es la razón entre niñas y total de estudiantes, simplificada?",
+  "opciones": [
+   "3:2",
+   "2:5",
+   "5:3",
+   "3:5"
+  ],
+  "correcta": 3,
+  "explicacion": "Una razón compara dos cantidades en el orden en que se nombran; se simplifica dividiendo por el máximo común divisor.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 2,
+  "por_que": [
+   "Esa es la razón niñas : niños, no niñas : total.",
+   "Esa es la razón niños : total.",
+   "Se invirtió el orden: total : niñas.",
+   "Niñas : total = 21:35, que se simplifica a 3:5."
+  ],
+  "pistas": [
+   "Halle primero el total de estudiantes.",
+   "Respete el orden: primero niñas, luego total."
+  ]
+ },
+ {
+  "clave": "cb2-029",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Razones",
+  "contexto": "En un curso hay 15 niñas y 25 niños.",
+  "enunciado": "¿Cuál es la razón entre niñas y total de estudiantes, simplificada?",
+  "opciones": [
+   "3:8",
+   "3:5",
+   "5:8",
+   "8:3"
+  ],
+  "correcta": 0,
+  "explicacion": "Una razón compara dos cantidades en el orden en que se nombran; se simplifica dividiendo por el máximo común divisor.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 2,
+  "por_que": [
+   "Niñas : total = 15:40, que se simplifica a 3:8.",
+   "Esa es la razón niñas : niños, no niñas : total.",
+   "Esa es la razón niños : total.",
+   "Se invirtió el orden: total : niñas."
+  ],
+  "pistas": [
+   "Halle primero el total de estudiantes.",
+   "Respete el orden: primero niñas, luego total."
+  ]
+ },
+ {
+  "clave": "cb2-030",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Razones",
+  "contexto": "En un curso hay 24 niñas y 16 niños.",
+  "enunciado": "¿Cuál es la razón entre niñas y total de estudiantes, simplificada?",
+  "opciones": [
+   "3:2",
+   "3:5",
+   "2:5",
+   "5:3"
+  ],
+  "correcta": 1,
+  "explicacion": "Una razón compara dos cantidades en el orden en que se nombran; se simplifica dividiendo por el máximo común divisor.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 2,
+  "por_que": [
+   "Esa es la razón niñas : niños, no niñas : total.",
+   "Niñas : total = 24:40, que se simplifica a 3:5.",
+   "Esa es la razón niños : total.",
+   "Se invirtió el orden: total : niñas."
+  ],
+  "pistas": [
+   "Halle primero el total de estudiantes.",
+   "Respete el orden: primero niñas, luego total."
+  ]
+ },
+ {
+  "clave": "cb2-031",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Razones",
+  "contexto": "Un fondo de $450 mil se reparte entre primaria y secundaria en razón 2:3.",
+  "enunciado": "¿Cuánto le corresponde a primaria (en miles de pesos)?",
+  "opciones": [
+   "270",
+   "300",
+   "180",
+   "225"
+  ],
+  "correcta": 2,
+  "explicacion": "Repartir en razón a:b es dividir el total en a + b partes iguales.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Esa es la parte de secundaria.",
+   "Se tomó la razón como fracción 2/3 del total; las partes son 2 de 5.",
+   "2 + 3 = 5 partes; cada parte vale 90; primaria: 2 × 90 = 180.",
+   "Se repartió por partes iguales."
+  ],
+  "pistas": [
+   "¿En cuántas partes iguales queda dividido el total?"
+  ]
+ },
+ {
+  "clave": "cb2-032",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Razones",
+  "contexto": "Un fondo de $640 mil se reparte entre primaria y secundaria en razón 3:5.",
+  "enunciado": "¿Cuánto le corresponde a primaria (en miles de pesos)?",
+  "opciones": [
+   "400",
+   "384",
+   "320",
+   "240"
+  ],
+  "correcta": 3,
+  "explicacion": "Repartir en razón a:b es dividir el total en a + b partes iguales.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Esa es la parte de secundaria.",
+   "Se tomó la razón como fracción 3/5 del total; las partes son 3 de 8.",
+   "Se repartió por partes iguales.",
+   "3 + 5 = 8 partes; cada parte vale 80; primaria: 3 × 80 = 240."
+  ],
+  "pistas": [
+   "¿En cuántas partes iguales queda dividido el total?"
+  ]
+ },
+ {
+  "clave": "cb2-033",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Razones",
+  "contexto": "Un fondo de $250 mil se reparte entre primaria y secundaria en razón 4:1.",
+  "enunciado": "¿Cuánto le corresponde a primaria (en miles de pesos)?",
+  "opciones": [
+   "200",
+   "50",
+   "1.000",
+   "125"
+  ],
+  "correcta": 0,
+  "explicacion": "Repartir en razón a:b es dividir el total en a + b partes iguales.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "4 + 1 = 5 partes; cada parte vale 50; primaria: 4 × 50 = 200.",
+   "Esa es la parte de secundaria.",
+   "Se tomó la razón como fracción 4/1 del total; las partes son 4 de 5.",
+   "Se repartió por partes iguales."
+  ],
+  "pistas": [
+   "¿En cuántas partes iguales queda dividido el total?"
+  ]
+ },
+ {
+  "clave": "cb2-034",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Conteo y probabilidad",
+  "contexto": "De 8 estudiantes se eligen 3 representantes, sin cargos distintos (el orden no importa).",
+  "enunciado": "¿De cuántas maneras se puede hacer la elección?",
+  "opciones": [
+   "336",
+   "56",
+   "24",
+   "512"
+  ],
+  "correcta": 1,
+  "explicacion": "Si el orden no importa y no hay repetición, se usan combinaciones: n! ÷ (k!(n − k)!).\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "Esa cuenta considera el orden (permutaciones); aquí todos tienen el mismo papel.",
+   "Combinaciones: C(8,3) = 56.",
+   "Multiplicar estudiantes por cargos no cuenta los grupos posibles.",
+   "Esa cuenta permite repetir al mismo estudiante y considera el orden."
+  ],
+  "pistas": [
+   "¿Importa el orden en que se eligen?",
+   "Cuente con orden y luego divida entre las formas de ordenar el grupo."
+  ]
+ },
+ {
+  "clave": "cb2-035",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Conteo y probabilidad",
+  "contexto": "De 10 estudiantes se eligen 2 monitores, sin cargos distintos (el orden no importa).",
+  "enunciado": "¿De cuántas maneras se puede hacer la elección?",
+  "opciones": [
+   "90",
+   "20",
+   "45",
+   "100"
+  ],
+  "correcta": 2,
+  "explicacion": "Si el orden no importa y no hay repetición, se usan combinaciones: n! ÷ (k!(n − k)!).\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "Esa cuenta considera el orden (permutaciones); aquí todos tienen el mismo papel.",
+   "Multiplicar estudiantes por cargos no cuenta los grupos posibles.",
+   "Combinaciones: C(10,2) = 45.",
+   "Esa cuenta permite repetir al mismo estudiante y considera el orden."
+  ],
+  "pistas": [
+   "¿Importa el orden en que se eligen?",
+   "Cuente con orden y luego divida entre las formas de ordenar el grupo."
+  ]
+ },
+ {
+  "clave": "cb2-036",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Conteo y probabilidad",
+  "contexto": "De 7 estudiantes se eligen 4 integrantes de un comité, sin cargos distintos (el orden no importa).",
+  "enunciado": "¿De cuántas maneras se puede hacer la elección?",
+  "opciones": [
+   "840",
+   "28",
+   "2.401",
+   "35"
+  ],
+  "correcta": 3,
+  "explicacion": "Si el orden no importa y no hay repetición, se usan combinaciones: n! ÷ (k!(n − k)!).\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "Esa cuenta considera el orden (permutaciones); aquí todos tienen el mismo papel.",
+   "Multiplicar estudiantes por cargos no cuenta los grupos posibles.",
+   "Esa cuenta permite repetir al mismo estudiante y considera el orden.",
+   "Combinaciones: C(7,4) = 35."
+  ],
+  "pistas": [
+   "¿Importa el orden en que se eligen?",
+   "Cuente con orden y luego divida entre las formas de ordenar el grupo."
+  ]
+ },
+ {
+  "clave": "cb2-037",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Conteo y probabilidad",
+  "contexto": "En una bolsa hay 3 fichas rojas, 5 azules y 2 verdes. Se saca una al azar.",
+  "enunciado": "¿Cuál es la probabilidad de que NO sea roja?",
+  "opciones": [
+   "7/10",
+   "3/10",
+   "1/2",
+   "7 a 3"
+  ],
+  "correcta": 0,
+  "explicacion": "Probabilidad = casos favorables ÷ casos posibles; «no roja» incluye azules y verdes.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 2,
+  "por_que": [
+   "No rojas: 7 de 10 = 7/10.",
+   "Esa es la probabilidad de que SÍ sea roja.",
+   "Solo se contaron las azules; las verdes tampoco son rojas.",
+   "Se comparó con las rojas en lugar del total: eso es una razón, no una probabilidad."
+  ],
+  "pistas": [
+   "¿Cuántas fichas no son rojas?",
+   "Divida entre el total de fichas."
+  ]
+ },
+ {
+  "clave": "cb2-038",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Conteo y probabilidad",
+  "contexto": "En una bolsa hay 4 fichas rojas, 5 azules y 1 verdes. Se saca una al azar.",
+  "enunciado": "¿Cuál es la probabilidad de que NO sea roja?",
+  "opciones": [
+   "2/5",
+   "3/5",
+   "1/2",
+   "6 a 4"
+  ],
+  "correcta": 1,
+  "explicacion": "Probabilidad = casos favorables ÷ casos posibles; «no roja» incluye azules y verdes.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 2,
+  "por_que": [
+   "Esa es la probabilidad de que SÍ sea roja.",
+   "No rojas: 6 de 10 = 3/5.",
+   "Solo se contaron las azules; las verdes tampoco son rojas.",
+   "Se comparó con las rojas en lugar del total: eso es una razón, no una probabilidad."
+  ],
+  "pistas": [
+   "¿Cuántas fichas no son rojas?",
+   "Divida entre el total de fichas."
+  ]
+ },
+ {
+  "clave": "cb2-039",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Conteo y probabilidad",
+  "contexto": "En una bolsa hay 6 fichas rojas, 3 azules y 1 verdes. Se saca una al azar.",
+  "enunciado": "¿Cuál es la probabilidad de que NO sea roja?",
+  "opciones": [
+   "3/5",
+   "3/10",
+   "2/5",
+   "4 a 6"
+  ],
+  "correcta": 2,
+  "explicacion": "Probabilidad = casos favorables ÷ casos posibles; «no roja» incluye azules y verdes.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 2,
+  "por_que": [
+   "Esa es la probabilidad de que SÍ sea roja.",
+   "Solo se contaron las azules; las verdes tampoco son rojas.",
+   "No rojas: 4 de 10 = 2/5.",
+   "Se comparó con las rojas en lugar del total: eso es una razón, no una probabilidad."
+  ],
+  "pistas": [
+   "¿Cuántas fichas no son rojas?",
+   "Divida entre el total de fichas."
+  ]
+ },
+ {
+  "clave": "cb2-040",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Conteo y probabilidad",
+  "contexto": "Un docente lanza dos monedas para decidir el orden de exposición.",
+  "enunciado": "¿Cuál es la probabilidad de obtener exactamente una cara?",
+  "opciones": [
+   "1/3",
+   "1/4",
+   "3/4",
+   "1/2"
+  ],
+  "correcta": 3,
+  "explicacion": "Liste los cuatro resultados equiprobables y cuente los favorables.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Se contaron tres resultados (dos caras, una, ninguna) como si fueran igual de probables.",
+   "Esa es la probabilidad de un resultado concreto, como CS.",
+   "Esa es la probabilidad de al menos una cara.",
+   "Casos: CC, CS, SC, SS. Exactamente una cara: CS y SC, 2 de 4 = 1/2."
+  ],
+  "pistas": [
+   "Escriba todos los resultados posibles.",
+   "¿CS y SC son resultados distintos?"
+  ]
+ },
+ {
+  "clave": "cb2-041",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Interpretación de tablas",
+  "contexto": "Estudiantes que presentaron un simulacro y los que lo aprobaron, por grado:\n\n| Grado | Presentaron | Aprobaron |\n|---|---|---|\n| 6.° | 120 | 96 |\n| 7.° | 110 | 77 |\n| 8.° | 100 | 85 |\n| 9.° | 90 | 54 |",
+  "enunciado": "¿Qué grado tuvo el mayor porcentaje de aprobación?",
+  "opciones": [
+   "8.°",
+   "6.°",
+   "9.°",
+   "7.°"
+  ],
+  "correcta": 0,
+  "explicacion": "Para comparar grupos de distinto tamaño se usan porcentajes, no cantidades absolutas.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Porcentajes: 6.° 80 %, 7.° 70 %, 8.° 85 %, 9.° 60 %. El mayor es 8.°.",
+   "Tiene más aprobados en número, pero no en porcentaje.",
+   "Es el grado con menor porcentaje de aprobación.",
+   "Su porcentaje es menor que el del grado con mejor tasa."
+  ],
+  "pistas": [
+   "Calcule aprobados ÷ presentaron en cada grado."
+  ]
+ },
+ {
+  "clave": "cb2-042",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Interpretación de tablas",
+  "contexto": "Estudiantes que presentaron un simulacro y los que lo aprobaron, por grado:\n\n| Grado | Presentaron | Aprobaron |\n|---|---|---|\n| 6.° | 120 | 96 |\n| 7.° | 110 | 77 |\n| 8.° | 100 | 85 |\n| 9.° | 90 | 54 |",
+  "enunciado": "¿Qué porcentaje del total de estudiantes que presentaron el simulacro lo reprobó?",
+  "opciones": [
+   "74,3 %",
+   "25,7 %",
+   "108 %",
+   "26,2 %"
+  ],
+  "correcta": 1,
+  "explicacion": "Se suman los totales de la tabla y se calcula el porcentaje sobre el total.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "Ese es el porcentaje que aprobó.",
+   "Reprobaron 108 de 420: 25,7 %.",
+   "Ese es el número de estudiantes que reprobó, no el porcentaje.",
+   "Se promediaron los porcentajes de los grados sin tener en cuenta su tamaño."
+  ],
+  "pistas": [
+   "Sume la columna «Presentaron» y la columna «Aprobaron»."
+  ]
+ },
+ {
+  "clave": "cb2-043",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Interpretación de tablas",
+  "contexto": "Estudiantes que presentaron un simulacro y los que lo aprobaron, por grado:\n\n| Grado | Presentaron | Aprobaron |\n|---|---|---|\n| 6.° | 120 | 96 |\n| 7.° | 110 | 77 |\n| 8.° | 100 | 85 |\n| 9.° | 90 | 54 |",
+  "enunciado": "¿Cuál afirmación se puede concluir de la tabla?",
+  "opciones": [
+   "A más estudiantes en el grado, menor es la aprobación.",
+   "7.° aprobó más estudiantes que 8.°.",
+   "9.° tuvo el menor porcentaje de aprobación aunque fue el grupo más pequeño.",
+   "En todos los grados aprobó más del 60 %."
+  ],
+  "correcta": 2,
+  "explicacion": "Cada afirmación se verifica contra los datos; las que generalizan sin respaldo se descartan.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "6.° tiene el mayor número y una aprobación alta; no hay esa relación.",
+   "7.° aprobó 77 y 8.° aprobó 85.",
+   "9.° aprobó el 60 %, el menor; y presentaron 90, el número más bajo.",
+   "En 9.° aprobó el 60 %."
+  ],
+  "pistas": [
+   "Compruebe cada opción con los números."
+  ]
+ },
+ {
+  "clave": "cb2-044",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Interpretación de tablas",
+  "contexto": "Ausencias registradas en una semana en la jornada de la tarde:\n\n| Día | Ausencias |\n|---|---|\n| Lunes | 12 |\n| Martes | 8 |\n| Miércoles | 15 |\n| Jueves | 5 |\n| Viernes | 25 |",
+  "enunciado": "¿Qué porcentaje de las ausencias de la semana ocurrió el viernes?",
+  "opciones": [
+   "25 %",
+   "208,3 %",
+   "20 %",
+   "38,5 %"
+  ],
+  "correcta": 3,
+  "explicacion": "Porcentaje de una parte = parte ÷ total × 100.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 2,
+  "por_que": [
+   "Se tomó el número de ausencias como porcentaje.",
+   "Se comparó con el lunes en lugar del total de la semana.",
+   "Se repartió el 100 % por igual entre los cinco días.",
+   "25 de 65 = 38,5 %."
+  ],
+  "pistas": [
+   "Sume todas las ausencias de la semana."
+  ]
+ },
+ {
+  "clave": "cb2-045",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Interpretación de tablas",
+  "contexto": "Ausencias registradas en una semana en la jornada de la tarde:\n\n| Día | Ausencias |\n|---|---|\n| Lunes | 12 |\n| Martes | 8 |\n| Miércoles | 15 |\n| Jueves | 5 |\n| Viernes | 25 |",
+  "enunciado": "¿Cuál es la mediana de las ausencias diarias?",
+  "opciones": [
+   "12",
+   "13",
+   "15",
+   "25"
+  ],
+  "correcta": 0,
+  "explicacion": "La mediana es el valor central de los datos ordenados.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Ordenadas: 5, 8, 12, 15, 25; la del centro es 12.",
+   "Ese es el promedio, no la mediana.",
+   "Es el valor del miércoles, el día del centro de la semana, pero los datos deben ordenarse primero.",
+   "Es el valor máximo."
+  ],
+  "pistas": [
+   "Ordene los datos de menor a mayor."
+  ]
+ },
+ {
+  "clave": "cb2-046",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Secuencias",
+  "contexto": "",
+  "enunciado": "¿Qué número sigue en la secuencia 3, 7, 15, 31, …?",
+  "opciones": [
+   "62",
+   "63",
+   "47",
+   "35"
+  ],
+  "correcta": 1,
+  "explicacion": "Se busca una regla que funcione para todos los términos: cada término es el doble del anterior más 1.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Se duplicó sin sumar 1.",
+   "Regla: cada término es el doble del anterior más 1. Sigue 63.",
+   "Se sumó 16, como si la diferencia fuera constante.",
+   "Se sumó 4, la primera diferencia."
+  ],
+  "pistas": [
+   "Mire las diferencias entre términos consecutivos.",
+   "Si las diferencias no son constantes, mire si hay multiplicación o cuadrados."
+  ]
+ },
+ {
+  "clave": "cb2-047",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Secuencias",
+  "contexto": "",
+  "enunciado": "¿Qué número sigue en la secuencia 2, 6, 12, 20, 30, …?",
+  "opciones": [
+   "40",
+   "60",
+   "42",
+   "36"
+  ],
+  "correcta": 2,
+  "explicacion": "Se busca una regla que funcione para todos los términos: las diferencias aumentan de 2 en 2 (4, 6, 8, 10, 12).\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Se sumó 10 de nuevo; las diferencias crecen.",
+   "Se duplicó el último término.",
+   "Regla: las diferencias aumentan de 2 en 2 (4, 6, 8, 10, 12). Sigue 42.",
+   "Se sumó 6."
+  ],
+  "pistas": [
+   "Mire las diferencias entre términos consecutivos.",
+   "Si las diferencias no son constantes, mire si hay multiplicación o cuadrados."
+  ]
+ },
+ {
+  "clave": "cb2-048",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Secuencias",
+  "contexto": "",
+  "enunciado": "¿Qué número sigue en la secuencia 1, 4, 9, 16, 25, …?",
+  "opciones": [
+   "34",
+   "30",
+   "49",
+   "36"
+  ],
+  "correcta": 3,
+  "explicacion": "Se busca una regla que funcione para todos los términos: son los cuadrados de 1, 2, 3, 4, 5….\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Se sumó 9, la diferencia anterior; las diferencias crecen de 2 en 2.",
+   "Se sumó 5.",
+   "Se saltó un término: 49 es 7².",
+   "Regla: son los cuadrados de 1, 2, 3, 4, 5…. Sigue 36."
+  ],
+  "pistas": [
+   "Mire las diferencias entre términos consecutivos.",
+   "Si las diferencias no son constantes, mire si hay multiplicación o cuadrados."
+  ]
+ },
+ {
+  "clave": "cb2-049",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Secuencias",
+  "contexto": "",
+  "enunciado": "¿Qué número sigue en la secuencia 81, 27, 9, 3, …?",
+  "opciones": [
+   "1",
+   "0",
+   "1/3",
+   "-3"
+  ],
+  "correcta": 0,
+  "explicacion": "Se busca una regla que funcione para todos los términos: cada término es la tercera parte del anterior.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Regla: cada término es la tercera parte del anterior. Sigue 1.",
+   "Se restó 3, como si la secuencia fuera aritmética.",
+   "Ese sería el término siguiente a 1: se dividió una vez de más.",
+   "Se restó la última diferencia (9 − 3 = 6) como si fuera constante."
+  ],
+  "pistas": [
+   "Mire las diferencias entre términos consecutivos.",
+   "Si las diferencias no son constantes, mire si hay multiplicación o cuadrados."
+  ]
+ },
+ {
+  "clave": "cb2-050",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Secuencias",
+  "contexto": "Una secuencia empieza en 5 y cada término se obtiene sumando 4 al anterior.",
+  "enunciado": "¿Cuál es el término número 20?",
+  "opciones": [
+   "85",
+   "81",
+   "80",
+   "100"
+  ],
+  "correcta": 1,
+  "explicacion": "En una progresión aritmética, del primer término al n-ésimo hay n − 1 saltos.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Se sumó la diferencia 20 veces; desde el primer término solo hay 19 saltos.",
+   "aₙ = a₁ + (n − 1)·d = 5 + 19·(4) = 81.",
+   "Se olvidó el primer término.",
+   "Se multiplicó el primer término por la posición."
+  ],
+  "pistas": [
+   "¿Cuántos saltos hay del término 1 al término pedido?"
+  ]
+ },
+ {
+  "clave": "cb2-051",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Secuencias",
+  "contexto": "Una secuencia empieza en 12 y cada término se obtiene sumando 7 al anterior.",
+  "enunciado": "¿Cuál es el término número 15?",
+  "opciones": [
+   "117",
+   "105",
+   "110",
+   "180"
+  ],
+  "correcta": 2,
+  "explicacion": "En una progresión aritmética, del primer término al n-ésimo hay n − 1 saltos.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Se sumó la diferencia 15 veces; desde el primer término solo hay 14 saltos.",
+   "Se olvidó el primer término.",
+   "aₙ = a₁ + (n − 1)·d = 12 + 14·(7) = 110.",
+   "Se multiplicó el primer término por la posición."
+  ],
+  "pistas": [
+   "¿Cuántos saltos hay del término 1 al término pedido?"
+  ]
+ },
+ {
+  "clave": "cb2-052",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Secuencias",
+  "contexto": "Una secuencia empieza en 100 y cada término se obtiene sumando -6 al anterior.",
+  "enunciado": "¿Cuál es el término número 12?",
+  "opciones": [
+   "28",
+   "-72",
+   "1.200",
+   "34"
+  ],
+  "correcta": 3,
+  "explicacion": "En una progresión aritmética, del primer término al n-ésimo hay n − 1 saltos.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Se sumó la diferencia 12 veces; desde el primer término solo hay 11 saltos.",
+   "Se olvidó el primer término.",
+   "Se multiplicó el primer término por la posición.",
+   "aₙ = a₁ + (n − 1)·d = 100 + 11·(-6) = 34."
+  ],
+  "pistas": [
+   "¿Cuántos saltos hay del término 1 al término pedido?"
+  ]
+ },
+ {
+  "clave": "cb2-053",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Lógica",
+  "contexto": "",
+  "enunciado": "«Si un estudiante tiene más del 15 % de inasistencias sin justificar, entonces pierde el área.» Laura perdió el área. ¿Qué se puede concluir con certeza?",
+  "opciones": [
+   "Nada seguro sobre sus inasistencias: pudo perder el área por otra razón.",
+   "Laura tuvo más del 15 % de inasistencias.",
+   "Laura no tuvo inasistencias.",
+   "La regla no se aplicó a Laura."
+  ],
+  "correcta": 0,
+  "explicacion": "De «si P entonces Q» y «Q» no se sigue P.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "La regla dice qué pasa si hay inasistencias; no dice que sea la única causa de perder el área.",
+   "Es la falacia de afirmar el consecuente: el área se puede perder por notas.",
+   "No hay información que lo sostenga.",
+   "La regla no dice nada sobre quien pierde por otras causas."
+  ],
+  "pistas": [
+   "Piense si hay otras formas de perder el área."
+  ]
+ },
+ {
+  "clave": "cb2-054",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Lógica",
+  "contexto": "",
+  "enunciado": "Todos los docentes del área de ciencias tienen maestría. Algunos docentes con maestría dictan en jornada nocturna. ¿Cuál afirmación es necesariamente verdadera?",
+  "opciones": [
+   "Algunos docentes de ciencias dictan en jornada nocturna.",
+   "Ninguna de las otras se sigue con certeza de las dos premisas.",
+   "Todos los que tienen maestría son de ciencias.",
+   "Ningún docente de ciencias dicta en jornada nocturna."
+  ],
+  "correcta": 1,
+  "explicacion": "Una conclusión es válida solo si se sigue en todos los casos posibles.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "Los que dictan de noche con maestría podrían ser de otras áreas.",
+   "Los de jornada nocturna con maestría pueden ser o no de ciencias.",
+   "Se invirtió la primera premisa.",
+   "Tampoco se puede afirmar."
+  ],
+  "pistas": [
+   "Dibuje los conjuntos con un diagrama."
+  ]
+ },
+ {
+  "clave": "cb2-055",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Lógica",
+  "contexto": "",
+  "enunciado": "«Ningún estudiante que entregó el proyecto quedó en recuperación.» Andrés quedó en recuperación. ¿Qué se concluye?",
+  "opciones": [
+   "Andrés entregó el proyecto tarde.",
+   "Andrés entregó el proyecto.",
+   "Andrés no entregó el proyecto.",
+   "No se puede concluir nada."
+  ],
+  "correcta": 2,
+  "explicacion": "«Si P entonces no Q» equivale a «si Q entonces no P».\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "La premisa no habla de entregas tardías.",
+   "Contradice la premisa.",
+   "Si lo hubiera entregado, no estaría en recuperación (contrarrecíproco).",
+   "Sí se puede: por contrarrecíproco, no lo entregó."
+  ],
+  "pistas": [
+   "¿Qué pasaría si Andrés lo hubiera entregado?"
+  ]
+ },
+ {
+  "clave": "cb2-056",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Lógica",
+  "contexto": "",
+  "enunciado": "¿Cuál es la negación de «Todos los cursos entregaron el informe»?",
+  "opciones": [
+   "Ningún curso entregó el informe.",
+   "Todos los cursos no entregaron el informe.",
+   "Algunos cursos entregaron el informe.",
+   "Al menos un curso no entregó el informe."
+  ],
+  "correcta": 3,
+  "explicacion": "La negación de «todos son» es «al menos uno no es».\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "Eso es mucho más fuerte que la negación.",
+   "Es otra forma de decir «ninguno».",
+   "Eso es compatible con que todos lo hayan entregado.",
+   "Basta un caso que no cumpla para negar un «todos»."
+  ],
+  "pistas": [
+   "¿Qué basta para que «todos» sea falso?"
+  ]
+ },
+ {
+  "clave": "cb2-057",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Lógica",
+  "contexto": "Tres docentes —Ana, Beto y Carla— dictan matemáticas, sociales y artes, uno cada uno. Ana no dicta artes. Beto no dicta matemáticas ni artes.",
+  "enunciado": "¿Qué dicta Carla?",
+  "opciones": [
+   "Artes.",
+   "Matemáticas.",
+   "Sociales.",
+   "No se puede saber."
+  ],
+  "correcta": 0,
+  "explicacion": "Empiece por quien tiene más restricciones.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "Beto no dicta ni matemáticas ni artes: dicta sociales. Ana no dicta artes: dicta matemáticas. Queda artes para Carla.",
+   "Matemáticas es de Ana.",
+   "Sociales es de Beto.",
+   "Las pistas alcanzan para resolverlo."
+  ],
+  "pistas": [
+   "¿Qué materia le queda a Beto?"
+  ]
+ },
+ {
+  "clave": "cb2-058",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Lógica",
+  "contexto": "",
+  "enunciado": "Si llueve, se suspende la izada de bandera en el patio. No se suspendió la izada de bandera. ¿Qué se concluye?",
+  "opciones": [
+   "Llovió.",
+   "No llovió.",
+   "La izada fue en el salón.",
+   "No se sabe si llovió."
+  ],
+  "correcta": 1,
+  "explicacion": "De «si P entonces Q» y «no Q», se concluye «no P».\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 4,
+  "por_que": [
+   "Si hubiera llovido, se habría suspendido.",
+   "Modus tollens: si P entonces Q; no Q; luego no P.",
+   "No hay información sobre otro lugar.",
+   "Sí se puede concluir por modus tollens."
+  ],
+  "pistas": [
+   "Suponga que llovió: ¿qué habría pasado?"
+  ]
+ },
+ {
+  "clave": "cb2-059",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Problemas",
+  "contexto": "Para una salida pedagógica se alquila un bus de 40 puestos por $1.200.000. Van 34 estudiantes y 2 docentes; solo pagan los estudiantes, por partes iguales.",
+  "enunciado": "¿Cuánto paga cada estudiante?",
+  "opciones": [
+   "$33.333, aproximadamente",
+   "$30.000",
+   "$35.294, aproximadamente",
+   "$37.500"
+  ],
+  "correcta": 2,
+  "explicacion": "Pagan 34 estudiantes: 1.200.000 ÷ 34 ≈ 35.294.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Se incluyó a los docentes, que no pagan.",
+   "Se dividió entre los puestos del bus, no entre quienes pagan.",
+   "Pagan 34 estudiantes: 1.200.000 ÷ 34 ≈ 35.294.",
+   "Se restaron los 2 docentes de los 34 estudiantes (34 − 2 = 32), pero ellos no estaban en los 34."
+  ],
+  "pistas": [
+   "Organice los datos antes de operar.",
+   "Revise si se pide una parte o el total."
+  ]
+ },
+ {
+  "clave": "cb2-060",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Problemas",
+  "contexto": "Una jornada tiene 6 horas de clase de 55 minutos y dos descansos de 20 minutos. Empieza a las 6:30 a. m.",
+  "enunciado": "¿A qué hora termina?",
+  "opciones": [
+   "12:30 p. m.",
+   "12:20 p. m.",
+   "12:00 m.",
+   "12:40 p. m."
+  ],
+  "correcta": 3,
+  "explicacion": "6 × 55 = 330 min y 2 × 20 = 40 min: 370 min = 6 h 10 min después de las 6:30.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Se contaron las clases como de una hora y no se sumaron los descansos.",
+   "Se olvidó uno de los descansos.",
+   "Solo se sumaron las clases (330 min = 5 h 30 min).",
+   "6 × 55 = 330 min y 2 × 20 = 40 min: 370 min = 6 h 10 min después de las 6:30."
+  ],
+  "pistas": [
+   "Organice los datos antes de operar.",
+   "Revise si se pide una parte o el total."
+  ]
+ },
+ {
+  "clave": "cb2-061",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Problemas",
+  "contexto": "Un colegio compra 3 cajas de marcadores a $45.000 cada una y 5 resmas de papel a $18.500 cada una. Paga con $250.000.",
+  "enunciado": "¿Cuánto le devuelven?",
+  "opciones": [
+   "$22.500",
+   "$186.500",
+   "$227.500",
+   "$59.500"
+  ],
+  "correcta": 0,
+  "explicacion": "3 × 45.000 + 5 × 18.500 = 227.500; 250.000 − 227.500 = 22.500.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "3 × 45.000 + 5 × 18.500 = 227.500; 250.000 − 227.500 = 22.500.",
+   "Se restó un solo artículo de cada tipo.",
+   "Ese es el total de la compra, no la devolución.",
+   "Se tomaron 3 resmas en lugar de 5."
+  ],
+  "pistas": [
+   "Organice los datos antes de operar.",
+   "Revise si se pide una parte o el total."
+  ]
+ },
+ {
+  "clave": "cb2-062",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Problemas",
+  "contexto": "En un curso de 36 estudiantes, 20 practican fútbol, 15 practican baloncesto y 8 practican ambos.",
+  "enunciado": "¿Cuántos no practican ninguno de los dos?",
+  "opciones": [
+   "1",
+   "9",
+   "16",
+   "17"
+  ],
+  "correcta": 1,
+  "explicacion": "Practican al menos uno: 20 + 15 − 8 = 27; no practican: 36 − 27 = 9.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Se sumaron 20 + 15 sin restar los 8 que se contaron dos veces.",
+   "Practican al menos uno: 20 + 15 − 8 = 27; no practican: 36 − 27 = 9.",
+   "Se restaron solo los que practican fútbol.",
+   "Se restaron los 8 dos veces (20 + 15 − 16 = 19)."
+  ],
+  "pistas": [
+   "Organice los datos antes de operar.",
+   "Revise si se pide una parte o el total."
+  ]
+ },
+ {
+  "clave": "cb2-063",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Problemas",
+  "contexto": "Una biblioteca presta 3 libros por estudiante. Hay 145 estudiantes y 400 libros disponibles.",
+  "enunciado": "Si cada estudiante pide el máximo, ¿cuántos estudiantes quedan sin libros?",
+  "opciones": [
+   "11",
+   "35",
+   "12",
+   "0"
+  ],
+  "correcta": 2,
+  "explicacion": "400 ÷ 3 = 133 estudiantes completos (sobra 1 libro); 145 − 133 = 12.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Se redondeó 400 ÷ 3 = 133,3 hacia arriba; el libro que sobra no completa un préstamo de 3.",
+   "Esos son los libros que faltan (145 × 3 − 400), no los estudiantes.",
+   "400 ÷ 3 = 133 estudiantes completos (sobra 1 libro); 145 − 133 = 12.",
+   "Se comparó 400 con 145 sin tener en cuenta que cada estudiante pide 3."
+  ],
+  "pistas": [
+   "Organice los datos antes de operar.",
+   "Revise si se pide una parte o el total."
+  ]
+ },
+ {
+  "clave": "cb2-064",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Problemas",
+  "contexto": "Un docente califica 30 exámenes en 2 horas y media.",
+  "enunciado": "A ese ritmo, ¿cuánto tarda en calificar 48 exámenes?",
+  "opciones": [
+   "4 horas y 48 minutos",
+   "2 horas y 30 minutos",
+   "3 horas",
+   "4 horas"
+  ],
+  "correcta": 3,
+  "explicacion": "30 en 150 min: 5 min por examen. 48 × 5 = 240 min = 4 horas.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
+  "dificultad": 3,
+  "por_que": [
+   "Se tomaron las 2 horas y media como 3 horas (6 min por examen).",
+   "El tiempo cambia con la cantidad de exámenes.",
+   "Se calculó como si los 18 exámenes adicionales tomaran solo 30 minutos.",
+   "30 en 150 min: 5 min por examen. 48 × 5 = 240 min = 4 horas."
+  ],
+  "pistas": [
+   "Organice los datos antes de operar.",
+   "Revise si se pide una parte o el total."
+  ]
+ },
+ {
+  "clave": "lc2-001",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Tesis",
+  "contexto": "En muchos colegios se discute si las tareas para la casa sirven. Quienes las defienden dicen que crean hábitos de estudio y que permiten practicar lo visto en clase. Quienes las critican señalan que amplían la brecha entre estudiantes: el que tiene en casa un adulto que le ayuda, un escritorio y conexión a internet saca provecho; el que no, acumula frustración.\n\nAmbas posiciones tienen algo de razón, pero discuten sobre un objeto mal definido. «Tarea» puede ser una plana de cincuenta ejercicios idénticos o una pregunta para conversar con la familia. La primera premia la disponibilidad de tiempo; la segunda puede hacerse en cualquier hogar. Antes de preguntar si las tareas sirven, convendría preguntar qué tipo de tarea, para qué y con qué condiciones. Una tarea breve, que el estudiante pueda resolver solo y que el docente revise al día siguiente, suele aportar más que una larga que nadie retroalimenta.",
+  "enunciado": "¿Cuál es la tesis del texto?",
+  "opciones": [
+   "Las tareas para la casa amplían la brecha entre estudiantes y deberían eliminarse.",
+   "Antes de juzgar si las tareas sirven hay que precisar de qué tipo de tarea se habla, para qué y en qué condiciones.",
+   "Las tareas crean hábitos de estudio y por eso deben mantenerse.",
+   "Las tareas largas son mejores que las breves porque dan más práctica."
+  ],
+  "correcta": 1,
+  "explicacion": "La tesis aparece en el segundo párrafo: el problema es que se discute sobre un objeto mal definido.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 3,
+  "por_que": [
+   "Es la posición de los críticos que el autor presenta, no la suya.",
+   "El autor sostiene que el debate está mal planteado y propone precisar el tipo, propósito y condiciones de la tarea.",
+   "Es el argumento de quienes las defienden, uno de los dos que el autor matiza.",
+   "El texto afirma lo contrario: una tarea breve y revisada suele aportar más."
+  ],
+  "pistas": [
+   "Distinga lo que dicen otros de lo que dice el autor.",
+   "Busque la frase «convendría preguntar»."
+  ]
+ },
+ {
+  "clave": "lc2-002",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Función de un enunciado",
+  "contexto": "En muchos colegios se discute si las tareas para la casa sirven. Quienes las defienden dicen que crean hábitos de estudio y que permiten practicar lo visto en clase. Quienes las critican señalan que amplían la brecha entre estudiantes: el que tiene en casa un adulto que le ayuda, un escritorio y conexión a internet saca provecho; el que no, acumula frustración.\n\nAmbas posiciones tienen algo de razón, pero discuten sobre un objeto mal definido. «Tarea» puede ser una plana de cincuenta ejercicios idénticos o una pregunta para conversar con la familia. La primera premia la disponibilidad de tiempo; la segunda puede hacerse en cualquier hogar. Antes de preguntar si las tareas sirven, convendría preguntar qué tipo de tarea, para qué y con qué condiciones. Una tarea breve, que el estudiante pueda resolver solo y que el docente revise al día siguiente, suele aportar más que una larga que nadie retroalimenta.",
+  "enunciado": "En el texto, la frase «la primera premia la disponibilidad de tiempo; la segunda puede hacerse en cualquier hogar» cumple la función de:",
+  "opciones": [
+   "Ilustrar con un contraste por qué «tarea» es un término demasiado amplio.",
+   "Refutar a quienes defienden las tareas.",
+   "Presentar una cifra que respalde la tesis.",
+   "Concluir que las planas deben prohibirse."
+  ],
+  "correcta": 0,
+  "explicacion": "La frase desarrolla el ejemplo de la plana y la pregunta familiar: dos «tareas» con efectos distintos.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 3,
+  "por_que": [
+   "Compara dos tareas muy distintas para mostrar que la palabra abarca cosas diferentes.",
+   "No refuta a nadie: muestra que ambas posiciones pueden tener razón según el tipo de tarea.",
+   "No hay cifras en esa frase.",
+   "El autor no propone prohibir nada."
+  ],
+  "pistas": [
+   "¿A qué se refieren «la primera» y «la segunda»?"
+  ]
+ },
+ {
+  "clave": "lc2-003",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Evaluar argumentos",
+  "contexto": "En muchos colegios se discute si las tareas para la casa sirven. Quienes las defienden dicen que crean hábitos de estudio y que permiten practicar lo visto en clase. Quienes las critican señalan que amplían la brecha entre estudiantes: el que tiene en casa un adulto que le ayuda, un escritorio y conexión a internet saca provecho; el que no, acumula frustración.\n\nAmbas posiciones tienen algo de razón, pero discuten sobre un objeto mal definido. «Tarea» puede ser una plana de cincuenta ejercicios idénticos o una pregunta para conversar con la familia. La primera premia la disponibilidad de tiempo; la segunda puede hacerse en cualquier hogar. Antes de preguntar si las tareas sirven, convendría preguntar qué tipo de tarea, para qué y con qué condiciones. Una tarea breve, que el estudiante pueda resolver solo y que el docente revise al día siguiente, suele aportar más que una larga que nadie retroalimenta.",
+  "enunciado": "¿Cuál de estas evidencias fortalecería MÁS la última afirmación del texto?",
+  "opciones": [
+   "Una encuesta en la que la mayoría de padres dice preferir tareas cortas.",
+   "El testimonio de un docente que deja muchas tareas.",
+   "El número de horas que los estudiantes pasan frente a pantallas.",
+   "Un estudio que compare el aprendizaje de estudiantes con tareas breves revisadas y con tareas largas sin retroalimentación."
+  ],
+  "correcta": 3,
+  "explicacion": "Una afirmación comparativa se fortalece con evidencia que compare los mismos casos y mida el efecto.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 4,
+  "por_que": [
+   "La preferencia de los padres no muestra cuál tarea aporta más al aprendizaje.",
+   "Un caso aislado y sin medida de aprendizaje no fortalece la comparación.",
+   "No se relaciona con la comparación entre tipos de tarea.",
+   "Compara exactamente las dos situaciones de la afirmación y mide el aprendizaje."
+  ],
+  "pistas": [
+   "¿Qué compara la última oración?"
+  ]
+ },
+ {
+  "clave": "lc2-004",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Idea principal",
+  "contexto": "En muchos colegios se discute si las tareas para la casa sirven. Quienes las defienden dicen que crean hábitos de estudio y que permiten practicar lo visto en clase. Quienes las critican señalan que amplían la brecha entre estudiantes: el que tiene en casa un adulto que le ayuda, un escritorio y conexión a internet saca provecho; el que no, acumula frustración.\n\nAmbas posiciones tienen algo de razón, pero discuten sobre un objeto mal definido. «Tarea» puede ser una plana de cincuenta ejercicios idénticos o una pregunta para conversar con la familia. La primera premia la disponibilidad de tiempo; la segunda puede hacerse en cualquier hogar. Antes de preguntar si las tareas sirven, convendría preguntar qué tipo de tarea, para qué y con qué condiciones. Una tarea breve, que el estudiante pueda resolver solo y que el docente revise al día siguiente, suele aportar más que una larga que nadie retroalimenta.",
+  "enunciado": "¿Cuál es la idea principal del primer párrafo?",
+  "opciones": [
+   "Las tareas son inútiles para los estudiantes sin internet.",
+   "La tarea ideal es una pregunta para conversar con la familia.",
+   "Existen argumentos a favor y en contra de las tareas para la casa.",
+   "Los docentes no revisan las tareas."
+  ],
+  "correcta": 2,
+  "explicacion": "El primer párrafo plantea el debate; el segundo, la posición del autor.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 2,
+  "por_que": [
+   "Es un detalle de una de las posiciones, no la idea del párrafo.",
+   "Eso aparece en el segundo párrafo y como ejemplo.",
+   "El párrafo presenta las dos posiciones del debate.",
+   "El texto no lo afirma de manera general."
+  ],
+  "pistas": [
+   "Resuma el párrafo en una oración."
+  ]
+ },
+ {
+  "clave": "lc2-005",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Evaluar argumentos",
+  "contexto": "En muchos colegios se discute si las tareas para la casa sirven. Quienes las defienden dicen que crean hábitos de estudio y que permiten practicar lo visto en clase. Quienes las critican señalan que amplían la brecha entre estudiantes: el que tiene en casa un adulto que le ayuda, un escritorio y conexión a internet saca provecho; el que no, acumula frustración.\n\nAmbas posiciones tienen algo de razón, pero discuten sobre un objeto mal definido. «Tarea» puede ser una plana de cincuenta ejercicios idénticos o una pregunta para conversar con la familia. La primera premia la disponibilidad de tiempo; la segunda puede hacerse en cualquier hogar. Antes de preguntar si las tareas sirven, convendría preguntar qué tipo de tarea, para qué y con qué condiciones. Una tarea breve, que el estudiante pueda resolver solo y que el docente revise al día siguiente, suele aportar más que una larga que nadie retroalimenta.",
+  "enunciado": "¿Qué supuesto hay detrás del argumento de los críticos de las tareas?",
+  "opciones": [
+   "Que los docentes no saben diseñar tareas.",
+   "Que todas las tareas requieren recursos o apoyo que no todos los hogares tienen.",
+   "Que los estudiantes no quieren aprender.",
+   "Que las tareas no crean hábitos."
+  ],
+  "correcta": 1,
+  "explicacion": "El autor pone en duda justamente ese supuesto: hay tareas que pueden hacerse en cualquier hogar.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 4,
+  "por_que": [
+   "Los críticos no hablan del diseño de las tareas.",
+   "Su argumento solo funciona si la tarea depende del apoyo de un adulto, un escritorio o internet.",
+   "El argumento es sobre desigualdad de condiciones, no sobre motivación.",
+   "No discuten los hábitos; hablan de la brecha."
+  ],
+  "pistas": [
+   "¿Qué tendría que ser cierto para que la crítica valga?"
+  ]
+ },
+ {
+  "clave": "lc2-006",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Tesis",
+  "contexto": "Cada año se publican cifras sobre cuántos libros lee en promedio un colombiano. Los titulares suelen lamentar que el número sea bajo y concluyen que «los jóvenes no leen». La conclusión es apresurada. Las encuestas cuentan libros completos, pero buena parte de la lectura juvenil ocurre en fragmentos: artículos, foros, subtítulos, mensajes, guías de videojuegos. Esa lectura no siempre es profunda, es cierto, pero tampoco es inexistente.\n\nEl problema real no es la cantidad de palabras que pasan frente a los ojos de un adolescente, sino el tipo de lectura que practica. Leer rápido para encontrar un dato no entrena la misma habilidad que seguir un argumento largo, comparar dos fuentes o detectar una contradicción. La escuela no compite con las pantallas por el tiempo de lectura: le corresponde enseñar las formas de leer que las pantallas no exigen.",
+  "enunciado": "¿Qué sostiene el autor?",
+  "opciones": [
+   "La escuela debe enseñar formas de lectura profunda que las pantallas no exigen.",
+   "Los jóvenes colombianos no leen.",
+   "Las encuestas de lectura son falsas.",
+   "La lectura en pantallas es mejor que la de libros."
+  ],
+  "correcta": 0,
+  "explicacion": "El autor matiza la cifra y redefine el problema: el tipo de lectura, no la cantidad.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 3,
+  "por_que": [
+   "Es la conclusión del segundo párrafo, hacia la que se dirige todo el texto.",
+   "Es la conclusión de los titulares que el autor considera apresurada.",
+   "No dice que sean falsas: dice que cuentan solo libros completos.",
+   "El autor reconoce que esa lectura no siempre es profunda."
+  ],
+  "pistas": [
+   "Mire la última oración."
+  ]
+ },
+ {
+  "clave": "lc2-007",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Función de un enunciado",
+  "contexto": "Cada año se publican cifras sobre cuántos libros lee en promedio un colombiano. Los titulares suelen lamentar que el número sea bajo y concluyen que «los jóvenes no leen». La conclusión es apresurada. Las encuestas cuentan libros completos, pero buena parte de la lectura juvenil ocurre en fragmentos: artículos, foros, subtítulos, mensajes, guías de videojuegos. Esa lectura no siempre es profunda, es cierto, pero tampoco es inexistente.\n\nEl problema real no es la cantidad de palabras que pasan frente a los ojos de un adolescente, sino el tipo de lectura que practica. Leer rápido para encontrar un dato no entrena la misma habilidad que seguir un argumento largo, comparar dos fuentes o detectar una contradicción. La escuela no compite con las pantallas por el tiempo de lectura: le corresponde enseñar las formas de leer que las pantallas no exigen.",
+  "enunciado": "La expresión «Esa lectura no siempre es profunda, es cierto, pero tampoco es inexistente» funciona como:",
+  "opciones": [
+   "Una contradicción del autor consigo mismo.",
+   "Un dato estadístico.",
+   "La tesis del texto.",
+   "Una concesión seguida de una afirmación que mantiene el argumento del autor."
+  ],
+  "correcta": 3,
+  "explicacion": "Conceder y luego afirmar es una estrategia argumentativa frecuente.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 3,
+  "por_que": [
+   "No se contradice: acepta un límite y conserva la idea.",
+   "No contiene datos.",
+   "La tesis está al final del segundo párrafo.",
+   "«Es cierto» concede; «pero tampoco es inexistente» sostiene su punto."
+  ],
+  "pistas": [
+   "Fíjese en «es cierto» y en «pero»."
+  ]
+ },
+ {
+  "clave": "lc2-008",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Evaluar argumentos",
+  "contexto": "Cada año se publican cifras sobre cuántos libros lee en promedio un colombiano. Los titulares suelen lamentar que el número sea bajo y concluyen que «los jóvenes no leen». La conclusión es apresurada. Las encuestas cuentan libros completos, pero buena parte de la lectura juvenil ocurre en fragmentos: artículos, foros, subtítulos, mensajes, guías de videojuegos. Esa lectura no siempre es profunda, es cierto, pero tampoco es inexistente.\n\nEl problema real no es la cantidad de palabras que pasan frente a los ojos de un adolescente, sino el tipo de lectura que practica. Leer rápido para encontrar un dato no entrena la misma habilidad que seguir un argumento largo, comparar dos fuentes o detectar una contradicción. La escuela no compite con las pantallas por el tiempo de lectura: le corresponde enseñar las formas de leer que las pantallas no exigen.",
+  "enunciado": "¿Por qué el autor considera «apresurada» la conclusión de los titulares?",
+  "opciones": [
+   "Porque los jóvenes leen más libros que los adultos.",
+   "Porque las cifras se publican cada año.",
+   "Porque las encuestas miden solo libros completos y dejan por fuera otras lecturas.",
+   "Porque la lectura en pantallas es siempre profunda."
+  ],
+  "correcta": 2,
+  "explicacion": "La conclusión generaliza a partir de una medida parcial.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 2,
+  "por_que": [
+   "El texto no compara jóvenes y adultos.",
+   "La frecuencia de la publicación no es el argumento.",
+   "Es la razón que da justo después de calificarla de apresurada.",
+   "El autor dice lo contrario."
+  ],
+  "pistas": [
+   "Lea la oración que sigue a «apresurada»."
+  ]
+ },
+ {
+  "clave": "lc2-009",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Idea principal",
+  "contexto": "Cada año se publican cifras sobre cuántos libros lee en promedio un colombiano. Los titulares suelen lamentar que el número sea bajo y concluyen que «los jóvenes no leen». La conclusión es apresurada. Las encuestas cuentan libros completos, pero buena parte de la lectura juvenil ocurre en fragmentos: artículos, foros, subtítulos, mensajes, guías de videojuegos. Esa lectura no siempre es profunda, es cierto, pero tampoco es inexistente.\n\nEl problema real no es la cantidad de palabras que pasan frente a los ojos de un adolescente, sino el tipo de lectura que practica. Leer rápido para encontrar un dato no entrena la misma habilidad que seguir un argumento largo, comparar dos fuentes o detectar una contradicción. La escuela no compite con las pantallas por el tiempo de lectura: le corresponde enseñar las formas de leer que las pantallas no exigen.",
+  "enunciado": "Según el texto, ¿cuál es «el problema real»?",
+  "opciones": [
+   "La cantidad de libros que leen los jóvenes.",
+   "El tipo de lectura que practican los adolescentes.",
+   "El tiempo que pasan frente a pantallas.",
+   "La falta de bibliotecas."
+  ],
+  "correcta": 1,
+  "explicacion": "La estructura «no es… sino…» señala qué descarta y qué afirma el autor.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 2,
+  "por_que": [
+   "El autor dice que el problema NO es la cantidad.",
+   "Es lo que afirma literalmente: «sino el tipo de lectura que practica».",
+   "Dice que la escuela no compite por el tiempo.",
+   "No se menciona."
+  ],
+  "pistas": [
+   "Busque «no es… sino…»."
+  ]
+ },
+ {
+  "clave": "lc2-010",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Lectura de textos educativos",
+  "contexto": "Cada año se publican cifras sobre cuántos libros lee en promedio un colombiano. Los titulares suelen lamentar que el número sea bajo y concluyen que «los jóvenes no leen». La conclusión es apresurada. Las encuestas cuentan libros completos, pero buena parte de la lectura juvenil ocurre en fragmentos: artículos, foros, subtítulos, mensajes, guías de videojuegos. Esa lectura no siempre es profunda, es cierto, pero tampoco es inexistente.\n\nEl problema real no es la cantidad de palabras que pasan frente a los ojos de un adolescente, sino el tipo de lectura que practica. Leer rápido para encontrar un dato no entrena la misma habilidad que seguir un argumento largo, comparar dos fuentes o detectar una contradicción. La escuela no compite con las pantallas por el tiempo de lectura: le corresponde enseñar las formas de leer que las pantallas no exigen.",
+  "enunciado": "¿Qué actividad de aula es MÁS coherente con lo que propone el texto?",
+  "opciones": [
+   "Comparar dos artículos con posiciones distintas sobre un tema y señalar dónde se contradicen.",
+   "Pedir a los estudiantes que lean más libros durante las vacaciones.",
+   "Prohibir las pantallas en el colegio.",
+   "Hacer un concurso de velocidad lectora."
+  ],
+  "correcta": 0,
+  "explicacion": "El autor enumera: seguir un argumento largo, comparar fuentes, detectar contradicciones.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 3,
+  "por_que": [
+   "Entrena seguir argumentos, comparar fuentes y detectar contradicciones, las formas de leer que menciona.",
+   "Se centra en la cantidad, que el autor considera secundaria.",
+   "El autor dice que la escuela no compite con las pantallas.",
+   "Leer rápido para encontrar un dato es lo que las pantallas ya entrenan."
+  ],
+  "pistas": [
+   "¿Qué habilidades nombra el segundo párrafo?"
+  ]
+ },
+ {
+  "clave": "lc2-011",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Tesis",
+  "contexto": "Durante décadas se creyó que hacer repetir el año a un estudiante con bajo rendimiento le daba la oportunidad de «ponerse al día». La investigación educativa ha matizado esa creencia. En promedio, los estudiantes que repiten no mejoran tanto como se esperaba, y tienen más probabilidad de abandonar la escuela unos años después. Repetir, además, cuesta: el sistema paga dos veces el mismo grado.\n\nEsto no significa que la promoción automática sea la solución. Promover a un estudiante que no ha alcanzado aprendizajes básicos, sin ningún apoyo adicional, solo traslada el problema al siguiente docente. Lo que los estudios sugieren es que la decisión importa menos que lo que se hace después: tutorías, planes de apoyo y seguimiento cercano. Un estudiante que repite con acompañamiento y uno que avanza con acompañamiento tienen mejores resultados que uno que repite o avanza solo.",
+  "enunciado": "¿Cuál es la idea central del texto?",
+  "opciones": [
+   "Repetir el año es siempre perjudicial.",
+   "La promoción automática es la mejor política.",
+   "Repetir es costoso para el sistema y por eso debe evitarse.",
+   "Más que la decisión de repetir o promover, importa el apoyo que recibe el estudiante después."
+  ],
+  "correcta": 3,
+  "explicacion": "El último párrafo relativiza la disyuntiva y pone el énfasis en el acompañamiento.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 3,
+  "por_que": [
+   "El texto dice «en promedio» y luego aclara que repetir con acompañamiento da mejores resultados.",
+   "El texto la descarta como solución por sí sola.",
+   "El costo es un argumento secundario, no la conclusión.",
+   "Es la conclusión que el autor extrae de los estudios."
+  ],
+  "pistas": [
+   "¿Qué «importa menos» y qué importa más?"
+  ]
+ },
+ {
+  "clave": "lc2-012",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Función de un enunciado",
+  "contexto": "Durante décadas se creyó que hacer repetir el año a un estudiante con bajo rendimiento le daba la oportunidad de «ponerse al día». La investigación educativa ha matizado esa creencia. En promedio, los estudiantes que repiten no mejoran tanto como se esperaba, y tienen más probabilidad de abandonar la escuela unos años después. Repetir, además, cuesta: el sistema paga dos veces el mismo grado.\n\nEsto no significa que la promoción automática sea la solución. Promover a un estudiante que no ha alcanzado aprendizajes básicos, sin ningún apoyo adicional, solo traslada el problema al siguiente docente. Lo que los estudios sugieren es que la decisión importa menos que lo que se hace después: tutorías, planes de apoyo y seguimiento cercano. Un estudiante que repite con acompañamiento y uno que avanza con acompañamiento tienen mejores resultados que uno que repite o avanza solo.",
+  "enunciado": "La oración «Esto no significa que la promoción automática sea la solución» sirve para:",
+  "opciones": [
+   "Defender la repitencia.",
+   "Introducir una cifra.",
+   "Evitar que el lector saque una conclusión equivocada de lo dicho antes.",
+   "Cambiar de tema."
+  ],
+  "correcta": 2,
+  "explicacion": "Es una aclaración que anticipa una mala lectura.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 3,
+  "por_que": [
+   "No la defiende; ya mostró sus límites.",
+   "No hay cifra.",
+   "Tras criticar la repitencia, el autor previene la inferencia de que lo contrario sea lo correcto.",
+   "Sigue en el mismo tema."
+  ],
+  "pistas": [
+   "¿Qué podría pensar el lector después del primer párrafo?"
+  ]
+ },
+ {
+  "clave": "lc2-013",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Evaluar argumentos",
+  "contexto": "Durante décadas se creyó que hacer repetir el año a un estudiante con bajo rendimiento le daba la oportunidad de «ponerse al día». La investigación educativa ha matizado esa creencia. En promedio, los estudiantes que repiten no mejoran tanto como se esperaba, y tienen más probabilidad de abandonar la escuela unos años después. Repetir, además, cuesta: el sistema paga dos veces el mismo grado.\n\nEsto no significa que la promoción automática sea la solución. Promover a un estudiante que no ha alcanzado aprendizajes básicos, sin ningún apoyo adicional, solo traslada el problema al siguiente docente. Lo que los estudios sugieren es que la decisión importa menos que lo que se hace después: tutorías, planes de apoyo y seguimiento cercano. Un estudiante que repite con acompañamiento y uno que avanza con acompañamiento tienen mejores resultados que uno que repite o avanza solo.",
+  "enunciado": "¿Cuál de estas afirmaciones NO se puede sostener con el texto?",
+  "opciones": [
+   "Los estudiantes que repiten tienen más probabilidad de abandonar la escuela.",
+   "Ningún estudiante que repite mejora su rendimiento.",
+   "Repetir con acompañamiento da mejores resultados que repetir sin él.",
+   "Promover sin apoyo traslada el problema al siguiente docente."
+  ],
+  "correcta": 1,
+  "explicacion": "Cuidado con las generalizaciones absolutas («ningún», «siempre») cuando el texto habla de promedios.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 4,
+  "por_que": [
+   "El texto lo afirma.",
+   "El texto habla de promedios («no mejoran tanto»); no dice que ninguno mejore.",
+   "El texto lo afirma.",
+   "El texto lo afirma."
+  ],
+  "pistas": [
+   "Busque la opción con una palabra absoluta."
+  ]
+ },
+ {
+  "clave": "lc2-014",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Lectura de textos educativos",
+  "contexto": "Durante décadas se creyó que hacer repetir el año a un estudiante con bajo rendimiento le daba la oportunidad de «ponerse al día». La investigación educativa ha matizado esa creencia. En promedio, los estudiantes que repiten no mejoran tanto como se esperaba, y tienen más probabilidad de abandonar la escuela unos años después. Repetir, además, cuesta: el sistema paga dos veces el mismo grado.\n\nEsto no significa que la promoción automática sea la solución. Promover a un estudiante que no ha alcanzado aprendizajes básicos, sin ningún apoyo adicional, solo traslada el problema al siguiente docente. Lo que los estudios sugieren es que la decisión importa menos que lo que se hace después: tutorías, planes de apoyo y seguimiento cercano. Un estudiante que repite con acompañamiento y uno que avanza con acompañamiento tienen mejores resultados que uno que repite o avanza solo.",
+  "enunciado": "Un coordinador que lee el texto y debe decidir sobre un estudiante con bajo rendimiento debería, según el autor, enfocarse sobre todo en:",
+  "opciones": [
+   "Definir el plan de apoyo y seguimiento que acompañará al estudiante.",
+   "Decidir rápido para no perder tiempo.",
+   "Promoverlo para ahorrar costos.",
+   "Hacerlo repetir para que se ponga al día."
+  ],
+  "correcta": 0,
+  "explicacion": "El texto traslada la atención de la decisión al acompañamiento.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 3,
+  "por_que": [
+   "Es lo que el texto presenta como decisivo.",
+   "El texto no habla de rapidez.",
+   "El costo no es el criterio central.",
+   "Es la creencia que el texto matiza."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "lc2-015",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Idea principal",
+  "contexto": "Durante décadas se creyó que hacer repetir el año a un estudiante con bajo rendimiento le daba la oportunidad de «ponerse al día». La investigación educativa ha matizado esa creencia. En promedio, los estudiantes que repiten no mejoran tanto como se esperaba, y tienen más probabilidad de abandonar la escuela unos años después. Repetir, además, cuesta: el sistema paga dos veces el mismo grado.\n\nEsto no significa que la promoción automática sea la solución. Promover a un estudiante que no ha alcanzado aprendizajes básicos, sin ningún apoyo adicional, solo traslada el problema al siguiente docente. Lo que los estudios sugieren es que la decisión importa menos que lo que se hace después: tutorías, planes de apoyo y seguimiento cercano. Un estudiante que repite con acompañamiento y uno que avanza con acompañamiento tienen mejores resultados que uno que repite o avanza solo.",
+  "enunciado": "¿Qué función cumple el primer párrafo dentro del texto?",
+  "opciones": [
+   "Proponer la solución del autor.",
+   "Defender la promoción automática.",
+   "Describir un caso particular.",
+   "Presentar una creencia y los datos que la ponen en duda."
+  ],
+  "correcta": 3,
+  "explicacion": "Primer párrafo: creencia y matiz; segundo: lo que sí funciona.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 2,
+  "por_que": [
+   "La propuesta está en el segundo párrafo.",
+   "No la menciona.",
+   "Habla en general, no de un caso.",
+   "Expone la creencia sobre la repitencia y lo que la investigación ha encontrado."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "lc2-016",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Tesis",
+  "contexto": "Algunos países han prohibido los teléfonos celulares en las aulas. Los defensores de la medida citan estudios en los que, tras la prohibición, mejoraron levemente los resultados académicos, sobre todo entre los estudiantes con más dificultades. Los críticos responden que el celular es también una herramienta: sirve para consultar, grabar un experimento o usar una calculadora.\n\nUna regla general tiene la ventaja de ser clara y fácil de aplicar; nadie discute cada día si el teléfono puede estar sobre la mesa. Su desventaja es que trata igual una clase de matemáticas en la que el celular distrae y una de ciencias en la que podría registrar datos. Quizá la pregunta útil no es «¿celular sí o no?», sino quién decide cuándo se usa. Si la respuesta es el docente, con propósito y por un tiempo definido, la discusión deja de ser sobre el aparato y pasa a ser sobre la planeación.",
+  "enunciado": "¿Qué propone el autor?",
+  "opciones": [
+   "Prohibir los celulares en todas las aulas.",
+   "Permitir siempre los celulares porque son herramientas.",
+   "Cambiar la pregunta: decidir quién define cuándo y para qué se usan, como parte de la planeación.",
+   "Hacer más estudios antes de decidir."
+  ],
+  "correcta": 2,
+  "explicacion": "El autor reformula el debate hacia el propósito y la planeación.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 3,
+  "por_que": [
+   "Señala las desventajas de una regla general.",
+   "Tampoco lo propone.",
+   "Es el planteamiento del final del texto.",
+   "No lo propone."
+  ],
+  "pistas": [
+   "Busque «la pregunta útil»."
+  ]
+ },
+ {
+  "clave": "lc2-017",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Evaluar argumentos",
+  "contexto": "Algunos países han prohibido los teléfonos celulares en las aulas. Los defensores de la medida citan estudios en los que, tras la prohibición, mejoraron levemente los resultados académicos, sobre todo entre los estudiantes con más dificultades. Los críticos responden que el celular es también una herramienta: sirve para consultar, grabar un experimento o usar una calculadora.\n\nUna regla general tiene la ventaja de ser clara y fácil de aplicar; nadie discute cada día si el teléfono puede estar sobre la mesa. Su desventaja es que trata igual una clase de matemáticas en la que el celular distrae y una de ciencias en la que podría registrar datos. Quizá la pregunta útil no es «¿celular sí o no?», sino quién decide cuándo se usa. Si la respuesta es el docente, con propósito y por un tiempo definido, la discusión deja de ser sobre el aparato y pasa a ser sobre la planeación.",
+  "enunciado": "Según el texto, ¿cuál es la principal ventaja de una regla general?",
+  "opciones": [
+   "Que mejora mucho los resultados de todos.",
+   "Que es clara y fácil de aplicar.",
+   "Que permite usar el celular en ciencias.",
+   "Que la deciden los estudiantes."
+  ],
+  "correcta": 1,
+  "explicacion": "Ventaja y desventaja aparecen en el segundo párrafo.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 2,
+  "por_que": [
+   "El texto habla de mejoras leves y sobre todo en algunos estudiantes.",
+   "Es lo que dice literalmente.",
+   "Es justamente lo que una regla general impide.",
+   "No se menciona."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "lc2-018",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Evaluar argumentos",
+  "contexto": "Algunos países han prohibido los teléfonos celulares en las aulas. Los defensores de la medida citan estudios en los que, tras la prohibición, mejoraron levemente los resultados académicos, sobre todo entre los estudiantes con más dificultades. Los críticos responden que el celular es también una herramienta: sirve para consultar, grabar un experimento o usar una calculadora.\n\nUna regla general tiene la ventaja de ser clara y fácil de aplicar; nadie discute cada día si el teléfono puede estar sobre la mesa. Su desventaja es que trata igual una clase de matemáticas en la que el celular distrae y una de ciencias en la que podría registrar datos. Quizá la pregunta útil no es «¿celular sí o no?», sino quién decide cuándo se usa. Si la respuesta es el docente, con propósito y por un tiempo definido, la discusión deja de ser sobre el aparato y pasa a ser sobre la planeación.",
+  "enunciado": "¿Qué limitación tienen los estudios que citan los defensores, según cómo los presenta el texto?",
+  "opciones": [
+   "Muestran mejoras leves, concentradas en un grupo de estudiantes.",
+   "Fueron hechos solo en Colombia.",
+   "Demuestran que el celular no sirve para nada.",
+   "No midieron resultados académicos."
+  ],
+  "correcta": 0,
+  "explicacion": "Leer con atención los matices («levemente», «sobre todo») evita sobrestimar la evidencia.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 4,
+  "por_que": [
+   "El texto dice «mejoraron levemente… sobre todo entre los estudiantes con más dificultades».",
+   "No se dice dónde.",
+   "No dicen eso.",
+   "Sí los midieron."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "lc2-019",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Función de un enunciado",
+  "contexto": "Algunos países han prohibido los teléfonos celulares en las aulas. Los defensores de la medida citan estudios en los que, tras la prohibición, mejoraron levemente los resultados académicos, sobre todo entre los estudiantes con más dificultades. Los críticos responden que el celular es también una herramienta: sirve para consultar, grabar un experimento o usar una calculadora.\n\nUna regla general tiene la ventaja de ser clara y fácil de aplicar; nadie discute cada día si el teléfono puede estar sobre la mesa. Su desventaja es que trata igual una clase de matemáticas en la que el celular distrae y una de ciencias en la que podría registrar datos. Quizá la pregunta útil no es «¿celular sí o no?», sino quién decide cuándo se usa. Si la respuesta es el docente, con propósito y por un tiempo definido, la discusión deja de ser sobre el aparato y pasa a ser sobre la planeación.",
+  "enunciado": "La frase «nadie discute cada día si el teléfono puede estar sobre la mesa» explica:",
+  "opciones": [
+   "Por qué los estudiantes prefieren el celular.",
+   "Una desventaja de la prohibición.",
+   "El tema de los estudios citados.",
+   "Por qué la regla general es fácil de aplicar."
+  ],
+  "correcta": 3,
+  "explicacion": "Ejemplifica lo que significa que la regla sea «clara».\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 2,
+  "por_que": [
+   "No habla de preferencias.",
+   "Es una ventaja.",
+   "No se refiere a los estudios.",
+   "Desarrolla la ventaja de claridad."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "lc2-020",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Lectura de textos educativos",
+  "contexto": "Algunos países han prohibido los teléfonos celulares en las aulas. Los defensores de la medida citan estudios en los que, tras la prohibición, mejoraron levemente los resultados académicos, sobre todo entre los estudiantes con más dificultades. Los críticos responden que el celular es también una herramienta: sirve para consultar, grabar un experimento o usar una calculadora.\n\nUna regla general tiene la ventaja de ser clara y fácil de aplicar; nadie discute cada día si el teléfono puede estar sobre la mesa. Su desventaja es que trata igual una clase de matemáticas en la que el celular distrae y una de ciencias en la que podría registrar datos. Quizá la pregunta útil no es «¿celular sí o no?», sino quién decide cuándo se usa. Si la respuesta es el docente, con propósito y por un tiempo definido, la discusión deja de ser sobre el aparato y pasa a ser sobre la planeación.",
+  "enunciado": "¿Con cuál de estas decisiones estaría MÁS de acuerdo el autor?",
+  "opciones": [
+   "Cada estudiante decide cuándo usar su celular.",
+   "Se prohíben los celulares en todo el colegio sin excepción.",
+   "El docente de ciencias autoriza el celular 15 minutos para registrar datos de un experimento.",
+   "Se permite el celular en todas las clases todo el tiempo."
+  ],
+  "correcta": 2,
+  "explicacion": "Propósito, tiempo definido y decisión del docente: los tres elementos que menciona.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 3,
+  "por_que": [
+   "El autor sugiere que decida el docente.",
+   "Es la regla general cuya desventaja señala.",
+   "Uso decidido por el docente, con propósito y tiempo definido.",
+   "Sin propósito ni tiempo definido."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "lc2-021",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Tesis",
+  "contexto": "Las rúbricas se han vuelto populares porque hacen visibles los criterios de evaluación. Un estudiante que conoce de antemano qué se espera de su ensayo sabe hacia dónde dirigir su esfuerzo, y el docente califica con más coherencia entre un trabajo y otro.\n\nSin embargo, una rúbrica mal diseñada puede producir el efecto contrario al que busca. Si describe los niveles con adjetivos vagos («excelente», «bueno», «regular»), no orienta a nadie. Si fragmenta la tarea en veinte criterios, el estudiante termina cumpliendo casillas en lugar de escribir un buen texto. Y si el docente la entrega solo junto con la nota, ya no sirve para aprender, solo para justificar el resultado. La rúbrica no es buena o mala en sí misma: vale lo que valen sus descriptores y el momento en que se comparte.",
+  "enunciado": "¿Cuál es la tesis del texto?",
+  "opciones": [
+   "Las rúbricas son siempre útiles.",
+   "El valor de una rúbrica depende de sus descriptores y del momento en que se comparte.",
+   "Las rúbricas deben eliminarse.",
+   "Las rúbricas deben tener muchos criterios."
+  ],
+  "correcta": 1,
+  "explicacion": "Última oración: «vale lo que valen sus descriptores y el momento en que se comparte».\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 3,
+  "por_que": [
+   "El texto muestra que pueden producir el efecto contrario.",
+   "Es la conclusión final.",
+   "No lo propone.",
+   "Critica la fragmentación en veinte criterios."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "lc2-022",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Función de un enunciado",
+  "contexto": "Las rúbricas se han vuelto populares porque hacen visibles los criterios de evaluación. Un estudiante que conoce de antemano qué se espera de su ensayo sabe hacia dónde dirigir su esfuerzo, y el docente califica con más coherencia entre un trabajo y otro.\n\nSin embargo, una rúbrica mal diseñada puede producir el efecto contrario al que busca. Si describe los niveles con adjetivos vagos («excelente», «bueno», «regular»), no orienta a nadie. Si fragmenta la tarea en veinte criterios, el estudiante termina cumpliendo casillas en lugar de escribir un buen texto. Y si el docente la entrega solo junto con la nota, ya no sirve para aprender, solo para justificar el resultado. La rúbrica no es buena o mala en sí misma: vale lo que valen sus descriptores y el momento en que se comparte.",
+  "enunciado": "¿Qué función tiene la palabra «Sin embargo» al inicio del segundo párrafo?",
+  "opciones": [
+   "Introducir los límites de lo que se acaba de elogiar.",
+   "Añadir otra ventaja.",
+   "Concluir el texto.",
+   "Presentar un ejemplo de rúbrica bien hecha."
+  ],
+  "correcta": 0,
+  "explicacion": "«Sin embargo» marca contraste.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 2,
+  "por_que": [
+   "Tras las ventajas, presenta los riesgos.",
+   "Lo que sigue son problemas, no ventajas.",
+   "La conclusión viene después.",
+   "Presenta rúbricas mal diseñadas."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "lc2-023",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Evaluar argumentos",
+  "contexto": "Las rúbricas se han vuelto populares porque hacen visibles los criterios de evaluación. Un estudiante que conoce de antemano qué se espera de su ensayo sabe hacia dónde dirigir su esfuerzo, y el docente califica con más coherencia entre un trabajo y otro.\n\nSin embargo, una rúbrica mal diseñada puede producir el efecto contrario al que busca. Si describe los niveles con adjetivos vagos («excelente», «bueno», «regular»), no orienta a nadie. Si fragmenta la tarea en veinte criterios, el estudiante termina cumpliendo casillas en lugar de escribir un buen texto. Y si el docente la entrega solo junto con la nota, ya no sirve para aprender, solo para justificar el resultado. La rúbrica no es buena o mala en sí misma: vale lo que valen sus descriptores y el momento en que se comparte.",
+  "enunciado": "Un docente entrega la rúbrica al devolver los trabajos calificados. Según el texto, el problema es que:",
+  "opciones": [
+   "La rúbrica tiene demasiados criterios.",
+   "Los estudiantes no la leen.",
+   "Califica de manera incoherente.",
+   "La rúbrica ya no orienta el aprendizaje, solo justifica la nota."
+  ],
+  "correcta": 3,
+  "explicacion": "El momento en que se comparte determina si sirve para aprender.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 2,
+  "por_que": [
+   "Es otro problema, no el de este caso.",
+   "No se menciona.",
+   "El texto dice que la rúbrica ayuda a la coherencia.",
+   "Es lo que afirma el texto sobre entregarla junto con la nota."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "lc2-024",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Lectura de textos educativos",
+  "contexto": "Las rúbricas se han vuelto populares porque hacen visibles los criterios de evaluación. Un estudiante que conoce de antemano qué se espera de su ensayo sabe hacia dónde dirigir su esfuerzo, y el docente califica con más coherencia entre un trabajo y otro.\n\nSin embargo, una rúbrica mal diseñada puede producir el efecto contrario al que busca. Si describe los niveles con adjetivos vagos («excelente», «bueno», «regular»), no orienta a nadie. Si fragmenta la tarea en veinte criterios, el estudiante termina cumpliendo casillas en lugar de escribir un buen texto. Y si el docente la entrega solo junto con la nota, ya no sirve para aprender, solo para justificar el resultado. La rúbrica no es buena o mala en sí misma: vale lo que valen sus descriptores y el momento en que se comparte.",
+  "enunciado": "¿Cuál de estos descriptores evitaría el problema de los «adjetivos vagos»?",
+  "opciones": [
+   "«Excelente: el ensayo es muy bueno».",
+   "«Regular: le falta».",
+   "«Nivel alto: la tesis aparece en el primer párrafo y cada párrafo la sustenta con al menos una evidencia».",
+   "«Bueno: cumple con lo esperado»."
+  ],
+  "correcta": 2,
+  "explicacion": "Un buen descriptor dice qué se observa en el trabajo.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 3,
+  "por_que": [
+   "Repite el adjetivo vago.",
+   "No dice qué falta.",
+   "Describe conductas observables.",
+   "No dice qué se espera."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "lc2-025",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Idea principal",
+  "contexto": "Las rúbricas se han vuelto populares porque hacen visibles los criterios de evaluación. Un estudiante que conoce de antemano qué se espera de su ensayo sabe hacia dónde dirigir su esfuerzo, y el docente califica con más coherencia entre un trabajo y otro.\n\nSin embargo, una rúbrica mal diseñada puede producir el efecto contrario al que busca. Si describe los niveles con adjetivos vagos («excelente», «bueno», «regular»), no orienta a nadie. Si fragmenta la tarea en veinte criterios, el estudiante termina cumpliendo casillas en lugar de escribir un buen texto. Y si el docente la entrega solo junto con la nota, ya no sirve para aprender, solo para justificar el resultado. La rúbrica no es buena o mala en sí misma: vale lo que valen sus descriptores y el momento en que se comparte.",
+  "enunciado": "Según el texto, ¿qué le pasa al estudiante cuando la rúbrica fragmenta la tarea en muchos criterios?",
+  "opciones": [
+   "Escribe mejor porque tiene más guía.",
+   "Cumple casillas en lugar de hacer un buen texto.",
+   "Obtiene mejores notas.",
+   "Deja de entregar trabajos."
+  ],
+  "correcta": 1,
+  "explicacion": "Es lo que dice literalmente.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 2,
+  "por_que": [
+   "El texto afirma lo contrario.",
+   "Es lo que dice literalmente.",
+   "No se menciona.",
+   "No se menciona."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "lc2-026",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Tesis",
+  "contexto": "Cuando un colegio convoca a reunión de padres y asisten pocos, es común oír que «a las familias no les interesa la educación de sus hijos». La afirmación merece revisarse. Muchas reuniones se programan en horarios laborales, duran más de lo anunciado y consisten en leer en voz alta información que podría enviarse por escrito. Para un padre que pierde medio día de jornal, la invitación no es neutra.\n\nLos colegios que han aumentado la participación no lo lograron insistiendo más, sino cambiando el formato: encuentros cortos, en horarios variados, con una pregunta concreta para conversar sobre el hijo y no sobre el reglamento. La baja asistencia, entonces, dice tanto de cómo se invita como de quién es invitado.",
+  "enunciado": "¿Qué sostiene el autor?",
+  "opciones": [
+   "La baja asistencia a reuniones también depende de cómo convoca el colegio.",
+   "Las familias no se interesan por la educación de sus hijos.",
+   "Las reuniones de padres deben eliminarse.",
+   "Los padres deben pedir permiso en el trabajo."
+  ],
+  "correcta": 0,
+  "explicacion": "Última oración: la asistencia «dice tanto de cómo se invita como de quién es invitado».\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 3,
+  "por_que": [
+   "Es la conclusión del texto.",
+   "Es la afirmación que el autor pide revisar.",
+   "Propone cambiar el formato, no eliminarlas.",
+   "No lo propone."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "lc2-027",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Evaluar argumentos",
+  "contexto": "Cuando un colegio convoca a reunión de padres y asisten pocos, es común oír que «a las familias no les interesa la educación de sus hijos». La afirmación merece revisarse. Muchas reuniones se programan en horarios laborales, duran más de lo anunciado y consisten en leer en voz alta información que podría enviarse por escrito. Para un padre que pierde medio día de jornal, la invitación no es neutra.\n\nLos colegios que han aumentado la participación no lo lograron insistiendo más, sino cambiando el formato: encuentros cortos, en horarios variados, con una pregunta concreta para conversar sobre el hijo y no sobre el reglamento. La baja asistencia, entonces, dice tanto de cómo se invita como de quién es invitado.",
+  "enunciado": "¿Qué evidencia ofrece el autor para su posición?",
+  "opciones": [
+   "Una encuesta a padres de familia.",
+   "La opinión de los docentes.",
+   "Las notas de los estudiantes.",
+   "Los colegios que cambiaron el formato aumentaron la participación."
+  ],
+  "correcta": 3,
+  "explicacion": "Es el caso que menciona en el segundo párrafo.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 3,
+  "por_que": [
+   "No cita encuestas.",
+   "No la cita como prueba.",
+   "No se mencionan.",
+   "Es el caso que menciona en el segundo párrafo."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "lc2-028",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Función de un enunciado",
+  "contexto": "Cuando un colegio convoca a reunión de padres y asisten pocos, es común oír que «a las familias no les interesa la educación de sus hijos». La afirmación merece revisarse. Muchas reuniones se programan en horarios laborales, duran más de lo anunciado y consisten en leer en voz alta información que podría enviarse por escrito. Para un padre que pierde medio día de jornal, la invitación no es neutra.\n\nLos colegios que han aumentado la participación no lo lograron insistiendo más, sino cambiando el formato: encuentros cortos, en horarios variados, con una pregunta concreta para conversar sobre el hijo y no sobre el reglamento. La baja asistencia, entonces, dice tanto de cómo se invita como de quién es invitado.",
+  "enunciado": "La frase «Para un padre que pierde medio día de jornal, la invitación no es neutra» quiere decir que:",
+  "opciones": [
+   "Los padres no quieren asistir.",
+   "La invitación es ofensiva.",
+   "Asistir tiene un costo real para algunas familias.",
+   "Las reuniones deben pagarse."
+  ],
+  "correcta": 2,
+  "explicacion": "La reunión en horario laboral cuesta dinero.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 3,
+  "por_que": [
+   "El autor discute justamente esa idea.",
+   "No dice eso.",
+   "La reunión en horario laboral cuesta dinero.",
+   "No se plantea."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "lc2-029",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Lectura de textos educativos",
+  "contexto": "Cuando un colegio convoca a reunión de padres y asisten pocos, es común oír que «a las familias no les interesa la educación de sus hijos». La afirmación merece revisarse. Muchas reuniones se programan en horarios laborales, duran más de lo anunciado y consisten en leer en voz alta información que podría enviarse por escrito. Para un padre que pierde medio día de jornal, la invitación no es neutra.\n\nLos colegios que han aumentado la participación no lo lograron insistiendo más, sino cambiando el formato: encuentros cortos, en horarios variados, con una pregunta concreta para conversar sobre el hijo y no sobre el reglamento. La baja asistencia, entonces, dice tanto de cómo se invita como de quién es invitado.",
+  "enunciado": "Siguiendo el texto, ¿cuál cambio tendría MÁS probabilidad de aumentar la asistencia?",
+  "opciones": [
+   "Enviar más circulares recordando la obligación de asistir.",
+   "Hacer encuentros cortos, en varios horarios, para conversar sobre el avance de cada hijo.",
+   "Leer completo el manual de convivencia en la reunión.",
+   "Sancionar a los estudiantes cuyos padres no asistan."
+  ],
+  "correcta": 1,
+  "explicacion": "Corresponde al formato que funcionó.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 2,
+  "por_que": [
+   "El texto dice que no se logró «insistiendo más».",
+   "Corresponde al formato que funcionó.",
+   "Es lo que el texto critica.",
+   "No tiene relación con lo propuesto y afecta al estudiante."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "lc2-030",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Evaluar argumentos",
+  "contexto": "Cuando un colegio convoca a reunión de padres y asisten pocos, es común oír que «a las familias no les interesa la educación de sus hijos». La afirmación merece revisarse. Muchas reuniones se programan en horarios laborales, duran más de lo anunciado y consisten en leer en voz alta información que podría enviarse por escrito. Para un padre que pierde medio día de jornal, la invitación no es neutra.\n\nLos colegios que han aumentado la participación no lo lograron insistiendo más, sino cambiando el formato: encuentros cortos, en horarios variados, con una pregunta concreta para conversar sobre el hijo y no sobre el reglamento. La baja asistencia, entonces, dice tanto de cómo se invita como de quién es invitado.",
+  "enunciado": "¿Qué tipo de razonamiento critica el autor en la afirmación «a las familias no les interesa»?",
+  "opciones": [
+   "Atribuir a desinterés lo que puede tener otras causas.",
+   "Usar demasiados datos.",
+   "Citar una autoridad falsa.",
+   "Hacer una analogía."
+  ],
+  "correcta": 0,
+  "explicacion": "Es una conclusión que ignora explicaciones alternativas.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
+  "dificultad": 4,
+  "por_que": [
+   "Muestra causas como el horario y el formato.",
+   "La afirmación no usa datos.",
+   "No hay autoridad citada.",
+   "No hay analogía."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-001",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Decisiones en el aula y el colegio",
+  "contexto": "En la semana de evaluaciones, a la mitad del examen, un docente nota que la pregunta 4 tiene un error en los datos y no tiene respuesta correcta.",
+  "enunciado": "¿Qué es lo más adecuado?",
+  "opciones": [
+   "No decir nada y calificar la pregunta como buena para todos al final.",
+   "Avisar de inmediato al grupo, corregir el dato o anular la pregunta y ajustar el tiempo si hace falta.",
+   "Anular todo el examen y repetirlo otro día.",
+   "Explicar el error solo a quien pregunte."
+  ],
+  "correcta": 1,
+  "explicacion": "Ante un error propio, la respuesta es corregirlo de forma transparente y equitativa.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "Los estudiantes seguirían perdiendo tiempo en una pregunta imposible.",
+   "Corrige a tiempo, trata igual a todos y protege la validez de la evaluación.",
+   "Es desproporcionado: el error es de una sola pregunta.",
+   "Genera desigualdad entre estudiantes."
+  ],
+  "pistas": [
+   "¿Qué opción trata igual a todos los estudiantes?"
+  ]
+ },
+ {
+  "clave": "si2-002",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Decisiones en el aula y el colegio",
+  "contexto": "Un docente planeó una clase con video, pero ese día no hay energía en la sede.",
+  "enunciado": "¿Qué debería hacer?",
+  "opciones": [
+   "Desarrollar el mismo objetivo con una actividad alternativa que no dependa del video.",
+   "Suspender la clase y dar tiempo libre.",
+   "Enviar a los estudiantes a la biblioteca sin indicaciones.",
+   "Dictar el contenido del video de memoria durante toda la hora."
+  ],
+  "correcta": 0,
+  "explicacion": "Lo importante es el objetivo de aprendizaje, no el recurso.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 2,
+  "por_que": [
+   "Mantiene el propósito de aprendizaje y adapta el medio.",
+   "Se pierde tiempo de aprendizaje.",
+   "Sin propósito ni orientación.",
+   "Es posible, pero menos adecuado que una actividad planeada con el mismo objetivo."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-003",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Decisiones en el aula y el colegio",
+  "contexto": "Al revisar los resultados de un taller, un docente ve que 22 de 30 estudiantes fallaron el mismo tipo de ejercicio.",
+  "enunciado": "¿Qué interpretación y acción son más adecuadas?",
+  "opciones": [
+   "El grupo no estudió; hay que poner otra evaluación más difícil.",
+   "Seguir con el siguiente tema para cumplir el plan de área.",
+   "Bajar el porcentaje de ese taller en la nota.",
+   "Revisar cómo se enseñó ese tema y retomarlo con otra estrategia antes de seguir."
+  ],
+  "correcta": 3,
+  "explicacion": "Los resultados de evaluación sirven para retroalimentar la enseñanza (Decreto 1290, art. 3).\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "Atribuye el problema solo a los estudiantes sin revisar la enseñanza.",
+   "Avanza sin que el grupo haya aprendido lo básico.",
+   "Cambia la nota pero no el aprendizaje.",
+   "Un error masivo indica que hay que ajustar la enseñanza: es evaluación formativa."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-004",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Decisiones en el aula y el colegio",
+  "contexto": "Un estudiante entrega un trabajo idéntico al de un compañero.",
+  "enunciado": "¿Cuál es la primera acción más adecuada del docente?",
+  "opciones": [
+   "Poner cero a los dos y anunciarlo frente al curso.",
+   "Ignorarlo para no generar conflicto.",
+   "Hablar con cada uno por separado para entender qué pasó, y luego aplicar lo que prevé el manual.",
+   "Citar a los padres sin hablar antes con los estudiantes."
+  ],
+  "correcta": 2,
+  "explicacion": "Escuchar a los implicados y aplicar el manual son parte del debido proceso.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "Expone a los estudiantes y sanciona sin escucharlos.",
+   "Desconoce un problema de honestidad académica.",
+   "Escucha antes de decidir y actúa según las reglas institucionales.",
+   "Lo primero es escuchar a los implicados."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-005",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Diálogo con las familias",
+  "contexto": "Una madre llega molesta, sin cita, a reclamar por la nota de su hijo en medio de la clase.",
+  "enunciado": "¿Qué debería hacer el docente?",
+  "opciones": [
+   "Atenderla en la puerta del salón en ese momento.",
+   "Saludarla con respeto y acordar un espacio de atención cercano para revisar juntos la nota.",
+   "Pedirle que se retire porque no tiene cita.",
+   "Enviarla a coordinación sin escucharla."
+  ],
+  "correcta": 1,
+  "explicacion": "El diálogo con la familia se cuida con respeto y en un espacio adecuado.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 2,
+  "por_que": [
+   "Interrumpe la clase y no da condiciones para una buena conversación.",
+   "Reconoce su inquietud, protege la clase y abre un espacio adecuado.",
+   "Cierra el diálogo con la familia.",
+   "Evade la responsabilidad del docente frente a su propia evaluación."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-006",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Diálogo con las familias",
+  "contexto": "Un padre dice que su hija «no sirve para matemáticas» y que no vale la pena que se esfuerce.",
+  "enunciado": "¿Cuál es la respuesta más adecuada del docente?",
+  "opciones": [
+   "Mostrarle avances concretos de la estudiante y acordar con él cómo apoyarla en casa.",
+   "Darle la razón para evitar la discusión.",
+   "Explicarle que se equivoca y que debe cambiar de actitud.",
+   "Recomendarle que la cambien de colegio."
+  ],
+  "correcta": 0,
+  "explicacion": "Las expectativas de la familia influyen en el aprendizaje; se trabajan con evidencias y acuerdos.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "Usa evidencia, cambia la expectativa y vincula a la familia.",
+   "Refuerza una creencia que limita a la estudiante.",
+   "Puede ser cierto, pero sin evidencia ni propuesta no ayuda.",
+   "No corresponde."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-007",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Diálogo con las familias",
+  "contexto": "Una familia no ha respondido a tres citaciones sobre el bajo rendimiento de su hijo.",
+  "enunciado": "¿Qué es lo más adecuado?",
+  "opciones": [
+   "Dejar de citarla.",
+   "Bajar la nota del estudiante por la ausencia de los padres.",
+   "Publicar en el grupo de padres que la familia no asiste.",
+   "Buscar otro medio y horario de contacto, y reportar al orientador o coordinador si persiste."
+  ],
+  "correcta": 3,
+  "explicacion": "La comunicación con las familias requiere varios canales; la institución apoya cuando el docente no logra contacto.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "Abandona la corresponsabilidad de la familia.",
+   "Sanciona al estudiante por algo que no depende de él.",
+   "Expone a la familia.",
+   "Prueba otras vías y activa el apoyo institucional."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-008",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Diálogo con las familias",
+  "contexto": "Un acudiente pide al docente que le envíe por WhatsApp las notas de todos los estudiantes del curso «para comparar».",
+  "enunciado": "¿Qué debe hacer el docente?",
+  "opciones": [
+   "Enviarlas, ya que es un acudiente.",
+   "Enviarlas sin nombres.",
+   "Explicarle que solo puede darle la información de su acudido, por protección de datos de los demás.",
+   "Ignorar el mensaje."
+  ],
+  "correcta": 2,
+  "explicacion": "Los datos de los estudiantes son personales; solo se informan a quien tiene derecho (Ley 1581 de 2012).\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "Expone datos personales de otros estudiantes.",
+   "Aun sin nombres pueden identificarse en un curso pequeño, y no tiene fin legítimo.",
+   "Protege la información personal de terceros.",
+   "Es mejor responder y explicar la razón."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-009",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Evaluación y reclamos",
+  "contexto": "Un estudiante reclama que en su examen hay un error de suma en la nota final.",
+  "enunciado": "¿Cuál es la actuación correcta?",
+  "opciones": [
+   "Decirle que las notas no se cambian.",
+   "Revisar el examen con él y corregir la nota si hay error.",
+   "Enviarlo al consejo directivo.",
+   "Pedirle que lo haga por escrito ante la rectoría."
+  ],
+  "correcta": 1,
+  "explicacion": "El SIEE define instancias de reclamación; la primera es el docente (Decreto 1290, art. 4, num. 11).\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 2,
+  "por_que": [
+   "Niega un derecho a reclamar.",
+   "Atiende el reclamo de forma directa, que es la primera instancia.",
+   "El reclamo se atiende primero con el docente.",
+   "Salta instancias."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-010",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Evaluación y reclamos",
+  "contexto": "Un docente nota que su forma de evaluar no es la que aparece en el SIEE del colegio.",
+  "enunciado": "¿Qué debe hacer?",
+  "opciones": [
+   "Ajustar su evaluación al SIEE y, si cree que debe cambiar, proponerlo por los canales institucionales.",
+   "Seguir con su forma, porque tiene autonomía.",
+   "Pedir a los estudiantes que voten cómo evaluar.",
+   "Dejar de calificar hasta que lo cambien."
+  ],
+  "correcta": 0,
+  "explicacion": "El SIEE es el marco común de evaluación del colegio (Decreto 1290, art. 4).\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "Cumple lo acordado y participa en su mejora.",
+   "La autonomía se ejerce dentro del SIEE institucional.",
+   "El SIEE no se reemplaza por votación del curso.",
+   "Incumple sus funciones."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-011",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Evaluación y reclamos",
+  "contexto": "Al final del período, un estudiante con buen desempeño previo tiene una nota baja por una sola evaluación en la que estuvo enfermo.",
+  "enunciado": "¿Qué es lo más adecuado?",
+  "opciones": [
+   "Dejar la nota porque las reglas son para todos.",
+   "Subirle la nota sin evaluar.",
+   "Promediar solo las buenas notas.",
+   "Aplicar lo que el SIEE prevé para ausencias o situaciones justificadas, como una nueva oportunidad."
+  ],
+  "correcta": 3,
+  "explicacion": "Las situaciones justificadas se atienden con los mecanismos que prevé el SIEE.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "No considera la situación justificada.",
+   "Asigna nota sin evidencia.",
+   "Cambia las reglas para un estudiante.",
+   "Resuelve con las reglas institucionales y con justicia."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-012",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Evaluación y reclamos",
+  "contexto": "El docente debe definir una actividad de recuperación para estudiantes que no alcanzaron un logro.",
+  "enunciado": "¿Cuál es la mejor opción?",
+  "opciones": [
+   "Un taller con los mismos ejercicios del examen.",
+   "Un trabajo escrito sobre cualquier tema del período.",
+   "Una actividad centrada en los aprendizajes no alcanzados, con orientación previa.",
+   "Repetir el mismo examen sin explicación."
+  ],
+  "correcta": 2,
+  "explicacion": "La recuperación se enfoca en lo que falta aprender (estrategias de apoyo, Decreto 1290, art. 3).\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 2,
+  "por_que": [
+   "Permite memorizar sin aprender.",
+   "No apunta a lo no alcanzado.",
+   "Atiende la dificultad concreta y acompaña.",
+   "No hay retroalimentación."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-013",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Inclusión en situaciones reales",
+  "contexto": "En el curso hay un estudiante con discapacidad auditiva leve que se sienta atrás.",
+  "enunciado": "¿Cuál es el ajuste razonable más inmediato?",
+  "opciones": [
+   "Pedir que lo trasladen a otra institución.",
+   "Ubicarlo cerca del docente y hablar de frente, apoyando con lo escrito en el tablero.",
+   "Hacerle evaluaciones más fáciles.",
+   "Esperar a que la familia traiga un diagnóstico para hacer algo."
+  ],
+  "correcta": 1,
+  "explicacion": "Los ajustes razonables buscan garantizar el acceso y la participación (Decreto 1421 de 2017).\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 2,
+  "por_que": [
+   "Va en contra de la educación inclusiva.",
+   "Ajuste sencillo que mejora su acceso a la clase.",
+   "Un ajuste no es bajar la exigencia sin análisis.",
+   "Hay ajustes que pueden hacerse desde ya."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-014",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Inclusión en situaciones reales",
+  "contexto": "Un estudiante tiene un PIAR que indica tiempo adicional en las evaluaciones. Un compañero dice que eso es injusto.",
+  "enunciado": "¿Qué debería hacer el docente?",
+  "opciones": [
+   "Explicar al grupo, sin exponer datos del estudiante, que cada uno necesita apoyos distintos para aprender.",
+   "Quitar el tiempo adicional para evitar quejas.",
+   "Dar tiempo adicional a todos.",
+   "Contar al grupo el diagnóstico del estudiante."
+  ],
+  "correcta": 0,
+  "explicacion": "El PIAR es de obligatorio cumplimiento; la equidad no es tratar a todos igual.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "Mantiene el ajuste y promueve el respeto a la diversidad.",
+   "Desconoce el PIAR.",
+   "Puede no ser necesario y no responde a la queja.",
+   "Viola su intimidad."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-015",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Inclusión en situaciones reales",
+  "contexto": "Llega a mitad de año una estudiante venezolana que aún no tiene documentos colombianos.",
+  "enunciado": "¿Qué es lo más adecuado desde el aula?",
+  "opciones": [
+   "Esperar a que tenga documentos para incluirla en actividades.",
+   "Ubicarla en un grado menor sin evaluarla.",
+   "Dejarla como oyente.",
+   "Hacer una valoración de lo que sabe, integrarla al grupo y nivelar lo necesario."
+  ],
+  "correcta": 3,
+  "explicacion": "El acceso a la educación de niños migrantes se garantiza; la ubicación se basa en una valoración.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "Su derecho a la educación no depende de los documentos.",
+   "Decide sin conocer sus aprendizajes.",
+   "Limita su participación.",
+   "Garantiza su derecho y atiende su punto de partida."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-016",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Inclusión en situaciones reales",
+  "contexto": "Un estudiante con dificultades de lectura no logra resolver problemas escritos de matemáticas, aunque calcula bien.",
+  "enunciado": "¿Qué ajuste es más adecuado?",
+  "opciones": [
+   "Ponerle solo operaciones sin contexto.",
+   "Calificarlo con la misma prueba sin apoyos.",
+   "Leerle el enunciado o darle apoyos visuales, sin cambiar lo que se evalúa en matemáticas.",
+   "Eximirlo de la evaluación."
+  ],
+  "correcta": 2,
+  "explicacion": "Un ajuste razonable quita la barrera sin rebajar el objetivo.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 4,
+  "por_que": [
+   "Elimina la competencia de resolver problemas.",
+   "Mide su lectura y no su matemática.",
+   "Separa la dificultad de lectura de lo que se quiere evaluar.",
+   "No hay razón para excluirlo."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-017",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Trabajo con docentes y colegas",
+  "contexto": "Dos docentes del mismo grado califican con criterios muy distintos el mismo tipo de trabajo.",
+  "enunciado": "¿Qué es lo más adecuado?",
+  "opciones": [
+   "Que cada uno siga con sus criterios.",
+   "Acordar criterios comunes en el área, por ejemplo con una rúbrica compartida.",
+   "Que el coordinador imponga una nota.",
+   "Que los estudiantes elijan con quién quieren ser calificados."
+  ],
+  "correcta": 1,
+  "explicacion": "El trabajo colegiado por áreas da coherencia a la evaluación.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 2,
+  "por_que": [
+   "Genera inequidad entre cursos.",
+   "Construye coherencia institucional.",
+   "Lo primero es el acuerdo profesional entre colegas.",
+   "No resuelve la diferencia."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-018",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Trabajo con docentes y colegas",
+  "contexto": "Un colega le comenta que un estudiante de usted le contó que en su casa lo golpean.",
+  "enunciado": "¿Qué debería hacer?",
+  "opciones": [
+   "Informar de inmediato a orientación o a quien activa la ruta de atención en el colegio.",
+   "Esperar a ver si el estudiante se lo cuenta a usted.",
+   "Llamar a la familia para preguntar.",
+   "Interrogar al estudiante frente al grupo."
+  ],
+  "correcta": 0,
+  "explicacion": "Ante sospecha de maltrato se activa la ruta de atención; los docentes tienen deber de reportar (Ley 1098, Ley 1620).\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 4,
+  "por_que": [
+   "Activa la protección según la ruta institucional.",
+   "Una posible vulneración de derechos no puede esperar.",
+   "Podría poner en riesgo al estudiante.",
+   "Lo expone y revictimiza."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-019",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Trabajo con docentes y colegas",
+  "contexto": "Un docente nuevo le pide ayuda con la planeación porque no conoce el plan de área.",
+  "enunciado": "¿Cuál es la mejor actitud?",
+  "opciones": [
+   "Decirle que lo busque en la página del colegio.",
+   "Hacerle la planeación completa.",
+   "Remitirlo al rector.",
+   "Compartir el plan de área, explicarle cómo se trabaja y ofrecer acompañarlo las primeras semanas."
+  ],
+  "correcta": 3,
+  "explicacion": "Favorece el trabajo en equipo y la inducción.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 2,
+  "por_que": [
+   "Poco colaborativo.",
+   "No le permite apropiarse del plan.",
+   "Es una consulta que un colega puede resolver.",
+   "Favorece el trabajo en equipo y la inducción."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-020",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Convivencia y protección de derechos",
+  "contexto": "Durante la clase, un estudiante insulta a otro por su color de piel.",
+  "enunciado": "¿Qué debe hacer el docente?",
+  "opciones": [
+   "Ignorarlo para no darle importancia.",
+   "Expulsar al estudiante del salón sin más.",
+   "Detener la situación, dejar claro que la discriminación no se acepta y seguir el manual de convivencia.",
+   "Pedir al afectado que no le preste atención."
+  ],
+  "correcta": 2,
+  "explicacion": "La discriminación se atiende de inmediato y según el manual (Ley 1620).\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "Normaliza la discriminación.",
+   "No resuelve ni sigue el procedimiento.",
+   "Protege al afectado y actúa con las reglas institucionales.",
+   "Traslada la carga a la víctima."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-021",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Convivencia y protección de derechos",
+  "contexto": "Dos estudiantes tienen una discusión verbal por un balón en el descanso; no hay golpes ni daños.",
+  "enunciado": "¿Cómo se debe manejar?",
+  "opciones": [
+   "Llamar a la policía.",
+   "Como una situación tipo I: mediar, escuchar a ambos y llegar a un acuerdo.",
+   "Suspender a ambos.",
+   "No intervenir."
+  ],
+  "correcta": 1,
+  "explicacion": "Las situaciones tipo I se manejan con mediación pedagógica (Decreto 1965 de 2013).\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 2,
+  "por_que": [
+   "Desproporcionado.",
+   "Es un conflicto esporádico sin daño, que se maneja con mediación.",
+   "No corresponde a una situación tipo I.",
+   "Se pierde la oportunidad pedagógica."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-022",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Convivencia y protección de derechos",
+  "contexto": "Una estudiante llega con frecuencia sin desayunar y se duerme en clase.",
+  "enunciado": "¿Qué es lo más adecuado?",
+  "opciones": [
+   "Hablar con ella con respeto y reportar a orientación para revisar su situación y los apoyos disponibles, como el PAE.",
+   "Bajarle la nota de participación.",
+   "Dejarla dormir.",
+   "Regañarla frente al grupo."
+  ],
+  "correcta": 0,
+  "explicacion": "Señales de posible negligencia o necesidad se reportan para activar apoyos.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "Atiende el posible riesgo y busca apoyo institucional.",
+   "Sanciona una posible vulneración.",
+   "No atiende la causa.",
+   "La expone."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-023",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "situacional",
+  "tema": "Convivencia y protección de derechos",
+  "contexto": "Un estudiante le cuenta en secreto al docente que piensa hacerse daño.",
+  "enunciado": "¿Qué debe hacer?",
+  "opciones": [
+   "Guardar el secreto, como se lo pidió.",
+   "Decirle que lo piense mejor y hablar al día siguiente.",
+   "Contarlo en la sala de profesores.",
+   "Acompañarlo, no dejarlo solo y activar de inmediato la ruta con orientación y la familia."
+  ],
+  "correcta": 3,
+  "explicacion": "El riesgo de suicidio exige activación inmediata de la ruta de atención.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 4,
+  "por_que": [
+   "La protección de la vida está por encima de la confidencialidad.",
+   "No se puede esperar.",
+   "Lo expone sin activar la ruta.",
+   "Actuación prioritaria ante riesgo de su vida."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-024",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Decisiones en el aula y el colegio",
+  "contexto": "Faltan tres docentes un mismo día y no hay reemplazos.",
+  "enunciado": "¿Qué es lo más adecuado para el coordinador?",
+  "opciones": [
+   "Mandar a casa a los cursos sin docente.",
+   "Juntar tres cursos en el patio sin actividad.",
+   "Organizar actividades con guías preparadas y redistribuir el acompañamiento de los cursos.",
+   "Esperar a que lleguen."
+  ],
+  "correcta": 2,
+  "explicacion": "El directivo garantiza la prestación del servicio y la jornada escolar.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 2,
+  "por_que": [
+   "Los estudiantes pierden el día y salen sin aviso a las familias.",
+   "Riesgo de convivencia y sin propósito.",
+   "Garantiza la atención y el tiempo escolar.",
+   "No resuelve."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-025",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Decisiones en el aula y el colegio",
+  "contexto": "Los resultados de las pruebas Saber muestran que el colegio bajó en lectura crítica.",
+  "enunciado": "¿Qué acción debería liderar el directivo?",
+  "opciones": [
+   "Culpar a los docentes de lenguaje.",
+   "Analizar los resultados con los docentes y definir acciones en el plan de mejoramiento.",
+   "Aumentar las horas de simulacros.",
+   "Ignorarlos porque cambian cada año."
+  ],
+  "correcta": 1,
+  "explicacion": "Los resultados alimentan el plan de mejoramiento institucional.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "La lectura es responsabilidad de todas las áreas.",
+   "Usa los resultados para mejorar de forma institucional.",
+   "Puede ayudar, pero sin análisis es una respuesta parcial.",
+   "Desaprovecha la información."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-026",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Decisiones en el aula y el colegio",
+  "contexto": "Un docente pide permiso para una salida pedagógica con estudiantes de 7.°.",
+  "enunciado": "¿Qué debe verificar el directivo antes de autorizarla?",
+  "opciones": [
+   "El propósito pedagógico, la autorización de las familias, el acompañamiento y las condiciones de seguridad.",
+   "Solo que haya bus.",
+   "Que los estudiantes quieran ir.",
+   "Que el docente pague el transporte."
+  ],
+  "correcta": 0,
+  "explicacion": "Son los elementos básicos de una salida responsable.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 2,
+  "por_que": [
+   "Son los elementos básicos de una salida responsable.",
+   "Faltan aspectos esenciales.",
+   "No basta.",
+   "No corresponde."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-027",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Diálogo con las familias",
+  "contexto": "Varios padres piden en una reunión que se cambie a un docente porque «exige mucho».",
+  "enunciado": "¿Cuál es la respuesta más adecuada?",
+  "opciones": [
+   "Cambiar al docente para calmar a los padres.",
+   "Decirles que el docente no se toca.",
+   "Pedir a los estudiantes que voten.",
+   "Escuchar las inquietudes, revisar con evidencia la práctica del docente y responder a las familias con lo encontrado."
+  ],
+  "correcta": 3,
+  "explicacion": "Las decisiones sobre docentes se basan en evidencia y procedimiento.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "Decide sin evidencia.",
+   "Cierra el diálogo.",
+   "No es el mecanismo.",
+   "Atiende a las familias y protege el debido proceso del docente."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-028",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Diálogo con las familias",
+  "contexto": "El consejo de padres pide información del uso de los recursos del Fondo de Servicios Educativos.",
+  "enunciado": "¿Qué debe hacer el rector?",
+  "opciones": [
+   "Negarse porque es información interna.",
+   "Pedir un derecho de petición formal antes de hablar.",
+   "Entregar o publicar los informes de ejecución y explicarlos.",
+   "Decirles que pregunten a la secretaría de educación."
+  ],
+  "correcta": 2,
+  "explicacion": "El rector rinde cuentas sobre el FSE y publica sus informes (Decreto 4791 de 2008).\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "Los informes del FSE son públicos.",
+   "Puede responder directamente; además es información que debe publicarse.",
+   "Rendición de cuentas y transparencia.",
+   "Le corresponde al colegio."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-029",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Diálogo con las familias",
+  "contexto": "Una familia denuncia en redes sociales que el colegio no atendió una queja.",
+  "enunciado": "¿Qué es lo más adecuado?",
+  "opciones": [
+   "Responder en redes con los detalles del caso.",
+   "Contactar a la familia, atender la queja por los canales institucionales y documentar la respuesta.",
+   "Bloquear a la familia.",
+   "Demandar a la familia."
+  ],
+  "correcta": 1,
+  "explicacion": "Resuelve el fondo sin exponer información.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "Expone datos del estudiante.",
+   "Resuelve el fondo sin exponer información.",
+   "No resuelve.",
+   "Desproporcionado como primera acción."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-030",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Evaluación y reclamos",
+  "contexto": "Un estudiante perdió el año y su familia reclama ante el rector sin haber reclamado antes al docente ni a la comisión.",
+  "enunciado": "¿Qué debe hacer el rector?",
+  "opciones": [
+   "Orientar a la familia sobre las instancias previstas en el SIEE y asegurar que el reclamo se tramite en orden.",
+   "Promoverlo para evitar problemas.",
+   "Negar el reclamo de plano.",
+   "Decidir él solo la promoción."
+  ],
+  "correcta": 0,
+  "explicacion": "El SIEE define las instancias y procedimientos de reclamación (Decreto 1290, art. 4, num. 11).\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "Respeta el debido proceso del SIEE.",
+   "Desconoce el SIEE.",
+   "No responde.",
+   "Salta las instancias."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-031",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Evaluación y reclamos",
+  "contexto": "La comisión de evaluación encuentra que un curso tiene 40 % de estudiantes con áreas perdidas.",
+  "enunciado": "¿Qué debe hacer?",
+  "opciones": [
+   "Ordenar subir las notas.",
+   "Sancionar al docente.",
+   "Esperar al final del año.",
+   "Analizar las causas y recomendar planes de apoyo para estudiantes y ajustes al docente."
+  ],
+  "correcta": 3,
+  "explicacion": "Las comisiones de evaluación analizan casos y recomiendan actividades de refuerzo.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "Cambia el registro, no el aprendizaje.",
+   "No es su función.",
+   "Debe actuar a tiempo.",
+   "Es su función: análisis y recomendaciones."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-032",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Peticiones y respuestas",
+  "contexto": "Un padre radica un derecho de petición pidiendo copia del manual de convivencia.",
+  "enunciado": "¿En qué plazo general se debe responder?",
+  "opciones": [
+   "Un mes.",
+   "Cuando haya tiempo.",
+   "Diez días hábiles, porque es una solicitud de documentos.",
+   "No hay que responder, porque el manual es público."
+  ],
+  "correcta": 2,
+  "explicacion": "Ley 1755 de 2015: 15 días generales; 10 para documentos; 30 para consultas.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 4,
+  "por_que": [
+   "No es el plazo general.",
+   "Hay plazos legales.",
+   "Las peticiones de documentos se resuelven en 10 días (Ley 1755 de 2015, art. 14).",
+   "Toda petición debe responderse."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-033",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Peticiones y respuestas",
+  "contexto": "El colegio no alcanza a responder una petición dentro del plazo porque requiere información de la secretaría de educación.",
+  "enunciado": "¿Qué debe hacer?",
+  "opciones": [
+   "Esperar a tener la información.",
+   "Informar al peticionario antes del vencimiento, explicando la razón y el plazo en que responderá.",
+   "Archivar la petición.",
+   "Responder que no se puede."
+  ],
+  "correcta": 1,
+  "explicacion": "Ley 1755 de 2015, art. 14, parágrafo.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 4,
+  "por_que": [
+   "Se vence el plazo sin aviso.",
+   "Lo prevé la ley cuando no es posible responder a tiempo.",
+   "No se puede.",
+   "No resuelve el fondo."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-034",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Recursos y gratuidad",
+  "contexto": "Un docente propone cobrar una cuota a los estudiantes para comprar material de laboratorio.",
+  "enunciado": "¿Qué debe responder el rector de un colegio oficial?",
+  "opciones": [
+   "Explicar que no se pueden hacer cobros por servicios educativos y buscar el recurso en el FSE o en aportes voluntarios sin condicionar nada.",
+   "Aceptar si la mayoría de padres está de acuerdo.",
+   "Aceptar si el cobro es pequeño.",
+   "Aceptar si se entrega recibo."
+  ],
+  "correcta": 0,
+  "explicacion": "En los colegios oficiales rige la gratuidad educativa (Decreto 4807 de 2011).\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "Respeta la gratuidad.",
+   "La gratuidad no se suspende por acuerdo.",
+   "El monto no cambia la prohibición.",
+   "Sigue siendo un cobro prohibido."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-035",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Recursos y gratuidad",
+  "contexto": "Una empresa ofrece donar computadores al colegio.",
+  "enunciado": "¿Qué debe hacer el rector?",
+  "opciones": [
+   "Recibirlos y repartirlos entre los docentes.",
+   "Rechazarlos.",
+   "Venderlos para comprar otros.",
+   "Llevar la donación al consejo directivo para su aceptación e ingresarla al inventario."
+  ],
+  "correcta": 3,
+  "explicacion": "Las donaciones se aprueban en el consejo directivo y se registran (Decreto 4791 de 2008).\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "Deben ingresar al inventario institucional.",
+   "No hay razón.",
+   "No es el procedimiento.",
+   "Sigue el procedimiento del FSE."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-036",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Trabajo con docentes y colegas",
+  "contexto": "Dos docentes tienen un conflicto que ya afecta el trabajo del área.",
+  "enunciado": "¿Qué debería hacer el coordinador primero?",
+  "opciones": [
+   "Iniciar un proceso disciplinario.",
+   "Cambiar a uno de sede.",
+   "Propiciar un diálogo entre ellos con acuerdos concretos de trabajo y seguimiento.",
+   "No intervenir."
+  ],
+  "correcta": 2,
+  "explicacion": "Gestiona el conflicto y protege el trabajo del área.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 2,
+  "por_que": [
+   "Desproporcionado como primera medida.",
+   "No es la primera medida.",
+   "Gestiona el conflicto y protege el trabajo del área.",
+   "Ya afecta el trabajo."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-037",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Trabajo con docentes y colegas",
+  "contexto": "Un docente lleva tres semanas sin subir notas a la plataforma.",
+  "enunciado": "¿Qué es lo más adecuado para el coordinador?",
+  "opciones": [
+   "Informarlo a la secretaría de educación.",
+   "Hablar con el docente, conocer la causa y acordar un plazo con seguimiento.",
+   "Subir las notas él mismo.",
+   "Esperar al cierre."
+  ],
+  "correcta": 1,
+  "explicacion": "Acompaña y exige.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 2,
+  "por_que": [
+   "Primero se conversa.",
+   "Acompaña y exige.",
+   "No le corresponde.",
+   "Afecta a estudiantes y familias."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-038",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Convivencia y protección de derechos",
+  "contexto": "Una estudiante informa que un docente le envía mensajes personales fuera de horario.",
+  "enunciado": "¿Qué debe hacer el directivo?",
+  "opciones": [
+   "Escuchar y proteger a la estudiante, activar la ruta, informar a las autoridades competentes y documentar.",
+   "Hablar informalmente con el docente y no hacer más.",
+   "Pedir a la estudiante que bloquee al docente.",
+   "Esperar a ver si se repite."
+  ],
+  "correcta": 0,
+  "explicacion": "Las presuntas situaciones de acoso o abuso por un adulto se reportan y se activan las rutas (Ley 1620, Ley 1098).\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 4,
+  "por_que": [
+   "Protección de la estudiante y actuación según la ley.",
+   "Una posible vulneración debe atenderse por la ruta y documentarse.",
+   "Traslada la carga a la víctima.",
+   "No se espera ante un posible riesgo."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-039",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Convivencia y protección de derechos",
+  "contexto": "Un estudiante es sorprendido con una sustancia psicoactiva en el colegio.",
+  "enunciado": "¿Qué es lo primero que debe hacer el directivo?",
+  "opciones": [
+   "Expulsarlo de inmediato.",
+   "Revisar las maletas de todo el curso.",
+   "Ignorarlo para no afectar su hoja de vida.",
+   "Proteger al estudiante, informar a la familia, activar la ruta y aplicar el manual con debido proceso."
+  ],
+  "correcta": 3,
+  "explicacion": "Combina protección, ruta y debido proceso.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "Se requiere el debido proceso.",
+   "Desproporcionado.",
+   "No se puede omitir.",
+   "Combina protección, ruta y debido proceso."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-040",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Inclusión en situaciones reales",
+  "contexto": "Una familia pide matricular a un niño con autismo y el colegio dice que «no tiene docentes preparados».",
+  "enunciado": "¿Qué debe hacer el rector?",
+  "opciones": [
+   "Negar el cupo por esa razón.",
+   "Remitirlo a un colegio especial.",
+   "Matricularlo y gestionar los apoyos, ajustes razonables y el PIAR.",
+   "Matricularlo solo media jornada."
+  ],
+  "correcta": 2,
+  "explicacion": "Decreto 1421 de 2017: ninguna institución puede negar el cupo por discapacidad.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "Negar el cupo por discapacidad es discriminación.",
+   "Va contra la educación inclusiva.",
+   "Garantiza el derecho a la educación inclusiva.",
+   "Limita su derecho sin una valoración que lo justifique."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-041",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Inclusión en situaciones reales",
+  "contexto": "El colegio debe elaborar los PIAR de los estudiantes con discapacidad.",
+  "enunciado": "¿Quién debe participar en su construcción?",
+  "opciones": [
+   "Solo el docente de apoyo.",
+   "Los docentes de aula, el docente de apoyo, la familia y el estudiante.",
+   "Solo el rector.",
+   "Un médico externo."
+  ],
+  "correcta": 1,
+  "explicacion": "Decreto 1421 de 2017: el PIAR se elabora con docentes, docente de apoyo, familia y estudiante.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "El PIAR se construye con varios actores.",
+   "Construcción conjunta.",
+   "No.",
+   "Puede aportar, pero no lo construye."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-042",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Decisiones en el aula y el colegio",
+  "contexto": "Un docente pide modificar su horario para dictar clases en otro colegio privado en la misma franja.",
+  "enunciado": "¿Qué debe responder el directivo?",
+  "opciones": [
+   "Explicar que su jornada laboral en la institución no se puede cruzar con otra actividad.",
+   "Autorizarlo si cumple con sus horas en el otro colegio.",
+   "Autorizarlo si los estudiantes no se quejan.",
+   "Decirle que lo decida con su sindicato."
+  ],
+  "correcta": 0,
+  "explicacion": "La jornada del docente oficial es de dedicación en el colegio.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 3,
+  "por_que": [
+   "La jornada del docente oficial es de dedicación en el colegio.",
+   "No puede cruzarse con la jornada oficial.",
+   "No es el criterio.",
+   "Es una decisión institucional."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "si2-043",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Peticiones y respuestas",
+  "contexto": "Un exalumno pide un certificado de notas de hace diez años.",
+  "enunciado": "¿Qué debe hacer el colegio?",
+  "opciones": [
+   "Negarlo porque pasó mucho tiempo.",
+   "Pedirle que lo busque él.",
+   "Cobrarle un valor alto.",
+   "Expedirlo a partir del archivo académico, dentro del plazo de una petición de documentos."
+  ],
+  "correcta": 3,
+  "explicacion": "Es su obligación de custodia y expedición.\n\nFuente: Caso de elaboración propia (juicio situacional)",
+  "dificultad": 2,
+  "por_que": [
+   "El colegio debe custodiar y expedir los registros.",
+   "No.",
+   "No corresponde.",
+   "Es su obligación de custodia y expedición."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-001",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Ruta de atención (Ley 1620)",
+  "contexto": "",
+  "enunciado": "Según la Ley 1620 de 2013, ¿cuáles son los componentes de la Ruta de Atención Integral para la Convivencia Escolar?",
+  "opciones": [
+   "Denuncia, investigación, sanción y archivo.",
+   "Promoción, prevención, atención y seguimiento.",
+   "Diagnóstico, planeación y evaluación.",
+   "Prevención y sanción."
+  ],
+  "correcta": 1,
+  "explicacion": "Ley 1620 de 2013, art. 30.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 3,
+  "por_que": [
+   "Es una lógica penal, no la de la ruta.",
+   "Son los cuatro componentes de la ruta (art. 30).",
+   "No son los componentes de la ruta.",
+   "Incompleto."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-002",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Ruta de atención (Ley 1620)",
+  "contexto": "Un estudiante agrede físicamente a otro y le causa una lesión que requiere incapacidad médica.",
+  "enunciado": "¿Qué tipo de situación es y qué se debe hacer?",
+  "opciones": [
+   "Tipo III; atender al afectado, informar a la familia y a la Policía de Infancia y Adolescencia, y reportar en el sistema.",
+   "Tipo I; mediar entre los dos.",
+   "Tipo II; mediación entre las familias.",
+   "No es situación de convivencia."
+  ],
+  "correcta": 0,
+  "explicacion": "Decreto 1965 de 2013: tipo III son las situaciones constitutivas de presuntos delitos.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 4,
+  "por_que": [
+   "Una lesión con incapacidad puede constituir delito: tipo III.",
+   "Hay daño con incapacidad: no es tipo I.",
+   "La incapacidad médica la lleva al tipo III.",
+   "Lo es."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-003",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Ruta de atención (Ley 1620)",
+  "contexto": "Un grupo de estudiantes molesta de forma repetida a un compañero con apodos, sin agresión física.",
+  "enunciado": "¿Qué tipo de situación es?",
+  "opciones": [
+   "Tipo I.",
+   "Tipo III.",
+   "No requiere atención.",
+   "Tipo II."
+  ],
+  "correcta": 3,
+  "explicacion": "Decreto 1965 de 2013: tipo II incluye acoso escolar y ciberacoso sin características de delito.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 3,
+  "por_que": [
+   "Al ser repetida y sistemática deja de ser esporádica.",
+   "No es un presunto delito.",
+   "Sí la requiere.",
+   "El acoso repetido que no constituye delito es tipo II."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-004",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Ruta de atención (Ley 1620)",
+  "contexto": "",
+  "enunciado": "¿Quién preside el Comité Escolar de Convivencia?",
+  "opciones": [
+   "El personero estudiantil.",
+   "El orientador.",
+   "El rector.",
+   "El presidente del consejo de padres."
+  ],
+  "correcta": 2,
+  "explicacion": "Ley 1620 de 2013, art. 12.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Es integrante, no presidente.",
+   "Es integrante.",
+   "Ley 1620 de 2013, art. 12.",
+   "Es integrante."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-005",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Ruta de atención (Ley 1620)",
+  "contexto": "Se conoce un caso de ciberacoso entre estudiantes del colegio que ocurre por fuera del horario escolar.",
+  "enunciado": "¿Qué debe hacer el colegio?",
+  "opciones": [
+   "Nada, porque ocurre fuera del colegio.",
+   "Atenderlo según la ruta, porque afecta a estudiantes y la convivencia escolar.",
+   "Pedir a las familias que lo resuelvan.",
+   "Prohibir las redes sociales."
+  ],
+  "correcta": 1,
+  "explicacion": "La Ley 1620 incluye el ciberacoso escolar.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 3,
+  "por_que": [
+   "Afecta la convivencia escolar y la ley lo incluye.",
+   "El ciberacoso está dentro del alcance de la Ley 1620.",
+   "El colegio también tiene responsabilidad.",
+   "No resuelve el caso."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-006",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Acoso escolar",
+  "contexto": "",
+  "enunciado": "¿Qué característica distingue el acoso escolar de un conflicto ocasional?",
+  "opciones": [
+   "Que hay una conducta repetida y un desequilibrio de poder entre las partes.",
+   "Que ocurre en el descanso.",
+   "Que hay gritos.",
+   "Que intervienen las familias."
+  ],
+  "correcta": 0,
+  "explicacion": "Ley 1620 de 2013, art. 2.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 3,
+  "por_que": [
+   "Repetición y desequilibrio de poder son rasgos del acoso (Ley 1620, art. 2).",
+   "El lugar no lo define.",
+   "No necesariamente.",
+   "No es lo que lo define."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-007",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Acoso escolar",
+  "contexto": "Una estudiante dice que la excluyen de todos los grupos de trabajo y del chat del curso.",
+  "enunciado": "¿Cómo se debe considerar?",
+  "opciones": [
+   "Como algo normal entre adolescentes.",
+   "Como un problema solo de la estudiante.",
+   "Como un tema de las redes que no compete al colegio.",
+   "Como una posible situación de acoso relacional que se debe atender."
+  ],
+  "correcta": 3,
+  "explicacion": "La ley incluye la agresión relacional.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 3,
+  "por_que": [
+   "La exclusión sistemática es una forma de acoso.",
+   "Es un problema de convivencia del grupo.",
+   "Afecta el clima escolar.",
+   "La agresión relacional también es acoso."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-008",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Acoso escolar",
+  "contexto": "En un caso de acoso, la familia del agresor pide que no se informe nada a la otra familia.",
+  "enunciado": "¿Qué debe hacer el colegio?",
+  "opciones": [
+   "Aceptar para proteger al agresor.",
+   "Publicarlo en la cartelera.",
+   "Informar a ambas familias, protegiendo la intimidad de los estudiantes ante terceros.",
+   "No hacer nada."
+  ],
+  "correcta": 2,
+  "explicacion": "Garantiza los derechos de ambos.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 3,
+  "por_que": [
+   "La familia de la víctima tiene derecho a ser informada.",
+   "Viola la intimidad.",
+   "Garantiza los derechos de ambos.",
+   "Omite la ruta."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-009",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Acoso escolar",
+  "contexto": "",
+  "enunciado": "¿Cuál de estas acciones es MÁS útil para prevenir el acoso en un curso?",
+  "opciones": [
+   "Castigar fuertemente el primer caso para dar ejemplo.",
+   "Trabajar con el grupo habilidades sociales, empatía y el papel de los observadores.",
+   "Poner cámaras en los salones.",
+   "Separar a los estudiantes por sexo."
+  ],
+  "correcta": 1,
+  "explicacion": "Los observadores son clave: el acoso se sostiene cuando el grupo lo tolera.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 3,
+  "por_que": [
+   "Es reactivo, no preventivo.",
+   "La prevención trabaja con todo el grupo, incluidos los testigos.",
+   "Puede vigilar, pero no previene por sí mismo.",
+   "No tiene relación."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-010",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Debido proceso",
+  "contexto": "El manual prevé una sanción para un estudiante que dañó material del colegio.",
+  "enunciado": "¿Qué debe garantizarse antes de imponerla?",
+  "opciones": [
+   "Que el estudiante conozca los cargos, pueda presentar sus descargos y que la sanción sea proporcional.",
+   "Que el rector esté de acuerdo.",
+   "Que la familia pague el daño primero.",
+   "Que el docente lo confirme."
+  ],
+  "correcta": 0,
+  "explicacion": "El debido proceso se aplica en toda actuación disciplinaria (Constitución Política, art. 29).\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 3,
+  "por_que": [
+   "Elementos del debido proceso (Constitución, art. 29).",
+   "No basta.",
+   "Puede haber reparación, pero no sustituye el proceso.",
+   "No basta."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-011",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Debido proceso",
+  "contexto": "Un estudiante fue sancionado sin que se le escuchara.",
+  "enunciado": "¿Qué derecho se vulneró?",
+  "opciones": [
+   "El derecho a la propiedad.",
+   "El derecho al libre desarrollo de la personalidad.",
+   "Ninguno.",
+   "El derecho de defensa, parte del debido proceso."
+  ],
+  "correcta": 3,
+  "explicacion": "Escuchar al estudiante es esencial.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "No tiene relación.",
+   "No es el principal.",
+   "Sí hubo vulneración.",
+   "Escuchar al estudiante es esencial."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-012",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Debido proceso",
+  "contexto": "",
+  "enunciado": "¿Qué principio exige que la sanción corresponda a la gravedad de la falta?",
+  "opciones": [
+   "Legalidad.",
+   "Publicidad.",
+   "Proporcionalidad.",
+   "Celeridad."
+  ],
+  "correcta": 2,
+  "explicacion": "La sanción debe ser acorde a la falta.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 3,
+  "por_que": [
+   "Exige que la falta y la sanción estén previstas, no su tamaño.",
+   "Se refiere a dar a conocer.",
+   "La sanción debe ser acorde a la falta.",
+   "Se refiere a la rapidez."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-013",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Debido proceso",
+  "contexto": "Se quiere sancionar a un estudiante por una conducta que no está en el manual de convivencia.",
+  "enunciado": "¿Qué principio lo impide?",
+  "opciones": [
+   "Proporcionalidad.",
+   "Legalidad (tipicidad): solo se sanciona lo previsto previamente.",
+   "Buena fe.",
+   "Igualdad."
+  ],
+  "correcta": 1,
+  "explicacion": "Las faltas y sanciones deben estar en el manual.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 4,
+  "por_que": [
+   "No es el principal.",
+   "Las faltas y sanciones deben estar en el manual.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-014",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Enfoque restaurativo",
+  "contexto": "",
+  "enunciado": "¿Qué busca el enfoque restaurativo frente a una falta?",
+  "opciones": [
+   "Reparar el daño, responsabilizar a quien lo causó y restablecer las relaciones.",
+   "Castigar para que no se repita.",
+   "Olvidar lo ocurrido.",
+   "Que el afectado perdone sin más."
+  ],
+  "correcta": 0,
+  "explicacion": "Es el centro del enfoque restaurativo.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Es el centro del enfoque restaurativo.",
+   "Es el enfoque punitivo.",
+   "No.",
+   "No se impone el perdón."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-015",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Enfoque restaurativo",
+  "contexto": "Un estudiante rayó el pupitre de un compañero.",
+  "enunciado": "¿Cuál es una medida restaurativa?",
+  "opciones": [
+   "Suspenderlo tres días.",
+   "Bajarle la nota de comportamiento sin hablar.",
+   "Cambiarlo de curso.",
+   "Que reconozca el daño, converse con el afectado y repare el pupitre."
+  ],
+  "correcta": 3,
+  "explicacion": "Repara el daño y la relación.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Es punitiva.",
+   "No repara.",
+   "No repara.",
+   "Repara el daño y la relación."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-016",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Enfoque restaurativo",
+  "contexto": "",
+  "enunciado": "¿En cuál situación NO es apropiado un encuentro restaurativo cara a cara?",
+  "opciones": [
+   "Cuando dos estudiantes discutieron por un juego.",
+   "Cuando un estudiante dañó un objeto.",
+   "Cuando hay un desequilibrio de poder grave o riesgo para la víctima, como en un abuso.",
+   "Cuando hubo un insulto ocasional."
+  ],
+  "correcta": 2,
+  "explicacion": "No se fuerza un encuentro que revictimice.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 4,
+  "por_que": [
+   "Es apropiado.",
+   "Es apropiado.",
+   "La protección de la víctima prima.",
+   "Puede ser apropiado."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-017",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Manual de convivencia",
+  "contexto": "",
+  "enunciado": "¿Quién adopta el manual de convivencia en un colegio?",
+  "opciones": [
+   "El rector solo.",
+   "El consejo directivo.",
+   "La secretaría de educación.",
+   "El consejo de estudiantes."
+  ],
+  "correcta": 1,
+  "explicacion": "Decreto 1860 de 1994, art. 23.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Lo presenta, pero lo adopta el consejo directivo.",
+   "Decreto 1860 de 1994, art. 23.",
+   "No.",
+   "Participa, pero no adopta."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-018",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Manual de convivencia",
+  "contexto": "Un manual de convivencia prohíbe a las estudiantes embarazadas asistir a clase.",
+  "enunciado": "¿Qué se puede decir de esa norma?",
+  "opciones": [
+   "Vulnera derechos fundamentales y no se puede aplicar.",
+   "Es válida si la aprobó el consejo directivo.",
+   "Es válida si la familia firmó el manual.",
+   "Solo aplica en colegios privados."
+  ],
+  "correcta": 0,
+  "explicacion": "El manual debe respetar la Constitución.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 3,
+  "por_que": [
+   "La Corte Constitucional ha protegido el derecho a la educación de las estudiantes embarazadas.",
+   "Ninguna norma interna puede vulnerar derechos fundamentales.",
+   "La firma no valida una norma inconstitucional.",
+   "Tampoco."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-019",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Manual de convivencia",
+  "contexto": "",
+  "enunciado": "Según la Ley 1620, el manual de convivencia debe incluir:",
+  "opciones": [
+   "Solo las sanciones.",
+   "Solo los horarios.",
+   "Las notas de los estudiantes.",
+   "Las situaciones tipo I, II y III y los protocolos para atenderlas."
+  ],
+  "correcta": 3,
+  "explicacion": "Ley 1620 de 2013, art. 21; Decreto 1965 de 2013.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 3,
+  "por_que": [
+   "Incompleto.",
+   "No.",
+   "No.",
+   "Es contenido obligatorio del manual según la Ley 1620 y su decreto."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-020",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Manual de convivencia",
+  "contexto": "Un colegio quiere actualizar su manual de convivencia.",
+  "enunciado": "¿Cómo debe hacerse?",
+  "opciones": [
+   "El rector lo redacta y lo publica.",
+   "Copiándolo de otro colegio.",
+   "Con participación de la comunidad educativa y adopción del consejo directivo.",
+   "Lo decide la asociación de padres."
+  ],
+  "correcta": 2,
+  "explicacion": "Es una construcción participativa.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Falta la participación.",
+   "No responde a su contexto.",
+   "Es una construcción participativa.",
+   "Participa, no decide sola."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-021",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Prevención",
+  "contexto": "",
+  "enunciado": "¿Cuál es una acción de prevención en convivencia escolar?",
+  "opciones": [
+   "Sancionar a quien agrede.",
+   "Identificar los riesgos del contexto y trabajar con anticipación con los grupos en riesgo.",
+   "Llamar a la policía.",
+   "Hacer seguimiento a un caso."
+  ],
+  "correcta": 1,
+  "explicacion": "Ley 1620, art. 30.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 3,
+  "por_que": [
+   "Es atención.",
+   "La prevención actúa antes de que ocurra la situación.",
+   "Es atención en tipo III.",
+   "Es seguimiento."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-022",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Prevención",
+  "contexto": "En un colegio aumentan las peleas a la salida.",
+  "enunciado": "¿Qué acción preventiva es más adecuada?",
+  "opciones": [
+   "Organizar acompañamiento en la salida y trabajar con los cursos en manejo de conflictos.",
+   "Expulsar a los que pelean.",
+   "Cerrar el colegio más temprano.",
+   "Ignorarlo porque es afuera."
+  ],
+  "correcta": 0,
+  "explicacion": "Actúa sobre el riesgo y forma habilidades.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Actúa sobre el riesgo y forma habilidades.",
+   "Es reactivo.",
+   "No resuelve.",
+   "Afecta a los estudiantes."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-023",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Prevención",
+  "contexto": "",
+  "enunciado": "Un ejemplo de acción de promoción de la convivencia es:",
+  "opciones": [
+   "Atender una pelea.",
+   "Remitir un caso al ICBF.",
+   "Sancionar a un estudiante.",
+   "Desarrollar proyectos de educación para la ciudadanía y los derechos humanos."
+  ],
+  "correcta": 3,
+  "explicacion": "La promoción fomenta el buen clima escolar.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Es atención.",
+   "Es atención.",
+   "No es promoción.",
+   "La promoción fomenta el buen clima escolar."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ },
+ {
+  "clave": "cv2-024",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Enfoque restaurativo",
+  "contexto": "Después de un conflicto entre dos cursos, el coordinador quiere reparar el ambiente.",
+  "enunciado": "¿Qué es más adecuado?",
+  "opciones": [
+   "Castigar a ambos cursos sin descanso.",
+   "No volver a mencionarlo.",
+   "Organizar un círculo de diálogo con representantes de ambos cursos para acordar compromisos.",
+   "Separar los horarios de descanso para siempre."
+  ],
+  "correcta": 2,
+  "explicacion": "Estrategia restaurativa grupal.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 3,
+  "por_que": [
+   "Punitivo y colectivo.",
+   "No repara.",
+   "Estrategia restaurativa grupal.",
+   "Evita, no repara."
+  ],
+  "pistas": [
+   "Descarte primero las opciones que contradicen el texto o el caso."
+  ]
+ }
+]

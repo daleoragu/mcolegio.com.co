@@ -1,27 +1,33 @@
-mejoras-mcolegio 0264 — Cuadernillos completos (curso del concurso y etapa de Mi camino)
+mejoras-mcolegio 0265 — 161 preguntas nuevas para todos los cursos del concurso docente
 =======================================================================================
 
 ANTES DE COPIAR
-- Instale primero los zips 0255 a 0263 si aún no lo ha hecho (0262 trae la migración 0048).
-- Este zip NO trae migraciones.
+- Instale primero los zips 0255 a 0264 si aún no lo ha hecho (0262 trae la migración 0048).
+
+¡ESTE ZIP TRAE MIGRACIÓN! (0049)
+- Después de copiar los archivos, ejecute:
+      python manage.py migrate
+  primero en su computador y luego en DigitalOcean (consola de la app).
 
 QUÉ TRAE
-- Concurso docente: en la página de cada curso (por ejemplo «Directivo docente: coordinador») hay un botón
-  «Cuadernillo del curso». Junta todas las unidades: normas, guías de cada tema con su práctica y preguntas
-  del banco; al final, una sola clave con la explicación. Por defecto 2 preguntas por tema (se puede subir a 10).
-  Desde el cuadernillo de una unidad también hay un enlace «Curso completo».
-- Mi camino al saber: en la página de cada etapa (1.° y 2.°, 3.°, … 10.° y 11.°) hay un botón «Cuadernillo de la
-  etapa». Junta todas las áreas: lo que debes saber, la lección de cada habilidad, el ejemplo resuelto y la
-  práctica, con una sola clave. Por defecto 4 preguntas por habilidad (de 2 a 12).
-  Desde el cuadernillo de un área también hay un enlace «Toda la etapa».
-- Cada área o unidad empieza en una página de separación; la clave se puede quitar antes de imprimir.
+- 161 preguntas propias en las unidades que comparten todos los cursos. Cada una con pistas y con la explicación
+  de por qué cada opción es correcta o incorrecta:
+  * Competencias básicas (razonamiento cuantitativo): 64. Cada respuesta incorrecta sale de un error típico.
+  * Lectura crítica: 30, sobre seis textos propios (tareas, lectura juvenil, repitencia, celulares, rúbricas,
+    participación de las familias).
+  * Juicio situacional: 43 casos, 23 del docente de aula y 20 de directivos.
+  * Convivencia escolar (directivos y orientador): 24.
+- Las heredan todos los cursos: por ejemplo, un docente de lenguaje ve los casos nuevos del docente de aula.
+  Con esto Competencias básicas pasa de 38 a 102 preguntas.
+- Las tablas dentro del contexto de una pregunta ahora se ven como tabla en la práctica y en el cuadernillo.
 
 ARCHIVOS
-- Modificados: concurso/cuadernillo.py, concurso/camino_material.py, concurso/urls.py,
-               concurso/templates/concurso/cuadernillo.html, camino_cuadernillo.html, camino.html, inicio.html,
-               concurso/static/concurso/concurso.js, camino.css, camino_cuadernillo.css
+- Nuevos:      concurso/datos/preguntas_comunes.json
+               concurso/migrations/0049_banco_unidades_comunes.py
+- Modificados: concurso/banco.py, concurso/cuadernillo.py, concurso/templates/concurso/cuadernillo.html,
+               concurso/static/concurso/concurso.js
 
 DESPUÉS DE COPIAR
-- Recargue la página con Ctrl+F5 (cambiaron archivos .js y .css).
+- python manage.py migrate, y recargue la página con Ctrl+F5 (cambió concurso.js).
 
 No incluye config/settings.py: conserve el suyo.
