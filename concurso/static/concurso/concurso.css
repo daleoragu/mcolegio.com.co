@@ -666,3 +666,25 @@ span.cd-estrella{cursor:default}
 .cd-armar-temas { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .35rem; }
 .cd-armar-chip { display: inline-flex; align-items: center; gap: .3rem; font-size: .78rem; border: 1px solid #e5e7eb; border-radius: 1rem; padding: .15rem .55rem; background: #f8fafc; cursor: pointer; }
 .cd-armar-chip:has(input:checked) { border-color: #16a34a; background: #f0fdf4; }
+
+/* Crear simulacro del concurso (ensayos listos, a su medida y resultados) */
+.cd-crear-ir{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #c7d2fe;background:#eef2ff;border-radius:12px;color:#1e1b4b;text-decoration:none}
+.cd-crear-ir:hover{background:#e0e7ff;color:#1e1b4b}
+.cd-crear-ir>i:first-child{font-size:1.2rem;color:#4f46e5}
+.cd-crear-ir span{flex:1;min-width:0}.cd-crear-ir b,.cd-crear-ir small{display:block}.cd-crear-ir small{color:#4b5563}
+.cd-ens-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.cd-ens{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #e5e7eb;border-radius:14px;background:#fff}
+.cd-ens>i{font-size:1.3rem;color:#4f46e5;width:28px;text-align:center}
+.cd-ens>div{flex:1;min-width:0}.cd-ens b,.cd-ens small{display:block}.cd-ens small{color:#6b7280}
+.cd-ens.full{grid-column:1/-1;background:#f5f7ff;border-color:#c7d2fe}
+.cd-ens.debil{background:#fff7ed;border-color:#fed7aa}.cd-ens.debil>i{color:#ea580c}
+.cd-armar-pasos{border:1px solid #e5e7eb;border-radius:14px;padding:14px 16px;background:#fff}
+.cd-armar-paso{font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.cd-n{width:26px;height:26px;border-radius:50%;background:#4f46e5;color:#fff;display:inline-grid;place-items:center;font-size:.85rem}
+.cd-armar-opc{display:flex;flex-direction:column;font-size:.82rem;font-weight:700;gap:3px}
+.cd-armar-chip .cd-nivel{margin-right:4px}
+.cd-sim-linea{display:flex;align-items:flex-end;gap:6px;height:110px;padding:6px 4px 0;border-bottom:1px solid #e5e7eb;margin-bottom:10px}
+.cd-sim-linea span{flex:1;max-width:46px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.cd-sim-linea b{display:block;width:100%;border-radius:6px 6px 0 0;background:#94a3b8}
+.cd-sim-linea b.bien{background:#16a34a}.cd-sim-linea b.medio{background:#f59e0b}.cd-sim-linea b.bajo{background:#dc2626}
+.cd-sim-linea small{font-size:.7rem;color:#6b7280}
