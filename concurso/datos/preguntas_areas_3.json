@@ -1,0 +1,5802 @@
+[
+ {
+  "clave": "fis2-001",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "La física en el currículo y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Qué documento del MEN orienta la enseñanza de la física en la educación media?",
+  "opciones": [
+   "Unos estándares de física independientes publicados solo para la media técnica.",
+   "Los Estándares Básicos de Competencias en Ciencias Naturales, en el apartado de procesos físicos para 10.° y 11.°.",
+   "Los lineamientos de tecnología e informática, porque la física es una ciencia aplicada.",
+   "La Guía 22, que agrupa los estándares de todas las ciencias exactas."
+  ],
+  "correcta": 1,
+  "explicacion": "La física de la media está en los estándares de ciencias naturales.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No hay estándares de física separados.",
+   "La física de la media está en los estándares de ciencias naturales.",
+   "Son de otra área.",
+   "La Guía 22 es de inglés."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fis2-002",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "La física en el currículo y sus referentes",
+  "contexto": "Un docente de física de 10.° quiere justificar ante el consejo académico por qué incluir prácticas de laboratorio.",
+  "enunciado": "¿Qué argumento es más coherente con los estándares?",
+  "opciones": [
+   "Que la columna «me aproximo al conocimiento como científico natural» exige observar, formular preguntas, experimentar y analizar datos.",
+   "Que el laboratorio permite subir el promedio de notas porque los estudiantes disfrutan más las prácticas.",
+   "Que el ICFES evalúa principalmente el manejo de instrumentos de laboratorio en la prueba de ciencias.",
+   "Que los estándares obligan a dedicar la mitad del tiempo de clase al laboratorio en cada período."
+  ],
+  "correcta": 0,
+  "explicacion": "Es la columna de procedimientos científicos.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Es la columna de procedimientos científicos.",
+   "No es el argumento pedagógico central.",
+   "No es así.",
+   "No fijan tiempos."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fis2-003",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Cinemática: describir el movimiento",
+  "contexto": "Un bus recorre 90 km en 1,5 horas a velocidad constante.",
+  "enunciado": "¿Cuál es su rapidez?",
+  "opciones": [
+   "135 km/h.",
+   "45 km/h.",
+   "88,5 km/h.",
+   "60 km/h."
+  ],
+  "correcta": 3,
+  "explicacion": "90 ÷ 1,5 = 60.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "Se multiplicó en lugar de dividir.",
+   "Se dividió entre 2.",
+   "Se restó.",
+   "90 ÷ 1,5 = 60."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fis2-004",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Cinemática: describir el movimiento",
+  "contexto": "",
+  "enunciado": "¿A cuántos metros por segundo equivalen 108 km/h?",
+  "opciones": [
+   "388,8 m/s.",
+   "10,8 m/s.",
+   "30 m/s.",
+   "1,8 m/s."
+  ],
+  "correcta": 2,
+  "explicacion": "108 ÷ 3,6 = 30.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Se multiplicó por 3,6.",
+   "Se dividió entre 10.",
+   "108 ÷ 3,6 = 30.",
+   "Se dividió entre 60."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fis2-005",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Cinemática: describir el movimiento",
+  "contexto": "Un carro parte del reposo y alcanza 30 m/s en 6 s con aceleración constante.",
+  "enunciado": "¿Cuál es su aceleración?",
+  "opciones": [
+   "180 m/s².",
+   "5 m/s².",
+   "0,2 m/s².",
+   "24 m/s²."
+  ],
+  "correcta": 1,
+  "explicacion": "a = Δv/t = 30/6.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Se multiplicó.",
+   "a = Δv/t = 30/6.",
+   "Se invirtió la división.",
+   "Se restó."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fis2-006",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Dinámica: fuerzas y leyes de Newton",
+  "contexto": "",
+  "enunciado": "Un libro está en reposo sobre una mesa. ¿Qué se puede afirmar de las fuerzas que actúan sobre él?",
+  "opciones": [
+   "La fuerza neta es cero: el peso se equilibra con la fuerza normal de la mesa.",
+   "No actúa ninguna fuerza sobre el libro, porque no se mueve.",
+   "Solo actúa el peso, y la mesa impide el movimiento sin ejercer fuerza.",
+   "La fuerza normal es mayor que el peso, por eso el libro no cae."
+  ],
+  "correcta": 0,
+  "explicacion": "Primera ley: reposo implica fuerza neta nula.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Primera ley: reposo implica fuerza neta nula.",
+   "Actúan peso y normal.",
+   "La mesa ejerce la normal.",
+   "Si fuera mayor, el libro subiría."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fis2-007",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Dinámica: fuerzas y leyes de Newton",
+  "contexto": "",
+  "enunciado": "Un estudiante dice: «Si un objeto se mueve, es porque hay una fuerza empujándolo en la dirección del movimiento». ¿Qué idea de Newton contradice?",
+  "opciones": [
+   "La tercera ley: toda acción tiene una reacción igual y opuesta.",
+   "La ley de gravitación: dos masas se atraen.",
+   "La segunda ley: la fuerza es igual a la masa por la velocidad.",
+   "La primera ley: un objeto puede moverse con velocidad constante sin fuerza neta."
+  ],
+  "correcta": 3,
+  "explicacion": "Inercia.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No es la que contradice.",
+   "No.",
+   "Además la segunda ley es F = m·a.",
+   "Inercia."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fis2-008",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Dinámica: fuerzas y leyes de Newton",
+  "contexto": "Una fuerza neta de 12 N actúa sobre una caja de 4 kg.",
+  "enunciado": "¿Cuál es la aceleración de la caja?",
+  "opciones": [
+   "48 m/s².",
+   "0,33 m/s².",
+   "3 m/s².",
+   "8 m/s²."
+  ],
+  "correcta": 2,
+  "explicacion": "a = F/m = 12/4.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "Se multiplicó.",
+   "Se dividió al revés.",
+   "a = F/m = 12/4.",
+   "Se restó."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fis2-009",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Trabajo, energía y su conservación",
+  "contexto": "Un objeto de 4 kg se mueve a 3 m/s.",
+  "enunciado": "¿Cuál es su energía cinética?",
+  "opciones": [
+   "6 J.",
+   "18 J.",
+   "36 J.",
+   "12 J."
+  ],
+  "correcta": 1,
+  "explicacion": "Ec = ½·m·v² = ½·4·9.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Se usó v en lugar de v².",
+   "Ec = ½·m·v² = ½·4·9.",
+   "Se olvidó el ½.",
+   "Se multiplicó m·v."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fis2-010",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Trabajo, energía y su conservación",
+  "contexto": "Una pelota se deja caer desde 5 m de altura. Se desprecia el rozamiento (g = 9,8 m/s²).",
+  "enunciado": "¿Con qué velocidad llega al suelo, aproximadamente?",
+  "opciones": [
+   "Unos 9,9 m/s, porque v = √(2·g·h) = √98.",
+   "49 m/s, porque v = g·h.",
+   "98 m/s, porque v = 2·g·h.",
+   "Unos 3,1 m/s, porque v = √(2·h)."
+  ],
+  "correcta": 0,
+  "explicacion": "Conservación de la energía.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 4,
+  "por_que": [
+   "Conservación de la energía.",
+   "Fórmula incorrecta.",
+   "Falta la raíz.",
+   "Falta g."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fis2-011",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Fluidos y termodinámica",
+  "contexto": "",
+  "enunciado": "¿Por qué un barco de acero flota aunque el acero es más denso que el agua?",
+  "opciones": [
+   "Porque el acero pierde densidad cuando está en contacto con el agua salada.",
+   "Porque el motor genera una fuerza hacia arriba que lo mantiene a flote.",
+   "Porque la presión atmosférica empuja el barco hacia arriba con más fuerza que el agua.",
+   "Porque su forma desplaza un volumen de agua cuyo peso iguala el peso del barco (principio de Arquímedes)."
+  ],
+  "correcta": 3,
+  "explicacion": "Empuje.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No.",
+   "No.",
+   "No.",
+   "Empuje."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fis2-012",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Fluidos y termodinámica",
+  "contexto": "",
+  "enunciado": "¿Cuál es la presión adicional del agua a 2 m de profundidad? (densidad 1.000 kg/m³, g = 9,8 m/s²)",
+  "opciones": [
+   "2.000 Pa.",
+   "4.900 Pa.",
+   "19.600 Pa.",
+   "9.800 Pa."
+  ],
+  "correcta": 2,
+  "explicacion": "P = ρ·g·h.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Se olvidó g.",
+   "Se dividió entre 2.",
+   "P = ρ·g·h.",
+   "Se olvidó la profundidad."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fis2-013",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Fluidos y termodinámica",
+  "contexto": "Un estudiante dice que una chaqueta «da calor».",
+  "enunciado": "¿Cuál es la explicación física más precisa?",
+  "opciones": [
+   "La chaqueta produce energía térmica al rozar con el cuerpo durante el día.",
+   "La chaqueta es aislante: reduce la transferencia de calor del cuerpo al ambiente.",
+   "La chaqueta absorbe el frío del ambiente y lo transforma en calor.",
+   "La chaqueta aumenta la temperatura del aire que la rodea por conducción."
+  ],
+  "correcta": 1,
+  "explicacion": "No produce calor.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No.",
+   "No produce calor.",
+   "El frío no es una sustancia.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fis2-014",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Ondas, sonido y luz",
+  "contexto": "Una onda sonora de 680 Hz viaja a 340 m/s.",
+  "enunciado": "¿Cuál es su longitud de onda?",
+  "opciones": [
+   "0,5 m.",
+   "2 m.",
+   "231.200 m.",
+   "1.020 m."
+  ],
+  "correcta": 0,
+  "explicacion": "λ = v/f.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "λ = v/f.",
+   "Se dividió al revés.",
+   "Se multiplicó.",
+   "Se sumó."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fis2-015",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Ondas, sonido y luz",
+  "contexto": "",
+  "enunciado": "¿Por qué se ve primero el relámpago y luego se oye el trueno?",
+  "opciones": [
+   "Porque el trueno se produce después del relámpago, varios segundos más tarde.",
+   "Porque el oído humano procesa los sonidos más lentamente que la vista.",
+   "Porque el sonido rebota en las nubes antes de llegar al suelo.",
+   "Porque la luz viaja mucho más rápido que el sonido en el aire."
+  ],
+  "correcta": 3,
+  "explicacion": "Velocidades distintas.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "Se producen a la vez.",
+   "No es la causa.",
+   "No.",
+   "Velocidades distintas."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fis2-016",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Electricidad y magnetismo",
+  "contexto": "",
+  "enunciado": "Por una resistencia de 4 Ω circula una corriente de 3 A. ¿Cuál es el voltaje?",
+  "opciones": [
+   "1,33 V.",
+   "7 V.",
+   "12 V.",
+   "0,75 V."
+  ],
+  "correcta": 2,
+  "explicacion": "V = I·R.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "Se dividió.",
+   "Se sumó.",
+   "V = I·R.",
+   "Se dividió al revés."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fis2-017",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Electricidad y magnetismo",
+  "contexto": "",
+  "enunciado": "Si se parte un imán por la mitad, ¿qué se obtiene?",
+  "opciones": [
+   "Un trozo con el polo norte y otro trozo con el polo sur.",
+   "Dos imanes, cada uno con su polo norte y su polo sur.",
+   "Dos trozos de metal que pierden sus propiedades magnéticas.",
+   "Un imán y un trozo de metal sin magnetismo."
+  ],
+  "correcta": 1,
+  "explicacion": "Los polos no se aíslan.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No se separan.",
+   "Los polos no se aíslan.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fis2-018",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Didáctica y evaluación de la física",
+  "contexto": "Antes de enseñar caída libre, un docente pregunta: «Si suelto una piedra y una hoja de papel arrugada, ¿cuál cae primero?».",
+  "enunciado": "¿Para qué sirve esta pregunta?",
+  "opciones": [
+   "Para conocer las ideas previas de los estudiantes y planear cómo confrontarlas con la experiencia.",
+   "Para calificar a quienes ya saben la respuesta correcta antes de la explicación.",
+   "Para demostrar que los objetos pesados siempre caen más rápido que los livianos.",
+   "Para reemplazar la explicación teórica por una actividad recreativa."
+  ],
+  "correcta": 0,
+  "explicacion": "Diagnóstico de ideas previas.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Diagnóstico de ideas previas.",
+   "No es su propósito.",
+   "Es una idea errónea.",
+   "Complementa."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fis2-019",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Didáctica y evaluación de la física",
+  "contexto": "",
+  "enunciado": "¿Qué evaluación es más coherente con el desarrollo de competencias en física?",
+  "opciones": [
+   "Pedir que escriban de memoria las fórmulas del movimiento uniformemente acelerado.",
+   "Pedir que copien la definición de velocidad tal como está en el libro.",
+   "Pedir que resuelvan veinte ejercicios idénticos cambiando solo los números.",
+   "Pedir que interpreten una gráfica de posición contra tiempo de un caso real y expliquen qué ocurrió."
+  ],
+  "correcta": 3,
+  "explicacion": "Uso del conocimiento.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Solo memoria.",
+   "Solo memoria.",
+   "Mecánico.",
+   "Uso del conocimiento."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fis2-020",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Didáctica y evaluación de la física",
+  "contexto": "En una práctica, los datos de un grupo no coinciden con la teoría.",
+  "enunciado": "¿Qué es lo más formativo?",
+  "opciones": [
+   "Pedirles que ajusten los datos para que coincidan con el valor esperado.",
+   "Calificar la práctica como perdida porque el resultado no fue el correcto.",
+   "Analizar con ellos las posibles fuentes de error y qué cambiarían en el procedimiento.",
+   "Repetir la práctica el docente para mostrar el resultado correcto."
+  ],
+  "correcta": 2,
+  "explicacion": "Forma pensamiento científico.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Falsea datos.",
+   "No forma.",
+   "Forma pensamiento científico.",
+   "Pierde el análisis."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "qui2-001",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "La química en el currículo y sus referentes",
+  "contexto": "",
+  "enunciado": "¿En qué documento del MEN se encuentran los referentes para enseñar química en 10.° y 11.°?",
+  "opciones": [
+   "En unos lineamientos curriculares exclusivos de química publicados para la media.",
+   "En los Estándares Básicos de Competencias en Ciencias Naturales, en los procesos químicos del entorno físico.",
+   "En la Guía 30, que define las competencias en ciencias exactas.",
+   "En los DBA de ciencias naturales de transición a quinto."
+  ],
+  "correcta": 1,
+  "explicacion": "La química está dentro de ciencias naturales.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No existen separados.",
+   "La química está dentro de ciencias naturales.",
+   "La Guía 30 es de tecnología.",
+   "Son de primaria."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "qui2-002",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Materia: propiedades, estados y mezclas",
+  "contexto": "",
+  "enunciado": "¿Cuál de estas es una mezcla heterogénea?",
+  "opciones": [
+   "Agua con arena.",
+   "Agua con sal disuelta.",
+   "Aire limpio.",
+   "Alcohol con agua."
+  ],
+  "correcta": 0,
+  "explicacion": "Se distinguen las fases.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "Se distinguen las fases.",
+   "Es homogénea.",
+   "Es homogénea.",
+   "Es homogénea."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "qui2-003",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Materia: propiedades, estados y mezclas",
+  "contexto": "",
+  "enunciado": "¿Qué método es más adecuado para separar el agua de la sal disuelta en ella?",
+  "opciones": [
+   "Filtración.",
+   "Decantación.",
+   "Imantación.",
+   "Evaporación o destilación."
+  ],
+  "correcta": 3,
+  "explicacion": "La sal queda al evaporar el agua.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "La sal disuelta pasa el filtro.",
+   "No hay fases.",
+   "La sal no es magnética.",
+   "La sal queda al evaporar el agua."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "qui2-004",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Materia: propiedades, estados y mezclas",
+  "contexto": "",
+  "enunciado": "Cuando el hielo se funde, ¿qué ocurre?",
+  "opciones": [
+   "Un cambio químico: se forma una sustancia nueva con otras propiedades.",
+   "Una reacción de descomposición del agua en hidrógeno y oxígeno.",
+   "Un cambio físico: el agua pasa de sólido a líquido sin cambiar su composición.",
+   "Una combustión lenta que libera energía al ambiente."
+  ],
+  "correcta": 2,
+  "explicacion": "Cambio de estado.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "No.",
+   "No.",
+   "Cambio de estado.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "qui2-005",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Estructura atómica y tabla periódica",
+  "contexto": "",
+  "enunciado": "Un átomo neutro tiene 11 protones y 12 neutrones. ¿Cuántos electrones tiene?",
+  "opciones": [
+   "12.",
+   "11.",
+   "23.",
+   "1."
+  ],
+  "correcta": 1,
+  "explicacion": "Neutro: electrones = protones.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Son los neutrones.",
+   "Neutro: electrones = protones.",
+   "Es el número de masa.",
+   "Se restó."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "qui2-006",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Estructura atómica y tabla periódica",
+  "contexto": "",
+  "enunciado": "En la tabla periódica, ¿qué tienen en común los elementos de un mismo grupo?",
+  "opciones": [
+   "El mismo número de electrones de valencia y, por eso, propiedades químicas parecidas.",
+   "El mismo número de niveles de energía ocupados por sus electrones.",
+   "La misma masa atómica aproximada y el mismo número de neutrones.",
+   "El mismo estado de agregación a temperatura ambiente."
+  ],
+  "correcta": 0,
+  "explicacion": "Grupo = columna.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Grupo = columna.",
+   "Eso es el período.",
+   "No.",
+   "No necesariamente."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "qui2-007",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Estructura atómica y tabla periódica",
+  "contexto": "",
+  "enunciado": "¿Qué es un isótopo?",
+  "opciones": [
+   "Un átomo del mismo elemento con distinto número de protones.",
+   "Un átomo que ganó o perdió electrones.",
+   "Una molécula formada por átomos iguales.",
+   "Un átomo del mismo elemento con distinto número de neutrones."
+  ],
+  "correcta": 3,
+  "explicacion": "Igual Z, distinto A.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Sería otro elemento.",
+   "Es un ion.",
+   "No.",
+   "Igual Z, distinto A."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "qui2-008",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Enlace químico y nomenclatura inorgánica",
+  "contexto": "",
+  "enunciado": "¿Qué tipo de enlace hay en el cloruro de sodio (NaCl)?",
+  "opciones": [
+   "Covalente apolar: comparten electrones por igual.",
+   "Metálico: los electrones se mueven libremente.",
+   "Iónico: el sodio cede un electrón al cloro.",
+   "Puente de hidrógeno entre moléculas."
+  ],
+  "correcta": 2,
+  "explicacion": "Metal con no metal.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No.",
+   "Metal con no metal.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "qui2-009",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Enlace químico y nomenclatura inorgánica",
+  "contexto": "",
+  "enunciado": "¿Cuál es el nombre de H₂SO₄?",
+  "opciones": [
+   "Ácido sulfhídrico.",
+   "Ácido sulfúrico.",
+   "Sulfato de hidrógeno gaseoso.",
+   "Ácido sulfuroso."
+  ],
+  "correcta": 1,
+  "explicacion": "Oxácido del azufre.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Es H₂S.",
+   "Oxácido del azufre.",
+   "No es el nombre usual.",
+   "Es H₂SO₃."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "qui2-010",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Reacciones químicas y estequiometría",
+  "contexto": "",
+  "enunciado": "En la ecuación 2H₂ + O₂ → 2H₂O, ¿qué indica el coeficiente 2 delante del agua?",
+  "opciones": [
+   "Que se forman dos moléculas (o dos moles) de agua.",
+   "Que cada molécula de agua tiene dos átomos de oxígeno.",
+   "Que la reacción ocurre dos veces seguidas.",
+   "Que el agua tiene el doble de masa que el oxígeno."
+  ],
+  "correcta": 0,
+  "explicacion": "Coeficiente estequiométrico.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Coeficiente estequiométrico.",
+   "No.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "qui2-011",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Reacciones químicas y estequiometría",
+  "contexto": "",
+  "enunciado": "¿Cuántos gramos hay en 2 moles de agua? (masa molar del agua: 18 g/mol)",
+  "opciones": [
+   "9 g.",
+   "20 g.",
+   "18 g.",
+   "36 g."
+  ],
+  "correcta": 3,
+  "explicacion": "2 × 18.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Se dividió.",
+   "Se sumó.",
+   "Es un mol.",
+   "2 × 18."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "qui2-012",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Reacciones químicas y estequiometría",
+  "contexto": "",
+  "enunciado": "¿Qué ley se cumple al balancear una ecuación química?",
+  "opciones": [
+   "La ley de los gases ideales: el volumen se conserva en la reacción.",
+   "La ley de Ohm: la corriente es proporcional al voltaje.",
+   "La ley de conservación de la masa: hay los mismos átomos de cada elemento antes y después.",
+   "La ley de acción y reacción: los reactivos empujan a los productos."
+  ],
+  "correcta": 2,
+  "explicacion": "Lavoisier.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No.",
+   "Lavoisier.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "qui2-013",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Soluciones, gases, equilibrio y pH",
+  "contexto": "",
+  "enunciado": "Una solución tiene pH 3. ¿Cómo es?",
+  "opciones": [
+   "Básica.",
+   "Ácida.",
+   "Neutra.",
+   "No se puede saber sin la temperatura."
+  ],
+  "correcta": 1,
+  "explicacion": "pH menor que 7.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "pH mayor que 7.",
+   "pH menor que 7.",
+   "pH 7.",
+   "A 25 °C es ácida."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "qui2-014",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Soluciones, gases, equilibrio y pH",
+  "contexto": "",
+  "enunciado": "Si se calienta un gas en un recipiente rígido cerrado, ¿qué pasa con su presión?",
+  "opciones": [
+   "Aumenta, porque las partículas se mueven más rápido y chocan más con las paredes.",
+   "Disminuye, porque el gas se expande dentro del recipiente.",
+   "Se mantiene igual, porque el volumen no cambia.",
+   "Se vuelve cero, porque el gas se convierte en líquido."
+  ],
+  "correcta": 0,
+  "explicacion": "Gay-Lussac.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Gay-Lussac.",
+   "No puede expandirse.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "qui2-015",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Soluciones, gases, equilibrio y pH",
+  "contexto": "",
+  "enunciado": "¿Qué significa que una solución esté saturada?",
+  "opciones": [
+   "Que tiene más solvente que soluto.",
+   "Que el soluto es sólido.",
+   "Que la solución tiene color intenso.",
+   "Que ya no puede disolver más soluto a esa temperatura."
+  ],
+  "correcta": 3,
+  "explicacion": "Máxima concentración.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No define saturación.",
+   "No.",
+   "No.",
+   "Máxima concentración."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "qui2-016",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Química orgánica y biomoléculas",
+  "contexto": "",
+  "enunciado": "¿Qué elemento forma la base de los compuestos orgánicos?",
+  "opciones": [
+   "El oxígeno.",
+   "El nitrógeno.",
+   "El carbono.",
+   "El hierro."
+  ],
+  "correcta": 2,
+  "explicacion": "Química del carbono.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "No es la base.",
+   "No es la base.",
+   "Química del carbono.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "qui2-017",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Química orgánica y biomoléculas",
+  "contexto": "",
+  "enunciado": "¿Cuáles son biomoléculas orgánicas?",
+  "opciones": [
+   "Agua, sales minerales, oxígeno y dióxido de carbono.",
+   "Carbohidratos, lípidos, proteínas y ácidos nucleicos.",
+   "Metales, ácidos, bases y sales.",
+   "Vitaminas, hormonas, enzimas y minerales."
+  ],
+  "correcta": 1,
+  "explicacion": "Las cuatro grandes.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Son inorgánicas.",
+   "Las cuatro grandes.",
+   "No.",
+   "Mezcla incorrecta."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "qui2-018",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Didáctica, laboratorio seguro y química ambiental",
+  "contexto": "Un estudiante quiere oler directamente un reactivo en el laboratorio.",
+  "enunciado": "¿Qué debe indicarle el docente?",
+  "opciones": [
+   "Que acerque los vapores con la mano, sin inhalar directamente del recipiente.",
+   "Que lo huela con cuidado y por poco tiempo, con la cara cerca del frasco.",
+   "Que pruebe una pequeña cantidad para identificarlo por el sabor.",
+   "Que lo caliente primero para que el olor sea más fácil de percibir."
+  ],
+  "correcta": 0,
+  "explicacion": "Técnica de abanicar.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Técnica de abanicar.",
+   "Riesgoso.",
+   "Nunca.",
+   "Riesgoso."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "qui2-019",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Didáctica, laboratorio seguro y química ambiental",
+  "contexto": "",
+  "enunciado": "¿Qué actividad relaciona la química con un problema ambiental del entorno?",
+  "opciones": [
+   "Memorizar la tabla periódica completa con sus masas atómicas.",
+   "Copiar las reglas de nomenclatura del libro.",
+   "Resolver ejercicios de estequiometría sin contexto.",
+   "Medir el pH del agua de una quebrada cercana y discutir las posibles causas de lo encontrado."
+  ],
+  "correcta": 3,
+  "explicacion": "Química contextualizada.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No.",
+   "No.",
+   "Química contextualizada."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "qui2-020",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Didáctica, laboratorio seguro y química ambiental",
+  "contexto": "",
+  "enunciado": "¿Cómo se deben desechar los residuos químicos de una práctica?",
+  "opciones": [
+   "Por el desagüe con abundante agua, para diluirlos.",
+   "En la caneca de basura común, bien tapados.",
+   "Según su tipo, en recipientes rotulados para su manejo adecuado, nunca todos por el desagüe.",
+   "Mezclados en un solo frasco para ahorrar espacio."
+  ],
+  "correcta": 2,
+  "explicacion": "Manejo de residuos.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No siempre es seguro.",
+   "No.",
+   "Manejo de residuos.",
+   "Peligroso."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fil2-001",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "La filosofía en la media y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Qué documento del MEN orienta la enseñanza de la filosofía en la media?",
+  "opciones": [
+   "Los Estándares Básicos de Competencias en Filosofía para la básica y la media.",
+   "Las Orientaciones pedagógicas para la filosofía en la educación media.",
+   "Los Lineamientos de ciencias sociales, que incluyen la filosofía como un eje.",
+   "La Guía 30, que integra filosofía y tecnología."
+  ],
+  "correcta": 1,
+  "explicacion": "Es el referente del área.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No hay estándares de filosofía.",
+   "Es el referente del área.",
+   "No es el referente principal.",
+   "Es de tecnología."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fil2-002",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Competencias filosóficas: crítica, dialógica y creativa",
+  "contexto": "",
+  "enunciado": "Según las orientaciones del MEN, ¿cuáles son las competencias propias de la filosofía?",
+  "opciones": [
+   "Crítica, dialógica y creativa.",
+   "Interpretativa, argumentativa y propositiva.",
+   "Lógica, ética y estética.",
+   "Lectora, escritora y oral."
+  ],
+  "correcta": 0,
+  "explicacion": "Son las tres.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Son las tres.",
+   "Son competencias generales.",
+   "Son ramas.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fil2-003",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Competencias filosóficas: crítica, dialógica y creativa",
+  "contexto": "En clase, los estudiantes discuten si es justo que el colegio prohíba el celular, escuchando y respondiendo las razones de los demás.",
+  "enunciado": "¿Qué competencia trabajan principalmente?",
+  "opciones": [
+   "La creativa.",
+   "La memorística.",
+   "La lógica formal.",
+   "La dialógica."
+  ],
+  "correcta": 3,
+  "explicacion": "Diálogo argumentado.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No es lo principal.",
+   "No existe como competencia del área.",
+   "No es lo principal.",
+   "Diálogo argumentado."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fil2-004",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Lógica, argumentación y falacias",
+  "contexto": "«No le creas a Pedro sobre el cambio climático: ni siquiera terminó el bachillerato.»",
+  "enunciado": "¿Qué falacia es?",
+  "opciones": [
+   "Ad populum: apela a lo que piensa la mayoría.",
+   "Pendiente resbaladiza: anuncia consecuencias encadenadas.",
+   "Ad hominem: ataca a la persona en lugar del argumento.",
+   "Falso dilema: presenta solo dos opciones."
+  ],
+  "correcta": 2,
+  "explicacion": "Ataque personal.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No.",
+   "Ataque personal.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fil2-005",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Lógica, argumentación y falacias",
+  "contexto": "«O apoyas todas las decisiones del gobierno o estás en contra del país.»",
+  "enunciado": "¿Qué falacia es?",
+  "opciones": [
+   "Ad hominem.",
+   "Falso dilema.",
+   "Petición de principio.",
+   "Generalización apresurada."
+  ],
+  "correcta": 1,
+  "explicacion": "Reduce a dos opciones.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No ataca a la persona.",
+   "Reduce a dos opciones.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fil2-006",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Lógica, argumentación y falacias",
+  "contexto": "Todos los mamíferos respiran por pulmones. La ballena es un mamífero. Luego, la ballena respira por pulmones.",
+  "enunciado": "¿Qué tipo de razonamiento es?",
+  "opciones": [
+   "Deductivo: si las premisas son verdaderas, la conclusión lo es necesariamente.",
+   "Inductivo: generaliza a partir de casos.",
+   "Abductivo: busca la mejor explicación.",
+   "Analógico: compara dos casos parecidos."
+  ],
+  "correcta": 0,
+  "explicacion": "Silogismo.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Silogismo.",
+   "No.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fil2-007",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Teoría del conocimiento y filosofía de la ciencia",
+  "contexto": "",
+  "enunciado": "¿Qué propuso Karl Popper como criterio para distinguir una teoría científica?",
+  "opciones": [
+   "La verificación definitiva mediante observaciones repetidas.",
+   "El consenso de la mayoría de científicos de una época.",
+   "La autoridad de los textos clásicos de la ciencia.",
+   "La falsabilidad: que pueda ser puesta a prueba y, en principio, refutada."
+  ],
+  "correcta": 3,
+  "explicacion": "Criterio de demarcación.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Es lo que Popper criticó.",
+   "No.",
+   "No.",
+   "Criterio de demarcación."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fil2-008",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Teoría del conocimiento y filosofía de la ciencia",
+  "contexto": "",
+  "enunciado": "¿Qué sostiene el empirismo?",
+  "opciones": [
+   "Que el conocimiento verdadero proviene solo de la razón.",
+   "Que no es posible conocer nada.",
+   "Que el conocimiento proviene de la experiencia sensible.",
+   "Que el conocimiento es revelado."
+  ],
+  "correcta": 2,
+  "explicacion": "Locke, Hume.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Es el racionalismo.",
+   "Es escepticismo radical.",
+   "Locke, Hume.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fil2-009",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Estética y filosofía del arte",
+  "contexto": "",
+  "enunciado": "¿De qué se ocupa la estética como rama de la filosofía?",
+  "opciones": [
+   "Del bien y la acción correcta.",
+   "De la belleza, la experiencia sensible y el arte.",
+   "De las reglas del razonamiento válido.",
+   "Del origen del conocimiento."
+  ],
+  "correcta": 1,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "Es la ética.",
+   "Definición.",
+   "Es la lógica.",
+   "Es la epistemología."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fil2-010",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Estética y filosofía del arte",
+  "contexto": "Los estudiantes discuten si un grafiti en una pared pública puede considerarse arte.",
+  "enunciado": "¿Qué hace más filosófica la discusión?",
+  "opciones": [
+   "Que busquen criterios para definir qué es arte y los pongan a prueba con ejemplos.",
+   "Que voten y gane la posición con más apoyo del grupo.",
+   "Que consulten el reglamento de la ciudad sobre grafitis.",
+   "Que el docente dé la definición correcta al inicio."
+  ],
+  "correcta": 0,
+  "explicacion": "Reflexión conceptual.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Reflexión conceptual.",
+   "No es filosófico.",
+   "Es normativo.",
+   "Cierra la reflexión."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fil2-011",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Ética: virtudes, deber y consecuencias",
+  "contexto": "",
+  "enunciado": "¿Qué sostiene la ética de Aristóteles sobre la virtud?",
+  "opciones": [
+   "Que es cumplir el deber sin importar las consecuencias.",
+   "Que es lo que produce mayor felicidad para el mayor número.",
+   "Que es obedecer las leyes de la ciudad.",
+   "Que es un hábito que busca el término medio entre dos extremos."
+  ],
+  "correcta": 3,
+  "explicacion": "Ética a Nicómaco.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Es Kant.",
+   "Es el utilitarismo.",
+   "No.",
+   "Ética a Nicómaco."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fil2-012",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Ética: virtudes, deber y consecuencias",
+  "contexto": "",
+  "enunciado": "¿Qué caracteriza la ética de Kant?",
+  "opciones": [
+   "Actuar buscando las mejores consecuencias para la mayoría.",
+   "Actuar según las costumbres de la propia comunidad.",
+   "Actuar por deber, según máximas que puedan valer como ley universal.",
+   "Actuar buscando el placer y evitando el dolor."
+  ],
+  "correcta": 2,
+  "explicacion": "Imperativo categórico.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Utilitarismo.",
+   "Relativismo.",
+   "Imperativo categórico.",
+   "Hedonismo."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fil2-013",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Ética: virtudes, deber y consecuencias",
+  "contexto": "Un estudiante dice: «Mentir está bien si con eso se evita un daño mayor».",
+  "enunciado": "¿Con qué enfoque ético se relaciona?",
+  "opciones": [
+   "Con la ética del deber de Kant.",
+   "Con el consecuencialismo (utilitarismo).",
+   "Con la ética de la virtud de Aristóteles.",
+   "Con el escepticismo."
+  ],
+  "correcta": 1,
+  "explicacion": "Juzga por consecuencias.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Kant rechaza mentir.",
+   "Juzga por consecuencias.",
+   "No es lo principal.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fil2-014",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Filosofía política, dignidad y derechos humanos",
+  "contexto": "",
+  "enunciado": "¿Qué idea defiende el contractualismo?",
+  "opciones": [
+   "Que la autoridad política se legitima por un acuerdo entre las personas.",
+   "Que el poder proviene de la voluntad divina.",
+   "Que el más fuerte tiene derecho a gobernar.",
+   "Que el Estado debe desaparecer."
+  ],
+  "correcta": 0,
+  "explicacion": "Hobbes, Locke, Rousseau.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Hobbes, Locke, Rousseau.",
+   "No.",
+   "No.",
+   "Es anarquismo."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fil2-015",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Filosofía política, dignidad y derechos humanos",
+  "contexto": "",
+  "enunciado": "¿En qué se fundamentan los derechos humanos según la Declaración Universal de 1948?",
+  "opciones": [
+   "En la nacionalidad de cada persona.",
+   "En las leyes de cada Estado.",
+   "En los méritos de cada persona.",
+   "En la dignidad inherente a todos los seres humanos."
+  ],
+  "correcta": 3,
+  "explicacion": "Preámbulo y art. 1.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No.",
+   "No.",
+   "Preámbulo y art. 1."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fil2-016",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Didáctica y evaluación de la filosofía",
+  "contexto": "",
+  "enunciado": "¿Qué metodología favorece más la enseñanza de la filosofía en la media?",
+  "opciones": [
+   "Recorrer la historia de la filosofía en orden cronológico con fechas y autores.",
+   "Dictar resúmenes de cada filósofo para memorizar.",
+   "Partir de preguntas y problemas cercanos, y leer textos filosóficos para pensarlos.",
+   "Evitar los textos originales porque son difíciles."
+  ],
+  "correcta": 2,
+  "explicacion": "Problematizar.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Limitado.",
+   "No.",
+   "Problematizar.",
+   "Empobrece."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fil2-017",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Didáctica y evaluación de la filosofía",
+  "contexto": "",
+  "enunciado": "¿Cuál es una buena forma de evaluar la competencia crítica en filosofía?",
+  "opciones": [
+   "Pedir la fecha de nacimiento de los filósofos estudiados.",
+   "Pedir un ensayo breve que evalúe un argumento y proponga objeciones.",
+   "Pedir que copien citas célebres.",
+   "Pedir un resumen de un capítulo del libro."
+  ],
+  "correcta": 1,
+  "explicacion": "Evalúa crítica.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Memoria.",
+   "Evalúa crítica.",
+   "No.",
+   "Parcial."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fil2-018",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Teoría del conocimiento y filosofía de la ciencia",
+  "contexto": "",
+  "enunciado": "¿Qué es el escepticismo metódico de Descartes?",
+  "opciones": [
+   "Dudar de todo lo que pueda ponerse en duda para encontrar una verdad indudable.",
+   "Negar que exista cualquier verdad.",
+   "Aceptar lo que dice la tradición.",
+   "Confiar solo en los sentidos."
+  ],
+  "correcta": 0,
+  "explicacion": "Duda metódica.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Duda metódica.",
+   "No.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fil2-019",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Lógica, argumentación y falacias",
+  "contexto": "«Si permitimos que lleguen 5 minutos tarde, luego llegarán una hora tarde y al final nadie vendrá.»",
+  "enunciado": "¿Qué falacia es?",
+  "opciones": [
+   "Ad hominem.",
+   "Ad verecundiam.",
+   "Falso dilema.",
+   "Pendiente resbaladiza."
+  ],
+  "correcta": 3,
+  "explicacion": "Cadena de consecuencias sin justificar.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No.",
+   "No.",
+   "Cadena de consecuencias sin justificar."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "fil2-020",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Filosofía política, dignidad y derechos humanos",
+  "contexto": "",
+  "enunciado": "¿Qué es la desobediencia civil?",
+  "opciones": [
+   "Cualquier delito cometido por motivos políticos.",
+   "La negativa a pagar impuestos por razones económicas.",
+   "Incumplir públicamente una norma considerada injusta, sin violencia, para cambiarla.",
+   "La rebelión armada contra el Estado."
+  ],
+  "correcta": 2,
+  "explicacion": "Thoreau, Gandhi, King.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No.",
+   "No.",
+   "Thoreau, Gandhi, King.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eco2-001",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Las ciencias económicas y políticas en la media",
+  "contexto": "",
+  "enunciado": "Según la Ley 115 de 1994, ¿en qué nivel son obligatorias las ciencias económicas y políticas?",
+  "opciones": [
+   "En la básica primaria.",
+   "En la educación media académica.",
+   "En el preescolar.",
+   "Solo en la media técnica."
+  ],
+  "correcta": 1,
+  "explicacion": "Art. 31.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No.",
+   "Art. 31.",
+   "No.",
+   "Es en la académica."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eco2-002",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Conceptos básicos de economía",
+  "contexto": "",
+  "enunciado": "¿Qué es el costo de oportunidad?",
+  "opciones": [
+   "El valor de la mejor alternativa a la que se renuncia al tomar una decisión.",
+   "El precio que se paga por un bien en el mercado.",
+   "El costo de producir una unidad adicional.",
+   "La ganancia que se obtiene al vender."
+  ],
+  "correcta": 0,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Definición.",
+   "No.",
+   "Es costo marginal.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eco2-003",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Conceptos básicos de economía",
+  "contexto": "",
+  "enunciado": "¿Qué problema básico estudia la economía?",
+  "opciones": [
+   "Cómo imprimir dinero suficiente para todos.",
+   "Cómo eliminar el comercio.",
+   "Cómo fijar los precios por ley.",
+   "Cómo asignar recursos escasos para satisfacer necesidades."
+  ],
+  "correcta": 3,
+  "explicacion": "Escasez.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "No.",
+   "No.",
+   "No.",
+   "Escasez."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eco2-004",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Mercado, oferta, demanda y precios",
+  "contexto": "",
+  "enunciado": "Si el precio de un bien sube y todo lo demás permanece igual, ¿qué pasa con la cantidad demandada?",
+  "opciones": [
+   "Aumenta.",
+   "No cambia.",
+   "Disminuye (ley de la demanda).",
+   "Se vuelve cero."
+  ],
+  "correcta": 2,
+  "explicacion": "Relación inversa.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "No.",
+   "No.",
+   "Relación inversa.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eco2-005",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Mercado, oferta, demanda y precios",
+  "contexto": "Una helada destruye gran parte de la cosecha de papa.",
+  "enunciado": "¿Qué se espera en el mercado de la papa?",
+  "opciones": [
+   "Que la demanda aumente y el precio baje.",
+   "Que la oferta disminuya y el precio suba.",
+   "Que la oferta aumente y el precio baje.",
+   "Que nada cambie porque la gente siempre compra papa."
+  ],
+  "correcta": 1,
+  "explicacion": "Menos oferta.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "Menos oferta.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eco2-006",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Macroeconomía: indicadores y políticas económicas",
+  "contexto": "",
+  "enunciado": "¿Qué mide el PIB?",
+  "opciones": [
+   "El valor de los bienes y servicios finales producidos en un país en un período.",
+   "El dinero que tiene el gobierno en sus cuentas.",
+   "La cantidad de dinero en circulación.",
+   "Las exportaciones menos las importaciones."
+  ],
+  "correcta": 0,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Definición.",
+   "No.",
+   "No.",
+   "Es balanza comercial."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eco2-007",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Macroeconomía: indicadores y políticas económicas",
+  "contexto": "",
+  "enunciado": "¿Qué entidad mide la inflación en Colombia a través del IPC?",
+  "opciones": [
+   "El Banco de la República.",
+   "El Ministerio de Hacienda.",
+   "La DIAN.",
+   "El DANE."
+  ],
+  "correcta": 3,
+  "explicacion": "Departamento Administrativo Nacional de Estadística.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Usa el dato para su política.",
+   "No.",
+   "No.",
+   "Departamento Administrativo Nacional de Estadística."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eco2-008",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Macroeconomía: indicadores y políticas económicas",
+  "contexto": "",
+  "enunciado": "Para controlar la inflación, el Banco de la República suele:",
+  "opciones": [
+   "Bajar las tasas de interés.",
+   "Imprimir más dinero.",
+   "Subir las tasas de interés.",
+   "Fijar los precios por decreto."
+  ],
+  "correcta": 2,
+  "explicacion": "Encarece el crédito y frena la demanda.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Estimula la demanda.",
+   "Aumenta la inflación.",
+   "Encarece el crédito y frena la demanda.",
+   "No es su instrumento."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eco2-009",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Desarrollo, globalización y sostenibilidad",
+  "contexto": "",
+  "enunciado": "¿Qué es el desarrollo sostenible?",
+  "opciones": [
+   "Crecer económicamente lo más rápido posible.",
+   "Satisfacer las necesidades del presente sin comprometer las de las generaciones futuras.",
+   "Dejar de producir para proteger el ambiente.",
+   "Exportar más de lo que se importa."
+  ],
+  "correcta": 1,
+  "explicacion": "Informe Brundtland.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "Informe Brundtland.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eco2-010",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Desarrollo, globalización y sostenibilidad",
+  "contexto": "",
+  "enunciado": "¿Cuál es un efecto de la globalización?",
+  "opciones": [
+   "Mayor interdependencia económica y cultural entre países.",
+   "El fin del comercio internacional.",
+   "La desaparición de las empresas multinacionales.",
+   "El aislamiento de las economías nacionales."
+  ],
+  "correcta": 0,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "Definición.",
+   "No.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eco2-011",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Educación económica y financiera",
+  "contexto": "Una persona ahorra $1.000.000 a una tasa de interés compuesto del 10 % anual durante 2 años.",
+  "enunciado": "¿Cuánto tendrá al final?",
+  "opciones": [
+   "$1.200.000.",
+   "$1.100.000.",
+   "$1.020.000.",
+   "$1.210.000."
+  ],
+  "correcta": 3,
+  "explicacion": "1.000.000 × 1,1².\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Es interés simple.",
+   "Es un solo año.",
+   "Error de porcentaje.",
+   "1.000.000 × 1,1²."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eco2-012",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Educación económica y financiera",
+  "contexto": "",
+  "enunciado": "¿Qué recomendación de educación financiera es más adecuada para un joven?",
+  "opciones": [
+   "Usar la tarjeta de crédito para todos los gastos y pagar el mínimo.",
+   "Invertir en cualquier negocio que prometa ganancias rápidas.",
+   "Hacer un presupuesto, separar una parte para ahorro y comparar costos antes de endeudarse.",
+   "Guardar todo el dinero sin planear gastos."
+  ],
+  "correcta": 2,
+  "explicacion": "Hábitos financieros.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Endeudamiento costoso.",
+   "Riesgo de estafa.",
+   "Hábitos financieros.",
+   "No es planeación."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eco2-013",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Educación económica y financiera",
+  "contexto": "",
+  "enunciado": "Un esquema promete duplicar el dinero en un mes pagando a los primeros con el dinero de los nuevos. ¿Qué es?",
+  "opciones": [
+   "Un fondo de inversión regulado.",
+   "Una pirámide o esquema Ponzi.",
+   "Un CDT.",
+   "Un ahorro programado."
+  ],
+  "correcta": 1,
+  "explicacion": "Fraude.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "Fraude.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eco2-014",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Ciencia política: Estado, poder y democracia",
+  "contexto": "",
+  "enunciado": "¿Cuáles son las ramas del poder público en Colombia?",
+  "opciones": [
+   "Legislativa, ejecutiva y judicial.",
+   "Nacional, departamental y municipal.",
+   "Militar, policial y civil.",
+   "Congreso, Fiscalía y Procuraduría."
+  ],
+  "correcta": 0,
+  "explicacion": "Constitución, art. 113.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "Constitución, art. 113.",
+   "Son niveles territoriales.",
+   "No.",
+   "Mezcla órganos."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eco2-015",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Ciencia política: Estado, poder y democracia",
+  "contexto": "",
+  "enunciado": "¿Qué es el poder según la ciencia política?",
+  "opciones": [
+   "La fuerza física de un ejército.",
+   "El dinero de una persona.",
+   "El cargo público.",
+   "La capacidad de influir en las decisiones y en la conducta de otros."
+  ],
+  "correcta": 3,
+  "explicacion": "Definición general.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Parcial.",
+   "Parcial.",
+   "Parcial.",
+   "Definición general."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eco2-016",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Ciencia política: Estado, poder y democracia",
+  "contexto": "",
+  "enunciado": "¿Qué caracteriza a una democracia participativa como la de la Constitución de 1991?",
+  "opciones": [
+   "Que solo el Congreso toma decisiones en nombre de los ciudadanos.",
+   "Que los ciudadanos votan cada año todas las leyes.",
+   "Que los ciudadanos, además de elegir, participan en decisiones mediante mecanismos como la consulta y el cabildo.",
+   "Que los partidos eligen a los gobernantes."
+  ],
+  "correcta": 2,
+  "explicacion": "Art. 103.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Es representativa pura.",
+   "No.",
+   "Art. 103.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eco2-017",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Didáctica y evaluación de las ciencias económicas y políticas",
+  "contexto": "",
+  "enunciado": "¿Qué actividad acerca la economía a la vida de los estudiantes?",
+  "opciones": [
+   "Memorizar definiciones de un glosario económico.",
+   "Analizar el presupuesto de un hogar o de la tienda escolar con datos reales.",
+   "Copiar gráficas del libro.",
+   "Ver un documental sin discusión."
+  ],
+  "correcta": 1,
+  "explicacion": "Contextualizada.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "Contextualizada.",
+   "No.",
+   "Limitado."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eco2-018",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Didáctica y evaluación de las ciencias económicas y políticas",
+  "contexto": "",
+  "enunciado": "¿Qué evaluación es más coherente con el área?",
+  "opciones": [
+   "Analizar una noticia económica y explicar sus efectos con conceptos del área.",
+   "Repetir la definición de PIB.",
+   "Dibujar billetes.",
+   "Responder fechas de crisis."
+  ],
+  "correcta": 0,
+  "explicacion": "Aplicación.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Aplicación.",
+   "Memoria.",
+   "No.",
+   "Memoria."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eco2-019",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Macroeconomía: indicadores y políticas económicas",
+  "contexto": "",
+  "enunciado": "Si los precios suben 5 % en un año y el salario de una persona sube 3 %, ¿qué pasa con su poder adquisitivo?",
+  "opciones": [
+   "Aumenta, porque recibe más dinero.",
+   "Se mantiene igual.",
+   "No se puede saber.",
+   "Disminuye, porque su salario crece menos que los precios."
+  ],
+  "correcta": 3,
+  "explicacion": "Salario real baja.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No.",
+   "No.",
+   "Sí se puede.",
+   "Salario real baja."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eco2-020",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Mercado, oferta, demanda y precios",
+  "contexto": "",
+  "enunciado": "¿Qué es un monopolio?",
+  "opciones": [
+   "Un mercado con muchos vendedores.",
+   "Un mercado sin compradores.",
+   "Un mercado con un solo vendedor de un bien sin sustitutos cercanos.",
+   "Un acuerdo entre países."
+  ],
+  "correcta": 2,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "Competencia.",
+   "No.",
+   "Definición.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "dep2-001",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "La educación física en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Qué ley es conocida como la Ley del Deporte en Colombia?",
+  "opciones": [
+   "La Ley 115 de 1994.",
+   "La Ley 181 de 1995.",
+   "La Ley 1620 de 2013.",
+   "La Ley 1098 de 2006."
+  ],
+  "correcta": 1,
+  "explicacion": "Fomento del deporte, la recreación y la educación física.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Es la general de educación.",
+   "Fomento del deporte, la recreación y la educación física.",
+   "Convivencia.",
+   "Infancia."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "dep2-002",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "La educación física en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "Según las Orientaciones pedagógicas para la educación física del MEN, ¿cuáles son las competencias específicas del área?",
+  "opciones": [
+   "Motriz, expresiva corporal y axiológica corporal.",
+   "Física, técnica y táctica.",
+   "Fuerza, velocidad y resistencia.",
+   "Recreativa, competitiva y formativa."
+  ],
+  "correcta": 0,
+  "explicacion": "Son las tres.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Son las tres.",
+   "Son componentes deportivos.",
+   "Son capacidades físicas.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "dep2-003",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Grandes metas de formación del área",
+  "contexto": "",
+  "enunciado": "¿Cuál es el propósito central de la educación física escolar?",
+  "opciones": [
+   "Seleccionar a los mejores deportistas para las competencias.",
+   "Ocupar el tiempo de los estudiantes con actividad física.",
+   "Enseñar el reglamento de los deportes olímpicos.",
+   "La formación integral a través del cuerpo y el movimiento, no solo el rendimiento deportivo."
+  ],
+  "correcta": 3,
+  "explicacion": "Sentido del área.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No es el propósito.",
+   "Reduccionista.",
+   "Parcial.",
+   "Sentido del área."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "dep2-004",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia motriz",
+  "contexto": "",
+  "enunciado": "¿Qué desarrolla la competencia motriz?",
+  "opciones": [
+   "La capacidad de expresar emociones con el cuerpo.",
+   "La capacidad de valorar el cuidado del cuerpo.",
+   "La capacidad de usar el cuerpo con eficiencia, coordinación y adaptación a distintas situaciones.",
+   "La capacidad de memorizar reglamentos."
+  ],
+  "correcta": 2,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Es expresiva.",
+   "Es axiológica.",
+   "Definición.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "dep2-005",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia motriz",
+  "contexto": "En una clase de 3.°, los niños saltan, lanzan y atrapan en circuitos variados.",
+  "enunciado": "¿Qué se trabaja principalmente?",
+  "opciones": [
+   "Táctica de un deporte específico.",
+   "Habilidades motrices básicas.",
+   "Resistencia aeróbica de alto rendimiento.",
+   "Expresión dramática."
+  ],
+  "correcta": 1,
+  "explicacion": "Saltar, lanzar, atrapar.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "No.",
+   "Saltar, lanzar, atrapar.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "dep2-006",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia expresiva corporal",
+  "contexto": "",
+  "enunciado": "¿Qué actividad trabaja la competencia expresiva corporal?",
+  "opciones": [
+   "Crear una coreografía en grupo que comunique una emoción o una historia.",
+   "Correr 1.000 metros cronometrados.",
+   "Practicar lanzamientos de baloncesto.",
+   "Aprender las reglas del voleibol."
+  ],
+  "correcta": 0,
+  "explicacion": "Expresión con el cuerpo.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Expresión con el cuerpo.",
+   "Condición física.",
+   "Motriz.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "dep2-007",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia axiológica corporal",
+  "contexto": "",
+  "enunciado": "¿Qué busca la competencia axiológica corporal?",
+  "opciones": [
+   "Que el estudiante gane todas las competencias deportivas.",
+   "Que el estudiante memorice los músculos del cuerpo.",
+   "Que el estudiante practique un solo deporte.",
+   "Que el estudiante valore y cuide su cuerpo y el de los demás, con hábitos saludables y respeto."
+  ],
+  "correcta": 3,
+  "explicacion": "Valores y cuerpo.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No.",
+   "No.",
+   "Valores y cuerpo."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "dep2-008",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia axiológica corporal",
+  "contexto": "En un partido de la clase, un estudiante se burla de un compañero con sobrepeso.",
+  "enunciado": "¿Qué debe hacer el docente?",
+  "opciones": [
+   "Seguir el partido para no interrumpir la clase.",
+   "Sacar al compañero del partido para evitar burlas.",
+   "Detener la actividad, abordar el respeto por los distintos cuerpos y seguir el manual de convivencia.",
+   "Pedir al compañero que no se tome las cosas tan a pecho."
+  ],
+  "correcta": 2,
+  "explicacion": "Axiológica y convivencia.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Normaliza.",
+   "Excluye a la víctima.",
+   "Axiológica y convivencia.",
+   "Traslada la carga."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "dep2-009",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Deporte, recreación y tiempo libre",
+  "contexto": "",
+  "enunciado": "¿Qué diferencia la recreación del deporte competitivo?",
+  "opciones": [
+   "La recreación es solo para niños y el deporte para adultos.",
+   "La recreación busca el disfrute y el bienestar; el deporte competitivo busca el resultado con reglas y rendimiento.",
+   "La recreación no tiene reglas y el deporte sí.",
+   "No hay diferencia."
+  ],
+  "correcta": 1,
+  "explicacion": "Propósitos distintos.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "Propósitos distintos.",
+   "Puede tenerlas.",
+   "Sí la hay."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "dep2-010",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Deporte, recreación y tiempo libre",
+  "contexto": "",
+  "enunciado": "¿Por qué la Ley 115 incluye el aprovechamiento del tiempo libre como tema obligatorio?",
+  "opciones": [
+   "Porque contribuye a la salud, la convivencia y la formación integral.",
+   "Porque reemplaza la clase de educación física.",
+   "Porque permite reducir la jornada escolar.",
+   "Porque es una exigencia del deporte competitivo."
+  ],
+  "correcta": 0,
+  "explicacion": "Art. 14.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Art. 14.",
+   "No.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "dep2-011",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Desarrollo motor, condición física y salud",
+  "contexto": "",
+  "enunciado": "¿Cuál es una capacidad física condicional?",
+  "opciones": [
+   "La coordinación.",
+   "El equilibrio.",
+   "La lateralidad.",
+   "La resistencia."
+  ],
+  "correcta": 3,
+  "explicacion": "Junto con fuerza, velocidad y flexibilidad.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Es coordinativa.",
+   "Es coordinativa.",
+   "Es perceptivo-motriz.",
+   "Junto con fuerza, velocidad y flexibilidad."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "dep2-012",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Desarrollo motor, condición física y salud",
+  "contexto": "",
+  "enunciado": "¿Por qué se hace calentamiento antes de la actividad física?",
+  "opciones": [
+   "Para cansar a los estudiantes antes de la actividad principal.",
+   "Para cumplir un requisito del reglamento deportivo.",
+   "Para preparar el cuerpo, aumentar la temperatura muscular y reducir el riesgo de lesiones.",
+   "Para ocupar el tiempo inicial de la clase."
+  ],
+  "correcta": 2,
+  "explicacion": "Prevención.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "No.",
+   "No es la razón.",
+   "Prevención.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "dep2-013",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Desarrollo motor, condición física y salud",
+  "contexto": "Un estudiante dice que siente dolor en el pecho y mareo durante una carrera.",
+  "enunciado": "¿Qué debe hacer el docente?",
+  "opciones": [
+   "Animarlo a terminar la carrera para no perder la nota.",
+   "Detener la actividad del estudiante, atenderlo y activar el protocolo de primeros auxilios.",
+   "Pedirle que camine para que se le pase.",
+   "Esperar al final de la clase para revisar."
+  ],
+  "correcta": 1,
+  "explicacion": "Seguridad.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Peligroso.",
+   "Seguridad.",
+   "Riesgoso.",
+   "Riesgoso."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "dep2-014",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Didáctica y evaluación de la educación física",
+  "contexto": "",
+  "enunciado": "¿Qué evaluación es más coherente con el enfoque por competencias en educación física?",
+  "opciones": [
+   "Observar el progreso de cada estudiante con criterios claros, además del resultado final.",
+   "Calificar solo por el tiempo en la prueba de velocidad.",
+   "Calificar por la marca del uniforme.",
+   "Calificar según el puesto en la competencia."
+  ],
+  "correcta": 0,
+  "explicacion": "Evaluación de procesos.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Evaluación de procesos.",
+   "Limitado.",
+   "No.",
+   "Limitado."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "dep2-015",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Didáctica y evaluación de la educación física",
+  "contexto": "En el curso hay un estudiante en silla de ruedas.",
+  "enunciado": "¿Qué es lo más adecuado?",
+  "opciones": [
+   "Eximirlo de la clase y ponerle un trabajo escrito.",
+   "Ponerlo a llevar el marcador todo el año.",
+   "Pedir a la familia que lo retire del área.",
+   "Adaptar las actividades para que participe con los demás, con ajustes en reglas y espacio."
+  ],
+  "correcta": 3,
+  "explicacion": "Inclusión.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Excluye.",
+   "Excluye.",
+   "Excluye.",
+   "Inclusión."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "dep2-016",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Didáctica y evaluación de la educación física",
+  "contexto": "",
+  "enunciado": "¿Qué estrategia aumenta la participación de todos en un juego?",
+  "opciones": [
+   "Que los mejores elijan a sus equipos.",
+   "Que juegue solo un equipo mientras los demás miran.",
+   "Juegos con equipos rotativos, reglas que obliguen a pasar a todos y menos tiempo de espera.",
+   "Que el docente juegue para nivelar."
+  ],
+  "correcta": 2,
+  "explicacion": "Participación.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Excluye.",
+   "Poca participación.",
+   "Participación.",
+   "No resuelve."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "dep2-017",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Grandes metas de formación del área",
+  "contexto": "",
+  "enunciado": "¿Cuál de estas es una meta de formación del área según las orientaciones del MEN?",
+  "opciones": [
+   "Formar atletas de alto rendimiento para las ligas.",
+   "Formar en el cuidado de sí, la interacción con otros y la relación con el entorno a través del movimiento.",
+   "Formar en la reparación de implementos deportivos.",
+   "Formar árbitros profesionales."
+  ],
+  "correcta": 1,
+  "explicacion": "Metas del área.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No.",
+   "Metas del área.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "dep2-018",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia expresiva corporal",
+  "contexto": "",
+  "enunciado": "¿Qué ejemplo corresponde a la expresión corporal?",
+  "opciones": [
+   "Representar con mímica una situación cotidiana.",
+   "Medir la frecuencia cardíaca.",
+   "Hacer abdominales.",
+   "Correr una posta."
+  ],
+  "correcta": 0,
+  "explicacion": "Expresión.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "Expresión.",
+   "Salud.",
+   "Condición física.",
+   "Motriz."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "dep2-019",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia motriz",
+  "contexto": "",
+  "enunciado": "¿Qué es la lateralidad?",
+  "opciones": [
+   "La capacidad de correr de lado.",
+   "La fuerza de los brazos.",
+   "La flexibilidad de la cintura.",
+   "El predominio de un lado del cuerpo (mano, pie, ojo) y el reconocimiento de derecha e izquierda."
+  ],
+  "correcta": 3,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No.",
+   "No.",
+   "Definición."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "dep2-020",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Deporte, recreación y tiempo libre",
+  "contexto": "",
+  "enunciado": "¿Qué actividad del colegio aprovecha mejor el tiempo libre de los estudiantes?",
+  "opciones": [
+   "Tareas adicionales para la casa los fines de semana.",
+   "Ampliar las horas de clase teórica.",
+   "Clubes deportivos y artísticos abiertos en la jornada contraria, con participación voluntaria.",
+   "Prohibir el uso de las canchas en el descanso."
+  ],
+  "correcta": 2,
+  "explicacion": "Aprovechamiento.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No.",
+   "Aprovechamiento.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "art2-001",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "La educación artística en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Qué documento del MEN orienta la educación artística en la básica y la media?",
+  "opciones": [
+   "Los Estándares Básicos de Competencias en Educación Artística, obligatorios por grado.",
+   "Las Orientaciones pedagógicas para la educación artística en básica y media.",
+   "La Guía 30, que integra arte, diseño y tecnología.",
+   "Los Lineamientos de lengua castellana, en el factor de literatura."
+  ],
+  "correcta": 1,
+  "explicacion": "Referente del área.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No hay estándares del área.",
+   "Referente del área.",
+   "Es de tecnología.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "art2-002",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "La educación artística en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "Según la Ley 115 de 1994, la educación artística es:",
+  "opciones": [
+   "Un área obligatoria y fundamental en la educación básica.",
+   "Un área optativa que cada colegio decide si ofrece.",
+   "Una actividad extracurricular para estudiantes con talento.",
+   "Un proyecto transversal sin intensidad propia."
+  ],
+  "correcta": 0,
+  "explicacion": "Art. 23.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Art. 23.",
+   "No.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "art2-003",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "¿Qué es la educación artística?",
+  "contexto": "",
+  "enunciado": "Según las orientaciones del MEN, ¿cuáles son las competencias específicas de la educación artística?",
+  "opciones": [
+   "Dibujo, pintura y escultura.",
+   "Creatividad, técnica y disciplina.",
+   "Música, danza y teatro.",
+   "Sensibilidad, apreciación estética y comunicación."
+  ],
+  "correcta": 3,
+  "explicacion": "Son las tres.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Son lenguajes.",
+   "No.",
+   "Son prácticas.",
+   "Son las tres."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "art2-004",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "¿Qué es la educación artística?",
+  "contexto": "Un docente de artes dedica todas sus clases a que los estudiantes copien láminas con buena técnica.",
+  "enunciado": "¿Qué limitación tiene ese enfoque?",
+  "opciones": [
+   "Ninguna: la técnica es lo único que se evalúa en artes.",
+   "Que copiar láminas está prohibido por los derechos de autor.",
+   "Reduce el área a la destreza técnica y deja de lado la sensibilidad, la apreciación y la creación propia.",
+   "Que los estudiantes no necesitan técnica en artes."
+  ],
+  "correcta": 2,
+  "explicacion": "Visión incompleta.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No.",
+   "No es el problema pedagógico.",
+   "Visión incompleta.",
+   "Sí la necesitan."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "art2-005",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: sensibilidad",
+  "contexto": "",
+  "enunciado": "¿Qué actividad desarrolla la sensibilidad?",
+  "opciones": [
+   "Memorizar las biografías de pintores famosos.",
+   "Explorar sonidos, texturas y movimientos y describir lo que se percibe y se siente.",
+   "Copiar un dibujo con cuadrícula.",
+   "Contestar un cuestionario de historia del arte."
+  ],
+  "correcta": 1,
+  "explicacion": "Percepción y afectividad.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "Percepción y afectividad.",
+   "Técnica.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "art2-006",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: apreciación estética",
+  "contexto": "",
+  "enunciado": "¿Qué implica la apreciación estética?",
+  "opciones": [
+   "Comprender, interpretar y valorar obras y manifestaciones artísticas con criterios.",
+   "Decidir si una obra es bonita o fea según el gusto personal sin razones.",
+   "Comprar obras de arte.",
+   "Reproducir obras famosas."
+  ],
+  "correcta": 0,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Definición.",
+   "Incompleto.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "art2-007",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: apreciación estética",
+  "contexto": "Después de ver una obra de teatro, la docente pide a los estudiantes que comenten qué recursos usaron los actores para transmitir el conflicto.",
+  "enunciado": "¿Qué competencia trabaja?",
+  "opciones": [
+   "La comunicación.",
+   "La sensibilidad corporal.",
+   "La motriz.",
+   "La apreciación estética."
+  ],
+  "correcta": 3,
+  "explicacion": "Analiza la obra.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No producen.",
+   "No es lo principal.",
+   "No.",
+   "Analiza la obra."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "art2-008",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: comunicación",
+  "contexto": "",
+  "enunciado": "¿Qué desarrolla la competencia de comunicación en artes?",
+  "opciones": [
+   "La capacidad de redactar textos argumentativos sobre arte.",
+   "La capacidad de leer partituras.",
+   "La capacidad de producir y presentar obras que expresen ideas y emociones.",
+   "La capacidad de hablar en público."
+  ],
+  "correcta": 2,
+  "explicacion": "Producción.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No es lo central.",
+   "Parcial.",
+   "Producción.",
+   "Parcial."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "art2-009",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Procesos y productos: recepción, creación y socialización",
+  "contexto": "",
+  "enunciado": "¿Cuáles son los procesos de la educación artística según las orientaciones del MEN?",
+  "opciones": [
+   "Observación, imitación y repetición.",
+   "Recepción, creación y socialización.",
+   "Diseño, producción y venta.",
+   "Lectura, escritura y oralidad."
+  ],
+  "correcta": 1,
+  "explicacion": "Son los procesos.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No.",
+   "Son los procesos.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "art2-010",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Procesos y productos: recepción, creación y socialización",
+  "contexto": "Un curso monta una exposición con sus obras abierta a las familias.",
+  "enunciado": "¿Qué proceso se trabaja?",
+  "opciones": [
+   "La socialización.",
+   "La recepción.",
+   "La sensibilidad.",
+   "La técnica."
+  ],
+  "correcta": 0,
+  "explicacion": "Mostrar la obra a otros.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Mostrar la obra a otros.",
+   "No.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "art2-011",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Contextos, patrimonio y competencias básicas",
+  "contexto": "",
+  "enunciado": "¿Por qué es importante incluir el patrimonio cultural local en la clase de artes?",
+  "opciones": [
+   "Porque el arte local es más fácil de enseñar que el universal.",
+   "Porque lo exige la prueba Saber.",
+   "Porque el arte universal no es pertinente.",
+   "Porque fortalece la identidad y el reconocimiento de las expresiones de la propia comunidad."
+  ],
+  "correcta": 3,
+  "explicacion": "Contexto.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No.",
+   "No.",
+   "Contexto."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "art2-012",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Contextos, patrimonio y competencias básicas",
+  "contexto": "",
+  "enunciado": "¿Cómo contribuye la educación artística a las competencias básicas?",
+  "opciones": [
+   "Reemplaza el aprendizaje de lenguaje y matemáticas.",
+   "No tiene relación con otras áreas.",
+   "Desarrolla pensamiento creativo, comunicación y convivencia que sirven en todas las áreas.",
+   "Solo sirve a los estudiantes que serán artistas."
+  ],
+  "correcta": 2,
+  "explicacion": "Transversal.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No.",
+   "Transversal.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "art2-013",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Didáctica, evaluación y currículo del área",
+  "contexto": "",
+  "enunciado": "¿Qué evaluación es más coherente con el área?",
+  "opciones": [
+   "Calificar solo el resultado final según lo parecido al modelo.",
+   "Valorar el proceso con bitácora o portafolio y retroalimentación, además del producto.",
+   "Calificar por los materiales que compró el estudiante.",
+   "Calificar por la asistencia."
+  ],
+  "correcta": 1,
+  "explicacion": "Proceso y producto.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Limitado.",
+   "Proceso y producto.",
+   "Inequitativo.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "art2-014",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Didáctica, evaluación y currículo del área",
+  "contexto": "Un colegio no tiene recursos para comprar instrumentos musicales.",
+  "enunciado": "¿Qué es lo más adecuado?",
+  "opciones": [
+   "Usar la voz, la percusión corporal y objetos reciclados para crear sonidos.",
+   "Eliminar la música del plan del área.",
+   "Pedir a cada familia que compre un instrumento.",
+   "Enseñar música solo con teoría."
+  ],
+  "correcta": 0,
+  "explicacion": "Creatividad con recursos.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Creatividad con recursos.",
+   "Empobrece.",
+   "Inequitativo.",
+   "Limitado."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "art2-015",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: sensibilidad",
+  "contexto": "",
+  "enunciado": "¿Por qué conviene que los estudiantes exploren distintos lenguajes artísticos?",
+  "opciones": [
+   "Porque así descubren rápido cuál deben estudiar profesionalmente.",
+   "Porque el currículo exige dedicar el mismo tiempo a cada uno.",
+   "Porque así el docente no tiene que especializarse.",
+   "Porque cada lenguaje (plástico, musical, escénico, audiovisual) desarrolla formas distintas de percibir y expresar."
+  ],
+  "correcta": 3,
+  "explicacion": "Diversidad.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No es el propósito.",
+   "No.",
+   "No.",
+   "Diversidad."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "art2-016",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: comunicación",
+  "contexto": "",
+  "enunciado": "¿Qué consigna favorece la creación propia?",
+  "opciones": [
+   "«Copia esta lámina con los mismos colores.»",
+   "«Colorea sin salirte de la línea.»",
+   "«Crea una obra que muestre cómo te sientes en tu barrio, con la técnica que elijas.»",
+   "«Dibuja lo que está en el tablero.»"
+  ],
+  "correcta": 2,
+  "explicacion": "Abierta y personal.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Copia.",
+   "Técnica.",
+   "Abierta y personal.",
+   "Copia."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "art2-017",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "¿Qué es la educación artística?",
+  "contexto": "",
+  "enunciado": "¿Qué relación hay entre la educación artística y la formación integral?",
+  "opciones": [
+   "Solo aporta al desarrollo motriz fino.",
+   "Aporta al desarrollo sensible, crítico y creativo de la persona.",
+   "Ninguna, porque es un área de descanso.",
+   "Solo aporta a la decoración del colegio."
+  ],
+  "correcta": 1,
+  "explicacion": "Integralidad.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "Parcial.",
+   "Integralidad.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "art2-018",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Procesos y productos: recepción, creación y socialización",
+  "contexto": "",
+  "enunciado": "En el proceso de recepción, el estudiante:",
+  "opciones": [
+   "Percibe, interpreta y reflexiona sobre obras propias y ajenas.",
+   "Produce obras nuevas.",
+   "Exhibe sus obras.",
+   "Vende obras."
+  ],
+  "correcta": 0,
+  "explicacion": "Recepción.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Recepción.",
+   "Creación.",
+   "Socialización.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "art2-019",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Contextos, patrimonio y competencias básicas",
+  "contexto": "",
+  "enunciado": "¿Qué actividad conecta el arte con el contexto de los estudiantes?",
+  "opciones": [
+   "Reproducir obras de museos europeos.",
+   "Dibujar figuras geométricas.",
+   "Ver un video de arte abstracto.",
+   "Investigar con mayores de la comunidad las músicas y danzas tradicionales y recrearlas."
+  ],
+  "correcta": 3,
+  "explicacion": "Patrimonio vivo.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Lejano.",
+   "No.",
+   "Lejano.",
+   "Patrimonio vivo."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "art2-020",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Didáctica, evaluación y currículo del área",
+  "contexto": "",
+  "enunciado": "¿Qué caracteriza un buen plan de área de artística?",
+  "opciones": [
+   "Una lista de manualidades por fecha.",
+   "Las mismas actividades en todos los grados.",
+   "Progresión de las competencias por grados, articulada con el PEI y con espacios para crear y mostrar.",
+   "Solo actividades para eventos institucionales."
+  ],
+  "correcta": 2,
+  "explicacion": "Coherencia.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No.",
+   "No.",
+   "Coherencia.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "tec2-001",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "La tecnología e informática en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Qué documento del MEN contiene las orientaciones para la educación en tecnología?",
+  "opciones": [
+   "La Guía 22, que define los estándares de tecnología e inglés.",
+   "La Guía 30, «Ser competente en tecnología: ¡una necesidad para el desarrollo!».",
+   "Los Lineamientos de informática de 1994 para la media técnica.",
+   "Las Orientaciones pedagógicas para la educación artística."
+  ],
+  "correcta": 1,
+  "explicacion": "Referente del área.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Es de inglés.",
+   "Referente del área.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "tec2-002",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Componentes y competencias del área",
+  "contexto": "",
+  "enunciado": "En la Guía 30, ¿cuáles son los componentes del área?",
+  "opciones": [
+   "Naturaleza y evolución de la tecnología; apropiación y uso; solución de problemas con tecnología; tecnología y sociedad.",
+   "Hardware, software, redes e internet.",
+   "Dibujo técnico, electricidad, mecánica y programación.",
+   "Ofimática, diseño gráfico, robótica y videojuegos."
+  ],
+  "correcta": 0,
+  "explicacion": "Son los cuatro.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Son los cuatro.",
+   "Es una visión informática.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "tec2-003",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Conceptos básicos: artefactos, procesos y sistemas",
+  "contexto": "",
+  "enunciado": "¿Cuál es la diferencia entre ciencia y tecnología?",
+  "opciones": [
+   "La ciencia usa computadores y la tecnología no.",
+   "No hay diferencia: son sinónimos.",
+   "La tecnología es solo la informática.",
+   "La ciencia busca comprender el mundo; la tecnología busca transformarlo para resolver problemas y necesidades."
+  ],
+  "correcta": 3,
+  "explicacion": "Propósitos distintos.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No.",
+   "No.",
+   "Propósitos distintos."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "tec2-004",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Conceptos básicos: artefactos, procesos y sistemas",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos es un artefacto tecnológico?",
+  "opciones": [
+   "Una piedra en el río.",
+   "Un árbol.",
+   "Una tijera.",
+   "El viento."
+  ],
+  "correcta": 2,
+  "explicacion": "Objeto creado para resolver una necesidad.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "Natural.",
+   "Natural.",
+   "Objeto creado para resolver una necesidad.",
+   "Natural."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "tec2-005",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Conceptos básicos: artefactos, procesos y sistemas",
+  "contexto": "",
+  "enunciado": "¿Qué es un sistema tecnológico?",
+  "opciones": [
+   "Un programa de computador.",
+   "Un conjunto de elementos que interactúan para cumplir una función, como el acueducto.",
+   "Un objeto aislado.",
+   "Una red social."
+  ],
+  "correcta": 1,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Parcial.",
+   "Definición.",
+   "No.",
+   "Parcial."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "tec2-006",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Innovación, invención, descubrimiento y diseño",
+  "contexto": "",
+  "enunciado": "¿Qué diferencia hay entre invención e innovación?",
+  "opciones": [
+   "La invención crea algo nuevo; la innovación mejora o aplica de forma nueva algo existente.",
+   "Son lo mismo.",
+   "La innovación solo se da en informática.",
+   "La invención es descubrir algo natural."
+  ],
+  "correcta": 0,
+  "explicacion": "Distinción de la Guía 30.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Distinción de la Guía 30.",
+   "No.",
+   "No.",
+   "Eso es descubrimiento."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "tec2-007",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Innovación, invención, descubrimiento y diseño",
+  "contexto": "Los estudiantes de 8.° deben diseñar una solución para el agua que se encharca en el patio.",
+  "enunciado": "¿Qué secuencia sigue un proceso de diseño?",
+  "opciones": [
+   "Comprar una solución en internet.",
+   "Construir directamente sin planear.",
+   "Investigar solo la historia de los desagües.",
+   "Identificar el problema, proponer alternativas, construir un prototipo, probar y mejorar."
+  ],
+  "correcta": 3,
+  "explicacion": "Proceso de diseño.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No diseña.",
+   "Incompleto.",
+   "Incompleto.",
+   "Proceso de diseño."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "tec2-008",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Informática y TIC en la educación en tecnología",
+  "contexto": "",
+  "enunciado": "¿Es correcto reducir el área de tecnología e informática a clases de ofimática?",
+  "opciones": [
+   "Sí: la ofimática es el contenido obligatorio del área.",
+   "Sí, en la secundaria; en primaria no hay área.",
+   "No: la informática es parte del área, pero el área abarca la comprensión y solución de problemas con tecnología.",
+   "No, porque la informática no hace parte del área."
+  ],
+  "correcta": 2,
+  "explicacion": "Guía 30.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No.",
+   "No.",
+   "Guía 30.",
+   "Sí hace parte."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "tec2-009",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Informática y TIC en la educación en tecnología",
+  "contexto": "",
+  "enunciado": "¿Qué es el pensamiento computacional?",
+  "opciones": [
+   "Saber usar muchos programas.",
+   "Resolver problemas descomponiéndolos, reconociendo patrones, abstrayendo y diseñando algoritmos.",
+   "Escribir rápido en el teclado.",
+   "Reparar computadores."
+  ],
+  "correcta": 1,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No.",
+   "Definición.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "tec2-010",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Alfabetización tecnológica",
+  "contexto": "",
+  "enunciado": "¿Qué significa alfabetización tecnológica?",
+  "opciones": [
+   "Que las personas comprendan, usen y evalúen la tecnología de manera crítica y responsable.",
+   "Que aprendan a leer en computador.",
+   "Que tengan un celular.",
+   "Que sepan programar."
+  ],
+  "correcta": 0,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Definición.",
+   "No.",
+   "No.",
+   "Parcial."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "tec2-011",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Alfabetización tecnológica",
+  "contexto": "",
+  "enunciado": "Un ciudadano tecnológicamente alfabetizado puede:",
+  "opciones": [
+   "Comprar los aparatos más nuevos.",
+   "Reparar cualquier aparato.",
+   "Programar en varios lenguajes.",
+   "Tomar decisiones informadas sobre el uso de la tecnología y sus efectos."
+  ],
+  "correcta": 3,
+  "explicacion": "Alfabetización.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No.",
+   "No necesariamente.",
+   "Alfabetización."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "tec2-012",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Componentes y competencias del área",
+  "contexto": "Un estudiante explica cómo funciona una bicicleta y por qué sus partes tienen esa forma.",
+  "enunciado": "¿Qué componente trabaja?",
+  "opciones": [
+   "Tecnología y sociedad.",
+   "Naturaleza y evolución.",
+   "Apropiación y uso de la tecnología.",
+   "Ninguno."
+  ],
+  "correcta": 2,
+  "explicacion": "Comprende y usa.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No es lo principal.",
+   "No es lo principal.",
+   "Comprende y usa.",
+   "Sí trabaja uno."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "tec2-013",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Tecnología, ética y sociedad",
+  "contexto": "",
+  "enunciado": "¿Qué actividad trabaja tecnología y sociedad?",
+  "opciones": [
+   "Armar un circuito eléctrico.",
+   "Debatir los efectos de la basura electrónica en el ambiente y proponer acciones.",
+   "Dibujar un plano.",
+   "Escribir en el teclado."
+  ],
+  "correcta": 1,
+  "explicacion": "Impactos sociales.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Uso.",
+   "Impactos sociales.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "tec2-014",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Tecnología, ética y sociedad",
+  "contexto": "Un estudiante publica una foto de un compañero sin su permiso.",
+  "enunciado": "¿Qué aspecto de tecnología y ética se debe trabajar?",
+  "opciones": [
+   "El respeto a la intimidad y la responsabilidad en el uso de redes.",
+   "La resolución de la cámara del celular.",
+   "La velocidad de internet.",
+   "El diseño de la red social."
+  ],
+  "correcta": 0,
+  "explicacion": "Ética digital.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "Ética digital.",
+   "No.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "tec2-015",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Tecnología, ética y sociedad",
+  "contexto": "",
+  "enunciado": "¿Por qué es importante enseñar sobre la huella digital?",
+  "opciones": [
+   "Porque permite identificar a los usuarios por sus huellas dactilares.",
+   "Porque mejora la velocidad de navegación.",
+   "Porque es un requisito para crear cuentas.",
+   "Porque lo que se publica en internet puede permanecer y afectar a la persona en el futuro."
+  ],
+  "correcta": 3,
+  "explicacion": "Huella digital.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "No.",
+   "No.",
+   "No.",
+   "Huella digital."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "tec2-016",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Didáctica y evaluación de la tecnología",
+  "contexto": "",
+  "enunciado": "¿Qué estrategia es más coherente con la Guía 30?",
+  "opciones": [
+   "Dictar la historia de los computadores.",
+   "Copiar definiciones.",
+   "Proyectos en los que los estudiantes resuelvan problemas reales con tecnología.",
+   "Hacer exámenes de memoria."
+  ],
+  "correcta": 2,
+  "explicacion": "Solución de problemas.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Limitado.",
+   "No.",
+   "Solución de problemas.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "tec2-017",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Didáctica y evaluación de la tecnología",
+  "contexto": "",
+  "enunciado": "¿Qué evaluación es más adecuada en tecnología?",
+  "opciones": [
+   "Calificar solo si el prototipo funciona.",
+   "Valorar el proceso de diseño y el prototipo con una rúbrica, incluida la justificación de las decisiones.",
+   "Calificar el costo de los materiales.",
+   "Calificar la presentación visual."
+  ],
+  "correcta": 1,
+  "explicacion": "Proceso y producto.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Parcial.",
+   "Proceso y producto.",
+   "Inequitativo.",
+   "Parcial."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "tec2-018",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Didáctica y evaluación de la tecnología",
+  "contexto": "La sala de sistemas no funciona.",
+  "enunciado": "¿Qué es lo más adecuado?",
+  "opciones": [
+   "Trabajar componentes que no requieren computador, como diseño, artefactos y tecnología y sociedad.",
+   "Suspender las clases del área.",
+   "Dictar teoría de ofimática.",
+   "Dar horas libres."
+  ],
+  "correcta": 0,
+  "explicacion": "El área es más que informática.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "El área es más que informática.",
+   "No.",
+   "Limitado.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "tec2-019",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Innovación, invención, descubrimiento y diseño",
+  "contexto": "",
+  "enunciado": "¿Qué es un descubrimiento?",
+  "opciones": [
+   "Crear un objeto nuevo.",
+   "Mejorar un producto.",
+   "Copiar un diseño.",
+   "Encontrar algo que ya existía en la naturaleza y no se conocía."
+  ],
+  "correcta": 3,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Invención.",
+   "Innovación.",
+   "No.",
+   "Definición."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "tec2-020",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "La tecnología e informática en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "Según la Ley 115 de 1994, tecnología e informática es:",
+  "opciones": [
+   "Un área optativa.",
+   "Una asignatura solo de la media técnica.",
+   "Un área obligatoria y fundamental.",
+   "Un proyecto transversal."
+  ],
+  "correcta": 2,
+  "explicacion": "Art. 23.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "No.",
+   "No.",
+   "Art. 23.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eti2-001",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "La ética y los valores en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "¿Qué documento del MEN orienta el área de ética y valores humanos?",
+  "opciones": [
+   "Los Estándares Básicos de Competencias en Ética, por grados.",
+   "Los Lineamientos curriculares de educación ética y valores humanos.",
+   "La Guía 30.",
+   "Las Orientaciones de filosofía."
+  ],
+  "correcta": 1,
+  "explicacion": "Referente.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No existen.",
+   "Referente.",
+   "Tecnología.",
+   "Otra área."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eti2-002",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Ética de mínimos, ética de máximos y contexto",
+  "contexto": "",
+  "enunciado": "¿Qué es una ética de mínimos?",
+  "opciones": [
+   "Los principios compartidos que una sociedad plural exige a todos, como la justicia y el respeto a la dignidad.",
+   "Las normas mínimas para aprobar el área.",
+   "Los ideales de felicidad de cada religión.",
+   "El conjunto de prohibiciones del manual."
+  ],
+  "correcta": 0,
+  "explicacion": "Mínimos de justicia.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Mínimos de justicia.",
+   "No.",
+   "Son máximos.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eti2-003",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Ética de mínimos, ética de máximos y contexto",
+  "contexto": "",
+  "enunciado": "¿Qué son las éticas de máximos?",
+  "opciones": [
+   "Las normas más severas del colegio.",
+   "Las leyes del Estado.",
+   "Los mínimos de convivencia.",
+   "Propuestas de vida buena o felicidad que cada persona o grupo puede elegir y proponer, sin imponerlas."
+  ],
+  "correcta": 3,
+  "explicacion": "Máximos de felicidad.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No.",
+   "No.",
+   "No.",
+   "Máximos de felicidad."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eti2-004",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "La formación de la persona moral",
+  "contexto": "",
+  "enunciado": "¿Qué significa formar una persona moralmente autónoma?",
+  "opciones": [
+   "Que haga lo que quiera sin importar los demás.",
+   "Que obedezca siempre a la autoridad.",
+   "Que actúe según principios que ha comprendido y asumido, no solo por miedo al castigo.",
+   "Que memorice los valores."
+  ],
+  "correcta": 2,
+  "explicacion": "Autonomía.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "Heteronomía.",
+   "Autonomía.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eti2-005",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Juicio y razonamiento moral",
+  "contexto": "",
+  "enunciado": "Según Kohlberg, un estudiante que dice «no robo porque me castigan» está en el nivel:",
+  "opciones": [
+   "Convencional.",
+   "Preconvencional.",
+   "Posconvencional.",
+   "Ninguno."
+  ],
+  "correcta": 1,
+  "explicacion": "Evitar el castigo.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Cumplir normas sociales.",
+   "Evitar el castigo.",
+   "Principios universales.",
+   "Sí hay nivel."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eti2-006",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Juicio y razonamiento moral",
+  "contexto": "",
+  "enunciado": "¿Para qué sirven los dilemas morales en clase?",
+  "opciones": [
+   "Para que los estudiantes argumenten, escuchen otras posturas y avancen en su razonamiento moral.",
+   "Para que el docente diga cuál es la respuesta correcta.",
+   "Para calificar quién es más bueno.",
+   "Para entretener al grupo."
+  ],
+  "correcta": 0,
+  "explicacion": "Desarrollo moral.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Desarrollo moral.",
+   "No.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eti2-007",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Juicio y razonamiento moral",
+  "contexto": "Un estudiante dice: «No hago trampa porque si todos la hicieran, la evaluación no tendría sentido».",
+  "enunciado": "¿Qué tipo de razonamiento muestra?",
+  "opciones": [
+   "Razonamiento basado en evitar el castigo.",
+   "Razonamiento basado en obtener un premio.",
+   "Razonamiento basado en la opinión de sus amigos.",
+   "Razonamiento basado en principios que se pueden universalizar."
+  ],
+  "correcta": 3,
+  "explicacion": "Nivel alto.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No.",
+   "No.",
+   "No.",
+   "Nivel alto."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eti2-008",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Autonomía, autorrealización y proyecto de vida",
+  "contexto": "",
+  "enunciado": "¿Qué relación tiene el proyecto de vida con la ética?",
+  "opciones": [
+   "Es solo escoger una carrera profesional.",
+   "Es un trabajo escrito sin relación con la ética.",
+   "Ayuda a que el estudiante piense qué persona quiere ser y cómo vivir bien con otros.",
+   "Es decidir por el estudiante su futuro."
+  ],
+  "correcta": 2,
+  "explicacion": "Autorrealización.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Parcial.",
+   "No.",
+   "Autorrealización.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eti2-009",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Componentes de la formación ética y moral",
+  "contexto": "",
+  "enunciado": "Según los lineamientos, ¿cuál de estos es un componente de la formación ética y moral?",
+  "opciones": [
+   "La memorización de normas.",
+   "La conciencia, confianza y valoración de sí mismo.",
+   "La caligrafía.",
+   "El rendimiento académico."
+  ],
+  "correcta": 1,
+  "explicacion": "Componente.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No.",
+   "Componente.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eti2-010",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Componentes de la formación ética y moral",
+  "contexto": "",
+  "enunciado": "¿Qué es el juicio moral?",
+  "opciones": [
+   "La capacidad de razonar sobre lo correcto e incorrecto en situaciones concretas.",
+   "La sanción que impone el colegio.",
+   "La opinión de la mayoría.",
+   "Una nota de comportamiento."
+  ],
+  "correcta": 0,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Definición.",
+   "No.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eti2-011",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Escuela, currículo oculto y maestro formador",
+  "contexto": "",
+  "enunciado": "¿Qué es el currículo oculto?",
+  "opciones": [
+   "Los temas que el docente no alcanza a dictar.",
+   "El plan de estudios secreto.",
+   "Los contenidos del examen final.",
+   "Lo que la escuela enseña sin decirlo explícitamente, con sus prácticas, normas y relaciones."
+  ],
+  "correcta": 3,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No.",
+   "No.",
+   "Definición."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eti2-012",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Escuela, currículo oculto y maestro formador",
+  "contexto": "Un docente habla de respeto en clase pero grita y humilla a los estudiantes.",
+  "enunciado": "¿Qué enseña realmente?",
+  "opciones": [
+   "Respeto, porque lo explica bien.",
+   "Nada, porque los estudiantes no se dan cuenta.",
+   "Que la autoridad puede humillar, por el currículo oculto de su ejemplo.",
+   "Disciplina, que es lo más importante."
+  ],
+  "correcta": 2,
+  "explicacion": "El ejemplo forma.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "Sí lo perciben.",
+   "El ejemplo forma.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eti2-013",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Escuela, currículo oculto y maestro formador",
+  "contexto": "",
+  "enunciado": "¿Por qué se dice que la ética es responsabilidad de toda la escuela?",
+  "opciones": [
+   "Porque el docente de ética no tiene tiempo suficiente.",
+   "Porque se forma en todas las interacciones y espacios, no solo en la clase de ética.",
+   "Porque lo exige el manual de convivencia.",
+   "Porque así se reparten las notas."
+  ],
+  "correcta": 1,
+  "explicacion": "Transversal.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "Transversal.",
+   "No es la razón.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eti2-014",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Didáctica y evaluación de la ética",
+  "contexto": "",
+  "enunciado": "¿Qué metodología es más coherente con el área?",
+  "opciones": [
+   "Discusión de dilemas, análisis de casos y proyectos de servicio a la comunidad.",
+   "Dictado de definiciones de valores.",
+   "Sermones sobre buen comportamiento.",
+   "Exámenes de memoria."
+  ],
+  "correcta": 0,
+  "explicacion": "Experiencial.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Experiencial.",
+   "No.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eti2-015",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Didáctica y evaluación de la ética",
+  "contexto": "",
+  "enunciado": "¿Cómo evaluar la ética sin calificar si el estudiante «es bueno»?",
+  "opciones": [
+   "Ponerle nota según su comportamiento en el colegio.",
+   "Calificar según sus creencias religiosas.",
+   "No evaluar.",
+   "Valorar la calidad de sus argumentos, su participación y su reflexión sobre casos."
+  ],
+  "correcta": 3,
+  "explicacion": "Evalúa competencias.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Confunde.",
+   "Discriminatorio.",
+   "Sí se evalúa.",
+   "Evalúa competencias."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eti2-016",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "La formación de la persona moral",
+  "contexto": "",
+  "enunciado": "¿Qué papel tienen las emociones en la formación moral?",
+  "opciones": [
+   "Ninguno: la moral es solo razón.",
+   "Deben eliminarse.",
+   "Son parte del juicio moral: la empatía y la indignación ante la injusticia mueven a actuar.",
+   "Solo importan en preescolar."
+  ],
+  "correcta": 2,
+  "explicacion": "Afectividad.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No.",
+   "No.",
+   "Afectividad.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eti2-017",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Ética de mínimos, ética de máximos y contexto",
+  "contexto": "En un curso hay estudiantes de distintas religiones y sin religión.",
+  "enunciado": "¿Qué base común debe guiar la clase de ética?",
+  "opciones": [
+   "La religión de la mayoría del curso.",
+   "Los mínimos compartidos: dignidad, respeto, justicia y diálogo.",
+   "Las creencias del docente.",
+   "Ninguna, cada uno decide."
+  ],
+  "correcta": 1,
+  "explicacion": "Ética de mínimos.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "Ética de mínimos.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eti2-018",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Autonomía, autorrealización y proyecto de vida",
+  "contexto": "",
+  "enunciado": "¿Qué es la autorrealización en los lineamientos de ética?",
+  "opciones": [
+   "El desarrollo de las propias capacidades en un proyecto de vida con sentido.",
+   "Ganar mucho dinero.",
+   "Tener éxito sin importar cómo.",
+   "Ser mejor que los demás."
+  ],
+  "correcta": 0,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Definición.",
+   "No.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eti2-019",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "La ética y los valores en la ley y sus referentes",
+  "contexto": "",
+  "enunciado": "Según la Ley 115, la educación ética y en valores humanos es:",
+  "opciones": [
+   "Una cátedra optativa.",
+   "Un proyecto de la media.",
+   "Parte de religión.",
+   "Un área obligatoria y fundamental."
+  ],
+  "correcta": 3,
+  "explicacion": "Art. 23.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "No.",
+   "No.",
+   "No.",
+   "Art. 23."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "eti2-020",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Didáctica y evaluación de la ética",
+  "contexto": "Dos estudiantes discuten un caso de corrupción en el municipio.",
+  "enunciado": "¿Qué hace el docente para que sea formativo?",
+  "opciones": [
+   "Decir quién tiene la razón.",
+   "Cambiar de tema.",
+   "Pedir razones, contrastar posiciones y relacionarlo con sus propias decisiones cotidianas.",
+   "Pedir un resumen de la noticia."
+  ],
+  "correcta": 2,
+  "explicacion": "Reflexión.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No.",
+   "Reflexión.",
+   "Limitado."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "rel2-001",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "La educación religiosa en la Constitución y la ley",
+  "contexto": "",
+  "enunciado": "¿Qué artículo de la Constitución garantiza la libertad de cultos?",
+  "opciones": [
+   "El artículo 67.",
+   "El artículo 19.",
+   "El artículo 86.",
+   "El artículo 1."
+  ],
+  "correcta": 1,
+  "explicacion": "Libertad de cultos.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Derecho a la educación.",
+   "Libertad de cultos.",
+   "Tutela.",
+   "Estado social de derecho."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "rel2-002",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Libertad religiosa y de cultos",
+  "contexto": "",
+  "enunciado": "¿Qué ley desarrolla el derecho a la libertad religiosa en Colombia?",
+  "opciones": [
+   "La Ley 133 de 1994.",
+   "La Ley 115 de 1994.",
+   "La Ley 1620 de 2013.",
+   "La Ley 70 de 1993."
+  ],
+  "correcta": 0,
+  "explicacion": "Estatutaria de libertad religiosa.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Estatutaria de libertad religiosa.",
+   "General de educación.",
+   "Convivencia.",
+   "Comunidades negras."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "rel2-003",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Libertad religiosa y de cultos",
+  "contexto": "",
+  "enunciado": "¿Qué caracteriza al Estado colombiano frente a las religiones desde 1991?",
+  "opciones": [
+   "Tiene una religión oficial que se enseña en todos los colegios.",
+   "Prohíbe la enseñanza religiosa en los colegios oficiales.",
+   "Solo reconoce las religiones cristianas.",
+   "Es un Estado laico que garantiza la igualdad de todas las confesiones."
+  ],
+  "correcta": 3,
+  "explicacion": "No hay religión oficial.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No.",
+   "No.",
+   "No hay religión oficial."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "rel2-004",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El área de educación religiosa en el Decreto 1075",
+  "contexto": "",
+  "enunciado": "Según la Ley 115 y su reglamentación, la educación religiosa:",
+  "opciones": [
+   "Es optativa: el colegio decide si la incluye.",
+   "Es obligatoria para todos los estudiantes sin excepción.",
+   "Es área obligatoria que se ofrece, pero ningún estudiante puede ser obligado a recibirla.",
+   "Solo se ofrece en colegios privados confesionales."
+  ],
+  "correcta": 2,
+  "explicacion": "Art. 23, parágrafo.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No.",
+   "No.",
+   "Art. 23, parágrafo.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "rel2-005",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Libertad de optar y programa alternativo",
+  "contexto": "Una familia pide que su hijo no reciba la clase de religión por sus creencias.",
+  "enunciado": "¿Qué debe hacer el colegio?",
+  "opciones": [
+   "Exigir que asista porque es área obligatoria.",
+   "Respetar la decisión y ofrecer al estudiante un programa alternativo, sin afectar su evaluación.",
+   "Dejarlo sin actividad en la biblioteca.",
+   "Pedirle un certificado de su iglesia."
+  ],
+  "correcta": 1,
+  "explicacion": "Libertad de optar.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Vulnera la libertad.",
+   "Libertad de optar.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "rel2-006",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Libertad de optar y programa alternativo",
+  "contexto": "",
+  "enunciado": "¿Quién manifiesta la decisión de no recibir educación religiosa en el caso de un menor de edad?",
+  "opciones": [
+   "Sus padres o acudientes, y el estudiante si es mayor de edad.",
+   "El rector, según la religión de la mayoría.",
+   "El docente de religión.",
+   "La secretaría de educación."
+  ],
+  "correcta": 0,
+  "explicacion": "Ley 133 de 1994.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Ley 133 de 1994.",
+   "No.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "rel2-007",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El docente de educación religiosa",
+  "contexto": "",
+  "enunciado": "¿Qué debe garantizar el docente de educación religiosa?",
+  "opciones": [
+   "La conversión de los estudiantes a su credo.",
+   "Que todos los estudiantes recen en clase.",
+   "Que los estudiantes asistan a su iglesia.",
+   "Respeto por la diversidad de creencias y ausencia de proselitismo o adoctrinamiento forzado."
+  ],
+  "correcta": 3,
+  "explicacion": "Libertad religiosa.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No.",
+   "No.",
+   "Libertad religiosa."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "rel2-008",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El docente de educación religiosa",
+  "contexto": "Un docente de religión baja la nota a un estudiante por no asistir a la misa del colegio.",
+  "enunciado": "¿Qué se puede decir?",
+  "opciones": [
+   "Es válido porque la misa hace parte del área.",
+   "Es válido si el colegio es oficial.",
+   "Vulnera la libertad religiosa: la evaluación no puede depender de prácticas de culto.",
+   "Es válido si los padres no se quejan."
+  ],
+  "correcta": 2,
+  "explicacion": "Libertad.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No.",
+   "No.",
+   "Libertad.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "rel2-009",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El hecho religioso y la dimensión trascendente",
+  "contexto": "",
+  "enunciado": "¿Qué estudia el área cuando aborda el hecho religioso?",
+  "opciones": [
+   "Solo la doctrina de una iglesia.",
+   "Las manifestaciones religiosas como fenómeno humano, cultural e histórico.",
+   "La astrología.",
+   "Las supersticiones."
+  ],
+  "correcta": 1,
+  "explicacion": "Hecho religioso.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Parcial.",
+   "Hecho religioso.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "rel2-010",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El hecho religioso y la dimensión trascendente",
+  "contexto": "",
+  "enunciado": "¿Qué es la dimensión trascendente de la persona?",
+  "opciones": [
+   "La búsqueda de sentido y de lo que va más allá de lo inmediato.",
+   "La práctica obligatoria de una religión.",
+   "La capacidad física.",
+   "La inteligencia lógica."
+  ],
+  "correcta": 0,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Definición.",
+   "No.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "rel2-011",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Pluralismo, diálogo y convivencia",
+  "contexto": "",
+  "enunciado": "¿Qué actividad promueve el pluralismo en el área?",
+  "opciones": [
+   "Comparar las religiones para demostrar cuál es la verdadera.",
+   "Estudiar solo la religión del docente.",
+   "Evitar hablar de otras religiones.",
+   "Conocer festividades y símbolos de distintas tradiciones religiosas y dialogar con respeto."
+  ],
+  "correcta": 3,
+  "explicacion": "Diálogo.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No.",
+   "No.",
+   "Diálogo."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "rel2-012",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Pluralismo, diálogo y convivencia",
+  "contexto": "Un estudiante se burla de la vestimenta religiosa de una compañera.",
+  "enunciado": "¿Qué debe hacer el docente?",
+  "opciones": [
+   "Pedirle a la compañera que no use esa vestimenta.",
+   "Ignorarlo.",
+   "Intervenir, explicar el respeto por la libertad religiosa y seguir el manual de convivencia.",
+   "Reírse para bajar la tensión."
+  ],
+  "correcta": 2,
+  "explicacion": "Respeto.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "Vulnera.",
+   "Normaliza.",
+   "Respeto.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "rel2-013",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Didáctica y evaluación de la educación religiosa",
+  "contexto": "",
+  "enunciado": "¿Qué evaluación es adecuada en educación religiosa?",
+  "opciones": [
+   "Calificar según la fe que profese.",
+   "Valorar comprensión, análisis y reflexión sobre el hecho religioso, no la fe del estudiante.",
+   "Calificar la asistencia a cultos.",
+   "Calificar por rezar de memoria."
+  ],
+  "correcta": 1,
+  "explicacion": "Evalúa aprendizajes.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "Evalúa aprendizajes.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "rel2-014",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Didáctica y evaluación de la educación religiosa",
+  "contexto": "",
+  "enunciado": "¿Qué metodología es más coherente con un enfoque plural?",
+  "opciones": [
+   "Trabajar preguntas de sentido, textos de distintas tradiciones y diálogo respetuoso.",
+   "Catequesis de una sola confesión para todos.",
+   "Dictado de oraciones.",
+   "Ver películas sin discusión."
+  ],
+  "correcta": 0,
+  "explicacion": "Plural.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Plural.",
+   "No es plural.",
+   "No.",
+   "Limitado."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "rel2-015",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El área de educación religiosa en el Decreto 1075",
+  "contexto": "",
+  "enunciado": "Según la reglamentación (Decreto 1075 de 2015), el colegio debe ofrecer educación religiosa:",
+  "opciones": [
+   "Solo si los estudiantes lo piden por escrito.",
+   "Como actividad extracurricular.",
+   "Solo en la media.",
+   "En el plan de estudios, con docentes idóneos y respetando la libertad de los estudiantes."
+  ],
+  "correcta": 3,
+  "explicacion": "Reglamentación.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No.",
+   "No.",
+   "No.",
+   "Reglamentación."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "rel2-016",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "La educación religiosa en la Constitución y la ley",
+  "contexto": "",
+  "enunciado": "¿Qué derecho relacionado con la religión reconoce el artículo 68 de la Constitución?",
+  "opciones": [
+   "Que la religión es obligatoria en los colegios.",
+   "Que los colegios deben ser confesionales.",
+   "Que en los establecimientos del Estado ninguna persona puede ser obligada a recibir educación religiosa.",
+   "Que el Estado elige la religión de los colegios."
+  ],
+  "correcta": 2,
+  "explicacion": "Art. 68.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No.",
+   "No.",
+   "Art. 68.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "rel2-017",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Pluralismo, diálogo y convivencia",
+  "contexto": "",
+  "enunciado": "¿Por qué la educación religiosa puede aportar a la convivencia?",
+  "opciones": [
+   "Porque une a todos en una sola religión.",
+   "Porque enseña a conocer y respetar las creencias de los demás.",
+   "Porque castiga a quienes no creen.",
+   "Porque reemplaza el manual de convivencia."
+  ],
+  "correcta": 1,
+  "explicacion": "Diálogo.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "No.",
+   "Diálogo.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "rel2-018",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El docente de educación religiosa",
+  "contexto": "",
+  "enunciado": "¿Qué formación debe tener el docente de educación religiosa?",
+  "opciones": [
+   "Formación idónea en el área, según la reglamentación.",
+   "Ser ministro de culto.",
+   "Ninguna en particular.",
+   "Ser de la religión de la mayoría."
+  ],
+  "correcta": 0,
+  "explicacion": "Idoneidad.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Idoneidad.",
+   "No es requisito.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "rel2-019",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El hecho religioso y la dimensión trascendente",
+  "contexto": "",
+  "enunciado": "¿Qué pregunta trabaja la dimensión trascendente en la adolescencia?",
+  "opciones": [
+   "¿Cuál es la fecha de una festividad?",
+   "¿Cuántos libros tiene la Biblia?",
+   "¿Qué color tiene un símbolo?",
+   "¿Qué le da sentido a mi vida y qué tipo de persona quiero ser?"
+  ],
+  "correcta": 3,
+  "explicacion": "Sentido.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Dato.",
+   "Dato.",
+   "Dato.",
+   "Sentido."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "rel2-020",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Didáctica y evaluación de la educación religiosa",
+  "contexto": "Un colegio oficial organiza una celebración religiosa en horario de clase.",
+  "enunciado": "¿Qué debe garantizar?",
+  "opciones": [
+   "Que asistan todos los estudiantes.",
+   "Que se califique la asistencia.",
+   "Que la participación sea voluntaria y que haya actividad para quienes no participen.",
+   "Que los no creyentes se queden en casa."
+  ],
+  "correcta": 2,
+  "explicacion": "Libertad.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No.",
+   "No.",
+   "Libertad.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "ori2-001",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "El servicio de orientación escolar",
+  "contexto": "",
+  "enunciado": "¿Cuál es el propósito del servicio de orientación escolar?",
+  "opciones": [
+   "Sancionar a los estudiantes con problemas de disciplina.",
+   "Contribuir al desarrollo integral de los estudiantes y al bienestar de la comunidad educativa.",
+   "Reemplazar a los docentes en la atención de los cursos.",
+   "Hacer terapia clínica a todos los estudiantes."
+  ],
+  "correcta": 1,
+  "explicacion": "Sentido del servicio.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "Sentido del servicio.",
+   "No.",
+   "No es su función principal."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "ori2-002",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "El servicio de orientación escolar",
+  "contexto": "",
+  "enunciado": "¿Cuál es un enfoque adecuado del trabajo del orientador?",
+  "opciones": [
+   "Preventivo y de promoción, además de la atención de casos.",
+   "Solo atender casos cuando ya hay crisis.",
+   "Solo hacer charlas masivas.",
+   "Solo trabajar con los docentes."
+  ],
+  "correcta": 0,
+  "explicacion": "Integral.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Integral.",
+   "Reactivo.",
+   "Limitado.",
+   "Limitado."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "ori2-003",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "El orientador en la convivencia escolar",
+  "contexto": "",
+  "enunciado": "¿Qué papel tiene el orientador en el Comité Escolar de Convivencia?",
+  "opciones": [
+   "Lo preside en lugar del rector.",
+   "No participa en el comité.",
+   "Solo asiste cuando hay casos tipo III.",
+   "Es integrante del comité, como docente con función de orientación."
+  ],
+  "correcta": 3,
+  "explicacion": "Ley 1620, art. 12.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Lo preside el rector.",
+   "Sí participa.",
+   "No.",
+   "Ley 1620, art. 12."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "ori2-004",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "El orientador en la convivencia escolar",
+  "contexto": "Se presenta una situación tipo II de acoso escolar.",
+  "enunciado": "¿Qué aporta especialmente el orientador?",
+  "opciones": [
+   "Decidir la sanción del agresor.",
+   "Llamar directamente a la policía.",
+   "Atención psicosocial a los involucrados, acompañamiento a las familias y seguimiento.",
+   "Investigar como un juez."
+  ],
+  "correcta": 2,
+  "explicacion": "Rol de orientación.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No es su papel exclusivo.",
+   "No para tipo II.",
+   "Rol de orientación.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "ori2-005",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Detección, protocolos y remisión",
+  "contexto": "Un docente reporta que un estudiante tiene marcas en los brazos y evita hablar.",
+  "enunciado": "¿Qué debe hacer el orientador?",
+  "opciones": [
+   "Pedir al estudiante que muestre los brazos al grupo.",
+   "Entrevistar con cuidado al estudiante, valorar el riesgo y activar la ruta y las remisiones necesarias.",
+   "Esperar a que el estudiante busque ayuda.",
+   "Llamar a la familia y contar todo sin valorar el riesgo."
+  ],
+  "correcta": 1,
+  "explicacion": "Protocolo.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Revictimiza.",
+   "Protocolo.",
+   "No.",
+   "Puede aumentar el riesgo."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "ori2-006",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Detección, protocolos y remisión",
+  "contexto": "",
+  "enunciado": "Ante una sospecha de abuso sexual de un estudiante, ¿qué debe hacer el colegio?",
+  "opciones": [
+   "Proteger al estudiante y reportar a las autoridades competentes (ICBF, Fiscalía, Policía de Infancia).",
+   "Investigar internamente antes de reportar.",
+   "Confrontar al presunto agresor con la víctima.",
+   "Esperar a tener pruebas."
+  ],
+  "correcta": 0,
+  "explicacion": "Obligación de reportar.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Obligación de reportar.",
+   "No es su función.",
+   "Revictimiza.",
+   "No se espera."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "ori2-007",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Detección, protocolos y remisión",
+  "contexto": "",
+  "enunciado": "¿Qué es una remisión adecuada?",
+  "opciones": [
+   "Entregar a la familia una lista de teléfonos.",
+   "Enviar al estudiante solo al hospital.",
+   "Pasar el caso a otro docente.",
+   "Derivar al estudiante a la entidad competente con información clara y hacer seguimiento."
+  ],
+  "correcta": 3,
+  "explicacion": "Remisión con seguimiento.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Insuficiente.",
+   "Incompleto.",
+   "No.",
+   "Remisión con seguimiento."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "ori2-008",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Confidencialidad, registro y seguimiento",
+  "contexto": "",
+  "enunciado": "¿Cuál es el límite de la confidencialidad en orientación escolar?",
+  "opciones": [
+   "Nunca se puede romper bajo ninguna circunstancia.",
+   "Se rompe siempre que lo pida un docente.",
+   "Cuando hay riesgo para la vida o integridad del estudiante o de otros, se debe informar y activar la ruta.",
+   "Se rompe cuando el estudiante tiene bajo rendimiento."
+  ],
+  "correcta": 2,
+  "explicacion": "Límite.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "No.",
+   "No.",
+   "Límite.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "ori2-009",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Confidencialidad, registro y seguimiento",
+  "contexto": "",
+  "enunciado": "¿Cómo deben manejarse los registros de atención?",
+  "opciones": [
+   "En la cartelera de la sala de profesores.",
+   "Con reserva, guardados de forma segura y con acceso solo de quien corresponde.",
+   "En el grupo de WhatsApp de docentes.",
+   "En el observador visible para todos."
+  ],
+  "correcta": 1,
+  "explicacion": "Protección de datos.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "Protección de datos.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "ori2-010",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Confidencialidad, registro y seguimiento",
+  "contexto": "",
+  "enunciado": "¿Por qué es importante el seguimiento de los casos?",
+  "opciones": [
+   "Para verificar que las acciones funcionen y ajustar el acompañamiento.",
+   "Para tener más papeles en el archivo.",
+   "Para sancionar si no mejora.",
+   "Para cerrar el caso rápido."
+  ],
+  "correcta": 0,
+  "explicacion": "Seguimiento.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "Seguimiento.",
+   "No.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "ori2-011",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Proyecto de vida y orientación socio-ocupacional",
+  "contexto": "",
+  "enunciado": "¿Qué es la orientación socio-ocupacional?",
+  "opciones": [
+   "Decidir por el estudiante qué carrera estudiar.",
+   "Aplicar un test que define su futuro.",
+   "Conseguir empleo a los egresados.",
+   "Acompañar a los estudiantes a conocerse, explorar opciones de formación y trabajo y tomar decisiones."
+  ],
+  "correcta": 3,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "Limitado.",
+   "No.",
+   "Definición."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "ori2-012",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Proyecto de vida y orientación socio-ocupacional",
+  "contexto": "Un estudiante de 11.° quiere estudiar algo que su familia rechaza.",
+  "enunciado": "¿Qué debe hacer el orientador?",
+  "opciones": [
+   "Decirle que obedezca a su familia.",
+   "Decirle a la familia que el estudiante decide solo.",
+   "Acompañarlo a analizar sus intereses y opciones y facilitar el diálogo con la familia.",
+   "No intervenir."
+  ],
+  "correcta": 2,
+  "explicacion": "Mediación.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No media.",
+   "Mediación.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "ori2-013",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Educación para la sexualidad y proyectos pedagógicos",
+  "contexto": "",
+  "enunciado": "¿Qué norma fundamenta la educación para la sexualidad en la escuela?",
+  "opciones": [
+   "La Ley 181 de 1995.",
+   "La Ley 115 (art. 14) y la Ley 1620 de 2013, que incluye los derechos sexuales y reproductivos.",
+   "La Ley 1651 de 2013.",
+   "El Decreto 1290 de 2009."
+  ],
+  "correcta": 1,
+  "explicacion": "Base legal.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Deporte.",
+   "Base legal.",
+   "Bilingüismo.",
+   "Evaluación."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "ori2-014",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Educación para la sexualidad y proyectos pedagógicos",
+  "contexto": "",
+  "enunciado": "¿Qué enfoque es adecuado en educación para la sexualidad?",
+  "opciones": [
+   "Un enfoque de derechos, con información científica y apropiada a la edad.",
+   "Evitar el tema hasta 11.°.",
+   "Solo hablar de riesgos y enfermedades.",
+   "Dejarlo solo a las familias."
+  ],
+  "correcta": 0,
+  "explicacion": "Enfoque de derechos.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Enfoque de derechos.",
+   "Tardío.",
+   "Limitado.",
+   "Corresponsabilidad."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "ori2-015",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Inclusión y PIAR desde la orientación",
+  "contexto": "",
+  "enunciado": "¿Qué aporta el orientador al PIAR?",
+  "opciones": [
+   "Lo elabora solo y lo entrega a los docentes.",
+   "Diagnostica la discapacidad del estudiante.",
+   "No tiene relación con el PIAR.",
+   "Participa en la valoración y en los ajustes, y acompaña a la familia y a los docentes."
+  ],
+  "correcta": 3,
+  "explicacion": "Trabajo conjunto.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Es conjunto.",
+   "No es su función.",
+   "Sí.",
+   "Trabajo conjunto."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "ori2-016",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Inclusión y PIAR desde la orientación",
+  "contexto": "Un docente dice que un estudiante con TDAH «no debería estar en el colegio».",
+  "enunciado": "¿Qué hace el orientador?",
+  "opciones": [
+   "Apoyar el traslado del estudiante.",
+   "Ignorar el comentario.",
+   "Acompañar al docente con estrategias y ajustes razonables, desde el enfoque de inclusión.",
+   "Pedir que medicaran al estudiante."
+  ],
+  "correcta": 2,
+  "explicacion": "Inclusión.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Excluye.",
+   "No acompaña.",
+   "Inclusión.",
+   "No es su decisión."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "ori2-017",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Familias y escuela para padres",
+  "contexto": "",
+  "enunciado": "¿Qué ley regula las escuelas para padres y madres de familia?",
+  "opciones": [
+   "La Ley 115 de 1994.",
+   "La Ley 2025 de 2020.",
+   "La Ley 1620 de 2013.",
+   "La Ley 1098 de 2006."
+  ],
+  "correcta": 1,
+  "explicacion": "Escuelas para padres.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "General.",
+   "Escuelas para padres.",
+   "Convivencia.",
+   "Infancia."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "ori2-018",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Familias y escuela para padres",
+  "contexto": "",
+  "enunciado": "¿Qué hace más efectiva una escuela para padres?",
+  "opciones": [
+   "Temas pertinentes a sus necesidades, horarios accesibles y metodologías participativas.",
+   "Charlas largas sobre el reglamento.",
+   "Asistencia obligatoria con multa.",
+   "Un solo encuentro al año."
+  ],
+  "correcta": 0,
+  "explicacion": "Participación.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 2,
+  "por_que": [
+   "Participación.",
+   "Poco efectivo.",
+   "No.",
+   "Insuficiente."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "ori2-019",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Familias y escuela para padres",
+  "contexto": "Una familia no acepta que su hijo necesita apoyo emocional.",
+  "enunciado": "¿Qué es lo más adecuado?",
+  "opciones": [
+   "Reportar a la familia ante el ICBF de inmediato.",
+   "Dejar de atender al estudiante.",
+   "Atenderlo a escondidas de la familia.",
+   "Escucharla, explicar con evidencias lo observado y construir acuerdos de acompañamiento."
+  ],
+  "correcta": 3,
+  "explicacion": "Alianza con la familia.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 3,
+  "por_que": [
+   "Desproporcionado si no hay vulneración.",
+   "No.",
+   "No.",
+   "Alianza con la familia."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ },
+ {
+  "clave": "ori2-020",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "El servicio de orientación escolar",
+  "contexto": "",
+  "enunciado": "¿Con quiénes trabaja el orientador escolar?",
+  "opciones": [
+   "Solo con estudiantes con problemas.",
+   "Solo con los directivos.",
+   "Con estudiantes, familias, docentes y directivos.",
+   "Solo con las familias."
+  ],
+  "correcta": 2,
+  "explicacion": "Toda la comunidad.\n\nFuente: Pregunta de elaboración propia (saberes específicos del área)",
+  "dificultad": 1,
+  "por_que": [
+   "Limitado.",
+   "No.",
+   "Toda la comunidad.",
+   "No."
+  ],
+  "pistas": [
+   "Relacione la pregunta con el referente del MEN o la norma del tema.",
+   "Descarte las opciones que excluyen, sancionan sin proceso o confunden conceptos."
+  ]
+ }
+]
