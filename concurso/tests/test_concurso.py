@@ -28,6 +28,13 @@ class BaseDePreguntas(TestCase):
         self.assertEqual(cargar_base(), 0)
         self.assertEqual(Pregunta.objects.count(), n)
 
+    def test_cada_tema_con_preguntas_tiene_su_guia(self):
+        # Ningún tema debe quedar «En preparación»: si hay preguntas de un tema, hay una guía de ese tema en su unidad.
+        from concurso.models import Guia
+        temas = set(Guia.objects.filter(activa=True).values_list('seccion', 'tema'))
+        faltan = {(c, t) for c, t in Pregunta.objects.values_list('componente', 'tema') if (c, t) not in temas}
+        self.assertEqual(faltan, set())
+
 
 class Acceso(TestCase):
     def setUp(self):
