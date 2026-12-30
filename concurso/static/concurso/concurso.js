@@ -378,11 +378,12 @@
                 <li class="activa"><span><span class="cd-lado-pic estrella ${u !== null && u >= 80 ? 'hecho' : ''}"><i class="fas fa-star"></i></span><span class="cd-lado-txt"><span>Prueba de la unidad</span><small>${u !== null ? 'Último resultado: ' + u + '%' : '10 preguntas de toda la unidad'}</small></span></span></li></ul>`;
         } else {
             const iu = r.componentes.findIndex(c => c.id === unidad), sim = P && P.modo === 'simulacro';
-            etq = iu >= 0 ? `Unidad ${iu + 1}: ${r.componentes[iu].nombre}` : 'Unidades del curso';
+            etq = iu >= 0 ? `Unidad ${iu + 1}: ${r.componentes[iu].nombre}` : crear ? 'Crear simulacro' : 'Unidades del curso';
             cuerpo = `<nav class="cd-lado-lista" aria-label="Unidades del curso">
-                <a href="${urlCurso()}" data-accion="modulo" class="cd-lado-u ${!P && iu < 0 ? 'activa' : ''}"><small>Curso</small><span>Resumen y dominio del curso</span></a>
+                <a href="${urlCurso()}" data-accion="modulo" class="cd-lado-u ${!P && iu < 0 && !crear ? 'activa' : ''}"><small>Curso</small><span>Resumen y dominio del curso</span></a>
                 ${r.componentes.map((c, i) => `<a href="${urlUnidad(c.id)}" data-unidad="${esc(c.id)}" class="cd-lado-u ${i === iu && !sim ? 'activa' : ''}"><small>Unidad ${i + 1}</small><span>${esc(c.nombre)}</span>${enPrep(c) ? '<span class="cd-lado-prep"><i class="fas fa-person-digging me-1"></i>En preparación</span>' : `<i class="cd-lado-barra" title="${pctComp(c)}% de dominio"><b style="width:${pctComp(c)}%"></b></i>`}</a>`).join('')}
-                <a href="${urlCurso()}#cd-desafio" data-accion="ir-sim" class="cd-lado-u ${sim ? 'activa' : ''}"><small>Desafío del curso</small><span><i class="fas fa-trophy me-1"></i>Simulacro con tiempo</span></a></nav>`;
+                <a href="${urlCurso()}#cd-desafio" data-accion="ir-sim" class="cd-lado-u ${sim && !crear ? 'activa' : ''}"><small>Desafío del curso</small><span><i class="fas fa-trophy me-1"></i>Simulacro con tiempo</span></a>
+                <a href="${urlCurso()}#crear" data-accion="crear" class="cd-lado-u ${crear && !P ? 'activa' : ''}"><small>A su medida</small><span><i class="fas fa-sliders me-1"></i>Crear simulacro</span></a></nav>`;
         }
         caja.classList.toggle('abierto', ladoAbierto);
         caja.innerHTML = `<button type="button" class="cd-lado-abrir" data-accion="lado-movil" aria-expanded="${ladoAbierto}"><i class="fas fa-bars"></i><span>${esc(etq)}</span><i class="fas fa-chevron-down"></i></button>
@@ -410,14 +411,85 @@
         caja.innerHTML = `<div class="cd-armar-unidades">${unidades.map(c => `<div class="cd-armar-u">
               <label class="fw-semibold"><input type="checkbox" class="form-check-input me-1" name="armar-c" value="${esc(c.id)}" checked>${esc(c.nombre)}</label>
               <div class="cd-armar-temas" data-temas-de="${esc(c.id)}"><small class="text-muted d-block">Temas (si no marca ninguno, entran todos):</small>
-                ${Object.keys(temas[c.id]).sort().map(t => `<label class="cd-armar-chip"><input type="checkbox" name="armar-t" value="${esc(c.id + '|' + t)}">${esc(t)} <span class="text-muted">(${temas[c.id][t]})</span></label>`).join('')}</div>
+                ${Object.keys(temas[c.id]).sort().map(t => `<label class="cd-armar-chip"><input type="checkbox" name="armar-t" value="${esc(c.id + '|' + t)}">${insignia(nivel(c.id + '|' + t), true)}${esc(t)} <span class="text-muted">(${temas[c.id][t]})</span></label>`).join('')}</div>
             </div>`).join('')}</div>
-            <div class="cd-sim mt-2">
-              <select class="form-select form-select-sm" id="cd-armar-n" aria-label="Preguntas"><option value="10">10 preguntas</option><option value="20" selected>20 preguntas</option><option value="40">40 preguntas</option><option value="60">60 preguntas</option><option value="100">100 preguntas</option></select>
-              <select class="form-select form-select-sm" id="cd-armar-t" aria-label="Tiempo"><option value="0">Sin tiempo</option><option value="90">1,5 min por pregunta</option><option value="120" selected>2 min por pregunta</option><option value="180">3 min por pregunta</option></select>
-              <select class="form-select form-select-sm" id="cd-armar-r" aria-label="Respuestas"><option value="final" selected>Respuestas al final</option><option value="cada">Respuesta después de cada pregunta</option></select>
-              <button class="btn btn-success btn-sm" data-accion="armar"><i class="fas fa-play me-1"></i>Armar y empezar</button>
-            </div>`;
+            <div class="cd-armar-paso mt-3"><span class="cd-n">2</span>Cantidad, tiempo y respuestas</div>
+            <div class="cd-sim">
+              <label class="cd-armar-opc">Preguntas<select class="form-select form-select-sm" id="cd-armar-n"><option value="10">10</option><option value="20" selected>20</option><option value="30">30</option><option value="40">40</option><option value="60">60</option><option value="80">80</option><option value="100">100</option></select></label>
+              <label class="cd-armar-opc">Tiempo<select class="form-select form-select-sm" id="cd-armar-t"><option value="0">Sin tiempo</option><option value="60">1 min por pregunta</option><option value="90">1,5 min por pregunta</option><option value="120" selected>2 min por pregunta</option><option value="180">3 min por pregunta</option></select></label>
+              <label class="cd-armar-opc">Respuestas<select class="form-select form-select-sm" id="cd-armar-r"><option value="final" selected>Al final, como en la prueba</option><option value="cada">Después de cada pregunta</option></select></label>
+            </div>
+            <button class="btn btn-success mt-3" data-accion="armar"><i class="fas fa-play me-1"></i>Crear y empezar</button>`;
+    }
+    // --- Crear simulacro (como los ensayos de los preuniversitarios): ensayos listos, a su medida y sus resultados ------
+    function irCrear() {
+        if (prueba && prueba.reloj) clearInterval(prueba.reloj);
+        prueba = null; unidad = null; crear = true;
+        history.pushState({c: 1}, '', urlCurso() + '#crear');
+        window.scrollTo(0, 0);
+        return mostrar();
+    }
+    // Reparte n preguntas por igual entre los grupos (ronda a ronda), priorizando las no vistas o falladas.
+    function repartir(grupos, n) {
+        const gs = grupos.map(g => priorizarQs(g)), sel = [];
+        for (let i = 0; sel.length < n && gs.some(g => g.length); i++) { const g = gs[i % gs.length]; if (g.length) sel.push(g.shift()); }
+        return sel;
+    }
+    function ensayo(qs, d) {
+        const comps = (d.comps || '').split(',').filter(Boolean), temas = (d.temas || '').split(',').filter(Boolean);
+        const grupos = temas.length ? temas.map(k => qs.filter(q => q.c + '|' + q.t === k))
+            : comps.map(c => qs.filter(q => q.c === c));
+        const sel = repartir(grupos.filter(g => g.length), +d.n || 20);
+        if (!sel.length) { alert('No hay preguntas para este ensayo.'); return; }
+        const orden = rutaAct().componentes.map(c => c.id);
+        sel.sort((x, y) => orden.indexOf(x.c) - orden.indexOf(y.c));
+        if (d.retro === 'cada') empezar('practica', mezclar(sel), {titulo: d.titulo || 'Ensayo'});
+        else empezar('simulacro', sel, {seg: +d.t || 0, titulo: d.titulo || 'Ensayo'});
+    }
+    async function pintarCrear() {
+        const r = rutaAct(), caja = $('#cd-crear');
+        caja.innerHTML = '<div class="text-muted small"><i class="fas fa-spinner fa-spin me-1"></i>Cargando preguntas…</div>';
+        const qs = await cargar(ruta);
+        pintarLado();
+        const con = r.componentes.filter(c => qs.some(q => q.c === c.id));
+        const todos = con.map(c => c.id).join(',');
+        // Temas sin dominar (Sin empezar, Intentado o Familiar) que tienen preguntas.
+        const debiles = con.flatMap(c => temasC(c)).filter(x => nivel(x.k) <= 2 && qs.some(q => q.c === x.c && q.t === x.t));
+        const sims = prog.sim.filter(s => s.r === ruta), pcts = sims.map(s => Math.round(s.a / s.n * 100));
+        const prom = pcts.length ? Math.round(pcts.slice(-5).reduce((a, b) => a + b, 0) / Math.min(5, pcts.length)) : null;
+        const tarjeta = (ic, tit, det, attrs, pri, clase) => `<article class="cd-ens ${clase || ''}"><i class="fas ${ic}"></i>
+            <div><b>${tit}</b><small>${det}</small></div>
+            <button type="button" class="btn ${pri ? 'btn-primary' : 'btn-outline-primary'} btn-sm" ${attrs}>Empezar</button></article>`;
+        const nTotal = Math.min(40, qs.length);
+        caja.innerHTML = `<nav class="cd-k-migas" aria-label="Ubicación"><a href="${urlCurso()}" data-accion="modulo">Concurso docente: ${esc(r.nombre)}</a><i class="fas fa-chevron-right"></i><span>Crear simulacro</span></nav>
+            <h2 class="cd-k-h"><i class="fas fa-sliders me-2"></i>Crear simulacro</h2>
+            <p class="text-muted">Arme su propio ensayo: escoja las unidades y los temas, cuántas preguntas, cuánto tiempo y cuándo ver las respuestas. O empiece con un ensayo listo.</p>
+            <h3 class="cd-k-sub mt-0">Ensayos listos</h3>
+            <div class="cd-ens-grid">
+              ${tarjeta('fa-file-signature', 'Tipo prueba escrita · Modelo 2026', `Bloques en el orden de la prueba y, al final, si alcanzaría el mínimo eliminatorio. ${nTotal} preguntas · 2 min por pregunta.`,
+                  `data-accion="sim-cnsc" data-modelo="2026" data-n="${nTotal}" data-t="120"`, true, 'full')}
+              ${tarjeta('fa-flag-checkered', 'Ensayo completo del curso', `Todas las unidades por igual. ${nTotal} preguntas · 2 min por pregunta · respuestas al final.`,
+                  `data-accion="ensayo" data-comps="${esc(todos)}" data-n="${nTotal}" data-t="120" data-retro="final" data-titulo="Ensayo completo del curso"`, true)}
+              ${debiles.length ? tarjeta('fa-dumbbell', 'Refuerce lo que más le cuesta', `${debiles.length} ${debiles.length === 1 ? 'tema' : 'temas'} sin dominar todavía. 20 preguntas · respuesta después de cada una.`,
+                  `data-accion="ensayo" data-temas="${esc(debiles.map(x => x.k).join(','))}" data-n="20" data-retro="cada" data-titulo="Refuerzo de lo que más le cuesta"`, false, 'debil') : ''}
+              ${tarjeta('fa-bolt', 'Ensayo exprés', '10 preguntas de todo el curso · 1,5 min por pregunta · respuestas al final.',
+                  `data-accion="ensayo" data-comps="${esc(todos)}" data-n="10" data-t="90" data-retro="final" data-titulo="Ensayo exprés"`)}
+              ${con.map(c => { const k = qs.filter(q => q.c === c.id).length, i = r.componentes.indexOf(c);
+                  return tarjeta('fa-layer-group', `Ensayo de la unidad ${i + 1}`, `${esc(c.nombre)} · ${Math.min(15, k)} preguntas · 2 min por pregunta`,
+                      `data-accion="ensayo" data-comps="${esc(c.id)}" data-n="15" data-t="120" data-retro="final" data-titulo="${esc('Ensayo · ' + c.nombre)}"`); }).join('')}
+            </div>
+            <h3 class="cd-k-sub">Arme el suyo</h3>
+            <div class="cd-armar-pasos"><div class="cd-armar-paso"><span class="cd-n">1</span>Unidades y temas</div><div id="cd-armar"></div></div>
+            <h3 class="cd-k-sub">Mis simulacros</h3>
+            ${sims.length ? `<div class="cd-tarjetas mb-2">${[[sims.length, 'simulacros hechos'], [pcts[pcts.length - 1] + '<small>%</small>', 'en el último'],
+                [Math.max(...pcts) + '<small>%</small>', 'el mejor'], [prom + '<small>%</small>', 'promedio de los últimos ' + Math.min(5, pcts.length)]]
+                .map(([c, t]) => `<div class="cd-tarjeta"><div class="cifra">${c}</div><div class="txt">${t}</div></div>`).join('')}</div>
+              <div class="cd-sim-linea" aria-label="Evolución de los resultados">${pcts.slice(-12).map(p => `<span title="${p}%"><b style="height:${Math.max(4, p)}%" class="${p >= 70 ? 'bien' : p >= 60 ? 'medio' : 'bajo'}"></b><small>${p}</small></span>`).join('')}</div>
+              <table class="table table-sm cd-hist"><thead><tr><th>Fecha</th><th>Resultado</th><th>Tiempo</th><th>Por unidad</th></tr></thead><tbody>${sims.slice(-12).reverse().map(s =>
+                `<tr><td>${s.f.split('-').reverse().join('/')}</td><td><b>${s.a}/${s.n}</b> (${Math.round(s.a / s.n * 100)}%)</td><td>${Math.round(s.s / 60)} min</td><td>${Object.entries(s.comp).map(([c, [a, n]]) => `<span class="cd-chip" title="${esc(nombreComp(c))}">${esc(nombreComp(c).replace('Competencias básicas: ', ''))} ${Math.round(a / n * 100)}%</span>`).join(' ')}</td></tr>`).join('')}</tbody></table>`
+              : '<p class="text-muted">Aún no ha hecho simulacros en este curso. Empiece con un ensayo listo o arme el suyo.</p>'}
+            <p class="small text-muted"><i class="fas fa-circle-info me-1"></i>Las preguntas son propias de mcolegio y siguen los ejes de las convocatorias; no son preguntas de la CNSC ni del ICFES.</p>`;
+        pintarArmar(r, qs);
     }
     function armarSimulacro(qs) {
         const comps = [...raiz.querySelectorAll('[name="armar-c"]:checked')].map(x => x.value);
@@ -442,6 +514,7 @@
         pintarHoy(); pintarTira();
         const r = rutaAct();
         $('#cd-curso-tit').textContent = r.nombre;
+        const cc = $('#cd-cuad-curso'); if (cc) cc.href = raiz.dataset.urlCuadernilloCurso.replace('RUTA', ruta);
         $('#cd-comps').innerHTML = '<div class="text-muted small"><i class="fas fa-spinner fa-spin me-1"></i>Cargando preguntas…</div>';
         const qs = await cargar(ruta), e = estad(qs), D = dominio(r);
         pintarLado(); pintarNivel(qs); pintarPlan(qs);
@@ -462,7 +535,6 @@
                 ${esRec ? `<a class="btn btn-primary btn-sm" href="${urlUnidad(c.id)}" data-unidad="${esc(c.id)}">Ir a la unidad<i class="fas fa-chevron-right ms-1"></i></a>` : ''}
               </div>`;
         }).join('');
-        pintarArmar(r, qs);
         $('#cd-sim-ult').innerHTML = ult ? `Último simulacro: <b>${Math.round(ult.a / ult.n * 100)}%</b> (${ult.a} de ${ult.n}) el ${fechaCorta(ult.f)}.` : '<span class="text-muted">Aún no ha hecho simulacros en este curso.</span>';
         // Temas a practicar: los intentados más bajos primero, luego los que no ha empezado.
         const orden = D.ts.map(x => ({x, n: nivel(x.k), h: ultimo((prog.t[x.k] || {}).h) || 0}))
@@ -485,6 +557,7 @@
 
     // --- Página de la unidad: cada lección con «Aprende» (guía, video, presentación, texto) y «Practica» (reto) -------
     let unidad = raiz.dataset.unidadIni || null, sigPaso = null;
+    let crear = !unidad && location.hash === '#crear';   // página «Crear simulacro» del curso
     const urlUnidad = c => raiz.dataset.urlUnidad.replace('RUTA', ruta).replace('COMP', c);
     function pasosFicha(k) {
         const f = LEC.fichas[k], l = [];
@@ -640,7 +713,8 @@
             return;
         }
         caja.innerHTML = `<nav class="cd-k-migas" aria-label="Ubicación"><a href="${urlCurso()}" data-accion="modulo">Concurso docente: ${esc(r.nombre)}</a><i class="fas fa-chevron-right"></i><span>Unidad ${i + 1}</span></nav>
-            <h2 class="cd-k-h">Unidad ${i + 1}: ${esc(c.nombre)}</h2>
+            <div class="cd-u-tit"><h2 class="cd-k-h">Unidad ${i + 1}: ${esc(c.nombre)}</h2>
+              <a class="btn btn-outline-primary btn-sm" href="${raiz.dataset.urlCuadernillo.replace('RUTA', ruta).replace('COMP', c.id)}" target="_blank" rel="noopener" title="Guías, práctica y clave de la unidad para imprimir o guardar en PDF"><i class="fas fa-print me-1"></i>Cuadernillo</a></div>
             <div class="cd-k-dom">Dominio de la unidad: <b>${pctComp(c)}%</b> <span class="text-muted">· ${hechos} de ${todos.length} pasos hechos · ${nqU} preguntas</span></div>
             ${c.nota ? `<div class="cd-u-nota"><i class="fas fa-circle-info mt-1"></i><span>${esc(c.nota)}</span></div>` : ''}
             ${materialUnidad(c)}
@@ -668,15 +742,16 @@
         const act = $('#cd-exp-actual'); if (act) act.textContent = rutaAct().nombre;
         ponerFoco(false);
         $('#cd-prueba').classList.add('d-none');
-        $('#cd-panel').classList.toggle('d-none', !!unidad);
+        $('#cd-panel').classList.toggle('d-none', !!unidad || crear);
         $('#cd-unidad').classList.toggle('d-none', !unidad);
+        $('#cd-crear').classList.toggle('d-none', !crear || !!unidad);
         ladoAbierto = false;
         pintarLado(); pintarTira();
-        return unidad ? pintarUnidad() : pintarPanel();
+        return unidad ? pintarUnidad() : crear ? pintarCrear() : pintarPanel();
     }
     function irA(u) {
         if (prueba && prueba.reloj) clearInterval(prueba.reloj);
-        prueba = null; unidad = u;
+        prueba = null; unidad = u; crear = false;
         history.pushState({u}, '', u ? urlUnidad(u) : urlCurso());
         window.scrollTo(0, 0);
         return mostrar();
@@ -687,6 +762,7 @@
         prueba = null;
         const mc = location.pathname.match(/\/curso\/([^/]+)\/?$/);
         if (m && RUTAS.some(x => x.id === m[1])) { ruta = m[1]; unidad = decodeURIComponent(m[2]); } else unidad = null;
+        crear = !unidad && location.hash === '#crear';
         if (mc && RUTAS.some(x => x.id === mc[1])) ruta = mc[1];
         mostrar();
     });
@@ -709,7 +785,7 @@
         prueba = {modo, idx: 0, inicio: 0, hasta: 0, seg: opc.seg || 0, listo: false, titulo: opc.titulo || '',
             reto: opc.reto || '', comp: opc.comp || '', plan: !!opc.plan, cnsc: opc.cnsc || '', dominio: opc.dominio || (opc.reto ? 'reto' : modo === 'simulacro' ? 'sim' : ''),
             items: qs.map(q => ({q, orden: mezclar([0, 1, 2, 3]), resp: null}))};
-        $('#cd-panel').classList.add('d-none'); $('#cd-unidad').classList.add('d-none'); $('#cd-prueba').classList.remove('d-none');
+        $('#cd-panel').classList.add('d-none'); $('#cd-unidad').classList.add('d-none'); $('#cd-crear').classList.add('d-none'); $('#cd-prueba').classList.remove('d-none');
         ladoAbierto = false; ponerFoco(false); if (piz) piz.limpiar();
         pintarLado(); pintarPortada();
         $('.cd-k').scrollIntoView({behavior: 'smooth', block: 'start'});
@@ -1049,6 +1125,7 @@
         if (b.dataset.accion === 'vamos') return vamos();
         if (b.dataset.accion === 'consejo') { consejo = (consejo + 1) % CONSEJOS.length; return pintarHoy(); }
         if (b.dataset.accion === 'modulo') { e.preventDefault(); return irA(null); }
+        if (b.dataset.accion === 'crear') { e.preventDefault(); return irCrear(); }
         if (b.dataset.accion === 'ir-sim') {
             e.preventDefault();
             if (unidad || prueba) await irA(null);
@@ -1107,10 +1184,11 @@
         else if (a === 'tema') empezar('practica', priorizar(qs.filter(q => q.c === b.dataset.comp && q.t === b.dataset.tema)).slice(0, 10), {titulo: b.dataset.tema});
         else if (a === 'repaso') empezar('practica', mezclar(qs.filter(q => { const s = prog.p[q.id]; return s && s.c < 5 && s.n && s.n <= HOY && s.a < s.i; })).slice(0, 20), {titulo: 'Repaso de falladas'});
         else if (a === 'armar') armarSimulacro(qs);
+        else if (a === 'ensayo') ensayo(qs, b.dataset);
         else if (a === 'sim-cnsc') {
             // Simulacro tipo prueba escrita: los cuatro componentes del Anexo Técnico, en bloques y en ese orden.
-            const n = Math.min(+$('#cd-sim-n').value || qs.length, qs.length), t = +$('#cd-sim-t').value;
-            const M = MODELOS_CNSC[$('#cd-sim-modelo') ? $('#cd-sim-modelo').value : '2026'] || MODELOS_CNSC['2026'];
+            const n = Math.min(+(b.dataset.n || $('#cd-sim-n').value) || qs.length, qs.length), t = +(b.dataset.t || $('#cd-sim-t').value);
+            const M = MODELOS_CNSC[b.dataset.modelo || ($('#cd-sim-modelo') ? $('#cd-sim-modelo').value : '2026')] || MODELOS_CNSC['2026'];
             const grupos = M.bloques.map(() => []);
             mezclar(qs).forEach(q => grupos[M.de(q.c)].push(q));
             const cuota = grupos.map((g, i) => Math.floor(n / 4) + (i < n % 4 ? 1 : 0));

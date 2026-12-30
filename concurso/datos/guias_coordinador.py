@@ -340,4 +340,77 @@ Está por debajo de la Constitución y la ley. No puede imponer sanciones que vu
 > **Ejemplo.** Una norma del manual que prohíbe matricular a estudiantes con tatuajes sería contraria a derechos fundamentales y no podría aplicarse.
 """,
     },
+    {
+        'clave': 'ges08', 'seccion': 'gestion', 'tema': 'Fondos de servicios y gratuidad', 'rutas': R,
+        'titulo': 'Fondos de Servicios Educativos y gratuidad: quién decide y quién ejecuta',
+        'resumen': 'Qué es el Fondo de Servicios Educativos, las funciones del consejo directivo y del rector, las prohibiciones y la gratuidad.',
+        'contenido': """
+## Lo esencial
+- El **Fondo de Servicios Educativos (FSE)** es una **cuenta contable** del colegio oficial para administrar sus ingresos y atender gastos de **funcionamiento e inversión**, excepto los de personal. **No tiene personería jurídica.**
+- El **rector** (o director rural) es el **ordenador del gasto**, pero no es representante legal del fondo.
+- El **consejo directivo** decide (aprueba, reglamenta, autoriza) y el **rector** ejecuta (elabora, contrata, informa).
+
+Normas de referencia: Ley 715 de 2001 (arts. 11 a 14), Decreto 4791 de 2008 y Decreto 4807 de 2011, compilados en el Decreto 1075 de 2015. Consulte siempre el texto oficial.
+
+## Quién hace qué
+| Asunto | Consejo directivo | Rector |
+|---|---|---|
+| Presupuesto anual | Lo analiza, ajusta y **aprueba por acuerdo** antes de iniciar la vigencia | **Elabora y presenta** el proyecto |
+| Ingreso no previsto | Aprueba la **adición** presupuestal | La propone |
+| Mover recursos entre rubros | Aprueba el **traslado** | Lo propone |
+| Contratos de hasta 20 SMMLV | **Reglamenta** el procedimiento por acuerdo | **Celebra** los contratos y ordena el gasto |
+| Uso de las instalaciones por terceros | Fija el procedimiento y **autoriza** | Permite el uso según lo autorizado |
+| Seguimiento | Recibe los informes | Hace el **flujo de caja** mes a mes e informa la ejecución **al menos cada trimestre** |
+
+- Los contratos de **más de 20 SMMLV** se rigen por el **Estatuto General de Contratación** de la administración pública.
+- La función de **tesorería o pagaduría** no la puede ejercer personal **docente ni directivo docente**.
+
+## Lo que no se puede pagar con el FSE
+- Gastos de **personal** (salarios, prestaciones) y otros inherentes a la administración de personal.
+- **Donaciones y subsidios**.
+- **Cursos preparatorios** para el examen de Estado (preicfes), prohibición que añadió el Decreto 4807 de 2011.
+- Otras prohibiciones que trae la norma; ante la duda, revise el artículo de prohibiciones antes de ordenar el gasto.
+
+## Gratuidad educativa
+- En los colegios **estatales**, los estudiantes de **transición a grado 11** están **exentos** de pagar **derechos académicos y servicios complementarios**.
+- La Nación gira los recursos de gratuidad a los fondos de servicios educativos, y se ejecutan con el presupuesto aprobado por el consejo directivo.
+- Por eso el colegio **no puede exigir cobros** a las familias por esos conceptos, ni condicionar la matrícula o la entrega de un servicio a un pago.
+
+> **Ejemplo.** A mitad de año llega una donación en dinero que no estaba en el presupuesto. El rector no la gasta directamente: propone una **adición**, el consejo directivo la aprueba por acuerdo y luego el rector ejecuta e informa.
+
+## Trampas frecuentes
+- Creer que el rector aprueba solo el presupuesto (lo aprueba el consejo directivo).
+- Confundir **adición** (entra dinero nuevo) con **traslado** (se mueve entre rubros).
+- Pensar que un docente puede hacer de pagador «mientras tanto».
+- Aceptar un cobro «voluntario obligatorio» a las familias en un colegio oficial.
+""",
+    },
+    {
+        'clave': 'sit01', 'seccion': 'situacional', 'tema': 'Recursos y gratuidad', 'rutas': R,
+        'titulo': 'Recursos y gratuidad en situaciones reales: cómo responder sin romper la norma',
+        'resumen': 'Cómo decidir ante cobros a las familias, pedidos de gasto y manejo del dinero del colegio, con la norma como guía.',
+        'contenido': """
+## Cómo pensar estas preguntas
+En el juicio situacional casi siempre hay una opción «práctica» que resuelve rápido pero **viola la norma**, y otra que **respeta la norma y además resuelve el problema por la vía correcta**. Escoja la segunda.
+
+1. **Identifique el recurso:** ¿es dinero del Fondo de Servicios Educativos, un cobro a las familias o un gasto que alguien propone?
+2. **Ubique quién decide:** el consejo directivo aprueba y reglamenta; el rector ejecuta; el coordinador orienta, informa y canaliza.
+3. **Revise si está prohibido:** gastos de personal, donaciones, cursos preicfes, cobros por derechos académicos en colegios estatales.
+4. **Proponga la ruta correcta:** llevar el tema al consejo directivo, buscar alternativas sin costo o con recursos permitidos, e informar a la comunidad.
+
+## Situaciones típicas
+- **Un docente pide dinero a las familias** (por ejemplo, por el boletín). En un colegio estatal hay **gratuidad**: no se puede cobrar. El coordinador frena el cobro, explica la norma a la familia y al docente, y si hay una necesidad real la lleva al presupuesto del FSE.
+- **Le piden manejar la cuenta del FSE** mientras no hay pagador. La tesorería **no** la puede ejercer un docente o directivo docente. Se propone la solución por la vía administrativa (la entidad territorial o el procedimiento que fije la norma), no asumir la función.
+- **Proponen contratar un preicfes con recursos del colegio.** Está **prohibido** financiarlo con el FSE. La alternativa es fortalecer la preparación dentro del plan de estudios: simulacros propios, análisis de resultados y refuerzo por competencias.
+- **Una salida pedagógica o un evento necesita recursos.** Debe estar en el presupuesto y ser aprobada por el **consejo directivo**; el coordinador ayuda a sustentar la propuesta pedagógica.
+
+> **Ejemplo.** Una madre dice que el director de grupo pidió $5.000 por estudiante para imprimir boletines. La mejor respuesta del coordinador: reconocer la queja, explicar que en el colegio oficial no se puede cobrar, suspender el cobro con el docente y buscar con el rector cómo cubrir la impresión con los recursos del colegio.
+
+## Trampas frecuentes
+- Elegir la opción que «resuelve ya» pero salta al consejo directivo.
+- Aceptar cobros «voluntarios» que en la práctica son obligatorios.
+- Asumir funciones que la norma prohíbe al personal docente y directivo.
+- Responder solo con la prohibición, sin ofrecer una salida pedagógica o administrativa.
+""",
+    },
 ]

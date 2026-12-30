@@ -1,24 +1,27 @@
-MEJORAS MCOLEGIO · PAQUETE 0260
-================================
+mejoras-mcolegio 0264 — Cuadernillos completos (curso del concurso y etapa de Mi camino)
+=======================================================================================
 
 ANTES DE COPIAR
-- Debe tener instalado el paquete 0259 (migración 0046).
+- Instale primero los zips 0255 a 0263 si aún no lo ha hecho (0262 trae la migración 0048).
+- Este zip NO trae migraciones.
 
 QUÉ TRAE
-- Las 108 ilustraciones de las preguntas con contexto regional de Mi camino al saber, 18 por región:
-  Caribe, Andina, Pacífica, Orinoquía, Amazonía e Insular.
-- Son .webp de 1200 x 800 y van en concurso/static/concurso/camino/img/ (archivos *-r0NN.webp).
-- Con este paquete quedan 410 ilustraciones en los bancos ampliados.
+- Concurso docente: en la página de cada curso (por ejemplo «Directivo docente: coordinador») hay un botón
+  «Cuadernillo del curso». Junta todas las unidades: normas, guías de cada tema con su práctica y preguntas
+  del banco; al final, una sola clave con la explicación. Por defecto 2 preguntas por tema (se puede subir a 10).
+  Desde el cuadernillo de una unidad también hay un enlace «Curso completo».
+- Mi camino al saber: en la página de cada etapa (1.° y 2.°, 3.°, … 10.° y 11.°) hay un botón «Cuadernillo de la
+  etapa». Junta todas las áreas: lo que debes saber, la lección de cada habilidad, el ejemplo resuelto y la
+  práctica, con una sola clave. Por defecto 4 preguntas por habilidad (de 2 a 12).
+  Desde el cuadernillo de un área también hay un enlace «Toda la etapa».
+- Cada área o unidad empieza en una página de separación; la clave se puede quitar antes de imprimir.
 
-MIGRACIÓN
-- No hace falta: la 0046 ya asignó cada imagen a su pregunta.
-
-ARCHIVOS NUEVOS
-- 108 imágenes en concurso/static/concurso/camino/img/
-
-ARCHIVOS MODIFICADOS / BORRADOS
-- Ninguno.
+ARCHIVOS
+- Modificados: concurso/cuadernillo.py, concurso/camino_material.py, concurso/urls.py,
+               concurso/templates/concurso/cuadernillo.html, camino_cuadernillo.html, camino.html, inicio.html,
+               concurso/static/concurso/concurso.js, camino.css, camino_cuadernillo.css
 
 DESPUÉS DE COPIAR
-- En el navegador, presione Ctrl+F5.
-- Este paquete NO trae config/settings.py: no lo reemplace.
+- Recargue la página con Ctrl+F5 (cambiaron archivos .js y .css).
+
+No incluye config/settings.py: conserve el suyo.

@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import avance, camino, camino_informes, views
+from . import avance, camino, camino_informes, camino_material, cuadernillo, views
 
 app_name = 'concurso'
 
@@ -21,11 +21,16 @@ urlpatterns = [
     path('camino/simulacros/<int:pk>/papel/', camino_informes.en_papel, name='camino_sim_papel'),
     path('camino/simulacros/<int:pk>/nota/', camino_informes.pasar_nota, name='camino_sim_nota'),
     path('camino/simulacros/<int:pk>/', camino.simulacro, name='camino_simulacro'),
+    path('camino/<str:etapa>/cuadernillo/', camino_material.cuadernillo_etapa, name='camino_cuadernillo_etapa'),
+    path('camino/<str:etapa>/<str:area>/aprende/<int:n>/', camino_material.leccion, name='camino_leccion'),
+    path('camino/<str:etapa>/<str:area>/cuadernillo/', camino_material.cuadernillo, name='camino_cuadernillo'),
     path('camino/<str:etapa>/<str:area>/', camino.area, name='camino_area'),
     path('capacitaciones/', views.escoger, name='escoger'),
     path('mi-avance/', avance.avance, name='avance'),
     path('curso/<str:ruta>/', views.curso, name='curso'),
+    path('curso/<str:ruta>/cuadernillo/', cuadernillo.cuadernillo_curso, name='cuadernillo_curso'),
     path('unidad/<str:ruta>/<str:comp>/', views.unidad, name='unidad'),
+    path('unidad/<str:ruta>/<str:comp>/cuadernillo/', cuadernillo.cuadernillo, name='cuadernillo'),
     path('preguntas/<str:ruta>/', views.preguntas, name='preguntas'),
     path('guardar/', views.guardar, name='guardar'),
     path('tiempo/', views.tiempo, name='tiempo'),
