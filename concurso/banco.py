@@ -34,6 +34,8 @@ COMUNES = BASE.parent / 'preguntas_comunes.json'
 AREAS_2 = BASE.parent / 'preguntas_areas_2.json'
 # Tercer lote: física, química, filosofía, economía, educación física, artística, tecnología, ética, religión y orientación.
 AREAS_3 = BASE.parent / 'preguntas_areas_3.json'
+# Saberes pedagógicos: segundo lote (modelos, cooperativo, motivación, familias, convivencia en el aula, TIC…).
+PEDAGOGICA_2 = BASE.parent / 'preguntas_pedagogica_2.json'
 
 
 def separar_por_que(explicacion, opciones):
@@ -137,7 +139,7 @@ def cargar_todo(modelo=Pregunta):
     return sum(cargar_base(modelo, archivo=a) for a in (BASE, ESTUDIO_PREGUNTAS, AMPLIACION, ORIENTACION, LENGUAJE,
                                                          PREESCOLAR, PRIMARIA, INGLES, NATURALES, FISICA,
                                                          QUIMICA, SOCIALES, FILOSOFIA, ECONOMIA, DEPORTE, ARTISTICA, TECNOLOGIA,
-                                                         ETICA, RELIGION, COMUNES, AREAS_2, AREAS_3)
+                                                         ETICA, RELIGION, COMUNES, AREAS_2, AREAS_3, PEDAGOGICA_2)
                if a.exists())
 
 

@@ -1,0 +1,1162 @@
+[
+ {
+  "clave": "ped2-001",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Modelos pedagógicos",
+  "contexto": "En la clase de un docente, los estudiantes copian lo que él dicta, lo memorizan y lo repiten en un examen escrito al final del período.",
+  "enunciado": "¿Qué modelo pedagógico predomina en esta práctica?",
+  "opciones": [
+   "El constructivista, porque los estudiantes construyen sus apuntes.",
+   "El desarrollista, porque el examen mide el desarrollo del pensamiento.",
+   "El tradicional, centrado en la transmisión del docente y la memorización.",
+   "El social-crítico, porque el examen se aplica igual a todos."
+  ],
+  "correcta": 2,
+  "explicacion": "Docente transmisor, estudiante receptor.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Copiar no es construir conocimiento.",
+   "La repetición no mide desarrollo.",
+   "Docente transmisor, estudiante receptor.",
+   "No hay reflexión sobre la realidad."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-002",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Modelos pedagógicos",
+  "contexto": "",
+  "enunciado": "¿Qué plantea el modelo conductista sobre el aprendizaje?",
+  "opciones": [
+   "Que se aprende reorganizando los esquemas mentales en etapas de desarrollo.",
+   "Que se aprende por asociación entre estímulos, respuestas y refuerzos observables.",
+   "Que se aprende en la interacción social, con ayuda de alguien más experto.",
+   "Que se aprende relacionando la información nueva con lo que ya se sabe."
+  ],
+  "correcta": 1,
+  "explicacion": "Skinner: refuerzo.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Es Piaget.",
+   "Skinner: refuerzo.",
+   "Es Vygotsky.",
+   "Es Ausubel."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-003",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Modelos pedagógicos",
+  "contexto": "",
+  "enunciado": "Según Vygotsky, ¿qué es la zona de desarrollo próximo?",
+  "opciones": [
+   "La distancia entre lo que el estudiante logra solo y lo que logra con la ayuda de otro más experto.",
+   "La etapa del desarrollo cognitivo en que se encuentra el estudiante según su edad y su maduración biológica.",
+   "El conjunto de conocimientos previos que el estudiante trae a la clase.",
+   "El espacio del aula donde el estudiante trabaja de forma independiente."
+  ],
+  "correcta": 0,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Definición.",
+   "Es Piaget.",
+   "Es Ausubel.",
+   "No es espacial."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-004",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Modelos pedagógicos",
+  "contexto": "",
+  "enunciado": "¿Qué propone Ausubel con el aprendizaje significativo?",
+  "opciones": [
+   "Que el estudiante aprenda solo lo que considera útil para su vida inmediata.",
+   "Que el aprendizaje se mida con evaluaciones de alto impacto para que tenga significado.",
+   "Que el docente elija contenidos con significado cultural para la comunidad.",
+   "Que la información nueva se relacione de forma sustancial con lo que el estudiante ya sabe."
+  ],
+  "correcta": 3,
+  "explicacion": "Anclaje en conocimientos previos.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Confunde significativo con útil.",
+   "No.",
+   "Puede ayudar, pero no es la teoría.",
+   "Anclaje en conocimientos previos."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-005",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Modelos pedagógicos",
+  "contexto": "Una docente rural trabaja con estudiantes de varios grados en una misma aula, con guías de autoaprendizaje, gobierno estudiantil y rincones de trabajo.",
+  "enunciado": "¿Qué modelo educativo flexible colombiano está aplicando?",
+  "opciones": [
+   "Aceleración del Aprendizaje.",
+   "Postprimaria rural.",
+   "Escuela Nueva.",
+   "Telesecundaria."
+  ],
+  "correcta": 2,
+  "explicacion": "Modelo multigrado con guías.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 3,
+  "por_que": [
+   "Es para estudiantes en extraedad.",
+   "Es para secundaria rural.",
+   "Modelo multigrado con guías.",
+   "Usa televisión y es para secundaria."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-006",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Modelos pedagógicos",
+  "contexto": "",
+  "enunciado": "¿Qué caracteriza a la pedagogía crítica de Paulo Freire?",
+  "opciones": [
+   "La transmisión ordenada de contenidos de la cultura universal.",
+   "El diálogo y la reflexión sobre la realidad para transformarla.",
+   "El refuerzo positivo de las conductas deseadas en el aula.",
+   "La adaptación del currículo a las etapas biológicas del desarrollo."
+  ],
+  "correcta": 1,
+  "explicacion": "Educación liberadora.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Es tradicional.",
+   "Educación liberadora.",
+   "Es conductismo.",
+   "Es desarrollista."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-007",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Trabajo cooperativo",
+  "contexto": "",
+  "enunciado": "En el aprendizaje cooperativo, ¿qué significa interdependencia positiva?",
+  "opciones": [
+   "Que cada integrante necesita del aporte de los demás para que el grupo logre la meta.",
+   "Que cada integrante desarrolla su parte por separado y al final el grupo une las partes en un solo documento.",
+   "Que el estudiante más aventajado hace el trabajo y los demás aprenden observando.",
+   "Que el grupo comparte una nota sin importar lo que aportó cada uno."
+  ],
+  "correcta": 0,
+  "explicacion": "Johnson y Johnson.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 3,
+  "por_que": [
+   "Johnson y Johnson.",
+   "Es trabajo en grupo sin cooperación.",
+   "No.",
+   "Falta responsabilidad individual."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-008",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Trabajo cooperativo",
+  "contexto": "En un trabajo en grupo, siempre es el mismo estudiante quien hace todo y los demás firman.",
+  "enunciado": "¿Qué ajuste promueve una verdadera cooperación?",
+  "opciones": [
+   "Permitir que los grupos se armen por afinidad, para que trabajen con amigos y se comprometan más con el resultado.",
+   "Volver al trabajo individual porque el grupo no funciona en ese curso.",
+   "Aumentar la nota del estudiante que hizo todo como reconocimiento.",
+   "Asignar roles rotativos y evaluar también el aporte individual de cada integrante."
+  ],
+  "correcta": 3,
+  "explicacion": "Responsabilidad individual.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "No resuelve.",
+   "Renuncia a cooperar.",
+   "No cambia la dinámica.",
+   "Responsabilidad individual."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-009",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Trabajo cooperativo",
+  "contexto": "",
+  "enunciado": "¿Cuál de estos es un elemento esencial del aprendizaje cooperativo?",
+  "opciones": [
+   "La competencia entre grupos para obtener la mejor nota.",
+   "Que todos los integrantes tengan el mismo nivel de desempeño.",
+   "La responsabilidad individual dentro del logro colectivo.",
+   "Que el docente no intervenga durante el trabajo."
+  ],
+  "correcta": 2,
+  "explicacion": "Elemento esencial.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "No es esencial.",
+   "No.",
+   "Elemento esencial.",
+   "Sí acompaña."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-010",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Trabajo cooperativo",
+  "contexto": "",
+  "enunciado": "¿Qué hace el docente durante el trabajo cooperativo?",
+  "opciones": [
+   "Aprovecha el tiempo para calificar otros trabajos mientras los grupos avanzan.",
+   "Observa, orienta a los grupos y retroalimenta la tarea y la forma de trabajar.",
+   "Resuelve cada duda dando la respuesta correcta, para que el grupo no pierda tiempo de la clase.",
+   "Espera el producto final para evaluarlo sin intervenir en el proceso."
+  ],
+  "correcta": 1,
+  "explicacion": "Monitoreo.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Abandona.",
+   "Monitoreo.",
+   "Quita el reto.",
+   "Pierde el proceso."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-011",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Trabajo cooperativo",
+  "contexto": "",
+  "enunciado": "¿Qué estrategia cooperativa consiste en que cada integrante se vuelve experto en una parte y luego la enseña a su grupo?",
+  "opciones": [
+   "El rompecabezas (jigsaw).",
+   "La lluvia de ideas.",
+   "El debate.",
+   "La exposición magistral."
+  ],
+  "correcta": 0,
+  "explicacion": "Expertos y grupo base.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 3,
+  "por_que": [
+   "Expertos y grupo base.",
+   "No.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-012",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Motivación",
+  "contexto": "",
+  "enunciado": "¿Qué es la motivación intrínseca?",
+  "opciones": [
+   "El interés que surge de recibir premios, buenas notas o el reconocimiento de los padres y de los compañeros.",
+   "El interés que el docente impone con normas claras y consecuencias.",
+   "El interés que genera la competencia con los compañeros del curso.",
+   "El interés que surge de la propia actividad, por el gusto de aprender o el reto que plantea."
+  ],
+  "correcta": 3,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Es extrínseca.",
+   "No.",
+   "Generalmente extrínseca.",
+   "Definición."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-013",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Motivación",
+  "contexto": "Un estudiante dice: «Yo no sirvo para esto, nunca voy a entender».",
+  "enunciado": "¿Qué respuesta del docente promueve una mentalidad de crecimiento?",
+  "opciones": [
+   "«No te preocupes, no todos tienen talento para esta materia.»",
+   "«Eres muy inteligente; con esa capacidad seguro lo vas a lograr sin ningún problema.»",
+   "«Todavía no lo dominas; probemos otra estrategia y miremos cuánto has avanzado.»",
+   "«Si estudias más horas en casa, vas a mejorar la nota.»"
+  ],
+  "correcta": 2,
+  "explicacion": "Enfatiza esfuerzo y estrategia.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 3,
+  "por_que": [
+   "Refuerza la idea fija.",
+   "Elogia la capacidad, no el proceso.",
+   "Enfatiza esfuerzo y estrategia.",
+   "Parcial, no trabaja la creencia."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-014",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Motivación",
+  "contexto": "",
+  "enunciado": "Según Bandura, ¿qué es la autoeficacia?",
+  "opciones": [
+   "La rapidez y la precisión con las que un estudiante termina las actividades que se le asignan.",
+   "La creencia de una persona en su capacidad para lograr una tarea.",
+   "La capacidad de trabajar sin la supervisión del docente.",
+   "El resultado obtenido en las evaluaciones del período."
+  ],
+  "correcta": 1,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "Definición.",
+   "Es autonomía.",
+   "No."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-015",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Motivación",
+  "contexto": "",
+  "enunciado": "¿Qué práctica favorece la motivación de los estudiantes?",
+  "opciones": [
+   "Plantear retos alcanzables con propósito claro y dar retroalimentación sobre el progreso.",
+   "Dar premios materiales por cada actividad terminada, para mantener el interés durante todo el período.",
+   "Comparar públicamente los resultados para generar competencia.",
+   "Reducir la dificultad de las tareas para que todos obtengan buenas notas."
+  ],
+  "correcta": 0,
+  "explicacion": "Desafío y logro.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Desafío y logro.",
+   "Puede reducir la intrínseca.",
+   "Desmotiva a muchos.",
+   "Sin reto."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-016",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Motivación",
+  "contexto": "",
+  "enunciado": "¿Qué efecto pueden tener las recompensas externas en tareas que ya eran interesantes?",
+  "opciones": [
+   "Siempre aumentan la motivación, porque el estudiante suma un motivo externo al interés que ya tenía.",
+   "No tienen ningún efecto sobre la motivación de los estudiantes.",
+   "Convierten automáticamente la motivación extrínseca en intrínseca.",
+   "Pueden disminuir la motivación intrínseca, porque la tarea pasa a hacerse por el premio."
+  ],
+  "correcta": 3,
+  "explicacion": "Efecto de sobrejustificación.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 4,
+  "por_que": [
+   "No siempre.",
+   "Sí lo tienen.",
+   "No.",
+   "Efecto de sobrejustificación."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-017",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Familias",
+  "contexto": "",
+  "enunciado": "¿Qué ley regula las escuelas para padres y madres de familia y cuidadores en Colombia?",
+  "opciones": [
+   "La Ley 1620 de 2013.",
+   "La Ley 715 de 2001.",
+   "La Ley 2025 de 2020.",
+   "El Decreto 1290 de 2009."
+  ],
+  "correcta": 2,
+  "explicacion": "Escuelas para padres.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 3,
+  "por_que": [
+   "Convivencia.",
+   "Competencias y recursos.",
+   "Escuelas para padres.",
+   "Evaluación."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-018",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Familias",
+  "contexto": "Un docente quiere que las familias apoyen la lectura en casa, pero muchos padres no saben leer bien.",
+  "enunciado": "¿Qué estrategia es más adecuada?",
+  "opciones": [
+   "Enviar a casa lecturas largas con preguntas, para que los padres las lean en voz alta a sus hijos cada noche.",
+   "Proponer actividades que no dependan de leer, como contar historias familiares o conversar sobre lo que el niño leyó.",
+   "Dejar la lectura solo para el colegio, porque las familias no pueden ayudar.",
+   "Pedir a los padres que asistan a clases de lectura antes de apoyar a sus hijos."
+  ],
+  "correcta": 1,
+  "explicacion": "Inclusiva y realista.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 3,
+  "por_que": [
+   "Excluye a esas familias.",
+   "Inclusiva y realista.",
+   "Renuncia a la corresponsabilidad.",
+   "Poco realista como condición."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-019",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Familias",
+  "contexto": "",
+  "enunciado": "¿Qué caracteriza una buena comunicación del docente con las familias?",
+  "opciones": [
+   "Ser frecuente, clara, con información de avances y no solo de problemas.",
+   "Ser siempre por escrito, para dejar constancia formal de cada dificultad académica o de comportamiento.",
+   "Darse únicamente en la entrega de boletines al final de cada período.",
+   "Centrarse en el comportamiento, porque lo académico es tarea del colegio."
+  ],
+  "correcta": 0,
+  "explicacion": "Comunicación positiva.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Comunicación positiva.",
+   "Limitada.",
+   "Tardía.",
+   "Incompleta."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-020",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Familias",
+  "contexto": "Un padre llega muy alterado gritando por una nota.",
+  "enunciado": "¿Cuál es la primera acción del docente?",
+  "opciones": [
+   "Responderle con firmeza y en el mismo tono, para que entienda que debe respetar la autoridad del docente.",
+   "Negarse a atenderlo y llamar de inmediato a la policía del sector.",
+   "Cambiar la nota para evitar que el conflicto llegue a rectoría.",
+   "Mantener la calma, escucharlo y proponer revisar la situación en un espacio adecuado."
+  ],
+  "correcta": 3,
+  "explicacion": "Desescalar.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Escala el conflicto.",
+   "Desproporcionado al inicio.",
+   "No resuelve el fondo.",
+   "Desescalar."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-021",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Convivencia en el aula",
+  "contexto": "",
+  "enunciado": "¿Qué estrategia previene mejor los problemas de comportamiento en el aula?",
+  "opciones": [
+   "Esperar a que aparezcan los problemas y aplicar sanciones ejemplares que disuadan al resto del grupo.",
+   "Cambiar las reglas según el comportamiento del día para mantener la atención.",
+   "Acordar con el grupo normas claras desde el inicio y mantener rutinas consistentes.",
+   "Ubicar a los estudiantes en filas separadas y en silencio durante toda la clase."
+  ],
+  "correcta": 2,
+  "explicacion": "Prevención.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Reactiva.",
+   "Inconsistente.",
+   "Prevención.",
+   "Control rígido."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-022",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Convivencia en el aula",
+  "contexto": "Un estudiante interrumpe constantemente la clase con comentarios.",
+  "enunciado": "¿Qué es más adecuado como primera medida?",
+  "opciones": [
+   "Sacarlo del salón cada vez que interrumpa, para que el resto del grupo pueda trabajar sin distracciones.",
+   "Hablar con él en privado para entender qué pasa y acordar cómo participar.",
+   "Llamarle la atención frente al grupo para que los demás aprendan.",
+   "Anotarlo en el observador desde la primera interrupción."
+  ],
+  "correcta": 1,
+  "explicacion": "Diálogo.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Pierde clase.",
+   "Diálogo.",
+   "Expone.",
+   "Solo registra."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-023",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Convivencia en el aula",
+  "contexto": "",
+  "enunciado": "¿Qué es la disciplina positiva?",
+  "opciones": [
+   "Un enfoque que combina firmeza y amabilidad para enseñar, en lugar de castigar.",
+   "Un sistema de puntos y premios para reforzar a los estudiantes que muestran buen comportamiento en clase.",
+   "Permitir que los estudiantes hagan lo que quieran para no frustrarlos.",
+   "Aplicar sanciones más leves que las del manual de convivencia."
+  ],
+  "correcta": 0,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Definición.",
+   "No es solo premios.",
+   "Es permisividad.",
+   "No."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-024",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Convivencia en el aula",
+  "contexto": "",
+  "enunciado": "¿Por qué es importante la relación docente-estudiante para la convivencia?",
+  "opciones": [
+   "Porque permite que el docente sea amigo de los estudiantes y así no necesite poner límites ni normas.",
+   "Porque reduce el tiempo que el docente debe dedicar a planear sus clases.",
+   "Porque los estudiantes obedecen más a quien les cae bien.",
+   "Porque un vínculo de respeto y confianza facilita que los estudiantes acepten normas y pidan ayuda."
+  ],
+  "correcta": 3,
+  "explicacion": "Vínculo.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Confunde roles.",
+   "No.",
+   "Simplista.",
+   "Vínculo."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-025",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Recursos y TIC",
+  "contexto": "",
+  "enunciado": "¿Qué propone el aula invertida?",
+  "opciones": [
+   "Que los estudiantes den la clase y el docente tome apuntes.",
+   "Que toda la clase se haga en línea, sin encuentros presenciales entre el docente y el grupo.",
+   "Que los estudiantes vean el contenido antes de clase y en el aula practiquen y resuelvan dudas.",
+   "Que las tareas se hagan en clase y las explicaciones en la casa sin apoyo."
+  ],
+  "correcta": 2,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No.",
+   "Definición.",
+   "Confuso."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-026",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Recursos y TIC",
+  "contexto": "",
+  "enunciado": "¿Qué es lo más importante al integrar una herramienta digital en la clase?",
+  "opciones": [
+   "Que sea la más moderna disponible y que los estudiantes ya la conozcan por fuera del colegio.",
+   "Que responda a un objetivo de aprendizaje, no solo que sea novedosa.",
+   "Que los estudiantes la usen durante toda la clase.",
+   "Que reemplace por completo los materiales impresos."
+  ],
+  "correcta": 1,
+  "explicacion": "Propósito pedagógico.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "Propósito pedagógico.",
+   "No.",
+   "No necesariamente."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-027",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Recursos y TIC",
+  "contexto": "Un colegio rural tiene pocos computadores y conexión intermitente.",
+  "enunciado": "¿Qué es más adecuado?",
+  "opciones": [
+   "Usar recursos sin conexión y rotar los equipos por grupos con tareas claras.",
+   "Esperar a tener conectividad para integrar las TIC.",
+   "Pedir a cada estudiante que traiga su propio computador o celular cargado.",
+   "Usar los computadores solo para que el docente proyecte videos."
+  ],
+  "correcta": 0,
+  "explicacion": "Realista.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Realista.",
+   "Pierde oportunidades.",
+   "Inequitativo.",
+   "Limitado."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-028",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Recursos y TIC",
+  "contexto": "",
+  "enunciado": "Un estudiante entrega un trabajo escrito con inteligencia artificial sin entender lo que dice. ¿Qué es más formativo?",
+  "opciones": [
+   "Ponerle cero sin conversar para que no vuelva a usar estas herramientas.",
+   "Prohibir todo uso de tecnología en las tareas de la materia.",
+   "Aceptar el trabajo, porque saber usar estas herramientas es una competencia necesaria en el siglo XXI.",
+   "Pedirle que explique su trabajo y acordar reglas de uso responsable de estas herramientas."
+  ],
+  "correcta": 3,
+  "explicacion": "Uso ético y aprendizaje.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 3,
+  "por_que": [
+   "No forma.",
+   "Poco realista.",
+   "Sin aprendizaje.",
+   "Uso ético y aprendizaje."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-029",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Recursos y TIC",
+  "contexto": "",
+  "enunciado": "¿Qué evalúa mejor el aprendizaje en una actividad con simuladores digitales?",
+  "opciones": [
+   "Contar cuánto tiempo pasaron en el simulador.",
+   "Revisar si llegaron al último nivel del simulador en el tiempo de la clase.",
+   "Pedir que expliquen qué variables cambiaron y qué concluyen.",
+   "Pedir una captura de pantalla del resultado."
+  ],
+  "correcta": 2,
+  "explicacion": "Comprensión.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "Parcial.",
+   "Comprensión.",
+   "No."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-030",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Inclusión",
+  "contexto": "",
+  "enunciado": "¿Qué propone el Diseño Universal para el Aprendizaje (DUA)?",
+  "opciones": [
+   "Diseñar un currículo especial y separado, con metas propias, para los estudiantes con discapacidad.",
+   "Planear desde el inicio varias formas de presentar, participar y expresar lo aprendido.",
+   "Usar el mismo material para todos para que nadie se sienta diferente.",
+   "Adaptar las clases solo cuando llegue un diagnóstico médico."
+  ],
+  "correcta": 1,
+  "explicacion": "DUA, Decreto 1421.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 3,
+  "por_que": [
+   "Segrega.",
+   "DUA, Decreto 1421.",
+   "No.",
+   "Reactivo."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-031",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Inclusión",
+  "contexto": "",
+  "enunciado": "¿Qué es un ajuste razonable?",
+  "opciones": [
+   "Una adaptación necesaria para que el estudiante acceda y participe en igualdad de condiciones.",
+   "Una reducción de las metas de aprendizaje del curso, para que todos los estudiantes puedan alcanzarlas.",
+   "Una sanción más leve para estudiantes con discapacidad.",
+   "Un cambio de colegio cuando el estudiante no se adapta."
+  ],
+  "correcta": 0,
+  "explicacion": "Decreto 1421.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Decreto 1421.",
+   "No.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-032",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Inclusión",
+  "contexto": "En el curso hay un estudiante con discapacidad intelectual.",
+  "enunciado": "¿Cómo debe evaluarse?",
+  "opciones": [
+   "Con la misma prueba y los mismos criterios que el resto del curso, para garantizar la igualdad.",
+   "No se le evalúa para no frustrarlo.",
+   "Se le pone la nota mínima aprobatoria siempre.",
+   "Según los ajustes y metas de su PIAR, con evidencias de su progreso."
+  ],
+  "correcta": 3,
+  "explicacion": "PIAR.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Desconoce el PIAR.",
+   "Excluye.",
+   "No refleja su aprendizaje.",
+   "PIAR."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-033",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Inclusión",
+  "contexto": "",
+  "enunciado": "¿Cuál es la diferencia entre integración e inclusión?",
+  "opciones": [
+   "Son lo mismo con distinto nombre en las normas.",
+   "La inclusión solo aplica a estudiantes con discapacidad, y la integración a todos los demás grupos.",
+   "La integración ubica al estudiante en el aula; la inclusión transforma la escuela para que todos aprendan.",
+   "La integración es más amplia que la inclusión."
+  ],
+  "correcta": 2,
+  "explicacion": "Distinción.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 3,
+  "por_que": [
+   "No.",
+   "No.",
+   "Distinción.",
+   "Al contrario."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-034",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Planeación",
+  "contexto": "",
+  "enunciado": "¿Qué propone el diseño inverso (backward design) para planear una unidad?",
+  "opciones": [
+   "Planear primero las actividades y luego revisar qué aprendizajes se pueden evaluar.",
+   "Definir primero los aprendizajes esperados y las evidencias, y luego las actividades.",
+   "Empezar por el último tema del libro y avanzar hacia el primero.",
+   "Planear la evaluación final sin definir objetivos."
+  ],
+  "correcta": 1,
+  "explicacion": "Wiggins y McTighe.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 3,
+  "por_que": [
+   "Es lo contrario.",
+   "Wiggins y McTighe.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-035",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Planeación",
+  "contexto": "",
+  "enunciado": "En la taxonomía de Bloom revisada, ¿cuál es el nivel más alto?",
+  "opciones": [
+   "Crear.",
+   "Recordar.",
+   "Aplicar.",
+   "Comprender."
+  ],
+  "correcta": 0,
+  "explicacion": "Nivel superior.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Nivel superior.",
+   "Es el más bajo.",
+   "Intermedio.",
+   "Bajo."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-036",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Planeación",
+  "contexto": "Una docente escribe como objetivo: «Que los estudiantes conozcan las fracciones».",
+  "enunciado": "¿Cómo podría mejorarlo?",
+  "opciones": [
+   "Hacerlo más amplio: «Que los estudiantes aprendan y valoren la importancia de las matemáticas».",
+   "Agregar más temas en el mismo objetivo.",
+   "Dejarlo así, porque conocer es suficiente.",
+   "Usar un verbo observable: «Que representen y comparen fracciones al repartir»."
+  ],
+  "correcta": 3,
+  "explicacion": "Objetivo evaluable.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Menos claro.",
+   "Lo diluye.",
+   "No es observable.",
+   "Objetivo evaluable."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-037",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Planeación",
+  "contexto": "",
+  "enunciado": "¿Para qué sirve el diagnóstico al inicio de una unidad?",
+  "opciones": [
+   "Para poner una primera nota del período.",
+   "Para separar a los estudiantes por niveles de forma permanente durante el año.",
+   "Para conocer lo que saben y ajustar la planeación.",
+   "Para cumplir con un formato de la coordinación."
+  ],
+  "correcta": 2,
+  "explicacion": "Evaluación diagnóstica.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 1,
+  "por_que": [
+   "No es su fin.",
+   "No.",
+   "Evaluación diagnóstica.",
+   "No es su sentido."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-038",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Aprendizaje",
+  "contexto": "",
+  "enunciado": "¿Qué es la metacognición?",
+  "opciones": [
+   "La capacidad de memorizar grandes cantidades de información.",
+   "La capacidad de pensar sobre el propio aprendizaje y regularlo.",
+   "La capacidad de aprender varias cosas al mismo tiempo.",
+   "La capacidad de enseñar a otros lo aprendido."
+  ],
+  "correcta": 1,
+  "explicacion": "Definición.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "Definición.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-039",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Aprendizaje",
+  "contexto": "",
+  "enunciado": "¿Qué estrategia de estudio tiene más respaldo de la investigación para recordar a largo plazo?",
+  "opciones": [
+   "Practicar recordar, espaciado en el tiempo.",
+   "Releer varias veces el cuaderno completo la noche antes del examen.",
+   "Subrayar con colores todo el texto del libro.",
+   "Copiar varias veces las definiciones."
+  ],
+  "correcta": 0,
+  "explicacion": "Efecto de espaciamiento y recuperación.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 3,
+  "por_que": [
+   "Efecto de espaciamiento y recuperación.",
+   "Poco efectiva.",
+   "Poco efectiva.",
+   "Poco efectiva."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ },
+ {
+  "clave": "ped2-040",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Aprendizaje",
+  "contexto": "",
+  "enunciado": "Según Piaget, un niño de 8 años que resuelve problemas con objetos concretos pero tiene dificultad con ideas abstractas está en la etapa:",
+  "opciones": [
+   "Sensoriomotora.",
+   "Preoperacional.",
+   "De operaciones formales.",
+   "De operaciones concretas."
+  ],
+  "correcta": 3,
+  "explicacion": "7 a 11 años aprox.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "0 a 2 años.",
+   "2 a 7 años.",
+   "Desde los 11–12.",
+   "7 a 11 años aprox."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde la teoría con la de otro autor."
+  ]
+ }
+]

@@ -66,6 +66,23 @@ class BaseDePreguntas(TestCase):
         for comp in por_area:
             self.assertGreaterEqual(Pregunta.objects.filter(componente=comp, activa=True).count(), 68, comp)
 
+    def test_banco_pedagogico_segundo_lote(self):
+        import json
+        from collections import Counter
+        from concurso.banco import PEDAGOGICA_2
+        from concurso.models import fuentes
+        datos = json.loads(PEDAGOGICA_2.read_text(encoding='utf-8'))
+        self.assertEqual(Pregunta.objects.filter(clave__in=[q['clave'] for q in datos]).count(), len(datos))
+        # Ningún tema de la unidad queda con menos de 5 preguntas.
+        temas = Counter(Pregunta.objects.filter(componente='pedagogica', activa=True).values_list('tema', flat=True))
+        self.assertGreaterEqual(min(temas.values()), 5, temas)
+        # La respuesta correcta no se delata por ser la opción más larga.
+        largas = sum(1 for q in datos if len(q['opciones'][q['correcta']]) > max(len(o) for i, o in enumerate(q['opciones']) if i != q['correcta']))
+        self.assertLessEqual(largas, len(datos) // 3)
+        # Las ven también los docentes de las demás áreas.
+        fu = set(fuentes('sociales', 'pedagogica'))
+        self.assertTrue(all(set(q['rutas']) & fu for q in datos))
+
     def test_cada_tema_con_preguntas_tiene_su_guia(self):
         # Ningún tema debe quedar «En preparación»: si hay preguntas de un tema, hay una guía de ese tema en su unidad.
         from concurso.models import Guia
