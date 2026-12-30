@@ -712,7 +712,8 @@
             return;
         }
         caja.innerHTML = `<nav class="cd-k-migas" aria-label="Ubicación"><a href="${urlCurso()}" data-accion="modulo">Concurso docente: ${esc(r.nombre)}</a><i class="fas fa-chevron-right"></i><span>Unidad ${i + 1}</span></nav>
-            <h2 class="cd-k-h">Unidad ${i + 1}: ${esc(c.nombre)}</h2>
+            <div class="cd-u-tit"><h2 class="cd-k-h">Unidad ${i + 1}: ${esc(c.nombre)}</h2>
+              <a class="btn btn-outline-primary btn-sm" href="${raiz.dataset.urlCuadernillo.replace('RUTA', ruta).replace('COMP', c.id)}" target="_blank" rel="noopener" title="Guías, práctica y clave de la unidad para imprimir o guardar en PDF"><i class="fas fa-print me-1"></i>Cuadernillo</a></div>
             <div class="cd-k-dom">Dominio de la unidad: <b>${pctComp(c)}%</b> <span class="text-muted">· ${hechos} de ${todos.length} pasos hechos · ${nqU} preguntas</span></div>
             ${c.nota ? `<div class="cd-u-nota"><i class="fas fa-circle-info mt-1"></i><span>${esc(c.nota)}</span></div>` : ''}
             ${materialUnidad(c)}

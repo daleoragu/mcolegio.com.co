@@ -688,3 +688,5 @@ span.cd-estrella{cursor:default}
 .cd-sim-linea b{display:block;width:100%;border-radius:6px 6px 0 0;background:#94a3b8}
 .cd-sim-linea b.bien{background:#16a34a}.cd-sim-linea b.medio{background:#f59e0b}.cd-sim-linea b.bajo{background:#dc2626}
 .cd-sim-linea small{font-size:.7rem;color:#6b7280}
+
+.cd-u-tit{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}

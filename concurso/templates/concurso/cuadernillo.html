@@ -1,0 +1,68 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuadernillo · Unidad {{ i }}: {{ nombre }} · Concurso docente</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="{% static 'concurso/camino_cuadernillo.css' %}">
+</head>
+<body style="--acento:#4f46e5">
+<div class="cq-herr no-imp">
+  <a href="{% url 'concurso:unidad' ruta comp %}"><i class="fas fa-arrow-left"></i> Volver a la unidad</a>
+  <form method="get" class="cq-n"><label>Preguntas por tema
+    <select name="n" onchange="this.form.submit()">{% for k in "2345678"|make_list %}<option value="{{ k }}"{% if por|stringformat:"s" == k %} selected{% endif %}>{{ k }}</option>{% endfor %}<option value="10"{% if por == 10 %} selected{% endif %}>10</option></select></label></form>
+  <label class="cq-chk"><input type="checkbox" id="cq-clave" checked> Incluir la clave al final</label>
+  <button type="button" onclick="window.print()"><i class="fas fa-print"></i> Imprimir o guardar en PDF</button>
+</div>
+
+<section class="cq-hoja cq-portada">
+  <p class="cq-marca"><i class="fas fa-award"></i> Concurso docente · Capacitaciones mcolegio</p>
+  <h1>Unidad {{ i }}: {{ nombre }}</h1>
+  <p class="cq-etapa">{{ r.nombre }}</p>
+  {% if colegio %}<p class="cq-colegio">{{ colegio.nombre }}</p>{% endif %}
+  <div class="cq-datos"><span>Nombre: ______________________________________</span><span>Fecha: __________</span></div>
+  <h2>Contenido</h2>
+  <ol class="cq-indice">{% if normas %}<li><b>Normas de la unidad</b><small> · {{ normas|length }}</small></li>{% endif %}
+    {% for b in bloques %}<li><b>{{ b.tema }}</b><small>{% if b.guias %} · {{ b.guias|length }} guía{{ b.guias|length|pluralize }}{% endif %}{% if b.practica %} · {{ b.practica|length }} preguntas{% endif %}</small></li>{% endfor %}
+    <li class="cq-clave-ind"><b>Clave de respuestas</b><small> · {{ clave|length }} preguntas</small></li></ol>
+  <div class="cq-como"><h3>Cómo usar este cuadernillo</h3>
+    <ol><li>Lea la guía de cada tema y subraye lo esencial.</li>
+      <li>Resuelva las preguntas de práctica de la guía antes de mirar la respuesta.</li>
+      <li>Haga las preguntas de práctica del tema sin mirar la clave y márquelas en la tabla.</li>
+      <li>Revise la clave al final y vuelva a la guía en los temas donde falló.</li></ol></div>
+  <p class="cq-pie">Guías y preguntas propias de mcolegio para estudiar; no son preguntas de la CNSC ni del ICFES. Consulte siempre el texto oficial de las normas.</p>
+</section>
+
+{% if normas %}<section class="cq-hoja cq-hab">
+  <header class="cq-hab-cab"><small>Unidad {{ i }}</small><h2>Normas de la unidad</h2><p>Las normas que conviene leer para esta unidad; en la plataforma cada una tiene presentación y texto oficial.</p></header>
+  <ul class="cq-normas">{% for n in normas %}<li><b>{{ n.t }}</b> · {{ n.n }}</li>{% endfor %}</ul>
+</section>{% endif %}
+
+{% for b in bloques %}
+<section class="cq-hoja cq-hab">
+  <header class="cq-hab-cab"><small>Unidad {{ i }} · Tema {{ forloop.counter }}</small><h2>{{ b.tema }}</h2></header>
+  {% for x in b.guias %}<article class="cq-guia"><h3>{{ x.g.titulo }}</h3>{% if x.g.resumen %}<p class="cq-guia-res">{{ x.g.resumen }}</p>{% endif %}
+    <div class="cq-guia-txt">{{ x.html|safe }}</div></article>{% endfor %}
+  {% if b.practica %}
+  <div class="cq-practica"><h3><i class="fas fa-bolt"></i> Practique: {{ b.tema }}</h3>
+    {% for x in b.practica %}<article class="cq-preg"><span class="cq-num">{{ x.num }}</span>
+      <div class="cq-preg-cuerpo">{% if x.p.contexto %}<div class="cq-ctx">{{ x.p.contexto|linebreaks }}</div>{% endif %}
+        <p class="cq-enun">{{ x.p.enunciado }}</p>
+        <ol class="cq-ops" type="A">{% for o in x.ops %}<li>{{ o }}</li>{% endfor %}</ol></div></article>{% endfor %}
+    <table class="cq-hoja-resp"><caption>Marque sus respuestas</caption><tbody>{% for x in b.practica %}<tr><th>{{ x.num }}</th>{% for l in "ABCD"|make_list %}<td><span>{{ l }}</span></td>{% endfor %}</tr>{% endfor %}</tbody></table>
+  </div>{% endif %}
+</section>
+{% endfor %}
+
+<section class="cq-hoja cq-clave" id="cq-sec-clave">
+  <h2>Clave de respuestas</h2>
+  <table><thead><tr><th>N.°</th><th>Resp.</th><th>Tema</th><th>Por qué</th></tr></thead>
+    <tbody>{% for c in clave %}<tr><td>{{ c.num }}</td><td class="cq-letra">{{ c.letra }}</td><td>{{ c.tema }}</td><td>{{ c.expl }}</td></tr>{% endfor %}</tbody></table>
+</section>
+<script>
+  const chk = document.getElementById('cq-clave'), sec = document.getElementById('cq-sec-clave');
+  chk.addEventListener('change', () => { sec.hidden = !chk.checked; document.querySelector('.cq-clave-ind').hidden = !chk.checked; });
+</script>
+</body>
+</html>

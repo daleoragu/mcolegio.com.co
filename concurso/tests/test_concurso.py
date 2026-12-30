@@ -61,6 +61,23 @@ class Acceso(TestCase):
         self.assertEqual(comps, {'basicas', 'lectura', 'pedagogica', 'disciplinar', 'normativa', 'situacional'})
         self.assertEqual(self.client.get('/concurso/preguntas/inventada/').status_code, 404)
 
+    def test_cuadernillo_de_la_unidad(self):
+        from django.urls import reverse
+        self.client.force_login(self.doc)
+        r = self.client.get(reverse('concurso:cuadernillo', args=['coordinador', 'gestion']), {'n': 3})
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, 'Clave de respuestas')
+        self.assertContains(r, 'Fondos de Servicios Educativos y gratuidad')
+        self.assertContains(r, 'class="cq-pr"')            # la práctica de la guía, con su respuesta, en papel
+        self.assertNotContains(r, '<details')
+        bloques, clave = r.context['bloques'], r.context['clave']
+        self.assertEqual(len(clave), sum(len(b['practica']) for b in bloques))
+        self.assertTrue(all(len(b['practica']) <= 3 for b in bloques))
+        # La unidad debe ser de la capacitación pedida.
+        self.assertEqual(self.client.get(reverse('concurso:cuadernillo', args=['matematicas', 'gestion'])).status_code, 404)
+        self.client.logout()
+        self.assertEqual(self.client.get(reverse('concurso:cuadernillo', args=['coordinador', 'gestion'])).status_code, 302)
+
     def test_sin_sesion_va_al_login(self):
         self.assertEqual(self.client.get('/concurso/').status_code, 302)
 

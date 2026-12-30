@@ -70,3 +70,18 @@ body { margin: 0; background: #e5e7eb; font-family: 'Nunito', 'Segoe UI', Arial,
   .cq-hoja:last-of-type { break-after: auto; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+/* Cuadernillo del concurso docente: guías completas y su práctica con respuesta. */
+.cq-guia { margin-bottom: 14px; }
+.cq-guia > h3 { font-size: 14pt; margin: .4em 0 .1em; }
+.cq-guia-res { color: #4b5563; margin: 0 0 .5em; font-style: italic; }
+.cq-guia-txt h3 { font-size: 12pt; margin: .9em 0 .3em; color: var(--acento); }
+.cq-guia-txt h4 { font-size: 11pt; margin: .7em 0 .2em; }
+.cq-guia-txt p, .cq-guia-txt li { margin: .25em 0; }
+.cq-guia-txt .cd-destacado { background: #eef2ff; border-left: 4px solid var(--acento); border-radius: 6px; padding: 6px 10px; margin: .6em 0; break-inside: avoid; }
+.cq-guia-txt table { border-collapse: collapse; width: 100%; font-size: 10pt; margin: .5em 0; }
+.cq-guia-txt th, .cq-guia-txt td { border: 1px solid #d1d5db; padding: 3px 6px; text-align: left; vertical-align: top; }
+.cq-guia-txt thead th { background: #f3f4f6; }
+.cq-pr { border: 1px solid #e5e7eb; border-radius: 8px; padding: 5px 10px; margin: .4em 0; break-inside: avoid; }
+.cq-pr-q { font-weight: 700; margin: 0; }
+.cq-pr-r { margin: .2em 0 0; font-size: 9.5pt; color: #166534; }
+.cq-normas li { margin: .35em 0; }
