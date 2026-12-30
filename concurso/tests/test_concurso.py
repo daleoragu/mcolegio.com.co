@@ -28,6 +28,15 @@ class BaseDePreguntas(TestCase):
         self.assertEqual(cargar_base(), 0)
         self.assertEqual(Pregunta.objects.count(), n)
 
+    def test_guias_ampliadas_con_practica(self):
+        from concurso.models import Guia
+        from concurso.texto import a_html
+        g = Guia.objects.get(clave='bas01')
+        self.assertIn('## Practique', g.contenido)
+        html = a_html(g.contenido)
+        self.assertIn('<details class="cd-practica">', html)
+        self.assertNotIn('<script', a_html('?? <script>x</script> || y'))
+
     def test_cada_tema_con_preguntas_tiene_su_guia(self):
         # Ningún tema debe quedar «En preparación»: si hay preguntas de un tema, hay una guía de ese tema en su unidad.
         from concurso.models import Guia

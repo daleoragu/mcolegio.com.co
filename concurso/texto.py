@@ -6,6 +6,7 @@ Formato sencillo (se escapa todo el HTML primero, así que nada de lo escrito pu
   - elemento           -> lista
   1. elemento          -> lista numerada
   > texto              -> recuadro destacado
+  ?? pregunta || resp  -> pregunta de práctica con la respuesta desplegable (se intenta antes de mirarla)
   | a | b |            -> tabla (si la segunda fila es |---|---|, la primera es el encabezado)
   **negrita**, *cursiva*, [texto](https://enlace), [texto](/concurso/ruta/interna/)
   Línea en blanco      -> párrafo nuevo
@@ -85,6 +86,10 @@ def a_html(texto):
             if parrafo or lista or cita:
                 cerrar()
             tabla.append(l)
+        elif l.startswith('?? ') and ' || ' in l:
+            cerrar()
+            preg, resp = l[3:].split(' || ', 1)
+            salida.append(f'<details class="cd-practica"><summary>{_linea(preg)}</summary><div>{_linea(resp)}</div></details>')
         elif l.startswith('> '):
             if parrafo or lista or tabla:
                 cerrar()
