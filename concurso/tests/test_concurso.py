@@ -37,6 +37,22 @@ class BaseDePreguntas(TestCase):
         self.assertIn('<details class="cd-practica">', html)
         self.assertNotIn('<script', a_html('?? <script>x</script> || y'))
 
+    def test_banco_de_unidades_comunes(self):
+        import json
+        from concurso.banco import COMUNES
+        from concurso.models import fuentes
+        datos = json.loads(COMUNES.read_text(encoding='utf-8'))
+        self.assertGreaterEqual(len(datos), 160)
+        for q in datos:
+            self.assertEqual(len(set(q['opciones'])), 4, q['clave'])
+            self.assertEqual(len(q['por_que']), 4, q['clave'])
+            self.assertTrue(all(q['por_que']) and q['pistas'] and q['explicacion'], q['clave'])
+        self.assertEqual(Pregunta.objects.filter(clave__in=[q['clave'] for q in datos]).count(), len(datos))
+        # Las heredan los demás cursos: un docente de lenguaje ve los casos situacionales del docente de aula.
+        fu = set(fuentes('lenguaje', 'situacional'))
+        nuevas = [p for p in Pregunta.objects.filter(clave__startswith='si2-') if set(p.lista_rutas()) & fu]
+        self.assertGreaterEqual(len(nuevas), 20)
+
     def test_cada_tema_con_preguntas_tiene_su_guia(self):
         # Ningún tema debe quedar «En preparación»: si hay preguntas de un tema, hay una guía de ese tema en su unidad.
         from concurso.models import Guia

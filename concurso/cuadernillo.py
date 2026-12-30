@@ -54,7 +54,8 @@ def unidad(ruta, comp, por, clave, guias_ok=True):
         practica = []
         for p in sorted((p for p in preguntas if p.tema == t), key=_orden)[:por]:
             num = len(clave) + 1
-            practica.append({'num': num, 'p': p, 'ops': [p.opcion_a, p.opcion_b, p.opcion_c, p.opcion_d]})
+            practica.append({'num': num, 'p': p, 'ops': [p.opcion_a, p.opcion_b, p.opcion_c, p.opcion_d],
+                             'ctx': a_html(p.contexto) if '|---' in p.contexto else ''})
             pq = p.lista_por_que()
             clave.append({'num': num, 'letra': p.correcta, 'tema': t,
                           'expl': p.explicacion or (pq['ABCD'.index(p.correcta)] if pq else '')})

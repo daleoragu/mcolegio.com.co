@@ -28,6 +28,8 @@ ARTISTICA = BASE.parent / 'preguntas_artistica.json'
 TECNOLOGIA = BASE.parent / 'preguntas_tecnologia.json'
 ETICA = BASE.parent / 'preguntas_etica.json'
 RELIGION = BASE.parent / 'preguntas_religion.json'
+# Unidades comunes a todos los cursos (básicas, lectura crítica, juicio situacional y convivencia): segundo lote.
+COMUNES = BASE.parent / 'preguntas_comunes.json'
 
 
 def separar_por_que(explicacion, opciones):
@@ -131,7 +133,7 @@ def cargar_todo(modelo=Pregunta):
     return sum(cargar_base(modelo, archivo=a) for a in (BASE, ESTUDIO_PREGUNTAS, AMPLIACION, ORIENTACION, LENGUAJE,
                                                          PREESCOLAR, PRIMARIA, INGLES, NATURALES, FISICA,
                                                          QUIMICA, SOCIALES, FILOSOFIA, ECONOMIA, DEPORTE, ARTISTICA, TECNOLOGIA,
-                                                         ETICA, RELIGION)
+                                                         ETICA, RELIGION, COMUNES)
                if a.exists())
 
 

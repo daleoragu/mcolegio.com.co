@@ -54,7 +54,7 @@
   {% if b.practica %}
   <div class="cq-practica"><h3><i class="fas fa-bolt"></i> Practique: {{ b.tema }}</h3>
     {% for x in b.practica %}<article class="cq-preg"><span class="cq-num">{{ x.num }}</span>
-      <div class="cq-preg-cuerpo">{% if x.p.contexto %}<div class="cq-ctx">{{ x.p.contexto|linebreaks }}</div>{% endif %}
+      <div class="cq-preg-cuerpo">{% if x.ctx %}<div class="cq-ctx cq-guia-txt">{{ x.ctx|safe }}</div>{% elif x.p.contexto %}<div class="cq-ctx">{{ x.p.contexto|linebreaks }}</div>{% endif %}
         <p class="cq-enun">{{ x.p.enunciado }}</p>
         <ol class="cq-ops" type="A">{% for o in x.ops %}<li>{{ o }}</li>{% endfor %}</ol></div></article>{% endfor %}
     <table class="cq-hoja-resp"><caption>Marque sus respuestas</caption><tbody>{% for x in b.practica %}<tr><th>{{ x.num }}</th>{% for l in "ABCD"|make_list %}<td><span>{{ l }}</span></td>{% endfor %}</tr>{% endfor %}</tbody></table>

@@ -5,7 +5,22 @@
     if (!raiz) return;
     const $ = s => raiz.querySelector(s);
     const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-    const texto = t => esc(t).replace(/\n/g, '<br>');
+    // Texto con saltos de línea; las líneas que empiezan con «|» se dibujan como tabla (la fila «|---|» separa el encabezado).
+    const texto = t => {
+        const lin = String(t || '').split('\n'), out = [];
+        for (let i = 0; i < lin.length; i++) {
+            if (!/^\s*\|/.test(lin[i])) { out.push(esc(lin[i]) + (i < lin.length - 1 ? '<br>' : '')); continue; }
+            const filas = [];
+            while (i < lin.length && /^\s*\|/.test(lin[i])) filas.push(lin[i++]);
+            i--;
+            const celdas = f => f.trim().replace(/^\||\|$/g, '').split('|').map(c => esc(c.trim()));
+            const sep = filas.length > 1 && /^[\s|:-]+$/.test(filas[1]);
+            const cab = sep ? '<thead><tr>' + celdas(filas[0]).map(c => `<th>${c}</th>`).join('') + '</tr></thead>' : '';
+            const cuerpo = (sep ? filas.slice(2) : filas).map(f => '<tr>' + celdas(f).map(c => `<td>${c}</td>`).join('') + '</tr>').join('');
+            out.push(`<table class="table table-sm table-bordered w-auto my-2 cd-ctx-tabla">${cab}<tbody>${cuerpo}</tbody></table>`);
+        }
+        return out.join('').replace(/(<br>)+(<table)/g, '$2');
+    };
     const HOY = raiz.dataset.hoy;
     const RUTAS = JSON.parse(document.getElementById('cd-rutas-datos').textContent);
     const GUIAS = JSON.parse((document.getElementById('cd-guias') || {}).textContent || '{}');
