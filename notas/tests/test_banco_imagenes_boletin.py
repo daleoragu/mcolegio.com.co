@@ -49,7 +49,12 @@ class BancoDeImagenes(MontajePreescolar):
         for cat, _ in banco.CATEGORIAS:
             self.assertTrue(any(cat in g['c'] for g in lista), cat)
         self.assertTrue(any(len(g['c']) > 2 for g in lista))            # una imagen, varias dimensiones o materias
-        for clave in ('f-cognitiva', 'b-mat-abaco'):
+        # Las escenas de preescolar: todas con su nombre, y cada nombre con su archivo
+        escenas = {g['k'][2:]: g for g in lista if g['k'].startswith('n-')}
+        self.assertEqual(set(banco._ESCENAS), set(escenas))
+        self.assertEqual(escenas['socioafectiva-familia']['n'], 'Mi familia')
+        self.assertEqual(escenas['socioafectiva-familia']['c'], ['socioafectiva', 'sociales', 'religion'])
+        for clave in ('f-cognitiva', 'b-mat-abaco', 'n-corporal+edfisica-saltar'):
             self.assertTrue(banco.datos(clave, self.a.pk).startswith('data:image/'))
         for mala in ('b-no-existe', '../x', 's-999', ''):
             self.assertEqual(banco.datos(mala, self.a.pk), '')
@@ -81,7 +86,7 @@ class BancoDeImagenes(MontajePreescolar):
         self.assertEqual(self.cognitiva.imagen_banco, '')
 
     def test_la_muestra_usa_lo_que_se_esta_escogiendo(self):
-        r = self.cliente(self.rectora).post(self.pagina, {'accion': 'muestra', 'imagen': 'NORMAL', f'img_{self.cognitiva.pk}': 'b-mat-dados'})
+        r = self.cliente(self.rectora).post(self.pagina, {'accion': 'muestra', 'imagen': 'NORMAL', f'img_{self.cognitiva.pk}': 'n-cognitiva+matematicas-bloques'})
         self.assertEqual(r['Content-Type'], 'application/pdf')
         self.cognitiva.refresh_from_db()
         self.assertEqual(self.cognitiva.imagen_banco, '')               # la muestra no guarda

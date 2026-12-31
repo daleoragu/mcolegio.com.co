@@ -83,6 +83,30 @@ _BANCO = {
     'esc-colegio': ('Colegio', 'general'), 'esc-mochila': ('Mochila', 'general'), 'esc-pupitre': ('Pupitre', 'general'),
     'esc-tablero': ('Tablero', 'general'), 'esc-reloj': ('Reloj', 'general matematicas'), 'esc-birrete': ('Birrete', 'general'),
 }
+# Escenas de notas/static/notas/dimensiones/banco/: nombre y otras materias para las que también sirven
+# (las de siempre ya van en el nombre del archivo). Las que no estén aquí toman el nombre del archivo.
+_ESCENAS = {
+    'cognitiva+matematicas-bloques': ('Torre de bloques', ''), 'cognitiva-rompecabezas': ('Rompecabezas', 'matematicas'),
+    'cognitiva+matematicas-clasificar': ('Clasificar por colores', ''), 'cognitiva+matematicas-figuras': ('Encajar figuras', ''),
+    'cognitiva+ciencias-lupa': ('Explorar con la lupa', ''), 'comunicativa+lenguaje-cuento': ('Hora del cuento', 'general'),
+    'comunicativa+lenguaje-conversar': ('Conversar', 'ingles socioafectiva'), 'comunicativa+lenguaje-titeres': ('Jugar con títeres', 'estetica artistica'),
+    'comunicativa+lenguaje-escribir': ('Primeros trazos', 'estetica'), 'comunicativa+socioafectiva-escuchar': ('Pedir la palabra', 'comportamiento lenguaje'),
+    'corporal+edfisica-saltar': ('Saltar en los aros', ''), 'corporal+edfisica-equilibrio': ('Equilibrio', ''),
+    'corporal+edfisica-pelota': ('Jugar con la pelota', ''), 'corporal-gatear': ('Túnel de tela', 'edfisica'),
+    'corporal+edfisica-bailar': ('Bailar con cintas', 'estetica artistica'), 'socioafectiva-abrazo-grupo': ('Abrazo en grupo', 'etica religion'),
+    'socioafectiva-emociones': ('Las emociones', 'comportamiento'), 'socioafectiva-compartir': ('Compartir la lonchera', 'etica religion'),
+    'socioafectiva-familia': ('Mi familia', 'sociales religion'), 'socioafectiva-consolar': ('Consolar a un amigo', 'etica'),
+    'estetica+artistica-pintar': ('Mural con las manos', ''), 'estetica+artistica-plastilina': ('Modelar con plastilina', 'corporal'),
+    'estetica+artistica-musica': ('Tocar instrumentos', ''), 'estetica+artistica-disfraz': ('Obra de teatro', 'comunicativa'),
+    'estetica+artistica-collage': ('Recortar y pegar', ''), 'etica+religion-ayudar': ('Ayudar a levantarse', 'socioafectiva comportamiento'),
+    'etica-cuidar-planta': ('Cuidar una planta', 'ciencias'), 'etica+comportamiento-recoger': ('Recoger los juguetes', ''),
+    'etica+religion-agradecer': ('Dar gracias', 'socioafectiva'), 'etica+ciencias-animales': ('Cuidar a los animales', 'socioafectiva'),
+    'comportamiento-fila': ('Hacer la fila', 'general'), 'comportamiento-turnos': ('Esperar el turno', 'corporal etica'),
+    'comportamiento-lavarse-manos': ('Lavarse las manos', 'ciencias corporal'), 'comportamiento-acuerdos': ('Acuerdos del salón', 'etica socioafectiva'),
+    'ciencias-sembrar': ('Sembrar', 'cognitiva'), 'ciencias-clima': ('El arcoíris', 'estetica'),
+    'sociales-comunidad': ('Mi comunidad', 'etica'), 'ingles+comunicativa-cantar': ('Ronda del mundo', 'sociales estetica'),
+    'tecnologia+cognitiva-tableta': ('Aprender con la tableta', 'matematicas'), 'general-patio': ('Llegar al jardín', 'socioafectiva comportamiento'),
+}
 _MIME = {'.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg'}
 MAX_PROPIAS = 80
 MAX_MB = 5
@@ -106,8 +130,9 @@ def _plataforma():
         for f in sorted(_NUEVAS.iterdir()):
             m = re.fullmatch(r'([a-z]+(?:\+[a-z]+)*)-([a-z0-9-]+)', f.stem)
             if f.suffix.lower() in _MIME and m and len(f.stem) <= 56:
-                nombre = m.group(2).replace('-', ' ').capitalize()
-                salida[f'n-{f.stem}'] = (nombre, limpiar_categorias(m.group(1).split('+')), f, f'notas/dimensiones/banco/{f.name}')
+                nombre, mas = _ESCENAS.get(f.stem, (m.group(2).replace('-', ' ').capitalize(), ''))
+                salida[f'n-{f.stem}'] = (nombre, limpiar_categorias(m.group(1).split('+') + mas.split()), f,
+                                         f'notas/dimensiones/banco/{f.name}')
     for archivo, (nombre, cats) in _BANCO.items():
         f = _MCOLEGIO / f'banco-c-{archivo}.webp'
         if f.is_file():

@@ -15,7 +15,7 @@ MESES = ['', 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Ag
 
 from ..anos import periodos_en_uso
 from ..models import Docente, AsignacionDocente, Estudiante, Asistencia, PeriodoAcademico, Curso
-from ..permisos import es_admin, es_admin_usuario
+from ..permisos import MENSAJE_AJENA, asignacion_ajena, es_admin, es_admin_usuario
 
 @login_required
 def consulta_asistencia_vista(request):
@@ -50,6 +50,10 @@ def consulta_asistencia_vista(request):
         except Docente.DoesNotExist:
             messages.error(request, "Acceso denegado. Su usuario no está asociado a un perfil de docente en este colegio.")
             return redirect('notas:dashboard')
+
+    if asignacion_ajena(request, request.POST.get('asignacion_id') if request.method == 'POST' else asignacion_id):
+        messages.error(request, MENSAJE_AJENA)
+        return redirect('notas:consulta_asistencia')
 
     # Variables de contexto para el historial
     curso_seleccionado = None

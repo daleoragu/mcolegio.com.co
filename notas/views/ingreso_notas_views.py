@@ -23,7 +23,7 @@ from ..models.academicos import (
 from ..models.perfiles import Docente
 from ..planillas.columnas import columnas_del_plan, componentes_activos, guardar_plan
 from ..planillas.guardar import guardar_componente, guardar_estudiante
-from ..permisos import es_admin, es_admin_usuario
+from ..permisos import MENSAJE_AJENA, es_admin, es_admin_usuario, es_su_asignacion
 
 class IngresoNotasView(LoginRequiredMixin, View):
     template_name = 'notas/docente/ingresar_notas_periodo.html'
@@ -79,12 +79,14 @@ class IngresoNotasView(LoginRequiredMixin, View):
             asignacion_seleccionada = get_object_or_404(AsignacionDocente, id=asignacion_id, colegio=request.colegio)
             periodo_seleccionado = get_object_or_404(PeriodoAcademico, id=periodo_id, colegio=request.colegio)
             
+            # Cada docente ve solo las planillas de sus asignaciones (la administración, todas).
+            if not es_su_asignacion(request, asignacion_seleccionada):
+                context.update({'error_message': MENSAJE_AJENA, 'asignacion_seleccionada_id': None})
+                return render(request, self.template_name, context, status=403)
+
             # Preescolar: la misma pantalla muestra las caritas o la planilla, según como se valore esa dimensión.
             if asignacion_seleccionada.curso.nivel == 'PRE':
                 from . import preescolar_views as pre
-                if not es_admin(request) and asignacion_seleccionada.docente.user_id != request.user.id:
-                    context['error_message'] = 'Esa dimensión no está entre las que usted dicta.'
-                    return render(request, self.template_name, context, status=403)
                 context['pre_modo'] = pre.modo_de(request, asignacion_seleccionada, periodo_seleccionado)
                 context['pre_url_caritas'] = pre.url_ingresar(request, asignacion_seleccionada, periodo_seleccionado, 'caritas')
                 context['pre_url_notas'] = pre.url_ingresar(request, asignacion_seleccionada, periodo_seleccionado, 'notas')
@@ -305,6 +307,8 @@ def ajax_get_inasistencias_auto(request):
         asignacion_id = request.GET.get('asignacion_id')
         periodo_id = request.GET.get('periodo_id')
         estudiante_id = request.GET.get('estudiante_id')
+        if not es_su_asignacion(request, get_object_or_404(AsignacionDocente, id=asignacion_id, colegio=request.colegio)):
+            return JsonResponse({'status': 'error', 'message': 'No tiene permiso.'}, status=403)
         periodo = get_object_or_404(PeriodoAcademico, id=periodo_id, colegio=request.colegio)
         
         cantidad = Asistencia.objects.filter(

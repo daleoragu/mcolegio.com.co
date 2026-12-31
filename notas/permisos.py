@@ -61,6 +61,24 @@ def admin_requerido(vista):
     return envoltura
 
 
+def es_su_asignacion(request, asignacion):
+    """El docente de esa asignación o la administración: los demás no ven ni cambian esa planilla."""
+    return es_admin(request) or bool(asignacion.docente_id and asignacion.docente.user_id == request.user.id)
+
+
+def asignacion_ajena(request, asignacion_id):
+    """¿El número que llegó en la dirección o en el formulario es de una asignación de otro docente del colegio?
+    (Si no existe, False: cada vista ya responde a eso.)"""
+    if es_admin(request) or not str(asignacion_id or '').isdigit():
+        return False
+    from .models import AsignacionDocente
+    a = AsignacionDocente.objects.filter(pk=asignacion_id, colegio=request.colegio).select_related('docente').first()
+    return a is not None and not es_su_asignacion(request, a)
+
+
+MENSAJE_AJENA = 'Esa asignación no es suya: escoja una de sus asignaciones.'
+
+
 def pertenece_al_colegio(user, colegio):
     """¿Puede iniciar sesión en este colegio? Docente, estudiante o administrador de él."""
     if colegio is None or not user.is_active:

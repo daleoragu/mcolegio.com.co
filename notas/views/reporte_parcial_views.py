@@ -6,7 +6,7 @@ from django.http import HttpResponseNotFound
 from django.db.models import Q # Importar Q para consultas OR
 
 from ..models import Docente, AsignacionDocente, PeriodoAcademico, Estudiante, ReporteParcial, Observacion, Notificacion, Calificacion, EscalaValoracion, Materia, Curso, Colegio
-from ..permisos import es_admin, es_admin_usuario
+from ..permisos import MENSAJE_AJENA, asignacion_ajena, es_admin, es_admin_usuario
 
 # Función de ayuda para verificar si el usuario tiene permiso para ver el reporte
 def has_report_access(user, estudiante_id, colegio):
@@ -75,6 +75,10 @@ def reporte_parcial_vista(request):
     context['periodo_seleccionado_id'] = periodo_seleccionado_id
     context['mostrar_tabla_estudiantes'] = False
     context['plazo_reporte_cerrado'] = False
+
+    if asignacion_ajena(request, request.POST.get('asignacion_id') if request.method == 'POST' else asignacion_seleccionada_id):
+        messages.error(request, MENSAJE_AJENA)
+        return redirect('notas:reporte_parcial')
 
     if request.method == 'POST':
         docente_que_reporta = Docente.objects.filter(user=request.user, colegio=request.colegio).first()
