@@ -1305,10 +1305,10 @@
   "contexto": "Estudiantes que presentaron un simulacro y los que lo aprobaron, por grado:\n\n| Grado | Presentaron | Aprobaron |\n|---|---|---|\n| 6.° | 120 | 96 |\n| 7.° | 110 | 77 |\n| 8.° | 100 | 85 |\n| 9.° | 90 | 54 |",
   "enunciado": "¿Cuál afirmación se puede concluir de la tabla?",
   "opciones": [
-   "A más estudiantes en el grado, menor es la aprobación.",
+   "A más estudiantes presentaron la prueba en un grado, menor fue su porcentaje de aprobación.",
    "7.° aprobó más estudiantes que 8.°.",
    "9.° tuvo el menor porcentaje de aprobación aunque fue el grupo más pequeño.",
-   "En todos los grados aprobó más del 60 %."
+   "En todos los grados aprobó más del 60 % de los estudiantes que presentaron la prueba."
   ],
   "correcta": 2,
   "explicacion": "Cada afirmación se verifica contra los datos; las que generalizan sin respaldo se descartan.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
@@ -1609,10 +1609,10 @@
   "contexto": "",
   "enunciado": "«Si un estudiante tiene más del 15 % de inasistencias sin justificar, entonces pierde el área.» Laura perdió el área. ¿Qué se puede concluir con certeza?",
   "opciones": [
-   "Nada seguro sobre sus inasistencias: pudo perder el área por otra razón.",
-   "Laura tuvo más del 15 % de inasistencias.",
+   "Nada seguro sobre sus inasistencias: pudo perder por otra razón.",
+   "Laura tuvo más del 15 % de inasistencias sin justificar durante el año.",
    "Laura no tuvo inasistencias.",
-   "La regla no se aplicó a Laura."
+   "La regla no se aplicó a Laura, porque perdió el área por notas."
   ],
   "correcta": 0,
   "explicacion": "De «si P entonces Q» y «Q» no se sigue P.\n\nFuente: Pregunta de elaboración propia (razonamiento cuantitativo)",
@@ -1975,9 +1975,9 @@
   "contexto": "En muchos colegios se discute si las tareas para la casa sirven. Quienes las defienden dicen que crean hábitos de estudio y que permiten practicar lo visto en clase. Quienes las critican señalan que amplían la brecha entre estudiantes: el que tiene en casa un adulto que le ayuda, un escritorio y conexión a internet saca provecho; el que no, acumula frustración.\n\nAmbas posiciones tienen algo de razón, pero discuten sobre un objeto mal definido. «Tarea» puede ser una plana de cincuenta ejercicios idénticos o una pregunta para conversar con la familia. La primera premia la disponibilidad de tiempo; la segunda puede hacerse en cualquier hogar. Antes de preguntar si las tareas sirven, convendría preguntar qué tipo de tarea, para qué y con qué condiciones. Una tarea breve, que el estudiante pueda resolver solo y que el docente revise al día siguiente, suele aportar más que una larga que nadie retroalimenta.",
   "enunciado": "¿Cuál es la tesis del texto?",
   "opciones": [
-   "Las tareas para la casa amplían la brecha entre estudiantes y deberían eliminarse.",
-   "Antes de juzgar si las tareas sirven hay que precisar de qué tipo de tarea se habla, para qué y en qué condiciones.",
-   "Las tareas crean hábitos de estudio y por eso deben mantenerse.",
+   "Las tareas para la casa amplían la brecha entre estudiantes con y sin apoyo, y deberían eliminarse.",
+   "Antes de juzgar las tareas hay que precisar de qué tipo, para qué y en qué condiciones.",
+   "Las tareas crean hábitos de estudio y permiten practicar lo visto en clase, por eso deben mantenerse.",
    "Las tareas largas son mejores que las breves porque dan más práctica."
   ],
   "correcta": 1,
@@ -2007,9 +2007,9 @@
   "enunciado": "En el texto, la frase «la primera premia la disponibilidad de tiempo; la segunda puede hacerse en cualquier hogar» cumple la función de:",
   "opciones": [
    "Ilustrar con un contraste por qué «tarea» es un término demasiado amplio.",
-   "Refutar a quienes defienden las tareas.",
+   "Refutar a quienes defienden las tareas mostrando que solo premian el tiempo libre.",
    "Presentar una cifra que respalde la tesis.",
-   "Concluir que las planas deben prohibirse."
+   "Concluir que las planas deben prohibirse y reemplazarse por preguntas para la familia."
   ],
   "correcta": 0,
   "explicacion": "La frase desarrolla el ejemplo de la plana y la pregunta familiar: dos «tareas» con efectos distintos.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
@@ -2036,10 +2036,10 @@
   "contexto": "En muchos colegios se discute si las tareas para la casa sirven. Quienes las defienden dicen que crean hábitos de estudio y que permiten practicar lo visto en clase. Quienes las critican señalan que amplían la brecha entre estudiantes: el que tiene en casa un adulto que le ayuda, un escritorio y conexión a internet saca provecho; el que no, acumula frustración.\n\nAmbas posiciones tienen algo de razón, pero discuten sobre un objeto mal definido. «Tarea» puede ser una plana de cincuenta ejercicios idénticos o una pregunta para conversar con la familia. La primera premia la disponibilidad de tiempo; la segunda puede hacerse en cualquier hogar. Antes de preguntar si las tareas sirven, convendría preguntar qué tipo de tarea, para qué y con qué condiciones. Una tarea breve, que el estudiante pueda resolver solo y que el docente revise al día siguiente, suele aportar más que una larga que nadie retroalimenta.",
   "enunciado": "¿Cuál de estas evidencias fortalecería MÁS la última afirmación del texto?",
   "opciones": [
-   "Una encuesta en la que la mayoría de padres dice preferir tareas cortas.",
-   "El testimonio de un docente que deja muchas tareas.",
+   "Una encuesta en la que la mayoría de padres de familia dice preferir que sus hijos tengan tareas cortas.",
+   "El testimonio de un docente con muchos años de experiencia que deja tareas largas todos los días.",
    "El número de horas que los estudiantes pasan frente a pantallas.",
-   "Un estudio que compare el aprendizaje de estudiantes con tareas breves revisadas y con tareas largas sin retroalimentación."
+   "Un estudio que compare el aprendizaje con tareas breves revisadas y con tareas largas sin revisar."
   ],
   "correcta": 3,
   "explicacion": "Una afirmación comparativa se fortalece con evidencia que compare los mismos casos y mida el efecto.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
@@ -2096,9 +2096,9 @@
   "contexto": "En muchos colegios se discute si las tareas para la casa sirven. Quienes las defienden dicen que crean hábitos de estudio y que permiten practicar lo visto en clase. Quienes las critican señalan que amplían la brecha entre estudiantes: el que tiene en casa un adulto que le ayuda, un escritorio y conexión a internet saca provecho; el que no, acumula frustración.\n\nAmbas posiciones tienen algo de razón, pero discuten sobre un objeto mal definido. «Tarea» puede ser una plana de cincuenta ejercicios idénticos o una pregunta para conversar con la familia. La primera premia la disponibilidad de tiempo; la segunda puede hacerse en cualquier hogar. Antes de preguntar si las tareas sirven, convendría preguntar qué tipo de tarea, para qué y con qué condiciones. Una tarea breve, que el estudiante pueda resolver solo y que el docente revise al día siguiente, suele aportar más que una larga que nadie retroalimenta.",
   "enunciado": "¿Qué supuesto hay detrás del argumento de los críticos de las tareas?",
   "opciones": [
-   "Que los docentes no saben diseñar tareas.",
+   "Que los docentes no saben diseñar tareas que se puedan hacer en cualquier hogar.",
    "Que todas las tareas requieren recursos o apoyo que no todos los hogares tienen.",
-   "Que los estudiantes no quieren aprender.",
+   "Que los estudiantes de hogares con menos recursos no quieren aprender en casa.",
    "Que las tareas no crean hábitos."
   ],
   "correcta": 1,
@@ -2127,9 +2127,9 @@
   "enunciado": "¿Qué sostiene el autor?",
   "opciones": [
    "La escuela debe enseñar formas de lectura profunda que las pantallas no exigen.",
-   "Los jóvenes colombianos no leen.",
+   "Los jóvenes colombianos no leen, como muestran las cifras de libros leídos al año.",
    "Las encuestas de lectura son falsas.",
-   "La lectura en pantallas es mejor que la de libros."
+   "La lectura en pantallas ya entrena las mismas habilidades que la lectura de libros."
   ],
   "correcta": 0,
   "explicacion": "El autor matiza la cifra y redefine el problema: el tipo de lectura, no la cantidad.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
@@ -2156,9 +2156,9 @@
   "contexto": "Cada año se publican cifras sobre cuántos libros lee en promedio un colombiano. Los titulares suelen lamentar que el número sea bajo y concluyen que «los jóvenes no leen». La conclusión es apresurada. Las encuestas cuentan libros completos, pero buena parte de la lectura juvenil ocurre en fragmentos: artículos, foros, subtítulos, mensajes, guías de videojuegos. Esa lectura no siempre es profunda, es cierto, pero tampoco es inexistente.\n\nEl problema real no es la cantidad de palabras que pasan frente a los ojos de un adolescente, sino el tipo de lectura que practica. Leer rápido para encontrar un dato no entrena la misma habilidad que seguir un argumento largo, comparar dos fuentes o detectar una contradicción. La escuela no compite con las pantallas por el tiempo de lectura: le corresponde enseñar las formas de leer que las pantallas no exigen.",
   "enunciado": "La expresión «Esa lectura no siempre es profunda, es cierto, pero tampoco es inexistente» funciona como:",
   "opciones": [
-   "Una contradicción del autor consigo mismo.",
+   "Una contradicción del autor, que primero critica esa lectura y luego la defiende.",
    "Un dato estadístico.",
-   "La tesis del texto.",
+   "La tesis del texto, que defiende la lectura en pantallas frente a la de libros.",
    "Una concesión seguida de una afirmación que mantiene el argumento del autor."
   ],
   "correcta": 3,
@@ -2186,10 +2186,10 @@
   "contexto": "Cada año se publican cifras sobre cuántos libros lee en promedio un colombiano. Los titulares suelen lamentar que el número sea bajo y concluyen que «los jóvenes no leen». La conclusión es apresurada. Las encuestas cuentan libros completos, pero buena parte de la lectura juvenil ocurre en fragmentos: artículos, foros, subtítulos, mensajes, guías de videojuegos. Esa lectura no siempre es profunda, es cierto, pero tampoco es inexistente.\n\nEl problema real no es la cantidad de palabras que pasan frente a los ojos de un adolescente, sino el tipo de lectura que practica. Leer rápido para encontrar un dato no entrena la misma habilidad que seguir un argumento largo, comparar dos fuentes o detectar una contradicción. La escuela no compite con las pantallas por el tiempo de lectura: le corresponde enseñar las formas de leer que las pantallas no exigen.",
   "enunciado": "¿Por qué el autor considera «apresurada» la conclusión de los titulares?",
   "opciones": [
-   "Porque los jóvenes leen más libros que los adultos.",
+   "Porque los jóvenes leen más libros completos que los adultos, según las mismas encuestas.",
    "Porque las cifras se publican cada año.",
    "Porque las encuestas miden solo libros completos y dejan por fuera otras lecturas.",
-   "Porque la lectura en pantallas es siempre profunda."
+   "Porque la lectura en pantallas es siempre profunda y las encuestas no la tienen en cuenta."
   ],
   "correcta": 2,
   "explicacion": "La conclusión generaliza a partir de una medida parcial.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
@@ -2246,10 +2246,10 @@
   "contexto": "Cada año se publican cifras sobre cuántos libros lee en promedio un colombiano. Los titulares suelen lamentar que el número sea bajo y concluyen que «los jóvenes no leen». La conclusión es apresurada. Las encuestas cuentan libros completos, pero buena parte de la lectura juvenil ocurre en fragmentos: artículos, foros, subtítulos, mensajes, guías de videojuegos. Esa lectura no siempre es profunda, es cierto, pero tampoco es inexistente.\n\nEl problema real no es la cantidad de palabras que pasan frente a los ojos de un adolescente, sino el tipo de lectura que practica. Leer rápido para encontrar un dato no entrena la misma habilidad que seguir un argumento largo, comparar dos fuentes o detectar una contradicción. La escuela no compite con las pantallas por el tiempo de lectura: le corresponde enseñar las formas de leer que las pantallas no exigen.",
   "enunciado": "¿Qué actividad de aula es MÁS coherente con lo que propone el texto?",
   "opciones": [
-   "Comparar dos artículos con posiciones distintas sobre un tema y señalar dónde se contradicen.",
-   "Pedir a los estudiantes que lean más libros durante las vacaciones.",
+   "Comparar dos artículos con posiciones distintas y señalar dónde se contradicen.",
+   "Pedir a los estudiantes que lean más libros completos durante las vacaciones y los registren.",
    "Prohibir las pantallas en el colegio.",
-   "Hacer un concurso de velocidad lectora."
+   "Hacer un concurso de velocidad lectora para motivar a leer más palabras por minuto."
   ],
   "correcta": 0,
   "explicacion": "El autor enumera: seguir un argumento largo, comparar fuentes, detectar contradicciones.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
@@ -2276,10 +2276,10 @@
   "contexto": "Durante décadas se creyó que hacer repetir el año a un estudiante con bajo rendimiento le daba la oportunidad de «ponerse al día». La investigación educativa ha matizado esa creencia. En promedio, los estudiantes que repiten no mejoran tanto como se esperaba, y tienen más probabilidad de abandonar la escuela unos años después. Repetir, además, cuesta: el sistema paga dos veces el mismo grado.\n\nEsto no significa que la promoción automática sea la solución. Promover a un estudiante que no ha alcanzado aprendizajes básicos, sin ningún apoyo adicional, solo traslada el problema al siguiente docente. Lo que los estudios sugieren es que la decisión importa menos que lo que se hace después: tutorías, planes de apoyo y seguimiento cercano. Un estudiante que repite con acompañamiento y uno que avanza con acompañamiento tienen mejores resultados que uno que repite o avanza solo.",
   "enunciado": "¿Cuál es la idea central del texto?",
   "opciones": [
-   "Repetir el año es siempre perjudicial.",
+   "Repetir el año es siempre perjudicial, porque aumenta el abandono escolar unos años después.",
    "La promoción automática es la mejor política.",
-   "Repetir es costoso para el sistema y por eso debe evitarse.",
-   "Más que la decisión de repetir o promover, importa el apoyo que recibe el estudiante después."
+   "Repetir es costoso para el sistema, que paga dos veces el mismo grado, y por eso debe evitarse.",
+   "Más que repetir o promover, importa el apoyo que recibe el estudiante después."
   ],
   "correcta": 3,
   "explicacion": "El último párrafo relativiza la disyuntiva y pone el énfasis en el acompañamiento.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
@@ -2306,9 +2306,9 @@
   "contexto": "Durante décadas se creyó que hacer repetir el año a un estudiante con bajo rendimiento le daba la oportunidad de «ponerse al día». La investigación educativa ha matizado esa creencia. En promedio, los estudiantes que repiten no mejoran tanto como se esperaba, y tienen más probabilidad de abandonar la escuela unos años después. Repetir, además, cuesta: el sistema paga dos veces el mismo grado.\n\nEsto no significa que la promoción automática sea la solución. Promover a un estudiante que no ha alcanzado aprendizajes básicos, sin ningún apoyo adicional, solo traslada el problema al siguiente docente. Lo que los estudios sugieren es que la decisión importa menos que lo que se hace después: tutorías, planes de apoyo y seguimiento cercano. Un estudiante que repite con acompañamiento y uno que avanza con acompañamiento tienen mejores resultados que uno que repite o avanza solo.",
   "enunciado": "La oración «Esto no significa que la promoción automática sea la solución» sirve para:",
   "opciones": [
-   "Defender la repitencia.",
-   "Introducir una cifra.",
-   "Evitar que el lector saque una conclusión equivocada de lo dicho antes.",
+   "Defender la repitencia frente a quienes proponen la promoción automática.",
+   "Introducir una cifra sobre los resultados de la promoción automática.",
+   "Evitar que el lector saque una conclusión equivocada de lo anterior.",
    "Cambiar de tema."
   ],
   "correcta": 2,
@@ -2367,9 +2367,9 @@
   "enunciado": "Un coordinador que lee el texto y debe decidir sobre un estudiante con bajo rendimiento debería, según el autor, enfocarse sobre todo en:",
   "opciones": [
    "Definir el plan de apoyo y seguimiento que acompañará al estudiante.",
-   "Decidir rápido para no perder tiempo.",
+   "Decidir rápido si repite o avanza, para no perder tiempo del año escolar.",
    "Promoverlo para ahorrar costos.",
-   "Hacerlo repetir para que se ponga al día."
+   "Hacerlo repetir el año para que tenga la oportunidad de ponerse al día."
   ],
   "correcta": 0,
   "explicacion": "El texto traslada la atención de la decisión al acompañamiento.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
@@ -2396,9 +2396,9 @@
   "contexto": "Durante décadas se creyó que hacer repetir el año a un estudiante con bajo rendimiento le daba la oportunidad de «ponerse al día». La investigación educativa ha matizado esa creencia. En promedio, los estudiantes que repiten no mejoran tanto como se esperaba, y tienen más probabilidad de abandonar la escuela unos años después. Repetir, además, cuesta: el sistema paga dos veces el mismo grado.\n\nEsto no significa que la promoción automática sea la solución. Promover a un estudiante que no ha alcanzado aprendizajes básicos, sin ningún apoyo adicional, solo traslada el problema al siguiente docente. Lo que los estudios sugieren es que la decisión importa menos que lo que se hace después: tutorías, planes de apoyo y seguimiento cercano. Un estudiante que repite con acompañamiento y uno que avanza con acompañamiento tienen mejores resultados que uno que repite o avanza solo.",
   "enunciado": "¿Qué función cumple el primer párrafo dentro del texto?",
   "opciones": [
-   "Proponer la solución del autor.",
+   "Proponer la solución del autor: acompañar al estudiante que repite.",
    "Defender la promoción automática.",
-   "Describir un caso particular.",
+   "Describir el caso particular de un estudiante que repitió el año.",
    "Presentar una creencia y los datos que la ponen en duda."
   ],
   "correcta": 3,
@@ -2426,9 +2426,9 @@
   "contexto": "Algunos países han prohibido los teléfonos celulares en las aulas. Los defensores de la medida citan estudios en los que, tras la prohibición, mejoraron levemente los resultados académicos, sobre todo entre los estudiantes con más dificultades. Los críticos responden que el celular es también una herramienta: sirve para consultar, grabar un experimento o usar una calculadora.\n\nUna regla general tiene la ventaja de ser clara y fácil de aplicar; nadie discute cada día si el teléfono puede estar sobre la mesa. Su desventaja es que trata igual una clase de matemáticas en la que el celular distrae y una de ciencias en la que podría registrar datos. Quizá la pregunta útil no es «¿celular sí o no?», sino quién decide cuándo se usa. Si la respuesta es el docente, con propósito y por un tiempo definido, la discusión deja de ser sobre el aparato y pasa a ser sobre la planeación.",
   "enunciado": "¿Qué propone el autor?",
   "opciones": [
-   "Prohibir los celulares en todas las aulas.",
-   "Permitir siempre los celulares porque son herramientas.",
-   "Cambiar la pregunta: decidir quién define cuándo y para qué se usan, como parte de la planeación.",
+   "Prohibir los celulares en todas las aulas, porque una regla general es más clara.",
+   "Permitir siempre los celulares, porque sirven para consultar y registrar datos.",
+   "Cambiar la pregunta: definir quién decide cuándo y para qué se usan, al planear.",
    "Hacer más estudios antes de decidir."
   ],
   "correcta": 2,
@@ -2487,8 +2487,8 @@
   "enunciado": "¿Qué limitación tienen los estudios que citan los defensores, según cómo los presenta el texto?",
   "opciones": [
    "Muestran mejoras leves, concentradas en un grupo de estudiantes.",
-   "Fueron hechos solo en Colombia.",
-   "Demuestran que el celular no sirve para nada.",
+   "Fueron hechos solo en Colombia, con estudiantes de colegios oficiales.",
+   "Demuestran que el celular no sirve para nada en ninguna clase.",
    "No midieron resultados académicos."
   ],
   "correcta": 0,
@@ -2546,9 +2546,9 @@
   "contexto": "Algunos países han prohibido los teléfonos celulares en las aulas. Los defensores de la medida citan estudios en los que, tras la prohibición, mejoraron levemente los resultados académicos, sobre todo entre los estudiantes con más dificultades. Los críticos responden que el celular es también una herramienta: sirve para consultar, grabar un experimento o usar una calculadora.\n\nUna regla general tiene la ventaja de ser clara y fácil de aplicar; nadie discute cada día si el teléfono puede estar sobre la mesa. Su desventaja es que trata igual una clase de matemáticas en la que el celular distrae y una de ciencias en la que podría registrar datos. Quizá la pregunta útil no es «¿celular sí o no?», sino quién decide cuándo se usa. Si la respuesta es el docente, con propósito y por un tiempo definido, la discusión deja de ser sobre el aparato y pasa a ser sobre la planeación.",
   "enunciado": "¿Con cuál de estas decisiones estaría MÁS de acuerdo el autor?",
   "opciones": [
-   "Cada estudiante decide cuándo usar su celular.",
-   "Se prohíben los celulares en todo el colegio sin excepción.",
-   "El docente de ciencias autoriza el celular 15 minutos para registrar datos de un experimento.",
+   "Cada estudiante decide cuándo usar su celular, según lo que necesite en la clase.",
+   "Se prohíben los celulares en todo el colegio sin excepción, para que la regla sea clara.",
+   "El docente de ciencias autoriza el celular 15 minutos para registrar datos.",
    "Se permite el celular en todas las clases todo el tiempo."
   ],
   "correcta": 2,
@@ -2576,10 +2576,10 @@
   "contexto": "Las rúbricas se han vuelto populares porque hacen visibles los criterios de evaluación. Un estudiante que conoce de antemano qué se espera de su ensayo sabe hacia dónde dirigir su esfuerzo, y el docente califica con más coherencia entre un trabajo y otro.\n\nSin embargo, una rúbrica mal diseñada puede producir el efecto contrario al que busca. Si describe los niveles con adjetivos vagos («excelente», «bueno», «regular»), no orienta a nadie. Si fragmenta la tarea en veinte criterios, el estudiante termina cumpliendo casillas en lugar de escribir un buen texto. Y si el docente la entrega solo junto con la nota, ya no sirve para aprender, solo para justificar el resultado. La rúbrica no es buena o mala en sí misma: vale lo que valen sus descriptores y el momento en que se comparte.",
   "enunciado": "¿Cuál es la tesis del texto?",
   "opciones": [
-   "Las rúbricas son siempre útiles.",
+   "Las rúbricas son siempre útiles porque hacen visibles los criterios de evaluación.",
    "El valor de una rúbrica depende de sus descriptores y del momento en que se comparte.",
    "Las rúbricas deben eliminarse.",
-   "Las rúbricas deben tener muchos criterios."
+   "Las rúbricas deben tener muchos criterios para que el docente califique con coherencia."
   ],
   "correcta": 1,
   "explicacion": "Última oración: «vale lo que valen sus descriptores y el momento en que se comparte».\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
@@ -2607,9 +2607,9 @@
   "enunciado": "¿Qué función tiene la palabra «Sin embargo» al inicio del segundo párrafo?",
   "opciones": [
    "Introducir los límites de lo que se acaba de elogiar.",
-   "Añadir otra ventaja.",
+   "Añadir otra ventaja de las rúbricas a las ya mencionadas.",
    "Concluir el texto.",
-   "Presentar un ejemplo de rúbrica bien hecha."
+   "Presentar un ejemplo de rúbrica bien diseñada para el aula."
   ],
   "correcta": 0,
   "explicacion": "«Sin embargo» marca contraste.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
@@ -2636,9 +2636,9 @@
   "contexto": "Las rúbricas se han vuelto populares porque hacen visibles los criterios de evaluación. Un estudiante que conoce de antemano qué se espera de su ensayo sabe hacia dónde dirigir su esfuerzo, y el docente califica con más coherencia entre un trabajo y otro.\n\nSin embargo, una rúbrica mal diseñada puede producir el efecto contrario al que busca. Si describe los niveles con adjetivos vagos («excelente», «bueno», «regular»), no orienta a nadie. Si fragmenta la tarea en veinte criterios, el estudiante termina cumpliendo casillas en lugar de escribir un buen texto. Y si el docente la entrega solo junto con la nota, ya no sirve para aprender, solo para justificar el resultado. La rúbrica no es buena o mala en sí misma: vale lo que valen sus descriptores y el momento en que se comparte.",
   "enunciado": "Un docente entrega la rúbrica al devolver los trabajos calificados. Según el texto, el problema es que:",
   "opciones": [
-   "La rúbrica tiene demasiados criterios.",
+   "La rúbrica tiene demasiados criterios y el estudiante se pierde en ellos.",
    "Los estudiantes no la leen.",
-   "Califica de manera incoherente.",
+   "El docente califica de manera incoherente entre un trabajo y otro.",
    "La rúbrica ya no orienta el aprendizaje, solo justifica la nota."
   ],
   "correcta": 3,
@@ -2666,10 +2666,10 @@
   "contexto": "Las rúbricas se han vuelto populares porque hacen visibles los criterios de evaluación. Un estudiante que conoce de antemano qué se espera de su ensayo sabe hacia dónde dirigir su esfuerzo, y el docente califica con más coherencia entre un trabajo y otro.\n\nSin embargo, una rúbrica mal diseñada puede producir el efecto contrario al que busca. Si describe los niveles con adjetivos vagos («excelente», «bueno», «regular»), no orienta a nadie. Si fragmenta la tarea en veinte criterios, el estudiante termina cumpliendo casillas en lugar de escribir un buen texto. Y si el docente la entrega solo junto con la nota, ya no sirve para aprender, solo para justificar el resultado. La rúbrica no es buena o mala en sí misma: vale lo que valen sus descriptores y el momento en que se comparte.",
   "enunciado": "¿Cuál de estos descriptores evitaría el problema de los «adjetivos vagos»?",
   "opciones": [
-   "«Excelente: el ensayo es muy bueno».",
+   "«Excelente: el ensayo es muy bueno, está bien escrito y demuestra un gran esfuerzo del estudiante».",
    "«Regular: le falta».",
-   "«Nivel alto: la tesis aparece en el primer párrafo y cada párrafo la sustenta con al menos una evidencia».",
-   "«Bueno: cumple con lo esperado»."
+   "«Nivel alto: la tesis está en el primer párrafo y cada párrafo la sustenta con una evidencia».",
+   "«Bueno: cumple con lo esperado en el ensayo, aunque podría mejorar en algunos aspectos»."
   ],
   "correcta": 2,
   "explicacion": "Un buen descriptor dice qué se observa en el trabajo.\n\nFuente: Texto y preguntas de elaboración propia (lectura crítica)",
@@ -2696,9 +2696,9 @@
   "contexto": "Las rúbricas se han vuelto populares porque hacen visibles los criterios de evaluación. Un estudiante que conoce de antemano qué se espera de su ensayo sabe hacia dónde dirigir su esfuerzo, y el docente califica con más coherencia entre un trabajo y otro.\n\nSin embargo, una rúbrica mal diseñada puede producir el efecto contrario al que busca. Si describe los niveles con adjetivos vagos («excelente», «bueno», «regular»), no orienta a nadie. Si fragmenta la tarea en veinte criterios, el estudiante termina cumpliendo casillas en lugar de escribir un buen texto. Y si el docente la entrega solo junto con la nota, ya no sirve para aprender, solo para justificar el resultado. La rúbrica no es buena o mala en sí misma: vale lo que valen sus descriptores y el momento en que se comparte.",
   "enunciado": "Según el texto, ¿qué le pasa al estudiante cuando la rúbrica fragmenta la tarea en muchos criterios?",
   "opciones": [
-   "Escribe mejor porque tiene más guía.",
+   "Escribe mejor porque tiene más guía sobre lo que se espera.",
    "Cumple casillas en lugar de hacer un buen texto.",
-   "Obtiene mejores notas.",
+   "Obtiene mejores notas porque cumple más criterios.",
    "Deja de entregar trabajos."
   ],
   "correcta": 1,
@@ -2727,8 +2727,8 @@
   "enunciado": "¿Qué sostiene el autor?",
   "opciones": [
    "La baja asistencia a reuniones también depende de cómo convoca el colegio.",
-   "Las familias no se interesan por la educación de sus hijos.",
-   "Las reuniones de padres deben eliminarse.",
+   "Las familias no se interesan por la educación de sus hijos, como muestra la asistencia.",
+   "Las reuniones de padres deben eliminarse y reemplazarse por circulares escritas.",
    "Los padres deben pedir permiso en el trabajo."
   ],
   "correcta": 0,
@@ -2756,8 +2756,8 @@
   "contexto": "Cuando un colegio convoca a reunión de padres y asisten pocos, es común oír que «a las familias no les interesa la educación de sus hijos». La afirmación merece revisarse. Muchas reuniones se programan en horarios laborales, duran más de lo anunciado y consisten en leer en voz alta información que podría enviarse por escrito. Para un padre que pierde medio día de jornal, la invitación no es neutra.\n\nLos colegios que han aumentado la participación no lo lograron insistiendo más, sino cambiando el formato: encuentros cortos, en horarios variados, con una pregunta concreta para conversar sobre el hijo y no sobre el reglamento. La baja asistencia, entonces, dice tanto de cómo se invita como de quién es invitado.",
   "enunciado": "¿Qué evidencia ofrece el autor para su posición?",
   "opciones": [
-   "Una encuesta a padres de familia.",
-   "La opinión de los docentes.",
+   "Una encuesta a padres de familia sobre los horarios de las reuniones.",
+   "La opinión de los docentes que organizan las reuniones de padres.",
    "Las notas de los estudiantes.",
    "Los colegios que cambiaron el formato aumentaron la participación."
   ],
@@ -2786,8 +2786,8 @@
   "contexto": "Cuando un colegio convoca a reunión de padres y asisten pocos, es común oír que «a las familias no les interesa la educación de sus hijos». La afirmación merece revisarse. Muchas reuniones se programan en horarios laborales, duran más de lo anunciado y consisten en leer en voz alta información que podría enviarse por escrito. Para un padre que pierde medio día de jornal, la invitación no es neutra.\n\nLos colegios que han aumentado la participación no lo lograron insistiendo más, sino cambiando el formato: encuentros cortos, en horarios variados, con una pregunta concreta para conversar sobre el hijo y no sobre el reglamento. La baja asistencia, entonces, dice tanto de cómo se invita como de quién es invitado.",
   "enunciado": "La frase «Para un padre que pierde medio día de jornal, la invitación no es neutra» quiere decir que:",
   "opciones": [
-   "Los padres no quieren asistir.",
-   "La invitación es ofensiva.",
+   "Los padres no quieren asistir y usan el trabajo como excusa.",
+   "La invitación es ofensiva para quienes no pueden asistir.",
    "Asistir tiene un costo real para algunas familias.",
    "Las reuniones deben pagarse."
   ],
@@ -2816,9 +2816,9 @@
   "contexto": "Cuando un colegio convoca a reunión de padres y asisten pocos, es común oír que «a las familias no les interesa la educación de sus hijos». La afirmación merece revisarse. Muchas reuniones se programan en horarios laborales, duran más de lo anunciado y consisten en leer en voz alta información que podría enviarse por escrito. Para un padre que pierde medio día de jornal, la invitación no es neutra.\n\nLos colegios que han aumentado la participación no lo lograron insistiendo más, sino cambiando el formato: encuentros cortos, en horarios variados, con una pregunta concreta para conversar sobre el hijo y no sobre el reglamento. La baja asistencia, entonces, dice tanto de cómo se invita como de quién es invitado.",
   "enunciado": "Siguiendo el texto, ¿cuál cambio tendría MÁS probabilidad de aumentar la asistencia?",
   "opciones": [
-   "Enviar más circulares recordando la obligación de asistir.",
-   "Hacer encuentros cortos, en varios horarios, para conversar sobre el avance de cada hijo.",
-   "Leer completo el manual de convivencia en la reunión.",
+   "Enviar más circulares recordando a las familias la obligación de asistir a todas las reuniones.",
+   "Hacer encuentros cortos, en varios horarios, para hablar del avance de cada hijo.",
+   "Leer completo el manual de convivencia en la reunión para que todos conozcan las normas.",
    "Sancionar a los estudiantes cuyos padres no asistan."
   ],
   "correcta": 1,
@@ -2847,8 +2847,8 @@
   "enunciado": "¿Qué tipo de razonamiento critica el autor en la afirmación «a las familias no les interesa»?",
   "opciones": [
    "Atribuir a desinterés lo que puede tener otras causas.",
-   "Usar demasiados datos.",
-   "Citar una autoridad falsa.",
+   "Usar demasiados datos sin explicar de dónde salen.",
+   "Citar una autoridad falsa para apoyar la afirmación.",
    "Hacer una analogía."
   ],
   "correcta": 0,
@@ -2874,9 +2874,9 @@
   "contexto": "En la semana de evaluaciones, a la mitad del examen, un docente nota que la pregunta 4 tiene un error en los datos y no tiene respuesta correcta.",
   "enunciado": "¿Qué es lo más adecuado?",
   "opciones": [
-   "No decir nada y calificar la pregunta como buena para todos al final.",
-   "Avisar de inmediato al grupo, corregir el dato o anular la pregunta y ajustar el tiempo si hace falta.",
-   "Anular todo el examen y repetirlo otro día.",
+   "No decir nada durante el examen y calificar la pregunta como buena para todos al final.",
+   "Avisar al grupo, corregir el dato o anular la pregunta y ajustar el tiempo.",
+   "Anular todo el examen y repetirlo otro día, para que nadie quede en desventaja.",
    "Explicar el error solo a quien pregunte."
   ],
   "correcta": 1,
@@ -2903,9 +2903,9 @@
   "enunciado": "¿Qué debería hacer?",
   "opciones": [
    "Desarrollar el mismo objetivo con una actividad alternativa que no dependa del video.",
-   "Suspender la clase y dar tiempo libre.",
+   "Suspender la clase y dar tiempo libre, ya que el recurso planeado no está disponible.",
    "Enviar a los estudiantes a la biblioteca sin indicaciones.",
-   "Dictar el contenido del video de memoria durante toda la hora."
+   "Dictar de memoria el contenido del video durante toda la hora de clase."
   ],
   "correcta": 0,
   "explicacion": "Lo importante es el objetivo de aprendizaje, no el recurso.\n\nFuente: Caso de elaboración propia (juicio situacional)",
@@ -2930,10 +2930,10 @@
   "contexto": "Al revisar los resultados de un taller, un docente ve que 22 de 30 estudiantes fallaron el mismo tipo de ejercicio.",
   "enunciado": "¿Qué interpretación y acción son más adecuadas?",
   "opciones": [
-   "El grupo no estudió; hay que poner otra evaluación más difícil.",
-   "Seguir con el siguiente tema para cumplir el plan de área.",
+   "Concluir que el grupo no estudió y aplicar otra evaluación más exigente sobre el tema.",
+   "Seguir con el siguiente tema para cumplir el plan de área y retomarlo en la recuperación.",
    "Bajar el porcentaje de ese taller en la nota.",
-   "Revisar cómo se enseñó ese tema y retomarlo con otra estrategia antes de seguir."
+   "Revisar cómo se enseñó el tema y retomarlo con otra estrategia antes de seguir."
   ],
   "correcta": 3,
   "explicacion": "Los resultados de evaluación sirven para retroalimentar la enseñanza (Decreto 1290, art. 3).\n\nFuente: Caso de elaboración propia (juicio situacional)",
@@ -2958,10 +2958,10 @@
   "contexto": "Un estudiante entrega un trabajo idéntico al de un compañero.",
   "enunciado": "¿Cuál es la primera acción más adecuada del docente?",
   "opciones": [
-   "Poner cero a los dos y anunciarlo frente al curso.",
+   "Poner cero a los dos trabajos y anunciarlo frente al curso para que no se repita.",
    "Ignorarlo para no generar conflicto.",
-   "Hablar con cada uno por separado para entender qué pasó, y luego aplicar lo que prevé el manual.",
-   "Citar a los padres sin hablar antes con los estudiantes."
+   "Hablar con cada uno por separado para entender qué pasó y luego aplicar el manual.",
+   "Citar a los padres de ambos estudiantes antes de hablar con ellos sobre el trabajo."
   ],
   "correcta": 2,
   "explicacion": "Escuchar a los implicados y aplicar el manual son parte del debido proceso.\n\nFuente: Caso de elaboración propia (juicio situacional)",
@@ -2986,10 +2986,10 @@
   "contexto": "Una madre llega molesta, sin cita, a reclamar por la nota de su hijo en medio de la clase.",
   "enunciado": "¿Qué debería hacer el docente?",
   "opciones": [
-   "Atenderla en la puerta del salón en ese momento.",
-   "Saludarla con respeto y acordar un espacio de atención cercano para revisar juntos la nota.",
+   "Atenderla en la puerta del salón en ese momento, para que no tenga que volver otro día.",
+   "Saludarla con respeto y acordar un espacio cercano para revisar juntos la nota.",
    "Pedirle que se retire porque no tiene cita.",
-   "Enviarla a coordinación sin escucharla."
+   "Enviarla a coordinación sin escucharla, porque allí atienden los reclamos de las familias."
   ],
   "correcta": 1,
   "explicacion": "El diálogo con la familia se cuida con respeto y en un espacio adecuado.\n\nFuente: Caso de elaboración propia (juicio situacional)",
@@ -3014,9 +3014,9 @@
   "contexto": "Un padre dice que su hija «no sirve para matemáticas» y que no vale la pena que se esfuerce.",
   "enunciado": "¿Cuál es la respuesta más adecuada del docente?",
   "opciones": [
-   "Mostrarle avances concretos de la estudiante y acordar con él cómo apoyarla en casa.",
-   "Darle la razón para evitar la discusión.",
-   "Explicarle que se equivoca y que debe cambiar de actitud.",
+   "Mostrarle avances concretos de la estudiante y acordar cómo apoyarla en casa.",
+   "Darle la razón para evitar la discusión y bajarle la exigencia a la estudiante.",
+   "Explicarle que se equivoca y que su actitud es la causa del bajo rendimiento de la hija.",
    "Recomendarle que la cambien de colegio."
   ],
   "correcta": 0,
@@ -3042,8 +3042,8 @@
   "contexto": "Una familia no ha respondido a tres citaciones sobre el bajo rendimiento de su hijo.",
   "enunciado": "¿Qué es lo más adecuado?",
   "opciones": [
-   "Dejar de citarla.",
-   "Bajar la nota del estudiante por la ausencia de los padres.",
+   "Dejar de citarla y registrar en el observador que la familia no responde.",
+   "Bajar la nota del estudiante para que la familia se entere y se presente al colegio.",
    "Publicar en el grupo de padres que la familia no asiste.",
    "Buscar otro medio y horario de contacto, y reportar al orientador o coordinador si persiste."
   ],
@@ -3070,9 +3070,9 @@
   "contexto": "Un acudiente pide al docente que le envíe por WhatsApp las notas de todos los estudiantes del curso «para comparar».",
   "enunciado": "¿Qué debe hacer el docente?",
   "opciones": [
-   "Enviarlas, ya que es un acudiente.",
-   "Enviarlas sin nombres.",
-   "Explicarle que solo puede darle la información de su acudido, por protección de datos de los demás.",
+   "Enviarlas, ya que es un acudiente y tiene derecho a conocer el desempeño del curso.",
+   "Enviarlas sin nombres, para que pueda comparar sin conocer a los demás estudiantes.",
+   "Explicarle que solo puede informarle sobre su acudido, por protección de datos.",
    "Ignorar el mensaje."
   ],
   "correcta": 2,
@@ -3126,9 +3126,9 @@
   "contexto": "Un docente nota que su forma de evaluar no es la que aparece en el SIEE del colegio.",
   "enunciado": "¿Qué debe hacer?",
   "opciones": [
-   "Ajustar su evaluación al SIEE y, si cree que debe cambiar, proponerlo por los canales institucionales.",
-   "Seguir con su forma, porque tiene autonomía.",
-   "Pedir a los estudiantes que voten cómo evaluar.",
+   "Ajustarse al SIEE y, si cree que debe cambiar, proponerlo por los canales institucionales.",
+   "Seguir con su forma de evaluar, porque la autonomía docente le permite apartarse del SIEE.",
+   "Pedir a los estudiantes que voten cómo quieren ser evaluados durante el resto del año.",
    "Dejar de calificar hasta que lo cambien."
   ],
   "correcta": 0,
@@ -3154,10 +3154,10 @@
   "contexto": "Al final del período, un estudiante con buen desempeño previo tiene una nota baja por una sola evaluación en la que estuvo enfermo.",
   "enunciado": "¿Qué es lo más adecuado?",
   "opciones": [
-   "Dejar la nota porque las reglas son para todos.",
+   "Dejar la nota, porque las reglas de evaluación son iguales para todos los estudiantes.",
    "Subirle la nota sin evaluar.",
-   "Promediar solo las buenas notas.",
-   "Aplicar lo que el SIEE prevé para ausencias o situaciones justificadas, como una nueva oportunidad."
+   "Promediar solo las buenas notas del período, dado su buen desempeño anterior.",
+   "Aplicar lo que el SIEE prevé para situaciones justificadas, como una nueva oportunidad."
   ],
   "correcta": 3,
   "explicacion": "Las situaciones justificadas se atienden con los mecanismos que prevé el SIEE.\n\nFuente: Caso de elaboración propia (juicio situacional)",
@@ -3182,8 +3182,8 @@
   "contexto": "El docente debe definir una actividad de recuperación para estudiantes que no alcanzaron un logro.",
   "enunciado": "¿Cuál es la mejor opción?",
   "opciones": [
-   "Un taller con los mismos ejercicios del examen.",
-   "Un trabajo escrito sobre cualquier tema del período.",
+   "Un taller con los mismos ejercicios del examen para que practique lo evaluado.",
+   "Un trabajo escrito sobre cualquier tema del período, para darle otra oportunidad.",
    "Una actividad centrada en los aprendizajes no alcanzados, con orientación previa.",
    "Repetir el mismo examen sin explicación."
   ],
@@ -3211,9 +3211,9 @@
   "enunciado": "¿Cuál es el ajuste razonable más inmediato?",
   "opciones": [
    "Pedir que lo trasladen a otra institución.",
-   "Ubicarlo cerca del docente y hablar de frente, apoyando con lo escrito en el tablero.",
-   "Hacerle evaluaciones más fáciles.",
-   "Esperar a que la familia traiga un diagnóstico para hacer algo."
+   "Ubicarlo cerca del docente, hablarle de frente y apoyarse en lo escrito.",
+   "Hacerle evaluaciones más fáciles que al resto del curso para compensar su dificultad.",
+   "Esperar a que la familia traiga un diagnóstico médico para hacer cualquier ajuste."
   ],
   "correcta": 1,
   "explicacion": "Los ajustes razonables buscan garantizar el acceso y la participación (Decreto 1421 de 2017).\n\nFuente: Caso de elaboración propia (juicio situacional)",
@@ -3238,9 +3238,9 @@
   "contexto": "Un estudiante tiene un PIAR que indica tiempo adicional en las evaluaciones. Un compañero dice que eso es injusto.",
   "enunciado": "¿Qué debería hacer el docente?",
   "opciones": [
-   "Explicar al grupo, sin exponer datos del estudiante, que cada uno necesita apoyos distintos para aprender.",
-   "Quitar el tiempo adicional para evitar quejas.",
-   "Dar tiempo adicional a todos.",
+   "Explicar al grupo, sin exponer al estudiante, que cada uno necesita apoyos distintos.",
+   "Quitar el tiempo adicional al estudiante para evitar quejas y conflictos en el grupo.",
+   "Dar tiempo adicional a todos los estudiantes, para que nadie sienta un trato distinto.",
    "Contar al grupo el diagnóstico del estudiante."
   ],
   "correcta": 0,
@@ -3266,10 +3266,10 @@
   "contexto": "Llega a mitad de año una estudiante venezolana que aún no tiene documentos colombianos.",
   "enunciado": "¿Qué es lo más adecuado desde el aula?",
   "opciones": [
-   "Esperar a que tenga documentos para incluirla en actividades.",
-   "Ubicarla en un grado menor sin evaluarla.",
+   "Esperar a que tenga documentos colombianos para incluirla en las actividades.",
+   "Ubicarla en un grado menor, sin evaluarla, mientras se adapta al colegio.",
    "Dejarla como oyente.",
-   "Hacer una valoración de lo que sabe, integrarla al grupo y nivelar lo necesario."
+   "Valorar lo que sabe, integrarla al grupo y nivelar lo necesario."
   ],
   "correcta": 3,
   "explicacion": "El acceso a la educación de niños migrantes se garantiza; la ubicación se basa en una valoración.\n\nFuente: Caso de elaboración propia (juicio situacional)",
@@ -3294,9 +3294,9 @@
   "contexto": "Un estudiante con dificultades de lectura no logra resolver problemas escritos de matemáticas, aunque calcula bien.",
   "enunciado": "¿Qué ajuste es más adecuado?",
   "opciones": [
-   "Ponerle solo operaciones sin contexto.",
-   "Calificarlo con la misma prueba sin apoyos.",
-   "Leerle el enunciado o darle apoyos visuales, sin cambiar lo que se evalúa en matemáticas.",
+   "Ponerle solo operaciones sin contexto, para que la lectura no afecte su nota.",
+   "Calificarlo con la misma prueba y sin apoyos, igual que al resto del curso.",
+   "Leerle el enunciado o darle apoyos visuales, sin cambiar lo que se evalúa.",
    "Eximirlo de la evaluación."
   ],
   "correcta": 2,
@@ -3322,9 +3322,9 @@
   "contexto": "Dos docentes del mismo grado califican con criterios muy distintos el mismo tipo de trabajo.",
   "enunciado": "¿Qué es lo más adecuado?",
   "opciones": [
-   "Que cada uno siga con sus criterios.",
+   "Que cada docente siga con sus criterios, porque tiene autonomía para evaluar.",
    "Acordar criterios comunes en el área, por ejemplo con una rúbrica compartida.",
-   "Que el coordinador imponga una nota.",
+   "Que el coordinador revise los trabajos e imponga una nota común a los dos cursos.",
    "Que los estudiantes elijan con quién quieren ser calificados."
   ],
   "correcta": 1,
@@ -3350,9 +3350,9 @@
   "contexto": "Un colega le comenta que un estudiante de usted le contó que en su casa lo golpean.",
   "enunciado": "¿Qué debería hacer?",
   "opciones": [
-   "Informar de inmediato a orientación o a quien activa la ruta de atención en el colegio.",
-   "Esperar a ver si el estudiante se lo cuenta a usted.",
-   "Llamar a la familia para preguntar.",
+   "Informar de inmediato a orientación o a quien activa la ruta en el colegio.",
+   "Esperar a que el estudiante se lo cuente a usted para no actuar sobre un rumor.",
+   "Llamar a la familia para preguntar si es cierto lo que contó el estudiante.",
    "Interrogar al estudiante frente al grupo."
   ],
   "correcta": 0,
@@ -3378,10 +3378,10 @@
   "contexto": "Un docente nuevo le pide ayuda con la planeación porque no conoce el plan de área.",
   "enunciado": "¿Cuál es la mejor actitud?",
   "opciones": [
-   "Decirle que lo busque en la página del colegio.",
-   "Hacerle la planeación completa.",
+   "Decirle que lo busque en la página del colegio, donde están todos los planes de área.",
+   "Hacerle la planeación completa del primer período para que no se atrase.",
    "Remitirlo al rector.",
-   "Compartir el plan de área, explicarle cómo se trabaja y ofrecer acompañarlo las primeras semanas."
+   "Compartir el plan de área, explicarle cómo se trabaja y acompañarlo al inicio."
   ],
   "correcta": 3,
   "explicacion": "Favorece el trabajo en equipo y la inducción.\n\nFuente: Caso de elaboración propia (juicio situacional)",
@@ -3407,9 +3407,9 @@
   "enunciado": "¿Qué debe hacer el docente?",
   "opciones": [
    "Ignorarlo para no darle importancia.",
-   "Expulsar al estudiante del salón sin más.",
-   "Detener la situación, dejar claro que la discriminación no se acepta y seguir el manual de convivencia.",
-   "Pedir al afectado que no le preste atención."
+   "Sacar al estudiante del salón de inmediato y continuar la clase sin hablar del tema.",
+   "Detener la situación, dejar claro que la discriminación no se acepta y seguir el manual.",
+   "Pedir al afectado que no le preste atención para que la situación no crezca."
   ],
   "correcta": 2,
   "explicacion": "La discriminación se atiende de inmediato y según el manual (Ley 1620).\n\nFuente: Caso de elaboración propia (juicio situacional)",
@@ -3434,9 +3434,9 @@
   "contexto": "Dos estudiantes tienen una discusión verbal por un balón en el descanso; no hay golpes ni daños.",
   "enunciado": "¿Cómo se debe manejar?",
   "opciones": [
-   "Llamar a la policía.",
+   "Como una situación tipo III: llamar a la Policía de Infancia y Adolescencia.",
    "Como una situación tipo I: mediar, escuchar a ambos y llegar a un acuerdo.",
-   "Suspender a ambos.",
+   "Como una situación tipo II: suspender a ambos y citar a sus familias.",
    "No intervenir."
   ],
   "correcta": 1,
@@ -3462,10 +3462,10 @@
   "contexto": "Una estudiante llega con frecuencia sin desayunar y se duerme en clase.",
   "enunciado": "¿Qué es lo más adecuado?",
   "opciones": [
-   "Hablar con ella con respeto y reportar a orientación para revisar su situación y los apoyos disponibles, como el PAE.",
-   "Bajarle la nota de participación.",
+   "Hablar con ella y reportar a orientación para revisar su situación y los apoyos, como el PAE.",
+   "Bajarle la nota de participación hasta que llegue descansada y atenta a la clase.",
    "Dejarla dormir.",
-   "Regañarla frente al grupo."
+   "Llamarle la atención frente al grupo para que entienda la importancia de dormir bien."
   ],
   "correcta": 0,
   "explicacion": "Señales de posible negligencia o necesidad se reportan para activar apoyos.\n\nFuente: Caso de elaboración propia (juicio situacional)",
@@ -3490,10 +3490,10 @@
   "contexto": "Un estudiante le cuenta en secreto al docente que piensa hacerse daño.",
   "enunciado": "¿Qué debe hacer?",
   "opciones": [
-   "Guardar el secreto, como se lo pidió.",
-   "Decirle que lo piense mejor y hablar al día siguiente.",
+   "Guardar el secreto, como se lo pidió, para no romper la confianza del estudiante.",
+   "Decirle que lo piense mejor y conversar al día siguiente con más calma.",
    "Contarlo en la sala de profesores.",
-   "Acompañarlo, no dejarlo solo y activar de inmediato la ruta con orientación y la familia."
+   "Acompañarlo, no dejarlo solo y activar de inmediato la ruta con orientación."
   ],
   "correcta": 3,
   "explicacion": "El riesgo de suicidio exige activación inmediata de la ruta de atención.\n\nFuente: Caso de elaboración propia (juicio situacional)",
@@ -3519,9 +3519,9 @@
   "contexto": "Faltan tres docentes un mismo día y no hay reemplazos.",
   "enunciado": "¿Qué es lo más adecuado para el coordinador?",
   "opciones": [
-   "Mandar a casa a los cursos sin docente.",
-   "Juntar tres cursos en el patio sin actividad.",
-   "Organizar actividades con guías preparadas y redistribuir el acompañamiento de los cursos.",
+   "Mandar a casa a los cursos sin docente y avisar a las familias por mensaje.",
+   "Juntar los tres cursos en el patio con un solo docente hasta la hora de salida.",
+   "Organizar actividades con guías preparadas y redistribuir el acompañamiento.",
    "Esperar a que lleguen."
   ],
   "correcta": 2,
@@ -3548,9 +3548,9 @@
   "contexto": "Los resultados de las pruebas Saber muestran que el colegio bajó en lectura crítica.",
   "enunciado": "¿Qué acción debería liderar el directivo?",
   "opciones": [
-   "Culpar a los docentes de lenguaje.",
+   "Pedir a los docentes de lenguaje un plan de choque, ya que la prueba es de su área.",
    "Analizar los resultados con los docentes y definir acciones en el plan de mejoramiento.",
-   "Aumentar las horas de simulacros.",
+   "Aumentar las horas de simulacros de lectura crítica en los grados que presentan la prueba.",
    "Ignorarlos porque cambian cada año."
   ],
   "correcta": 1,
@@ -3577,9 +3577,9 @@
   "contexto": "Un docente pide permiso para una salida pedagógica con estudiantes de 7.°.",
   "enunciado": "¿Qué debe verificar el directivo antes de autorizarla?",
   "opciones": [
-   "El propósito pedagógico, la autorización de las familias, el acompañamiento y las condiciones de seguridad.",
-   "Solo que haya bus.",
-   "Que los estudiantes quieran ir.",
+   "El propósito pedagógico, el permiso de las familias, el acompañamiento y la seguridad.",
+   "Que haya transporte contratado y que el costo lo puedan pagar todas las familias.",
+   "Que los estudiantes quieran ir y que el docente haya hecho antes la misma salida.",
    "Que el docente pague el transporte."
   ],
   "correcta": 0,
@@ -3606,10 +3606,10 @@
   "contexto": "Varios padres piden en una reunión que se cambie a un docente porque «exige mucho».",
   "enunciado": "¿Cuál es la respuesta más adecuada?",
   "opciones": [
-   "Cambiar al docente para calmar a los padres.",
-   "Decirles que el docente no se toca.",
+   "Cambiar al docente de curso para calmar a los padres mientras se aclara la situación.",
+   "Decirles que el docente tiene autonomía y que su forma de exigir no se discute.",
    "Pedir a los estudiantes que voten.",
-   "Escuchar las inquietudes, revisar con evidencia la práctica del docente y responder a las familias con lo encontrado."
+   "Escuchar a los padres, revisar con evidencia la práctica del docente y responderles."
   ],
   "correcta": 3,
   "explicacion": "Las decisiones sobre docentes se basan en evidencia y procedimiento.\n\nFuente: Caso de elaboración propia (juicio situacional)",
@@ -3664,9 +3664,9 @@
   "contexto": "Una familia denuncia en redes sociales que el colegio no atendió una queja.",
   "enunciado": "¿Qué es lo más adecuado?",
   "opciones": [
-   "Responder en redes con los detalles del caso.",
-   "Contactar a la familia, atender la queja por los canales institucionales y documentar la respuesta.",
-   "Bloquear a la familia.",
+   "Responder en las redes sociales con los detalles del caso para aclarar la situación.",
+   "Contactar a la familia, atender la queja por los canales institucionales y documentar.",
+   "Bloquear a la familia en las redes del colegio para frenar la publicación.",
    "Demandar a la familia."
   ],
   "correcta": 1,
@@ -3693,10 +3693,10 @@
   "contexto": "Un estudiante perdió el año y su familia reclama ante el rector sin haber reclamado antes al docente ni a la comisión.",
   "enunciado": "¿Qué debe hacer el rector?",
   "opciones": [
-   "Orientar a la familia sobre las instancias previstas en el SIEE y asegurar que el reclamo se tramite en orden.",
-   "Promoverlo para evitar problemas.",
+   "Orientar a la familia sobre las instancias del SIEE y asegurar que el reclamo siga en orden.",
+   "Promover al estudiante para evitar un conflicto mayor con la familia.",
    "Negar el reclamo de plano.",
-   "Decidir él solo la promoción."
+   "Revisar él mismo las notas y decidir la promoción, como máxima autoridad del colegio."
   ],
   "correcta": 0,
   "explicacion": "El SIEE define las instancias y procedimientos de reclamación (Decreto 1290, art. 4, num. 11).\n\nFuente: Caso de elaboración propia (juicio situacional)",
@@ -3722,10 +3722,10 @@
   "contexto": "La comisión de evaluación encuentra que un curso tiene 40 % de estudiantes con áreas perdidas.",
   "enunciado": "¿Qué debe hacer?",
   "opciones": [
-   "Ordenar subir las notas.",
+   "Ordenar al docente que revise y suba las notas de los estudiantes del curso.",
    "Sancionar al docente.",
-   "Esperar al final del año.",
-   "Analizar las causas y recomendar planes de apoyo para estudiantes y ajustes al docente."
+   "Esperar al final del año para ver si los estudiantes recuperan las áreas.",
+   "Analizar las causas y recomendar planes de apoyo y ajustes al docente."
   ],
   "correcta": 3,
   "explicacion": "Las comisiones de evaluación analizan casos y recomiendan actividades de refuerzo.\n\nFuente: Caso de elaboración propia (juicio situacional)",
@@ -3780,10 +3780,10 @@
   "contexto": "El colegio no alcanza a responder una petición dentro del plazo porque requiere información de la secretaría de educación.",
   "enunciado": "¿Qué debe hacer?",
   "opciones": [
-   "Esperar a tener la información.",
-   "Informar al peticionario antes del vencimiento, explicando la razón y el plazo en que responderá.",
+   "Esperar a tener la información de la secretaría para dar una respuesta completa.",
+   "Informar antes del vencimiento la razón de la demora y el plazo en que responderá.",
    "Archivar la petición.",
-   "Responder que no se puede."
+   "Responder que no se puede atender la petición porque depende de otra entidad."
   ],
   "correcta": 1,
   "explicacion": "Ley 1755 de 2015, art. 14, parágrafo.\n\nFuente: Caso de elaboración propia (juicio situacional)",
@@ -3809,9 +3809,9 @@
   "contexto": "Un docente propone cobrar una cuota a los estudiantes para comprar material de laboratorio.",
   "enunciado": "¿Qué debe responder el rector de un colegio oficial?",
   "opciones": [
-   "Explicar que no se pueden hacer cobros por servicios educativos y buscar el recurso en el FSE o en aportes voluntarios sin condicionar nada.",
-   "Aceptar si la mayoría de padres está de acuerdo.",
-   "Aceptar si el cobro es pequeño.",
+   "Explicar que no se pueden cobrar servicios educativos y buscar recursos en el FSE.",
+   "Aceptar si la mayoría de padres está de acuerdo y lo aprueba en una asamblea.",
+   "Aceptar si el cobro es pequeño y se exonera a las familias que no puedan pagar.",
    "Aceptar si se entrega recibo."
   ],
   "correcta": 0,
@@ -3838,10 +3838,10 @@
   "contexto": "Una empresa ofrece donar computadores al colegio.",
   "enunciado": "¿Qué debe hacer el rector?",
   "opciones": [
-   "Recibirlos y repartirlos entre los docentes.",
+   "Recibirlos y entregarlos directamente a los docentes que más los necesiten.",
    "Rechazarlos.",
-   "Venderlos para comprar otros.",
-   "Llevar la donación al consejo directivo para su aceptación e ingresarla al inventario."
+   "Venderlos y usar el dinero para comprar los equipos que más necesita el colegio.",
+   "Llevar la donación al consejo directivo para aceptarla e ingresarla al inventario."
   ],
   "correcta": 3,
   "explicacion": "Las donaciones se aprueban en el consejo directivo y se registran (Decreto 4791 de 2008).\n\nFuente: Caso de elaboración propia (juicio situacional)",
@@ -3867,9 +3867,9 @@
   "contexto": "Dos docentes tienen un conflicto que ya afecta el trabajo del área.",
   "enunciado": "¿Qué debería hacer el coordinador primero?",
   "opciones": [
-   "Iniciar un proceso disciplinario.",
-   "Cambiar a uno de sede.",
-   "Propiciar un diálogo entre ellos con acuerdos concretos de trabajo y seguimiento.",
+   "Iniciar un proceso disciplinario para que el conflicto no siga afectando el área.",
+   "Cambiar a uno de los dos de sede para que no tengan que trabajar juntos.",
+   "Propiciar un diálogo entre ellos con acuerdos de trabajo y seguimiento.",
    "No intervenir."
   ],
   "correcta": 2,
@@ -3896,9 +3896,9 @@
   "contexto": "Un docente lleva tres semanas sin subir notas a la plataforma.",
   "enunciado": "¿Qué es lo más adecuado para el coordinador?",
   "opciones": [
-   "Informarlo a la secretaría de educación.",
+   "Informar a la secretaría de educación para que inicie el proceso correspondiente.",
    "Hablar con el docente, conocer la causa y acordar un plazo con seguimiento.",
-   "Subir las notas él mismo.",
+   "Subir las notas él mismo con la información que tenga el docente.",
    "Esperar al cierre."
   ],
   "correcta": 1,
@@ -3925,10 +3925,10 @@
   "contexto": "Una estudiante informa que un docente le envía mensajes personales fuera de horario.",
   "enunciado": "¿Qué debe hacer el directivo?",
   "opciones": [
-   "Escuchar y proteger a la estudiante, activar la ruta, informar a las autoridades competentes y documentar.",
-   "Hablar informalmente con el docente y no hacer más.",
+   "Proteger a la estudiante, activar la ruta, informar a las autoridades y documentar.",
+   "Hablar informalmente con el docente para que deje de escribirle y no hacer más.",
    "Pedir a la estudiante que bloquee al docente.",
-   "Esperar a ver si se repite."
+   "Esperar a ver si se repite antes de actuar, para no afectar al docente sin pruebas."
   ],
   "correcta": 0,
   "explicacion": "Las presuntas situaciones de acoso o abuso por un adulto se reportan y se activan las rutas (Ley 1620, Ley 1098).\n\nFuente: Caso de elaboración propia (juicio situacional)",
@@ -3954,10 +3954,10 @@
   "contexto": "Un estudiante es sorprendido con una sustancia psicoactiva en el colegio.",
   "enunciado": "¿Qué es lo primero que debe hacer el directivo?",
   "opciones": [
-   "Expulsarlo de inmediato.",
-   "Revisar las maletas de todo el curso.",
+   "Expulsarlo de inmediato para proteger a los demás estudiantes del colegio.",
+   "Revisar las maletas de todo el curso para saber si hay más sustancias.",
    "Ignorarlo para no afectar su hoja de vida.",
-   "Proteger al estudiante, informar a la familia, activar la ruta y aplicar el manual con debido proceso."
+   "Proteger al estudiante, informar a la familia, activar la ruta y aplicar el manual."
   ],
   "correcta": 3,
   "explicacion": "Combina protección, ruta y debido proceso.\n\nFuente: Caso de elaboración propia (juicio situacional)",
@@ -3984,9 +3984,9 @@
   "enunciado": "¿Qué debe hacer el rector?",
   "opciones": [
    "Negar el cupo por esa razón.",
-   "Remitirlo a un colegio especial.",
-   "Matricularlo y gestionar los apoyos, ajustes razonables y el PIAR.",
-   "Matricularlo solo media jornada."
+   "Remitirlo a un colegio especializado que tenga docentes formados en autismo.",
+   "Matricularlo y gestionar los apoyos, los ajustes razonables y el PIAR.",
+   "Matricularlo solo media jornada mientras el colegio consigue apoyos."
   ],
   "correcta": 2,
   "explicacion": "Decreto 1421 de 2017: ninguna institución puede negar el cupo por discapacidad.\n\nFuente: Caso de elaboración propia (juicio situacional)",
@@ -4012,9 +4012,9 @@
   "contexto": "El colegio debe elaborar los PIAR de los estudiantes con discapacidad.",
   "enunciado": "¿Quién debe participar en su construcción?",
   "opciones": [
-   "Solo el docente de apoyo.",
+   "El docente de apoyo, con la valoración del médico tratante del estudiante.",
    "Los docentes de aula, el docente de apoyo, la familia y el estudiante.",
-   "Solo el rector.",
+   "El rector y el coordinador, que aprueban los ajustes del colegio.",
    "Un médico externo."
   ],
   "correcta": 1,
@@ -4041,10 +4041,10 @@
   "contexto": "Un docente pide modificar su horario para dictar clases en otro colegio privado en la misma franja.",
   "enunciado": "¿Qué debe responder el directivo?",
   "opciones": [
-   "Explicar que su jornada laboral en la institución no se puede cruzar con otra actividad.",
-   "Autorizarlo si cumple con sus horas en el otro colegio.",
+   "Que su jornada en la institución no se puede cruzar con otra actividad laboral.",
+   "Autorizarlo si cumple con sus horas en el otro colegio y no afecta sus clases.",
    "Autorizarlo si los estudiantes no se quejan.",
-   "Decirle que lo decida con su sindicato."
+   "Que lo decida con su sindicato, que regula las actividades adicionales."
   ],
   "correcta": 0,
   "explicacion": "La jornada del docente oficial es de dedicación en el colegio.\n\nFuente: Caso de elaboración propia (juicio situacional)",
@@ -4070,10 +4070,10 @@
   "contexto": "Un exalumno pide un certificado de notas de hace diez años.",
   "enunciado": "¿Qué debe hacer el colegio?",
   "opciones": [
-   "Negarlo porque pasó mucho tiempo.",
-   "Pedirle que lo busque él.",
+   "Negarlo, porque el colegio solo guarda los registros de los últimos cinco años.",
+   "Pedirle que lo solicite a la secretaría de educación, que guarda los archivos antiguos.",
    "Cobrarle un valor alto.",
-   "Expedirlo a partir del archivo académico, dentro del plazo de una petición de documentos."
+   "Expedirlo a partir del archivo académico, en el plazo de una petición de documentos."
   ],
   "correcta": 3,
   "explicacion": "Es su obligación de custodia y expedición.\n\nFuente: Caso de elaboración propia (juicio situacional)",
@@ -4128,9 +4128,9 @@
   "contexto": "Un estudiante agrede físicamente a otro y le causa una lesión que requiere incapacidad médica.",
   "enunciado": "¿Qué tipo de situación es y qué se debe hacer?",
   "opciones": [
-   "Tipo III; atender al afectado, informar a la familia y a la Policía de Infancia y Adolescencia, y reportar en el sistema.",
-   "Tipo I; mediar entre los dos.",
-   "Tipo II; mediación entre las familias.",
+   "Tipo III: atender al afectado, informar a la familia y a la Policía de Infancia y reportar.",
+   "Tipo I: mediar entre los dos estudiantes y acordar que no se vuelva a repetir.",
+   "Tipo II: hacer una mediación entre las familias y registrar el caso en el comité.",
    "No es situación de convivencia."
   ],
   "correcta": 0,
@@ -4215,9 +4215,9 @@
   "contexto": "Se conoce un caso de ciberacoso entre estudiantes del colegio que ocurre por fuera del horario escolar.",
   "enunciado": "¿Qué debe hacer el colegio?",
   "opciones": [
-   "Nada, porque ocurre fuera del colegio.",
-   "Atenderlo según la ruta, porque afecta a estudiantes y la convivencia escolar.",
-   "Pedir a las familias que lo resuelvan.",
+   "Nada, porque ocurre por fuera del colegio y del horario escolar.",
+   "Atenderlo según la ruta, porque afecta a estudiantes y a la convivencia.",
+   "Pedir a las familias que lo resuelvan, porque ocurre en sus casas.",
    "Prohibir las redes sociales."
   ],
   "correcta": 1,
@@ -4245,8 +4245,8 @@
   "enunciado": "¿Qué característica distingue el acoso escolar de un conflicto ocasional?",
   "opciones": [
    "Que hay una conducta repetida y un desequilibrio de poder entre las partes.",
-   "Que ocurre en el descanso.",
-   "Que hay gritos.",
+   "Que ocurre en lugares sin vigilancia, como el descanso o la salida.",
+   "Que hay agresiones verbales o físicas fuertes entre las partes.",
    "Que intervienen las familias."
   ],
   "correcta": 0,
@@ -4273,7 +4273,7 @@
   "contexto": "Una estudiante dice que la excluyen de todos los grupos de trabajo y del chat del curso.",
   "enunciado": "¿Cómo se debe considerar?",
   "opciones": [
-   "Como algo normal entre adolescentes.",
+   "Como algo normal entre adolescentes que se resuelve con el tiempo.",
    "Como un problema solo de la estudiante.",
    "Como un tema de las redes que no compete al colegio.",
    "Como una posible situación de acoso relacional que se debe atender."
@@ -4302,10 +4302,10 @@
   "contexto": "En un caso de acoso, la familia del agresor pide que no se informe nada a la otra familia.",
   "enunciado": "¿Qué debe hacer el colegio?",
   "opciones": [
-   "Aceptar para proteger al agresor.",
+   "Aceptar, para proteger al agresor y facilitar que cambie su conducta.",
    "Publicarlo en la cartelera.",
-   "Informar a ambas familias, protegiendo la intimidad de los estudiantes ante terceros.",
-   "No hacer nada."
+   "Informar a ambas familias, protegiendo la intimidad de los estudiantes.",
+   "Informar solo a la familia del agresor, que fue la que pidió reserva."
   ],
   "correcta": 2,
   "explicacion": "Garantiza los derechos de ambos.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
@@ -4331,9 +4331,9 @@
   "contexto": "",
   "enunciado": "¿Cuál de estas acciones es MÁS útil para prevenir el acoso en un curso?",
   "opciones": [
-   "Castigar fuertemente el primer caso para dar ejemplo.",
-   "Trabajar con el grupo habilidades sociales, empatía y el papel de los observadores.",
-   "Poner cámaras en los salones.",
+   "Castigar con fuerza el primer caso que se presente para dar ejemplo al grupo.",
+   "Trabajar con el grupo habilidades sociales, empatía y el papel de los testigos.",
+   "Poner cámaras en los salones y pasillos para vigilar a los estudiantes.",
    "Separar a los estudiantes por sexo."
   ],
   "correcta": 1,
@@ -4360,9 +4360,9 @@
   "contexto": "El manual prevé una sanción para un estudiante que dañó material del colegio.",
   "enunciado": "¿Qué debe garantizarse antes de imponerla?",
   "opciones": [
-   "Que el estudiante conozca los cargos, pueda presentar sus descargos y que la sanción sea proporcional.",
-   "Que el rector esté de acuerdo.",
-   "Que la familia pague el daño primero.",
+   "Que conozca los cargos, pueda presentar descargos y que la sanción sea proporcional.",
+   "Que el rector esté de acuerdo con la sanción y la firme antes de aplicarla.",
+   "Que la familia pague primero el daño causado al material del colegio.",
    "Que el docente lo confirme."
   ],
   "correcta": 0,
@@ -4447,10 +4447,10 @@
   "contexto": "Se quiere sancionar a un estudiante por una conducta que no está en el manual de convivencia.",
   "enunciado": "¿Qué principio lo impide?",
   "opciones": [
-   "Proporcionalidad.",
-   "Legalidad (tipicidad): solo se sanciona lo previsto previamente.",
+   "Proporcionalidad: la sanción debe ser acorde a la falta.",
+   "Legalidad (tipicidad): solo se sanciona lo previsto antes.",
    "Buena fe.",
-   "Igualdad."
+   "Igualdad: todos deben recibir la misma sanción."
   ],
   "correcta": 1,
   "explicacion": "Las faltas y sanciones deben estar en el manual.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
@@ -4477,9 +4477,9 @@
   "enunciado": "¿Qué busca el enfoque restaurativo frente a una falta?",
   "opciones": [
    "Reparar el daño, responsabilizar a quien lo causó y restablecer las relaciones.",
-   "Castigar para que no se repita.",
+   "Castigar la falta con firmeza para que el estudiante no la vuelva a cometer.",
    "Olvidar lo ocurrido.",
-   "Que el afectado perdone sin más."
+   "Que el afectado perdone al agresor para cerrar el conflicto de una vez."
   ],
   "correcta": 0,
   "explicacion": "Es el centro del enfoque restaurativo.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
@@ -4505,10 +4505,10 @@
   "contexto": "Un estudiante rayó el pupitre de un compañero.",
   "enunciado": "¿Cuál es una medida restaurativa?",
   "opciones": [
-   "Suspenderlo tres días.",
-   "Bajarle la nota de comportamiento sin hablar.",
+   "Suspenderlo tres días para que reflexione sobre lo que hizo.",
+   "Bajarle la nota de comportamiento del período sin hablar con él.",
    "Cambiarlo de curso.",
-   "Que reconozca el daño, converse con el afectado y repare el pupitre."
+   "Que reconozca el daño, hable con el afectado y repare el pupitre."
   ],
   "correcta": 3,
   "explicacion": "Repara el daño y la relación.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
@@ -4534,10 +4534,10 @@
   "contexto": "",
   "enunciado": "¿En cuál situación NO es apropiado un encuentro restaurativo cara a cara?",
   "opciones": [
-   "Cuando dos estudiantes discutieron por un juego.",
+   "Cuando dos estudiantes discutieron por un juego en el descanso.",
    "Cuando un estudiante dañó un objeto.",
-   "Cuando hay un desequilibrio de poder grave o riesgo para la víctima, como en un abuso.",
-   "Cuando hubo un insulto ocasional."
+   "Cuando hay un desequilibrio de poder grave o riesgo para la víctima.",
+   "Cuando hubo un insulto ocasional entre dos compañeros de curso."
   ],
   "correcta": 2,
   "explicacion": "No se fuerza un encuentro que revictimice.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
@@ -4593,8 +4593,8 @@
   "enunciado": "¿Qué se puede decir de esa norma?",
   "opciones": [
    "Vulnera derechos fundamentales y no se puede aplicar.",
-   "Es válida si la aprobó el consejo directivo.",
-   "Es válida si la familia firmó el manual.",
+   "Es válida si la aprobó el consejo directivo con la participación de la comunidad.",
+   "Es válida si la familia firmó el manual al momento de la matrícula.",
    "Solo aplica en colegios privados."
   ],
   "correcta": 0,
@@ -4621,8 +4621,8 @@
   "contexto": "",
   "enunciado": "Según la Ley 1620, el manual de convivencia debe incluir:",
   "opciones": [
-   "Solo las sanciones.",
-   "Solo los horarios.",
+   "Solo las faltas y sanciones disciplinarias que aplica el colegio.",
+   "Los horarios, el uniforme y las normas de presentación personal.",
    "Las notas de los estudiantes.",
    "Las situaciones tipo I, II y III y los protocolos para atenderlas."
   ],
@@ -4650,10 +4650,10 @@
   "contexto": "Un colegio quiere actualizar su manual de convivencia.",
   "enunciado": "¿Cómo debe hacerse?",
   "opciones": [
-   "El rector lo redacta y lo publica.",
+   "El rector lo redacta con los coordinadores y lo publica en la página del colegio.",
    "Copiándolo de otro colegio.",
    "Con participación de la comunidad educativa y adopción del consejo directivo.",
-   "Lo decide la asociación de padres."
+   "Lo decide la asociación de padres en una asamblea general con votación."
   ],
   "correcta": 2,
   "explicacion": "Es una construcción participativa.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
@@ -4679,10 +4679,10 @@
   "contexto": "",
   "enunciado": "¿Cuál es una acción de prevención en convivencia escolar?",
   "opciones": [
-   "Sancionar a quien agrede.",
-   "Identificar los riesgos del contexto y trabajar con anticipación con los grupos en riesgo.",
+   "Sancionar a quien agrede para que los demás estudiantes no lo imiten.",
+   "Identificar los riesgos del contexto y trabajar con anticipación con los grupos.",
    "Llamar a la policía.",
-   "Hacer seguimiento a un caso."
+   "Hacer seguimiento a un caso ya atendido para verificar los compromisos."
   ],
   "correcta": 1,
   "explicacion": "Ley 1620, art. 30.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
@@ -4708,9 +4708,9 @@
   "contexto": "En un colegio aumentan las peleas a la salida.",
   "enunciado": "¿Qué acción preventiva es más adecuada?",
   "opciones": [
-   "Organizar acompañamiento en la salida y trabajar con los cursos en manejo de conflictos.",
-   "Expulsar a los que pelean.",
-   "Cerrar el colegio más temprano.",
+   "Acompañar la salida y trabajar con los cursos el manejo de conflictos.",
+   "Expulsar a los estudiantes que pelean para que sirva de ejemplo.",
+   "Cerrar el colegio más temprano para que no se encuentren en la salida.",
    "Ignorarlo porque es afuera."
   ],
   "correcta": 0,
@@ -4737,8 +4737,8 @@
   "contexto": "",
   "enunciado": "Un ejemplo de acción de promoción de la convivencia es:",
   "opciones": [
-   "Atender una pelea.",
-   "Remitir un caso al ICBF.",
+   "Atender una pelea entre estudiantes siguiendo el protocolo del manual.",
+   "Remitir un caso de vulneración de derechos al ICBF para su atención.",
    "Sancionar a un estudiante.",
    "Desarrollar proyectos de educación para la ciudadanía y los derechos humanos."
   ],
@@ -4766,10 +4766,10 @@
   "contexto": "Después de un conflicto entre dos cursos, el coordinador quiere reparar el ambiente.",
   "enunciado": "¿Qué es más adecuado?",
   "opciones": [
-   "Castigar a ambos cursos sin descanso.",
+   "Castigar a ambos cursos sin descanso durante una semana para que reflexionen.",
    "No volver a mencionarlo.",
-   "Organizar un círculo de diálogo con representantes de ambos cursos para acordar compromisos.",
-   "Separar los horarios de descanso para siempre."
+   "Hacer un círculo de diálogo con representantes de ambos cursos para acordar compromisos.",
+   "Separar los horarios de descanso de los dos cursos durante el resto del año."
   ],
   "correcta": 2,
   "explicacion": "Estrategia restaurativa grupal.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",

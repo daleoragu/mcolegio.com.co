@@ -1,33 +1,23 @@
-mejoras-mcolegio 0265 — 161 preguntas nuevas para todos los cursos del concurso docente
-=======================================================================================
+MEJORAS MCOLEGIO 0271
+=====================
 
-ANTES DE COPIAR
-- Instale primero los zips 0255 a 0264 si aún no lo ha hecho (0262 trae la migración 0048).
-
-¡ESTE ZIP TRAE MIGRACIÓN! (0049)
-- Después de copiar los archivos, ejecute:
-      python manage.py migrate
-  primero en su computador y luego en DigitalOcean (consola de la app).
+Instale antes los zips 0255 a 0270 (el 0270 es necesario: este archivo
+usa una función del tanda10_areas.py que viene en el 0270).
+Este zip NO trae migración.
 
 QUÉ TRAE
-- 161 preguntas propias en las unidades que comparten todos los cursos. Cada una con pistas y con la explicación
-  de por qué cada opción es correcta o incorrecta:
-  * Competencias básicas (razonamiento cuantitativo): 64. Cada respuesta incorrecta sale de un error típico.
-  * Lectura crítica: 30, sobre seis textos propios (tareas, lectura juvenil, repitencia, celulares, rúbricas,
-    participación de las familias).
-  * Juicio situacional: 43 casos, 23 del docente de aula y 20 de directivos.
-  * Convivencia escolar (directivos y orientador): 24.
-- Las heredan todos los cursos: por ejemplo, un docente de lenguaje ve los casos nuevos del docente de aula.
-  Con esto Competencias básicas pasa de 38 a 102 preguntas.
-- Las tablas dentro del contexto de una pregunta ahora se ven como tabla en la práctica y en el cuadernillo.
+- Concurso docente: 16 videos de pizarra más (de 102 a 118), uno por
+  cada unidad de área: didáctica y evaluación de artística, educación
+  física, economía, ética, filosofía, física, química, naturales,
+  sociales, tecnología y religión; niveles del Marco Común (inglés),
+  competencias del lenguaje, principios del preescolar, Estándares y
+  DBA en primaria, y el orientador en la Ley 1620.
 
 ARCHIVOS
-- Nuevos:      concurso/datos/preguntas_comunes.json
-               concurso/migrations/0049_banco_unidades_comunes.py
-- Modificados: concurso/banco.py, concurso/cuadernillo.py, concurso/templates/concurso/cuadernillo.html,
-               concurso/static/concurso/concurso.js
+- concurso/guiones/tanda11_areas.py
 
 DESPUÉS DE COPIAR
-- python manage.py migrate, y recargue la página con Ctrl+F5 (cambió concurso.js).
+1. No hace falta migrate.
+2. Reinicie la app (DigitalOcean lo hace al desplegar) y Ctrl+F5.
 
-No incluye config/settings.py: conserve el suyo.
+No incluye config/settings.py.

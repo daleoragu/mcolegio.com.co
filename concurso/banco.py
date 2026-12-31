@@ -30,6 +30,12 @@ ETICA = BASE.parent / 'preguntas_etica.json'
 RELIGION = BASE.parent / 'preguntas_religion.json'
 # Unidades comunes a todos los cursos (básicas, lectura crítica, juicio situacional y convivencia): segundo lote.
 COMUNES = BASE.parent / 'preguntas_comunes.json'
+# Unidades propias de cada área: segundo lote (primaria, preescolar, lenguaje, inglés, naturales y sociales).
+AREAS_2 = BASE.parent / 'preguntas_areas_2.json'
+# Tercer lote: física, química, filosofía, economía, educación física, artística, tecnología, ética, religión y orientación.
+AREAS_3 = BASE.parent / 'preguntas_areas_3.json'
+# Saberes pedagógicos: segundo lote (modelos, cooperativo, motivación, familias, convivencia en el aula, TIC…).
+PEDAGOGICA_2 = BASE.parent / 'preguntas_pedagogica_2.json'
 
 
 def separar_por_que(explicacion, opciones):
@@ -133,7 +139,7 @@ def cargar_todo(modelo=Pregunta):
     return sum(cargar_base(modelo, archivo=a) for a in (BASE, ESTUDIO_PREGUNTAS, AMPLIACION, ORIENTACION, LENGUAJE,
                                                          PREESCOLAR, PRIMARIA, INGLES, NATURALES, FISICA,
                                                          QUIMICA, SOCIALES, FILOSOFIA, ECONOMIA, DEPORTE, ARTISTICA, TECNOLOGIA,
-                                                         ETICA, RELIGION, COMUNES)
+                                                         ETICA, RELIGION, COMUNES, AREAS_2, AREAS_3, PEDAGOGICA_2)
                if a.exists())
 
 
