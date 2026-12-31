@@ -1131,3 +1131,41 @@ class CapacitacionesPorCargo(TestCase):
         self.assertContains(self.client.get('/concurso/documentos/?ruta=rural'), 'Anexo Técnico')
         self.assertEqual(self.client.get('/concurso/unidad/ingles/disc_ingles/').status_code, 200)
         self.assertEqual(self.client.get('/concurso/unidad/ingles/disciplinar/').status_code, 404)
+
+
+class MisCapacitaciones(TestCase):
+    """Portada de Capacitaciones: bienvenida y «Mis capacitaciones» guardadas."""
+    def setUp(self):
+        self.doc = User.objects.create_user('profe_mias', password='x')
+        self.client.force_login(self.doc)
+
+    def _mias(self):
+        from concurso.models import ProgresoConcurso
+        return ProgresoConcurso.objects.get(usuario=self.doc).datos.get('mias')
+
+    def test_portada_con_bienvenida_y_vacia(self):
+        r = self.client.get('/concurso/capacitaciones/')
+        self.assertContains(r, 'Le damos la bienvenida a este espacio de mcolegio')
+        self.assertContains(r, 'Queremos y creemos en su mejora constante.')
+        self.assertContains(r, 'Todavía no ha guardado ninguna capacitación.')
+        self.assertContains(r, 'Guardar Docente de inglés en Mis capacitaciones')
+
+    def test_guardar_quitar_y_abrir(self):
+        r = self.client.post('/concurso/capacitaciones/mias/', {'ruta': 'ingles', 'accion': 'guardar'})
+        self.assertRedirects(r, '/concurso/capacitaciones/#mias', fetch_redirect_response=False)
+        self.assertEqual(self._mias(), ['ingles'])
+        # Abrir una capacitación también la guarda, y el progreso del navegador no la borra.
+        self.client.get('/concurso/curso/coordinador/')
+        self.assertEqual(self._mias(), ['ingles', 'coordinador'])
+        self.client.post('/concurso/guardar/', '{"ruta": "coordinador"}', content_type='application/json')
+        self.assertEqual(self._mias(), ['ingles', 'coordinador'])
+        r = self.client.get('/concurso/capacitaciones/')
+        self.assertContains(r, 'Quitar Docente de inglés de Mis capacitaciones')
+        self.assertContains(r, 'La última que abrió')
+        self.client.post('/concurso/capacitaciones/mias/', {'ruta': 'ingles', 'accion': 'quitar'})
+        self.assertEqual(self._mias(), ['coordinador'])
+        self.assertEqual(self.client.post('/concurso/capacitaciones/mias/', {'ruta': 'nada', 'accion': 'guardar'}).status_code, 404)
+
+    def test_el_menu_capacitar_lleva_a_la_portada(self):
+        from salon_digital.espacios import ESPACIOS
+        self.assertIn(('capacitaciones', 'Capacitaciones', 'fa-graduation-cap', 'concurso:escoger'), ESPACIOS)

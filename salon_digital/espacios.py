@@ -13,7 +13,7 @@ ESPACIOS = [
     ('estudiantes', 'Mis Estudiantes', 'fa-users', 'aula:inicio'),
     ('planeacion', 'Planeación', 'fa-wand-magic-sparkles', 'materiales:lista'),
     ('evaluaciones', 'Evaluaciones', 'fa-clipboard-check', 'puntoexacto:lista'),
-    ('capacitaciones', 'Capacitaciones', 'fa-graduation-cap', 'concurso:inicio'),
+    ('capacitaciones', 'Capacitaciones', 'fa-graduation-cap', 'concurso:escoger'),
 ]
 
 SECCIONES = {
@@ -112,7 +112,7 @@ LATERAL = {
                              ('Mis exámenes', 'fa-clipboard-check', 'puntoexacto:lista', True),
                              ('Pruebas tipo Icfes', 'fa-route', 'concurso:camino_simulacros', True),
                              ('Muro de la Sala', 'fa-newspaper', '/chat/colegas/muro/', True),
-                             ('Capacitaciones', 'fa-graduation-cap', 'concurso:inicio', True)]),
+                             ('Capacitaciones', 'fa-graduation-cap', 'concurso:escoger', True)]),
     ],
     'planeacion': [
         ('Crear', [('Nuevo documento', 'fa-file-circle-plus', '/materiales/?ver=crear&plantilla=1', False),

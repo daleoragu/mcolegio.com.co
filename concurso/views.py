@@ -45,6 +45,9 @@ def limpiar(d):
     """Deja solo lo que el progreso puede tener, con tamaños y valores acotados."""
     d = d if isinstance(d, dict) else {}
     salida = {'p': {}, 'sim': [], 'dias': {}, 'ruta': d.get('ruta') if d.get('ruta') in RUTAS else ''}
+    # «Mis capacitaciones»: las que la persona guardó (o abrió), en el orden en que las fue escogiendo.
+    mias = d.get('mias') if isinstance(d.get('mias'), list) else []
+    salida['mias'] = list(dict.fromkeys(r for r in mias[:60] if isinstance(r, str) and r in RUTAS))[:30]
     for k, v in list((d.get('p') or {}).items())[:20000]:
         if not str(k).isdigit() or not isinstance(v, dict):
             continue
@@ -135,8 +138,10 @@ def curso(request, ruta):
         raise Http404
     progreso, _ = ProgresoConcurso.objects.get_or_create(usuario=request.user)
     datos = progreso.datos if isinstance(progreso.datos, dict) else {}
-    if datos.get('ruta') != ruta:
+    mias = limpiar(datos)['mias']
+    if datos.get('ruta') != ruta or ruta not in mias:
         datos['ruta'] = ruta
+        datos['mias'] = mias + [ruta] if ruta not in mias else mias
         progreso.datos = datos
         progreso.save()
     return _inicio(request, ruta)
@@ -181,10 +186,41 @@ def escoger(request):
     if not puede_entrar(request.user):
         raise Http404
     progreso = ProgresoConcurso.objects.filter(usuario=request.user).first()
-    actual = limpiar(progreso.datos if progreso else {})['ruta']
+    prog = limpiar(progreso.datos if progreso else {})
+    resumen = _resumen_rutas()
+    por_id = {r['id']: r for r in _enlaces(request, [dict(r) for r in resumen])}
+    mias = []
+    for r in prog['mias']:
+        if r in por_id:
+            simulacros = sum(1 for x in prog['sim'] if x['r'] == r)
+            mias.append(dict(por_id[r], simulacros=simulacros, actual=r == prog['ruta']))
     return render(request, 'concurso/escoger.html', {
-        'base': _base(request), 'catalogo': _catalogo(request, _resumen_rutas()), 'actual': actual,
+        'base': _base(request), 'catalogo': _catalogo(request, resumen), 'actual': prog['ruta'],
+        'mias': mias, 'mias_ids': prog['mias'],
     })
+
+
+@require_POST
+@login_required
+def mias(request):
+    """Guarda o quita una capacitación de «Mis capacitaciones» y vuelve a la portada."""
+    if not puede_entrar(request.user):
+        raise Http404
+    ruta, accion = request.POST.get('ruta', ''), request.POST.get('accion', '')
+    if ruta not in RUTAS or accion not in ('guardar', 'quitar'):
+        raise Http404
+    progreso, _ = ProgresoConcurso.objects.get_or_create(usuario=request.user)
+    datos = progreso.datos if isinstance(progreso.datos, dict) else {}
+    lista = [r for r in limpiar(datos)['mias'] if r != ruta]
+    if accion == 'guardar':
+        lista.append(ruta)
+    datos['mias'] = lista[-30:]
+    progreso.datos = datos
+    progreso.save()
+    nombre = RUTAS[ruta]['nombre']
+    messages.success(request, f'«{nombre}» quedó en Mis capacitaciones.' if accion == 'guardar'
+                     else f'Quitamos «{nombre}» de Mis capacitaciones. Su avance se conserva.')
+    return redirect(reverse('concurso:escoger') + ('#mias' if accion == 'guardar' else ''))
 
 
 def _enlaces(request, lista):
@@ -283,7 +319,7 @@ def guardar(request):
     # El tiempo de estudio, los videos vistos, las guías y textos leídos y los puntajes de las presentaciones los lleva
     # solo el servidor (vista «tiempo»), para que una pestaña vieja no borre lo que sumó otra.
     viejos = limpiar(progreso.datos)
-    for k in ('seg', 'v', 'g', 'x', 'pr'):
+    for k in ('seg', 'v', 'g', 'x', 'pr', 'mias'):
         nuevos[k] = viejos[k]
     progreso.datos = nuevos
     progreso.save()

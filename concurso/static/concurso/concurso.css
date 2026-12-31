@@ -690,3 +690,53 @@ span.cd-estrella{cursor:default}
 .cd-sim-linea small{font-size:.7rem;color:#6b7280}
 
 .cd-u-tit{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* Portada de Capacitaciones: bienvenida, «Mis capacitaciones» y el catálogo. */
+.cd-bien{display:flex;gap:18px;align-items:flex-start;background:linear-gradient(135deg,#eef2ff 0%,#faf5ff 55%,#fef9c3 100%);border:1px solid #e0e7ff;border-radius:20px;padding:26px 26px 22px;margin-bottom:22px}
+.cd-bien-sello{flex:none;width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#1e3a8a,#7c3aed);color:#fde68a;display:flex;align-items:center;justify-content:center;font-size:1.9rem;box-shadow:0 10px 24px rgba(79,70,229,.25)}
+.cd-bien-txt{min-width:0;flex:1}
+.cd-bien-miga{margin:0 0 4px;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6366f1}
+.cd-bien h1{font-size:1.65rem;font-weight:800;line-height:1.2;margin:0 0 6px;color:#1e1b4b}
+.cd-bien-lema{font-size:1.1rem;font-weight:700;color:#7c3aed;margin:0 0 8px}
+.cd-bien-par{color:#334155;margin:0 0 12px;max-width:62ch}
+.cd-bien-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.cd-bien-chips li{background:#fff;border:1px solid #e0e7ff;border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600;color:#3730a3}
+.cd-bien-chips i{margin-right:6px;color:#7c3aed}
+.cd-sec-tit{font-size:1.15rem;font-weight:800;color:#1e1b4b;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.cd-sec-tit>i{color:#7c3aed}
+.cd-sec-tit small{background:#ede9fe;color:#5b21b6;border-radius:999px;padding:1px 9px;font-size:.78rem}
+.cd-mias{margin-bottom:26px;scroll-margin-top:80px}
+.cd-mias-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.cd-mia{display:flex;align-items:stretch;background:#fff;border:1px solid #e2e8f0;border-radius:14px;min-width:0;transition:border-color .15s,box-shadow .15s}
+.cd-mia:hover{border-color:#a5b4fc;box-shadow:0 8px 20px rgba(30,58,138,.1)}
+.cd-mia.actual{border-color:#7c3aed;box-shadow:0 0 0 3px #ede9fe}
+.cd-mia-ent{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:14px;color:inherit;text-decoration:none;flex-wrap:wrap}
+.cd-mia-ic{flex:none;width:46px;height:46px;border-radius:12px;background:#eef2ff;color:#4f46e5;display:flex;align-items:center;justify-content:center;font-size:1.25rem}
+.cd-mia.actual .cd-mia-ic{background:linear-gradient(135deg,#1e3a8a,#7c3aed);color:#fff}
+.cd-mia-txt{flex:1 1 150px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cd-mia-txt b{color:#1e1b4b;line-height:1.25}
+.cd-mia-txt small{color:#64748b}
+.cd-mia-ir{flex:none;margin-left:auto;background:#4f46e5;color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.85rem}
+.cd-mia-ent:hover .cd-mia-ir{background:#4338ca}
+.cd-mia-quitar{display:flex}
+.cd-mia-quitar button{border:0;border-left:1px solid #f1f5f9;background:none;color:#94a3b8;width:38px;border-radius:0 14px 14px 0}
+.cd-mia-quitar button:hover,.cd-mia-quitar button:focus-visible{background:#fef2f2;color:#dc2626}
+.cd-mias-vacio{display:flex;gap:12px;align-items:center;border:1px dashed #c7d2fe;background:#f8fafc;border-radius:14px;padding:16px;color:#475569}
+.cd-mias-vacio>i{font-size:1.5rem;color:#a5b4fc}
+.cd-mias-vacio b{display:block;color:#1e1b4b}
+.cd-mias-vacio small{display:block}
+.cd-esc-guardar{display:flex}
+.cd-esc-guardar button{border:0;border-left:1px solid #f1f5f9;background:none;color:#64748b;width:40px}
+.cd-esc-guardar button:hover,.cd-esc-guardar button:focus-visible{background:#f5f3ff;color:#7c3aed}
+.cd-esc-guardar button.guardada{color:#7c3aed}
+@media (max-width:575px){
+  .cd-bien{flex-direction:column;padding:20px 18px;gap:12px}
+  .cd-bien-sello{width:52px;height:52px;font-size:1.5rem}
+  .cd-bien h1{font-size:1.35rem}
+  /* Con capacitaciones guardadas, la bienvenida se acorta para que «Mis capacitaciones» quede a la vista. */
+  .cd-bien.con-mias{flex-direction:row;align-items:center;padding:16px}
+  .cd-bien.con-mias .cd-bien-sello{width:44px;height:44px;font-size:1.25rem;border-radius:12px}
+  .cd-bien.con-mias h1{font-size:1.1rem;margin-bottom:2px}
+  .cd-bien.con-mias .cd-bien-lema{font-size:.92rem;margin:0}
+  .cd-bien.con-mias .cd-bien-par,.cd-bien.con-mias .cd-bien-chips,.cd-bien.con-mias .cd-bien-miga{display:none}
+}
