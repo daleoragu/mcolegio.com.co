@@ -9,7 +9,7 @@ from django.shortcuts import get_object_or_404, redirect
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from . import animaplano, bancos_juegos, instrucciones, logica
+from . import animaplano, bancos_grado, bancos_juegos, instrucciones, logica
 from .invertida import leer_preguntas
 from .juegos import nota as nota_de
 from .models import JuegoAula, ResultadoJuegoAula
@@ -113,9 +113,10 @@ def gamificacion(request, pk):
     else:
         for j in juegos:
             j.n_resultados = j.resultados.count()
-    datos = {'juegos': juegos, 'tipos': [(k, n, DESCRIPCIONES[k], instrucciones.arcade(k)) for k, n in JuegoAula.TIPOS], 'bancos': bancos_juegos.BANCOS,
+    datos = {'juegos': juegos, 'tipos': [(k, n, DESCRIPCIONES[k], instrucciones.arcade(k)) for k, n in JuegoAula.TIPOS], 'bancos': bancos_juegos.para_aula(aula),
              'figuras': [(k, n) for k, (n, _) in animaplano.FIGURAS.items()], 'operaciones': animaplano.OPERACIONES,
              'max_opciones': {k: JuegoAula.MAX_OPCIONES.get(k, 4) for k, _ in JuegoAula.TIPOS}}
+    datos['primer_banco'] = next(iter(datos['bancos']))
     if c.es_docente:
         datos.update(_datos_planilla(aula))
         datos['opciones_para'] = logica.opciones_para(aula)
@@ -339,7 +340,9 @@ def juego_analisis(request, pk, jid):
 def practica(request, pk, tipo, banco):
     """Práctica libre con los bancos de prueba: para todos, sin nota."""
     c = _ctx(request, pk)
-    if tipo not in dict(JuegoAula.TIPOS) or banco not in bancos_juegos.BANCOS:
+    propias = bancos_grado.del_docente(c.aula, 60) if banco == bancos_grado.PROFE else []
+    nombre_banco = 'Preguntas de su docente' if propias else bancos_juegos.nombre(banco)
+    if tipo not in dict(JuegoAula.TIPOS) or not nombre_banco:
         raise Http404
     if tipo == 'animaplano':          # una figura al azar con operaciones de las cuatro
         preguntas = leer_preguntas(animaplano.generar(random.choice(list(animaplano.FIGURAS)), 'mixtas'), MAX_PREGUNTAS)
@@ -350,15 +353,15 @@ def practica(request, pk, tipo, banco):
     if tipo == 'tanques':
         if banco == 'factorizacion':        # los 6 temas del juego original, cada uno su nivel
             return _tanques(request, c, [], False, 'Factorización', None, banco_propio=True)
-        preguntas = [dict(p, i=i) for i, p in enumerate(bancos_juegos.preguntas(banco, 25))]
-        return _tanques(request, c, preguntas, False, bancos_juegos.BANCOS[banco], None)
+        preguntas = [dict(p, i=i) for i, p in enumerate(propias[:25] or bancos_juegos.preguntas(banco, 25))]
+        return _tanques(request, c, preguntas, False, nombre_banco, None)
     cuantas = {'escape': 8, 'penaltis': 30, 'tenis': 40, 'unir': 10, 'dibujo': 16, 'boxeo': 40}.get(tipo, 12)
-    preguntas = bancos_juegos.preguntas(banco, cuantas)
+    preguntas = propias[:cuantas] or bancos_juegos.preguntas(banco, cuantas)
     return _render(request, c, 'aula/juego.html', _con_instrucciones({
         'juego': None, 'tipo': tipo, 'nombre_juego': dict(JuegoAula.TIPOS)[tipo], 'segundos': 20 if tipo != 'escape' else 12,
         'minutos': 3, 'preguntas': [dict(p, i=i) for i, p in enumerate(preguntas)], 'guarda': False,
         'jugadores': _jugadores(request, tipo), 'dos_jugadores': tipo in JuegoAula.DOS_JUGADORES,
-        'banco': bancos_juegos.BANCOS[banco], 'tema': f'{banco} {_tema(c.aula)}',
+        'banco': nombre_banco, 'tema': f'{banco} {_tema(c.aula)}',
         'ritmo': JuegoAula.RITMO.get(request.GET.get('velocidad'), 1), 'velocidad': request.GET.get('velocidad') if request.GET.get('velocidad') in JuegoAula.RITMO else 'normal',
         'elegir_velocidad': True, 'velocidades': JuegoAula.VELOCIDADES}), 'gamificacion')
 

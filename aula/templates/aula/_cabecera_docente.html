@@ -23,8 +23,8 @@ la barra Inicio · Muro · Calificar · Estudiantes. En el computador sigue la f
     .esp-abajo { display: none !important; }
   }
 </style>
-<div class="ad-cab" style="--clase: {{ aula.tema.color }}">
-  <img class="dibujo" src="{{ aula.tema.dibujo }}" alt="" width="128" height="128">
+<div class="ad-cab" style="--clase: {{ aula.tema.color }};{% if aula.tema.portada %} background-image: linear-gradient(90deg, rgba(0,0,0,.28), transparent 65%), url('{{ aula.tema.portada }}'); background-size: cover; background-position: right center;{% endif %}">
+  {% if not aula.tema.portada %}<img class="dibujo" src="{{ aula.tema.dibujo }}" alt="" width="128" height="128">{% endif %}
   <div class="flex-grow-1" style="min-width:0">
     <h1>{{ aula.titulo }}</h1>
     <div class="sub">{{ aula.subtitulo }}{% if aula.grupo_id %}<span class="d-inline-block mt-1 ms-md-1">Código <span class="codigo">{{ aula.grupo.codigo }}</span></span>{% endif %}</div>
@@ -32,6 +32,7 @@ la barra Inicio · Muro · Calificar · Estudiantes. En el computador sigue la f
   <div class="dropdown">
     <button class="mas" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Más opciones de la clase"><i class="fas fa-ellipsis-vertical"></i></button>
     <ul class="dropdown-menu dropdown-menu-end">
+      <li><a class="dropdown-item" href="{% url 'aula:personalizar' aula.pk %}"><i class="fas fa-palette fa-fw me-2"></i>Personalizar la clase</a></li>
       {% if aula.grupo_id %}<li><a class="dropdown-item" href="{% url 'salon_digital:ver_grupo' aula.grupo_id %}"><i class="fas fa-users fa-fw me-2"></i>Estudiantes y contraseñas</a></li>
       <li><a class="dropdown-item" href="{% url 'salon_digital:tarjetas_grupo' aula.grupo_id %}" target="_blank"><i class="fas fa-id-card fa-fw me-2"></i>Tarjetas de acceso</a></li>{% endif %}
       <li><a class="dropdown-item" href="{% url 'aula:instrumentos' %}"><i class="fas fa-list-check fa-fw me-2"></i>Mis rúbricas</a></li>

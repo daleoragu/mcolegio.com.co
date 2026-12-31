@@ -52,6 +52,12 @@ class Aula(models.Model):
     # Preguntas que pone el docente para las mascotas de la clase (mismo formato que los juegos).
     preguntas_mascota = models.JSONField(default=list, blank=True)
     texto_preguntas_mascota = models.TextField(blank=True)
+    # Personalizar la clase: color y portada del encabezado, y el grado y el área que usan los juegos.
+    color = models.CharField(max_length=7, blank=True)
+    portada = models.CharField(max_length=40, blank=True)
+    grado = models.SmallIntegerField(null=True, blank=True)
+    area = models.CharField(max_length=12, blank=True)
+    usar_mi_banco = models.BooleanField(default=False, verbose_name='Usar mis preguntas del banco en la práctica libre')
     creada = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -64,6 +70,42 @@ class Aula(models.Model):
     @property
     def es_salon(self):
         return self.grupo_id is not None
+
+    @property
+    def grado_detectado(self):
+        """El grado que se reconoce solo: el del curso del colegio o el que dice el nombre («7-01», «1104», «Séptimo B»)."""
+        from .temas import grado_de_nombre
+        if self.asignacion_id:
+            curso = self.asignacion.curso
+            return curso.grado if curso.grado is not None else grado_de_nombre(curso.nombre)
+        return grado_de_nombre(self.grupo.nombre) if self.grupo_id else None
+
+    @property
+    def grado_clase(self):
+        """El que escogió el docente o, si no, el detectado."""
+        return self.grado if self.grado is not None else self.grado_detectado
+
+    @property
+    def nombre_grado(self):
+        from .bancos_grado import nombre_grado
+        return nombre_grado(self.grado_clase) if self.grado_clase is not None else ''
+
+    @property
+    def area_detectada(self):
+        from .temas import area_de_nombre
+        if self.asignacion_id:
+            return area_de_nombre(self.asignacion.materia.nombre)
+        return area_de_nombre(f'{self.grupo.nombre} {self.grupo.descripcion}') if self.grupo_id else ''
+
+    @property
+    def area_clase(self):
+        return self.area or self.area_detectada
+
+    @property
+    def docente_usuario(self):
+        if self.asignacion_id:
+            return self.asignacion.docente.user if self.asignacion.docente_id else None
+        return self.grupo.propietario.usuario if self.grupo_id else None
 
     @property
     def tema(self):

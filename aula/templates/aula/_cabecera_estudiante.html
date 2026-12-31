@@ -33,8 +33,8 @@
     .esp-abajo { display: none !important; }
   }
 </style>
-<div class="ae-cab" style="--clase: {{ aula.tema.color }}">
-  <img class="dibujo" src="{{ aula.tema.dibujo }}" alt="" width="128" height="128">
+<div class="ae-cab" style="--clase: {{ aula.tema.color }};{% if aula.tema.portada %} background-image: linear-gradient(90deg, rgba(0,0,0,.28), transparent 65%), url('{{ aula.tema.portada }}'); background-size: cover; background-position: right center;{% endif %}">
+  {% if not aula.tema.portada %}<img class="dibujo" src="{{ aula.tema.dibujo }}" alt="" width="128" height="128">{% endif %}
   <div class="flex-grow-1" style="min-width:0">
     <h1>{{ aula.titulo }}</h1>
     <div class="sub text-truncate">{{ aula.subtitulo }}{% if c.nombre %} · {{ c.nombre }}{% endif %}</div>

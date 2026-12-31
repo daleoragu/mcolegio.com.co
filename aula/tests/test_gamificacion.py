@@ -517,4 +517,8 @@ class Gamificacion(ColegioDePrueba):
         from aula.planilla_preguntas import banco_olimpiada
         de9 = {p['texto'] for p in banco_olimpiada() if p['grado'] == 9}
         self.assertTrue(all(p['texto'] in de9 for p in r.context['preguntas']))
-        self.assertContains(self.cliente(self.ana.user).get(f'{self.base}/'), 'OLIMPIADA DE MATEMÁTICAS 11.º')
+        # Solo sale la olimpiada del grado de la clase
+        Aula.objects.filter(pk=self.aula.pk).update(grado=11)
+        r = self.cliente(self.ana.user).get(f'{self.base}/')
+        self.assertContains(r, 'OLIMPIADA DE MATEMÁTICAS 11.º')
+        self.assertNotContains(r, 'OLIMPIADA DE MATEMÁTICAS 6.º')

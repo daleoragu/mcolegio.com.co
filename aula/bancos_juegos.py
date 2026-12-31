@@ -94,7 +94,35 @@ def _olimpiada(grado):
     return [{'texto': p['texto'], 'opciones': [dict(o) for o in p['opciones']], 'tema': p['tema']} for p in banco_olimpiada() if p['grado'] == grado]
 
 
+def nombre(banco):
+    """El nombre de un banco (los de siempre o los de un grado, «g7-naturales»); None si no existe."""
+    from . import bancos_grado
+    return BANCOS.get(banco) or (bancos_grado.nombre(banco) if bancos_grado.leer_clave(banco) else None)
+
+
+def para_aula(aula):
+    """{clave: nombre} de los bancos de la práctica libre: primero los del grado de la clase y, de los de siempre,
+    los que le sirven a ese grado. Sin grado conocido, los de siempre."""
+    from . import bancos_grado
+    grado = aula.grado_clase
+    salida = {}
+    if bancos_grado.del_docente(aula, 1):
+        salida[bancos_grado.PROFE] = 'Preguntas de su docente'
+    if grado is None:
+        return {**salida, **BANCOS}
+    salida.update(bancos_grado.bancos_de(grado, aula.area_clase))
+    for clave in (f'olimpiada{grado}', f'calculo{grado}', 'factorizacion' if grado in (8, 9) else ''):
+        if clave in BANCOS:
+            salida[clave] = BANCOS[clave]
+    if grado >= 3:
+        salida['colombia'] = BANCOS['colombia']
+    return salida
+
+
 def preguntas(banco, n=10):
+    if banco.startswith('g'):
+        from . import bancos_grado
+        return bancos_grado.preguntas(banco, n)
     if banco == 'matematicas':
         return _matematicas(n)
     if (banco.startswith('olimpiada') and banco[9:].isdigit()) or banco in ('calculo10', 'calculo11'):

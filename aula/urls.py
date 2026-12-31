@@ -53,6 +53,7 @@ urlpatterns = [
     path('<int:pk>/inicio/', views.portada, name='portada'),
     path('<int:pk>/trabajo/', views.trabajo, name='trabajo'),
     path('<int:pk>/personas/', views.personas, name='personas'),
+    path('<int:pk>/personalizar/', views.personalizar, name='personalizar'),
     path('<int:pk>/mi-clave/', views.mi_clave, name='mi_clave'),
     # Chat de Mi Salón Virtual (los colegios usan el chat del colegio en /chat/)
     path('<int:pk>/chat/', chs.inicio, name='chat'),

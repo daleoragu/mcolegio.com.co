@@ -128,8 +128,9 @@ def _tarjeta_clase(titulo, sub, url, semilla, aula=None, docente=False, pendient
         enlaces.append(('Tareas', 'fas fa-clipboard-check', reverse('aula:tareas', args=[aula.pk])))
         if docente:
             enlaces.append(('Planilla', 'fas fa-table-cells', reverse('aula:calificaciones', args=[aula.pk])))
-    return {'titulo': titulo, 'sub': sub, 'url': url, 'color': _PALETA[semilla % len(_PALETA)],
-            'dibujo': _dibujo_clase(titulo), 'inicial': (titulo or '?')[:1].upper(), 'enlaces': enlaces,
+    tema = aula.tema if aula is not None else {'color': _PALETA[semilla % len(_PALETA)], 'dibujo': _dibujo_clase(titulo), 'portada': ''}
+    return {'titulo': titulo, 'sub': sub, 'url': url, 'color': tema['color'], 'portada': tema['portada'],
+            'dibujo': tema['dibujo'], 'inicial': (titulo or '?')[:1].upper(), 'enlaces': enlaces,
             'pendientes': pendientes, 'nuevos': nuevos, 'extra': extra}
 
 
@@ -155,7 +156,7 @@ def inicio(request):
         if cuenta is None:
             return redirect('salon_digital:landing')
         grupos = list(cuenta.grupos.filter(activo=True))
-        aulas_g = {a.grupo_id: a for a in Aula.objects.filter(grupo__in=grupos)}
+        aulas_g = {a.grupo_id: a for a in Aula.objects.filter(grupo__in=grupos).select_related('grupo')}
         tarjetas = [_tarjeta_clase(g.nombre, f'{g.total_integrantes} estudiante(s) · código {g.codigo}',
                                    reverse('aula:por_grupo', args=[g.pk]), g.pk, aulas_g.get(g.pk), docente=True)
                     for g in grupos]
@@ -325,6 +326,46 @@ def trabajo(request, pk):
     """Trabajo de clase: todo ordenado en tres grupos (Aprender, Practicar, Evaluar) con lo nuevo de cada cosa."""
     c = _ctx(request, pk)
     return _render(request, c, 'aula/trabajo.html', {}, 'trabajo')
+
+
+def opciones_grado():
+    """[(nivel, [(grado, nombre)])] para el selector del grado de la clase."""
+    from notas.models.perfiles import GRADO_CHOICES
+    return GRADO_CHOICES
+
+
+def leer_nivel(datos, aula):
+    """Pone en el aula el grado y el área que llegaron del formulario (vacío = que la plataforma lo detecte)."""
+    from .bancos_grado import AREAS
+    try:
+        g = int(datos.get('grado'))
+        aula.grado = g if -2 <= g <= 11 else None
+    except (TypeError, ValueError):
+        aula.grado = None
+    aula.area = datos.get('area') if datos.get('area') in AREAS else ''
+
+
+@vista_aula
+def personalizar(request, pk):
+    """El docente escoge el color (o la portada) de la clase y le dice a la plataforma el grado y el área:
+    con eso los juegos y la mascota traen preguntas de ese nivel."""
+    from . import bancos_grado, temas
+    c = _ctx(request, pk, docente=True)
+    aula = c.aula
+    portadas = temas.portadas()
+    if request.method == 'POST':
+        aula.color = request.POST.get('color') if request.POST.get('color') in dict(temas.COLORES) else ''
+        aula.portada = request.POST.get('portada') if request.POST.get('portada') in dict(portadas) else ''
+        leer_nivel(request.POST, aula)
+        aula.usar_mi_banco = bool(request.POST.get('usar_mi_banco'))
+        aula.save(update_fields=['color', 'portada', 'grado', 'area', 'usar_mi_banco'])
+        messages.success(request, 'Listo: la clase quedó con su nuevo estilo y su nivel.')
+        return redirect('aula:portada', pk=pk)
+    detectado = aula.grado_detectado
+    return _render(request, c, 'aula/personalizar.html', {
+        'colores': temas.COLORES, 'portadas': portadas, 'niveles': opciones_grado(), 'areas': bancos_grado.AREAS.items(),
+        'detectado': bancos_grado.nombre_grado(detectado) if detectado is not None else '',
+        'area_detectada': bancos_grado.AREAS.get(aula.area_detectada, '')}, 'personalizar')
 
 
 @vista_aula

@@ -76,9 +76,10 @@
         </a>
 
         <div class="gm-seccion">▸ PRÁCTICA LIBRE (SIN NOTA)</div>
-        <div class="gm-tema">TEMA: <button type="button" id="gm-tema-ant" aria-label="Tema anterior">◄</button><span id="gm-tema">{{ bancos.matematicas|upper }}</span><button type="button" id="gm-tema-sig" aria-label="Tema siguiente">►</button></div>
+        {% if c.es_docente %}<div class="gm-tema"><a href="{% url 'aula:personalizar' aula.pk %}#nivel" style="color:#69db7c;text-decoration:none">{% if aula.grado_clase is None %}ESCOJA EL GRADO DE LA CLASE PARA TENER PREGUNTAS DE SU NIVEL{% else %}NIVEL DE LA CLASE: {{ aula.nombre_grado|upper }} · CAMBIAR{% endif %}</a></div>{% endif %}
+        <div class="gm-tema">TEMA: <button type="button" id="gm-tema-ant" aria-label="Tema anterior">◄</button><span id="gm-tema">{% for k, n in bancos.items %}{% if forloop.first %}{{ n|upper }}{% endif %}{% endfor %}</span><button type="button" id="gm-tema-sig" aria-label="Tema siguiente">►</button></div>
         {% for k, nombre, desc, ins in tipos %}
-        <a class="gm-item gm-practica" data-tipo="{{ k }}" href="{% url 'aula:juego_practica' aula.pk k 'matematicas' %}">
+        <a class="gm-item gm-practica" data-tipo="{{ k }}" href="{% url 'aula:juego_practica' aula.pk k primer_banco %}">
           <span class="cursor">►</span><span>{{ nombre|upper }}<span class="tipo">{{ desc }}</span></span>
           {% if c.es_docente %}<span class="gm-usar" role="button" title="Crear un juego así con mis preguntas" data-href="{% url 'materiales:juegos' %}?tipo={{ k }}#crear">USAR</span>{% endif %}
           <span class="gm-ins" role="button" title="Instrucciones" data-instr="{{ ins }}" data-titulo="{{ nombre }}">?</span>
