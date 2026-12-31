@@ -1,0 +1,1858 @@
+[
+ {
+  "clave": "ban5-001",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Didáctica, evaluación y currículo del área",
+  "contexto": "Una docente de artes quiere conocer qué sabe hacer cada estudiante al iniciar el año.",
+  "enunciado": "¿Qué tipo de evaluación le sirve?",
+  "opciones": [
+   "Una evaluación final de la obra terminada al cierre del año.",
+   "Una prueba escrita de historia del arte.",
+   "La nota del año anterior.",
+   "Una evaluación diagnóstica de los puntos de partida."
+  ],
+  "correcta": 3,
+  "explicacion": "La evaluación diagnóstica reconoce los puntos de partida, distintos en cada estudiante.\n\nFuente: Orientaciones pedagógicas para la educación artística (MEN, Documento 16). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Llega al final, no al inicio.",
+   "No mide el hacer artístico.",
+   "No describe lo que sabe hoy.",
+   "Es la indicada."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-002",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Didáctica, evaluación y currículo del área",
+  "contexto": "Los estudiantes revisan en parejas las obras de sus compañeros con una guía de criterios, y luego el docente comenta.",
+  "enunciado": "¿Qué forma de evaluación están usando?",
+  "opciones": [
+   "Heteroevaluación exclusiva.",
+   "Evaluación sumativa externa.",
+   "Coevaluación.",
+   "Evaluación diagnóstica."
+  ],
+  "correcta": 2,
+  "explicacion": "La coevaluación involucra a los pares y al docente en la valoración del trabajo.\n\nFuente: Orientaciones pedagógicas para la educación artística (MEN, Documento 16). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Aquí participan los pares.",
+   "No es externa.",
+   "Es coevaluación.",
+   "No ocurre al inicio."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-003",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Didáctica, evaluación y currículo del área",
+  "contexto": "Una obra está técnicamente impecable, pero copia exactamente una imagen de internet.",
+  "enunciado": "Según el Documento 16, ¿qué aspecto queda sin evidencia?",
+  "opciones": [
+   "El uso de materiales.",
+   "La imaginación creadora.",
+   "La puntualidad en la entrega.",
+   "La habilidad técnica."
+  ],
+  "correcta": 1,
+  "explicacion": "El documento advierte que no todo lo técnicamente bien realizado supone imaginación.\n\nFuente: Orientaciones pedagógicas para la educación artística (MEN, Documento 16). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es el foco.",
+   "Es lo que falta.",
+   "No es un aspecto artístico.",
+   "Sí hay técnica."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-004",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Didáctica, evaluación y currículo del área",
+  "contexto": "Un estudiante debe evaluar su propia obra al final del proyecto.",
+  "enunciado": "¿Qué pregunta favorece una autoevaluación formativa?",
+  "opciones": [
+   "¿Quedó igual al modelo que el docente mostró en clase?",
+   "¿Cuánto le costaron los materiales?",
+   "¿Qué decisiones tomó, qué le funcionó y qué cambiaría?",
+   "¿Qué nota se pone?"
+  ],
+  "correcta": 2,
+  "explicacion": "La autoevaluación formativa hace reflexionar sobre el proceso y las decisiones.\n\nFuente: Orientaciones pedagógicas para la educación artística (MEN, Documento 16). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Premia la copia.",
+   "No es pedagógico.",
+   "Promueve la reflexión.",
+   "Se queda en la calificación."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-005",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Didáctica y evaluación de la educación física",
+  "contexto": "Antes de una práctica de salto con riesgo, el docente da instrucciones precisas y todos las ejecutan al mismo tiempo.",
+  "enunciado": "¿Qué estilo usa y cuándo se justifica?",
+  "opciones": [
+   "Mando directo, en momentos breves como la seguridad.",
+   "Descubrimiento guiado durante todo el año, sin excepciones.",
+   "Resolución de problemas, siempre.",
+   "Libre exploración, sin indicaciones."
+  ],
+  "correcta": 0,
+  "explicacion": "El estilo directivo sirve para momentos breves, como una técnica de riesgo o la seguridad.\n\nFuente: Orientaciones pedagógicas para la educación física, recreación y deporte (MEN, Documento 15). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es el uso adecuado.",
+   "No es descubrimiento.",
+   "Aquí el docente decide todo.",
+   "No es exploración libre."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-006",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Didáctica y evaluación de la educación física",
+  "contexto": "Una docente plantea: «Encuentren tres formas de pasar el balón a un compañero sin usar las manos».",
+  "enunciado": "¿Qué estilo de enseñanza aplica?",
+  "opciones": [
+   "Enseñanza recíproca con hoja de criterios.",
+   "Resolución de problemas.",
+   "Mando directo.",
+   "Asignación de tareas con modelo único."
+  ],
+  "correcta": 1,
+  "explicacion": "El estudiante busca y decide varias soluciones motrices: es un estilo no directivo.\n\nFuente: Orientaciones pedagógicas para la educación física, recreación y deporte (MEN, Documento 15). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No hay pares evaluando.",
+   "Es resolución de problemas.",
+   "No hay una orden única.",
+   "No hay modelo único."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-007",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Didáctica y evaluación de la educación física",
+  "contexto": "Un docente evalúa la educación física solo con el tiempo de una carrera de 100 metros.",
+  "enunciado": "¿Qué le falta según el Documento 15?",
+  "opciones": [
+   "Usar un cronómetro más preciso.",
+   "Comparar las marcas con el récord nacional de la categoría.",
+   "Evaluar desempeños observables y el progreso de cada estudiante.",
+   "Nada, el tiempo es objetivo."
+  ],
+  "correcta": 2,
+  "explicacion": "La evaluación es por desempeños, con técnicas cualitativas y cuantitativas.\n\nFuente: Orientaciones pedagógicas para la educación física, recreación y deporte (MEN, Documento 15). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No cambia el enfoque.",
+   "No es pertinente.",
+   "Es lo que propone el documento.",
+   "Es una visión parcial."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-008",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Didáctica y evaluación de la educación física",
+  "contexto": "Un estudiante practica el lanzamiento, pero no mejora.",
+  "enunciado": "¿Qué condición clave del aprendizaje motor conviene reforzar?",
+  "opciones": [
+   "La retroalimentación sobre la ejecución.",
+   "La competencia constante con otros compañeros del curso.",
+   "El castigo por fallar.",
+   "La cantidad de repeticiones sin guía."
+  ],
+  "correcta": 0,
+  "explicacion": "La retroalimentación sobre la ejecución es condición clave del aprendizaje motor.\n\nFuente: Orientaciones pedagógicas para la educación física, recreación y deporte (MEN, Documento 15). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es la clave.",
+   "No orienta la mejora.",
+   "Desmotiva.",
+   "Repetir sin guía no corrige."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-009",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Didáctica y evaluación de las ciencias económicas y políticas",
+  "contexto": "Un docente inicia la unidad preguntando qué actividades económicas hay en el municipio y cómo afectan a las familias.",
+  "enunciado": "¿Qué momento de la ruta del Documento 26 corresponde?",
+  "opciones": [
+   "Evaluación final.",
+   "Desarrollo del proyecto.",
+   "Socialización.",
+   "Motivación."
+  ],
+  "correcta": 3,
+  "explicacion": "La ruta comienza motivando con situaciones cotidianas y actividades económicas de la región.\n\nFuente: Orientaciones para ciencias económicas y políticas (MEN, Documento 26); Decreto 1290 de 2009. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Va al final.",
+   "Viene después.",
+   "Va al final.",
+   "Es el inicio de la ruta."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-010",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Didáctica y evaluación de las ciencias económicas y políticas",
+  "contexto": "Al estudiar el cierre de una fábrica, los estudiantes identifican a trabajadores, dueños, comerciantes y alcaldía.",
+  "enunciado": "¿Qué están haciendo?",
+  "opciones": [
+   "Evaluación sumativa.",
+   "Memorización de conceptos.",
+   "Lectura de contexto: actores y a quiénes beneficia o perjudica.",
+   "Socialización de los resultados ante la comunidad educativa."
+  ],
+  "correcta": 2,
+  "explicacion": "La lectura de contexto analiza los actores y los efectos de una situación.\n\nFuente: Orientaciones para ciencias económicas y políticas (MEN, Documento 26); Decreto 1290 de 2009. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es una evaluación.",
+   "No es memorización.",
+   "Es lectura de contexto.",
+   "Aún no hay resultados."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-011",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Didáctica y evaluación de las ciencias económicas y políticas",
+  "contexto": "Un docente evalúa economía con un único examen al final del período.",
+  "enunciado": "¿Qué le recomendaría según la ruta propuesta?",
+  "opciones": [
+   "Calificar solo la asistencia de los estudiantes a cada una de las clases del período.",
+   "Evaluar en todo el proceso, con desempeños como interpretar gráficos y argumentar.",
+   "Mantener el examen único.",
+   "Eliminar la evaluación."
+  ],
+  "correcta": 1,
+  "explicacion": "La evaluación es formativa y acompaña todo el proceso, no solo un momento final.\n\nFuente: Orientaciones para ciencias económicas y políticas (MEN, Documento 26); Decreto 1290 de 2009. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No evalúa aprendizajes.",
+   "Es formativa.",
+   "Es solo sumativa.",
+   "Siempre se evalúa."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-012",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Didáctica y evaluación de las ciencias económicas y políticas",
+  "contexto": "Se quiere evaluar un debate sobre el precio de los alimentos.",
+  "enunciado": "¿Qué instrumento es más adecuado?",
+  "opciones": [
+   "Una rúbrica con criterios de argumentación y uso de datos.",
+   "Una lista de asistencia.",
+   "Un examen de definiciones.",
+   "La opinión general del docente al terminar, sin criterios escritos."
+  ],
+  "correcta": 0,
+  "explicacion": "La rúbrica hace explícitos los criterios del desempeño que se evalúa.\n\nFuente: Orientaciones para ciencias económicas y políticas (MEN, Documento 26); Decreto 1290 de 2009. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es el instrumento adecuado.",
+   "No evalúa el debate.",
+   "No evalúa la argumentación.",
+   "Carece de criterios."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-013",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Didáctica y evaluación de la ética",
+  "contexto": "Una docente quiere evaluar el proceso ético de sus estudiantes.",
+  "enunciado": "¿Qué característica debe tener esa evaluación según los lineamientos?",
+  "opciones": [
+   "Permanente, participativa y con autoevaluación.",
+   "Homogeneizante, con un único patrón de conducta esperado para todos los estudiantes.",
+   "Basada en la nota de comportamiento.",
+   "Solo al final del año."
+  ],
+  "correcta": 0,
+  "explicacion": "Los lineamientos piden una evaluación contextualizada, no homogeneizante, permanente y participativa.\n\nFuente: Lineamientos curriculares de educación ética y valores humanos (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo que proponen.",
+   "Es lo que no se quiere.",
+   "No es la evaluación del área.",
+   "Debe ser permanente."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-014",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Didáctica y evaluación de la ética",
+  "contexto": "En ética, los estudiantes asumen el papel de distintos personajes de un conflicto escolar.",
+  "enunciado": "¿Qué estrategia es y qué desarrolla?",
+  "opciones": [
+   "Exposición del docente: escuchar.",
+   "Juego de roles: ponerse en el lugar del otro.",
+   "Dictado: memorizar las normas del manual de convivencia.",
+   "Examen oral: repetir valores."
+  ],
+  "correcta": 1,
+  "explicacion": "El juego de roles favorece la toma de perspectiva.\n\nFuente: Lineamientos curriculares de educación ética y valores humanos (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Los estudiantes son activos.",
+   "Es juego de roles.",
+   "No es dictado.",
+   "No es un examen."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-015",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Didáctica y evaluación de la ética",
+  "contexto": "Según los lineamientos, la evaluación en ética tiene una herramienta fundamental.",
+  "enunciado": "¿Cuál es?",
+  "opciones": [
+   "El examen escrito.",
+   "El registro de faltas.",
+   "La observación oculta.",
+   "El diálogo."
+  ],
+  "correcta": 3,
+  "explicacion": "El diálogo es la herramienta fundamental: intervienen todos y el estudiante confronta juicios y acciones.\n\nFuente: Lineamientos curriculares de educación ética y valores humanos (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es la herramienta central.",
+   "Es disciplinario.",
+   "No es participativa.",
+   "Es la herramienta fundamental."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-016",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Didáctica y evaluación de la ética",
+  "contexto": "Un padre pregunta si su hija «perdió ética por ser mala persona».",
+  "enunciado": "¿Qué le explica el docente?",
+  "opciones": [
+   "Que la nota la pone el orientador.",
+   "Que sí: la nota de ética mide si el estudiante es buena persona o no lo es.",
+   "Que ética no se evalúa.",
+   "Que se evalúan procesos observables, como argumentos y participación, no si es buena o mala."
+  ],
+  "correcta": 3,
+  "explicacion": "Se evalúan procesos observables, no etiquetas sobre la persona.\n\nFuente: Lineamientos curriculares de educación ética y valores humanos (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No corresponde.",
+   "Es una etiqueta.",
+   "Sí se evalúa.",
+   "Es lo que dicen los lineamientos."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-017",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Didáctica y evaluación de la filosofía",
+  "contexto": "El Documento 14 retoma una idea de Kant sobre la enseñanza de la filosofía.",
+  "enunciado": "¿Cuál es?",
+  "opciones": [
+   "No se aprende filosofía, se aprende a filosofar.",
+   "La filosofía se aprende memorizando autores, obras y fechas importantes.",
+   "La filosofía es historia de las ideas.",
+   "Solo los adultos pueden filosofar."
+  ],
+  "correcta": 0,
+  "explicacion": "La frase orienta la didáctica: el estudiante hace trabajo filosófico.\n\nFuente: Orientaciones pedagógicas para la filosofía en la educación media (MEN, Documento 14). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es la idea.",
+   "Es lo contrario.",
+   "Reduce la filosofía.",
+   "No es la idea."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-018",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Didáctica y evaluación de la filosofía",
+  "contexto": "En un seminario alemán de filosofía, un estudiante presenta el texto y otro lo comenta críticamente.",
+  "enunciado": "¿Qué papeles cumplen?",
+  "opciones": [
+   "Expositor y jurado.",
+   "Relator y correlator.",
+   "Docente y auxiliar.",
+   "Protocolante y moderador."
+  ],
+  "correcta": 1,
+  "explicacion": "El relator presenta; el correlator comenta; el protocolante registra lo discutido.\n\nFuente: Orientaciones pedagógicas para la filosofía en la educación media (MEN, Documento 14). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No son papeles del seminario.",
+   "Son esos papeles.",
+   "No son papeles del seminario.",
+   "El protocolante registra."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-019",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Didáctica y evaluación de la filosofía",
+  "contexto": "Un docente organiza su curso como una galería de filósofos en orden cronológico, sin preguntas de fondo.",
+  "enunciado": "¿Qué advierte el Documento 14?",
+  "opciones": [
+   "Que es la mejor forma de enseñar, porque da una visión completa de la historia del pensamiento.",
+   "Que es una práctica a evitar, porque no hay problema filosófico.",
+   "Que debe hacerse solo en grado 11.",
+   "Que basta con agregar fechas."
+  ],
+  "correcta": 1,
+  "explicacion": "El documento advierte contra la transmisión sin problema y la galería de filósofos.\n\nFuente: Orientaciones pedagógicas para la filosofía en la educación media (MEN, Documento 14). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es lo que propone.",
+   "Es la advertencia.",
+   "No es el problema.",
+   "No cambia el enfoque."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-020",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Didáctica y evaluación de la filosofía",
+  "contexto": "Una docente pide a los estudiantes un escrito en el que sostengan una tesis propia con argumentos sobre la libertad.",
+  "enunciado": "¿Qué estrategia es?",
+  "opciones": [
+   "El dictado.",
+   "El resumen.",
+   "La disertación.",
+   "El cuestionario."
+  ],
+  "correcta": 2,
+  "explicacion": "La disertación desarrolla la argumentación escrita en torno a un problema.\n\nFuente: Orientaciones pedagógicas para la filosofía en la educación media (MEN, Documento 14). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es producción propia.",
+   "No pide tesis propia.",
+   "Es la disertación.",
+   "No exige argumentar."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-021",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Didáctica y evaluación de la física",
+  "contexto": "Un estudiante dice que una pelota lanzada se detiene porque «se le acaba la fuerza».",
+  "enunciado": "¿Qué idea previa revela?",
+  "opciones": [
+   "Que entiende bien la inercia.",
+   "Que el movimiento necesita una fuerza permanente para mantenerse.",
+   "Que confunde la masa con el peso cuando habla de la pelota.",
+   "Que conoce la ley de gravitación."
+  ],
+  "correcta": 1,
+  "explicacion": "Es una idea previa frecuente: en realidad la frenan la fricción y otras fuerzas.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo contrario.",
+   "Es la idea previa.",
+   "No es lo que dice.",
+   "No se relaciona."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-022",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Didáctica y evaluación de la física",
+  "contexto": "Una docente de física quiere enseñar la relación entre fuerza y aceleración.",
+  "enunciado": "¿Qué secuencia es más coherente con los Estándares?",
+  "opciones": [
+   "Presentar la ecuación, resolver ejercicios del libro y aplicar un examen escrito.",
+   "Lectura del libro y resumen.",
+   "Fenómeno, pregunta, hipótesis, datos, modelo, predicción y contraste.",
+   "Video y cuestionario."
+  ],
+  "correcta": 2,
+  "explicacion": "La ecuación llega como resumen de una regularidad observada.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Empieza por el final.",
+   "Es pasivo.",
+   "Es la secuencia recomendable.",
+   "No construye el modelo."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-023",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Didáctica y evaluación de la física",
+  "contexto": "Dos grupos miden el período de un mismo péndulo y obtienen valores un poco distintos.",
+  "enunciado": "¿Qué es lo más formativo?",
+  "opciones": [
+   "Repetir la medición hasta que los dos grupos obtengan exactamente el mismo valor.",
+   "Elegir el valor del grupo con mejor nota.",
+   "Descartar la práctica.",
+   "Analizar las fuentes de error y si la diferencia es razonable."
+  ],
+  "correcta": 3,
+  "explicacion": "Interpretar resultados con su error experimental es parte del trabajo científico.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Las medidas siempre varían.",
+   "No es científico.",
+   "Se pierde el aprendizaje.",
+   "Es lo formativo."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-024",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Didáctica y evaluación de la física",
+  "contexto": "Un colegio rural no tiene laboratorio de física.",
+  "enunciado": "¿Qué opción es adecuada?",
+  "opciones": [
+   "Esperar a que llegue un laboratorio completo para empezar con las prácticas.",
+   "No hacer prácticas.",
+   "Usar materiales sencillos y simulaciones a partir de preguntas.",
+   "Solo ver videos."
+  ],
+  "correcta": 2,
+  "explicacion": "Carritos, péndulos, resortes y simulaciones sirven si parten de una pregunta.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Aplaza el aprendizaje.",
+   "Empobrece la clase.",
+   "Es viable y formativo.",
+   "Es pasivo."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-025",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Bilingüismo, lengua extranjera y niveles del MCER",
+  "contexto": "Un estudiante de grado 7 debería estar alcanzando una meta del Marco Común Europeo según la Guía 22.",
+  "enunciado": "¿Cuál?",
+  "opciones": [
+   "A1",
+   "A2.2",
+   "B1.1",
+   "B2"
+  ],
+  "correcta": 1,
+  "explicacion": "Las metas son A1 (1.° a 3.°), A2.1 (4.° y 5.°), A2.2 (6.° y 7.°), B1.1 (8.° y 9.°) y B1.2 (10.° y 11.°).\n\nFuente: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, Guía 22). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es de 1.° a 3.°.",
+   "Es la de 6.° y 7.°.",
+   "Es la de 8.° y 9.°.",
+   "Es la de los docentes."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-026",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Bilingüismo, lengua extranjera y niveles del MCER",
+  "contexto": "Un docente se pregunta qué nivel de inglés se espera de quienes enseñan el idioma.",
+  "enunciado": "¿Qué nivel propone la política?",
+  "opciones": [
+   "A2",
+   "B1",
+   "B2",
+   "C2"
+  ],
+  "correcta": 2,
+  "explicacion": "Para los docentes de inglés la meta es el nivel B2.\n\nFuente: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, Guía 22). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es bajo.",
+   "Es la meta de los estudiantes al egresar.",
+   "Es la meta docente.",
+   "No es la meta propuesta."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-027",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Bilingüismo, lengua extranjera y niveles del MCER",
+  "contexto": "En una comunidad indígena, los niños hablan su lengua en casa y aprenden español en la escuela, que es necesario para la vida social del entorno.",
+  "enunciado": "¿Qué es el español para ellos?",
+  "opciones": [
+   "Dialecto.",
+   "Lengua extranjera.",
+   "Lengua materna.",
+   "Segunda lengua."
+  ],
+  "correcta": 3,
+  "explicacion": "La segunda lengua es imprescindible en la vida oficial y social del entorno; la extranjera no se habla en el entorno.\n\nFuente: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, Guía 22). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es un dialecto.",
+   "No: sí se usa en el entorno.",
+   "Su lengua materna es la propia.",
+   "Es segunda lengua."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-028",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Bilingüismo, lengua extranjera y niveles del MCER",
+  "contexto": "La Guía 22 dividió los niveles A2 y B1 en subniveles.",
+  "enunciado": "¿Para qué?",
+  "opciones": [
+   "Para eliminar el nivel A1.",
+   "Para hacer más difícil la prueba de los estudiantes de los últimos grados.",
+   "Para que las metas fueran alcanzables por grados.",
+   "Para reemplazar el MCER."
+  ],
+  "correcta": 2,
+  "explicacion": "Dividirlos permitió fijar metas alcanzables en cada grupo de grados.\n\nFuente: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, Guía 22). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "A1 se mantiene.",
+   "No es la razón.",
+   "Es la razón.",
+   "Lo sigue usando."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-029",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Enfoque y competencias del lenguaje",
+  "contexto": "Un estudiante reconoce que un cuento usa la ironía y analiza cómo construye un mundo posible.",
+  "enunciado": "¿Qué competencia se evidencia sobre todo?",
+  "opciones": [
+   "La pragmática.",
+   "La enciclopédica.",
+   "La gramatical.",
+   "La literaria."
+  ],
+  "correcta": 3,
+  "explicacion": "La competencia literaria pone en juego los saberes sobre la literatura y su lectura.\n\nFuente: Lineamientos curriculares de lengua castellana (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es el uso en contexto.",
+   "Es el saber previo general.",
+   "No es lo central.",
+   "Es la literaria."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-030",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Enfoque y competencias del lenguaje",
+  "contexto": "Un estudiante comprende un texto sobre la independencia porque ya sabía quiénes eran los actores de la época.",
+  "enunciado": "¿Qué competencia aporta ese saber previo?",
+  "opciones": [
+   "La textual, porque reconoce cómo está organizado el texto.",
+   "La enciclopédica.",
+   "La poética.",
+   "La gramatical."
+  ],
+  "correcta": 1,
+  "explicacion": "La competencia enciclopédica es la capacidad de usar los saberes previos en la comprensión.\n\nFuente: Lineamientos curriculares de lengua castellana (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es coherencia.",
+   "Es la enciclopédica.",
+   "Es la invención.",
+   "Son reglas de la lengua."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-031",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Enfoque y competencias del lenguaje",
+  "contexto": "Los Lineamientos de lengua castellana amplían el enfoque semántico-comunicativo.",
+  "enunciado": "¿Hacia dónde lo amplían?",
+  "opciones": [
+   "Hacia la memorización de obras.",
+   "Hacia la gramática normativa.",
+   "Hacia la ortografía.",
+   "Hacia la significación."
+  ],
+  "correcta": 3,
+  "explicacion": "El lenguaje sirve para comunicar, pero también para conocer y construir identidad: la significación.\n\nFuente: Lineamientos curriculares de lengua castellana (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es el enfoque.",
+   "Es una visión estrecha.",
+   "Es un aspecto.",
+   "Es la ampliación."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-032",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Enfoque y competencias del lenguaje",
+  "contexto": "Un estudiante escribe un poema buscando un estilo propio e inventando imágenes nuevas.",
+  "enunciado": "¿Qué competencia desarrolla?",
+  "opciones": [
+   "La poética.",
+   "La enciclopédica.",
+   "La pragmática.",
+   "La gramatical."
+  ],
+  "correcta": 0,
+  "explicacion": "La competencia poética es inventar mundos posibles y buscar un estilo propio.\n\nFuente: Lineamientos curriculares de lengua castellana (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es la poética.",
+   "Son saberes previos.",
+   "Es el uso en contexto.",
+   "Son reglas."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-033",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Didáctica y evaluación en ciencias",
+  "contexto": "Una docente plantea una pregunta, acompaña a los grupos a diseñar cómo responderla y orienta la discusión de los resultados.",
+  "enunciado": "¿Qué enfoque aplica?",
+  "opciones": [
+   "Indagación orientada.",
+   "Demostración del docente.",
+   "Descubrimiento puro.",
+   "Transmisión."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Estándares proponen la indagación orientada: ni transmisión ni descubrimiento sin guía.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN); DBA de ciencias naturales. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es indagación orientada.",
+   "Los estudiantes investigan.",
+   "Aquí hay guía.",
+   "El docente no solo transmite."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-034",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Didáctica y evaluación en ciencias",
+  "contexto": "Los Estándares de ciencias proponen desarrollar tres aspectos de manera integrada.",
+  "enunciado": "¿Cuáles?",
+  "opciones": [
+   "Teoría en el tablero, examen escrito y nota final del período.",
+   "Lectura, escritura y cálculo.",
+   "Memoria, atención y disciplina.",
+   "Conceptos, maneras de proceder y compromiso social."
+  ],
+  "correcta": 3,
+  "explicacion": "Se desarrollan juntos los conocimientos, las maneras de proceder científicamente y el compromiso personal y social.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN); DBA de ciencias naturales. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No son los del área.",
+   "Son de otras áreas.",
+   "No son los del área.",
+   "Son esos tres."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-035",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Didáctica y evaluación en ciencias",
+  "contexto": "Un estudiante explica la germinación en clase, pero no puede usar esa idea para explicar por qué una semilla guardada en la nevera no germina.",
+  "enunciado": "¿Qué indica?",
+  "opciones": [
+   "Que el aprendizaje es completo.",
+   "Que el aprendizaje no ha sido significativo.",
+   "Que la pregunta era injusta, porque no se vio en clase.",
+   "Que la nevera daña las semillas."
+  ],
+  "correcta": 1,
+  "explicacion": "El aprendizaje es significativo cuando puede aplicarse en un contexto distinto.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN); DBA de ciencias naturales. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No transfiere.",
+   "No logra transferirlo.",
+   "Es una buena pregunta de transferencia.",
+   "No es la explicación."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-036",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Didáctica y evaluación en ciencias",
+  "contexto": "Los DBA de ciencias naturales tienen una estructura para orientar la planeación.",
+  "enunciado": "¿Qué traen?",
+  "opciones": [
+   "Enunciado, evidencias de aprendizaje y un ejemplo.",
+   "Un horario de clases.",
+   "Solo una lista de temas por grado, ordenados por período académico.",
+   "Las preguntas de la prueba Saber."
+  ],
+  "correcta": 0,
+  "explicacion": "Cada DBA trae un enunciado, evidencias de aprendizaje y un ejemplo.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN); DBA de ciencias naturales. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es la estructura.",
+   "No es un horario.",
+   "No son temas.",
+   "No son preguntas oficiales."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-037",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Principios pedagógicos: integralidad, participación y lúdica",
+  "contexto": "Una docente de transición organiza la jornada alrededor de juegos de construcción, roles y exploración.",
+  "enunciado": "¿Qué principio pedagógico es central?",
+  "opciones": [
+   "La memorización.",
+   "La lúdica.",
+   "La disciplina.",
+   "La competencia."
+  ],
+  "correcta": 1,
+  "explicacion": "La lúdica reconoce el juego como dinamizador de la vida del niño.\n\nFuente: Lineamientos curriculares de preescolar (MEN); Decreto 2247 de 1997. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es un principio.",
+   "Es la lúdica.",
+   "No es un principio.",
+   "No es un principio."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-038",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Principios pedagógicos: integralidad, participación y lúdica",
+  "contexto": "Al planear, una docente busca que cada experiencia toque lo corporal, lo comunicativo, lo cognitivo y lo socioafectivo.",
+  "enunciado": "¿Qué principio orienta esa planeación?",
+  "opciones": [
+   "La lúdica.",
+   "La evaluación.",
+   "La participación.",
+   "La integralidad."
+  ],
+  "correcta": 3,
+  "explicacion": "La integralidad reconoce al niño como ser único y social y abarca todas sus dimensiones.\n\nFuente: Lineamientos curriculares de preescolar (MEN); Decreto 2247 de 1997. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Se centra en el juego.",
+   "No es un principio.",
+   "Se centra en el grupo.",
+   "Es la integralidad."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-039",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Principios pedagógicos: integralidad, participación y lúdica",
+  "contexto": "Los tres principios de la educación preescolar se establecieron en una norma que citan los Lineamientos.",
+  "enunciado": "¿Cuál es?",
+  "opciones": [
+   "La Ley 1620 de 2013.",
+   "La Ley 715 de 2001.",
+   "El Decreto 1290 de 2009.",
+   "El Decreto 2247 de 1997."
+  ],
+  "correcta": 3,
+  "explicacion": "El Decreto 2247 de 1997 establece los principios de integralidad, participación y lúdica.\n\nFuente: Lineamientos curriculares de preescolar (MEN); Decreto 2247 de 1997. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es de convivencia.",
+   "Es de recursos.",
+   "Excluye al preescolar.",
+   "Es esa norma."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-040",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Principios pedagógicos: integralidad, participación y lúdica",
+  "contexto": "Las familias de transición participan en un proyecto sobre los oficios del barrio.",
+  "enunciado": "¿Qué principio se fortalece?",
+  "opciones": [
+   "La integralidad.",
+   "La participación.",
+   "La autonomía institucional.",
+   "La lúdica."
+  ],
+  "correcta": 1,
+  "explicacion": "La participación incluye el trabajo en grupo y la vinculación de las familias.\n\nFuente: Lineamientos curriculares de preescolar (MEN); Decreto 2247 de 1997. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es lo central aquí.",
+   "Es la participación.",
+   "No es un principio pedagógico.",
+   "No es lo central aquí."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-041",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Estándares y DBA para planear en primaria",
+  "contexto": "Un docente de grado 2 lee un estándar del grupo de 1.° a 3.°.",
+  "enunciado": "¿Cómo debe usarlo?",
+  "opciones": [
+   "Como el logro del período.",
+   "Como el mínimo de cada clase.",
+   "Como un tema que se dicta solo en grado 3, al final del grupo.",
+   "Como lo que se construye a lo largo de los tres grados."
+  ],
+  "correcta": 3,
+  "explicacion": "Lo esperado al final del grupo se construye a lo largo de los grados que lo componen.\n\nFuente: Estándares Básicos de Competencias (MEN); Derechos Básicos de Aprendizaje. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es un logro.",
+   "No es un mínimo.",
+   "No se dicta en un solo grado.",
+   "Es el uso adecuado."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-042",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Estándares y DBA para planear en primaria",
+  "contexto": "En los Estándares, la básica primaria se organiza por grupos de grados.",
+  "enunciado": "¿Cuáles?",
+  "opciones": [
+   "De 1.° a 3.° y de 4.° a 5.°.",
+   "De transición a 5.°.",
+   "Cada grado por separado.",
+   "De 1.° a 2.° y de 3.° a 5.°."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Estándares agrupan la primaria en 1.° a 3.° y 4.° a 5.°.\n\nFuente: Estándares Básicos de Competencias (MEN); Derechos Básicos de Aprendizaje. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Son esos grupos.",
+   "No incluye transición.",
+   "Los DBA sí van por grado.",
+   "No es la agrupación."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-043",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Estándares y DBA para planear en primaria",
+  "contexto": "Una coordinadora explica la diferencia entre Estándares y DBA.",
+  "enunciado": "¿Qué afirmación es correcta?",
+  "opciones": [
+   "Los DBA son temas para dictar.",
+   "Los Estándares son el plan de estudios.",
+   "Los DBA explicitan aprendizajes estructurantes por grado y se articulan con el PEI.",
+   "Los DBA reemplazan a los Estándares y son el nuevo plan de estudios obligatorio."
+  ],
+  "correcta": 2,
+  "explicacion": "Los DBA concretan aprendizajes por grado, pero no son por sí solos una propuesta curricular.\n\nFuente: Estándares Básicos de Competencias (MEN); Derechos Básicos de Aprendizaje. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No son temas.",
+   "No son un plan de estudios.",
+   "Es correcta.",
+   "No los reemplazan."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-044",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Estándares y DBA para planear en primaria",
+  "contexto": "Una docente escribe en su plan: «Estándar: mínimo que debe saber el estudiante».",
+  "enunciado": "¿Qué corrección le haría?",
+  "opciones": [
+   "Un estándar es un criterio claro y público de calidad, no un mínimo.",
+   "Debe decir «máximo que puede alcanzar el estudiante en el grado».",
+   "Debe decir «logro».",
+   "Ninguna."
+  ],
+  "correcta": 0,
+  "explicacion": "Los Estándares aclaran que no son criterios mínimos, ni objetivos, ni logros.\n\nFuente: Estándares Básicos de Competencias (MEN); Derechos Básicos de Aprendizaje. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es la corrección.",
+   "No es un máximo.",
+   "No es un logro.",
+   "Es incorrecta."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-045",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Didáctica, laboratorio seguro y química ambiental",
+  "contexto": "Un frasco del laboratorio tiene un pictograma con una llama.",
+  "enunciado": "¿Qué indica?",
+  "opciones": [
+   "Sustancia comestible.",
+   "Sustancia radiactiva.",
+   "Sustancia inflamable.",
+   "Sustancia inocua."
+  ],
+  "correcta": 2,
+  "explicacion": "Los pictogramas de peligro del SGA informan riesgos; la llama indica sustancias inflamables.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "Tiene otro símbolo.",
+   "Es inflamable.",
+   "No."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-046",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Didáctica, laboratorio seguro y química ambiental",
+  "contexto": "Un estudiante quiere identificar el olor de una sustancia en el laboratorio.",
+  "enunciado": "¿Cómo debe hacerlo?",
+  "opciones": [
+   "Oliendo directamente del frasco para identificarla más rápido.",
+   "Abanicando los vapores hacia la nariz, sin acercar la cara.",
+   "Probándola.",
+   "Calentándola primero."
+  ],
+  "correcta": 1,
+  "explicacion": "Se huele abanicando, nunca de forma directa.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es peligroso.",
+   "Es lo seguro.",
+   "Nunca se prueban.",
+   "Aumenta el riesgo."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-047",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Didáctica, laboratorio seguro y química ambiental",
+  "contexto": "Un estudiante afirma que «lo natural es bueno y lo químico es dañino».",
+  "enunciado": "¿Qué responde la docente?",
+  "opciones": [
+   "Que tiene razón, porque lo natural no contiene sustancias químicas.",
+   "Que solo lo químico es natural.",
+   "Que todo está hecho de sustancias químicas y el riesgo depende de cada sustancia y su cantidad.",
+   "Que no se puede saber."
+  ],
+  "correcta": 2,
+  "explicacion": "Es una idea previa frecuente: todo está hecho de sustancias químicas.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es la idea previa.",
+   "No tiene sentido.",
+   "Es la explicación.",
+   "Sí se puede explicar."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-048",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Didáctica, laboratorio seguro y química ambiental",
+  "contexto": "Una docente usa repollo morado para hacer un indicador de pH casero.",
+  "enunciado": "¿Qué ventaja tiene?",
+  "opciones": [
+   "Es más preciso que un pH-metro y reemplaza las demás prácticas.",
+   "No tiene ventajas.",
+   "Es seguro, económico y conecta la química con la vida diaria.",
+   "Reemplaza todas las prácticas."
+  ],
+  "correcta": 2,
+  "explicacion": "Las prácticas con materiales caseros reducen riesgo y costo y acercan la química.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es más preciso.",
+   "Sí las tiene.",
+   "Es la ventaja.",
+   "No las reemplaza."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-049",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Didáctica y evaluación de la educación religiosa",
+  "contexto": "Un docente de educación religiosa diseña su evaluación del período.",
+  "enunciado": "¿Qué puede evaluar?",
+  "opciones": [
+   "La fe personal del estudiante y su compromiso con una doctrina.",
+   "La adhesión a una doctrina.",
+   "La asistencia a misa.",
+   "La comprensión del hecho religioso y la argumentación respetuosa."
+  ],
+  "correcta": 3,
+  "explicacion": "Se evalúan conceptos, argumentos y análisis; nunca la fe ni la práctica de un culto.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.4; Ley 133 de 1994. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No se evalúa.",
+   "No se evalúa.",
+   "No se evalúa.",
+   "Es evaluable."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-050",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Didáctica y evaluación de la educación religiosa",
+  "contexto": "Un rector pregunta si la nota de educación religiosa cuenta para la promoción.",
+  "enunciado": "¿Qué dice la norma?",
+  "opciones": [
+   "Que solo cuenta en grado 11.",
+   "Que es opcional, no cuenta para la promoción y la define cada familia.",
+   "Que la define cada familia.",
+   "Que hace parte de los informes periódicos y se tiene en cuenta para la promoción."
+  ],
+  "correcta": 3,
+  "explicacion": "El Decreto 1075 establece que la evaluación del área hace parte de los informes y de la promoción.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.4; Ley 133 de 1994. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Cuenta en todos los grados.",
+   "Sí cuenta.",
+   "No la define la familia.",
+   "Es lo que dice."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-051",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Didáctica y evaluación de la educación religiosa",
+  "contexto": "En el área, los estudiantes comparan los ritos de paso de distintas tradiciones presentes en su comunidad.",
+  "enunciado": "¿Qué estrategia es?",
+  "opciones": [
+   "Análisis de símbolos y ritos.",
+   "Memorización de oraciones.",
+   "Imposición de un credo.",
+   "Catequesis."
+  ],
+  "correcta": 0,
+  "explicacion": "El análisis de símbolos y ritos de diversas tradiciones es estrategia del área.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.4; Ley 133 de 1994. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es esa estrategia.",
+   "No es la estrategia.",
+   "Contradice la libertad religiosa.",
+   "No es propia de la escuela pública."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-052",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Didáctica y evaluación de la educación religiosa",
+  "contexto": "Una familia ejerce su derecho a que su hijo no tome la clase de religión.",
+  "enunciado": "¿Qué hace el colegio?",
+  "opciones": [
+   "Lo evalúa con el programa alternativo previsto en el PEI.",
+   "Lo deja sin nota en el área y el estudiante pierde el año escolar.",
+   "Lo obliga a asistir.",
+   "Lo cambia de colegio."
+  ],
+  "correcta": 0,
+  "explicacion": "Para quien no toma el área se ofrece y evalúa un programa alternativo.\n\nFuente: Decreto 1075 de 2015, art. 2.3.3.4.4.4; Ley 133 de 1994. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo que corresponde.",
+   "Lo perjudica.",
+   "Vulnera la libertad religiosa.",
+   "No corresponde."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-053",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Didáctica y evaluación en ciencias sociales",
+  "contexto": "Los Lineamientos de ciencias sociales señalan dos errores opuestos en la enseñanza.",
+  "enunciado": "¿Cuáles?",
+  "opciones": [
+   "El debate y el estudio de caso.",
+   "La transmisión unidireccional y las actividades inconexas sin horizonte conceptual.",
+   "Las salidas de campo y la cartografía.",
+   "El uso de mapas, de fuentes primarias y de líneas de tiempo en clase."
+  ],
+  "correcta": 1,
+  "explicacion": "Proponen superar la transmisión y el activismo sin horizonte con el enfoque problematizador.\n\nFuente: Lineamientos curriculares de ciencias sociales (MEN); DBA de ciencias sociales. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Son estrategias válidas.",
+   "Son esos errores.",
+   "Son estrategias válidas.",
+   "Son estrategias válidas."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-054",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Didáctica y evaluación en ciencias sociales",
+  "contexto": "Una docente pide a los estudiantes dibujar con la comunidad un mapa de los lugares importantes y de los conflictos del barrio.",
+  "enunciado": "¿Qué estrategia aplica?",
+  "opciones": [
+   "Cartografía social.",
+   "Dictado de geografía.",
+   "Calco de mapas.",
+   "Cuestionario de capitales."
+  ],
+  "correcta": 0,
+  "explicacion": "La cartografía social construye conocimiento del territorio con la comunidad.\n\nFuente: Lineamientos curriculares de ciencias sociales (MEN); DBA de ciencias sociales. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es cartografía social.",
+   "No.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-055",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Didáctica y evaluación en ciencias sociales",
+  "contexto": "Una docente organiza su unidad a partir de la pregunta «¿Por qué hay conflictos por la tierra en Colombia?».",
+  "enunciado": "¿Qué ventaja tiene esa pregunta problematizadora?",
+  "opciones": [
+   "Evita el uso de fuentes y permite trabajar solo con el libro de texto.",
+   "Integra disciplinas y promueve una evaluación integral.",
+   "Reduce el tema a fechas.",
+   "Elimina la evaluación."
+  ],
+  "correcta": 1,
+  "explicacion": "Las preguntas problematizadoras articulan disciplinas y permiten evaluar argumentos y fuentes.\n\nFuente: Lineamientos curriculares de ciencias sociales (MEN); DBA de ciencias sociales. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Exige fuentes.",
+   "Es la ventaja.",
+   "No se reduce a fechas.",
+   "Se evalúa de manera integral."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-056",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Didáctica y evaluación en ciencias sociales",
+  "contexto": "Un docente cree que debe trabajar los DBA de sociales en el orden exacto de su numeración.",
+  "enunciado": "¿Qué le aclararía?",
+  "opciones": [
+   "Que el orden es obligatorio y está fijado por el Ministerio para todos.",
+   "Que los DBA no sirven para planear.",
+   "Que la numeración no fija un orden de trabajo.",
+   "Que solo se trabaja el primero."
+  ],
+  "correcta": 2,
+  "explicacion": "Los DBA ayudan a planear, pero su numeración no establece una secuencia obligatoria.\n\nFuente: Lineamientos curriculares de ciencias sociales (MEN); DBA de ciencias sociales. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es obligatorio.",
+   "Sí sirven.",
+   "Es la aclaración.",
+   "No es así."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-057",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Didáctica y evaluación de la tecnología",
+  "contexto": "Según la Guía 30, la educación en tecnología implica acciones propias de su naturaleza.",
+  "enunciado": "¿Cuáles?",
+  "opciones": [
+   "Diseñar, construir, probar, reparar y evaluar.",
+   "Solo usar el computador.",
+   "Copiar, memorizar y repetir procedimientos del manual.",
+   "Leer manuales de software."
+  ],
+  "correcta": 0,
+  "explicacion": "La guía menciona diseñar, explorar, identificar problemas, construir, modelar, probar, reparar y evaluar.\n\nFuente: Orientaciones generales para la educación en tecnología (MEN, Guía 30). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Son esas acciones.",
+   "Tecnología no es solo informática.",
+   "No son propias del área.",
+   "Es una visión reducida."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-058",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Didáctica y evaluación de la tecnología",
+  "contexto": "Una linterna no enciende y los estudiantes revisan pila, bombillo y contactos, uno por uno.",
+  "enunciado": "¿Qué estrategia aplican?",
+  "opciones": [
+   "Lectura comprensiva.",
+   "Diseño de un producto nuevo para reemplazar la linterna dañada.",
+   "Detección de fallas por prueba y descarte.",
+   "Análisis histórico."
+  ],
+  "correcta": 2,
+  "explicacion": "La Guía 30 menciona la detección de fallas siguiendo un proceso de prueba y descarte.\n\nFuente: Orientaciones generales para la educación en tecnología (MEN, Guía 30). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es lectura.",
+   "No es diseño.",
+   "Es la estrategia.",
+   "No es historia."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-059",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Didáctica y evaluación de la tecnología",
+  "contexto": "Un docente evalúa el proyecto tecnológico solo por si el prototipo funciona el día de la entrega.",
+  "enunciado": "¿Qué le falta?",
+  "opciones": [
+   "Evaluar el proceso: bocetos, pruebas, mejoras y justificación.",
+   "Nada: el resultado final es lo único importante en tecnología.",
+   "Calificar la decoración.",
+   "Calificar el costo."
+  ],
+  "correcta": 0,
+  "explicacion": "Se evalúa el proceso completo, no solo el prototipo final.\n\nFuente: Orientaciones generales para la educación en tecnología (MEN, Guía 30). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo que falta.",
+   "Es parcial.",
+   "No es pertinente.",
+   "No es pertinente."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-060",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Didáctica y evaluación de la tecnología",
+  "contexto": "Los desempeños que trae la Guía 30 se usan en el plan de área.",
+  "enunciado": "¿Cómo deben entenderse?",
+  "opciones": [
+   "Como una lista obligatoria y cerrada que todos los colegios deben copiar.",
+   "Como preguntas de examen.",
+   "Como temas de informática.",
+   "Como ejemplos; cada colegio define los suyos."
+  ],
+  "correcta": 3,
+  "explicacion": "Los desempeños de la guía son ejemplos que orientan a cada institución.\n\nFuente: Orientaciones generales para la educación en tecnología (MEN, Guía 30). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es una lista cerrada.",
+   "No son preguntas.",
+   "No se limitan a informática.",
+   "Es así."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-061",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "El orientador en la convivencia escolar",
+  "contexto": "Se reúne el comité escolar de convivencia de un colegio.",
+  "enunciado": "Según la Ley 1620, ¿quién lo preside?",
+  "opciones": [
+   "El docente orientador.",
+   "El personero estudiantil.",
+   "El presidente del consejo de padres.",
+   "El rector."
+  ],
+  "correcta": 3,
+  "explicacion": "El rector preside el comité; el docente con función de orientación es integrante.\n\nFuente: Ley 1620 de 2013, arts. 12 y 32. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es integrante.",
+   "Es integrante.",
+   "Es integrante.",
+   "Lo preside."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-062",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "El orientador en la convivencia escolar",
+  "contexto": "Un orientador identifica un caso que requiere atención en salud.",
+  "enunciado": "¿Qué tarea del artículo 32 aplica?",
+  "opciones": [
+   "Decidir la sanción.",
+   "Darle el tratamiento clínico en el colegio, sin remitirlo.",
+   "Servir de enlace y apoyar la remisión a la entidad competente.",
+   "Archivar el caso."
+  ],
+  "correcta": 2,
+  "explicacion": "El orientador apoya la remisión a otras entidades cuando el caso lo requiere.\n\nFuente: Ley 1620 de 2013, arts. 12 y 32. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es su función.",
+   "No le corresponde.",
+   "Es la tarea.",
+   "No puede archivarse."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-063",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "El orientador en la convivencia escolar",
+  "contexto": "Un orientador debe dejar constancia de los casos atendidos.",
+  "enunciado": "¿Qué le corresponde según la Ley 1620?",
+  "opciones": [
+   "No dejar registro.",
+   "Contarlos en la reunión de padres.",
+   "Publicarlos en la cartelera para que la comunidad esté informada.",
+   "Documentar y registrar los casos en el sistema de información."
+  ],
+  "correcta": 3,
+  "explicacion": "El artículo 32 incluye documentar y registrar los casos.\n\nFuente: Ley 1620 de 2013, arts. 12 y 32. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Incumple la norma.",
+   "Vulnera la intimidad.",
+   "Vulnera la intimidad.",
+   "Es lo que corresponde."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ },
+ {
+  "clave": "ban5-064",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "El orientador en la convivencia escolar",
+  "contexto": "Un colegio actualiza su manual de convivencia.",
+  "enunciado": "¿Qué papel tiene el orientador?",
+  "opciones": [
+   "Aprobarlo por su cuenta, sin pasar por los órganos del gobierno escolar.",
+   "Firmarlo sin revisarlo.",
+   "No participar.",
+   "Aportar a su construcción y ajuste."
+  ],
+  "correcta": 3,
+  "explicacion": "El orientador aporta al manual de convivencia, que aprueba el órgano competente.\n\nFuente: Ley 1620 de 2013, arts. 12 y 32. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No lo aprueba solo.",
+   "No es su papel.",
+   "Sí participa.",
+   "Es su papel."
+  ],
+  "pistas": [
+   "Piense en lo que proponen los referentes del MEN para el área.",
+   "Descarte las opciones que reducen el aprendizaje a memorizar o a un solo resultado."
+  ]
+ }
+]
