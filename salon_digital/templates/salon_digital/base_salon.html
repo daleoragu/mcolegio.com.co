@@ -50,6 +50,17 @@ footer.pie{color:var(--tenue);font-size:.86rem;padding:28px 0;border-top:1px sol
 .esp-ico:hover{background:#f1f5f9;color:var(--ink)}
 .esp-yo{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:999px;background:#f1f5f9;color:var(--ink);text-decoration:none;font-weight:600;font-size:.9rem}
 .esp-av{width:32px;height:32px;border-radius:50%;object-fit:cover;background:var(--indigo);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+/* Portátiles (992 a 1439 px): los siete espacios y la cuenta caben sin cortarse */
+@media (min-width:992px) and (max-width:1439.98px){
+  .navbar-salon .container{max-width:none}
+  .navbar-salon .marca small{display:none}
+  .esp-nav{gap:2px}
+  .esp-nav a{padding:8px 11px;font-size:.88rem}
+}
+@media (min-width:992px) and (max-width:1239.98px){
+  .navbar-salon .marca b,.esp-yo span.text-truncate{display:none!important}
+  .esp-nav a{padding:8px;font-size:.84rem}
+}
 /* Secciones del espacio (pestañas tipo píldora) */
 .esp-sub{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:6px;scrollbar-width:thin}
 .esp-sub a{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:.88rem;font-weight:600;color:#334155;text-decoration:none}

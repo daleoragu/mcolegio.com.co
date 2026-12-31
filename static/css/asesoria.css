@@ -54,6 +54,17 @@ body.as-quees, body.as-quees * { cursor:help !important; }
 .as-marco { position:fixed; z-index:1075; border:3px solid #fcd34d; border-radius:8px; pointer-events:none; transition:all .1s; }
 
 @media print { .as-boton, .as-panel, .as-foco, .as-burbuja, .as-quees-aviso, .as-marco { display:none !important; } }
+/* En el computador se recoge a una pestaña angosta para no tapar botones; se abre al pasar el cursor
+   (y unos segundos al llegar, mientras no se haya usado) */
+@media (min-width: 576px) {
+  .as-boton { padding:12px 4px; gap:0; font-size:.8rem; border-radius:10px 0 0 10px; transition:padding .2s; }
+  .as-boton i { font-size:.95rem; }
+  .as-boton span { max-height:0; overflow:hidden; white-space:nowrap; transition:max-height .25s, margin .25s; }
+  .as-boton:hover, .as-boton:focus-visible { padding:12px 10px; }
+  .as-boton:hover span, .as-boton:focus-visible span { max-height:160px; margin-inline:6px 0; }
+  .as-boton.as-nuevo span { animation:as-saludo 5s ease 1; }
+}
+@keyframes as-saludo { 0%, 85% { max-height:160px; margin-inline:6px 0; } 100% { max-height:0; margin-inline:0; } }
 /* En el celular la pestaña es solo el ícono, para no tapar el contenido */
 @media (max-width: 575px) {
   .as-boton { padding:10px 7px; top:auto; bottom:96px; }

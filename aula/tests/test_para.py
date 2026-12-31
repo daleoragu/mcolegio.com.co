@@ -1,12 +1,14 @@
 """Tareas, material y actividades para algunos estudiantes, y el globo rojo de novedades."""
 import shutil
 import tempfile
+from datetime import timedelta
 
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import override_settings
+from django.utils import timezone
 
 from aula import logica
-from aula.models import Actividad, Aula, Material, Publicacion, Tarea, Visto
+from aula.models import Actividad, Aula, Entrega, Material, Publicacion, Tarea, Visto
 from notas.models import Notificacion
 from notas.tests.base import ColegioDePrueba
 
@@ -33,6 +35,30 @@ class ParaAlgunos(ColegioDePrueba):
         self.profe.get(f'/aula/asignacion/{self.asig.id}/')
         self.aula = Aula.objects.get(asignacion=self.asig)
         self.base = f'/aula/{self.aula.pk}'
+
+    def test_lo_entregado_ya_no_sale_pendiente(self):
+        manana = timezone.now() + timedelta(days=1)
+        t = Tarea.objects.create(aula=self.aula, titulo='Con fecha', publicada=True, fecha_limite=manana)
+        Tarea.objects.create(aula=self.aula, titulo='Sin fecha', publicada=True)
+        en_clase = Tarea.objects.create(aula=self.aula, titulo='En clase', publicada=True, fecha_limite=manana)
+        ana = self.cliente(self.ana.user)
+        inicio = lambda: ana.get(f'{self.base}/inicio/')
+        self.assertContains(inicio(), '3 por entregar')
+        # Calificada en clase, sin entrega en línea: tampoco la debe
+        Entrega.objects.create(tarea=en_clase, estudiante=self.ana, estado='calificada', nota=4)
+        ana.post(f'{self.base}/tareas/{t.pk}/entregar/', {'texto': '3/4'})
+        r = inicio()
+        self.assertContains(r, '1 por entregar')
+        self.assertEqual(r.context['proximas'], [])
+        self.assertEqual(ana.get(f'{self.base}/').context['proximas'], [])
+        self.assertEqual([x['titulo'] for x in ana.get('/aula/').context['por_entregar']], ['Sin fecha'])
+        # A quien no la ha entregado, y al docente en el muro, le sigue saliendo
+        self.assertEqual(len(self.cliente(self.beto.user).get(f'{self.base}/inicio/').context['proximas']), 2)
+        self.assertEqual(len(self.profe.get(f'{self.base}/').context['proximas']), 2)
+        # Devuelta para corregir: vuelve a los pendientes
+        self.profe.post(f'{self.base}/tareas/{t.pk}/calificar/e{self.ana.id}/', {'accion': 'devolver'})
+        self.assertContains(inicio(), '2 por entregar')
+        self.assertEqual([x.titulo for x in inicio().context['proximas']], ['Con fecha'])
 
     def test_tarea_solo_para_un_estudiante(self):
         # «Solo algunos» sin escoger a nadie: no se guarda

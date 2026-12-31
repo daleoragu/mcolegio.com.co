@@ -184,9 +184,7 @@ def inicio(request):
         clave = logica.clave_de(est)
         vistos = {v.aula_id: v.secciones for v in Visto.objects.filter(aula__in=aulas.values(), estudiante=est)}
         for a in aulas.values():
-            hechas = set(Entrega.objects.filter(tarea__aula=a, estudiante=est, entregada__isnull=False)
-                         .values_list('tarea_id', flat=True))
-            faltan = [t for t in a.tareas.filter(publicada=True) if t.id not in hechas and logica.es_para(t, clave)]
+            faltan = logica.sin_entregar([t for t in a.tareas.filter(publicada=True) if logica.es_para(t, clave)], est)
             pendientes[a.asignacion_id] = len(faltan)
             por_entregar += [{'titulo': t.titulo, 'clase': a.titulo, 'fecha': t.fecha_limite,
                               'url': reverse('aula:tarea', args=[a.pk, t.pk])} for t in faltan]
@@ -281,11 +279,12 @@ def portada(request, pk):
     vivos = list(SesionVivo.objects.filter(cuestionario__aula=aula, creada__gte=timezone.now() - timedelta(hours=3))
                  .exclude(estado='fin').select_related('cuestionario'))
     ultimas = list(aula.publicaciones.filter(tarea__isnull=True).select_related('autor')[:2])
-    proximas = [t for t in aula.tareas.filter(publicada=True, fecha_limite__gte=timezone.now())
-                .order_by('fecha_limite') if logica.para_c(t, c)][:4]
+    faltan = logica.sin_entregar([t for t in aula.tareas.filter(publicada=True).order_by('fecha_limite') if logica.para_c(t, c)],
+                                 c.estudiante or c.integrante)
     return _render(request, c, 'aula/portada.html', {
         'vivos': vivos, 'tableros': list(aula.tableros.all()), 'horario': logica.horario_de(aula),
-        'ultimas': ultimas, 'proximas': proximas}, 'inicio')
+        'ultimas': ultimas, 'faltan': len(faltan),
+        'proximas': [t for t in faltan if t.fecha_limite and not t.vencida][:4]}, 'inicio')
 
 
 def _portada_docente(request, c):
@@ -440,7 +439,10 @@ def muro(request, pk):
     for p in pubs:
         p.visibles = [k for k in p.comentarios.all() if c.es_docente or not k.oculto]
     proximas = [t for t in aula.tareas.filter(publicada=True, fecha_limite__gte=timezone.now())
-                .order_by('fecha_limite') if logica.para_c(t, c)][:4]
+                .order_by('fecha_limite') if logica.para_c(t, c)]
+    if not c.es_docente:
+        proximas = logica.sin_entregar(proximas, c.estudiante or c.integrante)
+    proximas = proximas[:4]
     from .models import SesionVivo
     vivos = list(SesionVivo.objects.filter(cuestionario__aula=aula, creada__gte=timezone.now() - timedelta(hours=3))
                  .exclude(estado='fin').select_related('cuestionario'))
