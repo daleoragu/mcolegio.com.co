@@ -109,6 +109,56 @@ def _no_es_para(c, obj):
         raise Http404
 
 
+
+# ---------------------------------------------------------------------------
+# Mis aulas: tarjetas de clase con franja de color y el panel «Para revisar» / «Pendientes»
+# ---------------------------------------------------------------------------
+_PALETA = ['#2563eb', '#0f766e', '#7c3aed', '#c2410c', '#be185d', '#15803d', '#0369a1', '#a16207']
+# El dibujo de cada clase sale de su nombre (el orden importa: «educación física» antes que «física»).
+_DIBUJOS = [(('educación física', 'educacion fisica', 'deporte', 'recreación'), 'dep-balon'),
+            (('matem', 'cálculo', 'calculo', 'geometr', 'estadíst', 'aritm', 'álgebra', 'algebra'), 'mat-calculadora'),
+            (('físic', 'fisic'), 'cie-iman'), (('químic', 'quimic'), 'cie-matraz'),
+            (('econom', 'polític', 'politic'), 'mat-grafica'),
+            (('social', 'histor', 'geograf', 'cátedra', 'catedra'), 'soc-globo'),
+            (('biolog', 'natural', 'ciencia'), 'cie-microscopio'),
+            (('ingl', 'english', 'idioma', 'extranjer'), 'ing-dialogo'),
+            (('lengua', 'español', 'espanol', 'castellan', 'lectura', 'literat', 'lenguaje'), 'len-libro'),
+            (('artíst', 'artist', 'arte', 'músic', 'music', 'danza', 'teatro'), 'art-paleta'),
+            (('tecnolog', 'informát', 'informat', 'sistemas'), 'tec-computador'),
+            (('ética', 'etica', 'valores'), 'eti-espejo'), (('religi',), 'rel-vela'), (('filosof',), 'fil-buho'),
+            (('preescolar', 'transición', 'transicion', 'jardín', 'jardin', 'párvulos'), 'emo-feliz')]
+
+
+def _dibujo_clase(nombre):
+    from django.templatetags.static import static
+    n = (nombre or '').lower()
+    clave = next((d for palabras, d in _DIBUJOS if any(p in n for p in palabras)), 'esc-pupitre')
+    return static(f'materiales/presentaciones/banco/banco-c-{clave}.webp')
+
+
+def _tarjeta_clase(titulo, sub, url, semilla, aula=None, docente=False, pendientes=0, nuevos=0, extra=''):
+    """Lo que dibuja cada tarjeta de «Mis aulas»."""
+    enlaces = []
+    if aula is not None:
+        enlaces.append(('Muro', 'far fa-newspaper', reverse('aula:muro', args=[aula.pk])))
+        enlaces.append(('Tareas', 'fas fa-clipboard-check', reverse('aula:tareas', args=[aula.pk])))
+        if docente:
+            enlaces.append(('Planilla', 'fas fa-table-cells', reverse('aula:calificaciones', args=[aula.pk])))
+    return {'titulo': titulo, 'sub': sub, 'url': url, 'color': _PALETA[semilla % len(_PALETA)],
+            'dibujo': _dibujo_clase(titulo), 'inicial': (titulo or '?')[:1].upper(), 'enlaces': enlaces,
+            'pendientes': pendientes, 'nuevos': nuevos, 'extra': extra}
+
+
+def _para_revisar(aulas):
+    """Las tareas con entregas que esperan calificación, las más recientes primero."""
+    from django.db.models import Count, Max
+    nombres = {a.pk: a.titulo for a in aulas}
+    filas = (Entrega.objects.filter(tarea__aula__in=list(nombres), estado='entregada')
+             .values('tarea_id', 'tarea__titulo', 'tarea__aula_id').annotate(n=Count('id'), ultima=Max('entregada'))
+             .order_by('-ultima')[:8])
+    return [{'titulo': f['tarea__titulo'], 'clase': nombres.get(f['tarea__aula_id'], ''), 'n': f['n'], 'fecha': f['ultima'],
+             'url': reverse('aula:tarea', args=[f['tarea__aula_id'], f['tarea_id']])} for f in filas]
+
 # ---------------------------------------------------------------------------
 # Entrada
 # ---------------------------------------------------------------------------
@@ -121,7 +171,12 @@ def inicio(request):
         if cuenta is None:
             return redirect('salon_digital:landing')
         grupos = list(cuenta.grupos.filter(activo=True))
-        return render(request, 'aula/inicio_salon.html', {'grupos': grupos, 'cuenta': cuenta,
+        aulas_g = {a.grupo_id: a for a in Aula.objects.filter(grupo__in=grupos)}
+        tarjetas = [_tarjeta_clase(g.nombre, f'{g.total_integrantes} estudiante(s) · código {g.codigo}',
+                                   reverse('aula:por_grupo', args=[g.pk]), g.pk, aulas_g.get(g.pk), docente=True)
+                    for g in grupos]
+        return render(request, 'aula/inicio_salon.html', {'grupos': grupos, 'cuenta': cuenta, 'tarjetas': tarjetas,
+                                                          'revisar': _para_revisar(aulas_g.values()),
                                                           'base': 'aula/base_salon.html'})
     from notas.models import AsignacionDocente
     from notas.permisos import es_admin
@@ -138,7 +193,7 @@ def inicio(request):
         rol = 'docente'
     asignaciones = list(asignaciones)
     aulas = {a.asignacion_id: a for a in Aula.objects.filter(asignacion__in=asignaciones)}
-    pendientes, nuevos = {}, {}
+    pendientes, nuevos, por_entregar = {}, {}, []
     if rol == 'estudiante':
         from .models import Visto
         clave = logica.clave_de(est)
@@ -146,8 +201,10 @@ def inicio(request):
         for a in aulas.values():
             hechas = set(Entrega.objects.filter(tarea__aula=a, estudiante=est, entregada__isnull=False)
                          .values_list('tarea_id', flat=True))
-            pendientes[a.asignacion_id] = sum(1 for t in a.tareas.filter(publicada=True)
-                                              if t.id not in hechas and logica.es_para(t, clave))
+            faltan = [t for t in a.tareas.filter(publicada=True) if t.id not in hechas and logica.es_para(t, clave)]
+            pendientes[a.asignacion_id] = len(faltan)
+            por_entregar += [{'titulo': t.titulo, 'clase': a.titulo, 'fecha': t.fecha_limite,
+                              'url': reverse('aula:tarea', args=[a.pk, t.pk])} for t in faltan]
             nuevos[a.asignacion_id] = sum(logica.novedades(a, est, vistos.get(a.id, {})).values())
     for asig in asignaciones:
         asig.aula_virtual = aulas.get(asig.id)
@@ -155,8 +212,17 @@ def inicio(request):
         asig.nuevos = nuevos.get(asig.id, 0)
     from .views_eventos import hay_eventos_activos, puede_crear
     ver_eventos = hay_eventos_activos(request) or (rol != 'estudiante' and puede_crear(request))
+    lejos = timezone.now() + timedelta(days=3650)
+    por_entregar.sort(key=lambda x: x['fecha'] or lejos)
+    tarjetas = [_tarjeta_clase(a.materia.nombre, a.curso.nombre + ('' if rol == 'docente' else f' · {a.docente.user.get_full_name()}'),
+                               reverse('aula:por_asignacion', args=[a.pk]), a.pk, a.aula_virtual, docente=rol != 'estudiante',
+                               pendientes=a.pendientes, nuevos=a.nuevos,
+                               extra='Sin abrir' if not a.aula_virtual and rol == 'docente' else '')
+                for a in asignaciones]
     return render(request, 'aula/inicio.html', {'asignaciones': asignaciones, 'rol': rol, 'colegio': colegio,
-                                                'ver_eventos': ver_eventos, 'base': 'notas/base.html'})
+                                                'ver_eventos': ver_eventos, 'base': 'notas/base.html', 'tarjetas': tarjetas,
+                                                'revisar': _para_revisar(aulas.values()) if rol == 'docente' else [],
+                                                'por_entregar': por_entregar[:8]})
 
 
 @login_required

@@ -15,32 +15,17 @@
   <div><div class="fw-bold" style="color:#1f3a68">Mi camino al saber</div><div class="small text-muted">Prepárate para las pruebas Saber del Icfes: practica por área, presenta simulacros y mira tu avance.</div></div>
 </a>
 {% endif %}
-{% if rol != 'estudiante' %}<div class="d-flex justify-content-end flex-wrap gap-2 mb-2">
+{% if rol != 'estudiante' %}<div class="tc-atajos">
     <a class="btn btn-sm btn-outline-secondary" href="{% url 'materiales:lista' %}"><i class="fas fa-book-open-reader me-1"></i>Mis materiales</a>
     <a class="btn btn-sm btn-outline-secondary" href="{% url 'aula:instrumentos' %}"><i class="fas fa-list-check me-1"></i>Mis rúbricas y listas de chequeo</a>
     {% url 'ajedrez:inicio' as url_ajedrez %}{% if url_ajedrez %}<a class="btn btn-sm btn-outline-secondary" href="{{ url_ajedrez }}"><i class="fas fa-chess-knight me-1"></i>Entrenador de ajedrez</a>{% endif %}
-    {% url 'concurso:inicio' as url_concurso %}{% if url_concurso %}<a class="btn btn-sm btn-outline-primary" href="{{ url_concurso }}"><i class="fas fa-graduation-cap me-1"></i>Capacitaciones</a>{% endif %}
+    {% url 'concurso:escoger' as url_concurso %}{% if url_concurso %}<a class="btn btn-sm btn-outline-primary" href="{{ url_concurso }}"><i class="fas fa-graduation-cap me-1"></i>Capacitaciones</a>{% endif %}
     <a class="btn btn-sm btn-outline-secondary" href="{% url 'aula:banco' %}"><i class="fas fa-box-archive me-1"></i>Banco de preguntas</a>
     {% if rol == 'docente' %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'salon_digital:panel' %}"><i class="fas fa-code me-1"></i>Mis actividades HTML y pruebas</a>{% endif %}
     {% if rol == 'docente' %}<a class="btn btn-sm btn-outline-primary" href="{% url 'aula:compartidos' %}"><i class="fas fa-inbox me-1"></i>Compartido conmigo</a>{% endif %}
 </div>{% endif %}
-<div class="row g-3">
-{% for a in asignaciones %}
-  <div class="col-sm-6 col-lg-4">
-    <a href="{% url 'aula:por_asignacion' a.pk %}" class="au-tarjeta con-globo d-flex align-items-center gap-3 text-decoration-none h-100 mb-0">
-        {% if a.nuevos %}<span class="au-globo esquina" title="{{ a.nuevos }} novedad{{ a.nuevos|pluralize:'es' }}: material, tareas o publicaciones nuevas">{% if a.nuevos > 9 %}9+{% else %}{{ a.nuevos }}{% endif %}</span>{% endif %}
-        <div class="au-icono"><i class="fas fa-book-open"></i></div>
-        <div class="flex-grow-1">
-            <div class="fw-bold" style="color:#1f3a68">{{ a.materia.nombre }}</div>
-            <div class="small text-muted">{{ a.curso.nombre }}{% if rol != 'docente' %} · {{ a.docente.user.get_full_name }}{% endif %}</div>
-            {% if a.pendientes %}<span class="au-chip pend mt-1">{{ a.pendientes }} tarea(s) pendiente(s)</span>{% endif %}
-            {% if not a.aula_virtual and rol == 'docente' %}<span class="au-chip gris mt-1">Sin abrir</span>{% endif %}
-        </div>
-    </a>
-  </div>
-{% empty %}
-  <div class="col-12"><div class="au-tarjeta text-center text-muted py-4">No tiene asignaturas en este colegio.</div></div>
-{% endfor %}
-</div>
+{% if rol == 'estudiante' %}{% include 'aula/_tablero_clases.html' with estudiante=True vacio='No tiene clases en este colegio.' %}
+{% elif rol == 'admin' %}{% include 'aula/_tablero_clases.html' with vacio='No hay asignaturas en este colegio.' %}
+{% else %}{% include 'aula/_tablero_clases.html' with vacio='No tiene asignaturas en este colegio.' %}{% endif %}
 </div>
 {% endblock %}

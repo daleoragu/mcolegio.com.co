@@ -1,23 +1,27 @@
-MEJORAS MCOLEGIO 0271
+mejoras-mcolegio-0276
 =====================
-
-Instale antes los zips 0255 a 0270 (el 0270 es necesario: este archivo
-usa una función del tanda10_areas.py que viene en el 0270).
-Este zip NO trae migración.
+Instale antes los zips anteriores hasta el 0275 (el 0275 trae la migración 0056 del concurso).
+Este zip NO trae migraciones.
 
 QUÉ TRAE
-- Concurso docente: 16 videos de pizarra más (de 102 a 118), uno por
-  cada unidad de área: didáctica y evaluación de artística, educación
-  física, economía, ética, filosofía, física, química, naturales,
-  sociales, tecnología y religión; niveles del Marco Común (inglés),
-  competencias del lenguaje, principios del preescolar, Estándares y
-  DBA en primaria, y el orientador en la Ley 1620.
+- «Mi Salón Virtual» (Mis aulas) con aspecto de tablero de clases:
+  * Arriba, el panel «Pendientes» (estudiante: tareas por entregar con su fecha límite)
+    o «Para revisar» (docente: tareas con entregas que esperan calificación).
+  * Cada clase es una tarjeta con franja de color, el nombre de la materia, el curso y
+    un dibujo según la materia (calculadora, microscopio, globo, libro...).
+    Abajo tiene accesos directos: Muro, Tareas y, para el docente, Planilla.
+  * El globo rojo de novedades queda en la esquina de la franja.
+  * En el celular, los botones del docente (Mis materiales, Rúbricas...) quedan en una
+    fila que se desliza de lado, en vez de amontonarse.
+  * Lo mismo en la cuenta individual (Salón Digital), con el botón «Nuevo grupo» junto a «Clases».
 
 ARCHIVOS
-- concurso/guiones/tanda11_areas.py
+- aula/templates/aula/_tablero_clases.html
+- aula/templates/aula/inicio.html
+- aula/templates/aula/inicio_salon.html
+- aula/views.py
 
 DESPUÉS DE COPIAR
-1. No hace falta migrate.
-2. Reinicie la app (DigitalOcean lo hace al desplegar) y Ctrl+F5.
+- No hace falta migrar. Reinicie o vuelva a desplegar como siempre.
 
 No incluye config/settings.py.

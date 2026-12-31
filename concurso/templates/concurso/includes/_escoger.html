@@ -37,6 +37,11 @@
             </span>
             <i class="fas fa-chevron-right cd-esc-flecha" aria-hidden="true"></i>
           </a>
+          {% if guardar %}<form method="post" action="{% url 'concurso:mias' %}" class="cd-esc-guardar">{% csrf_token %}
+            <input type="hidden" name="ruta" value="{{ r.id }}">
+            {% if r.id in mias_ids %}<input type="hidden" name="accion" value="quitar"><button type="submit" class="guardada" title="Guardada en Mis capacitaciones. Toque para quitarla." aria-label="Quitar {{ r.nombre }} de Mis capacitaciones" aria-pressed="true"><i class="fas fa-bookmark"></i></button>
+            {% else %}<input type="hidden" name="accion" value="guardar"><button type="submit" title="Guardar en Mis capacitaciones" aria-label="Guardar {{ r.nombre }} en Mis capacitaciones" aria-pressed="false"><i class="far fa-bookmark"></i></button>{% endif %}
+          </form>{% endif %}
           <button type="button" class="cd-esc-copiar" data-copiar="{{ r.url }}" title="Copiar el enlace de esta capacitación" aria-label="Copiar el enlace de {{ r.nombre }}"><i class="fas fa-link"></i></button>
         </div>
         {% endfor %}

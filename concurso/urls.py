@@ -26,6 +26,7 @@ urlpatterns = [
     path('camino/<str:etapa>/<str:area>/cuadernillo/', camino_material.cuadernillo, name='camino_cuadernillo'),
     path('camino/<str:etapa>/<str:area>/', camino.area, name='camino_area'),
     path('capacitaciones/', views.escoger, name='escoger'),
+    path('capacitaciones/mias/', views.mias, name='mias'),
     path('mi-avance/', avance.avance, name='avance'),
     path('curso/<str:ruta>/', views.curso, name='curso'),
     path('curso/<str:ruta>/cuadernillo/', cuadernillo.cuadernillo_curso, name='cuadernillo_curso'),
