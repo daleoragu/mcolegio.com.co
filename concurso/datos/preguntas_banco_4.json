@@ -1,0 +1,1918 @@
+[
+ {
+  "clave": "ban4-001",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Interpretación de tablas",
+  "contexto": "Asistencia a la escuela de padres: enero 40, febrero 52, marzo 39, abril 65.",
+  "enunciado": "¿Entre qué meses consecutivos hubo el mayor aumento de asistencia?",
+  "opciones": [
+   "Marzo a abril.",
+   "Enero a abril.",
+   "Febrero a marzo.",
+   "Enero a febrero."
+  ],
+  "correcta": 0,
+  "explicacion": "De marzo a abril sube 26 personas, el mayor aumento entre meses consecutivos.\n\nFuente: Pregunta de elaboración propia (competencias básicas)",
+  "dificultad": 2,
+  "por_que": [
+   "Sube 26: es el mayor.",
+   "No son meses consecutivos.",
+   "Baja 13.",
+   "Sube 12."
+  ],
+  "pistas": [
+   "Organice los datos antes de operar.",
+   "Verifique la respuesta reemplazándola en el enunciado."
+  ]
+ },
+ {
+  "clave": "ban4-002",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Interpretación de tablas",
+  "contexto": "Resultados de una prueba por curso: 6A, 32 estudiantes y 24 aprobaron; 6B, 40 estudiantes y 28 aprobaron.",
+  "enunciado": "¿Qué curso tuvo mayor porcentaje de aprobación?",
+  "opciones": [
+   "No se puede saber sin las notas.",
+   "6A, con 75 % frente a 70 %.",
+   "Ambos tienen el mismo porcentaje.",
+   "6B, porque aprobaron más estudiantes."
+  ],
+  "correcta": 1,
+  "explicacion": "24/32 = 75 % y 28/40 = 70 %. Se comparan proporciones, no cantidades absolutas.\n\nFuente: Pregunta de elaboración propia (competencias básicas)",
+  "dificultad": 2,
+  "por_que": [
+   "Los datos bastan para calcularlo.",
+   "75 % es mayor que 70 %.",
+   "Los porcentajes son distintos.",
+   "Confunde cantidad con proporción."
+  ],
+  "pistas": [
+   "Organice los datos antes de operar.",
+   "Verifique la respuesta reemplazándola en el enunciado."
+  ]
+ },
+ {
+  "clave": "ban4-003",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Interpretación de tablas",
+  "contexto": "Tabla de matrícula: 2023, 800 estudiantes; 2024, 760; 2025, 722.",
+  "enunciado": "¿Qué afirmación describe correctamente los datos?",
+  "opciones": [
+   "La matrícula baja siempre 40 estudiantes.",
+   "La matrícula baja cada año un 5 %.",
+   "La matrícula se mantiene estable.",
+   "La matrícula baja más en 2025 que en 2024."
+  ],
+  "correcta": 1,
+  "explicacion": "800 × 0,95 = 760 y 760 × 0,95 = 722: la baja es del 5 % anual.\n\nFuente: Pregunta de elaboración propia (competencias básicas)",
+  "dificultad": 2,
+  "por_que": [
+   "La segunda baja es de 38, no de 40.",
+   "Cada año es el 95 % del anterior.",
+   "Hay una disminución sostenida.",
+   "En 2025 baja 38, menos que los 40 de 2024."
+  ],
+  "pistas": [
+   "Organice los datos antes de operar.",
+   "Verifique la respuesta reemplazándola en el enunciado."
+  ]
+ },
+ {
+  "clave": "ban4-004",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "basicas",
+  "tema": "Problemas",
+  "contexto": "Un colegio compra 18 balones a $45.000 cada uno y recibe un descuento del 10 % sobre el total.",
+  "enunciado": "¿Cuánto paga el colegio?",
+  "opciones": [
+   "$729.000",
+   "$810.000",
+   "$765.000",
+   "$801.000"
+  ],
+  "correcta": 0,
+  "explicacion": "18 × 45.000 = 810.000; menos el 10 % (81.000) da 729.000.\n\nFuente: Pregunta de elaboración propia (competencias básicas)",
+  "dificultad": 2,
+  "por_que": [
+   "Total con descuento.",
+   "Es el valor sin descuento.",
+   "Descuenta 45.000, no el 10 %.",
+   "Resta 9.000 en vez de 81.000."
+  ],
+  "pistas": [
+   "Organice los datos antes de operar.",
+   "Verifique la respuesta reemplazándola en el enunciado."
+  ]
+ },
+ {
+  "clave": "ban4-005",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Idea principal",
+  "contexto": "«Las huertas escolares enseñan ciencias, matemáticas y trabajo en equipo. Los estudiantes miden parcelas, registran el crecimiento y deciden juntos qué sembrar. Además, mejoran la alimentación cuando la cosecha llega al comedor.»",
+  "enunciado": "¿Cuál es la idea principal del texto?",
+  "opciones": [
+   "La cosecha debe llegar al comedor escolar.",
+   "La huerta escolar aporta aprendizajes y beneficios variados.",
+   "Los estudiantes miden parcelas en la huerta.",
+   "El trabajo en equipo es más importante que las ciencias."
+  ],
+  "correcta": 1,
+  "explicacion": "Las demás oraciones son ejemplos de los aportes de la huerta.\n\nFuente: Pregunta de elaboración propia (lectura crítica)",
+  "dificultad": 2,
+  "por_que": [
+   "Es un beneficio puntual.",
+   "Resume todo el párrafo.",
+   "Es un detalle.",
+   "El texto no jerarquiza así."
+  ],
+  "pistas": [
+   "Busque la idea que abarca a todas las demás.",
+   "Descarte las opciones que dicen más de lo que dice el texto."
+  ]
+ },
+ {
+  "clave": "ban4-006",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Idea principal",
+  "contexto": "«Muchos estudiantes creen que leer rápido es leer bien. Sin embargo, comprender exige detenerse, releer y preguntarse por lo que el autor quiere decir. La velocidad llega con la práctica, pero no reemplaza la comprensión.»",
+  "enunciado": "¿Qué sostiene principalmente el autor?",
+  "opciones": [
+   "La comprensión importa más que la velocidad lectora.",
+   "Releer es una pérdida de tiempo.",
+   "La práctica no mejora la lectura.",
+   "Los estudiantes leen demasiado despacio y deben acelerar."
+  ],
+  "correcta": 0,
+  "explicacion": "El conector «sin embargo» introduce la tesis: comprender exige más que velocidad.\n\nFuente: Pregunta de elaboración propia (lectura crítica)",
+  "dificultad": 2,
+  "por_que": [
+   "Es la tesis del texto.",
+   "El texto recomienda releer.",
+   "Dice que la velocidad llega con la práctica.",
+   "El texto dice lo contrario."
+  ],
+  "pistas": [
+   "Busque la idea que abarca a todas las demás.",
+   "Descarte las opciones que dicen más de lo que dice el texto."
+  ]
+ },
+ {
+  "clave": "ban4-007",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "lectura",
+  "tema": "Idea principal",
+  "contexto": "«El agua del municipio llega por un acueducto construido hace cuarenta años. Las tuberías tienen fugas que desperdician casi un tercio del caudal. Por eso, antes de pedir nuevas fuentes de agua, conviene reparar la red existente.»",
+  "enunciado": "¿Cuál es la conclusión del texto?",
+  "opciones": [
+   "Es prioritario reparar la red antes de buscar fuentes nuevas.",
+   "Se pierde un tercio del agua.",
+   "Hay que buscar cuanto antes nuevas fuentes de agua para el municipio.",
+   "El acueducto tiene cuarenta años."
+  ],
+  "correcta": 0,
+  "explicacion": "«Por eso» introduce la conclusión, apoyada en los datos anteriores.\n\nFuente: Pregunta de elaboración propia (lectura crítica)",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo que se concluye.",
+   "Es el argumento, no la conclusión.",
+   "El texto dice que eso va después.",
+   "Es un dato de contexto."
+  ],
+  "pistas": [
+   "Busque la idea que abarca a todas las demás.",
+   "Descarte las opciones que dicen más de lo que dice el texto."
+  ]
+ },
+ {
+  "clave": "ban4-008",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Mapa normativo",
+  "contexto": "Un docente quiere saber qué norma está por encima cuando un acuerdo del manual de convivencia contradice una ley.",
+  "enunciado": "¿Qué orden jerárquico es correcto, de mayor a menor?",
+  "opciones": [
+   "Manual de convivencia, ley, decreto, Constitución.",
+   "Constitución, ley, decreto, manual de convivencia.",
+   "Ley, Constitución, decreto, manual de convivencia.",
+   "Constitución, decreto, ley, manual de convivencia."
+  ],
+  "correcta": 1,
+  "explicacion": "La Constitución es norma de normas (art. 4); luego la ley, el decreto que la reglamenta y, al final, los acuerdos institucionales.\n\nFuente: Constitución Política, art. 4. Pregunta de elaboración propia (normativa educativa)",
+  "dificultad": 2,
+  "por_que": [
+   "Es el orden inverso.",
+   "Es el orden correcto.",
+   "La Constitución está por encima de la ley.",
+   "El decreto reglamenta la ley, no la supera."
+  ],
+  "pistas": [
+   "Recuerde qué norma regula el tema y qué dice exactamente.",
+   "Desconfíe de las opciones con plazos o competencias cambiadas."
+  ]
+ },
+ {
+  "clave": "ban4-009",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Mapa normativo",
+  "contexto": "En una capacitación se pregunta qué norma compiló en un solo cuerpo los decretos reglamentarios del sector educación.",
+  "enunciado": "¿Cuál es?",
+  "opciones": [
+   "El Decreto 1278 de 2002.",
+   "La Ley 115 de 1994.",
+   "La Ley 715 de 2001.",
+   "El Decreto 1075 de 2015."
+  ],
+  "correcta": 3,
+  "explicacion": "El Decreto 1075 de 2015 es el Decreto Único Reglamentario del Sector Educación.\n\nFuente: Decreto 1075 de 2015. Pregunta de elaboración propia (normativa educativa)",
+  "dificultad": 2,
+  "por_que": [
+   "Es el estatuto docente de 2002.",
+   "Es la Ley General de Educación.",
+   "Regula recursos y competencias.",
+   "Es el decreto único reglamentario."
+  ],
+  "pistas": [
+   "Recuerde qué norma regula el tema y qué dice exactamente.",
+   "Desconfíe de las opciones con plazos o competencias cambiadas."
+  ]
+ },
+ {
+  "clave": "ban4-010",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Mapa normativo",
+  "contexto": "Un coordinador revisa qué norma trata cada tema.",
+  "enunciado": "¿Qué pareja norma–tema es correcta?",
+  "opciones": [
+   "Ley 1620 de 2013 – Sistema Nacional de Convivencia Escolar.",
+   "Ley 115 de 1994 – Estatuto de profesionalización docente.",
+   "Decreto 1290 de 2009 – Escuelas de padres.",
+   "Ley 715 de 2001 – Evaluación de los estudiantes."
+  ],
+  "correcta": 0,
+  "explicacion": "La Ley 1620 creó el Sistema Nacional de Convivencia Escolar.\n\nFuente: Ley 1620 de 2013. Pregunta de elaboración propia (normativa educativa)",
+  "dificultad": 2,
+  "por_que": [
+   "Es correcta.",
+   "El estatuto nuevo es el Decreto 1278 de 2002.",
+   "El 1290 trata la evaluación de los estudiantes.",
+   "La Ley 715 trata recursos y competencias."
+  ],
+  "pistas": [
+   "Recuerde qué norma regula el tema y qué dice exactamente.",
+   "Desconfíe de las opciones con plazos o competencias cambiadas."
+  ]
+ },
+ {
+  "clave": "ban4-011",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Fondos de servicios y gratuidad",
+  "contexto": "Una familia de un colegio oficial pregunta si debe pagar derechos académicos para el grado noveno.",
+  "enunciado": "¿Qué le responde el colegio?",
+  "opciones": [
+   "Debe pagar la mitad del costo.",
+   "Solo pagan los estudiantes de la media.",
+   "Debe pagar si el consejo directivo aprueba el cobro en su reglamento.",
+   "No: la gratuidad cubre de transición a once en los colegios oficiales."
+  ],
+  "correcta": 3,
+  "explicacion": "La gratuidad educativa en los establecimientos oficiales cubre de transición a undécimo grado.\n\nFuente: Decreto 4807 de 2011, compilado en el Decreto 1075 de 2015. Pregunta de elaboración propia (normativa educativa)",
+  "dificultad": 2,
+  "por_que": [
+   "No hay cobros parciales de derechos académicos.",
+   "La media también está cubierta.",
+   "El consejo no puede imponer ese cobro.",
+   "Es lo que dispone la norma."
+  ],
+  "pistas": [
+   "Recuerde qué norma regula el tema y qué dice exactamente.",
+   "Desconfíe de las opciones con plazos o competencias cambiadas."
+  ]
+ },
+ {
+  "clave": "ban4-012",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Fondos de servicios y gratuidad",
+  "contexto": "En un colegio oficial se discute quién ordena los gastos del Fondo de Servicios Educativos.",
+  "enunciado": "¿Quién es el ordenador del gasto?",
+  "opciones": [
+   "El pagador de la secretaría.",
+   "El consejo directivo.",
+   "El rector o director rural.",
+   "El contador del colegio."
+  ],
+  "correcta": 2,
+  "explicacion": "El rector es el ordenador del gasto; el consejo directivo aprueba el presupuesto y el reglamento.\n\nFuente: Ley 715 de 2001, art. 10; Decreto 1075 de 2015. Pregunta de elaboración propia (normativa educativa)",
+  "dificultad": 2,
+  "por_que": [
+   "No es una figura del fondo.",
+   "Aprueba el presupuesto, no ordena el gasto.",
+   "Es quien ordena el gasto.",
+   "Lleva la contabilidad, no ordena."
+  ],
+  "pistas": [
+   "Recuerde qué norma regula el tema y qué dice exactamente.",
+   "Desconfíe de las opciones con plazos o competencias cambiadas."
+  ]
+ },
+ {
+  "clave": "ban4-013",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Fondos de servicios y gratuidad",
+  "contexto": "Un colegio quiere aprobar el presupuesto anual del Fondo de Servicios Educativos.",
+  "enunciado": "¿Qué órgano lo aprueba?",
+  "opciones": [
+   "El consejo académico.",
+   "El consejo directivo.",
+   "La asamblea de padres.",
+   "El comité de convivencia."
+  ],
+  "correcta": 1,
+  "explicacion": "El consejo directivo aprueba el presupuesto del fondo.\n\nFuente: Decreto 1075 de 2015 (reglamentación de los fondos de servicios educativos). Pregunta de elaboración propia (normativa educativa)",
+  "dificultad": 2,
+  "por_que": [
+   "Atiende lo pedagógico.",
+   "Es el órgano competente.",
+   "No tiene esa función.",
+   "Atiende la convivencia."
+  ],
+  "pistas": [
+   "Recuerde qué norma regula el tema y qué dice exactamente.",
+   "Desconfíe de las opciones con plazos o competencias cambiadas."
+  ]
+ },
+ {
+  "clave": "ban4-014",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Derecho de petición",
+  "contexto": "Un padre radica una petición de información general en la secretaría del colegio.",
+  "enunciado": "¿Cuál es el término general para responder una petición?",
+  "opciones": [
+   "15 días hábiles.",
+   "30 días calendario.",
+   "10 días calendario.",
+   "5 días hábiles."
+  ],
+  "correcta": 0,
+  "explicacion": "El término general es de 15 días hábiles; 10 para documentos e información y 30 para consultas.\n\nFuente: Ley 1755 de 2015, art. 14. Pregunta de elaboración propia (normativa educativa)",
+  "dificultad": 2,
+  "por_que": [
+   "Es el término general.",
+   "Las consultas tienen 30 días hábiles.",
+   "No es el término general.",
+   "Es muy corto."
+  ],
+  "pistas": [
+   "Recuerde qué norma regula el tema y qué dice exactamente.",
+   "Desconfíe de las opciones con plazos o competencias cambiadas."
+  ]
+ },
+ {
+  "clave": "ban4-015",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Derecho de petición",
+  "contexto": "Una exalumna pide copia de su acta de grado.",
+  "enunciado": "¿Qué término tiene el colegio para entregarla?",
+  "opciones": [
+   "10 días hábiles.",
+   "2 meses.",
+   "15 días hábiles.",
+   "30 días hábiles."
+  ],
+  "correcta": 0,
+  "explicacion": "Las peticiones de documentos e información se resuelven en 10 días hábiles.\n\nFuente: Ley 1755 de 2015, art. 14. Pregunta de elaboración propia (normativa educativa)",
+  "dificultad": 2,
+  "por_que": [
+   "Es el término para documentos.",
+   "No existe ese término.",
+   "Es el término general.",
+   "Es el de las consultas."
+  ],
+  "pistas": [
+   "Recuerde qué norma regula el tema y qué dice exactamente.",
+   "Desconfíe de las opciones con plazos o competencias cambiadas."
+  ]
+ },
+ {
+  "clave": "ban4-016",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "normativa",
+  "tema": "Derecho de petición",
+  "contexto": "El colegio no puede responder una petición a tiempo porque debe pedir información a la secretaría de educación.",
+  "enunciado": "¿Qué debe hacer?",
+  "opciones": [
+   "Pedir al peticionario que la radique de nuevo.",
+   "Informar antes del vencimiento el motivo y el nuevo plazo.",
+   "Responder cuando tenga la información, sin avisar.",
+   "Archivar la petición."
+  ],
+  "correcta": 1,
+  "explicacion": "Si no es posible resolver a tiempo, se informa antes del vencimiento, se explica el motivo y se señala el plazo, que no puede exceder el doble del inicial.\n\nFuente: Ley 1755 de 2015, art. 14, parágrafo. Pregunta de elaboración propia (normativa educativa)",
+  "dificultad": 2,
+  "por_que": [
+   "No se le puede trasladar esa carga.",
+   "Es lo que dispone la ley.",
+   "Hay que informar antes del vencimiento.",
+   "Viola el derecho de petición."
+  ],
+  "pistas": [
+   "Recuerde qué norma regula el tema y qué dice exactamente.",
+   "Desconfíe de las opciones con plazos o competencias cambiadas."
+  ]
+ },
+ {
+  "clave": "ban4-017",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Recursos y gratuidad",
+  "contexto": "Un docente propone cobrar una cuota para comprar los materiales de la feria de ciencias en un colegio oficial.",
+  "enunciado": "¿Qué es lo más adecuado?",
+  "opciones": [
+   "Exigir la cuota como requisito de la nota.",
+   "Cobrar la cuota solo a las familias que puedan pagarla y exonerar a las demás.",
+   "Plantear el proyecto con materiales reciclados o con recursos del fondo aprobados.",
+   "Cancelar la feria."
+  ],
+  "correcta": 2,
+  "explicacion": "En el colegio oficial no se condicionan actividades a cobros; se buscan alternativas o recursos aprobados.\n\nFuente: Decreto 4807 de 2011 (gratuidad). Pregunta de elaboración propia (juicio situacional)",
+  "dificultad": 2,
+  "por_que": [
+   "Condiciona la nota a un pago.",
+   "Sigue siendo un cobro que excluye.",
+   "Mantiene la actividad sin cobros.",
+   "Evita la actividad sin necesidad."
+  ],
+  "pistas": [
+   "Elija la acción que cumple la norma y protege a los estudiantes.",
+   "Descarte las respuestas que evaden la situación o la escalan sin necesidad."
+  ]
+ },
+ {
+  "clave": "ban4-018",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Recursos y gratuidad",
+  "contexto": "Un estudiante no lleva el uniforme completo porque su familia no tiene cómo comprarlo.",
+  "enunciado": "¿Qué decisión es la más adecuada?",
+  "opciones": [
+   "Bajarle la nota de comportamiento hasta que traiga el uniforme.",
+   "Devolverlo a la casa hasta que lo tenga.",
+   "Exigirle una carta de excusa diaria.",
+   "Permitirle asistir y buscar con la familia una solución."
+  ],
+  "correcta": 3,
+  "explicacion": "El derecho a la educación prevalece; ninguna condición económica puede impedir el acceso o la permanencia.\n\nFuente: Pregunta de elaboración propia (juicio situacional)",
+  "dificultad": 2,
+  "por_que": [
+   "Sanciona una condición económica.",
+   "Le niega el derecho a la educación.",
+   "Es una carga innecesaria.",
+   "Protege el derecho y busca solución."
+  ],
+  "pistas": [
+   "Elija la acción que cumple la norma y protege a los estudiantes.",
+   "Descarte las respuestas que evaden la situación o la escalan sin necesidad."
+  ]
+ },
+ {
+  "clave": "ban4-019",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Peticiones y respuestas",
+  "contexto": "Una madre llega molesta porque nadie le ha respondido una petición radicada hace 20 días hábiles.",
+  "enunciado": "¿Cuál es la actuación más adecuada?",
+  "opciones": [
+   "Pedirle que se dirija directamente a la secretaría de educación para que allí la atiendan.",
+   "Reconocer la demora, revisar el caso y darle una respuesta de fondo lo antes posible.",
+   "Explicarle que el colegio no tiene obligación de responder.",
+   "Decirle que vuelva otro día."
+  ],
+  "correcta": 1,
+  "explicacion": "El término general ya venció; hay que responder de fondo y corregir el proceso interno.\n\nFuente: Ley 1755 de 2015. Pregunta de elaboración propia (juicio situacional)",
+  "dificultad": 2,
+  "por_que": [
+   "Traslada lo que le corresponde al colegio.",
+   "Atiende el derecho y repara la demora.",
+   "Es falso: hay obligación de responder.",
+   "Prolonga la vulneración."
+  ],
+  "pistas": [
+   "Elija la acción que cumple la norma y protege a los estudiantes.",
+   "Descarte las respuestas que evaden la situación o la escalan sin necesidad."
+  ]
+ },
+ {
+  "clave": "ban4-020",
+  "rutas": [
+   "matematicas",
+   "coordinador",
+   "rector"
+  ],
+  "componente": "situacional",
+  "tema": "Peticiones y respuestas",
+  "contexto": "Llega al colegio una petición sobre un asunto que solo puede resolver la secretaría de educación.",
+  "enunciado": "¿Qué hace el rector?",
+  "opciones": [
+   "Responde lo que pueda aunque no le corresponda.",
+   "La remite a la entidad competente e informa al peticionario.",
+   "La devuelve al peticionario sin explicación.",
+   "La archiva por no ser de su competencia."
+  ],
+  "correcta": 1,
+  "explicacion": "Si la autoridad no es competente, remite la petición y avisa al peticionario dentro de los términos de ley.\n\nFuente: Ley 1755 de 2015, art. 21. Pregunta de elaboración propia (juicio situacional)",
+  "dificultad": 2,
+  "por_que": [
+   "Podría dar información errada.",
+   "Es el procedimiento legal.",
+   "Debe informarle a dónde se remitió.",
+   "No se puede archivar."
+  ],
+  "pistas": [
+   "Elija la acción que cumple la norma y protege a los estudiantes.",
+   "Descarte las respuestas que evaden la situación o la escalan sin necesidad."
+  ]
+ },
+ {
+  "clave": "ban4-021",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Prevención",
+  "contexto": "Un comité de convivencia detecta que los conflictos aumentan en los descansos.",
+  "enunciado": "¿Qué acción corresponde al componente de prevención?",
+  "opciones": [
+   "Hacer seguimiento a los casos cerrados.",
+   "Llamar a la policía cuando haya peleas.",
+   "Sancionar a los estudiantes involucrados para que el resto del colegio aprenda la lección.",
+   "Identificar los factores de riesgo del descanso y diseñar estrategias para intervenirlos."
+  ],
+  "correcta": 3,
+  "explicacion": "La prevención interviene oportunamente los factores que pueden afectar la convivencia.\n\nFuente: Ley 1620 de 2013, art. 30. Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Es el componente de seguimiento.",
+   "Es atención de situaciones graves.",
+   "Es una respuesta, no prevención.",
+   "Corresponde a prevención."
+  ],
+  "pistas": [
+   "Ubique el tipo de situación según el Decreto 1965 de 2013.",
+   "Piense en la ruta: promoción, prevención, atención y seguimiento."
+  ]
+ },
+ {
+  "clave": "ban4-022",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Prevención",
+  "contexto": "Un colegio organiza talleres de manejo de emociones para todos los cursos, sin que haya casos reportados.",
+  "enunciado": "¿A qué componente de la ruta de atención integral corresponde?",
+  "opciones": [
+   "Seguimiento.",
+   "Atención.",
+   "Sanción.",
+   "Promoción."
+  ],
+  "correcta": 3,
+  "explicacion": "La promoción desarrolla competencias y ambientes favorables para todos, aun sin casos.\n\nFuente: Ley 1620 de 2013, art. 30. Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Acompaña lo ya atendido.",
+   "Responde a casos concretos.",
+   "No es un componente de la ruta.",
+   "Fortalece a toda la comunidad."
+  ],
+  "pistas": [
+   "Ubique el tipo de situación según el Decreto 1965 de 2013.",
+   "Piense en la ruta: promoción, prevención, atención y seguimiento."
+  ]
+ },
+ {
+  "clave": "ban4-023",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Prevención",
+  "contexto": "Un orientador quiere anticiparse a casos de ciberacoso en séptimo grado.",
+  "enunciado": "¿Qué estrategia es preventiva?",
+  "opciones": [
+   "Talleres sobre uso responsable de redes y cómo pedir ayuda.",
+   "Esperar a que haya denuncias.",
+   "Prohibir que hablen de redes sociales.",
+   "Revisar los celulares de los estudiantes al entrar al colegio."
+  ],
+  "correcta": 0,
+  "explicacion": "Prevenir es fortalecer capacidades y canales de ayuda antes de que se presenten los casos.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Es prevención efectiva.",
+   "Es reactivo.",
+   "Evade el tema.",
+   "Vulnera la intimidad."
+  ],
+  "pistas": [
+   "Ubique el tipo de situación según el Decreto 1965 de 2013.",
+   "Piense en la ruta: promoción, prevención, atención y seguimiento."
+  ]
+ },
+ {
+  "clave": "ban4-024",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Enfoque restaurativo",
+  "contexto": "Dos estudiantes tuvieron un conflicto que dañó una cartelera del curso.",
+  "enunciado": "¿Qué acción es coherente con el enfoque restaurativo?",
+  "opciones": [
+   "Suspenderlos tres días.",
+   "Bajarles la nota de todas las áreas.",
+   "Separarlos de curso de inmediato, sin hablar con ellos ni con sus familias.",
+   "Que dialoguen, reconozcan el daño y acuerden reparar la cartelera."
+  ],
+  "correcta": 3,
+  "explicacion": "Lo restaurativo pone el centro en reparar el daño y en restablecer las relaciones.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Es punitivo.",
+   "Mezcla convivencia con evaluación.",
+   "No repara ni restaura.",
+   "Repara y restablece."
+  ],
+  "pistas": [
+   "Ubique el tipo de situación según el Decreto 1965 de 2013.",
+   "Piense en la ruta: promoción, prevención, atención y seguimiento."
+  ]
+ },
+ {
+  "clave": "ban4-025",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Enfoque restaurativo",
+  "contexto": "En un círculo restaurativo, el facilitador hace preguntas a quien causó el daño.",
+  "enunciado": "¿Qué pregunta es propia del enfoque?",
+  "opciones": [
+   "¿Qué castigo cree usted que merece por lo que le hizo a su compañero?",
+   "¿Quién ha sido afectado por lo que hizo y cómo puede repararlo?",
+   "¿Quién empezó?",
+   "¿Por qué siempre se porta mal?"
+  ],
+  "correcta": 1,
+  "explicacion": "Las preguntas restaurativas se centran en el daño, los afectados y la reparación.\n\nFuente: Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Se centra en el castigo.",
+   "Se centra en el daño y la reparación.",
+   "Busca culpables.",
+   "Etiqueta a la persona."
+  ],
+  "pistas": [
+   "Ubique el tipo de situación según el Decreto 1965 de 2013.",
+   "Piense en la ruta: promoción, prevención, atención y seguimiento."
+  ]
+ },
+ {
+  "clave": "ban4-026",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Debido proceso",
+  "contexto": "Un estudiante es acusado de dañar un equipo de la sala de sistemas.",
+  "enunciado": "¿Qué garantía del debido proceso debe respetarse antes de imponer una medida?",
+  "opciones": [
+   "Que se publique el caso en la cartelera.",
+   "Que la familia pague antes de la investigación.",
+   "Que se sancione de inmediato para dar ejemplo.",
+   "Que sea escuchado y pueda presentar pruebas."
+  ],
+  "correcta": 3,
+  "explicacion": "El derecho a la defensa, a ser oído y a presentar pruebas hace parte del debido proceso, aplicable también en la escuela.\n\nFuente: Constitución Política, art. 29. Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Vulnera la intimidad y la dignidad.",
+   "Prejuzga el caso.",
+   "Omite el procedimiento.",
+   "Es una garantía del debido proceso."
+  ],
+  "pistas": [
+   "Ubique el tipo de situación según el Decreto 1965 de 2013.",
+   "Piense en la ruta: promoción, prevención, atención y seguimiento."
+  ]
+ },
+ {
+  "clave": "ban4-027",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Debido proceso",
+  "contexto": "Un colegio quiere sancionar una conducta que no está descrita en su manual de convivencia.",
+  "enunciado": "¿Qué principio lo impide?",
+  "opciones": [
+   "El de favorabilidad.",
+   "El de legalidad o tipicidad.",
+   "El de autonomía escolar.",
+   "El de gratuidad."
+  ],
+  "correcta": 1,
+  "explicacion": "Solo se puede sancionar una conducta previamente descrita en el manual, con su procedimiento.\n\nFuente: Constitución Política, art. 29; Ley 115 de 1994, art. 87. Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Aplica a la norma más favorable.",
+   "Exige que la falta esté descrita antes.",
+   "No permite saltarse el debido proceso.",
+   "No se relaciona."
+  ],
+  "pistas": [
+   "Ubique el tipo de situación según el Decreto 1965 de 2013.",
+   "Piense en la ruta: promoción, prevención, atención y seguimiento."
+  ]
+ },
+ {
+  "clave": "ban4-028",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Debido proceso",
+  "contexto": "A una estudiante le notifican una sanción del consejo directivo.",
+  "enunciado": "¿Qué derecho tiene después de la notificación?",
+  "opciones": [
+   "Ninguno: la decisión es definitiva.",
+   "Escoger otra sanción.",
+   "Presentar los recursos previstos en el manual.",
+   "Pedir que la sanción la decida un compañero."
+  ],
+  "correcta": 2,
+  "explicacion": "El debido proceso incluye impugnar las decisiones mediante los recursos establecidos.\n\nFuente: Constitución Política, art. 29. Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Desconoce el derecho a impugnar.",
+   "No existe ese derecho.",
+   "Es parte del debido proceso.",
+   "No es un recurso válido."
+  ],
+  "pistas": [
+   "Ubique el tipo de situación según el Decreto 1965 de 2013.",
+   "Piense en la ruta: promoción, prevención, atención y seguimiento."
+  ]
+ },
+ {
+  "clave": "ban4-029",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Acoso escolar",
+  "contexto": "Un grupo de estudiantes se burla durante semanas de un compañero más pequeño, lo excluye y difunde apodos.",
+  "enunciado": "¿Qué elementos lo configuran como acoso escolar?",
+  "opciones": [
+   "Una pelea aislada entre dos estudiantes de la misma edad y fuerza.",
+   "Un desacuerdo en un trabajo de grupo.",
+   "Una broma sin intención.",
+   "Conducta intencional, repetida en el tiempo y con desequilibrio de poder."
+  ],
+  "correcta": 3,
+  "explicacion": "La Ley 1620 define el acoso como conducta negativa, intencional, metódica y sistemática, con desequilibrio de poder.\n\nFuente: Ley 1620 de 2013, art. 2. Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "No es repetida ni con desequilibrio.",
+   "Es un conflicto común.",
+   "La conducta es repetida e intencional.",
+   "Son los elementos de la definición."
+  ],
+  "pistas": [
+   "Ubique el tipo de situación según el Decreto 1965 de 2013.",
+   "Piense en la ruta: promoción, prevención, atención y seguimiento."
+  ]
+ },
+ {
+  "clave": "ban4-030",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Acoso escolar",
+  "contexto": "Se confirma un caso de acoso escolar repetido, sin daño al cuerpo que genere incapacidad ni presunto delito.",
+  "enunciado": "¿Qué tipo de situación es según el Decreto 1965 de 2013?",
+  "opciones": [
+   "Tipo I.",
+   "Tipo III.",
+   "No se clasifica.",
+   "Tipo II."
+  ],
+  "correcta": 3,
+  "explicacion": "El acoso y el ciberacoso repetidos o sistemáticos, sin características de delito, son situaciones tipo II.\n\nFuente: Decreto 1965 de 2013 (compilado en el Decreto 1075 de 2015). Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Son conflictos esporádicos.",
+   "Son presuntos delitos.",
+   "Sí se clasifica.",
+   "Es la clasificación correcta."
+  ],
+  "pistas": [
+   "Ubique el tipo de situación según el Decreto 1965 de 2013.",
+   "Piense en la ruta: promoción, prevención, atención y seguimiento."
+  ]
+ },
+ {
+  "clave": "ban4-031",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "convivencia",
+  "tema": "Acoso escolar",
+  "contexto": "Un docente observa que un estudiante es víctima de acoso escolar.",
+  "enunciado": "¿Qué debe hacer primero?",
+  "opciones": [
+   "Pedir a la víctima que se defienda sola.",
+   "Esperar a que la víctima denuncie.",
+   "Hablar con el curso sobre el caso con nombres propios.",
+   "Reportar el caso para activar el protocolo y proteger a la víctima."
+  ],
+  "correcta": 3,
+  "explicacion": "Todo integrante de la comunidad que conozca la situación debe reportarla para activar el protocolo.\n\nFuente: Ley 1620 de 2013. Pregunta de elaboración propia (convivencia escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Desconoce la responsabilidad adulta.",
+   "Deja desprotegida a la víctima.",
+   "Revictimiza y expone.",
+   "Activa la ruta."
+  ],
+  "pistas": [
+   "Ubique el tipo de situación según el Decreto 1965 de 2013.",
+   "Piense en la ruta: promoción, prevención, atención y seguimiento."
+  ]
+ },
+ {
+  "clave": "ban4-032",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Permanencia",
+  "contexto": "Un colegio nota que varios estudiantes de una vereda dejan de asistir en temporada de cosecha.",
+  "enunciado": "¿Qué estrategia favorece su permanencia?",
+  "opciones": [
+   "Retirarlos del SIMAT de inmediato y asignar sus cupos a estudiantes nuevos.",
+   "Flexibilizar actividades y acordar con las familias planes de trabajo para esas semanas.",
+   "Reprobarlos por inasistencia sin más.",
+   "Esperar a que vuelvan."
+  ],
+  "correcta": 1,
+  "explicacion": "La permanencia exige respuestas pertinentes al contexto, en alianza con las familias.\n\nFuente: Pregunta de elaboración propia (gestión escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Formaliza la deserción.",
+   "Responde al contexto.",
+   "No atiende la causa.",
+   "Es pasivo."
+  ],
+  "pistas": [
+   "Recuerde las cuatro áreas de gestión de la Guía 34.",
+   "Piense quién tiene la competencia según la Ley 715."
+  ]
+ },
+ {
+  "clave": "ban4-033",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Permanencia",
+  "contexto": "Un rector quiere detectar a tiempo a los estudiantes en riesgo de abandonar.",
+  "enunciado": "¿Qué herramienta del MEN sirve para el monitoreo de la deserción?",
+  "opciones": [
+   "SECOP.",
+   "RUT.",
+   "SIMPADE.",
+   "SIGCE."
+  ],
+  "correcta": 2,
+  "explicacion": "El SIMPADE es el sistema para el monitoreo, la prevención y el análisis de la deserción escolar.\n\nFuente: Pregunta de elaboración propia (gestión escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Es de compras públicas.",
+   "Es tributario.",
+   "Es el sistema de deserción.",
+   "No es para deserción."
+  ],
+  "pistas": [
+   "Recuerde las cuatro áreas de gestión de la Guía 34.",
+   "Piense quién tiene la competencia según la Ley 715."
+  ]
+ },
+ {
+  "clave": "ban4-034",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Permanencia",
+  "contexto": "Un colegio analiza las causas del abandono escolar.",
+  "enunciado": "¿Qué programas apoyan la permanencia?",
+  "opciones": [
+   "La reducción de la jornada.",
+   "La suspensión de estudiantes con bajo rendimiento.",
+   "El cobro de matrícula.",
+   "La alimentación y el transporte escolar."
+  ],
+  "correcta": 3,
+  "explicacion": "La alimentación y el transporte escolar son estrategias de acceso y permanencia.\n\nFuente: Pregunta de elaboración propia (gestión escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "No apoya la permanencia.",
+   "Expulsa en vez de retener.",
+   "Es una barrera.",
+   "Son estrategias de permanencia."
+  ],
+  "pistas": [
+   "Recuerde las cuatro áreas de gestión de la Guía 34.",
+   "Piense quién tiene la competencia según la Ley 715."
+  ]
+ },
+ {
+  "clave": "ban4-035",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Gestión comunitaria",
+  "contexto": "Un consultor revisa la autoevaluación institucional según la Guía 34.",
+  "enunciado": "¿Qué procesos pertenecen al área de gestión de la comunidad?",
+  "opciones": [
+   "Presupuesto, contabilidad, inventarios, talento humano y apoyo financiero.",
+   "Direccionamiento estratégico y cultura institucional.",
+   "Inclusión, proyección a la comunidad, participación y convivencia, prevención de riesgos.",
+   "Diseño curricular y prácticas de aula."
+  ],
+  "correcta": 2,
+  "explicacion": "La Guía 34 agrupa así los procesos de la gestión de la comunidad.\n\nFuente: Guía 34 del MEN (2008). Pregunta de elaboración propia (gestión escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Son de gestión administrativa y financiera.",
+   "Son de gestión directiva.",
+   "Son de gestión de la comunidad.",
+   "Son de gestión académica."
+  ],
+  "pistas": [
+   "Recuerde las cuatro áreas de gestión de la Guía 34.",
+   "Piense quién tiene la competencia según la Ley 715."
+  ]
+ },
+ {
+  "clave": "ban4-036",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Gestión comunitaria",
+  "contexto": "Un colegio abre sus espacios deportivos los fines de semana para la comunidad y ofrece talleres a padres.",
+  "enunciado": "¿Qué proceso de la gestión de la comunidad se fortalece?",
+  "opciones": [
+   "Proyección a la comunidad.",
+   "Seguimiento académico.",
+   "Diseño pedagógico.",
+   "Gestión de recursos financieros."
+  ],
+  "correcta": 0,
+  "explicacion": "La proyección a la comunidad pone el colegio al servicio de su entorno.\n\nFuente: Guía 34 del MEN (2008). Pregunta de elaboración propia (gestión escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Es proyección a la comunidad.",
+   "Es gestión académica.",
+   "Es gestión académica.",
+   "No es el foco."
+  ],
+  "pistas": [
+   "Recuerde las cuatro áreas de gestión de la Guía 34.",
+   "Piense quién tiene la competencia según la Ley 715."
+  ]
+ },
+ {
+  "clave": "ban4-037",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Gestión comunitaria",
+  "contexto": "Un colegio quiere identificar las amenazas de su entorno: un río que se desborda y una vía de alto tráfico.",
+  "enunciado": "¿Qué proceso de la gestión de la comunidad corresponde?",
+  "opciones": [
+   "Prevención de riesgos.",
+   "Inclusión.",
+   "Participación.",
+   "Permanencia."
+  ],
+  "correcta": 0,
+  "explicacion": "La prevención de riesgos atiende los riesgos físicos y psicosociales del entorno escolar.\n\nFuente: Guía 34 del MEN (2008). Pregunta de elaboración propia (gestión escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Es el proceso indicado.",
+   "Atiende la diversidad.",
+   "Atiende la vinculación de la comunidad.",
+   "No es un proceso de esta área."
+  ],
+  "pistas": [
+   "Recuerde las cuatro áreas de gestión de la Guía 34.",
+   "Piense quién tiene la competencia según la Ley 715."
+  ]
+ },
+ {
+  "clave": "ban4-038",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Liderazgo pedagógico",
+  "contexto": "Un rector dedica su tiempo casi solo a trámites administrativos.",
+  "enunciado": "¿Qué le recomendaría para ejercer un liderazgo pedagógico?",
+  "opciones": [
+   "Delegar toda la gestión académica en los docentes y concentrarse en lo administrativo.",
+   "Acompañar las prácticas de aula y orientar la mejora con base en los resultados.",
+   "Reducir las reuniones del consejo académico.",
+   "Aumentar los controles de asistencia."
+  ],
+  "correcta": 1,
+  "explicacion": "El liderazgo pedagógico pone el aprendizaje en el centro de la gestión directiva.\n\nFuente: Pregunta de elaboración propia (gestión escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Se desentiende de lo pedagógico.",
+   "Es liderazgo pedagógico.",
+   "Debilita lo académico.",
+   "Es control, no liderazgo."
+  ],
+  "pistas": [
+   "Recuerde las cuatro áreas de gestión de la Guía 34.",
+   "Piense quién tiene la competencia según la Ley 715."
+  ]
+ },
+ {
+  "clave": "ban4-039",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Liderazgo pedagógico",
+  "contexto": "Según la Ley 715 de 2001, el rector tiene funciones pedagógicas.",
+  "enunciado": "¿Cuál es una de ellas?",
+  "opciones": [
+   "Aprobar el plan de desarrollo municipal.",
+   "Fijar el salario de los docentes.",
+   "Orientar el proceso educativo con la asistencia del consejo académico.",
+   "Nombrar a los docentes de planta y fijar su asignación académica cada año."
+  ],
+  "correcta": 2,
+  "explicacion": "La Ley 715 asigna al rector orientar el proceso educativo con la asistencia del consejo académico.\n\nFuente: Ley 715 de 2001, art. 10. Pregunta de elaboración propia (gestión escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "No es función del rector.",
+   "No es función del rector.",
+   "Es una función del art. 10.",
+   "Lo hace la entidad territorial."
+  ],
+  "pistas": [
+   "Recuerde las cuatro áreas de gestión de la Guía 34.",
+   "Piense quién tiene la competencia según la Ley 715."
+  ]
+ },
+ {
+  "clave": "ban4-040",
+  "rutas": [
+   "coordinador",
+   "rector"
+  ],
+  "componente": "gestion",
+  "tema": "Liderazgo pedagógico",
+  "contexto": "Un coordinador quiere apoyar a una docente cuyos estudiantes tienen bajos resultados.",
+  "enunciado": "¿Qué acción refleja liderazgo pedagógico?",
+  "opciones": [
+   "Observar clases, retroalimentar con evidencias y acordar un plan de mejora.",
+   "Anotar el caso en su hoja de vida.",
+   "Cambiarla de curso sin hablar con ella para que los estudiantes no se perjudiquen.",
+   "Pedirle que suba las notas."
+  ],
+  "correcta": 0,
+  "explicacion": "El acompañamiento con observación y retroalimentación es la base del liderazgo pedagógico.\n\nFuente: Pregunta de elaboración propia (gestión escolar)",
+  "dificultad": 2,
+  "por_que": [
+   "Es acompañamiento pedagógico.",
+   "Es sancionatorio.",
+   "Evade el problema.",
+   "Altera la evaluación."
+  ],
+  "pistas": [
+   "Recuerde las cuatro áreas de gestión de la Guía 34.",
+   "Piense quién tiene la competencia según la Ley 715."
+  ]
+ },
+ {
+  "clave": "ban4-041",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Problemas de matemáticas",
+  "contexto": "Una piscina se llena con una llave en 6 horas y con otra en 3 horas.",
+  "enunciado": "¿En cuánto tiempo se llena con las dos abiertas?",
+  "opciones": [
+   "9 horas.",
+   "2 horas.",
+   "1,5 horas.",
+   "4,5 horas."
+  ],
+  "correcta": 1,
+  "explicacion": "En una hora llenan 1/6 + 1/3 = 1/2; por tanto tardan 2 horas.\n\nFuente: Pregunta de elaboración propia (matemáticas)",
+  "dificultad": 2,
+  "por_que": [
+   "Suma los tiempos.",
+   "1 ÷ (1/6 + 1/3) = 2.",
+   "Divide 3 entre 2.",
+   "Promedia los tiempos."
+  ],
+  "pistas": [
+   "Plantee la relación entre las cantidades antes de calcular.",
+   "Revise unidades y orden de magnitud del resultado."
+  ]
+ },
+ {
+  "clave": "ban4-042",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Problemas de matemáticas",
+  "contexto": "La suma de tres números consecutivos es 84.",
+  "enunciado": "¿Cuál es el mayor?",
+  "opciones": [
+   "27",
+   "28",
+   "29",
+   "30"
+  ],
+  "correcta": 2,
+  "explicacion": "n + (n + 1) + (n + 2) = 84 → 3n = 81 → n = 27; el mayor es 29.\n\nFuente: Pregunta de elaboración propia (matemáticas)",
+  "dificultad": 2,
+  "por_que": [
+   "Es el menor.",
+   "Es el del medio.",
+   "Es el mayor.",
+   "No suma 84 con sus anteriores."
+  ],
+  "pistas": [
+   "Plantee la relación entre las cantidades antes de calcular.",
+   "Revise unidades y orden de magnitud del resultado."
+  ]
+ },
+ {
+  "clave": "ban4-043",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Problemas de matemáticas",
+  "contexto": "En un curso hay 30 estudiantes; 18 practican fútbol, 12 baloncesto y 5 ambos deportes.",
+  "enunciado": "¿Cuántos no practican ninguno de los dos?",
+  "opciones": [
+   "0",
+   "5",
+   "10",
+   "7"
+  ],
+  "correcta": 1,
+  "explicacion": "Practican alguno: 18 + 12 − 5 = 25. No practican ninguno: 30 − 25 = 5.\n\nFuente: Pregunta de elaboración propia (matemáticas)",
+  "dificultad": 2,
+  "por_que": [
+   "Olvida restar la intersección.",
+   "Es el resultado correcto.",
+   "Error en el conteo.",
+   "Error en el conteo."
+  ],
+  "pistas": [
+   "Plantee la relación entre las cantidades antes de calcular.",
+   "Revise unidades y orden de magnitud del resultado."
+  ]
+ },
+ {
+  "clave": "ban4-044",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Proporcionalidad y porcentajes",
+  "contexto": "Un precio sube 20 % y luego baja 20 %.",
+  "enunciado": "¿Cómo queda respecto al precio inicial?",
+  "opciones": [
+   "4 % más bajo.",
+   "20 % más bajo.",
+   "Igual.",
+   "4 % más alto."
+  ],
+  "correcta": 0,
+  "explicacion": "1,2 × 0,8 = 0,96: queda 4 % por debajo.\n\nFuente: Pregunta de elaboración propia (matemáticas)",
+  "dificultad": 2,
+  "por_que": [
+   "1,2 × 0,8 = 0,96.",
+   "Error de cálculo.",
+   "Los porcentajes se aplican a bases distintas.",
+   "Es al contrario."
+  ],
+  "pistas": [
+   "Plantee la relación entre las cantidades antes de calcular.",
+   "Revise unidades y orden de magnitud del resultado."
+  ]
+ },
+ {
+  "clave": "ban4-045",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Proporcionalidad y porcentajes",
+  "contexto": "Si 6 obreros construyen un muro en 10 días, trabajando al mismo ritmo.",
+  "enunciado": "¿Cuántos días tardarán 4 obreros?",
+  "opciones": [
+   "15",
+   "6,7",
+   "12",
+   "8"
+  ],
+  "correcta": 0,
+  "explicacion": "Es proporcionalidad inversa: 6 × 10 = 4 × d → d = 15.\n\nFuente: Pregunta de elaboración propia (matemáticas)",
+  "dificultad": 2,
+  "por_que": [
+   "Proporcionalidad inversa.",
+   "Usa proporción directa.",
+   "Error de cálculo.",
+   "Error de cálculo."
+  ],
+  "pistas": [
+   "Plantee la relación entre las cantidades antes de calcular.",
+   "Revise unidades y orden de magnitud del resultado."
+  ]
+ },
+ {
+  "clave": "ban4-046",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Proporcionalidad y porcentajes",
+  "contexto": "En un mapa, 2 cm representan 5 km.",
+  "enunciado": "¿Qué distancia real representan 7 cm?",
+  "opciones": [
+   "14 km",
+   "17,5 km",
+   "35 km",
+   "12 km"
+  ],
+  "correcta": 1,
+  "explicacion": "7 × 5 / 2 = 17,5 km.\n\nFuente: Pregunta de elaboración propia (matemáticas)",
+  "dificultad": 2,
+  "por_que": [
+   "Multiplica por 2.",
+   "Es la proporción correcta.",
+   "Multiplica 7 × 5.",
+   "Suma 7 + 5."
+  ],
+  "pistas": [
+   "Plantee la relación entre las cantidades antes de calcular.",
+   "Revise unidades y orden de magnitud del resultado."
+  ]
+ },
+ {
+  "clave": "ban4-047",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Cálculo",
+  "contexto": "Sea f(x) = x³ − 3x.",
+  "enunciado": "¿En qué valores de x tiene f sus puntos críticos?",
+  "opciones": [
+   "x = 0",
+   "x = 1 y x = −1",
+   "x = 3",
+   "x = √3 y x = −√3"
+  ],
+  "correcta": 1,
+  "explicacion": "f′(x) = 3x² − 3 = 0 → x = ±1.\n\nFuente: Pregunta de elaboración propia (matemáticas)",
+  "dificultad": 2,
+  "por_que": [
+   "f′(0) = −3, no se anula.",
+   "Son los puntos críticos.",
+   "No anula la derivada.",
+   "Son los ceros de f, no de f′."
+  ],
+  "pistas": [
+   "Plantee la relación entre las cantidades antes de calcular.",
+   "Revise unidades y orden de magnitud del resultado."
+  ]
+ },
+ {
+  "clave": "ban4-048",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Cálculo",
+  "contexto": "Se pide calcular el límite de (x² − 9)/(x − 3) cuando x tiende a 3.",
+  "enunciado": "¿Cuál es el valor?",
+  "opciones": [
+   "0",
+   "6",
+   "No existe.",
+   "3"
+  ],
+  "correcta": 1,
+  "explicacion": "Se factoriza: (x − 3)(x + 3)/(x − 3) = x + 3 → 6.\n\nFuente: Pregunta de elaboración propia (matemáticas)",
+  "dificultad": 2,
+  "por_que": [
+   "Evalúa solo el numerador.",
+   "Es el límite.",
+   "La indeterminación se resuelve.",
+   "Error al factorizar."
+  ],
+  "pistas": [
+   "Plantee la relación entre las cantidades antes de calcular.",
+   "Revise unidades y orden de magnitud del resultado."
+  ]
+ },
+ {
+  "clave": "ban4-049",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Cálculo",
+  "contexto": "La posición de un móvil es s(t) = 5t² metros, con t en segundos.",
+  "enunciado": "¿Cuál es su velocidad en t = 2 s?",
+  "opciones": [
+   "10 m/s",
+   "40 m/s",
+   "25 m/s",
+   "20 m/s"
+  ],
+  "correcta": 3,
+  "explicacion": "v(t) = s′(t) = 10t; en t = 2, v = 20 m/s.\n\nFuente: Pregunta de elaboración propia (matemáticas)",
+  "dificultad": 2,
+  "por_que": [
+   "Usa 5t.",
+   "Usa s(2) × 2.",
+   "Error de cálculo.",
+   "Es la derivada evaluada."
+  ],
+  "pistas": [
+   "Plantee la relación entre las cantidades antes de calcular.",
+   "Revise unidades y orden de magnitud del resultado."
+  ]
+ },
+ {
+  "clave": "ban4-050",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Estadística",
+  "contexto": "Las notas de un estudiante son 3,0; 4,0; 4,0; 5,0 y 2,0.",
+  "enunciado": "¿Cuál es la mediana?",
+  "opciones": [
+   "3,0",
+   "3,6",
+   "4,0",
+   "5,0"
+  ],
+  "correcta": 2,
+  "explicacion": "Ordenadas: 2,0; 3,0; 4,0; 4,0; 5,0. El dato central es 4,0.\n\nFuente: Pregunta de elaboración propia (matemáticas)",
+  "dificultad": 2,
+  "por_que": [
+   "Es el segundo dato.",
+   "Es la media.",
+   "Es el dato central.",
+   "Es el máximo."
+  ],
+  "pistas": [
+   "Plantee la relación entre las cantidades antes de calcular.",
+   "Revise unidades y orden de magnitud del resultado."
+  ]
+ },
+ {
+  "clave": "ban4-051",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Estadística",
+  "contexto": "Dos cursos tienen la misma media en una prueba, pero en uno las notas están muy concentradas y en el otro muy dispersas.",
+  "enunciado": "¿Qué medida permite describir esa diferencia?",
+  "opciones": [
+   "La moda.",
+   "La desviación estándar.",
+   "El número de estudiantes.",
+   "La media."
+  ],
+  "correcta": 1,
+  "explicacion": "La desviación estándar mide la dispersión de los datos alrededor de la media.\n\nFuente: Pregunta de elaboración propia (matemáticas)",
+  "dificultad": 2,
+  "por_que": [
+   "No mide dispersión.",
+   "Mide la dispersión.",
+   "No describe dispersión.",
+   "Es igual en ambos."
+  ],
+  "pistas": [
+   "Plantee la relación entre las cantidades antes de calcular.",
+   "Revise unidades y orden de magnitud del resultado."
+  ]
+ },
+ {
+  "clave": "ban4-052",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Estadística",
+  "contexto": "Los salarios de una empresa pequeña son casi todos parecidos, pero el del gerente es diez veces mayor.",
+  "enunciado": "¿Qué medida representa mejor el salario típico?",
+  "opciones": [
+   "La mediana.",
+   "El máximo.",
+   "La media.",
+   "El rango."
+  ],
+  "correcta": 0,
+  "explicacion": "La mediana no se ve afectada por valores extremos, a diferencia de la media.\n\nFuente: Pregunta de elaboración propia (matemáticas)",
+  "dificultad": 2,
+  "por_que": [
+   "Es robusta frente a extremos.",
+   "Es el dato extremo.",
+   "La afecta el valor extremo.",
+   "Mide dispersión."
+  ],
+  "pistas": [
+   "Plantee la relación entre las cantidades antes de calcular.",
+   "Revise unidades y orden de magnitud del resultado."
+  ]
+ },
+ {
+  "clave": "ban4-053",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Didáctica del pensamiento variacional",
+  "contexto": "Una docente presenta la secuencia de figuras con 3, 5, 7 y 9 palillos y pregunta cuántos se necesitan para la figura 50.",
+  "enunciado": "¿Qué busca principalmente esta actividad?",
+  "opciones": [
+   "Que cuenten palillos uno por uno hasta la figura 50.",
+   "Que reconozcan la regularidad y la generalicen.",
+   "Que practiquen sumas.",
+   "Que memoricen la fórmula de la progresión aritmética."
+  ],
+  "correcta": 1,
+  "explicacion": "Pasar de casos particulares a una expresión general (2n + 1) es el corazón del pensamiento variacional.\n\nFuente: Estándares Básicos de Competencias en Matemáticas (MEN, 2006). Pregunta de elaboración propia (matemáticas)",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo que se quiere superar.",
+   "Es generalización.",
+   "Es un medio, no el fin.",
+   "La fórmula llega después."
+  ],
+  "pistas": [
+   "Plantee la relación entre las cantidades antes de calcular.",
+   "Revise unidades y orden de magnitud del resultado."
+  ]
+ },
+ {
+  "clave": "ban4-054",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Didáctica del pensamiento variacional",
+  "contexto": "Un estudiante escribe que si y = 2x, al duplicar x también se duplica y; pero que en y = 2x + 1 también ocurre lo mismo.",
+  "enunciado": "¿Qué error conceptual muestra?",
+  "opciones": [
+   "No sabe multiplicar.",
+   "Confunde la pendiente de la recta con el punto de corte con el eje y.",
+   "Confunde la proporcionalidad directa con cualquier relación lineal.",
+   "No tiene error."
+  ],
+  "correcta": 2,
+  "explicacion": "En y = 2x + 1, duplicar x no duplica y: la relación es lineal pero no proporcional.\n\nFuente: Pregunta de elaboración propia (matemáticas)",
+  "dificultad": 2,
+  "por_que": [
+   "No es un error de cálculo.",
+   "No es el centro del error.",
+   "Es el error.",
+   "Sí hay error."
+  ],
+  "pistas": [
+   "Plantee la relación entre las cantidades antes de calcular.",
+   "Revise unidades y orden de magnitud del resultado."
+  ]
+ },
+ {
+  "clave": "ban4-055",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "disciplinar",
+  "tema": "Didáctica del pensamiento variacional",
+  "contexto": "Una docente quiere introducir la noción de función con sus estudiantes de octavo.",
+  "enunciado": "¿Qué actividad es más adecuada?",
+  "opciones": [
+   "Analizar cómo cambia el costo de un taxi según la distancia, con tablas y gráficas.",
+   "Memorizar los nombres de las funciones.",
+   "Dar la definición formal de función como relación entre conjuntos y luego ejercicios.",
+   "Resolver ecuaciones de segundo grado."
+  ],
+  "correcta": 0,
+  "explicacion": "Una situación de variación con varias representaciones construye sentido antes de la definición formal.\n\nFuente: Pregunta de elaboración propia (matemáticas)",
+  "dificultad": 2,
+  "por_que": [
+   "Trabaja la variación con representaciones.",
+   "No construye sentido.",
+   "La definición llega después.",
+   "No es la noción de función."
+  ],
+  "pistas": [
+   "Plantee la relación entre las cantidades antes de calcular.",
+   "Revise unidades y orden de magnitud del resultado."
+  ]
+ },
+ {
+  "clave": "ban4-056",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Convivencia en el aula",
+  "contexto": "Una docente construye con sus estudiantes los acuerdos de clase al inicio del año.",
+  "enunciado": "¿Qué ventaja tiene esa práctica?",
+  "opciones": [
+   "Reemplaza el manual de convivencia, que ya no sería necesario en el salón.",
+   "Evita cualquier conflicto.",
+   "Aumenta el sentido de pertenencia y la corresponsabilidad con las normas.",
+   "Ahorra tiempo de clase."
+  ],
+  "correcta": 2,
+  "explicacion": "Participar en la construcción de las normas favorece su comprensión y cumplimiento.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "No lo reemplaza.",
+   "Los conflictos son normales.",
+   "Es la ventaja principal.",
+   "No es el propósito."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde un enfoque con otro."
+  ]
+ },
+ {
+  "clave": "ban4-057",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Convivencia en el aula",
+  "contexto": "Dos estudiantes discuten en clase y uno insulta al otro.",
+  "enunciado": "¿Qué respuesta del docente favorece la convivencia?",
+  "opciones": [
+   "Ignorar la situación para no perder tiempo.",
+   "Detener la situación, calmar y luego mediar para que reconozcan el daño.",
+   "Pedir al curso que vote quién tiene la razón.",
+   "Sacar a ambos del salón sin hablar y reportarlos en el observador."
+  ],
+  "correcta": 1,
+  "explicacion": "Contener, calmar y mediar enseña a manejar el conflicto.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Normaliza la agresión.",
+   "Contiene y forma.",
+   "Expone a los estudiantes.",
+   "No resuelve."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde un enfoque con otro."
+  ]
+ },
+ {
+  "clave": "ban4-058",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Familias",
+  "contexto": "Un colegio quiere cumplir la norma sobre escuelas de padres y madres de familia.",
+  "enunciado": "¿Qué ley establece los lineamientos para estas escuelas?",
+  "opciones": [
+   "Ley 2025 de 2020.",
+   "Ley 1620 de 2013.",
+   "Ley 1098 de 2006.",
+   "Ley 115 de 1994."
+  ],
+  "correcta": 0,
+  "explicacion": "La Ley 2025 de 2020 establece lineamientos para las escuelas de padres y madres de familia y cuidadores.\n\nFuente: Ley 2025 de 2020. Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Es la ley de escuelas de padres.",
+   "Es la ley de convivencia.",
+   "Es el Código de Infancia.",
+   "Es la ley general."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde un enfoque con otro."
+  ]
+ },
+ {
+  "clave": "ban4-059",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Familias",
+  "contexto": "Un docente solo cita a las familias cuando hay problemas de disciplina.",
+  "enunciado": "¿Qué le recomendaría?",
+  "opciones": [
+   "No citar a las familias.",
+   "Mantener esa práctica.",
+   "Comunicar también los avances y vincular a las familias en el aprendizaje.",
+   "Enviar solo notas escritas en la agenda para dejar constancia de cada problema."
+  ],
+  "correcta": 2,
+  "explicacion": "Una relación positiva y continua con las familias favorece el aprendizaje.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Rompe la comunicación.",
+   "Asocia la escuela solo con problemas.",
+   "Construye alianza.",
+   "Limita el diálogo."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde un enfoque con otro."
+  ]
+ },
+ {
+  "clave": "ban4-060",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Motivación",
+  "contexto": "Un docente premia con puntos cada tarea entregada, pero los estudiantes dejan de trabajar cuando no hay puntos.",
+  "enunciado": "¿Qué muestra esta situación?",
+  "opciones": [
+   "Que la motivación extrínseca sola no sostiene el interés.",
+   "Que los puntos deben ser más altos para que valga la pena trabajar.",
+   "Que la tarea era muy fácil.",
+   "Que los estudiantes no saben trabajar."
+  ],
+  "correcta": 0,
+  "explicacion": "Depender de recompensas externas puede debilitar el interés propio por aprender.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo que muestra.",
+   "Refuerza el problema.",
+   "No es la causa.",
+   "Es un juicio sin base."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde un enfoque con otro."
+  ]
+ },
+ {
+  "clave": "ban4-061",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Motivación",
+  "contexto": "Una docente quiere aumentar la motivación intrínseca de sus estudiantes.",
+  "enunciado": "¿Qué estrategia es la más adecuada?",
+  "opciones": [
+   "Comparar públicamente los resultados para que cada estudiante sepa cómo va frente a los demás.",
+   "Amenazar con bajar la nota.",
+   "Aumentar los premios.",
+   "Proponer retos con sentido, dar opciones y retroalimentar el progreso."
+  ],
+  "correcta": 3,
+  "explicacion": "La autonomía, el reto alcanzable y la percepción de progreso alimentan la motivación intrínseca.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Afecta la autoestima.",
+   "Genera miedo.",
+   "Es extrínseca.",
+   "Fortalece lo intrínseco."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde un enfoque con otro."
+  ]
+ },
+ {
+  "clave": "ban4-062",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Trabajo cooperativo",
+  "contexto": "En un trabajo de grupo, un estudiante hace todo y los demás solo firman.",
+  "enunciado": "¿Qué elemento del aprendizaje cooperativo falta?",
+  "opciones": [
+   "La interdependencia positiva y la responsabilidad individual.",
+   "Un grupo más grande, para que el trabajo se reparta entre más personas.",
+   "Un tema más difícil.",
+   "El uso de tecnología."
+  ],
+  "correcta": 0,
+  "explicacion": "En el cooperativo cada integrante tiene un papel necesario y responde por su aporte.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "Son los elementos que faltan.",
+   "Lo empeora.",
+   "No soluciona el problema.",
+   "No es esencial."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde un enfoque con otro."
+  ]
+ },
+ {
+  "clave": "ban4-063",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Trabajo cooperativo",
+  "contexto": "Una docente asigna roles (moderador, secretario, controlador del tiempo, portavoz) en cada grupo.",
+  "enunciado": "¿Qué busca con los roles?",
+  "opciones": [
+   "Saber a quién culpar si el grupo no entrega el trabajo a tiempo.",
+   "Que el grupo termine más rápido.",
+   "Repartir responsabilidades y asegurar que todos participen.",
+   "Reducir el trabajo del docente."
+  ],
+  "correcta": 2,
+  "explicacion": "Los roles distribuyen la participación y favorecen la interdependencia.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "No es un fin pedagógico.",
+   "No es el propósito.",
+   "Es el propósito.",
+   "No es el propósito."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde un enfoque con otro."
+  ]
+ },
+ {
+  "clave": "ban4-064",
+  "rutas": [
+   "matematicas"
+  ],
+  "componente": "pedagogica",
+  "tema": "Trabajo cooperativo",
+  "contexto": "Al terminar un trabajo en grupo, la docente pide a cada equipo reflexionar sobre cómo trabajaron juntos.",
+  "enunciado": "¿Qué elemento del aprendizaje cooperativo promueve?",
+  "opciones": [
+   "La competencia entre grupos.",
+   "La memorización.",
+   "La disciplina.",
+   "La evaluación grupal o procesamiento del grupo."
+  ],
+  "correcta": 3,
+  "explicacion": "Reflexionar sobre el funcionamiento del grupo permite mejorarlo.\n\nFuente: Pregunta de elaboración propia (saberes pedagógicos)",
+  "dificultad": 2,
+  "por_que": [
+   "No es el foco.",
+   "No se relaciona.",
+   "No es el elemento.",
+   "Es el procesamiento grupal."
+  ],
+  "pistas": [
+   "Piense qué opción pone el aprendizaje del estudiante en el centro.",
+   "Revise si la opción confunde un enfoque con otro."
+  ]
+ }
+]

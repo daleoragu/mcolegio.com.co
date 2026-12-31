@@ -123,6 +123,8 @@ class Limpiar(SimpleTestCase):
         base = Path(P.__file__).resolve().parent / 'static' / 'materiales' / 'presentaciones'
         claves = re.findall(r"'(banco-[a-z0-9-]+)': \{t:", (base / 'iconos.js').read_text())
         self.assertGreaterEqual(len([c for c in claves if c.startswith('banco-c2-')]), 40)
+        self.assertIn('banco-c-con-mazo', claves)
+        self.assertGreaterEqual(len([c for c in claves if c.startswith('banco-c-')]), 140)
         for c in claves:
             self.assertTrue(P._ICONO.match(c), c)
             self.assertTrue((base / 'banco' / f'{c}.webp').exists(), c)

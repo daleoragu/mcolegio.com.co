@@ -85,8 +85,8 @@ class BaseDePreguntas(TestCase):
 
     def test_la_correcta_no_es_siempre_la_mas_larga(self):
         import json
-        from concurso.banco import AREAS_2, AREAS_3, COMUNES, PEDAGOGICA_2
-        for archivo in (COMUNES, AREAS_2, AREAS_3, PEDAGOGICA_2):
+        from concurso.banco import AREAS_2, AREAS_3, BANCO_4, COMUNES, PEDAGOGICA_2
+        for archivo in (COMUNES, AREAS_2, AREAS_3, PEDAGOGICA_2, BANCO_4):
             datos = json.loads(archivo.read_text(encoding='utf-8'))
             largas = [q for q in datos if len(q['opciones'][q['correcta']]) > max(len(o) for i, o in enumerate(q['opciones']) if i != q['correcta'])]
             self.assertLessEqual(len(largas), len(datos) // 3, archivo.name)
