@@ -151,6 +151,12 @@ def banco(aula, persona_clave=None, aulas=None):
               and sum(1 for o in p['opciones'] if o.get('correcta')) == 1]
     if buenas:
         return buenas
+    grado = aula.grado_clase
+    if grado is not None:                                    # las del grado (y el área) de la clase
+        from .bancos_grado import bancos_de
+        claves = list(bancos_de(grado, aula.area_clase))
+        if claves:
+            return [p for clave in (claves[:1] if aula.area_clase else claves) for p in bancos_juegos.preguntas(clave, 20)]
     return (bancos_juegos.preguntas('matematicas', 10) + bancos_juegos.preguntas('colombia', 8)
             + bancos_juegos.preguntas('ingles', 8))
 

@@ -15,6 +15,7 @@ from django.views.decorators.clickjacking import xframe_options_sameorigin
 from django.views.decorators.http import require_POST
 
 from . import logica
+from .temas import PALETA as _PALETA, dibujo as _dibujo_clase
 from .models import Actividad, Aula, Comentario, Criterio, Entrega, Instrumento, Material, Nivel, Publicacion, Tarea
 
 
@@ -60,11 +61,17 @@ def vista_aula(fn):
     return envoltura
 
 
+_TRABAJO = {'trabajo', 'material', 'invertida', 'gamificacion', 'actividades', 'cuestionarios', 'examenes', 'clase', 'tareas'}
+
+
 def _render(request, c, plantilla, datos, pestana):
     if not c.es_docente:
         persona = c.estudiante or c.integrante
         logica.marcar_visto(c.aula, persona, pestana)
         datos['nuevos'] = logica.novedades(c.aula, persona)
+    else:
+        datos.setdefault('por_calificar', Entrega.objects.filter(tarea__aula=c.aula, estado='entregada').count())
+    datos['en_trabajo'] = pestana in _TRABAJO
     if c.aula.es_salon:
         datos['pe_activo'] = True
     else:
@@ -113,29 +120,6 @@ def _no_es_para(c, obj):
 # ---------------------------------------------------------------------------
 # Mis aulas: tarjetas de clase con franja de color y el panel «Para revisar» / «Pendientes»
 # ---------------------------------------------------------------------------
-_PALETA = ['#2563eb', '#0f766e', '#7c3aed', '#c2410c', '#be185d', '#15803d', '#0369a1', '#a16207']
-# El dibujo de cada clase sale de su nombre (el orden importa: «educación física» antes que «física»).
-_DIBUJOS = [(('educación física', 'educacion fisica', 'deporte', 'recreación'), 'dep-balon'),
-            (('matem', 'cálculo', 'calculo', 'geometr', 'estadíst', 'aritm', 'álgebra', 'algebra'), 'mat-calculadora'),
-            (('físic', 'fisic'), 'cie-iman'), (('químic', 'quimic'), 'cie-matraz'),
-            (('econom', 'polític', 'politic'), 'mat-grafica'),
-            (('social', 'histor', 'geograf', 'cátedra', 'catedra'), 'soc-globo'),
-            (('biolog', 'natural', 'ciencia'), 'cie-microscopio'),
-            (('ingl', 'english', 'idioma', 'extranjer'), 'ing-dialogo'),
-            (('lengua', 'español', 'espanol', 'castellan', 'lectura', 'literat', 'lenguaje'), 'len-libro'),
-            (('artíst', 'artist', 'arte', 'músic', 'music', 'danza', 'teatro'), 'art-paleta'),
-            (('tecnolog', 'informát', 'informat', 'sistemas'), 'tec-computador'),
-            (('ética', 'etica', 'valores'), 'eti-espejo'), (('religi',), 'rel-vela'), (('filosof',), 'fil-buho'),
-            (('preescolar', 'transición', 'transicion', 'jardín', 'jardin', 'párvulos'), 'emo-feliz')]
-
-
-def _dibujo_clase(nombre):
-    from django.templatetags.static import static
-    n = (nombre or '').lower()
-    clave = next((d for palabras, d in _DIBUJOS if any(p in n for p in palabras)), 'esc-pupitre')
-    return static(f'materiales/presentaciones/banco/banco-c-{clave}.webp')
-
-
 def _tarjeta_clase(titulo, sub, url, semilla, aula=None, docente=False, pendientes=0, nuevos=0, extra=''):
     """Lo que dibuja cada tarjeta de «Mis aulas»."""
     enlaces = []
@@ -144,8 +128,9 @@ def _tarjeta_clase(titulo, sub, url, semilla, aula=None, docente=False, pendient
         enlaces.append(('Tareas', 'fas fa-clipboard-check', reverse('aula:tareas', args=[aula.pk])))
         if docente:
             enlaces.append(('Planilla', 'fas fa-table-cells', reverse('aula:calificaciones', args=[aula.pk])))
-    return {'titulo': titulo, 'sub': sub, 'url': url, 'color': _PALETA[semilla % len(_PALETA)],
-            'dibujo': _dibujo_clase(titulo), 'inicial': (titulo or '?')[:1].upper(), 'enlaces': enlaces,
+    tema = aula.tema if aula is not None else {'color': _PALETA[semilla % len(_PALETA)], 'dibujo': _dibujo_clase(titulo), 'portada': ''}
+    return {'titulo': titulo, 'sub': sub, 'url': url, 'color': tema['color'], 'portada': tema['portada'],
+            'dibujo': tema['dibujo'], 'inicial': (titulo or '?')[:1].upper(), 'enlaces': enlaces,
             'pendientes': pendientes, 'nuevos': nuevos, 'extra': extra}
 
 
@@ -171,7 +156,7 @@ def inicio(request):
         if cuenta is None:
             return redirect('salon_digital:landing')
         grupos = list(cuenta.grupos.filter(activo=True))
-        aulas_g = {a.grupo_id: a for a in Aula.objects.filter(grupo__in=grupos)}
+        aulas_g = {a.grupo_id: a for a in Aula.objects.filter(grupo__in=grupos).select_related('grupo')}
         tarjetas = [_tarjeta_clase(g.nombre, f'{g.total_integrantes} estudiante(s) · código {g.codigo}',
                                    reverse('aula:por_grupo', args=[g.pk]), g.pk, aulas_g.get(g.pk), docente=True)
                     for g in grupos]
@@ -340,9 +325,62 @@ def _portada_docente(request, c):
 def trabajo(request, pk):
     """Trabajo de clase: todo ordenado en tres grupos (Aprender, Practicar, Evaluar) con lo nuevo de cada cosa."""
     c = _ctx(request, pk)
-    if c.es_docente:
-        return redirect('aula:muro', pk=pk)
     return _render(request, c, 'aula/trabajo.html', {}, 'trabajo')
+
+
+def opciones_grado():
+    """[(nivel, [(grado, nombre)])] para el selector del grado de la clase."""
+    from notas.models.perfiles import GRADO_CHOICES
+    return GRADO_CHOICES
+
+
+def leer_nivel(datos, aula):
+    """Pone en el aula el grado y el área que llegaron del formulario (vacío = que la plataforma lo detecte)."""
+    from .bancos_grado import AREAS
+    try:
+        g = int(datos.get('grado'))
+        aula.grado = g if -2 <= g <= 11 else None
+    except (TypeError, ValueError):
+        aula.grado = None
+    aula.area = datos.get('area') if datos.get('area') in AREAS else ''
+
+
+@vista_aula
+def personalizar(request, pk):
+    """El docente escoge el color (o la portada) de la clase y le dice a la plataforma el grado y el área:
+    con eso los juegos y la mascota traen preguntas de ese nivel."""
+    from . import bancos_grado, temas
+    c = _ctx(request, pk, docente=True)
+    aula = c.aula
+    portadas = temas.portadas()
+    if request.method == 'POST':
+        aula.color = request.POST.get('color') if request.POST.get('color') in dict(temas.COLORES) else ''
+        aula.portada = request.POST.get('portada') if request.POST.get('portada') in dict(portadas) else ''
+        leer_nivel(request.POST, aula)
+        aula.usar_mi_banco = bool(request.POST.get('usar_mi_banco'))
+        aula.save(update_fields=['color', 'portada', 'grado', 'area', 'usar_mi_banco'])
+        messages.success(request, 'Listo: la clase quedó con su nuevo estilo y su nivel.')
+        return redirect('aula:portada', pk=pk)
+    detectado = aula.grado_detectado
+    return _render(request, c, 'aula/personalizar.html', {
+        'colores': temas.COLORES, 'portadas': portadas, 'niveles': opciones_grado(), 'areas': bancos_grado.AREAS.items(),
+        'detectado': bancos_grado.nombre_grado(detectado) if detectado is not None else '',
+        'area_detectada': bancos_grado.AREAS.get(aula.area_detectada, '')}, 'personalizar')
+
+
+@vista_aula
+def personas(request, pk):
+    """Personas de la clase: quién enseña y la lista de compañeros (solo nombres), como en la pestaña de un aula."""
+    c = _ctx(request, pk)
+    aula = c.aula
+    if aula.asignacion_id:
+        d = aula.asignacion.docente
+        docentes = [d.user.get_full_name() or d.user.username] if d else []
+    else:
+        docentes = [aula.grupo.propietario.nombre_publico] if aula.grupo_id else []
+    gente = [{'nombre': logica.nombre_de(p), 'yo': logica.clave_de(p) == c.clave if not c.es_docente else False}
+             for p in logica.estudiantes(aula)]
+    return _render(request, c, 'aula/personas.html', {'docentes': docentes, 'gente': gente}, 'personas')
 
 
 @vista_aula

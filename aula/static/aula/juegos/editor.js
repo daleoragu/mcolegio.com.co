@@ -136,7 +136,7 @@
           </div>
           <div class="ep-banco border rounded-3 p-2 mb-2" hidden>
             <div class="d-flex flex-wrap gap-1 mb-2">
-              <select class="form-select form-select-sm ep-b-tema" style="max-width:200px"><option value="">Todos los temas</option></select>
+              <select class="form-select form-select-sm ep-b-tema" style="max-width:260px"><option value="">Todos mis temas</option></select>
               <input type="search" class="form-control form-control-sm ep-b-q" style="max-width:220px" placeholder="Buscar…">
               <button type="button" class="btn btn-sm btn-success ep-b-meter ms-auto" disabled>Agregar seleccionadas</button>
             </div>
@@ -185,6 +185,12 @@
                     temasCargados = true;
                     const sel = raiz.querySelector('.ep-b-tema');
                     j.temas.forEach(t => { const o = document.createElement('option'); o.value = o.textContent = t; sel.appendChild(o); });
+                    // Bancos de mcolegio por grado y área
+                    (j.mcolegio || []).forEach(([grado, bancos]) => {
+                        const g = document.createElement('optgroup'); g.label = 'Banco de mcolegio · ' + grado;
+                        bancos.forEach(([k, n]) => { const o = document.createElement('option'); o.value = 'mcolegio:' + k; o.textContent = n; g.appendChild(o); });
+                        sel.appendChild(g);
+                    });
                 }
                 delBanco = j.preguntas;
                 const mx = max();

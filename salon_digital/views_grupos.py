@@ -52,6 +52,7 @@ def nuevo_grupo(request):
         grupo = form.save(commit=False)
         grupo.propietario = request.cuenta
         grupo.save()
+        form.guardar_nivel(grupo)
         messages.success(request, f'Grupo {grupo.nombre} creado. Su código es {grupo.codigo}.')
         return redirect('salon_digital:ver_grupo', pk=grupo.pk)
     return render(request, 'salon_digital/form_grupo.html',
@@ -195,7 +196,7 @@ def editar_grupo(request, pk):
     grupo = get_object_or_404(Grupo, pk=pk, propietario=request.cuenta)
     form = GrupoForm(request.POST, instance=grupo)
     if form.is_valid():
-        form.save()
+        form.guardar_nivel(form.save())
         messages.success(request, 'Grupo actualizado.')
     else:
         messages.error(request, 'Revisa los datos del grupo.')

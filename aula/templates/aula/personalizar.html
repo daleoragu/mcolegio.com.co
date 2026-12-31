@@ -1,0 +1,82 @@
+{% extends base %}
+{% block page_title %}{% endblock %}
+{% block content %}
+{% include 'aula/_cabecera.html' %}
+<style>
+  .ps-sec { background:#fff; border:1px solid #e2e8f0; border-radius:18px; padding:16px 18px; margin-bottom:14px; scroll-margin-top:80px; }
+  .ps-sec h2 { font-size:1.15rem; font-weight:800; margin:0 0 4px; }
+  .ps-colores { display:flex; flex-wrap:wrap; gap:12px; margin-top:12px; }
+  .ps-colores label { cursor:pointer; text-align:center; font-size:.75rem; color:#475569; width:58px; line-height:1.2; }
+  .ps-colores input, .ps-portadas input { position:absolute; opacity:0; }
+  .ps-colores span { display:grid; place-items:center; width:46px; height:46px; border-radius:50%; margin:0 auto 4px; color:#fff; border:3px solid #fff; box-shadow:0 0 0 1px #cbd5e1; }
+  .ps-colores span i { visibility:hidden; }
+  .ps-colores input:checked + span { box-shadow:0 0 0 3px #0f172a; }
+  .ps-colores input:checked + span i { visibility:visible; }
+  .ps-colores input:focus-visible + span, .ps-portadas input:focus-visible + span { outline:3px solid #60a5fa; outline-offset:4px; }
+  .ps-auto { background:#fff; color:#334155 !important; }
+  .ps-portadas { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px; margin-top:12px; max-height:360px; overflow:auto; padding:4px; }
+  .ps-portadas label { cursor:pointer; }
+  .ps-portadas span { display:grid; place-items:center; aspect-ratio:16/6; border-radius:12px; background:#e2e8f0 right center / cover; font-size:.85rem; color:#334155; font-weight:600; }
+  .ps-portadas input:checked + span { box-shadow:0 0 0 3px #fff, 0 0 0 6px #0f172a; }
+</style>
+<form method="post" class="au" id="ps-form">{% csrf_token %}
+  <section class="ps-sec">
+    <h2><i class="fas fa-palette me-2"></i>Color del fondo</h2>
+    <p class="text-muted small mb-0">Es el fondo del nombre de la materia y del curso. También lo ven sus estudiantes.</p>
+    <div class="ps-colores" role="radiogroup" aria-label="Color de la clase">
+      <label><input type="radio" name="color" value="" {% if not aula.color %}checked{% endif %}><span class="ps-auto"><i class="fas fa-check"></i></span>Automático</label>
+      {% for hex, nombre in colores %}<label><input type="radio" name="color" value="{{ hex }}" {% if aula.color == hex %}checked{% endif %}><span style="background:{{ hex }}"><i class="fas fa-check"></i></span>{{ nombre }}</label>{% endfor %}
+    </div>
+  </section>
+  {% if portadas %}<section class="ps-sec">
+    <h2><i class="fas fa-image me-2"></i>Imagen de portada</h2>
+    <p class="text-muted small mb-0">Si escoge una, reemplaza el dibujo de la materia.</p>
+    <div class="ps-portadas" role="radiogroup" aria-label="Imagen de portada">
+      <label><input type="radio" name="portada" value="" {% if not aula.portada %}checked{% endif %}><span>Sin imagen</span></label>
+      {% for clave, url in portadas %}<label><input type="radio" name="portada" value="{{ clave }}" data-url="{{ url }}" aria-label="Portada {{ forloop.counter }}" {% if aula.portada == clave %}checked{% endif %}><span style="background-image:url('{{ url }}')"></span></label>{% endfor %}
+    </div>
+  </section>{% endif %}
+  <section class="ps-sec" id="nivel">
+    <h2><i class="fas fa-stairs me-2"></i>Nivel de la clase</h2>
+    <p class="text-muted small">Con el grado y el área, los juegos y la mascota traen preguntas de ese nivel.</p>
+    <div class="row g-3">
+      <div class="col-md-6"><label class="form-label fw-semibold" for="ps-grado">Grado</label>
+        <select class="form-select" id="ps-grado" name="grado">
+          <option value="">{% if detectado %}Automático: {{ detectado }}{% else %}Escoja el grado{% endif %}</option>
+          {% for nivel, grados in niveles %}<optgroup label="{{ nivel }}">{% for g, n in grados %}<option value="{{ g }}" {% if aula.grado == g %}selected{% endif %}>{{ n }}</option>{% endfor %}</optgroup>{% endfor %}
+        </select></div>
+      <div class="col-md-6"><label class="form-label fw-semibold" for="ps-area">Área</label>
+        <select class="form-select" id="ps-area" name="area">
+          <option value="">{% if area_detectada %}Automática: {{ area_detectada }}{% else %}Varias áreas u otra{% endif %}</option>
+          {% for k, n in areas %}<option value="{{ k }}" {% if aula.area == k %}selected{% endif %}>{{ n }}</option>{% endfor %}
+        </select></div>
+    </div>
+    <div class="form-check form-switch mt-3">
+      <input class="form-check-input" type="checkbox" role="switch" id="ps-banco" name="usar_mi_banco" {% if aula.usar_mi_banco %}checked{% endif %}>
+      <label class="form-check-label" for="ps-banco"><b>Sumar mis preguntas del banco a la práctica libre</b><br>
+        <span class="small text-muted">Sus estudiantes podrán practicar en los juegos con las preguntas de su banco de ese grado. Déjelo apagado si allí guarda preguntas de una evaluación.</span></label>
+    </div>
+  </section>
+  <div class="d-flex gap-2 mb-4">
+    <button class="btn btn-lg btn-primary rounded-pill px-4"><i class="fas fa-check me-1"></i>Guardar</button>
+    <a class="btn btn-lg btn-link" href="{% url 'aula:portada' aula.pk %}">Cancelar</a>
+  </div>
+</form>
+<script>
+(function () {   // El encabezado cambia mientras se escoge
+  const form = document.getElementById('ps-form'), cab = document.querySelector('.ad-cab'), nav = document.querySelector('.au-pestanas.clase');
+  const auto = '{{ aula.tema.automatico }}', dibujo = '{{ aula.tema.dibujo }}';
+  function ver() {
+    const color = form.querySelector('input[name="color"]:checked').value || auto, p = form.querySelector('input[name="portada"]:checked');
+    [cab, nav].forEach(x => x && x.style.setProperty('--clase', color));
+    const url = p && p.dataset.url;
+    cab.style.backgroundImage = url ? `linear-gradient(90deg, rgba(0,0,0,.28), transparent 65%), url('${url}')` : '';
+    cab.style.backgroundSize = url ? 'cover' : ''; cab.style.backgroundPosition = url ? 'right center' : '';
+    let img = cab.querySelector('.dibujo');
+    if (!img) { img = document.createElement('img'); img.className = 'dibujo'; img.alt = ''; img.src = dibujo; cab.prepend(img); }
+    img.style.display = url ? 'none' : '';
+  }
+  form.addEventListener('change', ver);
+})();
+</script>
+{% endblock %}

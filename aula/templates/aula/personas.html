@@ -1,0 +1,32 @@
+{% extends base %}
+{% block page_title %}{% endblock %}
+{% block content %}
+{% include 'aula/_cabecera.html' %}
+<style>
+  .pe-sec { background:#fff; border:1px solid #e2e8f0; border-radius:18px; padding:6px 18px 10px; margin-bottom:14px; }
+  .pe-sec h2 { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:1.25rem; font-weight:800; margin:12px 0 4px; padding-bottom:10px; border-bottom:2px solid var(--clase, #1e2a78); color:var(--clase, #1e2a78); }
+  .pe-sec h2 small { font-size:.85rem; font-weight:600; color:#64748b; }
+  .pe-fila { display:flex; align-items:center; gap:12px; padding:9px 2px; border-top:1px solid #f1f5f9; }
+  .pe-fila:first-of-type { border-top:0; }
+  .pe-av { width:36px; height:36px; border-radius:50%; display:grid; place-items:center; color:#fff; font-weight:800; font-size:.85rem; flex:none; background:var(--clase, #1e2a78); }
+  .pe-av.est { background:#e2e8f0; color:#334155; }
+  .pe-yo { font-size:.72rem; font-weight:800; background:#fef3c7; color:#92400e; border-radius:999px; padding:1px 8px; margin-left:6px; }
+</style>
+<div class="au" style="--clase: {{ aula.tema.color }}">
+  <section class="pe-sec">
+    <h2>{% if docentes|length == 1 %}Docente{% else %}Docentes{% endif %}</h2>
+    {% for d in docentes %}<div class="pe-fila"><span class="pe-av" aria-hidden="true">{{ d|slice:":1"|upper }}</span><span class="fw-semibold">{{ d }}</span></div>
+    {% empty %}<p class="text-muted my-2">Sin docente asignado.</p>{% endfor %}
+  </section>
+  <section class="pe-sec">
+    <h2>Estudiantes <small>{{ gente|length }} estudiante{{ gente|length|pluralize }}</small></h2>
+    {% if c.es_docente %}<div class="d-flex flex-wrap gap-2 my-2">
+      {% if aula.grupo_id %}<a class="btn btn-sm btn-outline-primary rounded-pill" href="{% url 'salon_digital:ver_grupo' aula.grupo_id %}"><i class="fas fa-users me-1"></i>Estudiantes y contraseñas</a>
+      <a class="btn btn-sm btn-outline-secondary rounded-pill" href="{% url 'salon_digital:tarjetas_grupo' aula.grupo_id %}" target="_blank"><i class="fas fa-id-card me-1"></i>Tarjetas de acceso</a>{% endif %}
+      <a class="btn btn-sm btn-outline-secondary rounded-pill" href="{% url 'aula:calificaciones' aula.pk %}"><i class="fas fa-table me-1"></i>{% if aula.es_salon %}Planilla{% else %}Calificaciones{% endif %}</a>
+    </div>{% endif %}
+    {% for p in gente %}<div class="pe-fila"><span class="pe-av est" aria-hidden="true">{{ p.nombre|slice:":1"|upper }}</span><span>{{ p.nombre }}{% if p.yo %}<span class="pe-yo">Usted</span>{% endif %}</span></div>
+    {% empty %}<p class="text-muted my-2">Todavía no hay estudiantes en esta clase.</p>{% endfor %}
+  </section>
+</div>
+{% endblock %}

@@ -9,7 +9,7 @@
         <div class="dropdown">
             <button class="btn btn-outline-light dropdown-toggle" type="button" id="mainMenuDropdown" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
                 <i class="fas fa-bars me-2"></i>
-                Menú Principal
+                Menú<span class="d-none d-sm-inline"> Principal</span>
             </button>
             <div class="dropdown-menu mc-mega" aria-labelledby="mainMenuDropdown">
                 <div class="mc-mega-cab">
@@ -212,7 +212,7 @@
 
     <div class="topbar-section right">
             {% if anos_menu %}
-            <div class="dropdown ms-3">
+            <div class="dropdown ms-1 ms-sm-3">
                 <button class="btn btn-sm {% if ano_consulta %}btn-warning{% else %}btn-outline-secondary{% endif %} dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Año lectivo">
                     <i class="fas fa-calendar me-1"></i>{% if ano_consulta %}{{ ano_consulta }}{% else %}{{ ano_vigente }}{% endif %}
                 </button>

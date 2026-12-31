@@ -328,7 +328,25 @@ class ClaveForm(forms.Form):
 # Grupos
 # ---------------------------------------------------------------------------
 
+def _grados_clase():
+    from notas.models.perfiles import GRADO_CHOICES
+    return [('', 'Detectar por el nombre (7-01 → 7.º)')] + list(GRADO_CHOICES)
+
+
+def _areas_clase():
+    from aula.bancos_grado import AREAS
+    return [('', 'Varias áreas u otra')] + list(AREAS.items())
+
+
 class GrupoForm(forms.ModelForm):
+    field_order = ['nombre', 'descripcion', 'grado', 'area', 'activo', 'ingreso']
+    # Se guardan en el aula del grupo: con ellos los juegos traen preguntas del nivel del curso.
+    grado = forms.ChoiceField(label='Grado del curso', choices=_grados_clase, required=False,
+                              widget=forms.Select(attrs={'class': 'form-select'}),
+                              help_text='Los juegos y la mascota traen preguntas de este grado.')
+    area = forms.ChoiceField(label='Área', choices=_areas_clase, required=False,
+                             widget=forms.Select(attrs={'class': 'form-select'}))
+
     class Meta:
         model = Grupo
         fields = ['nombre', 'descripcion', 'activo', 'ingreso']
@@ -342,8 +360,22 @@ class GrupoForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['ingreso'].required = False
+        aula = getattr(self.instance, 'aula', None) if self.instance.pk else None
+        if aula is not None:
+            self.initial.setdefault('grado', '' if aula.grado is None else aula.grado)
+            self.initial.setdefault('area', aula.area)
         if not self.instance.pk:                      # los grupos nuevos entran con contraseña
             self.initial.setdefault('ingreso', 'clave')
+
+    def guardar_nivel(self, grupo):
+        """El grado y el área quedan en el aula del grupo (los formularios que no los traen no la cambian)."""
+        if 'grado' not in self.data and 'area' not in self.data:
+            return
+        from aula.logica import aula_de_grupo
+        from aula.views import leer_nivel
+        aula = aula_de_grupo(grupo)
+        leer_nivel(self.data, aula)
+        aula.save(update_fields=['grado', 'area'])
 
     def clean_ingreso(self):
         """Si no llega (formularios viejos), se respeta «pedir el PIN»; si no, el de antes o contraseña si es nuevo."""

@@ -209,9 +209,26 @@ def banco_json(request):
             p.usos += 1
             p.save(update_fields=['usos'])
         return JsonResponse({'ok': True})
+    from . import bancos_grado
+    clave = request.GET.get('tema', '').removeprefix('mcolegio:')
+    if bancos_grado.leer_clave(clave) and request.GET.get('tema', '').startswith('mcolegio:'):
+        buscar = (request.GET.get('q') or '').strip().lower()
+        grado, area = bancos_grado.leer_clave(clave)
+        lista = bancos_grado.fijas(grado, area)
+        if area in ('matematicas', 'ingles') or grado <= 0:      # además, unas generadas al azar
+            lista = bancos_grado.preguntas(clave, 30) + lista
+        vistas, salida = set(), []
+        for p in lista:
+            if p['texto'] in vistas or (buscar and buscar not in ' '.join([p['texto'], p['tema'], *(o['texto'] for o in p['opciones'])]).lower()):
+                continue
+            vistas.add(p['texto'])
+            salida.append({'id': '', 'tema': p['tema'], 'competencia': '', 'grado': grado, 'texto': p['texto'],
+                           'opciones': p['opciones'], 'de': 'mcolegio'})
+        return JsonResponse({'temas': [], 'preguntas': salida[:MAX]})
     todas = visibles(request)
     lista = filtrar(request, todas)[:MAX]
     return JsonResponse({
+        'mcolegio': [[bancos_grado.nombre_grado(g), list(bancos_grado.bancos_de(g).items())] for g in range(-2, 12)],
         'temas': sorted({t for t in todas.values_list('tema', flat=True)}, key=str.lower),
         'preguntas': [{'id': p.pk, 'tema': p.tema, 'competencia': p.competencia, 'grado': p.grado, 'texto': p.texto, 'opciones': p.opciones,
                        'de': '' if p.propietario_id == request.user.pk else (p.propietario.get_full_name() or p.propietario.username)} for p in lista]})

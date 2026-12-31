@@ -1,15 +1,27 @@
 {% comment %}Encabezado del estudiante: tarjeta de la clase con su menú y la barra Inicio · Muro · Trabajo · Chat
    (abajo en el celular, arriba en el computador). Lo usa _cabecera.html cuando quien mira no es el docente.{% endcomment %}
 <style>
-  .ae-cab { display: flex; align-items: center; gap: 12px; background: linear-gradient(135deg, #0f1f3d, #1e2a78); color: #fff; border-radius: 20px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 6px 18px rgba(15,31,61,.18); }
+  .ae-cab { position: relative; display: flex; align-items: flex-end; gap: 12px; background: var(--clase, #1e2a78); background-image: linear-gradient(120deg, rgba(0,0,0,.08), rgba(255,255,255,.12)); color: #fff; border-radius: 20px; padding: 18px 18px 16px; min-height: 132px; margin-bottom: 12px; box-shadow: 0 6px 18px rgba(15,31,61,.14); }
+  .ae-cab .dibujo { position: absolute; right: 64px; bottom: 0; width: 128px; height: 128px; object-fit: contain; opacity: .95; pointer-events: none; filter: drop-shadow(0 4px 10px rgba(0,0,0,.18)); }
+  .ae-cab > div { position: relative; z-index: 1; }
+  .ae-cab > .dropdown { align-self: flex-start; }
+  @media (min-width: 992px) { .ae-cab { min-height: 180px; padding: 24px 26px 20px; } .ae-cab h1 { font-size: 2rem !important; } .ae-cab .dibujo { width: 170px; height: 170px; right: 90px; } }
+  @media (max-width: 575px) { .ae-cab .dibujo { width: 84px; height: 84px; right: 10px; } .ae-cab > .flex-grow-1 { padding-right: 34px; } }
   .ae-cab .ico { width: 48px; height: 48px; border-radius: 14px; background: rgba(255,255,255,.12); display: grid; place-items: center; font-size: 1.3rem; flex: none; }
-  .ae-cab h1 { font-size: 1.35rem; margin: 0; font-weight: 800; color: #fcd34d; line-height: 1.15; }
-  .ae-cab .sub { font-size: .85rem; color: #cbd5e1; }
+  .ae-cab h1 { font-size: 1.5rem; margin: 0; font-weight: 800; color: #fff; line-height: 1.15; text-shadow: 0 1px 2px rgba(0,0,0,.15); }
+  .ae-cab .sub { font-size: .9rem; color: rgba(255,255,255,.92); }
   .ae-cab .yo { width: 40px; height: 40px; border-radius: 50%; background: #fcd34d; color: #0f1f3d; font-weight: 800; display: grid; place-items: center; border: 0; flex: none; }
   .ae-nav { display: flex; gap: 6px; margin-bottom: 14px; }
   .ae-nav a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 10px; border-radius: 999px; background: #fff; color: #334155; font-weight: 700; text-decoration: none; font-size: .92rem; border: 1px solid #e2e8f0; position: relative; }
   .ae-nav a.on { background: #0f1f3d; color: #fff; border-color: #0f1f3d; }
   .ae-nav .globo { position: absolute; top: -4px; right: 8px; min-width: 18px; height: 18px; border-radius: 99px; background: #e03131; color: #fff; font-size: .7rem; display: grid; place-items: center; padding: 0 4px; }
+  @media (min-width: 992px) {
+    .ae-nav { gap: 4px; border-bottom: 2px solid #e3e7ef; }
+    .ae-nav a { flex: none; background: transparent; border: 0; border-bottom: 3px solid transparent; border-radius: 0; margin-bottom: -2px; padding: 9px 16px; color: #5b6474; }
+    .ae-nav a:hover { color: var(--clase); }
+    .ae-nav a.on { background: transparent; color: var(--clase); border-bottom-color: var(--clase); }
+    .ae-nav .globo { position: static; }
+  }
   @media (max-width: 991px) {
     .ae-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030; margin: 0; background: #fff; border-top: 1px solid #e2e8f0; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); gap: 0; box-shadow: 0 -4px 14px rgba(15,23,42,.06); }
     .ae-nav a { flex-direction: column; gap: 2px; border: 0; border-radius: 12px; font-size: .72rem; padding: 6px 2px; background: transparent; }
@@ -21,8 +33,8 @@
     .esp-abajo { display: none !important; }
   }
 </style>
-<div class="ae-cab">
-  <div class="ico" aria-hidden="true"><i class="fas fa-chalkboard-user"></i></div>
+<div class="ae-cab" style="--clase: {{ aula.tema.color }};{% if aula.tema.portada %} background-image: linear-gradient(90deg, rgba(0,0,0,.28), transparent 65%), url('{{ aula.tema.portada }}'); background-size: cover; background-position: right center;{% endif %}">
+  {% if not aula.tema.portada %}<img class="dibujo" src="{{ aula.tema.dibujo }}" alt="" width="128" height="128">{% endif %}
   <div class="flex-grow-1" style="min-width:0">
     <h1>{{ aula.titulo }}</h1>
     <div class="sub text-truncate">{{ aula.subtitulo }}{% if c.nombre %} · {{ c.nombre }}{% endif %}</div>
@@ -43,11 +55,11 @@
   </div>
 </div>
 {% with n_trabajo=nuevos.material|add:nuevos.invertida|add:nuevos.gamificacion|add:nuevos.actividades|add:nuevos.tareas|add:nuevos.cuestionarios %}
-<nav class="ae-nav" aria-label="Secciones de la clase">
+<nav class="ae-nav" style="--clase: {{ aula.tema.color }}" aria-label="Secciones de la clase">
   <a href="{% url 'aula:portada' aula.pk %}" class="{% if pestana == 'inicio' %}on{% endif %}" {% if pestana == 'inicio' %}aria-current="page"{% endif %}><i class="fas fa-house"></i><span>Inicio</span></a>
   <a href="{% url 'aula:muro' aula.pk %}" class="{% if pestana == 'muro' %}on{% endif %}" {% if pestana == 'muro' %}aria-current="page"{% endif %}><i class="far fa-newspaper"></i><span>Muro</span>{% if nuevos.muro %}<span class="globo">{{ nuevos.muro }}</span>{% endif %}</a>
-  <a href="{% url 'aula:trabajo' aula.pk %}" class="{% if pestana != 'inicio' and pestana != 'muro' and pestana != 'clave' %}on{% endif %}"><i class="fas fa-list-check"></i><span>Trabajo</span>{% if n_trabajo %}<span class="globo">{{ n_trabajo }}</span>{% endif %}</a>
-  {% if aula.es_salon %}<a href="{% url 'aula:chat' aula.pk %}"><i class="far fa-comments"></i><span>Chat</span></a>
-  {% else %}<a href="{% url 'aula:mascota' aula.pk %}" class="{% if pestana == 'gamificacion_mascota' %}on{% endif %}"><i class="fas fa-paw"></i><span>Mascota</span></a>{% endif %}
+  <a href="{% url 'aula:trabajo' aula.pk %}" class="{% if pestana != 'inicio' and pestana != 'muro' and pestana != 'clave' and pestana != 'personas' %}on{% endif %}"><i class="fas fa-list-check"></i><span>Trabajo</span>{% if n_trabajo %}<span class="globo">{{ n_trabajo }}</span>{% endif %}</a>
+  <a href="{% url 'aula:personas' aula.pk %}" class="{% if pestana == 'personas' %}on{% endif %}" {% if pestana == 'personas' %}aria-current="page"{% endif %}><i class="fas fa-users"></i><span>Personas</span></a>
+  {% if aula.es_salon %}<a href="{% url 'aula:chat' aula.pk %}"><i class="far fa-comments"></i><span>Chat</span></a>{% endif %}
 </nav>
 {% endwith %}

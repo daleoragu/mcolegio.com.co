@@ -1,27 +1,53 @@
-mejoras-mcolegio-0276
+mejoras-mcolegio-0277
 =====================
-Instale antes los zips anteriores hasta el 0275 (el 0275 trae la migración 0056 del concurso).
-Este zip NO trae migraciones.
+Instale antes los zips anteriores hasta el 0276.
+ESTE ZIP TRAE UNA MIGRACIÓN: aula/migrations/0030_personalizar_clase.py
 
 QUÉ TRAE
-- «Mi Salón Virtual» (Mis aulas) con aspecto de tablero de clases:
-  * Arriba, el panel «Pendientes» (estudiante: tareas por entregar con su fecha límite)
-    o «Para revisar» (docente: tareas con entregas que esperan calificación).
-  * Cada clase es una tarjeta con franja de color, el nombre de la materia, el curso y
-    un dibujo según la materia (calculadora, microscopio, globo, libro...).
-    Abajo tiene accesos directos: Muro, Tareas y, para el docente, Planilla.
-  * El globo rojo de novedades queda en la esquina de la franja.
-  * En el celular, los botones del docente (Mis materiales, Rúbricas...) quedan en una
-    fila que se desliza de lado, en vez de amontonarse.
-  * Lo mismo en la cuenta individual (Salón Digital), con el botón «Nuevo grupo» junto a «Clases».
+- La clase en pestañas: Inicio, Muro, Trabajo de clase, Personas y Calificaciones.
+  * «Trabajo de clase» reúne tareas, cuestionarios, material, aula invertida, actividades,
+    juegos y clase en vivo; el docente tiene allí el botón «Crear».
+  * «Personas» muestra al docente y la lista de estudiantes (solo nombres).
+- «Personalizar la clase» (menú de tres puntos del encabezado):
+  * Color del fondo donde va la materia y el curso (12 colores).
+  * Grado y área. El grado se reconoce solo (del curso del colegio o del nombre: 7-01, 1104...).
+  * Interruptor para sumar las preguntas del banco del docente a la práctica libre
+    (viene apagado, para no mostrar preguntas de evaluaciones).
+  * La galería de portadas aparece cuando se instalen las imágenes.
+- Al crear un grupo en el Salón Digital se escogen el grado y el área.
+- Bancos por grado para los juegos arcade y la mascota: Matemáticas, Lengua castellana,
+  Ciencias naturales, Ciencias sociales e Inglés de 1.º a 11.º; y preescolar.
+- Al crear un juego, «Traer del banco» incluye los bancos de mcolegio por grado y área.
+- En el celular, la barra de arriba ya no se sale de la pantalla.
 
 ARCHIVOS
+- aula/bancos/grados.json
+- aula/bancos_grado.py
+- aula/bancos_juegos.py
+- aula/mascota.py
+- aula/migrations/0030_personalizar_clase.py
+- aula/models.py
+- aula/static/aula/juegos/editor.js
+- aula/temas.py
+- aula/templates/aula/_cabecera.html
+- aula/templates/aula/_cabecera_docente.html
+- aula/templates/aula/_cabecera_estudiante.html
 - aula/templates/aula/_tablero_clases.html
-- aula/templates/aula/inicio.html
-- aula/templates/aula/inicio_salon.html
+- aula/templates/aula/gamificacion.html
+- aula/templates/aula/personalizar.html
+- aula/templates/aula/personas.html
+- aula/templates/aula/portada.html
+- aula/templates/aula/trabajo.html
+- aula/urls.py
 - aula/views.py
+- aula/views_banco.py
+- aula/views_gamificacion.py
+- notas/templates/notas/includes/_topbar.html
+- salon_digital/forms.py
+- salon_digital/views_grupos.py
 
 DESPUÉS DE COPIAR
-- No hace falta migrar. Reinicie o vuelva a desplegar como siempre.
+1. En su computador: python manage.py migrate
+2. Suba los cambios y, en DigitalOcean, corra también: python manage.py migrate
 
 No incluye config/settings.py.

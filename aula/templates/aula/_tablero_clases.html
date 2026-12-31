@@ -71,11 +71,11 @@ por_entregar y estudiante (True para la vista del estudiante).{% endcomment %}
 <div class="tc-grid">
   {% for c in tarjetas %}
   <article class="tc-clase">
-    <a class="tc-franja" href="{{ c.url }}" style="background:{{ c.color }}">
+    <a class="tc-franja" href="{{ c.url }}" style="background-color:{{ c.color }}{% if c.portada %}; background-image:linear-gradient(90deg, rgba(0,0,0,.28), transparent 70%), url('{{ c.portada }}'); background-size:cover; background-position:right center{% endif %}">
       {% if c.nuevos %}<span class="globo" title="{{ c.nuevos }} novedad{{ c.nuevos|pluralize:'es' }}">{% if c.nuevos > 9 %}9+{% else %}{{ c.nuevos }}{% endif %}</span>{% endif %}
       <h3>{{ c.titulo }}</h3>
       <div class="sub">{{ c.sub }}</div>
-      <img src="{{ c.dibujo }}" alt="" width="104" height="104" loading="lazy">
+      {% if not c.portada %}<img src="{{ c.dibujo }}" alt="" width="104" height="104" loading="lazy">{% endif %}
     </a>
     <div class="tc-cuerpo">
       {% if c.pendientes %}<span class="au-chip pend">{{ c.pendientes }} tarea{{ c.pendientes|pluralize }} pendiente{{ c.pendientes|pluralize }}</span>{% endif %}
