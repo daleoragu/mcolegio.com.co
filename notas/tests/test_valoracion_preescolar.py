@@ -6,7 +6,7 @@ from django.urls import reverse
 from notas.boletin.logic import get_datos_boletin_curso
 from notas.models import (AreaConocimiento, AsignacionDocente, Calificacion, Curso, IndicadorLogroPeriodo,
                           InasistenciasManualesPeriodo, Materia, PonderacionAreaMateria)
-from notas.planillas.guardar import recalcular_definitivas
+from notas.planillas.guardar import guardar_estudiante, recalcular_definitivas
 from notas.views.preescolar_views import valor_de_nivel
 
 from .base import ColegioDePrueba
@@ -29,7 +29,12 @@ class MontajePreescolar(ColegioDePrueba):
         cls.nico = cls.crear_estudiante('nico', curso=cls.transicion)
         cls.sara = cls.crear_estudiante('sara', curso=cls.transicion)
 
-    def url(self):
+    def url(self, modo='caritas'):
+        """«Ingresar notas» en la dimensión de preescolar."""
+        return (reverse('notas:ingresar_notas_periodo') + f'?asignacion_id={self.asig_pre.id}&periodo_id={self.p1.id}'
+                + (f'&modo={modo}' if modo else ''))
+
+    def url_guardar(self):
         return reverse('notas:valoracion_preescolar') + f'?asignacion_id={self.asig_pre.id}&periodo_id={self.p1.id}'
 
 
@@ -61,7 +66,7 @@ class ValoracionPreescolar(MontajePreescolar):
             self.assertNotContains(r, texto)
 
     def test_guardar_y_sale_en_el_boletin(self):
-        r = self.cliente(self.u_docente).post(self.url(), {
+        r = self.cliente(self.u_docente).post(self.url_guardar(), {
             f'nivel_{self.nico.id}': 'SUPERIOR', f'obs_{self.nico.id}': '  Participa   con entusiasmo. ',
             f'fallas_{self.nico.id}': '2',
             f'obs_{self.sara.id}': 'Sin carita todavía',
@@ -97,7 +102,7 @@ class ValoracionPreescolar(MontajePreescolar):
     def test_periodo_cerrado_no_guarda(self):
         self.p1.esta_activo = False
         self.p1.save()
-        self.cliente(self.u_docente).post(self.url(), {f'nivel_{self.nico.id}': 'ALTO'})
+        self.cliente(self.u_docente).post(self.url_guardar(), {f'nivel_{self.nico.id}': 'ALTO'})
         self.assertFalse(Calificacion.objects.filter(estudiante=self.nico).exists())
 
     def test_otro_docente_no_ve_la_dimension(self):
@@ -106,14 +111,62 @@ class ValoracionPreescolar(MontajePreescolar):
         u = User.objects.create_user('otra', password='x')
         Docente.objects.create(colegio=self.a, user=u)
         r = self.cliente(u).get(self.url())
-        self.assertNotContains(r, 'Descripción del estudiante')
-        r = self.cliente(u).post(self.url(), {f'nivel_{self.nico.id}': 'ALTO'})
+        self.assertNotContains(r, 'Descripción del estudiante', status_code=403)
+        r = self.cliente(u).post(self.url_guardar(), {f'nivel_{self.nico.id}': 'ALTO'})
         self.assertFalse(Calificacion.objects.filter(estudiante=self.nico).exists())
 
-    def test_accesos(self):
-        r = self.cliente(self.u_docente).get(reverse('notas:ingresar_notas_periodo') +
-                                             f'?asignacion_id={self.asig_pre.id}&periodo_id={self.p1.id}')
-        self.assertContains(r, 'Ir a la valoración de preescolar')
+    def test_ingresar_notas_lo_reconoce_solo(self):
+        doc = self.cliente(self.u_docente)
+        r = doc.get(self.url(modo=''))                       # sin nada todavía: caritas
+        self.assertEqual(r.context['pre_modo'], 'caritas')
+        self.assertContains(r, 'id="vp-form"')
+        self.assertContains(r, 'form-indicador')             # los indicadores se agregan en la misma pantalla
+        self.assertNotContains(r, 'ingresar_notas.js')
+        self.a.diseno_preescolar = {'puesto': True}          # el colegio saca nota y puesto: planilla
+        self.a.save()
+        self.assertEqual(doc.get(self.url(modo='')).context['pre_modo'], 'notas')
+        doc.post(self.url_guardar(), {f'nivel_{self.nico.id}': 'ALTO'})     # ya valoró con caritas
+        self.assertEqual(doc.get(self.url(modo='')).context['pre_modo'], 'caritas')
+        guardar_estudiante(self.a, self.asig_pre, self.p1, self.sara, {'SABER': [('Nota 1', '4,6')]})
+        self.assertEqual(doc.get(self.url(modo='')).context['pre_modo'], 'notas')
+        # En los demás cursos, la planilla de siempre
+        r = doc.get(reverse('notas:ingresar_notas_periodo') + f'?asignacion_id={self.asig.id}&periodo_id={self.p1.id}')
+        self.assertNotIn('pre_modo', r.context)
+        self.assertNotContains(r, 'Curso de preescolar')
+
+    def test_ya_no_es_una_opcion_del_menu(self):
+        for quien in (self.u_docente, self.rectora):
+            r = self.cliente(quien).get(reverse('notas:ingresar_notas_periodo'))
+            self.assertNotContains(r, reverse('notas:valoracion_preescolar'))
+            self.assertNotContains(r, 'Valoración de preescolar')
+
+    def test_los_enlaces_viejos_llevan_a_ingresar_notas(self):
+        r = self.cliente(self.u_docente).get(self.url_guardar())
+        self.assertRedirects(r, self.url())
+        r = self.cliente(self.rectora).get(reverse('notas:valoracion_preescolar') + f'?asignacion_id={self.asig_pre.id}')
+        self.assertIn(f'docente_id={self.docente.id}', r['Location'])
+        self.assertIn('periodo_id=', r['Location'])
+        r = self.cliente(self.u_docente).get(reverse('notas:valoracion_preescolar'))
+        self.assertRedirects(r, reverse('notas:ingresar_notas_periodo'))
+
+    def test_las_caritas_y_la_planilla_no_se_danan(self):
+        prom = lambda e: Calificacion.objects.get(estudiante=e, materia=self.cognitiva, periodo=self.p1, tipo_nota='PROM_PERIODO')
+        doc = self.cliente(self.u_docente)
+        doc.post(self.url_guardar(), {f'nivel_{self.nico.id}': 'SUPERIOR', f'obs_{self.nico.id}': 'Muy bien.'})
+        # Guardar la planilla vacía no le borra la carita, ni después al recalcular
+        guardar_estudiante(self.a, self.asig_pre, self.p1, self.nico, {'SER': [], 'SABER': [('Nota 1', '')]}, inasistencias=1)
+        recalcular_definitivas(self.asig_pre)
+        self.assertEqual((prom(self.nico).valor_nota, prom(self.nico).observacion), (Decimal('4.80'), 'Muy bien.'))
+        self.assertEqual(InasistenciasManualesPeriodo.objects.get(estudiante=self.nico, periodo=self.p1).cantidad, 1)
+        # Guardar las caritas sin cambiarlas no mueve la nota que salió de la planilla
+        guardar_estudiante(self.a, self.asig_pre, self.p1, self.sara, {c: [('Nota 1', '4,1')] for c in ('SER', 'SABER', 'HACER')})
+        antes = prom(self.sara).valor_nota
+        nivel = [f['nivel'] for f in doc.get(self.url()).context['filas'] if f['e'] == self.sara][0]
+        doc.post(self.url_guardar(), {f'nivel_{self.sara.id}': nivel, f'obs_{self.sara.id}': 'Comparte.'})
+        self.assertEqual((prom(self.sara).valor_nota, prom(self.sara).observacion), (antes, 'Comparte.'))
+        # Con notas, la planilla sí manda
+        guardar_estudiante(self.a, self.asig_pre, self.p1, self.nico, {c: [('Nota 1', '3,2')] for c in ('SER', 'SABER', 'HACER')})
+        self.assertEqual(prom(self.nico).valor_nota, Decimal('3.20'))
 
 
 class PreescolarEnLaPlanilla(MontajePreescolar):
@@ -128,8 +181,7 @@ class PreescolarEnLaPlanilla(MontajePreescolar):
         self.assertEqual(en_boletin('Excelente', dz), 'Excelente')    # nombre propio del colegio: tal cual
 
     def test_planilla_en_linea_trae_el_desempeno_del_boletin(self):
-        url = reverse('notas:ingresar_notas_periodo') + f'?asignacion_id={self.asig_pre.id}&periodo_id={self.p1.id}'
-        r = self.cliente(self.u_docente).get(url)
+        r = self.cliente(self.u_docente).get(self.url(modo='notas'))
         self.assertEqual(r.status_code, 200)
         self.assertContains(r, 'id="pre-boletin-json"')
         self.assertContains(r, 'id="pre-caritas"')

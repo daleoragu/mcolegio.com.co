@@ -97,6 +97,21 @@ def guardar_componente(colegio, estudiante, asignacion, periodo, codigo, notas, 
     return cal.valor_nota
 
 
+def _valoracion_directa(colegio, asignacion, periodo, estudiante, por_codigo, limites):
+    """En preescolar, la definitiva de un estudiante valorado con caritas (sin notas en la planilla) cuando la
+    planilla llega vacía para él: guardarla no le borra la valoración. None en los demás casos."""
+    if asignacion.curso.nivel != 'PRE':
+        return None
+    for notas in por_codigo.values():
+        if any(es_nota_valida(n.get('valor') if isinstance(n, dict) else n[1], limites) for n in notas or []):
+            return None
+    suyas = Calificacion.objects.filter(colegio=colegio, estudiante=estudiante, materia=asignacion.materia, periodo=periodo)
+    if suyas.filter(notas_detalladas__isnull=False).exists():
+        return None                     # tenía notas y el docente las quitó: se recalcula como siempre
+    prom = suyas.filter(tipo_nota='PROM_PERIODO').first()
+    return prom.valor_nota if prom and prom.valor_nota else None
+
+
 def guardar_estudiante(colegio, asignacion, periodo, estudiante, notas_por_componente,
                        inasistencias=None, observacion_inclusion=None, observacion=None):
     """Guarda todo lo de un estudiante y devuelve su definitiva del periodo.
@@ -108,7 +123,8 @@ def guardar_estudiante(colegio, asignacion, periodo, estudiante, notas_por_compo
     por_codigo = {k.upper(): v for k, v in (notas_por_componente or {}).items()}
     definitiva = Decimal('0')
     limites = rango(colegio)
-    for codigo, porcentaje in _comp.pesos(asignacion).items():
+    directa = _valoracion_directa(colegio, asignacion, periodo, estudiante, por_codigo, limites)
+    for codigo, porcentaje in _comp.pesos(asignacion).items() if directa is None else ():
         peso = Decimal(porcentaje) / Decimal(100)
         if peso <= 0:
             continue
@@ -116,7 +132,7 @@ def guardar_estudiante(colegio, asignacion, periodo, estudiante, notas_por_compo
                                       por_codigo.get(codigo, []), limites)
         definitiva += promedio * peso
 
-    defaults = {'valor_nota': definitiva.quantize(CENTESIMA, rounding=ROUND_HALF_UP),
+    defaults = {'valor_nota': definitiva.quantize(CENTESIMA, rounding=ROUND_HALF_UP) if directa is None else directa,
                 'docente': asignacion.docente}
     if observacion_inclusion is not None:
         defaults['observacion_inclusion'] = observacion_inclusion

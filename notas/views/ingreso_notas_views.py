@@ -79,6 +79,26 @@ class IngresoNotasView(LoginRequiredMixin, View):
             asignacion_seleccionada = get_object_or_404(AsignacionDocente, id=asignacion_id, colegio=request.colegio)
             periodo_seleccionado = get_object_or_404(PeriodoAcademico, id=periodo_id, colegio=request.colegio)
             
+            # Preescolar: la misma pantalla muestra las caritas o la planilla, según como se valore esa dimensión.
+            if asignacion_seleccionada.curso.nivel == 'PRE':
+                from . import preescolar_views as pre
+                if not es_admin(request) and asignacion_seleccionada.docente.user_id != request.user.id:
+                    context['error_message'] = 'Esa dimensión no está entre las que usted dicta.'
+                    return render(request, self.template_name, context, status=403)
+                context['pre_modo'] = pre.modo_de(request, asignacion_seleccionada, periodo_seleccionado)
+                context['pre_url_caritas'] = pre.url_ingresar(request, asignacion_seleccionada, periodo_seleccionado, 'caritas')
+                context['pre_url_notas'] = pre.url_ingresar(request, asignacion_seleccionada, periodo_seleccionado, 'notas')
+                if context['pre_modo'] == 'caritas':
+                    indicadores = IndicadorLogroPeriodo.objects.filter(
+                        asignacion=asignacion_seleccionada, periodo=periodo_seleccionado, colegio=request.colegio).order_by('id')
+                    context.update({
+                        'asignacion_seleccionada': asignacion_seleccionada, 'periodo_seleccionado': periodo_seleccionado,
+                        'periodo_cerrado': not periodo_seleccionado.esta_activo, 'indicadores': indicadores,
+                        'hay_indicadores': indicadores.exists(),
+                    })
+                    context.update(pre.contexto_valoracion(request, asignacion_seleccionada, periodo_seleccionado))
+                    return render(request, self.template_name, context)
+
             # Recolectar configuración de la materia para enviarla al Frontend
             materia = asignacion_seleccionada.materia
             # Los componentes del colegio (pueden ser 1, 3, 5…), con su nombre y porcentaje.
