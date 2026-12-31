@@ -1,0 +1,1858 @@
+[
+ {
+  "clave": "ban6-001",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Educación para la sexualidad y proyectos pedagógicos",
+  "contexto": "Un rector propone que el orientador dé una charla anual de educación sexual y con eso se cumpla la norma.",
+  "enunciado": "¿Qué le responde el orientador?",
+  "opciones": [
+   "Que basta con la charla anual, siempre que quede registrada en el acta del consejo.",
+   "Que solo se debe trabajar en grado 11.",
+   "Que el proyecto es transversal, gradual y lo construyen los docentes de todas las áreas.",
+   "Que es un tema exclusivo de la familia."
+  ],
+  "correcta": 2,
+  "explicacion": "La Ley 1620 (art. 20) pide proyectos en todos los niveles, construidos colectivamente y sin asignatura específica.\n\nFuente: Ley 115 de 1994, art. 14; Ley 1620 de 2013, arts. 20 y 32. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "La norma pide más que un evento.",
+   "Va en todos los niveles.",
+   "Es lo que dice la ley.",
+   "La ley lo hace obligatorio en la escuela."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-002",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Educación para la sexualidad y proyectos pedagógicos",
+  "contexto": "Un colegio diseña su proyecto de educación para la sexualidad.",
+  "enunciado": "¿Por dónde debe empezar?",
+  "opciones": [
+   "Por asignarlo a la clase de biología.",
+   "Por un diagnóstico del contexto del colegio.",
+   "Por comprar material de otra ciudad.",
+   "Por una charla de una entidad externa invitada para todo el colegio."
+  ],
+  "correcta": 1,
+  "explicacion": "Un proyecto bien planteado parte del diagnóstico y define objetivos por grupos de edad.\n\nFuente: Ley 115 de 1994, art. 14; Ley 1620 de 2013, arts. 20 y 32. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No tiene asignatura específica.",
+   "Es el punto de partida.",
+   "No responde al contexto.",
+   "No sustituye el proyecto."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-003",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Inclusión y PIAR desde la orientación",
+  "contexto": "Un estudiante con discapacidad ingresa al colegio en febrero.",
+  "enunciado": "¿Quién lidera la elaboración de su PIAR?",
+  "opciones": [
+   "La secretaría de educación.",
+   "El rector, con aprobación del consejo directivo y del comité de convivencia.",
+   "Los docentes de aula con el docente de apoyo, la familia y el estudiante.",
+   "El orientador, solo."
+  ],
+  "correcta": 2,
+  "explicacion": "Lo lideran los docentes de aula con el docente de apoyo, la familia y el estudiante; el orientador participa y aporta.\n\nFuente: Decreto 1421 de 2017, compilado en el Decreto 1075 de 2015. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No lo elabora.",
+   "No lo lidera.",
+   "Es lo que dice el decreto.",
+   "Participa, no lidera."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-004",
+  "rutas": [
+   "orientador"
+  ],
+  "componente": "orientacion",
+  "tema": "Inclusión y PIAR desde la orientación",
+  "contexto": "Una familia no ha conseguido el diagnóstico médico de su hijo, que tiene dificultades evidentes para leer.",
+  "enunciado": "¿Puede el colegio hacer ajustes razonables?",
+  "opciones": [
+   "No: primero se necesita el diagnóstico médico para poder hacer cualquier ajuste.",
+   "Solo en el último período.",
+   "Sí: los ajustes dependen de las barreras, no de un diagnóstico.",
+   "Solo si la familia paga un especialista."
+  ],
+  "correcta": 2,
+  "explicacion": "El decreto aclara que los ajustes razonables no dependen de un diagnóstico médico.\n\nFuente: Decreto 1421 de 2017, compilado en el Decreto 1075 de 2015. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "La falta de diagnóstico no es excusa.",
+   "No hay esa limitación.",
+   "Es lo que dice la norma.",
+   "No se puede condicionar."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-005",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: apreciación estética",
+  "contexto": "Los estudiantes analizan el ritmo, el contraste de colores y la composición de una pintura.",
+  "enunciado": "¿Qué tipo de interpretación hacen?",
+  "opciones": [
+   "Biográfica.",
+   "Comercial.",
+   "Formal.",
+   "Extratextual."
+  ],
+  "correcta": 2,
+  "explicacion": "La interpretación formal decodifica los elementos estéticos de la obra y su papel en el todo.\n\nFuente: Orientaciones pedagógicas para la educación artística (MEN, Documento 16). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es una categoría del documento.",
+   "No es una categoría del documento.",
+   "Es la formal.",
+   "Esa mira el contexto social."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-006",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: apreciación estética",
+  "contexto": "Un grupo investiga cómo vivía la comunidad que hizo una vasija precolombina a partir de sus dibujos y formas.",
+  "enunciado": "¿Qué interpretación aplican?",
+  "opciones": [
+   "Técnica: cómo reproducirla en clase.",
+   "Formal: solo los elementos internos de la obra, sin mirar su época ni su sociedad.",
+   "Espontánea: lo que sienten al verla.",
+   "Extratextual: la obra como indicio de la sociedad y la época."
+  ],
+  "correcta": 3,
+  "explicacion": "La interpretación extratextual usa la obra como indicio arqueológico de su sociedad.\n\nFuente: Orientaciones pedagógicas para la educación artística (MEN, Documento 16). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es interpretación.",
+   "No es solo lo interno.",
+   "No es un tipo de interpretación.",
+   "Es la extratextual."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-007",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: comunicación",
+  "contexto": "Un curso compone una canción sobre el río del municipio y la guarda en el cuaderno sin presentarla.",
+  "enunciado": "¿Qué parte de la competencia de comunicación falta?",
+  "opciones": [
+   "La composición de la letra.",
+   "La elección del tema.",
+   "El ensayo de la melodía con todos los instrumentos del curso.",
+   "Presentar la obra ante un público o una comunidad."
+  ],
+  "correcta": 3,
+  "explicacion": "La comunicación incluye crear y hacer circular la obra ante una comunidad de validación.\n\nFuente: Orientaciones pedagógicas para la educación artística (MEN, Documento 16). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Ya la hicieron.",
+   "Ya está.",
+   "No es lo central.",
+   "Es lo que falta."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-008",
+  "rutas": [
+   "artistica"
+  ],
+  "componente": "disc_artistica",
+  "tema": "Competencia: comunicación",
+  "contexto": "El Documento 16 prefiere hablar de «comunicación» y no solo de «producción».",
+  "enunciado": "¿Por qué?",
+  "opciones": [
+   "Porque el producto final no importa y solo cuenta el proceso de cada estudiante.",
+   "Porque solo cuenta la técnica.",
+   "Porque la obra implica un espectador que también construye sentido.",
+   "Porque el arte no se evalúa."
+  ],
+  "correcta": 2,
+  "explicacion": "La producción artística implica un espectador; las obras necesitan exhibirse o representarse.\n\nFuente: Orientaciones pedagógicas para la educación artística (MEN, Documento 16). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Sí importa.",
+   "No solo la técnica.",
+   "Es la razón.",
+   "Sí se evalúa."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-009",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia axiológica corporal",
+  "contexto": "Un estudiante revisa su hidratación y calienta antes de clase sin que nadie se lo recuerde.",
+  "enunciado": "¿Qué componente de la competencia axiológica corporal muestra?",
+  "opciones": [
+   "La interacción social.",
+   "La expresión corporal.",
+   "El cuidado de sí mismo.",
+   "La condición física."
+  ],
+  "correcta": 2,
+  "explicacion": "La competencia axiológica corporal tiene dos componentes: el cuidado de sí mismo y la interacción social.\n\nFuente: Orientaciones pedagógicas para la educación física, recreación y deporte (MEN, Documento 15). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es el otro componente.",
+   "Es otra competencia.",
+   "Es el cuidado de sí.",
+   "No es un componente."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-010",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia axiológica corporal",
+  "contexto": "En un partido, un equipo reconoce una falta propia aunque el árbitro no la vio.",
+  "enunciado": "¿Qué evidencia?",
+  "opciones": [
+   "Cuidado de sí mismo.",
+   "Interacción social: juego limpio y respeto a las reglas.",
+   "Competencia motriz.",
+   "Falta de competitividad, porque en el deporte se juega para ganar."
+  ],
+  "correcta": 1,
+  "explicacion": "El juego limpio y el respeto a las reglas pertenecen a la interacción social.\n\nFuente: Orientaciones pedagógicas para la educación física, recreación y deporte (MEN, Documento 15). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es el otro componente.",
+   "Es interacción social.",
+   "No es el foco.",
+   "Es un valor, no una falta."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-011",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia expresiva corporal",
+  "contexto": "Al final de la clase, el docente guía una respiración para que los estudiantes regulen la emoción del partido.",
+  "enunciado": "¿Qué competencia trabaja?",
+  "opciones": [
+   "La motriz.",
+   "La expresiva corporal.",
+   "La lingüística.",
+   "La axiológica corporal."
+  ],
+  "correcta": 1,
+  "explicacion": "La expresiva corporal incluye técnicas para canalizar emociones y regularse.\n\nFuente: Orientaciones pedagógicas para la educación física, recreación y deporte (MEN, Documento 15). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es lo central.",
+   "Es la expresiva.",
+   "No es del área.",
+   "No es lo central."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-012",
+  "rutas": [
+   "deporte"
+  ],
+  "componente": "disc_deporte",
+  "tema": "Competencia expresiva corporal",
+  "contexto": "Un estudiante muy tímido no quiere participar en una dramatización corporal.",
+  "enunciado": "¿Qué es lo más adecuado?",
+  "opciones": [
+   "Ponerle una nota baja.",
+   "Obligarlo a pasar frente al grupo para que supere su timidez de una vez.",
+   "Excluirlo de la actividad.",
+   "Ofrecer formas graduales de participar sin ridiculizarlo."
+  ],
+  "correcta": 3,
+  "explicacion": "La expresión corporal forma en el manejo emocional, sin forzar ni ridiculizar a nadie.\n\nFuente: Orientaciones pedagógicas para la educación física, recreación y deporte (MEN, Documento 15). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Sanciona una emoción.",
+   "Puede afectarlo.",
+   "Lo excluye.",
+   "Es lo adecuado."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-013",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Conceptos básicos de economía",
+  "contexto": "Un estudiante decide trabajar el sábado y por eso no puede entrenar con su equipo.",
+  "enunciado": "¿Qué concepto ilustra?",
+  "opciones": [
+   "Impuesto.",
+   "Oferta.",
+   "Inflación.",
+   "Costo de oportunidad."
+  ],
+  "correcta": 3,
+  "explicacion": "El costo de oportunidad es aquello a lo que se renuncia al elegir una opción.\n\nFuente: Orientaciones para la educación económica y financiera (MEN, Documento 26). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es el caso.",
+   "No es el caso.",
+   "No se relaciona.",
+   "Es costo de oportunidad."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-014",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Conceptos básicos de economía",
+  "contexto": "Una familia vende la cosecha de café, un taller la convierte en café tostado y una tienda lo vende.",
+  "enunciado": "¿Qué sectores económicos aparecen, en orden?",
+  "opciones": [
+   "Primario, terciario y secundario.",
+   "Secundario, terciario y primario.",
+   "Terciario, primario y secundario.",
+   "Primario, secundario y terciario."
+  ],
+  "correcta": 3,
+  "explicacion": "Obtener de la naturaleza es primario; transformar, secundario; prestar servicios, terciario.\n\nFuente: Orientaciones para la educación económica y financiera (MEN, Documento 26). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No.",
+   "No.",
+   "Es el orden."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-015",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Desarrollo, globalización y sostenibilidad",
+  "contexto": "Un país aumentó su PIB, pero empeoraron la salud y la educación de su población.",
+  "enunciado": "¿Qué se puede afirmar?",
+  "opciones": [
+   "Hubo desarrollo sin crecimiento.",
+   "Hubo crecimiento económico sin desarrollo.",
+   "Hubo crecimiento y desarrollo, porque el PIB es la medida del bienestar.",
+   "No hubo cambios económicos."
+  ],
+  "correcta": 1,
+  "explicacion": "El crecimiento es más producción; el desarrollo, mejor calidad de vida.\n\nFuente: Orientaciones para la educación económica y financiera (MEN, Documento 26); Estándares de ciencias sociales. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es al revés.",
+   "Es la afirmación correcta.",
+   "No mejoró la calidad de vida.",
+   "Sí hubo crecimiento."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-016",
+  "rutas": [
+   "economia"
+  ],
+  "componente": "disc_economia",
+  "tema": "Desarrollo, globalización y sostenibilidad",
+  "contexto": "Un modelo económico propone que el Estado aumente el gasto público para sostener la demanda y el empleo.",
+  "enunciado": "¿Qué modelo es?",
+  "opciones": [
+   "El keynesianismo.",
+   "El liberalismo clásico.",
+   "El mercantilismo.",
+   "El neoliberalismo."
+  ],
+  "correcta": 0,
+  "explicacion": "El keynesianismo defiende la intervención del Estado con gasto público.\n\nFuente: Orientaciones para la educación económica y financiera (MEN, Documento 26); Estándares de ciencias sociales. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es el keynesianismo.",
+   "Pide poca intervención.",
+   "No es el modelo descrito.",
+   "Reduce el Estado."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-017",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Autonomía, autorrealización y proyecto de vida",
+  "contexto": "Un estudiante dice: «Ser autónomo es hacer lo que yo quiera».",
+  "enunciado": "¿Qué le aclara el docente según los lineamientos?",
+  "opciones": [
+   "Que la autonomía es obedecer siempre a los adultos y a las normas del colegio.",
+   "Que autonomía es actuar por convicciones propias, razonadas y responsables.",
+   "Que la autonomía no se enseña.",
+   "Que tiene razón."
+  ],
+  "correcta": 1,
+  "explicacion": "La autonomía implica pensar por sí mismo, con sentido crítico y responsabilidad.\n\nFuente: Lineamientos curriculares de educación ética y valores humanos (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es heteronomía.",
+   "Es la aclaración.",
+   "La escuela debe desarrollarla.",
+   "Es una idea errada."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-018",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Autonomía, autorrealización y proyecto de vida",
+  "contexto": "Los lineamientos de ética nuclean sus objetivos alrededor de dos conceptos.",
+  "enunciado": "¿Cuáles?",
+  "opciones": [
+   "Premio y castigo.",
+   "Autonomía y autorrealización.",
+   "Religión y moral.",
+   "Obediencia y disciplina."
+  ],
+  "correcta": 1,
+  "explicacion": "Los objetivos están nucleados alrededor de la autonomía y la autorrealización.\n\nFuente: Lineamientos curriculares de educación ética y valores humanos (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No son los conceptos.",
+   "Son esos dos.",
+   "No son los conceptos.",
+   "No son los conceptos."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-019",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Componentes de la formación ética y moral",
+  "contexto": "Un estudiante diseña con apoyo del docente un plan para manejar su rabia en los conflictos.",
+  "enunciado": "¿Qué componente trabaja?",
+  "opciones": [
+   "El sentido crítico.",
+   "La formación ciudadana.",
+   "La identidad.",
+   "La autorregulación."
+  ],
+  "correcta": 3,
+  "explicacion": "La autorregulación es formular un plan propio y orientar la conducta desde el interior.\n\nFuente: Lineamientos curriculares de educación ética y valores humanos (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es analizar críticamente.",
+   "Es participación.",
+   "Es pertenencia.",
+   "Es la autorregulación."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-020",
+  "rutas": [
+   "etica"
+  ],
+  "componente": "disc_etica",
+  "tema": "Componentes de la formación ética y moral",
+  "contexto": "Los estudiantes analizan una publicidad para descubrir lo que no dice.",
+  "enunciado": "¿Qué componente se desarrolla?",
+  "opciones": [
+   "El sentido crítico.",
+   "La empatía.",
+   "El esfuerzo.",
+   "La autoestima."
+  ],
+  "correcta": 0,
+  "explicacion": "El sentido crítico es no «tragar entero».\n\nFuente: Lineamientos curriculares de educación ética y valores humanos (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es el sentido crítico.",
+   "Es ponerse en el lugar del otro.",
+   "Es constancia.",
+   "Es valoración de sí."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-021",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Competencias filosóficas: crítica, dialógica y creativa",
+  "contexto": "Antes de responder, un estudiante reconstruye con sus palabras el argumento del compañero.",
+  "enunciado": "¿Qué competencia muestra?",
+  "opciones": [
+   "La crítica.",
+   "La lógica formal.",
+   "La creativa.",
+   "La dialógica."
+  ],
+  "correcta": 3,
+  "explicacion": "La competencia dialógica construye conocimiento en el diálogo y la interpretación del otro.\n\nFuente: Orientaciones pedagógicas para la filosofía en la educación media (MEN, Documento 14). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Examina razones.",
+   "No es una de las tres.",
+   "Crea formas nuevas.",
+   "Es la dialógica."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-022",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Competencias filosóficas: crítica, dialógica y creativa",
+  "contexto": "Un estudiante pone en duda una creencia del sentido común y busca mejores razones.",
+  "enunciado": "¿Qué competencia ejerce?",
+  "opciones": [
+   "La creativa: inventar mundos posibles.",
+   "La memoria: recordar autores.",
+   "La dialógica: escuchar al compañero.",
+   "La crítica: pasar de la opinión a razones fundadas."
+  ],
+  "correcta": 3,
+  "explicacion": "La competencia crítica supera el plano de la doxa para llegar a criterios fundados.\n\nFuente: Orientaciones pedagógicas para la filosofía en la educación media (MEN, Documento 14). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es inventar.",
+   "No es una competencia filosófica.",
+   "No es el diálogo aquí.",
+   "Es la crítica."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-023",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Estética y filosofía del arte",
+  "contexto": "Un filósofo sostiene que el arte imita lo sensible y se queda en la apariencia.",
+  "enunciado": "¿A quién corresponde esa tesis?",
+  "opciones": [
+   "Hegel.",
+   "Platón.",
+   "Aristóteles.",
+   "Kant."
+  ],
+  "correcta": 1,
+  "explicacion": "El documento presenta a Platón como el primer crítico del arte naturalista e imitativo.\n\nFuente: Orientaciones pedagógicas para la filosofía en la educación media (MEN, Documento 14). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Ve el arte como espíritu.",
+   "Es Platón.",
+   "Ve la mimesis como recreación.",
+   "Habla del juicio de gusto."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-024",
+  "rutas": [
+   "filosofia"
+  ],
+  "componente": "disc_filosofia",
+  "tema": "Estética y filosofía del arte",
+  "contexto": "En clase se discute si la tragedia produce una purificación de las emociones en el espectador.",
+  "enunciado": "¿Qué concepto y autor se trabajan?",
+  "opciones": [
+   "El juicio de gusto, en Kant.",
+   "El espíritu absoluto, en Hegel.",
+   "La catarsis, en Aristóteles.",
+   "La imitación, en Platón."
+  ],
+  "correcta": 2,
+  "explicacion": "Para Aristóteles la tragedia produce catarsis.\n\nFuente: Orientaciones pedagógicas para la filosofía en la educación media (MEN, Documento 14). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es el concepto.",
+   "No es el concepto.",
+   "Es la catarsis.",
+   "No es el concepto."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-025",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Electricidad y magnetismo",
+  "contexto": "Dos resistencias de 6 Ω se conectan en paralelo a una fuente de 12 V.",
+  "enunciado": "¿Cuál es la corriente total?",
+  "opciones": [
+   "1 A",
+   "2 A",
+   "4 A",
+   "12 A"
+  ],
+  "correcta": 2,
+  "explicacion": "En paralelo equivalen a 3 Ω; por la ley de Ohm, I = 12 / 3 = 4 A.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN); DBA de ciencias naturales. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Usa 12 Ω.",
+   "Usa 6 Ω.",
+   "Es el resultado.",
+   "Error de cálculo."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-026",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Electricidad y magnetismo",
+  "contexto": "En una casa, si se funde un bombillo, los demás aparatos siguen funcionando.",
+  "enunciado": "¿Por qué?",
+  "opciones": [
+   "Porque están conectados en paralelo.",
+   "Porque la corriente se gasta en el bombillo.",
+   "Porque están conectados en serie.",
+   "Porque el voltaje se reparte."
+  ],
+  "correcta": 0,
+  "explicacion": "En paralelo cada aparato recibe el mismo voltaje y funciona de forma independiente.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN); DBA de ciencias naturales. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es la razón.",
+   "La corriente no se gasta.",
+   "En serie se apagarían todos.",
+   "En paralelo el voltaje es el mismo."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-027",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Ondas, sonido y luz",
+  "contexto": "Una cuchara se ve «quebrada» dentro de un vaso con agua.",
+  "enunciado": "¿Qué fenómeno ondulatorio lo explica?",
+  "opciones": [
+   "Reflexión.",
+   "Difracción.",
+   "Refracción.",
+   "Polarización."
+  ],
+  "correcta": 2,
+  "explicacion": "La refracción es el cambio de dirección de la onda al cambiar de medio y de velocidad.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN); DBA de ciencias naturales. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es un rebote.",
+   "Es rodear obstáculos.",
+   "Es refracción.",
+   "No explica esto."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-028",
+  "rutas": [
+   "fisica"
+  ],
+  "componente": "disc_fisica",
+  "tema": "Ondas, sonido y luz",
+  "contexto": "Una guitarra y un piano tocan la misma nota con la misma intensidad y aun así se distinguen.",
+  "enunciado": "¿Qué cualidad del sonido lo permite?",
+  "opciones": [
+   "El timbre.",
+   "La intensidad.",
+   "La velocidad.",
+   "El tono."
+  ],
+  "correcta": 0,
+  "explicacion": "El timbre depende de la forma de la onda y distingue instrumentos con la misma nota.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN); DBA de ciencias naturales. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es el timbre.",
+   "Es la misma intensidad.",
+   "No es una cualidad.",
+   "Es la misma nota."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-029",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Competencia comunicativa en inglés",
+  "contexto": "Un estudiante dice «Could you help me, please?» a un adulto y «Help me!» solo a sus amigos.",
+  "enunciado": "¿Qué competencia muestra?",
+  "opciones": [
+   "La lingüística.",
+   "La metalingüística.",
+   "La pragmática discursiva.",
+   "La sociolingüística."
+  ],
+  "correcta": 3,
+  "explicacion": "La sociolingüística conoce las condiciones sociales del uso de la lengua, como la cortesía.\n\nFuente: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, Guía 22). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es lo central.",
+   "Es pensar la lengua.",
+   "Es organizar el texto.",
+   "Es la sociolingüística."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-030",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Competencia comunicativa en inglés",
+  "contexto": "Un estudiante ordena su relato con «first, then, finally».",
+  "enunciado": "¿Qué componente de la competencia comunicativa trabaja?",
+  "opciones": [
+   "El lingüístico (gramatical).",
+   "El sociolingüístico.",
+   "El fonológico.",
+   "El pragmático (discursivo)."
+  ],
+  "correcta": 3,
+  "explicacion": "La competencia pragmática incluye la discursiva: organizar oraciones en secuencias.\n\nFuente: Estándares Básicos de Competencias en Lenguas Extranjeras: Inglés (MEN, Guía 22). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es lo central.",
+   "No es lo central.",
+   "No es un componente de la guía.",
+   "Es el pragmático."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-031",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Currículo sugerido: ejes, tareas, proyectos y problemas",
+  "contexto": "El currículo sugerido de inglés propone una progresión metodológica.",
+  "enunciado": "¿Cuál?",
+  "opciones": [
+   "Solo gramática en todos los grados.",
+   "Problemas en 6.°, tareas en 11.°.",
+   "Tareas en 6.° y 7.°, proyectos en 8.° y 9.°, problemas en 10.° y 11.°.",
+   "Proyectos en primaria, tareas en la media y problemas solo en la universidad."
+  ],
+  "correcta": 2,
+  "explicacion": "Empieza con tareas, sigue con proyectos y llega a problemas; cada colegio decide según su contexto.\n\nFuente: Esquema curricular sugerido de inglés, 6.° a 11.° (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es la propuesta.",
+   "Es al revés.",
+   "Es la progresión.",
+   "No es la propuesta."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-032",
+  "rutas": [
+   "ingles"
+  ],
+  "componente": "disc_ingles",
+  "tema": "Currículo sugerido: ejes, tareas, proyectos y problemas",
+  "contexto": "El currículo sugerido de inglés organiza los módulos en ejes temáticos.",
+  "enunciado": "¿Cuáles?",
+  "opciones": [
+   "Salud, democracia y paz, sostenibilidad y globalización.",
+   "Gramática, vocabulario, lectura y escritura, uno por cada período académico.",
+   "Deportes, música, cine y viajes.",
+   "Familia, colegio, barrio y ciudad."
+  ],
+  "correcta": 0,
+  "explicacion": "Son cuatro ejes: salud, democracia y paz, sostenibilidad y globalización.\n\nFuente: Esquema curricular sugerido de inglés, 6.° a 11.° (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Son esos.",
+   "Son habilidades.",
+   "No son los ejes.",
+   "No son los ejes."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-033",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Literatura y formación de lectores",
+  "contexto": "Un docente pone a dialogar un mito, un cuento contemporáneo y una canción sobre el mismo tema.",
+  "enunciado": "¿Qué enfoque aplica?",
+  "opciones": [
+   "El análisis gramatical.",
+   "La memorización de autores.",
+   "El control de lectura literal.",
+   "La intertextualidad."
+  ],
+  "correcta": 3,
+  "explicacion": "Los Lineamientos proponen abordar la literatura desde la intertextualidad.\n\nFuente: Lineamientos curriculares de lengua castellana (MEN); Estándares Básicos de Competencias. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es lo central.",
+   "Es un error frecuente.",
+   "No forma lectores.",
+   "Es la intertextualidad."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-034",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Literatura y formación de lectores",
+  "contexto": "Para los Lineamientos, el trabajo con la literatura depende de la competencia literaria del docente.",
+  "enunciado": "¿Qué significa?",
+  "opciones": [
+   "Dictar resúmenes de los libros.",
+   "Saber de memoria las fechas de las corrientes literarias y sus representantes.",
+   "Tener un título de posgrado.",
+   "El conocimiento directo de un número significativo de obras."
+  ],
+  "correcta": 3,
+  "explicacion": "La competencia literaria del profesor es el conocimiento directo de muchas obras.\n\nFuente: Lineamientos curriculares de lengua castellana (MEN); Estándares Básicos de Competencias. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es eso.",
+   "No es eso.",
+   "No es eso.",
+   "Es la definición."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-035",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Medios de comunicación y otros sistemas simbólicos",
+  "contexto": "Los estudiantes comparan cómo dos medios presentan la misma noticia local.",
+  "enunciado": "¿Qué factor de los Estándares de lenguaje trabajan?",
+  "opciones": [
+   "Producción textual únicamente.",
+   "Ética de la comunicación únicamente.",
+   "Literatura.",
+   "Medios de comunicación y otros sistemas simbólicos."
+  ],
+  "correcta": 3,
+  "explicacion": "El factor pide leer críticamente y producir mensajes en distintos lenguajes.\n\nFuente: Estándares Básicos de Competencias en Lenguaje (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es parte, no el factor.",
+   "Es parte, no el factor.",
+   "No es el foco.",
+   "Es ese factor."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-036",
+  "rutas": [
+   "lenguaje"
+  ],
+  "componente": "disc_lenguaje",
+  "tema": "Medios de comunicación y otros sistemas simbólicos",
+  "contexto": "Una docente prohíbe hablar de redes sociales en clase porque «distraen».",
+  "enunciado": "¿Qué plantean los referentes?",
+  "opciones": [
+   "Leer los medios críticamente y usarlos para producir.",
+   "Mantener la prohibición.",
+   "Usarlos solo como premio.",
+   "Dejarlos para la casa, porque en el colegio solo se trabaja con libros impresos."
+  ],
+  "correcta": 0,
+  "explicacion": "Los referentes piden leer críticamente los medios, no prohibirlos.\n\nFuente: Estándares Básicos de Competencias en Lenguaje (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo que plantean.",
+   "Contradice los referentes.",
+   "No es su sentido.",
+   "Evade el trabajo."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-037",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Ciencia, tecnología y sociedad",
+  "contexto": "Un estudiante dice que una teoría científica es «solo una suposición sin pruebas».",
+  "enunciado": "¿Qué le aclara el docente?",
+  "opciones": [
+   "Que las teorías nunca cambian.",
+   "Que una teoría explica fenómenos e integra muchas leyes y evidencias.",
+   "Que una teoría es una ley que todavía no ha sido comprobada en el laboratorio.",
+   "Que tiene razón."
+  ],
+  "correcta": 1,
+  "explicacion": "Una teoría explica por qué ocurren los fenómenos; hipótesis, ley y teoría no son escalones de verdad.\n\nFuente: Lineamientos curriculares de ciencias naturales; Estándares Básicos de Competencias en Ciencias Naturales (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Las teorías se revisan.",
+   "Es la aclaración.",
+   "No es así.",
+   "Es un error."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-038",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Ciencia, tecnología y sociedad",
+  "contexto": "Según los Estándares de ciencias, la actividad científica tiene una característica central.",
+  "enunciado": "¿Cuál?",
+  "opciones": [
+   "Es obra de genios aislados.",
+   "Sigue un único método rígido, igual para todas las ciencias y todos los problemas.",
+   "Es una práctica social y sus teorías se revisan.",
+   "Produce verdades definitivas."
+  ],
+  "correcta": 2,
+  "explicacion": "La ciencia es práctica social, provisional y sin un método único rígido.\n\nFuente: Lineamientos curriculares de ciencias naturales; Estándares Básicos de Competencias en Ciencias Naturales (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es colectiva.",
+   "No hay método rígido.",
+   "Es la característica.",
+   "Es provisional."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-039",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Entorno vivo: procesos biológicos",
+  "contexto": "Un estudiante afirma que las plantas solo hacen fotosíntesis y nunca respiran.",
+  "enunciado": "¿Qué le aclara el docente?",
+  "opciones": [
+   "Que respiran por las raíces.",
+   "Que tiene razón.",
+   "Que solo respiran de noche.",
+   "Que las plantas también respiran, de día y de noche."
+  ],
+  "correcta": 3,
+  "explicacion": "La respiración celular ocurre en las mitocondrias de las plantas de día y de noche.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN); DBA de ciencias naturales. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es la idea.",
+   "Es un error.",
+   "También de día.",
+   "Es la aclaración."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-040",
+  "rutas": [
+   "naturales"
+  ],
+  "componente": "disc_naturales",
+  "tema": "Entorno vivo: procesos biológicos",
+  "contexto": "En una cadena trófica hay muchos menos carnívoros que herbívoros.",
+  "enunciado": "¿Por qué?",
+  "opciones": [
+   "Porque solo una parte pequeña de la energía pasa al siguiente nivel.",
+   "Porque los herbívoros se reproducen más.",
+   "Porque la materia no circula.",
+   "Porque los carnívoros viven menos años que los herbívoros en cualquier ecosistema."
+  ],
+  "correcta": 0,
+  "explicacion": "En cada paso pasa una fracción pequeña de la energía (regla aproximada del 10 %).\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN); DBA de ciencias naturales. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es la razón.",
+   "No es la explicación.",
+   "La materia sí circula.",
+   "No es la explicación."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-041",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Dimensiones del desarrollo infantil",
+  "contexto": "Un niño juega a la tienda: cuenta monedas, conversa, negocia y se emociona.",
+  "enunciado": "¿Cómo lo entienden los referentes?",
+  "opciones": [
+   "Como un juego sin valor pedagógico.",
+   "Como la hora de lo cognitivo, separada de la hora de lo corporal y lo afectivo.",
+   "Como una distracción.",
+   "Como una experiencia que pone en juego varias dimensiones a la vez."
+  ],
+  "correcta": 3,
+  "explicacion": "Las dimensiones sirven para mirar el desarrollo, no para fragmentar la jornada.\n\nFuente: Lineamientos curriculares de preescolar (MEN); DBA de transición. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Tiene valor.",
+   "No se divide así.",
+   "Es aprendizaje.",
+   "Es lo que plantean."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-042",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Dimensiones del desarrollo infantil",
+  "contexto": "Según los Lineamientos de preescolar, la dimensión espiritual corresponde en primera instancia a alguien.",
+  "enunciado": "¿A quién?",
+  "opciones": [
+   "A la familia.",
+   "Al docente de religión.",
+   "Al orientador.",
+   "Al rector."
+  ],
+  "correcta": 0,
+  "explicacion": "Le corresponde primero a la familia y después a la institución.\n\nFuente: Lineamientos curriculares de preescolar (MEN); DBA de transición. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es la familia.",
+   "No en primera instancia.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-043",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Lenguaje, lectura y escritura emergente",
+  "contexto": "En transición, los niños escriben con sus propias grafías la lista de las onces.",
+  "enunciado": "¿Cómo valorarlo?",
+  "opciones": [
+   "Como pérdida de tiempo.",
+   "Como escritura emergente con propósito comunicativo.",
+   "Como señal de retraso.",
+   "Como errores que hay que corregir con rojo."
+  ],
+  "correcta": 1,
+  "explicacion": "Las Bases reconocen a los niños como productores de sus propios escritos con intención comunicativa.\n\nFuente: Bases curriculares para la educación inicial y preescolar (MEN); DBA de transición. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Tiene sentido.",
+   "Es lo adecuado.",
+   "Es parte del proceso.",
+   "Los errores muestran hipótesis."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-044",
+  "rutas": [
+   "preescolar"
+  ],
+  "componente": "disc_preescolar",
+  "tema": "Lenguaje, lectura y escritura emergente",
+  "contexto": "Una familia exige que su hija termine transición leyendo y escribiendo de forma convencional.",
+  "enunciado": "¿Qué explica la docente?",
+  "opciones": [
+   "Que el código convencional se adquiere formalmente en primero.",
+   "Que eso depende del niño y no del colegio.",
+   "Que hará planas diarias de letras y sílabas para lograrlo antes de diciembre.",
+   "Que en transición no se trabaja el lenguaje."
+  ],
+  "correcta": 0,
+  "explicacion": "Las Bases precisan que en primero se adquiere formalmente el código convencional.\n\nFuente: Bases curriculares para la educación inicial y preescolar (MEN); DBA de transición. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es la explicación.",
+   "No es la explicación.",
+   "Es una práctica a evitar.",
+   "Sí se trabaja."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-045",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Ciencias naturales y sociales en primaria",
+  "contexto": "Los Estándares de ciencias naturales y sociales organizan las acciones en tres columnas.",
+  "enunciado": "¿Cuáles?",
+  "opciones": [
+   "Teoría en el tablero, práctica en el cuaderno y examen escrito al final del período.",
+   "Aproximarse como científico, manejar conocimientos y desarrollar compromisos.",
+   "Observar, memorizar y repetir.",
+   "Leer, escribir y calcular."
+  ],
+  "correcta": 1,
+  "explicacion": "Son las tres columnas de acciones de los Estándares.\n\nFuente: Estándares Básicos de Competencias (MEN); DBA de ciencias naturales. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "Son esas.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-046",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Ciencias naturales y sociales en primaria",
+  "contexto": "Un curso de segundo sale a la huerta con una pregunta, registra observaciones y se compromete a cuidarla.",
+  "enunciado": "¿Qué hace bien la docente?",
+  "opciones": [
+   "Reemplaza la clase por juego libre.",
+   "Solo hace una salida recreativa al patio para que los niños descansen.",
+   "Trabaja solo los compromisos.",
+   "Integra indagación, conceptos y compromisos."
+  ],
+  "correcta": 3,
+  "explicacion": "La mejor práctica combina las tres columnas de los Estándares.\n\nFuente: Estándares Básicos de Competencias (MEN); DBA de ciencias naturales. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Hay guía.",
+   "Tiene propósito.",
+   "Trabaja las tres.",
+   "Es lo que hace bien."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-047",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Evaluación formativa y promoción en primaria",
+  "contexto": "Un estudiante de transición pasa a primero.",
+  "enunciado": "¿Cómo es su promoción?",
+  "opciones": [
+   "Según el examen final.",
+   "Automática.",
+   "Según el SIEE, con recuperación.",
+   "Según el puntaje de la prueba Saber."
+  ],
+  "correcta": 1,
+  "explicacion": "De transición a primero la promoción es automática (Decreto 1075).\n\nFuente: Decreto 1290 de 2009; Decreto 1075 de 2015. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No hay examen.",
+   "Es automática.",
+   "No aplica.",
+   "No aplica."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-048",
+  "rutas": [
+   "primaria"
+  ],
+  "componente": "disc_primaria",
+  "tema": "Evaluación formativa y promoción en primaria",
+  "contexto": "Una estudiante de tercero muestra un rendimiento superior en el primer período.",
+  "enunciado": "¿Qué prevé el Decreto 1290?",
+  "opciones": [
+   "Que el docente del grado la promueva por su cuenta, sin consultar a nadie más.",
+   "La promoción anticipada, recomendada por el consejo académico con consentimiento de los padres.",
+   "Que la familia lo decida sin el colegio.",
+   "Que espere hasta fin de año."
+  ],
+  "correcta": 1,
+  "explicacion": "El consejo académico recomienda al consejo directivo, con consentimiento de los padres.\n\nFuente: Decreto 1290 de 2009; Decreto 1075 de 2015. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No decide solo.",
+   "Es lo previsto.",
+   "Decide el colegio con la familia.",
+   "No es necesario."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-049",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Enlace químico y nomenclatura inorgánica",
+  "contexto": "El cloruro de sodio se forma entre un metal y un no metal con gran diferencia de electronegatividad.",
+  "enunciado": "¿Qué enlace tiene?",
+  "opciones": [
+   "Metálico.",
+   "Covalente apolar.",
+   "Puente de hidrógeno.",
+   "Iónico."
+  ],
+  "correcta": 3,
+  "explicacion": "Entre metal y no metal con gran diferencia de electronegatividad se transfieren electrones: enlace iónico.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN); DBA de ciencias naturales. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es entre metales.",
+   "Es entre no metales iguales.",
+   "Es una fuerza intermolecular.",
+   "Es iónico."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-050",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Enlace químico y nomenclatura inorgánica",
+  "contexto": "El agua disuelve la sal y el azúcar, pero no el aceite.",
+  "enunciado": "¿Qué lo explica?",
+  "opciones": [
+   "Lo semejante disuelve a lo semejante: el agua es polar y el aceite apolar.",
+   "El agua es apolar.",
+   "El aceite es más pesado que el agua y por eso se queda abajo sin mezclarse.",
+   "La sal es un metal."
+  ],
+  "correcta": 0,
+  "explicacion": "Las fuerzas intermoleculares explican la solubilidad.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN); DBA de ciencias naturales. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es la explicación.",
+   "El agua es polar.",
+   "No es la razón.",
+   "La sal es un compuesto iónico."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-051",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Química orgánica y biomoléculas",
+  "contexto": "El vinagre contiene ácido acético.",
+  "enunciado": "¿Qué grupo funcional tiene?",
+  "opciones": [
+   "Cetona (–CO–).",
+   "Alcohol (–OH).",
+   "Amina (–NH₂).",
+   "Ácido carboxílico (–COOH)."
+  ],
+  "correcta": 3,
+  "explicacion": "El ácido acético es un ácido carboxílico.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN); DBA de ciencias naturales. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es la acetona.",
+   "Es el etanol.",
+   "Está en proteínas.",
+   "Es el grupo."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-052",
+  "rutas": [
+   "quimica"
+  ],
+  "componente": "disc_quimica",
+  "tema": "Química orgánica y biomoléculas",
+  "contexto": "El etanol y el dimetil éter tienen la misma fórmula, C₂H₆O, pero propiedades distintas.",
+  "enunciado": "¿Qué son?",
+  "opciones": [
+   "Alótropos.",
+   "Polímeros.",
+   "Isómeros.",
+   "Isótopos."
+  ],
+  "correcta": 2,
+  "explicacion": "Los isómeros tienen la misma fórmula molecular y distinta estructura.\n\nFuente: Estándares Básicos de Competencias en Ciencias Naturales (MEN); DBA de ciencias naturales. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Son formas de un elemento.",
+   "Son cadenas repetidas.",
+   "Son isómeros.",
+   "Son átomos del mismo elemento."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-053",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El área de educación religiosa en el Decreto 1075",
+  "contexto": "En un colegio se pregunta cuántas horas semanales debe tener educación religiosa.",
+  "enunciado": "¿Qué dice la norma?",
+  "opciones": [
+   "Una hora en primaria y ninguna en la media.",
+   "La define la secretaría de educación.",
+   "La intensidad la define el PEI.",
+   "Dos horas fijas por semana."
+  ],
+  "correcta": 2,
+  "explicacion": "El decreto no fija horas: la intensidad la define el PEI.\n\nFuente: Decreto 1075 de 2015, sección 2.3.3.4.4. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es así.",
+   "La define el PEI.",
+   "Es lo que dice.",
+   "No fija horas."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-054",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "El área de educación religiosa en el Decreto 1075",
+  "contexto": "Un docente estatal de religión aprovecha la clase para invitar a los estudiantes a su iglesia.",
+  "enunciado": "¿Qué dice el Decreto 1075?",
+  "opciones": [
+   "Que solo se permite en la media.",
+   "Que es parte del currículo.",
+   "Que al docente estatal se le prohíbe el proselitismo.",
+   "Que es válido mientras los padres de familia no presenten ninguna queja formal."
+  ],
+  "correcta": 2,
+  "explicacion": "El decreto exige idoneidad y prohíbe el proselitismo al docente estatal.\n\nFuente: Decreto 1075 de 2015, sección 2.3.3.4.4. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No se permite.",
+   "No es parte del currículo.",
+   "Es lo que dice.",
+   "No es válido."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-055",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Libertad de optar y programa alternativo",
+  "contexto": "Un estudiante de 15 años quiere no tomar religión, pero sus padres no se han pronunciado.",
+  "enunciado": "¿Quién toma la decisión?",
+  "opciones": [
+   "El estudiante solo.",
+   "El rector.",
+   "Los padres o tutores, por ser menor de edad.",
+   "El docente de religión."
+  ],
+  "correcta": 2,
+  "explicacion": "La decisión la toman los padres o tutores de los menores, o el estudiante mayor de edad.\n\nFuente: Decreto 1075 de 2015, arts. 2.3.3.4.4.4 y 2.3.3.4.4.5; Ley 133 de 1994. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es menor de edad.",
+   "No decide.",
+   "Es lo que dice la norma.",
+   "No decide."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-056",
+  "rutas": [
+   "religion"
+  ],
+  "componente": "disc_religion",
+  "tema": "Libertad de optar y programa alternativo",
+  "contexto": "Un colegio deja sin actividad a los estudiantes que no toman religión, en el patio.",
+  "enunciado": "¿Qué está incumpliendo?",
+  "opciones": [
+   "La jornada escolar.",
+   "El uniforme.",
+   "Nada: el patio es un buen lugar para que descansen mientras los demás ven la clase.",
+   "El deber de ofrecer un programa alternativo evaluable previsto en el PEI."
+  ],
+  "correcta": 3,
+  "explicacion": "Debe ofrecerse un programa alternativo formativo con el cual se evalúa.\n\nFuente: Decreto 1075 de 2015, arts. 2.3.3.4.4.4 y 2.3.3.4.4.5; Ley 133 de 1994. Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No es el problema central.",
+   "No se relaciona.",
+   "No es formativo.",
+   "Es lo que incumple."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-057",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Estándares de ciencias sociales: columnas y relaciones",
+  "contexto": "En los Estándares de sociales, la columna de conocimientos se organiza en tres relaciones.",
+  "enunciado": "¿Cuáles?",
+  "opciones": [
+   "Económicas, militares y religiosas.",
+   "Antiguas, medievales y modernas.",
+   "Con la historia y la cultura, espaciales y ambientales, y ético-políticas.",
+   "Locales, nacionales y mundiales, según la escala del territorio que se estudie."
+  ],
+  "correcta": 2,
+  "explicacion": "Son las tres relaciones de la columna central.\n\nFuente: Estándares Básicos de Competencias en Ciencias Sociales (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No.",
+   "Son esas.",
+   "No."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-058",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Estándares de ciencias sociales: columnas y relaciones",
+  "contexto": "Un estudiante de 9.° hace un plan de búsqueda con fuentes primarias y secundarias.",
+  "enunciado": "¿Qué columna de los Estándares trabaja?",
+  "opciones": [
+   "Me aproximo al conocimiento como científico social.",
+   "Relaciones ético-políticas.",
+   "Ninguna.",
+   "Desarrollo compromisos personales y sociales."
+  ],
+  "correcta": 0,
+  "explicacion": "Buscar y clasificar fuentes pertenece a la aproximación como científico social.\n\nFuente: Estándares Básicos de Competencias en Ciencias Sociales (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es esa columna.",
+   "Es una relación de conocimientos.",
+   "Sí pertenece.",
+   "Es otra columna."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-059",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Lineamientos: ejes generadores y enfoque problematizador",
+  "contexto": "Un docente quiere trabajar un eje generador por año, en el orden numérico.",
+  "enunciado": "¿Qué dicen los Lineamientos?",
+  "opciones": [
+   "Que los ejes son temas de historia.",
+   "Que no hay secuencia ni orden obligatorio entre los ejes.",
+   "Que solo se trabaja un eje en toda la básica y otro distinto en la media.",
+   "Que es obligatorio ese orden."
+  ],
+  "correcta": 1,
+  "explicacion": "Los Lineamientos aclaran que no hay orden obligatorio entre los ejes.\n\nFuente: Lineamientos curriculares de ciencias sociales (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Son problemas de la sociedad.",
+   "Es lo que dicen.",
+   "No es así.",
+   "No es obligatorio."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-060",
+  "rutas": [
+   "sociales"
+  ],
+  "componente": "disc_sociales",
+  "tema": "Lineamientos: ejes generadores y enfoque problematizador",
+  "contexto": "Para los Lineamientos, las preguntas problematizadoras cumplen una función en el aula.",
+  "enunciado": "¿Cuál?",
+  "opciones": [
+   "Sirven solo para iniciar la clase.",
+   "Son las preguntas del examen final que el docente prepara para cada período.",
+   "Son motores que impulsan la búsqueda y la coinvestigación.",
+   "Reemplazan los contenidos."
+  ],
+  "correcta": 2,
+  "explicacion": "Son motores de búsqueda y permiten la coinvestigación entre estudiantes y docentes.\n\nFuente: Lineamientos curriculares de ciencias sociales (MEN). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Atraviesan la unidad.",
+   "No.",
+   "Es su función.",
+   "Organizan, no reemplazan."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-061",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Alfabetización tecnológica",
+  "contexto": "Un colegio cree que la alfabetización tecnológica es enseñar a manejar el computador.",
+  "enunciado": "¿Qué plantea la Guía 30?",
+  "opciones": [
+   "Que es comprender, evaluar, usar y transformar objetos, procesos y sistemas.",
+   "Que es memorizar partes del computador.",
+   "Que es un tema de informática únicamente.",
+   "Que es manejar programas de oficina, navegar en internet y usar el correo."
+  ],
+  "correcta": 0,
+  "explicacion": "Formar en tecnología es mucho más que capacitar para manejar artefactos.\n\nFuente: Orientaciones generales para la educación en tecnología (MEN, Guía 30). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es lo que plantea.",
+   "No es eso.",
+   "No se limita a informática.",
+   "Es una visión reducida."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-062",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Alfabetización tecnológica",
+  "contexto": "La Guía 30 dice que la alfabetización tecnológica comprende tres dimensiones interdependientes.",
+  "enunciado": "¿Cuáles?",
+  "opciones": [
+   "Leer, escribir y programar.",
+   "El conocimiento, las formas de pensar y la capacidad para actuar.",
+   "El hardware, el software y la red de internet de la institución.",
+   "Diseñar, vender y usar."
+  ],
+  "correcta": 1,
+  "explicacion": "Son el conocimiento, las formas de pensar y la capacidad de actuar.\n\nFuente: Orientaciones generales para la educación en tecnología (MEN, Guía 30). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "Son esas.",
+   "No.",
+   "No."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-063",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Componentes y competencias del área",
+  "contexto": "Los estudiantes debaten sobre los efectos ambientales de una mina en la región.",
+  "enunciado": "¿Qué componente de la Guía 30 trabajan?",
+  "opciones": [
+   "Tecnología y sociedad.",
+   "Naturaleza y evolución.",
+   "Apropiación y uso.",
+   "Solución de problemas."
+  ],
+  "correcta": 0,
+  "explicacion": "Valorar impactos y participar corresponde a tecnología y sociedad.\n\nFuente: Orientaciones generales para la educación en tecnología (MEN, Guía 30). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "Es ese componente.",
+   "Es conceptos e historia.",
+   "Es usar con criterio.",
+   "Es diseñar o reparar."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ },
+ {
+  "clave": "ban6-064",
+  "rutas": [
+   "tecnologia"
+  ],
+  "componente": "disc_tecnologia",
+  "tema": "Componentes y competencias del área",
+  "contexto": "En la Guía 30, cada grupo de grados tiene componentes y competencias.",
+  "enunciado": "¿Cómo están organizados?",
+  "opciones": [
+   "Una lista de programas de computador.",
+   "Diez temas obligatorios por grado.",
+   "Un solo componente con muchas competencias que se repiten en todos los grados.",
+   "Cuatro componentes, cada uno con una competencia y ejemplos de desempeños."
+  ],
+  "correcta": 3,
+  "explicacion": "Para cada grupo de grados hay cuatro componentes, cada uno con una competencia y desempeños de ejemplo.\n\nFuente: Orientaciones generales para la educación en tecnología (MEN, Guía 30). Pregunta de elaboración propia.",
+  "dificultad": 2,
+  "por_que": [
+   "No.",
+   "No.",
+   "No.",
+   "Es la organización."
+  ],
+  "pistas": [
+   "Recuerde lo que dice la guía del tema y su documento de referencia.",
+   "Descarte las opciones que reducen el tema a un solo aspecto o a memorizar."
+  ]
+ }
+]

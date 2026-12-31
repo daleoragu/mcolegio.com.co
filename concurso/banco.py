@@ -40,6 +40,8 @@ PEDAGOGICA_2 = BASE.parent / 'preguntas_pedagogica_2.json'
 BANCO_4 = BASE.parent / 'preguntas_banco_4.json'
 # Quinto lote: cuatro preguntas más de didáctica y evaluación en cada unidad por área y en orientación.
 BANCO_5 = BASE.parent / 'preguntas_banco_5.json'
+# Sexto lote: dos preguntas más en dos temas de cada unidad por área y de orientación.
+BANCO_6 = BASE.parent / 'preguntas_banco_6.json'
 
 
 def separar_por_que(explicacion, opciones):
@@ -144,7 +146,7 @@ def cargar_todo(modelo=Pregunta):
                                                          PREESCOLAR, PRIMARIA, INGLES, NATURALES, FISICA,
                                                          QUIMICA, SOCIALES, FILOSOFIA, ECONOMIA, DEPORTE, ARTISTICA, TECNOLOGIA,
                                                          ETICA, RELIGION, COMUNES, AREAS_2, AREAS_3, PEDAGOGICA_2,
-                                                         BANCO_4, BANCO_5)
+                                                         BANCO_4, BANCO_5, BANCO_6)
                if a.exists())
 
 

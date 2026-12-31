@@ -85,8 +85,8 @@ class BaseDePreguntas(TestCase):
 
     def test_la_correcta_no_es_siempre_la_mas_larga(self):
         import json
-        from concurso.banco import AREAS_2, AREAS_3, BANCO_4, BANCO_5, COMUNES, PEDAGOGICA_2
-        for archivo in (COMUNES, AREAS_2, AREAS_3, PEDAGOGICA_2, BANCO_4, BANCO_5):
+        from concurso.banco import AREAS_2, AREAS_3, BANCO_4, BANCO_5, BANCO_6, COMUNES, PEDAGOGICA_2
+        for archivo in (COMUNES, AREAS_2, AREAS_3, PEDAGOGICA_2, BANCO_4, BANCO_5, BANCO_6):
             datos = json.loads(archivo.read_text(encoding='utf-8'))
             largas = [q for q in datos if len(q['opciones'][q['correcta']]) > max(len(o) for i, o in enumerate(q['opciones']) if i != q['correcta'])]
             self.assertLessEqual(len(largas), len(datos) // 3, archivo.name)
@@ -827,7 +827,7 @@ class CapacitacionesPorCargo(TestCase):
         self.assertNotContains(r, 'unidades listas')                # todas las capacitaciones ya están completas
 
     def test_unidad_de_orientacion_completa(self):
-        from concurso.banco import AREAS_3, BANCO_5, ORIENTACION, cargar_base, cargar_guias
+        from concurso.banco import AREAS_3, BANCO_5, BANCO_6, ORIENTACION, cargar_base, cargar_guias
         from concurso.models import Guia
         datos = json.loads(ORIENTACION.read_text(encoding='utf-8'))
         self.assertGreaterEqual(len(datos), 40)
@@ -835,7 +835,7 @@ class CapacitacionesPorCargo(TestCase):
         self.assertEqual(cargar_guias(), 0)
         d = self.client.get('/concurso/preguntas/orientador/').json()['preguntas']
         propias = [q for q in d if q['c'] == 'orientacion']
-        extra = sum(1 for a in (AREAS_3, BANCO_5) for q in json.loads(a.read_text(encoding='utf-8')) if q['componente'] == 'orientacion')
+        extra = sum(1 for a in (AREAS_3, BANCO_5, BANCO_6) for q in json.loads(a.read_text(encoding='utf-8')) if q['componente'] == 'orientacion')
         self.assertEqual(len(propias), len(datos) + extra)
         # cada tema de la unidad tiene su guía y sus lecciones de normas
         from concurso.lecciones import TEMA_LECCIONES
@@ -860,14 +860,14 @@ class CapacitacionesPorCargo(TestCase):
 
     def test_unidad_de_lenguaje_completa(self):
         from concurso import lecciones as L
-        from concurso.banco import AREAS_2, BANCO_5, LENGUAJE, cargar_base, cargar_guias
+        from concurso.banco import AREAS_2, BANCO_5, BANCO_6, LENGUAJE, cargar_base, cargar_guias
         from concurso.models import Guia
         datos = json.loads(LENGUAJE.read_text(encoding='utf-8'))
         self.assertGreaterEqual(len(datos), 40)
         self.assertEqual(cargar_base(archivo=LENGUAJE), 0)                 # la migración ya las cargó
         self.assertEqual(cargar_guias(), 0)
         d = self.client.get('/concurso/preguntas/lenguaje/').json()['preguntas']
-        extra = sum(1 for a in (AREAS_2, BANCO_5) for q in json.loads(a.read_text(encoding='utf-8')) if q['componente'] == 'disc_lenguaje')
+        extra = sum(1 for a in (AREAS_2, BANCO_5, BANCO_6) for q in json.loads(a.read_text(encoding='utf-8')) if q['componente'] == 'disc_lenguaje')
         self.assertEqual(len([q for q in d if q['c'] == 'disc_lenguaje']), len(datos) + extra)
         # cada tema tiene su guía y sus lecciones con los referentes del MEN
         temas = {p['tema'] for p in datos}
@@ -901,7 +901,7 @@ class CapacitacionesPorCargo(TestCase):
         from concurso import normas as N
         from concurso import referentes as R
         from concurso.banco import (ARTISTICA, DEPORTE, ECONOMIA, ETICA, FILOSOFIA, FISICA, INGLES, NATURALES, PREESCOLAR,
-                                    PRIMARIA, QUIMICA, RELIGION, SOCIALES, TECNOLOGIA, AREAS_2, AREAS_3, BANCO_5, cargar_base)
+                                    PRIMARIA, QUIMICA, RELIGION, SOCIALES, TECNOLOGIA, AREAS_2, AREAS_3, BANCO_5, BANCO_6, cargar_base)
         from concurso.models import COMPONENTES, Guia
         from concurso.views import _resumen_rutas
         resumen = {x['id']: x for x in _resumen_rutas()}
@@ -924,7 +924,7 @@ class CapacitacionesPorCargo(TestCase):
             self.assertGreaterEqual(len(datos), 40, ruta)
             self.assertEqual(cargar_base(archivo=archivo), 0)               # la migración ya las cargó
             d = self.client.get(f'/concurso/preguntas/{ruta}/').json()['preguntas']
-            extra = sum(1 for a in (AREAS_2, AREAS_3, BANCO_5) for q in json.loads(a.read_text(encoding='utf-8')) if q['componente'] == comp)   # lotes nuevos
+            extra = sum(1 for a in (AREAS_2, AREAS_3, BANCO_5, BANCO_6) for q in json.loads(a.read_text(encoding='utf-8')) if q['componente'] == comp)   # lotes nuevos
             self.assertEqual(len([q for q in d if q['c'] == comp]), len(datos) + extra, ruta)
             temas = {p['tema'] for p in datos}
             guias = set(Guia.objects.filter(seccion=comp, rutas__contains=ruta).values_list('tema', flat=True))
