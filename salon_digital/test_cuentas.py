@@ -148,6 +148,8 @@ class UnirClasesDeVariosProfes(TestCase):
         return i
 
     def setUp(self):
+        from django.core.cache import cache
+        cache.clear()  # el límite de intentos no se arrastra de otras pruebas
         self.pa, self.ga, self.aa = self.profe('ana')
         self.pb, self.gb, self.ab = self.profe('beto')
         self.pc, self.gc, self.ac = self.profe('carla')

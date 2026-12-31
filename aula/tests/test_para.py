@@ -107,7 +107,7 @@ class ParaAlgunos(ColegioDePrueba):
                          {'muro': 1, 'material': 1, 'tareas': 1, 'actividades': 0, 'cuestionarios': 0,
                           'invertida': 0, 'gamificacion': 0})
         r = ana.get('/aula/')
-        self.assertContains(r, 'au-globo esquina')
+        self.assertContains(r, 'class="globo" title="3 novedades"')
         self.assertEqual(r.context['asignaciones'][0].nuevos, 3)
 
         # Abre el material: ya no cuenta, pero en las pestañas sigue el globo de las tareas
@@ -118,7 +118,7 @@ class ParaAlgunos(ColegioDePrueba):
         ana.get(f'{self.base}/tareas/')
         self.assertEqual(sum(logica.novedades(self.aula, self.ana).values()), 0)
         self.assertEqual(Visto.objects.filter(estudiante=self.ana).count(), 1)
-        self.assertNotContains(ana.get('/aula/'), 'au-globo esquina')
+        self.assertNotContains(ana.get('/aula/'), 'class="globo"')
 
         # Algo nuevo vuelve a prender el globo
         self.profe.post(f'{self.base}/tareas/nueva/', {'titulo': 'Taller 2', 'publicada': 'on'})
