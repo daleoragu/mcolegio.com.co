@@ -1,53 +1,67 @@
-mejoras-mcolegio-0277
+mejoras-mcolegio-0279
 =====================
-Instale antes los zips anteriores hasta el 0276.
-ESTE ZIP TRAE UNA MIGRACIÓN: aula/migrations/0030_personalizar_clase.py
+Instale antes los zips anteriores hasta el 0278 (el 0278 trae la migración 0076 de notas).
+Este zip NO trae migraciones.
 
 QUÉ TRAE
-- La clase en pestañas: Inicio, Muro, Trabajo de clase, Personas y Calificaciones.
-  * «Trabajo de clase» reúne tareas, cuestionarios, material, aula invertida, actividades,
-    juegos y clase en vivo; el docente tiene allí el botón «Crear».
-  * «Personas» muestra al docente y la lista de estudiantes (solo nombres).
-- «Personalizar la clase» (menú de tres puntos del encabezado):
-  * Color del fondo donde va la materia y el curso (12 colores).
-  * Grado y área. El grado se reconoce solo (del curso del colegio o del nombre: 7-01, 1104...).
-  * Interruptor para sumar las preguntas del banco del docente a la práctica libre
-    (viene apagado, para no mostrar preguntas de evaluaciones).
-  * La galería de portadas aparece cuando se instalen las imágenes.
-- Al crear un grupo en el Salón Digital se escogen el grado y el área.
-- Bancos por grado para los juegos arcade y la mascota: Matemáticas, Lengua castellana,
-  Ciencias naturales, Ciencias sociales e Inglés de 1.º a 11.º; y preescolar.
-- Al crear un juego, «Traer del banco» incluye los bancos de mcolegio por grado y área.
-- En el celular, la barra de arriba ya no se sale de la pantalla.
+1. Cada docente ve solo lo de sus asignaciones
+- Si escribe en la dirección el número de la asignación de un colega, la plataforma no se la muestra.
+- Se cerró en: Ingresar notas, Reporte parcial (verlo y guardarlo), Planes de mejoramiento,
+  Consulta de asistencia y el contador de fallas.
+- La administración del colegio sigue viendo todo.
+
+2. 40 escenas nuevas en el banco de imágenes del boletín de preescolar
+- Ahora son 152 imágenes. Están en Documentos > Boletín de preescolar > «Arme el boletín».
 
 ARCHIVOS
-- aula/bancos/grados.json
-- aula/bancos_grado.py
-- aula/bancos_juegos.py
-- aula/mascota.py
-- aula/migrations/0030_personalizar_clase.py
-- aula/models.py
-- aula/static/aula/juegos/editor.js
-- aula/temas.py
-- aula/templates/aula/_cabecera.html
-- aula/templates/aula/_cabecera_docente.html
-- aula/templates/aula/_cabecera_estudiante.html
-- aula/templates/aula/_tablero_clases.html
-- aula/templates/aula/gamificacion.html
-- aula/templates/aula/personalizar.html
-- aula/templates/aula/personas.html
-- aula/templates/aula/portada.html
-- aula/templates/aula/trabajo.html
-- aula/urls.py
-- aula/views.py
-- aula/views_banco.py
-- aula/views_gamificacion.py
-- notas/templates/notas/includes/_topbar.html
-- salon_digital/forms.py
-- salon_digital/views_grupos.py
+- notas/boletin/banco_imagenes.py
+- notas/permisos.py
+- notas/static/notas/dimensiones/banco/ciencias-clima.webp
+- notas/static/notas/dimensiones/banco/ciencias-sembrar.webp
+- notas/static/notas/dimensiones/banco/cognitiva+ciencias-lupa.webp
+- notas/static/notas/dimensiones/banco/cognitiva+matematicas-bloques.webp
+- notas/static/notas/dimensiones/banco/cognitiva+matematicas-clasificar.webp
+- notas/static/notas/dimensiones/banco/cognitiva+matematicas-figuras.webp
+- notas/static/notas/dimensiones/banco/cognitiva-rompecabezas.webp
+- notas/static/notas/dimensiones/banco/comportamiento-acuerdos.webp
+- notas/static/notas/dimensiones/banco/comportamiento-fila.webp
+- notas/static/notas/dimensiones/banco/comportamiento-lavarse-manos.webp
+- notas/static/notas/dimensiones/banco/comportamiento-turnos.webp
+- notas/static/notas/dimensiones/banco/comunicativa+lenguaje-conversar.webp
+- notas/static/notas/dimensiones/banco/comunicativa+lenguaje-cuento.webp
+- notas/static/notas/dimensiones/banco/comunicativa+lenguaje-escribir.webp
+- notas/static/notas/dimensiones/banco/comunicativa+lenguaje-titeres.webp
+- notas/static/notas/dimensiones/banco/comunicativa+socioafectiva-escuchar.webp
+- notas/static/notas/dimensiones/banco/corporal+edfisica-bailar.webp
+- notas/static/notas/dimensiones/banco/corporal+edfisica-equilibrio.webp
+- notas/static/notas/dimensiones/banco/corporal+edfisica-pelota.webp
+- notas/static/notas/dimensiones/banco/corporal+edfisica-saltar.webp
+- notas/static/notas/dimensiones/banco/corporal-gatear.webp
+- notas/static/notas/dimensiones/banco/estetica+artistica-collage.webp
+- notas/static/notas/dimensiones/banco/estetica+artistica-disfraz.webp
+- notas/static/notas/dimensiones/banco/estetica+artistica-musica.webp
+- notas/static/notas/dimensiones/banco/estetica+artistica-pintar.webp
+- notas/static/notas/dimensiones/banco/estetica+artistica-plastilina.webp
+- notas/static/notas/dimensiones/banco/etica+ciencias-animales.webp
+- notas/static/notas/dimensiones/banco/etica+comportamiento-recoger.webp
+- notas/static/notas/dimensiones/banco/etica+religion-agradecer.webp
+- notas/static/notas/dimensiones/banco/etica+religion-ayudar.webp
+- notas/static/notas/dimensiones/banco/etica-cuidar-planta.webp
+- notas/static/notas/dimensiones/banco/general-patio.webp
+- notas/static/notas/dimensiones/banco/ingles+comunicativa-cantar.webp
+- notas/static/notas/dimensiones/banco/sociales-comunidad.webp
+- notas/static/notas/dimensiones/banco/socioafectiva-abrazo-grupo.webp
+- notas/static/notas/dimensiones/banco/socioafectiva-compartir.webp
+- notas/static/notas/dimensiones/banco/socioafectiva-consolar.webp
+- notas/static/notas/dimensiones/banco/socioafectiva-emociones.webp
+- notas/static/notas/dimensiones/banco/socioafectiva-familia.webp
+- notas/static/notas/dimensiones/banco/tecnologia+cognitiva-tableta.webp
+- notas/views/consulta_views.py
+- notas/views/ingreso_notas_views.py
+- notas/views/plan_mejoramiento_views.py
+- notas/views/reporte_parcial_views.py
 
 DESPUÉS DE COPIAR
-1. En su computador: python manage.py migrate
-2. Suba los cambios y, en DigitalOcean, corra también: python manage.py migrate
+- No hace falta migrar. Suba los cambios y despliegue como siempre (las imágenes nuevas son estáticas).
 
 No incluye config/settings.py.

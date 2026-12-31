@@ -100,6 +100,7 @@ urlpatterns = [
     path('admin/encabezado-documentos/', encabezado_views.encabezado_documentos, name='encabezado_documentos'),
     path('admin/documentos/', documentos_views.documentos_colegio, name='documentos_colegio'),
     path('admin/documentos/boletin-preescolar/', documentos_views.diseno_preescolar, name='diseno_preescolar'),
+    path('admin/documentos/boletin-preescolar/imagenes/', documentos_views.imagenes_preescolar, name='imagenes_preescolar'),
     path('admin/anos-lectivos/', anos_views.anos_lectivos, name='anos_lectivos'),
     path('ano-lectivo/cambiar/', anos_views.cambiar_ano, name='cambiar_ano'),
     path('admin/encabezado-documentos/prueba.pdf', encabezado_views.encabezado_prueba, name='encabezado_prueba'),

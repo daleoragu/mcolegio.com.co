@@ -3,5 +3,10 @@ Ilustraciones de fábrica del boletín de preescolar.
 Ponga aquí un archivo por dimensión, con estos nombres (png, webp o jpg):
   cognitiva  comunicativa  corporal  socioafectiva  estetica  etica  comportamiento  otra
 Ejemplo: socioafectiva.png. Si falta alguno, se usa el dibujo SVG de la plataforma.
-La imagen que el colegio suba a una materia siempre tiene prioridad.
+La imagen que el administrador escoja en el banco (Documentos › Boletín de preescolar) tiene prioridad.
+
+Más imágenes para el banco: póngalas en la carpeta «banco» con la dimensión o materia (una o varias, con +) y un nombre:
+  corporal-saltar.webp    estetica+artistica-pintar.webp    cognitiva+matematicas-bloques.webp
+Categorías: cognitiva comunicativa corporal socioafectiva estetica etica comportamiento matematicas lenguaje ciencias
+  sociales ingles artistica edfisica tecnologia religion general
 Reinicie la aplicación después de cambiar estos archivos.

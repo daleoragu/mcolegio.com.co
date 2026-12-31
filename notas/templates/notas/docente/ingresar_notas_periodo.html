@@ -59,11 +59,8 @@
 {% endblock %}
 
 {% block content %}
-    {% if asignacion_seleccionada and asignacion_seleccionada.curso.nivel == 'PRE' %}
-    <div class="alert alert-info d-flex flex-wrap gap-2 align-items-center">
-        <div class="flex-grow-1"><strong>Esta es una dimensión de preescolar.</strong> Puede poner las notas aquí o subirlas en Excel (Mis planillas): el sistema las convierte solo al desempeño del boletín, que se ve debajo de cada definitiva. Si prefiere escoger la carita y escribir la descripción de cada estudiante, use la valoración de preescolar.</div>
-        <a class="btn btn-sm btn-primary" href="{% url 'notas:valoracion_preescolar' %}?asignacion_id={{ asignacion_seleccionada.id }}&periodo_id={{ periodo_seleccionado.id }}"><i class="fas fa-shapes me-1"></i>Ir a la valoración de preescolar</a>
-    </div>
+    {% if error_message %}<div class="alert alert-warning">{{ error_message }}</div>{% endif %}
+    {% if pre_modo == 'notas' and pre_boletin %}
     {{ pre_boletin|json_script:"pre-boletin-json" }}
     <template id="pre-caritas"><span data-v="SUPERIOR">{% include "notas/fragmentos/carita_desempeno.html" with v="SUPERIOR" %}</span><span data-v="ALTO">{% include "notas/fragmentos/carita_desempeno.html" with v="ALTO" %}</span><span data-v="BASICO">{% include "notas/fragmentos/carita_desempeno.html" with v="BASICO" %}</span><span data-v="BAJO">{% include "notas/fragmentos/carita_desempeno.html" with v="BAJO" %}</span></template>
     <style>.pre-boletin{display:block;font-size:.7rem;font-weight:600;line-height:1.1;margin-top:2px;white-space:nowrap}.pre-boletin svg{width:18px;height:18px;vertical-align:middle;margin-right:3px;background:#fff;border-radius:50%;padding:1px}</style>
@@ -88,14 +85,31 @@
         </div>
 
         <hr class="separador">
+        {% if pre_modo %}
+        <style>.pre-modo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:12px 16px;margin-bottom:16px}
+        .pre-modo .txt{flex:1 1 300px;font-size:.92rem}.pre-modo .ops{display:inline-flex;background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:3px}
+        .pre-modo .ops a{padding:7px 16px;border-radius:999px;text-decoration:none;color:#334155;font-weight:600;font-size:.9rem;white-space:nowrap}
+        .pre-modo .ops a.on{background:#1e3a8a;color:#fff}
+        @media (max-width:575px){.pre-modo{padding:12px}.pre-modo .txt{flex-basis:100%}.pre-modo .ops{width:100%}.pre-modo .ops a{flex:1;text-align:center;padding:8px 6px}}</style>
+        <div class="pre-modo">
+            <div class="txt"><strong><i class="fas fa-shapes me-1"></i>Curso de preescolar.</strong>
+                {% if pre_modo == 'notas' %}Escriba las notas aquí o súbalas en Excel: el sistema las convierte solo al desempeño del boletín, que se ve debajo de cada definitiva. A quien ya valoró con carita no se le borra si lo deja sin notas.
+                {% else %}Valore a cada estudiante con su carita, sin poner notas. Si prefiere números, cámbielo aquí.{% endif %}</div>
+            <div class="ops" role="group" aria-label="Cómo valorar">
+                <a href="{{ pre_url_caritas }}" class="{% if pre_modo == 'caritas' %}on{% endif %}"{% if pre_modo == 'caritas' %} aria-current="true"{% endif %}><i class="far fa-face-smile me-1"></i>Con caritas</a>
+                <a href="{{ pre_url_notas }}" class="{% if pre_modo == 'notas' %}on{% endif %}"{% if pre_modo == 'notas' %} aria-current="true"{% endif %}><i class="fas fa-list-ol me-1"></i>Con notas</a>
+            </div>
+        </div>
+        {% endif %}
         {% include 'notas/partials/_gestion_indicadores.html' %}
-        
-        {% include 'notas/partials/_tabla_notas.html' %}
+
+        {% if pre_modo == 'caritas' %}{% include 'notas/partials/_valoracion_preescolar.html' %}
+        {% else %}{% include 'notas/partials/_tabla_notas.html' %}{% endif %}
     </div>
 {% endblock %}
 
 {% block extra_js %}
-    <script src="{% static 'notas/js/ingresar_notas.js' %}"></script>
+    {% if pre_modo != 'caritas' %}<script src="{% static 'notas/js/ingresar_notas.js' %}"></script>{% endif %}
 
     <script>
     document.addEventListener('DOMContentLoaded', function() {

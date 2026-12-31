@@ -2,8 +2,9 @@
 
 Cada dimensión (una materia del curso de preescolar) sale en su propio bloque:
 docente, fallas, horas, desempeño con una carita, una imagen y el texto de los
-indicadores. La imagen es la que el colegio subió a la materia o, si no hay, un
-dibujo sencillo de la plataforma escogido por el nombre de la dimensión.
+indicadores. La imagen es la que el administrador escogió en el banco de imágenes
+(banco_imagenes.py); si no, la que subió a la materia y, si no hay, la ilustración de
+la plataforma según el nombre de la dimensión.
 """
 import base64
 import os
@@ -105,7 +106,13 @@ def dibujo(tipo):
 
 
 def imagen_de(materia, nombre=''):
-    """Data URI de la imagen de la dimensión: la subida por el colegio o el dibujo de fábrica."""
+    """Data URI de la imagen de la dimensión: la del banco, la subida a la materia o la de fábrica según el nombre."""
+    escogida = getattr(materia, 'imagen_banco', '')
+    if escogida:
+        from .banco_imagenes import datos
+        uri = datos(escogida, getattr(materia, 'colegio_id', None))
+        if uri:
+            return uri
     archivo = getattr(materia, 'imagen_boletin', None)
     if archivo:
         try:
@@ -124,24 +131,36 @@ NOMBRES = {'SUPERIOR': 'Superior', 'ALTO': 'Alto', 'BASICO': 'Básico', 'BAJO': 
 ESCALA_CARITAS = list(NOMBRES.items())
 
 
-def preparar(boletines):
+def ordenar(dimensiones, orden, clave):
+    """Los bloques en el orden que escogió el administrador; los nuevos, después; sin orden, comportamiento al final."""
+    puesto = {pk: i for i, pk in enumerate(orden or [])}
+    if puesto:
+        return sorted(dimensiones, key=lambda d: puesto.get(clave(d), len(puesto)))
+    return sorted(dimensiones, key=lambda d: d['es_comportamiento'])
+
+
+def preparar(boletines, orden=None):
     """Agrega a cada boletín la lista plana de dimensiones que usa la plantilla."""
+    imagenes = {}               # la misma imagen para todo el curso: se lee una sola vez
     for boletin in boletines:
         dimensiones = []
         for area in boletin.get('areas', []):
             for m in area.get('materias', []):
                 nombre = m.get('nombre', '')
                 docente = m.get('docente')
+                pk = getattr(m.get('materia'), 'pk', None)
+                if (pk, nombre) not in imagenes:
+                    imagenes[pk, nombre] = imagen_de(m.get('materia'), nombre)
                 dimensiones.append({
                     **m,
                     'docente_nombre': (docente.user.get_full_name() or docente.user.username) if docente else '',
-                    'imagen': imagen_de(m.get('materia'), nombre),
+                    'imagen': imagenes[pk, nombre],
+                    'materia_pk': pk,
                     'es_comportamiento': es_comportamiento(nombre),
                     'desempeno_txt': NOMBRES.get(m.get('v_n') or '', (m.get('v_n') or '').capitalize()),
                     'letra': LETRAS.get(m.get('v_n') or '', (m.get('v_n') or '')[:2].capitalize()),
                 })
-        # Comportamiento va al final, como en los informes de preescolar.
-        dimensiones.sort(key=lambda d: d['es_comportamiento'])
+        dimensiones = ordenar(dimensiones, orden, lambda d: d['materia_pk'])
         boletin['dimensiones'] = dimensiones
         boletin['filas_dimensiones'] = en_filas(dimensiones, 2)
     return boletines
@@ -195,6 +214,8 @@ DISENO_DEFECTO = {
     'indicadores': 'COLEGIO', 'por_fila': 1, 'color': '', 'leyenda': True, 'titulo': '', 'etiqueta': 'DIMENSION',
     # Nota y puesto: para colegios que califican preescolar con números (planilla o Excel).
     'puesto': False,
+    # Orden de los bloques: [id de la materia, …]. Vacío: el de siempre (comportamiento al final).
+    'orden': [],
 }
 
 
@@ -221,6 +242,8 @@ def limpiar_diseno(datos):
             d['por_fila'] = int(datos.get('por_fila', 1))
     except (TypeError, ValueError):
         pass
+    orden = datos.get('orden')
+    d['orden'] = [int(x) for x in dict.fromkeys(orden if isinstance(orden, list) else []) if str(x).isdigit()][:60]
     d['color'] = _color_valido(datos.get('color'))
     d['titulo'] = ' '.join(str(datos.get('titulo') or '').split())[:120]
     return d

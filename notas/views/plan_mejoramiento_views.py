@@ -10,7 +10,7 @@ from ..models import (
     Docente, AsignacionDocente, PeriodoAcademico, Estudiante,
     Calificacion, PlanDeMejoramiento, Observacion, EscalaValoracion
 )
-from ..permisos import es_admin, es_admin_usuario
+from ..permisos import MENSAJE_AJENA, asignacion_ajena, es_admin, es_admin_usuario
 
 @login_required
 def plan_mejoramiento_vista(request):
@@ -94,6 +94,10 @@ def plan_mejoramiento_vista(request):
     context['periodo_seleccionado_id'] = periodo_seleccionado_id_str
     context['estudiantes_para_nivelar_data'] = []
     context['plazo_nivelaciones_cerrado'] = False
+
+    if asignacion_ajena(request, request.POST.get('asignacion_id') if request.method == 'POST' else asignacion_seleccionada_id_str):
+        messages.error(request, MENSAJE_AJENA)
+        return redirect('notas:plan_mejoramiento')
 
     if request.method == 'POST':
         docente_que_reporta = Docente.objects.filter(user=request.user, colegio=request.colegio).first()

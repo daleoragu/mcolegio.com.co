@@ -7,7 +7,7 @@ from .perfiles import (Colegio, Curso, Docente, Estudiante, FichaEstudiante, Fic
                        HistorialMatricula, PromocionAnticipada, AdministradorColegio, Sede, Familia)
 
 from .academicos import (
-    AreaConocimiento, Materia, PeriodoAcademico, AsignacionDocente,
+    AreaConocimiento, ImagenBoletin, Materia, PeriodoAcademico, AsignacionDocente,
     Calificacion, NotaDetallada, IndicadorLogroPeriodo, ReporteParcial, Observacion,
     PlanDeMejoramiento, Asistencia, InasistenciasManualesPeriodo, EscalaValoracion, 
     ConfiguracionSistema, NotaComision, PermisoComision, PublicacionBoletin, PublicacionBoletinFinal,PonderacionAreaMateria,
@@ -28,7 +28,7 @@ __all__ = [
     'Excusa', 'CambioFicha', 'SolicitudFicha', 'PermisoSalida', 'VerificacionPermiso',
     'Colegio', 'Curso', 'Docente', 'Estudiante', 'FichaEstudiante', 'FichaDocente',
     'HistorialMatricula', 'PromocionAnticipada', 'AdministradorColegio', 'Sede', 'Familia',
-    'AreaConocimiento', 'Materia', 'PeriodoAcademico', 'AsignacionDocente', 'EscalaValoracion', 
+    'AreaConocimiento', 'ImagenBoletin', 'Materia', 'PeriodoAcademico', 'AsignacionDocente', 'EscalaValoracion', 
     'Calificacion', 'NotaDetallada', 'IndicadorLogroPeriodo', 'ReporteParcial', 'Observacion',
     'PlanDeMejoramiento', 'Asistencia', 'InasistenciasManualesPeriodo','PonderacionAreaMateria',
     'ConfiguracionSistema', 'NotaComision', 'PermisoComision', 'PublicacionBoletin', 'PublicacionBoletinFinal', 'PlanNotas', 'ComponenteEvaluacion', 'PonderacionGrado', 'EscalaEspecial', 'NivelEscalaEspecial',

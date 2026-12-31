@@ -1,0 +1,204 @@
+{% comment %}Valoración de preescolar dentro de «Ingresar notas»: carita, fallas y descripción de cada estudiante, con la
+vista de cómo sale en el boletín. El contexto lo arma views/preescolar_views.contexto_valoracion().{% endcomment %}
+<style>
+.vp-dim{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #e3e6ec;border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.vp-dim img{width:120px;height:80px;object-fit:contain}
+.vp-est{display:grid;grid-template-columns:minmax(220px,1fr) minmax(260px,1.4fr) minmax(260px,1.3fr);gap:14px;background:#fff;border:1px solid #e3e6ec;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+@media (max-width: 991px){.vp-est{grid-template-columns:minmax(0,1fr)}}
+.vp-nombre{font-weight:700;margin-bottom:6px}
+.vp-caras{display:flex;gap:6px;flex-wrap:wrap}
+.vp-caras input{position:absolute;opacity:0;pointer-events:none}
+.vp-caras label{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid #e5e7eb;border-radius:10px;padding:4px 6px;cursor:pointer;font-size:.72rem;min-width:58px;background:#fafafa}
+.vp-caras label svg{width:30px;height:30px}
+.vp-caras input:checked+label{border-color:#2563eb;background:#eff6ff;font-weight:700}
+.vp-caras input:focus-visible+label{outline:2px solid #2563eb;outline-offset:2px}
+.vp-fallas{width:80px}.vp-fallas-grupo{width:auto}.vp-fallas-grupo .vp-fallas{flex:0 0 80px}
+.vp-frases{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.vp-frases button{font-size:.72rem;border:1px solid #d1d5db;background:#f9fafb;border-radius:999px;padding:1px 8px}
+.vp-cuenta{font-size:.72rem;color:#6b7280;text-align:right}
+.vp-prev{width:100%;border-collapse:collapse;font-size:.78rem;font-family:Arial,sans-serif}
+.vp-prev td,.vp-prev th{border:1px solid var(--borde);padding:2px 4px;text-align:center;vertical-align:middle}
+.vp-prev .cab th{background:var(--fondo);color:var(--letra-cab);font-weight:700}
+.vp-prev .vp-cara svg{width:22px;height:22px}
+.vp-prev .vp-img{width:90px}
+.vp-prev .vp-img img{width:84px;height:56px;object-fit:contain}
+.vp-prev .vp-texto{text-align:left;padding:3px 6px}
+.vp-prev p{margin:0 0 2px}
+.vp-prev .obs{font-style:italic}
+.vp-pie{position:sticky;bottom:0;background:#fff;border-top:1px solid #e3e6ec;padding:10px 0;z-index:5}
+@media (max-width: 575px){.vp-dim{flex-wrap:wrap}.vp-dim img{width:84px;height:56px}.vp-dim>.flex-grow-1{flex:1 1 140px;min-width:0}.vp-dim>.text-end{width:100%;text-align:left!important}
+.vp-caras{gap:4px;flex-wrap:nowrap}.vp-caras label{min-width:0;flex:1 1 0;padding:4px 2px}.vp-est{padding:12px 10px}.vp-est>div{min-width:0;overflow-x:auto}.vp-pie .small{font-size:.75rem}.vp-pie .btn{white-space:nowrap}}
+</style>
+
+<div class="vp-dim">
+    {% if dz.con_imagen %}<img src="{{ imagen }}" alt="">{% endif %}
+    <div class="flex-grow-1">
+        <div class="fw-bold">{{ asignacion_seleccionada.materia.nombre }} · {{ asignacion_seleccionada.curso.nombre }} · {{ periodo_seleccionado.nombre }}</div>
+        <div class="small text-muted">Marque la carita de cada estudiante, sus fallas y escriba la descripción: así sale en el boletín.{% if indicadores_texto and dz.redactar %} Los indicadores se redactan según el desempeño.{% endif %}</div>
+        {% if con_notas %}<div class="small text-warning-emphasis"><i class="fas fa-circle-info me-1"></i>Hay estudiantes con notas en la planilla. Si les cambia la carita, reemplaza su definitiva.</div>{% endif %}
+    </div>
+    <div class="text-end small"><strong id="vp-marcados">{{ marcados }}</strong> de {{ filas|length }} valorados
+        {% if not periodo_cerrado and not es_comportamiento and filas %}<div class="mt-1"><button type="button" class="btn btn-sm btn-outline-secondary" id="vp-sync-todas" title="Trae las fallas tomadas en asistencia para todos"><i class="fas fa-sync-alt me-1"></i>Actualizar fallas de todos</button></div>{% endif %}</div>
+</div>
+
+{% if periodo_cerrado %}<div class="alert alert-warning">El periodo está cerrado: solo puede consultar.</div>{% endif %}
+
+<form method="post" id="vp-form" action="{% url 'notas:valoracion_preescolar' %}?asignacion_id={{ asignacion_seleccionada.pk }}&amp;periodo_id={{ periodo_seleccionado.pk }}">{% csrf_token %}
+{% for f in filas %}
+<div class="vp-est" data-est="{{ f.e.id }}">
+    <div>
+        <div class="vp-nombre">{{ forloop.counter }}. {{ f.e.user.last_name }} {{ f.e.user.first_name }}</div>
+        <div class="vp-caras" role="radiogroup" aria-label="Desempeño de {{ f.e.user.get_full_name }}">
+            {% for v, txt in NIVELES %}
+            <input type="radio" name="nivel_{{ f.e.id }}" id="n{{ f.e.id }}{{ v }}" value="{{ v }}" {% if f.nivel == v %}checked{% endif %}{% if periodo_cerrado %} disabled{% endif %}>
+            <label for="n{{ f.e.id }}{{ v }}">{% include "notas/fragmentos/carita_desempeno.html" %}{{ txt }}</label>
+            {% endfor %}
+        </div>
+        {% if not es_comportamiento %}
+        <div class="mt-2 d-flex align-items-center gap-2"><label class="small" for="f{{ f.e.id }}">Fallas</label>
+            <div class="input-group input-group-sm vp-fallas-grupo">
+            <input type="number" min="0" max="999" class="form-control form-control-sm vp-fallas" name="fallas_{{ f.e.id }}" id="f{{ f.e.id }}" value="{{ f.fallas }}" data-tomadas="{{ f.tomadas }}" data-est="{{ f.e.id }}"{% if periodo_cerrado %} disabled{% endif %}>
+            {% if not periodo_cerrado %}<button type="button" class="btn btn-outline-secondary vp-sync" title="Traer las fallas tomadas en asistencia" aria-label="Traer las fallas tomadas en asistencia"><i class="fas fa-sync-alt"></i></button>{% endif %}
+            </div></div>
+        <div class="small text-muted vp-tomadas">{% if f.tomadas %}{{ f.tomadas }} tomada{{ f.tomadas|pluralize }} en asistencia. {% endif %}En el boletín sale la mayor.</div>
+        {% endif %}
+    </div>
+    <div>
+        <label class="form-label small mb-1" for="o{{ f.e.id }}">Descripción del estudiante en {% if dz.etiqueta == "DIMENSION" %}esta dimensión{% elif dz.etiqueta == "AREA" %}esta área{% else %}esta asignatura{% endif %}</label>
+        <textarea class="form-control form-control-sm vp-obs" rows="3" maxlength="{{ LARGO }}" name="obs_{{ f.e.id }}" id="o{{ f.e.id }}"
+                  placeholder="Ej.: Participa con entusiasmo y reconoce los colores primarios."{% if periodo_cerrado %} disabled{% endif %}>{{ f.obs }}</textarea>
+        <div class="d-flex justify-content-between align-items-start gap-2">
+            {% if not periodo_cerrado %}<details class="small"><summary class="text-primary" style="cursor:pointer">Frases de apoyo</summary><div class="vp-frases">{% for fr in FRASES %}<button type="button" data-frase="{{ fr }}">{{ fr }}</button>{% endfor %}</div></details>{% else %}<span></span>{% endif %}
+            <div class="vp-cuenta"><span class="vp-n">{{ f.obs|length }}</span>/{{ LARGO }}</div>
+        </div>
+    </div>
+    <div>
+        <div class="small text-muted mb-1">Así sale en el boletín</div>
+        <table class="vp-prev" style="--borde:{{ dz.borde }};--fondo:{{ dz.fondo_cabecera }};--letra-cab:{{ dz.texto_cabecera }}">
+            <tr class="cab">{% if es_comportamiento %}<th></th>{% else %}<th>{{ dz.nombre_bloque|upper }}</th>{% endif %}{% if dz.docente %}<th>DOCENTE</th>{% endif %}{% if not es_comportamiento %}{% if dz.fallas %}<th>FALLAS</th>{% endif %}{% if dz.horas %}<th>HRS</th>{% endif %}{% endif %}{% if dz.puesto %}<th>NOTA</th>{% endif %}<th colspan="{{ dz.n_desempeno }}">DESEMPEÑO</th></tr>
+            <tr class="val">
+                <td><b>{{ asignacion_seleccionada.materia.nombre|upper }}</b></td>
+                {% if dz.docente %}<td>{{ asignacion_seleccionada.docente.user.get_full_name }}</td>{% endif %}
+                {% if not es_comportamiento %}{% if dz.fallas %}<td class="vp-f">{{ f.en_boletin }}</td>{% endif %}{% if dz.horas %}<td>{{ asignacion_seleccionada.intensidad_horaria_semanal|default_if_none:"" }}</td>{% endif %}{% endif %}
+                {% if dz.puesto %}<td class="vp-nota"><b>—</b></td>{% endif %}
+                {% if dz.texto %}<td class="vp-txt">—</td>{% endif %}
+                {% if dz.carita %}<td class="vp-cara"></td>{% endif %}
+            </tr>
+            <tr class="cuerpo">{% if dz.con_imagen %}<td class="vp-img"><img src="{{ imagen }}" alt=""></td>{% endif %}<td class="vp-texto" colspan="{% if es_comportamiento %}{{ dz.colspan_texto_comp }}{% else %}{{ dz.colspan_texto }}{% endif %}"></td></tr>
+        </table>
+    </div>
+</div>
+{% empty %}
+<div class="alert alert-light border">Este curso no tiene estudiantes activos.</div>
+{% endfor %}
+{% if filas and not periodo_cerrado %}
+<div class="vp-pie d-flex gap-2 align-items-center">
+    <button class="btn btn-primary"><i class="fas fa-save me-1"></i>Guardar</button>
+    <span class="small text-muted">Si deja un estudiante sin carita, no se guarda su desempeño.</span>
+</div>
+{% endif %}
+</form>
+
+{{ indicadores_texto|json_script:"vp-indicadores" }}
+{{ valores|json_script:"vp-valores" }}
+<template id="vp-caritas">{% for v, txt in NIVELES %}<span data-v="{{ v }}" data-txt="{{ txt }}">{% include "notas/fragmentos/carita_desempeno.html" %}</span>{% endfor %}</template>
+<script>
+(function () {
+    var indicadores = JSON.parse(document.getElementById('vp-indicadores').textContent);
+    var formatear = {{ dz.redactar|yesno:"true,false" }};
+    var conLetra = {{ dz.letra|yesno:"true,false" }};
+    var LETRAS = {SUPERIOR: 'S', ALTO: 'A', BASICO: 'Bs', BAJO: 'Bj'};
+    var VALORES = JSON.parse(document.getElementById('vp-valores').textContent);
+    var caritas = {};
+    document.getElementById('vp-caritas').content.querySelectorAll('span').forEach(function (s) {
+        caritas[s.dataset.v] = {svg: s.innerHTML, txt: s.dataset.txt};
+    });
+    var PRE = {SUPERIOR: 'Demuestra con excelencia que ', ALTO: 'Logra satisfactoriamente que ',
+               BASICO: 'Está en proceso de lograr que ', BAJO: 'Se le dificulta lograr que '};
+    function parrafo(texto, clase) {
+        var p = document.createElement('p');
+        if (clase) p.className = clase;
+        p.textContent = texto;
+        return p;
+    }
+    function pintar(fila) {
+        var marcado = fila.querySelector('input[type=radio]:checked');
+        var v = marcado ? marcado.value : '';
+        var txt = fila.querySelector('.vp-txt'), cara = fila.querySelector('.vp-cara');
+        if (txt) txt.textContent = v ? (conLetra ? LETRAS[v] + ' · ' : '') + caritas[v].txt : '—';
+        if (cara) cara.innerHTML = v ? caritas[v].svg : '';
+        var nota = fila.querySelector('.vp-nota b');
+        if (nota) nota.textContent = v ? VALORES[v] : '—';
+        var f = fila.querySelector('.vp-fallas'), vf = fila.querySelector('.vp-f');
+        if (f && vf) vf.textContent = Math.max(parseInt(f.value || '0', 10) || 0, parseInt(f.dataset.tomadas || '0', 10));
+        var caja = fila.querySelector('.vp-texto');
+        caja.textContent = '';
+        indicadores.forEach(function (i) {
+            var t = (formatear && v) ? PRE[v] + i.toLowerCase().replace(/\.$/, '') + '.' : i;
+            caja.appendChild(parrafo(t));
+        });
+        var obs = fila.querySelector('.vp-obs');
+        if (obs.value.trim()) caja.appendChild(parrafo(obs.value.trim(), 'obs'));
+        fila.querySelector('.vp-n').textContent = obs.value.length;
+    }
+    function contar() {
+        var n = document.querySelectorAll('.vp-est input[type=radio]:checked').length;
+        var el = document.getElementById('vp-marcados');
+        if (el) el.textContent = n;
+    }
+    document.querySelectorAll('.vp-est').forEach(function (fila) {
+        pintar(fila);
+        fila.addEventListener('input', function () { pintar(fila); contar(); });
+        fila.addEventListener('change', function () { pintar(fila); contar(); });
+        fila.querySelectorAll('[data-frase]').forEach(function (b) {
+            b.addEventListener('click', function () {
+                var obs = fila.querySelector('.vp-obs');
+                var antes = obs.value.trim();
+                var nuevo = (antes ? antes + ' ' : '') + b.dataset.frase;
+                obs.value = nuevo.slice(0, parseInt(obs.getAttribute('maxlength'), 10));
+                pintar(fila);
+                obs.focus();
+            });
+        });
+    });
+    // ⟳ Trae las fallas tomadas en Asistencia (como en la planilla de notas).
+    var URL_FALLAS = '{% url "notas:get_inasistencias_auto" %}?asignacion_id={{ asignacion_seleccionada.pk }}&periodo_id={{ periodo_seleccionado.pk }}&estudiante_id=';
+    function traerFallas(fila) {
+        var f = fila.querySelector('.vp-fallas'), b = fila.querySelector('.vp-sync');
+        if (!f || !b) return Promise.resolve();
+        b.disabled = true;
+        b.querySelector('i').classList.add('fa-spin');
+        return fetch(URL_FALLAS + f.dataset.est, {credentials: 'same-origin'})
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+                if (d.status !== 'success') return;
+                var n = parseInt(d.inasistencias_auto, 10) || 0;
+                f.dataset.tomadas = n;
+                f.value = n;
+                var nota = fila.querySelector('.vp-tomadas');
+                if (nota) nota.textContent = (n ? n + (n === 1 ? ' tomada' : ' tomadas') + ' en asistencia. ' : 'Sin fallas en asistencia. ') + 'En el boletín sale la mayor.';
+                f.dispatchEvent(new Event('input', {bubbles: true}));
+            })
+            .catch(function () {})
+            .then(function () { b.disabled = false; b.querySelector('i').classList.remove('fa-spin'); });
+    }
+    document.querySelectorAll('.vp-est').forEach(function (fila) {
+        var b = fila.querySelector('.vp-sync');
+        if (b) b.addEventListener('click', function () { traerFallas(fila); });
+    });
+    var todas = document.getElementById('vp-sync-todas');
+    if (todas) todas.addEventListener('click', function () {
+        todas.disabled = true;
+        var filas = Array.prototype.slice.call(document.querySelectorAll('.vp-est'));
+        filas.reduce(function (p, fila) { return p.then(function () { return traerFallas(fila); }); }, Promise.resolve())
+            .then(function () { todas.disabled = false; });
+    });
+
+    var cambiado = false, form = document.getElementById('vp-form');
+    if (form) {
+        form.addEventListener('input', function () { cambiado = true; });
+        form.addEventListener('submit', function () { cambiado = false; });
+        window.addEventListener('beforeunload', function (e) { if (cambiado) { e.preventDefault(); e.returnValue = ''; } });
+    }
+})();
+</script>
