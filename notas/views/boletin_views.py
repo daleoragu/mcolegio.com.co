@@ -158,7 +158,7 @@ def generar_boletin_vista(request):
             if request.colegio.formato_boletin_preescolar == 'DIMENSIONES':
                 # El formato «por dimensiones»: un bloque por dimensión con docente, fallas, horas, carita e imagen.
                 from ..boletin import dimensiones
-                dimensiones.preparar(boletines_data)
+                dimensiones.preparar(boletines_data, dimensiones.diseno(request.colegio)['orden'])
                 hoy = datetime.date.today()
                 template_path = dimensiones.plantilla(request.colegio)
                 context.update({'escala_caritas': dimensiones.ESCALA_CARITAS,

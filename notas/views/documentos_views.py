@@ -3,10 +3,13 @@
 puede cambiar de cada uno: si llevan marca de agua (los boletines por nivel), quién firma, el formato
 especial que tengan y el enlace a su configuración. El encabezado es uno solo para todos y se edita
 en «Encabezado de documentos»."""
+import json
+
 from django.contrib import messages
-from django.http import HttpResponseNotFound
+from django.http import HttpResponseNotFound, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import NoReverseMatch, reverse
+from django.views.decorators.http import require_POST
 
 from ..models.perfiles import FIRMA_DIRECTOR_DOCUMENTOS, MARCA_AGUA_DOCUMENTOS
 from ..modulos import esta_activo
@@ -127,11 +130,41 @@ def _diseno_desde_post(post):
         'desempeno': post.get('desempeno'), 'imagen': post.get('imagen'),
         'indicadores': post.get('indicadores'), 'por_fila': post.get('por_fila'),
         'color': '' if post.get('sin_color') == 'on' else post.get('color'),
-        'titulo': post.get('titulo'), 'etiqueta': post.get('etiqueta'),
+        'titulo': post.get('titulo'), 'etiqueta': post.get('etiqueta'), 'orden': post.getlist('orden'),
     })
 
 
-def _muestra(request, colegio, diseno_guardar):
+def _bloques(colegio, orden, escogidas=None):
+    """Las materias de los cursos de preescolar (los bloques del boletín), en su orden y con su imagen.
+
+    escogidas: {id de la materia: clave del banco} todavía sin guardar (para la muestra)."""
+    from ..boletin import banco_imagenes, dimensiones
+    from ..models import AsignacionDocente
+    materias, cursos = {}, {}
+    for a in (AsignacionDocente.objects.filter(colegio=colegio, curso__nivel='PRE').select_related('materia', 'curso')
+              .order_by('curso__orden', 'curso__nombre', 'materia__nombre')):
+        materias[a.materia_id] = a.materia
+        cursos.setdefault(a.materia_id, []).append(a.curso.nombre)
+    bloques = []
+    for pk, m in materias.items():
+        guardada, m.imagen_banco = m.imagen_banco, ''
+        automatica = dimensiones.imagen_de(m, m.nombre)
+        m.imagen_banco = guardada
+        clave = (escogidas or {}).get(pk)
+        if clave is not None and (clave == '' or banco_imagenes.existe(clave, colegio)):
+            m.imagen_banco = clave
+        bloques.append({'m': m, 'pk': pk, 'cursos': ', '.join(dict.fromkeys(cursos[pk])), 'automatica': automatica,
+                        'imagen': dimensiones.imagen_de(m, m.nombre) if m.imagen_banco else automatica,
+                        'tipo': dimensiones.tipo_de_dimension(m.nombre), 'es_comportamiento': dimensiones.es_comportamiento(m.nombre)})
+    return dimensiones.ordenar(bloques, orden, lambda b: b['pk'])
+
+
+def _escogidas(post):
+    """{id de la materia: clave} de los campos img_<id> del formulario."""
+    return {int(k[4:]): v.strip()[:60] for k, v in post.items() if k.startswith('img_') and k[4:].isdigit()}
+
+
+def _muestra(request, colegio, diseno_guardar, escogidas=None):
     """PDF con datos inventados y el diseño dado (guardado o no)."""
     import datetime
     from decimal import Decimal
@@ -157,6 +190,14 @@ def _muestra(request, colegio, diseno_guardar):
         # Un colegio que trabaja por áreas ve nombres de áreas en la muestra.
         areas = ['Matemáticas', 'Lengua castellana', 'Educación física', 'Ciencias naturales', 'Artística']
         ejemplos = [(areas[i], *e[1:]) for i, e in enumerate(ejemplos[:5])] + ejemplos[5:]
+    # Con las dimensiones del colegio, su orden y las imágenes que está escogiendo; si aún no tiene, unas de ejemplo.
+    imagenes = {}
+    bloques = _bloques(colegio, dimensiones.limpiar_diseno(diseno_guardar)['orden'], escogidas)
+    if bloques:
+        base = [e for e in ejemplos if e[4]]
+        segun = {dimensiones.tipo_de_dimension(e[0]): e for e in reversed(ejemplos)}      # el texto que va con cada una
+        ejemplos = [(b['m'].nombre, *segun.get(b['tipo'], base[i % len(base)])[1:]) for i, b in enumerate(bloques)]
+        imagenes = {b['m'].nombre: b['imagen'] for b in bloques}
     dims = []
     for nombre, v, fallas, ih, logros in ejemplos:
         dims.append({
@@ -165,7 +206,7 @@ def _muestra(request, colegio, diseno_guardar):
             'def': {'SUPERIOR': Decimal('4.8'), 'ALTO': Decimal('4.3'), 'BASICO': Decimal('3.5')}.get(v),
             'logros': [SimpleNamespace(descripcion=t) for t in logros],
             'observacion': 'Participa con entusiasmo en las actividades.' if v == 'SUPERIOR' else '',
-            'imagen': dimensiones.dibujo(dimensiones.tipo_de_dimension(nombre)),
+            'imagen': imagenes.get(nombre) or dimensiones.dibujo(dimensiones.tipo_de_dimension(nombre)),
             'es_comportamiento': dimensiones.es_comportamiento(nombre),
         })
     estudiante = SimpleNamespace(user=SimpleNamespace(first_name='Estudiante', last_name='De Ejemplo'))
@@ -190,14 +231,14 @@ def _muestra(request, colegio, diseno_guardar):
 
 @admin_requerido
 def diseno_preescolar(request):
-    from ..boletin import dimensiones
+    from ..boletin import banco_imagenes, dimensiones
     colegio = getattr(request, 'colegio', None)
     if colegio is None:
         return HttpResponseNotFound('<h1>Colegio no configurado</h1>')
     if request.method == 'POST':
         nuevo = _diseno_desde_post(request.POST)
         if request.POST.get('accion') == 'muestra':
-            return _muestra(request, colegio, nuevo)
+            return _muestra(request, colegio, nuevo, _escogidas(request.POST))
         formato = request.POST.get('formato')
         colegio.diseno_preescolar = nuevo
         campos = ['diseno_preescolar']
@@ -205,6 +246,12 @@ def diseno_preescolar(request):
             colegio.formato_boletin_preescolar = formato
             campos.append('formato_boletin_preescolar')
         colegio.save(update_fields=campos)
+        elegidas = _escogidas(request.POST)
+        for b in _bloques(colegio, nuevo['orden']):
+            antes, m = b['m'].imagen_banco, b['m']
+            clave = elegidas.get(b['pk'], antes)
+            if clave != antes and (clave == '' or banco_imagenes.existe(clave, colegio)):
+                type(m).objects.filter(pk=m.pk, colegio=colegio).update(imagen_banco=clave)
         messages.success(request, 'Diseño del boletín de preescolar guardado.')
         return redirect('notas:diseno_preescolar')
     if request.GET.get('muestra') == '1':
@@ -215,4 +262,40 @@ def diseno_preescolar(request):
         'OPC_INDICADORES': dimensiones.OPCIONES_INDICADORES, 'OPC_POR_FILA': dimensiones.OPCIONES_POR_FILA,
         'OPC_ETIQUETA': dimensiones.OPCIONES_ETIQUETA,
         'propia': dimensiones.plantilla(colegio) != 'notas/boletin/boletin_prescolar_dimensiones_pdf.html',
+        'bloques': _bloques(colegio, dimensiones.diseno(colegio)['orden']),
+        'galeria': banco_imagenes.galeria(colegio), 'categorias': banco_imagenes.CATEGORIAS,
+        'categorias_json': json.dumps(dict(banco_imagenes.CATEGORIAS)),
     })
+
+
+@admin_requerido
+@require_POST
+def imagenes_preescolar(request):
+    """El banco de imágenes del colegio: subir una (para una o varias dimensiones o materias) o borrarla. Responde JSON."""
+    from ..boletin import banco_imagenes as banco
+    from ..models import ImagenBoletin
+    colegio = getattr(request, 'colegio', None)
+    if colegio is None:
+        return JsonResponse({'error': 'Colegio no configurado.'}, status=404)
+    propias = ImagenBoletin.objects.filter(colegio=colegio)
+    if request.POST.get('accion') == 'borrar':
+        pk = (request.POST.get('clave') or '').removeprefix('s-')
+        imagen = propias.filter(pk=int(pk)).first() if pk.isdigit() else None
+        if imagen is None:
+            return JsonResponse({'error': 'Esa imagen ya no está.'}, status=404)
+        clave = f's-{imagen.pk}'
+        from ..models import Materia
+        Materia.objects.filter(colegio=colegio, imagen_banco=clave).update(imagen_banco='')
+        imagen.archivo.delete(save=False)
+        imagen.delete()
+        return JsonResponse({'ok': True, 'clave': clave})
+    if propias.count() >= banco.MAX_PROPIAS:
+        return JsonResponse({'error': f'Ya tiene {banco.MAX_PROPIAS} imágenes: borre alguna para subir otra.'}, status=400)
+    contenido, error = banco.preparar_archivo(request.FILES.get('archivo'))
+    if error:
+        return JsonResponse({'error': error}, status=400)
+    imagen = ImagenBoletin(colegio=colegio, nombre=' '.join((request.POST.get('nombre') or 'Imagen del colegio').split())[:60],
+                           categorias=banco.limpiar_categorias(request.POST.getlist('categorias')))
+    imagen.archivo.save(f'{colegio.pk}.webp', contenido, save=False)
+    imagen.save()
+    return JsonResponse({'imagen': banco.como_json(imagen)})

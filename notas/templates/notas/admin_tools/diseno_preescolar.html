@@ -11,6 +11,22 @@
 <style>
 .dp-caja{background:#fff;border:1px solid #e3e6ec;border-radius:12px;padding:14px 16px;margin-bottom:14px}
 .dp-caja h6{font-weight:700;margin-bottom:10px}
+.dp-bloques{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dp-bloque{display:flex;align-items:center;gap:12px;border:1px solid #e3e6ec;border-radius:12px;padding:8px 10px;background:#fff}
+.dp-bloque .foto{width:92px;height:64px;border:1px solid #e3e6ec;border-radius:8px;background:#fff;padding:2px;flex:none;cursor:pointer}
+.dp-bloque .foto img{width:100%;height:100%;object-fit:contain}
+.dp-bloque .txt{flex:1 1 auto;min-width:0}.dp-bloque .txt b{display:block;line-height:1.2}.dp-bloque .txt small{color:#64748b}
+.dp-mover{display:flex;flex-direction:column;gap:2px;flex:none}.dp-mover button{border:1px solid #d1d5db;background:#f9fafb;border-radius:6px;width:34px;height:28px;color:#334155}
+.dp-mover button:disabled{opacity:.35}
+.dp-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.dp-chips button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:5px 12px;font-size:.84rem;color:#334155}
+.dp-chips button.on{background:#1e3a8a;border-color:#1e3a8a;color:#fff}
+.dp-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.dp-img{position:relative}.dp-img>button.esc{width:100%;border:2px solid #e3e6ec;border-radius:12px;background:#fff;padding:6px;font-size:.76rem;color:#334155;line-height:1.2}
+.dp-img>button.esc img{width:100%;height:78px;object-fit:contain;display:block;margin-bottom:4px}
+.dp-img>button.esc:hover,.dp-img>button.esc:focus-visible{border-color:#60a5fa}.dp-img.on>button.esc{border-color:#1e3a8a;background:#eff6ff;font-weight:700}
+.dp-img .del{position:absolute;top:4px;right:4px;border:0;border-radius:50%;width:28px;height:28px;background:#fee2e2;color:#b91c1c}
+.dp-subir{background:#f8fafc;border:1px dashed #94a3b8;border-radius:12px;padding:12px;margin-bottom:10px}
+@media (max-width:575px){.dp-bloque{flex-wrap:wrap}.dp-bloque .cambiar{width:100%}}
 .dp-pie{position:sticky;bottom:0;background:#fff;border-top:1px solid #e3e6ec;padding:10px 0;z-index:5}
 </style>
 <form method="post">{% csrf_token %}
@@ -25,6 +41,26 @@
     <p class="small text-muted mb-0 mt-1">Las opciones de abajo son del formato «por dimensiones». Las dimensiones son las materias de cada curso de preescolar: se agregan o renombran en Gestión académica.</p>
 </div>
 
+<div class="dp-caja" id="armar">
+    <h6><i class="fas fa-layer-group me-1 text-primary"></i>Arme el boletín: orden e imagen de cada {{ dz.nombre_bloque|lower }}</h6>
+    {% if bloques %}
+    <p class="small text-muted mb-2">Así van a salir los bloques, de arriba abajo. Muévalos con las flechas y toque la imagen para escoger otra del banco.</p>
+    <ol class="dp-bloques" id="dp-bloques">
+        {% for b in bloques %}<li class="dp-bloque" data-pk="{{ b.pk }}" data-tipo="{{ b.tipo }}" data-nombre="{{ b.m.nombre }}">
+            <input type="hidden" name="orden" value="{{ b.pk }}"><input type="hidden" name="img_{{ b.pk }}" value="{{ b.m.imagen_banco }}">
+            <div class="dp-mover"><button type="button" data-mover="-1" aria-label="Subir {{ b.m.nombre }}"><i class="fas fa-chevron-up"></i></button><button type="button" data-mover="1" aria-label="Bajar {{ b.m.nombre }}"><i class="fas fa-chevron-down"></i></button></div>
+            <button type="button" class="foto" data-cambiar aria-label="Cambiar la imagen de {{ b.m.nombre }}"><img src="{{ b.imagen }}" data-auto="{{ b.automatica }}" alt=""></button>
+            <div class="txt"><b>{{ b.m.nombre }}</b><small>{{ b.cursos }}</small></div>
+            <button type="button" class="btn btn-sm btn-outline-primary cambiar" data-cambiar><i class="fas fa-images me-1"></i>Cambiar imagen</button>
+        </li>{% endfor %}
+    </ol>
+    <div class="alert alert-warning small d-flex flex-wrap align-items-center gap-2 mt-2 mb-0 py-2" id="dp-otro-formato" hidden>
+        <span class="flex-grow-1">Está escogido el formato de tabla, que no lleva imágenes. Para que el boletín salga armado así, use el formato por dimensiones.</span>
+        <button type="button" class="btn btn-sm btn-warning" id="dp-usar-dim">Usar por dimensiones</button></div>
+    <p class="small text-warning-emphasis mb-0 mt-2" id="dp-sin-img"{% if dz.con_imagen %} hidden{% endif %}><i class="fas fa-circle-info me-1"></i>Ahora el boletín está «Sin imagen»: al escoger una se activan otra vez.</p>
+    {% else %}<p class="small text-muted mb-0">Cuando asigne materias a un curso de nivel «Preescolar» (Gestión académica), aquí aparecen para ordenarlas y ponerles su imagen.</p>{% endif %}
+</div>
+
 <div class="dp-caja">
     <h6>¿Cómo trabaja el colegio en preescolar?</h6>
     <div class="d-flex flex-wrap gap-3 align-items-end">
@@ -34,7 +70,7 @@
             </select></div>
         <button type="button" class="btn btn-outline-secondary" id="dp-areas"><i class="fas fa-table-list me-1"></i>Por áreas, sin imágenes</button>
     </div>
-    <p class="small text-muted mb-0 mt-1">Si trabaja por áreas o asignaturas, lo normal es quitar las imágenes: los dibujos están pensados para las dimensiones.</p>
+    <p class="small text-muted mb-0 mt-1">Si trabaja por áreas o asignaturas puede quitar las imágenes o escoger una para cada materia en «Arme el boletín».</p>
 </div>
 
 <div class="dp-caja">
@@ -59,11 +95,11 @@
 
 <div class="row g-3">
     <div class="col-md-6"><div class="dp-caja h-100">
-        <h6>Imagen de cada bloque</h6>
-        <select class="form-select" name="imagen" aria-label="Imagen de cada bloque">
+        <h6>Tamaño de las imágenes</h6>
+        <select class="form-select" name="imagen" aria-label="Tamaño de las imágenes" id="dp-tam">
             {% for v, txt in OPC_IMAGEN %}<option value="{{ v }}"{% if dz.imagen == v %} selected{% endif %}>{{ txt }}</option>{% endfor %}
         </select>
-        <p class="small text-muted mb-0 mt-1">La imagen sale según el nombre de la dimensión; también puede subir una propia a cada materia. Para áreas, mejor «Sin imagen».</p>
+        <p class="small text-muted mb-0 mt-1">Cuál sale en cada bloque se escoge arriba, en «Arme el boletín».</p>
     </div></div>
     <div class="col-md-6"><div class="dp-caja h-100">
         <h6>Distribución</h6>
@@ -118,7 +154,123 @@
 </div>
 </div>
 </form>
+
+<div class="modal fade" id="dp-modal" tabindex="-1" aria-labelledby="dp-modal-tit" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-md-down"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title" id="dp-modal-tit">Banco de imágenes</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+    <div class="modal-body">
+      <div class="d-flex flex-wrap gap-2">
+        <input type="search" class="form-control" id="dp-q" placeholder="Buscar: balón, familia, tambor…" aria-label="Buscar una imagen" style="flex:1 1 220px;width:auto">
+        <button type="button" class="btn btn-outline-secondary" id="dp-auto"><i class="fas fa-rotate-left me-1"></i>La automática</button>
+        <button type="button" class="btn btn-outline-primary" id="dp-abrir-subir" aria-expanded="false" aria-controls="dp-subir"><i class="fas fa-upload me-1"></i>Subir una del colegio</button>
+      </div>
+      <div class="dp-subir mt-2" id="dp-subir" hidden>
+        <div class="row g-2">
+          <div class="col-md-6"><label class="form-label small mb-1" for="dp-archivo">Imagen (PNG, JPG o WEBP, hasta 5 MB)</label><input type="file" class="form-control form-control-sm" id="dp-archivo" accept="image/png,image/jpeg,image/webp"></div>
+          <div class="col-md-6"><label class="form-label small mb-1" for="dp-nombre">Nombre</label><input class="form-control form-control-sm" id="dp-nombre" maxlength="60" placeholder="Ej.: Niños pintando"></div>
+        </div>
+        <div class="small fw-semibold mt-2">¿Para cuáles dimensiones o materias sirve? Puede marcar varias.</div>
+        <div class="dp-chips" id="dp-cats-subir">{% for k, n in categorias %}<button type="button" data-k="{{ k }}" aria-pressed="false">{{ n }}</button>{% endfor %}</div>
+        <div class="d-flex align-items-center gap-2 flex-wrap"><button type="button" class="btn btn-sm btn-primary" id="dp-enviar">Guardar en el banco</button><span class="small" id="dp-msg" aria-live="polite">Use imágenes propias o con permiso de uso, sin fotos de estudiantes.</span></div>
+      </div>
+      <div class="dp-chips" id="dp-cats"><button type="button" data-k="">Todas</button><button type="button" data-k="propias">Del colegio</button>{% for k, n in categorias %}<button type="button" data-k="{{ k }}">{{ n }}</button>{% endfor %}</div>
+      <div class="dp-gal" id="dp-gal"></div>
+    </div>
+  </div></div>
+</div>
+{{ galeria|json_script:"dp-galeria" }}
 <script>
+(function () {   // Arme el boletín: orden y banco de imágenes
+    var lista = document.getElementById('dp-bloques');
+    if (!lista) return;
+    var gal = JSON.parse(document.getElementById('dp-galeria').textContent), caja = document.getElementById('dp-gal');
+    var modalEl = document.getElementById('dp-modal'), actual = null, cat = '', q = document.getElementById('dp-q');
+    var URL_BANCO = '{% url "notas:imagenes_preescolar" %}', CSRF = '{{ csrf_token }}', msg = document.getElementById('dp-msg');
+    var CATS = {{ categorias_json|safe }};
+    function modal() { return bootstrap.Modal.getOrCreateInstance(modalEl); }
+    function flechas() {
+        var f = lista.querySelectorAll('.dp-bloque');
+        f.forEach(function (x, i) { x.querySelector('[data-mover="-1"]').disabled = i === 0; x.querySelector('[data-mover="1"]').disabled = i === f.length - 1; });
+    }
+    function escogida() { return actual.querySelector('input[name^="img_"]'); }
+    function llano(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+    function pintar() {
+        var texto = llano(q.value.trim()), marcada = actual ? escogida().value : '';
+        document.querySelectorAll('#dp-cats button').forEach(function (b) { b.classList.toggle('on', b.dataset.k === cat); });
+        caja.textContent = '';
+        gal.filter(function (g) {
+            if (texto) return llano(g.n + ' ' + g.c.map(function (c) { return CATS[c]; }).join(' ')).indexOf(texto) >= 0;
+            return !cat || (cat === 'propias' ? g.propia : g.c.indexOf(cat) >= 0);
+        }).forEach(function (g) {
+            var d = document.createElement('div'), b = document.createElement('button'), i = document.createElement('img');
+            d.className = 'dp-img' + (g.k === marcada ? ' on' : ''); b.type = 'button'; b.className = 'esc'; i.src = g.u; i.alt = ''; i.loading = 'lazy';
+            b.title = 'Sirve para: ' + g.c.map(function (c) { return CATS[c]; }).join(', ');
+            b.appendChild(i); b.appendChild(document.createTextNode(g.n)); b.addEventListener('click', function () { usar(g.k, g.u); }); d.appendChild(b);
+            if (g.propia) {
+                var x = document.createElement('button'); x.type = 'button'; x.className = 'del'; x.innerHTML = '<i class="fas fa-trash"></i>'; x.setAttribute('aria-label', 'Borrar ' + g.n);
+                x.addEventListener('click', function () { borrar(g); }); d.appendChild(x);
+            }
+            caja.appendChild(d);
+        });
+        if (!caja.children.length) caja.innerHTML = '<p class="text-muted small" style="grid-column:1/-1">No hay imágenes con ese filtro. Puede subir una del colegio.</p>';
+    }
+    function usar(clave, url) {
+        escogida().value = clave; actual.querySelector('.foto img').src = url || actual.querySelector('.foto img').dataset.auto;
+        var tam = document.getElementById('dp-tam');
+        if (tam.value === 'NINGUNA') { tam.value = 'NORMAL'; document.getElementById('dp-sin-img').hidden = true; }
+        modal().hide();
+    }
+    function pedir(datos) { datos.append('csrfmiddlewaretoken', CSRF); return fetch(URL_BANCO, {method: 'POST', body: datos, credentials: 'same-origin'}).then(function (r) { return r.json(); }); }
+    function borrar(g) {
+        if (!confirm('¿Borrar «' + g.n + '» del banco del colegio? Las dimensiones que la usan vuelven a la imagen automática.')) return;
+        var d = new FormData(); d.append('accion', 'borrar'); d.append('clave', g.k);
+        pedir(d).then(function (r) {
+            if (r.error) { alert(r.error); return; }
+            gal = gal.filter(function (x) { return x.k !== g.k; });
+            lista.querySelectorAll('input[name^="img_"]').forEach(function (i) { if (i.value === g.k) { i.value = ''; var im = i.parentNode.querySelector('.foto img'); im.src = im.dataset.auto; } });
+            pintar();
+        });
+    }
+    lista.addEventListener('click', function (ev) {
+        var m = ev.target.closest('[data-mover]'), c = ev.target.closest('[data-cambiar]'), li = ev.target.closest('.dp-bloque');
+        if (m) {
+            if (m.dataset.mover === '-1' && li.previousElementSibling) lista.insertBefore(li, li.previousElementSibling);
+            else if (m.dataset.mover === '1' && li.nextElementSibling) lista.insertBefore(li.nextElementSibling, li);
+            flechas(); m.focus();
+        } else if (c) {
+            actual = li; q.value = ''; cat = CATS[li.dataset.tipo] ? li.dataset.tipo : '';
+            document.getElementById('dp-modal-tit').textContent = 'Imagen para ' + li.dataset.nombre; pintar(); modal().show();
+        }
+    });
+    document.getElementById('dp-cats').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) { cat = b.dataset.k; q.value = ''; pintar(); } });
+    q.addEventListener('input', pintar);
+    document.getElementById('dp-auto').addEventListener('click', function () { usar('', ''); });
+    var subir = document.getElementById('dp-subir'), abrir = document.getElementById('dp-abrir-subir'), marcas = document.getElementById('dp-cats-subir');
+    abrir.addEventListener('click', function () {
+        subir.hidden = !subir.hidden; abrir.setAttribute('aria-expanded', String(!subir.hidden));
+        marcas.querySelectorAll('button').forEach(function (b) { var on = !!actual && b.dataset.k === actual.dataset.tipo; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    });
+    marcas.addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) b.setAttribute('aria-pressed', String(b.classList.toggle('on'))); });
+    document.getElementById('dp-enviar').addEventListener('click', function () {
+        var f = document.getElementById('dp-archivo').files[0], boton = this;
+        if (!f) { msg.textContent = 'Escoja primero la imagen.'; return; }
+        var d = new FormData(); d.append('archivo', f); d.append('nombre', document.getElementById('dp-nombre').value || f.name.replace(/\.[^.]+$/, ''));
+        marcas.querySelectorAll('button.on').forEach(function (b) { d.append('categorias', b.dataset.k); });
+        boton.disabled = true; msg.textContent = 'Subiendo…';
+        pedir(d).then(function (r) {
+            if (r.error) { msg.textContent = r.error; return; }
+            gal.unshift(r.imagen); msg.textContent = 'Guardada en el banco.'; subir.hidden = true; document.getElementById('dp-archivo').value = ''; document.getElementById('dp-nombre').value = '';
+            usar(r.imagen.k, r.imagen.u);
+        }).catch(function () { msg.textContent = 'No se pudo subir. Intente de nuevo.'; }).then(function () { boton.disabled = false; });
+    });
+    // El orden y las imágenes son del formato «por dimensiones»
+    var dim = document.getElementById('fmDIMENSIONES'), aviso = document.getElementById('dp-otro-formato');
+    function verFormato() { aviso.hidden = !dim || dim.checked; }
+    document.querySelectorAll('input[name=formato]').forEach(function (r) { r.addEventListener('change', verFormato); });
+    document.getElementById('dp-usar-dim').addEventListener('click', function () { dim.checked = true; verFormato(); });
+    document.getElementById('dp-tam').addEventListener('change', function () { document.getElementById('dp-sin-img').hidden = this.value !== 'NINGUNA'; });
+    verFormato(); flechas();
+})();
 document.getElementById('dp-areas').addEventListener('click', function () {
     document.getElementById('dp-etq').value = 'AREA';
     document.querySelector('select[name=imagen]').value = 'NINGUNA';

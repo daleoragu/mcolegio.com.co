@@ -52,6 +52,8 @@ class Materia(models.Model):
     imagen_boletin = models.ImageField(upload_to='dimensiones_boletin/', blank=True, null=True,
                                        verbose_name="Imagen en el boletín de preescolar",
                                        help_text="Opcional. Sale junto a la dimensión en el boletín por dimensiones.")
+    # La que escogió el administrador en el banco (notas/boletin/banco_imagenes.py). Manda sobre la subida aquí.
+    imagen_banco = models.CharField(max_length=60, blank=True, default='', verbose_name="Imagen del banco para el boletín")
 
     def __str__(self): return self.nombre
     def clean(self):
@@ -112,6 +114,23 @@ class AsignacionesDelAno(models.Manager):
         if ano:
             return qs.filter(ano_lectivo=ano)
         return qs.filter(Q(ano_lectivo=F('colegio__ano_vigente')) | Q(colegio__isnull=True))
+
+
+class ImagenBoletin(models.Model):
+    """Banco de imágenes del colegio para el boletín de preescolar: cada una sirve para las dimensiones o materias que quiera."""
+    colegio = models.ForeignKey(Colegio, on_delete=models.CASCADE, related_name='imagenes_boletin')
+    nombre = models.CharField(max_length=60)
+    categorias = models.JSONField(default=list, blank=True)
+    archivo = models.ImageField(upload_to='dimensiones_boletin/banco/')
+    creada = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-creada']
+        verbose_name = 'Imagen del boletín de preescolar'
+        verbose_name_plural = 'Imágenes del boletín de preescolar'
+
+    def __str__(self):
+        return self.nombre
 
 
 class AsignacionDocente(models.Model):
