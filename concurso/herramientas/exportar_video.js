@@ -4,6 +4,7 @@
 //   python manage.py videos_concurso --json /tmp/videos
 //   node concurso/herramientas/exportar_video.js /tmp/videos/pedagogica-evaluacion.json salida.mp4 [--fps 30] [--ancho 1920] [--voces carpeta]
 //
+// Junto al MP4 deja: .srt (subtítulos), .preguntas.txt (minuto de cada pregunta) y .capitulos.txt (para la descripción).
 // --voces: carpeta con un audio por escena (00.mp3, 01.mp3, …); cada escena espera a que termine su audio.
 // Necesita Playwright (con Chromium) y ffmpeg.
 const {chromium} = require('playwright');
@@ -112,6 +113,17 @@ const limpio = t => String(t).replace(/\|/g, '/').replace(/\s+/g, ' ').trim();
     // Las preguntas con su minuto, listas para pegar en la guía (campo «Preguntas del video»).
     const lineas = datos.preguntas.map((q, i) => [fmt(info.preguntas[i]), limpio(q.e), ...q.o.map(limpio), 'ABCD'[q.k], limpio(q.ex)].join(' | '));
     fs.writeFileSync(salida.replace(/\.mp4$/, '') + '.preguntas.txt', lineas.join('\n') + '\n');
+    // Capítulos para la descripción de YouTube: el primero en 0:00, al menos tres y cada uno de 10 s o más.
+    const capitulos = [];
+    datos.pizarra.escenas.forEach((s, k) => {
+        const t = k ? info.anims[k] : 0, titulo = limpio(s.titulo || `Parte ${k + 1}`);
+        const ant = capitulos[capitulos.length - 1];
+        if (ant && t - ant.t < 10) return;
+        capitulos.push({t, titulo});
+    });
+    while (capitulos.length > 1 && info.duracion - capitulos[capitulos.length - 1].t < 10) capitulos.pop();
+    const desc = [datos.titulo || '', '', ...(capitulos.length >= 3 ? capitulos.map(c => `${fmt(c.t)} ${c.titulo}`) : [])];
+    fs.writeFileSync(salida.replace(/\.mp4$/, '') + '.capitulos.txt', desc.join('\n').trim() + '\n');
     console.log(`Listo: ${salida}`);
     console.log(lineas.join('\n'));
     if (errores.length) console.log('Errores de la página:', errores.join(' | '));
