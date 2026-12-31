@@ -15,6 +15,7 @@ from django.views.decorators.clickjacking import xframe_options_sameorigin
 from django.views.decorators.http import require_POST
 
 from . import logica
+from .temas import PALETA as _PALETA, dibujo as _dibujo_clase
 from .models import Actividad, Aula, Comentario, Criterio, Entrega, Instrumento, Material, Nivel, Publicacion, Tarea
 
 
@@ -60,11 +61,17 @@ def vista_aula(fn):
     return envoltura
 
 
+_TRABAJO = {'trabajo', 'material', 'invertida', 'gamificacion', 'actividades', 'cuestionarios', 'examenes', 'clase', 'tareas'}
+
+
 def _render(request, c, plantilla, datos, pestana):
     if not c.es_docente:
         persona = c.estudiante or c.integrante
         logica.marcar_visto(c.aula, persona, pestana)
         datos['nuevos'] = logica.novedades(c.aula, persona)
+    else:
+        datos.setdefault('por_calificar', Entrega.objects.filter(tarea__aula=c.aula, estado='entregada').count())
+    datos['en_trabajo'] = pestana in _TRABAJO
     if c.aula.es_salon:
         datos['pe_activo'] = True
     else:
@@ -113,29 +120,6 @@ def _no_es_para(c, obj):
 # ---------------------------------------------------------------------------
 # Mis aulas: tarjetas de clase con franja de color y el panel «Para revisar» / «Pendientes»
 # ---------------------------------------------------------------------------
-_PALETA = ['#2563eb', '#0f766e', '#7c3aed', '#c2410c', '#be185d', '#15803d', '#0369a1', '#a16207']
-# El dibujo de cada clase sale de su nombre (el orden importa: «educación física» antes que «física»).
-_DIBUJOS = [(('educación física', 'educacion fisica', 'deporte', 'recreación'), 'dep-balon'),
-            (('matem', 'cálculo', 'calculo', 'geometr', 'estadíst', 'aritm', 'álgebra', 'algebra'), 'mat-calculadora'),
-            (('físic', 'fisic'), 'cie-iman'), (('químic', 'quimic'), 'cie-matraz'),
-            (('econom', 'polític', 'politic'), 'mat-grafica'),
-            (('social', 'histor', 'geograf', 'cátedra', 'catedra'), 'soc-globo'),
-            (('biolog', 'natural', 'ciencia'), 'cie-microscopio'),
-            (('ingl', 'english', 'idioma', 'extranjer'), 'ing-dialogo'),
-            (('lengua', 'español', 'espanol', 'castellan', 'lectura', 'literat', 'lenguaje'), 'len-libro'),
-            (('artíst', 'artist', 'arte', 'músic', 'music', 'danza', 'teatro'), 'art-paleta'),
-            (('tecnolog', 'informát', 'informat', 'sistemas'), 'tec-computador'),
-            (('ética', 'etica', 'valores'), 'eti-espejo'), (('religi',), 'rel-vela'), (('filosof',), 'fil-buho'),
-            (('preescolar', 'transición', 'transicion', 'jardín', 'jardin', 'párvulos'), 'emo-feliz')]
-
-
-def _dibujo_clase(nombre):
-    from django.templatetags.static import static
-    n = (nombre or '').lower()
-    clave = next((d for palabras, d in _DIBUJOS if any(p in n for p in palabras)), 'esc-pupitre')
-    return static(f'materiales/presentaciones/banco/banco-c-{clave}.webp')
-
-
 def _tarjeta_clase(titulo, sub, url, semilla, aula=None, docente=False, pendientes=0, nuevos=0, extra=''):
     """Lo que dibuja cada tarjeta de «Mis aulas»."""
     enlaces = []
@@ -340,9 +324,22 @@ def _portada_docente(request, c):
 def trabajo(request, pk):
     """Trabajo de clase: todo ordenado en tres grupos (Aprender, Practicar, Evaluar) con lo nuevo de cada cosa."""
     c = _ctx(request, pk)
-    if c.es_docente:
-        return redirect('aula:muro', pk=pk)
     return _render(request, c, 'aula/trabajo.html', {}, 'trabajo')
+
+
+@vista_aula
+def personas(request, pk):
+    """Personas de la clase: quién enseña y la lista de compañeros (solo nombres), como en la pestaña de un aula."""
+    c = _ctx(request, pk)
+    aula = c.aula
+    if aula.asignacion_id:
+        d = aula.asignacion.docente
+        docentes = [d.user.get_full_name() or d.user.username] if d else []
+    else:
+        docentes = [aula.grupo.propietario.nombre_publico] if aula.grupo_id else []
+    gente = [{'nombre': logica.nombre_de(p), 'yo': logica.clave_de(p) == c.clave if not c.es_docente else False}
+             for p in logica.estudiantes(aula)]
+    return _render(request, c, 'aula/personas.html', {'docentes': docentes, 'gente': gente}, 'personas')
 
 
 @vista_aula

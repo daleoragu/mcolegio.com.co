@@ -125,3 +125,17 @@ class ParaAlgunos(ColegioDePrueba):
         self.assertEqual(logica.novedades(self.aula, self.ana)['tareas'], 1)
         # El docente no tiene globos
         self.assertNotIn('nuevos', self.profe.get(f'{self.base}/tareas/').context)
+
+    def test_pestanas_y_personas_de_la_clase(self):
+        r = self.profe.get(f'{self.base}/trabajo/')
+        self.assertContains(r, 'Crear')
+        self.assertContains(r, f'{self.base}/personas/')
+        self.assertContains(self.profe.get(f'{self.base}/tareas/'), 'class="au-sub')
+        ana = self.cliente(self.ana.user)
+        r = ana.get(f'{self.base}/personas/')
+        self.assertEqual(len(r.context['gente']), 3)
+        self.assertEqual([p['nombre'] for p in r.context['gente'] if p['yo']], [logica.nombre_de(self.ana)])
+        self.assertNotContains(r, f'{self.base}/calificaciones/')  # el estudiante no ve los accesos del docente
+        self.assertNotContains(ana.get(f'{self.base}/trabajo/'), 'tareas/nueva/')
+        from django.test import Client
+        self.assertNotEqual(Client(HTTP_HOST='localhost').get(f'{self.base}/personas/').status_code, 200)

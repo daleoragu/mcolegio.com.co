@@ -66,6 +66,14 @@ class Aula(models.Model):
         return self.grupo_id is not None
 
     @property
+    def tema(self):
+        """Color y dibujo de la clase (los mismos de su tarjeta en «Mis aulas»)."""
+        if not hasattr(self, '_tema'):
+            from .temas import de_aula
+            self._tema = de_aula(self)
+        return self._tema
+
+    @property
     def titulo(self):
         if self.asignacion_id:
             a = self.asignacion
