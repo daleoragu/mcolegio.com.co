@@ -1,4 +1,5 @@
 {% extends base %}
+{% load dibujos %}
 {% block page_title %}{% endblock %}
 {% block content %}
 {% include 'aula/_cabecera.html' %}
@@ -105,7 +106,7 @@
             {% else %}<a class="btn btn-sm btn-outline-secondary w-100" href="{% url 'aula:clase' aula.pk %}">Poner el enlace</a>{% endif %}
         </div>
         <div class="au-pp">
-            <div class="d-flex align-items-center"><b class="flex-grow-1">Juego en vivo</b><span style="font-size:1.4rem">🎮</span></div>
+            <div class="d-flex align-items-center"><b class="flex-grow-1">Juego en vivo</b>{% dibujo 'pro-juego-en-vivo' 36 %}</div>
             <div class="small text-muted mb-2">Cuestionario en vivo, tanques, penaltis y más juegos con preguntas.</div>
             <div class="d-flex gap-2"><a class="btn btn-sm au-verde flex-grow-1" href="{% url 'aula:cuestionarios' aula.pk %}">Lanzar juego</a><a class="btn btn-sm btn-outline-secondary" href="{% url 'aula:gamificacion' aula.pk %}">Aula arcade</a></div>
         </div>

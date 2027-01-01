@@ -65,6 +65,14 @@ RUTAS = {
     'religion': _aula('Docente de educación religiosa', 'Educación religiosa', 'fa-dove', 'disc_religion',
                       'religion educacion religiosa'),
 }
+# Dibujo de cada capacitación (salon_digital/static/salon_digital/iconos/<clave>.webp).
+for _r, _d in {
+        'matematicas': 'mat-compas', 'coordinador': 'cap-coordinador', 'rector': 'cap-rector', 'rural': 'cap-rural',
+        'orientador': 'cap-orientador', 'preescolar': 'cap-preescolar', 'primaria': 'esc-mochila', 'lenguaje': 'cap-lenguaje',
+        'ingles': 'ing-dialogo', 'naturales': 'cie-hoja', 'fisica': 'cie-atomo', 'quimica': 'cie-matraz',
+        'sociales': 'soc-globo', 'filosofia': 'fil-pensador', 'economia': 'con-monedas', 'deporte': 'dep-balon',
+        'artistica': 'art-paleta', 'tecnologia': 'tec-robot', 'etica': 'eti-espejo', 'religion': 'con-paloma'}.items():
+    RUTAS[_r]['dibujo'] = _d
 RUTA_INICIAL = 'matematicas'
 
 
@@ -82,32 +90,32 @@ def fuentes(ruta, comp=None):
 # Catálogo, como en Khan Academy: grupos (el cargo al que se presenta) -> cursos -> módulos (cada uno una ruta).
 # «Cursos del colegio» queda listo para ir agregando grados y áreas.
 CATALOGO = [
-    {'id': 'aula', 'nombre': 'Docente de aula', 'icono': 'fa-chalkboard-user',
+    {'id': 'aula', 'nombre': 'Docente de aula', 'icono': 'fa-chalkboard-user', 'dibujo': 'cap-docente-aula',
      'descripcion': 'El grupo con más vacantes de la convocatoria. Por lo general no pide experiencia previa: '
                     'revise el perfil de su área.',
      'paso': 'Escoja su nivel o su área', 'cursos': [
-         {'id': 'niveles', 'nombre': 'Preescolar y básica primaria', 'icono': 'fa-shapes',
+         {'id': 'niveles', 'nombre': 'Preescolar y básica primaria', 'icono': 'fa-shapes', 'dibujo': 'cap-preescolar',
           'descripcion': 'Docentes de un grado, con todas sus áreas', 'modulos': ['preescolar', 'primaria']},
-         {'id': 'areas', 'nombre': 'Secundaria y media, por área', 'icono': 'fa-book-open',
+         {'id': 'areas', 'nombre': 'Secundaria y media, por área', 'icono': 'fa-book-open', 'dibujo': 'len-libro',
           'descripcion': 'Docentes de un área en los grados 6.° a 11.°',
           'modulos': ['matematicas', 'lenguaje', 'ingles', 'naturales', 'fisica', 'quimica', 'sociales', 'filosofia',
                       'economia', 'deporte', 'artistica', 'tecnologia', 'etica', 'religion']},
      ]},
-    {'id': 'orientacion', 'nombre': 'Docente orientador', 'icono': 'fa-hands-holding-child',
+    {'id': 'orientacion', 'nombre': 'Docente orientador', 'icono': 'fa-hands-holding-child', 'dibujo': 'cap-orientador',
      'descripcion': 'Acompañamiento y orientación escolar. Admite licenciaturas y otras profesiones afines, según el '
                     'manual de funciones vigente.',
      'paso': 'Entre a su capacitación', 'cursos': [
-         {'id': 'orientador', 'nombre': 'Orientación escolar', 'icono': 'fa-hands-holding-child',
+         {'id': 'orientador', 'nombre': 'Orientación escolar', 'icono': 'fa-hands-holding-child', 'dibujo': 'cap-orientador',
           'descripcion': 'Convivencia, acompañamiento a estudiantes y familias', 'modulos': ['orientador']},
      ]},
-    {'id': 'directivos', 'nombre': 'Directivos docentes', 'icono': 'fa-user-tie',
+    {'id': 'directivos', 'nombre': 'Directivos docentes', 'icono': 'fa-user-tie', 'dibujo': 'cap-rector',
      'descripcion': 'Rector, coordinador y director rural: son los cargos que exigen experiencia previa en docencia, '
                     'dirección o gestión educativa.',
      'paso': 'Escoja su cargo', 'cursos': [
-         {'id': 'directivos', 'nombre': 'Directivos docentes', 'icono': 'fa-user-tie',
+         {'id': 'directivos', 'nombre': 'Directivos docentes', 'icono': 'fa-user-tie', 'dibujo': 'cap-rector',
           'descripcion': 'Gestión escolar, convivencia y normas', 'modulos': ['rector', 'coordinador', 'rural']},
      ]},
-    {'id': 'colegio', 'nombre': 'Cursos del colegio', 'icono': 'fa-school', 'cursos': [],
+    {'id': 'colegio', 'nombre': 'Cursos del colegio', 'icono': 'fa-school', 'dibujo': 'len-biblioteca', 'cursos': [],
      'descripcion': 'Cursos por grado y por área para estudiantes.',
      'pronto': 'Muy pronto: cursos por grado y por área (matemáticas, lenguaje, ciencias…).'},
 ]
@@ -141,6 +149,13 @@ COMPONENTES = {
     'disc_tecnologia': 'Saberes de tecnología e informática',
     'disc_etica': 'Saberes de ética y valores humanos',
     'disc_religion': 'Saberes de educación religiosa',
+}
+# Dibujo de cada unidad; la unidad propia de un área usa el de su capacitación.
+DIBUJOS_UNIDAD = {
+    'general': 'cap-conozca', 'basicas': 'cap-razonamiento', 'lectura': 'cap-lectura', 'pedagogica': 'cap-pedagogica',
+    'disciplinar': 'mat-compas', 'gestion': 'cap-gestion', 'convivencia': 'cap-convivencia', 'normativa': 'cap-normativa',
+    'situacional': 'cap-situacional', 'orientacion': 'cap-orientador',
+    **{c: RUTAS[c[5:]]['dibujo'] for c in COMPONENTES if c.startswith('disc_')},
 }
 
 
@@ -332,12 +347,18 @@ ETAPAS_CAMINO = {
             'areas': ['lectura', 'matematicas', 'sociales', 'ciencias', 'ingles']},
 }
 AREAS_CAMINO = {
-    'lectura': {'nombre': 'Lectura', 'icono': 'fa-book-open', 'color': '#2563eb'},
-    'matematicas': {'nombre': 'Matemáticas', 'icono': 'fa-square-root-variable', 'color': '#dc2626'},
-    'ciencias': {'nombre': 'Ciencias naturales', 'icono': 'fa-flask', 'color': '#16a34a'},
-    'ciudadanas': {'nombre': 'Competencias ciudadanas', 'icono': 'fa-people-group', 'color': '#ea580c'},
-    'sociales': {'nombre': 'Sociales y ciudadanas', 'icono': 'fa-landmark', 'color': '#ea580c'},
-    'ingles': {'nombre': 'Inglés', 'icono': 'fa-language', 'color': '#7c3aed'},
+    'lectura': {'nombre': 'Lectura', 'icono': 'fa-book-open', 'color': '#2563eb',
+              'dibujo': 'cap-lectura'},
+    'matematicas': {'nombre': 'Matemáticas', 'icono': 'fa-square-root-variable', 'color': '#dc2626',
+                  'dibujo': 'mat-compas'},
+    'ciencias': {'nombre': 'Ciencias naturales', 'icono': 'fa-flask', 'color': '#16a34a',
+               'dibujo': 'cie-microscopio'},
+    'ciudadanas': {'nombre': 'Competencias ciudadanas', 'icono': 'fa-people-group', 'color': '#ea580c',
+                 'dibujo': 'pru-ciudadanas'},
+    'sociales': {'nombre': 'Sociales y ciudadanas', 'icono': 'fa-landmark', 'color': '#ea580c',
+               'dibujo': 'pru-sociales'},
+    'ingles': {'nombre': 'Inglés', 'icono': 'fa-language', 'color': '#7c3aed',
+             'dibujo': 'ing-dialogo'},
 }
 # En Saber 11 el puntaje global (0 a 500) pondera con 3 las cuatro primeras pruebas y con 1 la de inglés.
 PESOS_SABER11 = {'lectura': 3, 'matematicas': 3, 'sociales': 3, 'ciencias': 3, 'ingles': 1}

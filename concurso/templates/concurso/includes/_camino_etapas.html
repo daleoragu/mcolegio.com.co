@@ -1,6 +1,6 @@
-<nav class="cm-ruta" aria-label="Etapas del camino">
+{% load dibujos %}<nav class="cm-ruta" aria-label="Etapas del camino">
   {% for k, x in etapas.items %}<a href="?etapa={{ k }}" class="cm-paso{% if k == etapa %} activo{% endif %}{% if k == propia %} propio{% endif %}"{% if k == etapa %} aria-current="step"{% endif %}>
-    <span class="cm-punto">{{ forloop.counter }}</span>
+    <span class="cm-punto">{% with n=forloop.counter|stringformat:'s' %}{% with k='pru-etapa-'|add:n %}{% dibujo k 44 %}{% endwith %}{% endwith %}</span>
     <b>{{ x.nombre }}</b><small>{{ x.meta }}</small>{% if k == propia %}<em>Tu grado</em>{% endif %}
   </a>{% endfor %}
 </nav>

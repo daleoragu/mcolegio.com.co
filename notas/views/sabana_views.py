@@ -12,7 +12,6 @@ from notas.boletin.ponderacion import (
     ajustes as ajustes_colegio, definitiva_anual, nota_necesaria,
 )
 from django.template.loader import render_to_string
-from django.utils import timezone
 from itertools import groupby
 from django.db.models import Prefetch
 from collections import defaultdict
@@ -22,6 +21,7 @@ from ..perezoso import HTML, PDF_SUPPORT  # WeasyPrint se carga al generar el PD
 from ..models import Curso, Sede, PeriodoAcademico, Docente, AsignacionDocente, Estudiante, Materia, Calificacion, AreaConocimiento, PonderacionAreaMateria, EscalaValoracion
 from .sabana_exports import generar_excel_sabana
 from ..permisos import es_admin, es_admin_usuario
+from ..anos import ano_en_uso
 
 @calculo_en_lote
 def _get_sabana_acumulada_data(colegio, curso, periodo_actual):
@@ -410,7 +410,8 @@ def selector_sabana_vista(request):
             messages.error(request, "Acceso denegado. Su usuario no está registrado como docente.")
             return redirect('notas:dashboard')
             
-    ano_actual = timezone.now().year
+    # El año del colegio, no el del reloj: en enero el colegio puede seguir en el año anterior (cierres, comisiones).
+    ano_actual = ano_en_uso(request)
     periodos = PeriodoAcademico.objects.filter(colegio=request.colegio, ano_lectivo=ano_actual).order_by('orden')
     
  

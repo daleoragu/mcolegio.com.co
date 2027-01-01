@@ -1,5 +1,5 @@
 {% extends base %}
-{% load static %}
+{% load static dibujos %}
 {% block page_title %}{% endblock %}
 {% block content %}
 {% include 'aula/_cabecera.html' %}
@@ -9,15 +9,16 @@
   .lgm .lgm-carta { background:#fff; border:2px solid #e9ecef; border-radius:16px; padding:14px; transition:transform .1s; }
   .lgm .lgm-carta:hover { transform:translateY(-2px); border-color:#fab005; }
   .lgm a { display:block; text-decoration:none; color:#212529; }
-  .lgm .ic { font-size:2rem; line-height:1; }
+  @media (max-width:575px) { .lgm { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; } .lgm .lgm-carta { padding:9px; } }
+  .lgm .mini { display:block; width:100%; height:auto; aspect-ratio:8/5; object-fit:cover; border-radius:10px; background:#f1f5f9; }
   .lgm b { display:block; margin:6px 0 4px; }
   .lgm small { color:#6c757d; }
   .lgm .prog { font-size:.75rem; color:#2f9e44; font-weight:600; margin-top:6px; }
 </style>
 <div class="au">
-  <div class="d-flex align-items-center gap-2 mb-3" style="max-width:1020px;margin:0 auto">
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3" style="max-width:1020px;margin:0 auto">
     <a href="{% url 'aula:gamificacion' aula.pk %}" class="btn btn-sm btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Menú de juegos</a>
-    <h5 class="fw-bold mb-0">🧩 Juegos de lógica</h5>
+    <h5 class="fw-bold mb-0 text-nowrap">{% dibujo 'pro-juegos-logica' 38 'me-1' %}Juegos de lógica</h5>
     <span class="small text-muted">Sin nota: retos con niveles para pensar. El avance queda guardado en la plataforma.</span>
     {% if c.es_docente %}<a href="{% url 'aula:logica_informe' aula.pk %}" class="btn btn-sm au-oro ms-auto"><i class="fas fa-chart-column me-1"></i>Avance de los estudiantes</a>{% endif %}
   </div>
@@ -25,7 +26,7 @@
     {% for id, nombre, desc, archivo, ins in juegos %}
     <div class="lgm-carta">
     <a href="{% url 'aula:logica_juego' aula.pk id %}" data-juego="{{ id }}">
-      <span class="ic">{% if id == 'tangram' %}🔷{% elif id == 'hanoi' %}🗼{% elif id == 'trancon' %}🚗{% elif id == 'safari' %}🦒{% elif id == 'selva' %}🐆{% elif id == 'cerditos' %}🐷{% elif id == 'ranas' %}🐸{% elif id == 'bango' %}🔢{% elif id == 'kadogemo' %}🟥{% elif id == 'kiriku' %}🔵{% elif id == 'laberinto' %}🌈{% elif id == 'fila' %}🧍{% elif id == 'nonograma' %}🔳{% elif id == 'geoplano' %}📐{% elif id == 'regletas' %}⚖️{% elif id == 'fijas' %}🎯{% elif id == 'sokoban' %}📦{% elif id == 'bloque' %}🧱{% elif id == 'cubo' %}🧊{% elif id == 'conejos' %}🐇{% elif id == 'perrito' %}🐶{% elif id == 'caperucita' %}👧{% elif id == 'ladron' %}🚓{% elif id == 'policias' %}👮{% else %}⚡{% endif %}</span>
+      {% mini_logica id %}
       <b>{{ nombre }}</b><small>{{ desc }}</small>
       <div class="prog"></div>
     </a>

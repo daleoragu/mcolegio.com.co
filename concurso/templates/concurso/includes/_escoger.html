@@ -1,4 +1,4 @@
-{# «Escoja qué capacitación quiere tomar»: 1) el cargo al que se presenta, 2) su nivel, área o cargo. Cada capacitación #}
+{% load dibujos %}{# «Escoja qué capacitación quiere tomar»: 1) el cargo al que se presenta, 2) su nivel, área o cargo. Cada capacitación #}
 {# tiene su enlace propio. Recibe catalogo (con las capacitaciones resueltas) y actual. Sin JavaScript se ve todo. #}
 <div class="cd-esc" data-escoger data-actual="{{ actual }}">
   <label class="cd-esc-buscar">
@@ -10,7 +10,7 @@
   <div class="cd-esc-cargos" role="tablist" aria-label="Cargo al que se presenta">
     {% for g in catalogo %}{% if g.cursos %}
     <button type="button" class="cd-esc-cargo" role="tab" id="cd-esc-tab-{{ g.id }}" data-esc-cargo="{{ g.id }}" aria-controls="cd-esc-{{ g.id }}" aria-selected="false">
-      <span class="cd-esc-cargo-ic"><i class="fas {{ g.icono }}"></i></span>
+      <span class="cd-esc-cargo-ic">{% dibujo g.dibujo 50 %}</span>
       <span class="cd-esc-cargo-txt"><b>{{ g.nombre }}</b><small>{{ g.descripcion }}</small></span>
       <span class="cd-esc-cuenta">{{ g.n }} {% if g.n == 1 %}capacitación{% else %}capacitaciones{% endif %}</span>
     </button>
@@ -22,12 +22,12 @@
     <p class="cd-esc-paso"><span>2</span>{{ g.paso }} <small>· {{ g.nombre }}</small></p>
     {% for c in g.cursos %}
     <div class="cd-esc-sub" data-esc-sub>
-      {% if g.cursos|length > 1 %}<h3 class="cd-esc-subtit"><i class="fas {{ c.icono }}"></i>{{ c.nombre }}<small>{{ c.descripcion }}</small></h3>{% endif %}
+      {% if g.cursos|length > 1 %}<h3 class="cd-esc-subtit">{% dibujo c.dibujo 28 %}{{ c.nombre }}<small>{{ c.descripcion }}</small></h3>{% endif %}
       <div class="cd-esc-grid">
         {% for r in c.items %}
         <div class="cd-esc-item{% if r.id == actual %} actual{% endif %}" data-esc-item data-buscar="{{ r.nombre }} {{ r.corto }} {{ r.claves }} {{ g.nombre }} {{ c.nombre }}">
           <a class="cd-esc-ent" href="{{ r.url }}" data-ruta="{{ r.id }}" title="{{ r.nombre }}">
-            <span class="cd-esc-ic"><i class="fas {{ r.icono }}"></i></span>
+            <span class="cd-esc-ic">{% dibujo r.dibujo 40 %}</span>
             <span class="cd-esc-txt">
               <b>{{ r.corto }}</b>
               <small>{{ r.n }} preguntas de práctica</small>
@@ -57,6 +57,6 @@
     <span class="cd-esc-est comunes"><i class="fas fa-hourglass-half"></i>Unidades listas</span> ya puede estudiar las unidades comunes (razonamiento cuantitativo, lectura crítica, pedagogía, normas y juicio situacional); la unidad propia del área o del cargo está en preparación.</p>
 
   {% for g in catalogo %}{% if not g.cursos %}
-  <div class="cd-esc-pronto"><i class="fas {{ g.icono }}"></i><div><b>{{ g.nombre }}</b><small>{{ g.pronto }}</small></div></div>
+  <div class="cd-esc-pronto">{% dibujo g.dibujo 44 %}<div><b>{{ g.nombre }}</b><small>{{ g.pronto }}</small></div></div>
   {% endif %}{% endfor %}
 </div>

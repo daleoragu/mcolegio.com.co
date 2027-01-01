@@ -1,4 +1,5 @@
 {% extends "salon_digital/base_salon.html" %}
+{% load dibujos %}
 {% block titulo %}Mi Espacio de Profe · Mi Salón Virtual{% endblock %}
 {% block extra_css %}<style>
 .me-cab{position:relative;overflow:hidden;border-radius:1.25rem;background:linear-gradient(120deg,#cffafe 0%,#e0f2fe 45%,#ede9fe 100%);border:1px solid rgba(148,163,184,.3);box-shadow:0 2px 8px rgba(15,23,42,.06)}
@@ -48,8 +49,8 @@
   <div class="col-lg-9">
     <nav class="me-tabs" aria-label="Mi Espacio">
       <a href="?tab=publicaciones" class="{% if tab == 'publicaciones' %}on{% endif %}"><i class="fas fa-layer-group me-1"></i>Mis publicaciones</a>
-      <a href="?tab=vitrina" class="{% if tab == 'vitrina' %}on{% endif %}"><i class="fas fa-box-open me-1"></i>Mi vitrina de materiales</a>
-      <a href="?tab=paginas" class="{% if tab == 'paginas' %}on{% endif %}"><i class="fas fa-code me-1"></i>Mis páginas interactivas HTML</a>
+      <a href="?tab=vitrina" class="{% if tab == 'vitrina' %}on{% endif %}">{% dibujo 'pla-portafolio' 22 'me-1' %}Mi vitrina de materiales</a>
+      <a href="?tab=paginas" class="{% if tab == 'paginas' %}on{% endif %}">{% dibujo 'pla-interactiva' 22 'me-1' %}Mis páginas interactivas HTML</a>
       <a href="/chat/colegas/muro/?ver=guardados"><i class="fas fa-bookmark me-1"></i>Guardados</a>
     </nav>
 

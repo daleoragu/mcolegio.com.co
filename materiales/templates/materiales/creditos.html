@@ -1,7 +1,8 @@
 {% extends base %}
+{% load dibujos %}
 {% load humanize %}
 {% block page_title %}
-<h4 class="mb-0"><i class="fas fa-wand-magic-sparkles me-2"></i>Mis créditos de IA</h4>
+<h4 class="mb-0">{% dibujo 'pla-ia' 36 'me-2' %}Mis créditos de IA</h4>
 <p class="text-muted small mb-0">Cada acción del asistente dice cuántos créditos usa antes de hacerla. Si la IA falla, los créditos se devuelven solos.</p>
 {% endblock %}
 {% block content %}

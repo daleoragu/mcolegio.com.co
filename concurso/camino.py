@@ -17,6 +17,8 @@ from django.templatetags.static import static
 from django.urls import reverse
 from django.views.decorators.http import require_POST
 
+from salon_digital import dibujos as D
+
 from . import zonas
 from .models import (AREAS_CAMINO, ETAPAS_CAMINO, PESOS_SABER11, IntentoCamino, PreguntaCamino, ZonaCamino,
                      etapa_de_grado)
@@ -384,7 +386,7 @@ def preguntas(request, etapa):
             raise Http404
         por_id = {p.id: p for p in PreguntaCamino.objects.filter(id__in=sim.preguntas)}
         elegidas = [por_id[i] for i in sim.preguntas if i in por_id]
-        return JsonResponse({'preguntas': [_dato(p, False) for p in elegidas], 'areas': {a: AREAS_CAMINO[a] for a in orden},
+        return JsonResponse({'preguntas': [_dato(p, False) for p in elegidas], 'areas': {a: {**AREAS_CAMINO[a], 'dib': D.url(AREAS_CAMINO[a]['dibujo'])} for a in orden},
                              'minutos': sim.minutos, 'titulo': sim.titulo, 'sim': sim.id})
     dep, mun, _ = zona_de(request)
     base = PreguntaCamino.objects.filter(filtro_zona(dep, mun), etapa=etapa, activa=True)
@@ -413,7 +415,7 @@ def preguntas(request, etapa):
     # el simulacro de la etapa es como la prueba real: sin pistas.
     pistas = bool(area in orden or request.GET.get('repaso') or request.GET.get('armar'))
     return JsonResponse({'preguntas': [_dato(p, pistas) for p in elegidas],
-                         'areas': {a: AREAS_CAMINO[a] for a in orden},
+                         'areas': {a: {**AREAS_CAMINO[a], 'dib': D.url(AREAS_CAMINO[a]['dibujo'])} for a in orden},
                          'seg_por_pregunta': MIN_POR_PREGUNTA})
 
 

@@ -1,5 +1,5 @@
 {% extends base %}
-{% load static %}
+{% load static dibujos %}
 {% block page_title %}{% endblock %}
 {% block content %}
 {% include 'aula/_cabecera.html' %}
@@ -42,7 +42,7 @@
 <div class="row g-3">
   <div class="col-12 col-xl-10 mx-auto">
     {% if c.es_docente %}<div class="gm-barra">
-      <div><b><i class="fas fa-gamepad me-1"></i>Juegos de la clase</b><span class="d-block small text-muted">Los juegos se crean en el menú de creación y se envían a una o varias clases.</span></div>
+      <div><b>{% dibujo 'pro-aula-arcade' 36 'me-2' %}Juegos de la clase</b><span class="d-block small text-muted">Los juegos se crean en el menú de creación y se envían a una o varias clases.</span></div>
       <a class="btn au-oro" href="{% url 'materiales:juegos' %}#crear"><i class="fas fa-plus me-1"></i>Nuevo juego con sus preguntas</a>
       <a class="btn btn-outline-secondary" href="{% url 'materiales:juegos' %}"><i class="fas fa-folder-open me-1"></i>Mis juegos</a>
     </div>{% endif %}

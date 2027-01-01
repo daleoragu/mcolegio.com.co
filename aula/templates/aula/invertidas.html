@@ -1,4 +1,5 @@
 {% extends base %}
+{% load dibujos %}
 {% block page_title %}{% endblock %}
 {% block content %}
 {% include 'aula/_cabecera.html' %}
@@ -40,7 +41,7 @@
   <div class="col-lg-5">
     <form method="post" class="au-tarjeta">
         {% csrf_token %}
-        <h6><i class="fas fa-plus me-1"></i>Nueva clase invertida</h6>
+        <h6>{% dibujo 'pro-aula-invertida' 30 'me-2' %}Nueva clase invertida</h6>
         {% include 'aula/_invertida_form.html' with clase=None prefijo='n' %}
         <button class="btn au-oro w-100">Publicar</button>
     </form>
@@ -49,5 +50,5 @@
 </div>
 </div>
 {% include 'aula/_invertida_js.html' %}
-{% if c.es_docente %}{% load static %}<script src="{% static 'aula/invertida_editor.js' %}"></script>{% endif %}
+{% if c.es_docente %}{% load static dibujos %}<script src="{% static 'aula/invertida_editor.js' %}"></script>{% endif %}
 {% endblock %}

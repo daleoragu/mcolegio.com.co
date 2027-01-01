@@ -1,7 +1,7 @@
 {% extends 'puntoexacto/_base_pe.html' %}
-{% load static %}
+{% load static dibujos %}
 {% block title %}Escribir examen - {{ block.super }}{% endblock %}
-{% block page_title %}Escribir el examen · {{ examen.titulo }}{% endblock %}
+{% block page_title %}{% dibujo 'pru-cuadernillo' 40 'me-2' %}Escribir el examen · {{ examen.titulo }}{% endblock %}
 
 {% block content %}
 <style>

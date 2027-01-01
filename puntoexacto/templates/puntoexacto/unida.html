@@ -1,7 +1,7 @@
 {% extends 'puntoexacto/_base_pe.html' %}
-{% load static %}
+{% load static dibujos %}
 {% block title %}{{ u.titulo }} - {{ block.super }}{% endblock %}
-{% block page_title %}{{ u.titulo }}{% endblock %}
+{% block page_title %}{% dibujo 'eva-unir' 40 'me-2' %}{{ u.titulo }}{% endblock %}
 
 {% block content %}
 <div class="pe-barra">

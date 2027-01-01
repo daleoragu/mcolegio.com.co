@@ -1,15 +1,15 @@
 {% extends base %}
-{% load static %}
+{% load static dibujos %}
 {% block page_title %}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'concurso/concurso.css' %}">
 <link rel="stylesheet" href="{% static 'concurso/camino.css' %}">
 <link rel="stylesheet" href="{% static 'concurso/foco.css' %}">
 <link rel="stylesheet" href="{% static 'concurso/pizarra_mano.css' %}">
-<div class="cd mc-camino" id="camino" data-etapa="{{ etapa }}" data-preguntas="{% url 'concurso:camino_preguntas' etapa %}" data-guardar="{% url 'concurso:camino_guardar' %}" data-min-sim="10">
+<div class="cd mc-camino" id="camino" data-etapa="{{ etapa }}" data-preguntas="{% url 'concurso:camino_preguntas' etapa %}" data-guardar="{% url 'concurso:camino_guardar' %}" data-dib-pista="{{ 'pru-pista'|dibujo_url }}" data-dib-pizarra="{{ 'pru-pizarra-mano'|dibujo_url }}" data-min-sim="10">
   {% csrf_token %}
   <header class="cm-cabeza">
-    <div class="cm-sello"><i class="fas fa-sliders"></i></div>
+    <div class="cm-sello">{% dibujo 'pru-crear-simulacro' 56 %}</div>
     <div><h1>Crear simulacro</h1>
       <p>Arma tu propio ensayo: escoge las áreas y los temas que quieres practicar, cuántas preguntas, cuánto tiempo y cuándo ver las respuestas. O empieza con un ensayo listo.</p></div>
   </header>
@@ -22,17 +22,17 @@
     <h2 class="cd-k-sub mt-0">Ensayos listos</h2>
     <div class="cm-ensayos">
       <article class="cm-ensayo cm-ensayo-full">
-        <i class="fas fa-flag-checkered"></i>
+        {% dibujo 'pru-simulacro' 46 %}
         <div><b>Ensayo completo · {{ e.meta }}</b><small>Todas las áreas, con los porcentajes del Icfes. 40 preguntas · 1,5 min por pregunta · respuestas al final.</small></div>
         <button type="button" class="cm-btn" data-accion="ensayo" data-areas="{% for a in areas %}{{ a.id }}{% if not forloop.last %},{% endif %}{% endfor %}" data-n="40" data-t="90" data-retro="final">Empezar</button>
       </article>
       {% if n_debiles %}<article class="cm-ensayo cm-ensayo-debil">
-        <i class="fas fa-dumbbell"></i>
+        {% dibujo 'pru-repasar' 46 %}
         <div><b>Refuerza lo que más te cuesta</b><small>{{ n_debiles }} habilidad{{ n_debiles|pluralize:"es" }} sin dominar todavía. 20 preguntas · respuestas después de cada una.</small></div>
         <button type="button" class="cm-btn" data-accion="ensayo" data-areas="{% for a in areas %}{{ a.id }}{% if not forloop.last %},{% endif %}{% endfor %}" data-comps="{{ debiles }}" data-n="20" data-t="0" data-retro="cada">Empezar</button>
       </article>{% endif %}
       {% for a in areas %}{% if a.n %}<article class="cm-ensayo" style="--c: {{ a.color }}">
-        <i class="fas {{ a.icono }}"></i>
+        {% dibujo a.dibujo 40 %}
         <div><b>Ensayo de {{ a.nombre }}</b><small>{% for k, v in formato.pruebas.items %}{% if k == a.id %}En la prueba real: {{ v }} preguntas · {% endif %}{% endfor %}20 preguntas · 1,5 min por pregunta</small></div>
         <button type="button" class="cm-btn cm-btn-sec" data-accion="ensayo" data-areas="{{ a.id }}" data-n="20" data-t="90" data-retro="final">Empezar</button>
       </article>{% endif %}{% endfor %}
@@ -42,7 +42,7 @@
     <form id="cm-armar" class="cm-armar cm-armar-pasos">
       <fieldset><legend><span class="cm-n">1</span>Áreas y temas</legend>
         <div class="cm-armar-areas">{% for a in areas %}<div class="cm-armar-area" style="--c: {{ a.color }}">
-          <label class="cm-check"><input type="checkbox" name="areas" value="{{ a.id }}" checked{% if not a.n %} disabled{% endif %}><i class="fas {{ a.icono }}"></i>{{ a.nombre }}</label>
+          <label class="cm-check"><input type="checkbox" name="areas" value="{{ a.id }}" checked{% if not a.n %} disabled{% endif %}>{% dibujo a.dibujo 26 %}{{ a.nombre }}</label>
           <div class="cm-armar-comps" data-comps-de="{{ a.id }}"><small>Temas (si no marcas ninguno, entran todos):</small>
             {% for h in a.habs %}<label class="cm-chip-check"><input type="checkbox" name="comps" value="{{ a.id }}|{{ h.nombre }}"><i class="cd-cu n{{ h.nivel.id }}" title="{{ h.nivel.nombre }}"></i>{{ h.nombre }}</label>{% endfor %}
           </div>

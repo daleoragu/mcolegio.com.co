@@ -16,6 +16,7 @@ from ..models import (
 )
 from ..permisos import es_admin, es_admin_usuario, es_docente_usuario
 from .. import avisos_familia, observador_catalogo
+from ..anos import ano_en_uso
 
 def es_docente_o_superuser(user):
     return es_admin_usuario(user) or es_docente_usuario(user)
@@ -293,6 +294,7 @@ def generar_observador_pdf_vista(request, estudiante_id):
         'ficha': ficha,
         'foto_url': foto_url,
         'registros': registros,
+        'ano': ano_en_uso(request),
     }
     
     html_string = render_to_string('notas/observador/observador_pdf.html', context)

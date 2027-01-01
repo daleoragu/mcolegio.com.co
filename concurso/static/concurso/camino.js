@@ -10,6 +10,9 @@
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const $ = s => raiz.querySelector(s);
+  // Dibujos de mcolegio (adornos). Si no hay dirección, queda el ícono de siempre.
+  const dibujo = (u, px, ic) => u ? `<img src="${esc(u)}" alt="" width="${px}" height="${px}">` : `<i class="fas ${ic}"></i>`;
+  const DIB_PISTA = dibujo(raiz.dataset.dibPista, 24, 'fa-lightbulb'), DIB_PIZARRA = dibujo(raiz.dataset.dibPizarra, 26, 'fa-pen-ruler');
   const graf = g => (window.caminoGrafica && g ? window.caminoGrafica(g) : '');
 
   async function cargar(params) {
@@ -73,7 +76,7 @@
         <div class="cm-f-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${estado.lista.length}" aria-valuenow="${Math.min(estado.i, estado.lista.length)}">${segmentos()}</div>
         ${conN ? `<span class="cm-j-n">${Math.min(estado.i + 1, estado.lista.length)}/${estado.lista.length}</span>` : ''}
         ${estado.fin ? '<span class="cm-reloj" aria-label="Tiempo restante"></span>' : ''}
-        ${conN && conPizarra(p) ? `<button type="button" class="cm-f-piz${piz && piz.abierta ? ' activo' : ''}" data-accion="pizarra" title="Abrir una pizarra para hacer procesos a mano"><i class="fas fa-pen-ruler"></i><span>Pizarra</span></button>` : ''}
+        ${conN && conPizarra(p) ? `<button type="button" class="cm-f-piz${piz && piz.abierta ? ' activo' : ''}" data-accion="pizarra" title="Abrir una pizarra para hacer procesos a mano">${DIB_PIZARRA}<span>Pizarra</span></button>` : ''}
         ${PANTALLA ? `<button type="button" class="cm-f-ico" data-accion="pantalla" aria-label="Pantalla completa" title="Pantalla completa"><i class="fas ${document.fullscreenElement ? 'fa-compress' : 'fa-expand'}"></i></button>` : ''}
       </header>`;
   }
@@ -126,7 +129,7 @@
       ${cabecera()}
       <div class="cm-f-cuerpo"><article class="cm-f-hoja">
         <div class="cm-f-tema">
-          <span class="cm-f-chip"><i class="fas ${esc(a.icono)}"></i>${esc(a.nombre)}</span>
+          <span class="cm-f-chip">${a.dib ? `<img src="${esc(a.dib)}" alt="" width="24" height="24">` : ''}${esc(a.nombre)}</span>
           ${p.comp ? `<span>${esc(p.comp)}</span>` : ''}${estado.titulo ? `<span class="cm-f-tit">${esc(estado.titulo)}</span>` : ''}
         </div>
         ${p.lugar ? `<span class="cm-lugar"><i class="fas fa-location-dot"></i>Contexto: ${esc(p.lugar)}</span>` : ''}
@@ -140,7 +143,7 @@
       <footer class="cm-f-pie">
         <div class="cm-retro" hidden></div>
         <div class="cm-acciones">
-          ${conPistas(p) ? `<button type="button" class="cm-btn cm-btn-pista" data-accion="pista"><i class="fas fa-lightbulb"></i>Pedir una pista</button>` : ''}
+          ${conPistas(p) ? `<button type="button" class="cm-btn cm-btn-pista" data-accion="pista">${DIB_PISTA}Pedir una pista</button>` : ''}
           ${estado.retro ? '<button type="button" class="cm-btn" data-accion="comprobar" disabled>Comprobar</button>' : ''}
           <button type="button" class="cm-btn" data-accion="siguiente" ${estado.retro ? 'hidden' : 'disabled'}>${estado.i + 1 < estado.lista.length ? 'Siguiente' : 'Terminar'}<i class="fas fa-arrow-right"></i></button>
         </div>
@@ -160,10 +163,10 @@
     estado.pv += 1;
     const caja = juego.querySelector('.cm-pistas');
     caja.innerHTML = (estado.pv === 1 ? '<p class="cm-pista-aviso"><i class="fas fa-circle-info"></i>Usaste una pista: esta pregunta ya no suma a tu dominio, pero te ayuda a aprender.</p>' : '') +
-      ps.slice(0, estado.pv).map((x, i) => `<div class="cm-pista ${x.final ? 'final' : ''}"><b><i class="fas fa-lightbulb"></i>${x.final ? 'Última pista' : 'Pista ' + (i + 1)}</b>${x.t ? `<p>${esc(x.t)}</p>` : ''}${graf(x.graf)}</div>`).join('');
+      ps.slice(0, estado.pv).map((x, i) => `<div class="cm-pista ${x.final ? 'final' : ''}"><b>${DIB_PISTA}${x.final ? 'Última pista' : 'Pista ' + (i + 1)}</b>${x.t ? `<p>${esc(x.t)}</p>` : ''}${graf(x.graf)}</div>`).join('');
     const b = juego.querySelector('[data-accion=pista]');
     if (estado.pv >= ps.length) b.remove();
-    else b.innerHTML = `<i class="fas fa-lightbulb"></i>Otra pista (${estado.pv + 1} de ${ps.length})`;
+    else b.innerHTML = `${DIB_PISTA}Otra pista (${estado.pv + 1} de ${ps.length})`;
     caja.lastElementChild.scrollIntoView({block: 'nearest', behavior: 'smooth'});
   }
 

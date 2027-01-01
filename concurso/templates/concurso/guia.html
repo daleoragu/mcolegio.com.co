@@ -1,5 +1,5 @@
 {% extends base %}
-{% load static %}
+{% load static dibujos %}
 {% block page_title %}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'concurso/concurso.css' %}">
@@ -12,7 +12,7 @@
        {% if siguiente %}data-siguiente="{% url 'concurso:guia' siguiente.pk %}?ruta={{ ruta }}"{% endif %}>
   <aside class="lb-indice" id="lb-indice" aria-label="Índice del libro">
     <div class="lb-indice-cab">
-      <i class="fas {{ libro_icono }}"></i>
+      {% dibujo libro_dibujo 42 %}
       <div><small>Índice del libro</small><b>{{ seccion }}</b></div>
       <button type="button" class="lb-cerrar" data-lb-indice="cerrar" aria-label="Cerrar el índice"><i class="fas fa-xmark"></i></button>
     </div>

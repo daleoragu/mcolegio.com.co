@@ -1,4 +1,5 @@
 {% extends "salon_digital/base_salon.html" %}
+{% load dibujos %}
 {% block titulo %}Mis tableros · Mi Salón Virtual{% endblock %}
 {% block contenido %}
 <style>
@@ -9,7 +10,7 @@
 </style>
 <div style="max-width:1080px;margin:0 auto">
   <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-    <div class="flex-grow-1"><h3 class="fw-bold mb-0"><i class="fas fa-chalkboard me-2" style="color:#0f766e"></i>Mis tableros</h3>
+    <div class="flex-grow-1"><h3 class="fw-bold mb-0">{% dibujo 'pro-pizarra' 38 'me-2' %}Mis tableros</h3>
       <p class="text-muted small mb-0">Su repositorio de tableros: pantalla infinita para escribir, dibujar y pegar imágenes. Proyéctelos en clase o compártalos con un grupo: usted decide si los estudiantes pueden escribir.</p></div>
     {% if lleno %}
     <a class="btn btn-sm btn-warning text-nowrap" href="/salon_digital/pagos/?plan=premium&para=tableros"><i class="fas fa-crown me-1"></i>Llegó a {{ tope }} tableros: ampliar plan</a>

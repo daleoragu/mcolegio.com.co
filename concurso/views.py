@@ -17,8 +17,8 @@ from django.utils.safestring import mark_safe
 from django.views.decorators.http import require_POST
 
 from . import banco as banco_mod
-from .models import (CATALOGO, CATEGORIAS_DOC, COMPONENTES, EXT_DOC, MAX_DOC, MENU_RUTAS, RUTA_INICIAL, RUTAS, SECCIONES_GUIA,
-                     Documento, Guia, fuentes,
+from .models import (CATALOGO, CATEGORIAS_DOC, COMPONENTES, DIBUJOS_UNIDAD, EXT_DOC, MAX_DOC, MENU_RUTAS, RUTA_INICIAL, RUTAS,
+                     SECCIONES_GUIA, Documento, Guia, fuentes,
                      Pregunta, ProgresoConcurso)
 from .texto import a_html
 
@@ -165,6 +165,7 @@ def _resumen_rutas():
                   'nota': v.get('notas', {}).get(c, '')} for c in v['componentes']]
         listas = sum(1 for c in comps if c['n'])
         salida.append({'id': k, 'nombre': v['nombre'], 'corto': v.get('corto', v['nombre']), 'icono': v['icono'],
+                       'dibujo': v['dibujo'],
                        'personaje': v.get('personaje', ''), 'claves': v.get('claves', ''), 'componentes': comps,
                        'n': sum(cuenta.values()), 'listas': listas, 'completa': listas == len(comps)})
     return salida
@@ -248,6 +249,18 @@ def _material():
                                       'u': f'{url_docs}?doc={d.pk}#doc-{d.pk}', 'rutas': d.lista_rutas()} for d in docs]}
 
 
+# Dibujos que pone el JavaScript del curso (las direcciones llevan la marca del archivo: tienen que salir de aquí).
+DIBUJOS_JS = ('pru-racha', 'pru-meta', 'pru-preguntas', 'pru-simulacro', 'pru-crear-simulacro', 'pru-reto', 'pru-repasar',
+              'pru-pista', 'pru-pizarra-mano', 'cap-conozca', 'cap-guias', 'cap-video', 'cap-normativa', 'cap-gestion', 'pro-capacitaciones',
+              'pro-diapositivas', 'pro-orbita', 'con-carpeta', 'esc-colegio')
+
+
+def _dibujos_js():
+    from salon_digital import dibujos as D
+    return {'k': {k: D.url(k) for k in DIBUJOS_JS}, 'u': {c: D.url(k) for c, k in DIBUJOS_UNIDAD.items()},
+            'r': {k: D.url(v['dibujo']) for k, v in RUTAS.items()}}
+
+
 def _inicio(request, ruta_ini='', unidad_ini=''):
     if not puede_entrar(request.user):
         raise Http404
@@ -286,7 +299,7 @@ def _inicio(request, ruta_ini='', unidad_ini=''):
         'lecciones': L.para_inicio(), 'ruta_ini': ruta_ini, 'unidad_ini': unidad_ini,
         'hoy': datetime.date.today().isoformat(), 'es_admin': request.user.is_superuser, 'guias': guias,
         'catalogo': catalogo, 'pestana': 'practicar', 'ruta_elegida': elegida, 'actual': prog['ruta'], 'material': _material(),
-        'ruta_nombre': RUTAS[ruta_ini or prog['ruta'] or RUTA_INICIAL]['nombre'],
+        'ruta_nombre': RUTAS[ruta_ini or prog['ruta'] or RUTA_INICIAL]['nombre'], 'dibujos': _dibujos_js(),
     })
 
 
@@ -490,7 +503,7 @@ def guias(request):
         k = len(libros)
         libros.append({'id': s, 'nombre': SECCIONES_GUIA[s], 'guias': gs, 'n': len(gs), 'leidas': hechas,
                        'pct': round(100 * hechas / len(gs)), 'capitulo': k + 1,
-                       'color': COLORES_LIBRO[k % len(COLORES_LIBRO)], 'icono': ICONOS_LIBRO.get(s, 'fa-book'),
+                       'color': COLORES_LIBRO[k % len(COLORES_LIBRO)], 'dibujo': DIBUJOS_UNIDAD.get(s, 'len-libro'),
                        'abrir': next((g for g in gs if str(g.pk) not in leidas), gs[0])})
     return render(request, 'concurso/guias.html', {
         'base': _base(request), 'ruta': ruta, 'rutas': RUTAS, 'menu_rutas': MENU_RUTAS, 'libros': libros,
@@ -499,19 +512,8 @@ def guias(request):
     })
 
 
-# El estante de guías: cada unidad es un libro con su color y su ícono.
+# El estante de guías: cada unidad es un libro con su color y su dibujo.
 COLORES_LIBRO = ['#4f46e5', '#0e7490', '#b45309', '#be185d', '#15803d', '#7c3aed', '#c2410c', '#0369a1', '#9f1239']
-ICONOS_LIBRO = {
-    'general': 'fa-compass', 'basicas': 'fa-calculator', 'lectura': 'fa-book-open-reader',
-    'pedagogica': 'fa-chalkboard-user', 'disciplinar': 'fa-square-root-variable', 'gestion': 'fa-sitemap',
-    'convivencia': 'fa-handshake', 'normativa': 'fa-scale-balanced', 'situacional': 'fa-people-arrows',
-    'orientacion': 'fa-hands-holding-child', 'disc_preescolar': 'fa-shapes', 'disc_primaria': 'fa-pencil',
-    'disc_lenguaje': 'fa-spell-check', 'disc_ingles': 'fa-language', 'disc_naturales': 'fa-leaf',
-    'disc_fisica': 'fa-atom', 'disc_quimica': 'fa-flask', 'disc_sociales': 'fa-earth-americas',
-    'disc_filosofia': 'fa-brain', 'disc_economia': 'fa-landmark', 'disc_deporte': 'fa-person-running',
-    'disc_artistica': 'fa-palette', 'disc_tecnologia': 'fa-microchip', 'disc_etica': 'fa-hand-holding-heart',
-    'disc_religion': 'fa-dove',
-}
 
 
 def _guias_leidas(usuario):
@@ -576,7 +578,7 @@ def guia(request, pk):
         'base': _base(request), 'g': g, 'html': html, 'seccion': SECCIONES_GUIA.get(g.seccion, ''),
         'apartados': apartados, 'leida': str(g.pk) in leidas, 'pagina': i + 1, 'paginas': len(hermanas),
         'indice': [{'pk': x.pk, 'titulo': x.titulo, 'leida': str(x.pk) in leidas, 'actual': x.pk == g.pk} for x in hermanas],
-        'libro_color': COLORES_LIBRO[k % len(COLORES_LIBRO)], 'libro_icono': ICONOS_LIBRO.get(g.seccion, 'fa-book'),
+        'libro_color': COLORES_LIBRO[k % len(COLORES_LIBRO)], 'libro_dibujo': DIBUJOS_UNIDAD.get(g.seccion, 'len-libro'),
         'anterior': hermanas[i - 1] if i > 0 else None, 'siguiente': hermanas[i + 1] if i + 1 < len(hermanas) else None,
         'n_preg': n_preg, 'ruta': ruta, 'mismo_tema': mismo_tema,
         'unidad_url': reverse('concurso:unidad', args=[ruta, g.seccion]) if g.seccion in RUTAS[ruta]['componentes'] else '',

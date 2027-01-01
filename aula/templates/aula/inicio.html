@@ -1,6 +1,7 @@
 {% extends base %}
+{% load dibujos %}
 {% block page_title %}
-<h4 class="mb-0"><i class="fas fa-chalkboard-user me-2"></i>Mi Salón Virtual</h4>
+<h4 class="mb-0">{% dibujo 'pro-salon-virtual' 38 'me-2' %}Mi Salón Virtual</h4>
 <p class="text-muted small mb-0">{% if rol == 'estudiante' %}Sus clases: muro, clase en vivo, material y tareas.{% else %}Un aula por cada asignatura y curso, con muro, clase en vivo, material, tareas y rúbricas.{% endif %}</p>
 {% endblock %}
 {% block content %}
@@ -11,7 +12,7 @@
   <div><div class="fw-bold" style="color:#1f3a68">Eventos</div><div class="small text-muted">{% if rol == 'estudiante' %}¡Hay un evento abierto! Entre a participar.{% else %}Cree eventos y competencias con juegos, configúrelos y actívelos.{% endif %}</div></div>
 </a>{% endif %}
 {% if rol == 'estudiante' %}<a href="{% url 'concurso:camino' %}" class="au-tarjeta d-flex align-items-center gap-3 text-decoration-none mb-3" style="background:linear-gradient(90deg,#e0e7ff,#fff);border-left:6px solid #4f46e5">
-  <div class="au-icono" style="background:linear-gradient(135deg,#4f46e5,#06b6d4)"><i class="fas fa-route"></i></div>
+  <div class="au-icono" style="background:#e0e7ff">{% dibujo 'pro-mi-camino' 40 %}</div>
   <div><div class="fw-bold" style="color:#1f3a68">Mi camino al saber</div><div class="small text-muted">Prepárate para las pruebas Saber del Icfes: practica por área, presenta simulacros y mira tu avance.</div></div>
 </a>
 {% endif %}

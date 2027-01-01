@@ -102,7 +102,7 @@
                     <div class="ficha-encabezado-wrapper">
                         {% include "notas/fragmentos/encabezado_pdf.html" %}
                     </div>
-                    <div class="ficha-titulo-principal">OBSERVADOR DEL ESTUDIANTE {% now "Y" %}</div>
+                    <div class="ficha-titulo-principal">OBSERVADOR DEL ESTUDIANTE {{ ano_consulta|default:ano_vigente }}</div>
                     <div class="ficha-cuerpo-principal">
                         <div class="ficha-datos-principales">
                             <div class="row"><div class="col-8 ficha-fila"><span class="ficha-label">Director(a) Grado:</span><span class="ficha-data">{{ estudiante.curso.director_grado.user.get_full_name|default_if_none:"" }}</span></div><div class="col-4 ficha-fila"><span class="ficha-label">Grado:</span><span class="ficha-data">{{ estudiante.curso.nombre }}</span></div></div>

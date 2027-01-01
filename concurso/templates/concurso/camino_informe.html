@@ -1,11 +1,11 @@
 {% extends base %}
-{% load static %}
+{% load static dibujos %}
 {% block page_title %}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'concurso/camino.css' %}">
 <div class="mc-camino">
   <header class="cm-cabeza">
-    <div class="cm-sello"><i class="fas fa-chart-column"></i></div>
+    <div class="cm-sello">{% dibujo 'pru-informe' 56 %}</div>
     <div>
       <h1>Mi camino al saber · Informe del colegio</h1>
       <p>Promedio de aciertos por área en las prácticas y simulacros de los estudiantes de cada curso, según la etapa de su grado. Sirve para ver a tiempo qué reforzar, antes de las pruebas oficiales.</p>

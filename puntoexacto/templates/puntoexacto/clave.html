@@ -1,7 +1,8 @@
 {% extends 'puntoexacto/_base_pe.html' %}
+{% load dibujos %}
 {% load pe_extras %}
 {% block title %}Clave - {{ block.super }}{% endblock %}
-{% block page_title %}Clave · {{ examen.titulo }}{% endblock %}
+{% block page_title %}{% dibujo 'eva-clave' 40 'me-2' %}Clave · {{ examen.titulo }}{% endblock %}
 
 {% block content %}
 <div class="pe-barra">

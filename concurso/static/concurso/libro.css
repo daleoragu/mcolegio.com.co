@@ -14,7 +14,7 @@
 .lb-portada:hover,.lb-portada:focus-visible{color:#fff;transform:translateY(-4px) rotate(-.6deg);box-shadow:8px 14px 24px rgba(15,23,42,.24)}
 .lb-lomo{position:absolute;left:0;top:0;bottom:0;width:12px;border-radius:4px 0 0 4px;background:rgba(0,0,0,.22);box-shadow:2px 0 0 rgba(255,255,255,.18)}
 .lb-cap{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
-.lb-ico{font-size:1.9rem;opacity:.95}
+.lb-ico{background:rgba(255,255,255,.93);border-radius:16px;padding:6px;width:66px;height:66px}
 .lb-tit{font-size:1.02rem;line-height:1.25;flex:1}
 .lb-avance{display:block;height:6px;border-radius:6px;background:rgba(255,255,255,.28);overflow:hidden}
 .lb-avance span{display:block;height:100%;background:#fff;border-radius:6px}
@@ -31,7 +31,7 @@
 .lb-lector{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
 .lb-indice{position:sticky;top:calc(var(--esp-navh,64px) + 12px);max-height:calc(100vh - var(--esp-navh,64px) - 24px);overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px}
 .lb-indice-cab{display:flex;align-items:center;gap:10px;padding:4px 4px 10px;border-bottom:3px solid var(--lb-c);margin-bottom:8px}
-.lb-indice-cab>i{width:38px;height:38px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--lb-c);color:#fff}
+
 .lb-indice-cab div{display:flex;flex-direction:column;line-height:1.2;flex:1}
 .lb-indice-cab small{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:#64748b}
 .lb-indice-cab b{font-size:.9rem}

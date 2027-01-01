@@ -1,7 +1,7 @@
 {% extends 'puntoexacto/_base_pe.html' %}
-{% load static %}
+{% load static dibujos %}
 {% block title %}Calificar con la cámara - {{ block.super }}{% endblock %}
-{% block page_title %}Calificar con la cámara · {{ examen.titulo }} <span class="fs-6 text-muted fw-normal">(Examen N.º {{ examen.id }})</span>{% endblock %}
+{% block page_title %}{% dibujo 'eva-camara' 40 'me-2' %}Calificar con la cámara · {{ examen.titulo }} <span class="fs-6 text-muted fw-normal">(Examen N.º {{ examen.id }})</span>{% endblock %}
 
 {% block content %}
 <style>

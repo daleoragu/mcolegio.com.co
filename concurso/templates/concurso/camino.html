@@ -1,15 +1,15 @@
 {% extends base %}
-{% load static %}
+{% load static dibujos %}
 {% block page_title %}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'concurso/concurso.css' %}">
 <link rel="stylesheet" href="{% static 'concurso/camino.css' %}">
 <link rel="stylesheet" href="{% static 'concurso/foco.css' %}">
 <link rel="stylesheet" href="{% static 'concurso/pizarra_mano.css' %}">
-<div class="cd mc-camino" id="camino" data-etapa="{{ etapa }}" data-preguntas="{% url 'concurso:camino_preguntas' etapa %}" data-guardar="{% url 'concurso:camino_guardar' %}" data-min-sim="{{ min_sim }}">
+<div class="cd mc-camino" id="camino" data-etapa="{{ etapa }}" data-preguntas="{% url 'concurso:camino_preguntas' etapa %}" data-guardar="{% url 'concurso:camino_guardar' %}" data-dib-pista="{{ 'pru-pista'|dibujo_url }}" data-dib-pizarra="{{ 'pru-pizarra-mano'|dibujo_url }}" data-min-sim="{{ min_sim }}">
   {% csrf_token %}
   <header class="cm-cabeza">
-    <div class="cm-sello"><i class="fas fa-route"></i></div>
+    <div class="cm-sello">{% dibujo 'pro-mi-camino' 56 %}</div>
     <div>
       <h1>Mi camino al saber</h1>
       <p>De 1.° a 11.°, paso a paso, en las áreas que evalúan las pruebas Saber del ICFES. Como en PISA, cada pregunta parte de una situación real: no se trata de memorizar, sino de usar lo que sabes.</p>
@@ -34,7 +34,7 @@
     <div class="cd-uk-grid">
       {% for a in areas %}<div class="cd-uk{% if a.rec %} rec{% endif %}">
         {% if a.rec %}<div class="cd-uk-rec"><i class="fas fa-location-arrow me-1"></i>¡A continuación para ti!</div>{% endif %}
-        <a class="cd-uk-tit" href="{% url 'concurso:camino_area' etapa a.id %}"><b><i class="fas {{ a.icono }} me-1" style="color:{{ a.color }}"></i>Unidad {{ a.i }}</b><span>{{ a.nombre }} · {{ a.dominio }}% de dominio</span></a>
+        <a class="cd-uk-tit" href="{% url 'concurso:camino_area' etapa a.id %}">{% dibujo a.dibujo 46 %}<div><b>Unidad {{ a.i }}</b><span>{{ a.nombre }} · {{ a.dominio }}% de dominio</span></div></a>
         {% if a.n %}<div class="cd-uk-fila">{% for h in a.habs %}<button type="button" class="cd-cu n{{ h.nivel.id }}" data-accion="practicar" data-area="{{ a.id }}" data-comp="{{ h.nombre }}" title="Reto: {{ h.nombre }} · {{ h.nivel.nombre }}{% if h.pct is not None %} · {{ h.pct }}%{% endif %}" aria-label="Reto de {{ h.nombre }}: {{ h.nivel.nombre }}"></button>{% endfor %}<button type="button" class="cd-estrella{% if a.ultimo is not None %}{% if a.ultimo >= 80 %} hecha{% else %} intento{% endif %}{% endif %}" data-accion="practicar" data-area="{{ a.id }}" title="Reto de la unidad (toda el área){% if a.ultimo is not None %} · último {{ a.ultimo }}%{% endif %}" aria-label="Reto de la unidad {{ a.nombre }}"><i class="fas fa-star"></i></button></div>
         <small class="text-muted">{{ a.habs|length }} habilidades · {{ a.n }} preguntas{% if a.n_ctx %} · <i class="fas fa-location-dot"></i> {{ a.n_ctx }} de Colombia y tu zona{% endif %}</small>
         {% else %}<small class="text-muted">Aún no hay preguntas en esta unidad.</small>{% endif %}
@@ -48,7 +48,7 @@
     </div>
 
     {% if asignados %}<section class="cm-asignados">
-      <h3><i class="fas fa-school"></i>Simulacros de tu colegio</h3>
+      <h3>{% dibujo 'pru-mis-cursos' 28 'me-1' %}Simulacros de tu colegio</h3>
       <ul>{% for x in asignados %}<li>
         <div><b>{{ x.s.titulo }}</b><small>{{ x.meta }} · {{ x.n }} preguntas · {% if x.s.minutos %}{{ x.s.minutos }} min{% else %}sin tiempo{% endif %}</small></div>
         {% if x.hecho %}<span class="cm-hecho"><i class="fas fa-check"></i>{% if x.hecho.puntaje_global is not None %}{{ x.hecho.puntaje_global }}/500{% else %}{{ x.hecho.puntaje }}/100{% endif %}</span>{% endif %}
@@ -58,7 +58,7 @@
     </section>{% endif %}
 
     <section class="cd-desafio" id="cm-desafio" aria-label="Desafío de la etapa">
-      <div class="cd-desafio-ic"><i class="fas fa-trophy"></i></div>
+      <div class="cd-desafio-ic">{% dibujo 'pru-simulacro' 52 %}</div>
       <div class="flex-grow-1">
         <small class="cd-k-etq">Desafío de la etapa</small>
         <h3>Simulacro tipo Icfes · {{ e.meta }}</h3>
@@ -67,10 +67,10 @@
           <button type="button" class="cm-btn" data-accion="simulacro"{% if not n_sim %} disabled{% endif %}><i class="fas fa-flag-checkered"></i>Empezar el simulacro</button></div>
       </div>
     </section>
-    <a class="cm-crear-enl" href="{% url 'concurso:camino_crear' %}?etapa={{ etapa }}"><i class="fas fa-sliders"></i><span><b>Crear simulacro</b><small>Escoge áreas, temas, cantidad de preguntas y tiempo, o usa un ensayo listo.</small></span><i class="fas fa-chevron-right"></i></a>
+    <a class="cm-crear-enl" href="{% url 'concurso:camino_crear' %}?etapa={{ etapa }}">{% dibujo 'pru-crear-simulacro' 44 %}<span><b>Crear simulacro</b><small>Escoge áreas, temas, cantidad de preguntas y tiempo, o usa un ensayo listo.</small></span><i class="fas fa-chevron-right"></i></a>
 
     {% if formato %}<details class="cm-icfes">
-      <summary><i class="fas fa-clipboard-list"></i><span><b>Formato de la prueba del Icfes</b><small>{{ formato.prueba }} · según la {{ formato.fuente }}</small></span><i class="fas fa-chevron-down cm-flecha"></i></summary>
+      <summary>{% dibujo 'pru-informe' 36 %}<span><b>Formato de la prueba del Icfes</b><small>{{ formato.prueba }} · según la {{ formato.fuente }}</small></span><i class="fas fa-chevron-down cm-flecha"></i></summary>
       <div class="cm-icfes-cuerpo">
         <div class="cm-icfes-pruebas">{% for f in formato.filas %}<div><b>{{ f.n }}</b><span>{{ f.nombre }}</span></div>{% endfor %}</div>
         <p class="cm-sub"><i class="fas fa-clock"></i> Tiempo: {{ formato.tiempo }}.{% if formato.nota %} {{ formato.nota }}{% endif %}</p>
