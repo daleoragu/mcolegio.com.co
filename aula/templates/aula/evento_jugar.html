@@ -33,6 +33,7 @@
   @keyframes respira { 0%,100% { transform:scale(.6); } 50% { transform:scale(1); } }
   #ol-aviso { position:absolute; left:50%; top:110px; transform:translateX(-50%); background:#212529; color:#fff; padding:6px 14px; border-radius:20px; font-size:.85rem; z-index:15; }
   #ol-aviso[hidden] { display:none; }
+  #ol-atascado[hidden] { display:none !important; }   /* .d-flex le gana al atributo hidden */
   .ol-cat { display:inline-block; border-radius:8px; padding:2px 8px; font-size:.75rem; font-weight:700; color:#fff; }
   @media (orientation: landscape) and (max-height: 600px) { #ol-zona { flex-direction:row; justify-content:center; align-items:center; gap:14px; } }
 </style>

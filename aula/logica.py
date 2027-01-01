@@ -5,6 +5,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from typing import Optional
 
 from django.db import transaction
+from django.db.models import Q
 from django.utils import timezone
 
 from .models import Aula, Criterio, Entrega, Instrumento, Nivel
@@ -1252,3 +1253,13 @@ def pdf_calificaciones(request, aula):
 
 def entrega_de(tarea, persona) -> Optional[Entrega]:
     return tarea.entregas.filter(**filtro_persona(persona)).first()
+
+
+def sin_entregar(tareas, persona):
+    """De estas tareas, las que el estudiante todavía debe: ni entregadas ni calificadas, o devueltas para corregir."""
+    tareas = list(tareas)
+    if persona is None:
+        return tareas
+    hechas = set(Entrega.objects.filter(tarea__in=tareas, **filtro_persona(persona)).exclude(estado='devuelta')
+                 .filter(Q(entregada__isnull=False) | Q(nota__isnull=False)).values_list('tarea_id', flat=True))
+    return [t for t in tareas if t.id not in hechas]

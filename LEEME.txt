@@ -1,36 +1,80 @@
-mejoras-mcolegio-0280
+mejoras-mcolegio-0281
 =====================
-Instale antes los zips anteriores hasta el 0279 (el 0277 y el 0278 traen migraciones).
-Este zip NO trae migraciones.
+Reemplaza al 0280: trae todo lo del 0280 más lo que se hizo en el otro chat (dibujos y menú de grupos).
+No copie después el 0280 ni los zips del otro chat: dañarían archivos que aquí ya están unidos.
+Instale antes los zips hasta el 0279 (el 0277 y el 0278 traen migraciones). Este NO trae migraciones.
 
 QUÉ TRAE
-1. Tareas del estudiante
-- En el Inicio y en el Muro de la clase, las tareas que ya entregó o que usted ya calificó dejan de salir
-  como pendientes. Si usted la devuelve para corregir, vuelve a salir.
-- «N por entregar» cuenta todas las que debe, también las que no tienen fecha.
+1. Del otro chat, ya unido
+- Dibujos en lugar de íconos: menú lateral, Pizarra, Inicio de la clase (docente y estudiante), Planeación
+  y la lista de documentos.
+- Los grupos se cambian solo desde «Mis grupos», en el menú lateral. Ya no sale la franja oscura de arriba.
 
-2. Boletín de preescolar
-- El aviso amarillo «Está escogido el formato de tabla…» ahora sí se quita al escoger «Por dimensiones».
-- Lo mismo con el aviso «Actualizar» de las olimpiadas.
-
-3. Mi Salón Virtual en portátiles
-- Los siete espacios y la cuenta caben en la barra de arriba sin cortarse.
-- La pestaña «Asesoría docente» se recoge al borde para no tapar botones y se abre al pasar el cursor.
-
-4. Análisis de preguntas
-- Las opciones con fracciones quedan más separadas.
+2. Del 0280, que en GitHub había quedado a medias
+- Las tareas ya entregadas o calificadas dejan de salir como pendientes en el Inicio y el Muro del estudiante.
+- Los siete espacios caben en la barra de arriba en portátiles.
+- Los avisos del boletín de preescolar y de las olimpiadas se quitan cuando deben.
+- La pestaña «Asesoría docente» se recoge al borde.
+- En Análisis de preguntas, las opciones con fracciones quedan más separadas.
 
 ARCHIVOS
 - aula/logica.py
+- aula/templates/aula/_cabecera_docente.html
+- aula/templates/aula/base_salon.html
 - aula/templates/aula/evento_jugar.html
 - aula/templates/aula/juego_analisis.html
 - aula/templates/aula/portada.html
+- aula/templates/aula/portada_docente.html
 - aula/views.py
+- materiales/templates/materiales/lista.html
+- materiales/views.py
 - notas/templates/notas/admin_tools/diseno_preescolar.html
+- salon_digital/espacios.py
+- salon_digital/static/salon_digital/iconos/art-caballete.webp
+- salon_digital/static/salon_digital/iconos/cie-molecula.webp
+- salon_digital/static/salon_digital/iconos/cie-planta.webp
+- salon_digital/static/salon_digital/iconos/con-apreton-manos.webp
+- salon_digital/static/salon_digital/iconos/con-archivador.webp
+- salon_digital/static/salon_digital/iconos/con-calendario.webp
+- salon_digital/static/salon_digital/iconos/con-candado.webp
+- salon_digital/static/salon_digital/iconos/con-carpeta.webp
+- salon_digital/static/salon_digital/iconos/con-corazon-manos.webp
+- salon_digital/static/salon_digital/iconos/con-escalera.webp
+- salon_digital/static/salon_digital/iconos/con-lupa.webp
+- salon_digital/static/salon_digital/iconos/con-meta.webp
+- salon_digital/static/salon_digital/iconos/con-portapapeles.webp
+- salon_digital/static/salon_digital/iconos/con-reunion.webp
+- salon_digital/static/salon_digital/iconos/con-silla-ruedas.webp
+- salon_digital/static/salon_digital/iconos/dep-cronometro.webp
+- salon_digital/static/salon_digital/iconos/dep-trofeo.webp
+- salon_digital/static/salon_digital/iconos/esc-birrete.webp
+- salon_digital/static/salon_digital/iconos/esc-colegio.webp
+- salon_digital/static/salon_digital/iconos/esc-mochila.webp
+- salon_digital/static/salon_digital/iconos/esc-tablero.webp
+- salon_digital/static/salon_digital/iconos/fil-buho.webp
+- salon_digital/static/salon_digital/iconos/ing-dialogo.webp
+- salon_digital/static/salon_digital/iconos/len-biblioteca.webp
+- salon_digital/static/salon_digital/iconos/len-cuaderno.webp
+- salon_digital/static/salon_digital/iconos/len-globo-dialogo.webp
+- salon_digital/static/salon_digital/iconos/len-lapiz.webp
+- salon_digital/static/salon_digital/iconos/len-libro.webp
+- salon_digital/static/salon_digital/iconos/len-megafono.webp
+- salon_digital/static/salon_digital/iconos/len-pergamino.webp
+- salon_digital/static/salon_digital/iconos/len-periodico.webp
+- salon_digital/static/salon_digital/iconos/len-sobre.webp
+- salon_digital/static/salon_digital/iconos/mat-cubo.webp
+- salon_digital/static/salon_digital/iconos/mat-dados.webp
+- salon_digital/static/salon_digital/iconos/mat-grafica.webp
+- salon_digital/static/salon_digital/iconos/soc-balanza.webp
+- salon_digital/static/salon_digital/iconos/tec-bombillo.webp
+- salon_digital/static/salon_digital/iconos/tec-computador.webp
+- salon_digital/static/salon_digital/iconos/tec-engranajes.webp
+- salon_digital/static/salon_digital/iconos/tec-tableta.webp
 - salon_digital/templates/salon_digital/base_salon.html
+- salon_digital/templates/salon_digital/inicio.html
 - static/css/asesoria.css
 
 DESPUÉS DE COPIAR
-- No hace falta migrar. Suba los cambios y despliegue como siempre.
+- No hace falta migrar. Suba los cambios y despliegue como siempre (los dibujos son estáticos).
 
 No incluye config/settings.py.
