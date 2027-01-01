@@ -1,0 +1,47 @@
+/* Estilos de los íconos (ver salon_digital/temas_iconos.py). Cada estilo define el cuadro donde va el dibujo.
+   «ico-tema ico-<estilo>» va en <html> cuando alguien lo escogió; «ico-<estilo>» en una tarjeta de muestra. */
+.ico-clasico { --ico-fondo: #2563eb; --ico-borde: 0; --ico-sombra: 0 2px 6px rgba(16, 24, 40, .15); --ico-lado: 78%; }
+.ico-minimalista { --ico-lado: 92%; --ico-fondo: #f5f7fa; --ico-borde: 1px solid #dde3ec; --ico-sombra: 0 1px 2px rgba(16, 24, 40, .05); --ico-tinta: #1f2937; }
+.ico-institucional { --ico-lado: 90%; --ico-fondo: var(--ico-colegio, #193661); --ico-borde: 0; --ico-sombra: 0 2px 6px rgba(16, 24, 40, .18); --ico-tinta: #fff; --ico-chip: var(--ico-colegio, #193661); }
+.ico-tresd { --ico-fondo: linear-gradient(160deg, #f3f7fd, #dfe9f8); --ico-borde: 1px solid #d5e1f3; --ico-sombra: 0 3px 8px rgba(37, 71, 120, .14); --ico-tinta: #1e3a8a; --ico-lado: 78%; }
+.ico-neorretro { --ico-lado: 90%; --ico-fondo: #fbeed3; --ico-borde: 2px solid #2a1a12; --ico-sombra: 3px 3px 0 #2a1a12; --ico-tinta: #2a1a12; }
+.ico-ciberpunk { --ico-lado: 96%; --ico-fondo: radial-gradient(circle at 30% 20%, #1a1440, #070b1c 75%); --ico-borde: 1px solid #7c3aed; --ico-sombra: 0 0 10px rgba(34, 211, 238, .45); --ico-tinta: #67e8f9; --ico-chip: #0b0f26; }
+.ico-tiza { --ico-lado: 96%; --ico-fondo: linear-gradient(145deg, #35684f, #274d3a); --ico-borde: 3px solid #9a6a3f; --ico-sombra: 0 2px 5px rgba(16, 24, 40, .25); --ico-tinta: #fdfdf6; --ico-chip: #2f5d46; }
+/* Ilustrados: la imagen ya trae su fondo y llena el cuadro */
+.ico-lleno { --ico-fondo: #e5e7eb; --ico-borde: 0; --ico-sombra: 0 3px 9px rgba(16, 24, 40, .2); --ico-tinta: #334155; --ico-lado: 100%; }
+
+html.ico-tema :is(.icon-container, .esp-lat a .ficha, .ini-esp .ic, .pd-tile .ic, .po-tile .ic, .cr-ico, .pl-ico, .cd-sello, .cm-sello, .cd-lado-ic, .cd-desafio-ic, .cd-esc-cargo-ic, .cd-esc-ic, .cd-mia-ic) {
+  background: var(--ico-fondo) !important; border: var(--ico-borde); box-shadow: var(--ico-sombra) !important; color: var(--ico-tinta) !important; }
+html.ico-tema :is(.icon-container, .esp-lat a .ficha, .ini-esp .ic, .pd-tile .ic, .po-tile .ic, .cr-ico, .pl-ico, .cd-sello, .cm-sello, .cd-lado-ic, .cd-desafio-ic, .cd-esc-cargo-ic, .cd-esc-ic, .cd-mia-ic) i { color: var(--ico-tinta) !important; }
+html.ico-tema .app-icon .icon-container > img.dib,
+html.ico-tema :is(.icon-container, .esp-lat a .ficha, .ini-esp .ic, .pd-tile .ic, .po-tile .ic, .cr-ico, .pl-ico, .cd-sello, .cm-sello, .cd-lado-ic, .cd-desafio-ic, .cd-esc-cargo-ic, .cd-esc-ic, .cd-mia-ic) img {
+  width: var(--ico-lado, 90%); height: var(--ico-lado, 90%); object-fit: contain; filter: none; }
+html.ico-tema.ico-lleno :is(.icon-container, .esp-lat a .ficha, .ini-esp .ic, .pd-tile .ic, .po-tile .ic, .cr-ico, .pl-ico, .cd-sello, .cm-sello, .cd-lado-ic, .cd-desafio-ic, .cd-esc-cargo-ic, .cd-esc-ic, .cd-mia-ic) { overflow: hidden; }
+html.ico-tema.ico-lleno .icon-container.con-globo { overflow: visible; }
+html.ico-tema.ico-lleno .icon-container.con-globo > img { border-radius: 22%; }
+
+/* Trazos claros: fuera de un cuadro necesitan su propio fondo para verse sobre la página blanca */
+html.ico-tema img:is([src*="/iconos/institucional/"], [src*="/iconos/ciberpunk/"], [src*="/iconos/tiza/"]) { background: var(--ico-chip); border-radius: 22%; }
+html.ico-tema :is(.icon-container, .esp-lat a .ficha, .ini-esp .ic, .pd-tile .ic, .po-tile .ic, .cr-ico, .pl-ico, .cd-sello, .cm-sello, .cd-lado-ic, .cd-desafio-ic, .cd-esc-cargo-ic, .cd-esc-ic, .cd-mia-ic) img { background: none !important; }
+html.ico-tema.ico-lleno img:is([src*="/iconos/anime/"], [src*="/iconos/realista/"], [src*="/iconos/animado/"], [src*="/iconos/acuarela/"], [src*="/iconos/papel/"]) { border-radius: 22%; }
+
+/* Trazos oscuros sobre el tablero o la pestaña azul de asesoría: llevan un cuadro claro */
+html:is(.ico-minimalista, .ico-neorretro) :is(.as-boton, .pz b) > img { background: #fbf7ee; border-radius: 22%; }
+
+/* Página para escoger el estilo */
+.ei-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.ei-op { display: block; width: 100%; text-align: left; background: #fff; border: 2px solid #e3e8f0; border-radius: 18px; padding: 16px; color: #0f172a; transition: border-color .15s, box-shadow .15s; }
+.ei-op:hover, .ei-op:focus-visible { border-color: #94a3b8; box-shadow: 0 6px 18px rgba(15, 31, 61, .1); outline: none; }
+.ei-op[aria-pressed="true"] { border-color: #15803d; box-shadow: 0 0 0 3px rgba(21, 128, 61, .15); }
+.ei-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ei-cab b { font-size: 1.08rem; }
+.ei-marca { font-size: .76rem; font-weight: 700; border-radius: 999px; padding: 3px 10px; background: #dcfce7; color: #166534; white-space: nowrap; }
+.ei-marca.col { background: #e0e7ff; color: #3730a3; }
+.ei-op small { display: block; color: #475569; margin: 4px 0 12px; line-height: 1.35; min-height: 2.7em; }
+.ei-muestra { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.ei-cuadro { aspect-ratio: 1; border-radius: 22%; display: grid; place-items: center; overflow: hidden; background: var(--ico-fondo); border: var(--ico-borde); box-shadow: var(--ico-sombra); }
+.ei-cuadro img { width: var(--ico-lado, 90%); height: var(--ico-lado, 90%); object-fit: contain; background: none !important; }
+.ico-clasico .ei-cuadro:nth-child(1) { background: #4338ca; } .ico-clasico .ei-cuadro:nth-child(2) { background: #2563eb; }
+.ico-clasico .ei-cuadro:nth-child(3) { background: #0d6efd; } .ico-clasico .ei-cuadro:nth-child(4) { background: #db2777; }
+.ico-clasico .ei-cuadro:nth-child(5) { background: #1d4ed8; } .ico-clasico .ei-cuadro:nth-child(6) { background: #d97706; }
+.ei-todos { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 16px; margin-bottom: 18px; }

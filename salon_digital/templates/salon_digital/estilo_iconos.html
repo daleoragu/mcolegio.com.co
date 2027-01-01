@@ -1,0 +1,23 @@
+{% extends base %}{% load static %}
+{% block titulo %}Estilo de los íconos{% endblock %}{% block title %}Estilo de los íconos{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'salon_digital/iconos/temas.css' %}">
+<div class="container py-4" style="max-width:1080px;--ico-colegio:{{ color_colegio }}">
+  {% if volver %}<a href="{{ volver }}" class="text-decoration-none d-inline-block mb-2"><i class="fas fa-arrow-left me-1"></i>Volver</a>{% endif %}
+  <h1 class="h3 fw-bold mb-1">Estilo de los íconos</h1>
+  <p class="text-muted mb-3">Toque el que más le guste. Solo cambia cómo los ve usted; todo lo demás queda igual.</p>
+  <form method="post">{% csrf_token %}
+    {% if volver %}<input type="hidden" name="volver" value="{{ volver }}">{% endif %}
+    {% if administra %}<div class="ei-todos form-check ps-5"><input class="form-check-input" type="checkbox" name="todos" value="1" id="ei-todos">
+      <label class="form-check-label" for="ei-todos"><b>Dejarlo como estilo inicial de todo el colegio.</b> Lo verán docentes, estudiantes y familias que no hayan escogido uno; cada quien puede cambiarlo.</label></div>{% endif %}
+    <div class="ei-rejilla">
+      {% for o in opciones %}<button type="submit" name="tema" value="{{ o.clave }}" class="ei-op ico-{{ o.clave }}{% if o.lleno %} ico-lleno{% endif %}" aria-pressed="{{ o.en_uso|yesno:'true,false' }}">
+        <span class="ei-cab"><b>{{ o.nombre }}</b>{% if o.en_uso %}<span class="ei-marca"><i class="fas fa-check me-1"></i>En uso</span>{% elif o.del_colegio %}<span class="ei-marca col">El del colegio</span>{% endif %}</span>
+        <small>{{ o.descripcion }}</small>
+        <span class="ei-muestra">{% for u in o.muestra %}<span class="ei-cuadro"><img src="{{ u }}" alt="" width="60" height="60" loading="lazy"></span>{% endfor %}</span>
+      </button>{% endfor %}
+    </div>
+    {% if propio %}<p class="mt-3 mb-0"><button type="submit" name="tema" value="" class="btn btn-link p-0">Usar el estilo que tenga el colegio</button></p>{% endif %}
+  </form>
+</div>
+{% endblock %}

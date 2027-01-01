@@ -1,4 +1,4 @@
-{% load static auth_extras %}<!DOCTYPE html>
+{% load static auth_extras dibujos %}<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -131,7 +131,7 @@ footer.pie{color:var(--tenue);font-size:.86rem;padding:28px 0;border-top:1px sol
 </style>
 {% block extra_css %}{% endblock %}
 {% if lateral_menu %}<script>try{if(localStorage.getItem('esp-lat')==='min')document.documentElement.classList.add('esp-lat-min')}catch(e){}</script>{% endif %}
-</head>
+{% estilo_iconos %}</head>
 <body class="{% if espacios_menu %}con-abajo{% endif %}{% if lateral_menu %} con-lat{% endif %}">
 
 <nav class="navbar navbar-salon py-2 mb-3">
@@ -156,6 +156,7 @@ footer.pie{color:var(--tenue);font-size:.86rem;padding:28px 0;border-top:1px sol
           <li><a class="dropdown-item" href="{% url 'salon_digital:mi_cuenta' %}">Mi cuenta y plan</a></li>
           <li><a class="dropdown-item fw-semibold" href="{% url 'salon_digital:planes' %}">💳 Planes y pagos</a></li>
           <li><a class="dropdown-item" href="{% url 'aula:compartidos' %}">📥 Compartido conmigo</a></li>
+          <li><a class="dropdown-item" href="{% url 'notas:estilo_iconos' %}?volver={{ request.path|urlencode }}">🎨 Estilo de los íconos</a></li>
           <li><a class="dropdown-item" href="{% url 'salon_digital:app_instalar' %}">📲 Instalar la app</a></li>
           <li><a class="dropdown-item" href="/copias/?volver={{ request.path|urlencode }}">Copia de seguridad</a></li>
           <li><a class="dropdown-item" href="{% url 'salon_digital:ayuda' %}">Ayuda</a></li>

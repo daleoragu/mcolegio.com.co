@@ -177,11 +177,11 @@ FICHAS = {
 
 
 def _con_ficha(item):
-    from django.templatetags.static import static
+    from . import dibujos
     if item['nombre'] not in FICHAS:
         return item
     dibujo, color = FICHAS[item['nombre']]
-    return {**item, 'tema': {'color': color, 'dibujo': static(f'salon_digital/iconos/{dibujo}.webp')}}
+    return {**item, 'tema': {'color': color, 'dibujo': dibujos.url(dibujo)}}
 
 
 # Pantallas de trabajo a lo ancho (editores): sin menú lateral, para no tapar sus barras.
