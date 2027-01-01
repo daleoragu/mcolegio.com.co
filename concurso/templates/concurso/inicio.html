@@ -1,5 +1,5 @@
 {% extends base %}
-{% load static %}
+{% load static dibujos %}
 {% block page_title %}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'concurso/concurso.css' %}">
@@ -11,17 +11,17 @@
 
   <div class="cd-k-barra">
     <div class="cd-explorar">
-      <button type="button" class="cd-explorar-btn" data-accion="explorar" aria-expanded="false" aria-controls="cd-explorar-menu"><i class="fas fa-compass"></i><span class="cd-exp-txt"><small>Escoja qué capacitación quiere tomar</small><b id="cd-exp-actual">{{ ruta_nombre }}</b></span><i class="fas fa-chevron-down"></i></button>
+      <button type="button" class="cd-explorar-btn" data-accion="explorar" aria-expanded="false" aria-controls="cd-explorar-menu">{% dibujo 'cap-conozca' 34 %}<span class="cd-exp-txt"><small>Escoja qué capacitación quiere tomar</small><b id="cd-exp-actual">{{ ruta_nombre }}</b></span><i class="fas fa-chevron-down"></i></button>
       <div class="cd-explorar-menu" id="cd-explorar-menu" hidden>
-        <div class="cd-exp-cab"><b><i class="fas fa-graduation-cap me-1"></i>¿Qué capacitación quiere tomar?</b><a href="{% url 'concurso:escoger' %}">Ver todas con su enlace<i class="fas fa-arrow-right ms-1"></i></a></div>
+        <div class="cd-exp-cab"><b>{% dibujo 'pro-capacitaciones' 24 'me-1' %}¿Qué capacitación quiere tomar?</b><a href="{% url 'concurso:escoger' %}">Ver todas con su enlace<i class="fas fa-arrow-right ms-1"></i></a></div>
         <div class="cd-exp-grupos" role="tablist" aria-label="Tipo de curso">
-          {% for g in catalogo %}<button type="button" class="cd-grupo{% if forloop.first %} activa{% endif %}" data-grupo="{{ g.id }}" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"><i class="fas {{ g.icono }}"></i><span>{{ g.nombre }}</span><i class="fas fa-chevron-right"></i></button>{% endfor %}
+          {% for g in catalogo %}<button type="button" class="cd-grupo{% if forloop.first %} activa{% endif %}" data-grupo="{{ g.id }}" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{% dibujo g.dibujo 30 %}<span>{{ g.nombre }}</span><i class="fas fa-chevron-right"></i></button>{% endfor %}
         </div>
         <div class="cd-exp-cursos">
           {% for g in catalogo %}<div class="cd-grupo-cuerpo" data-grupo-cuerpo="{{ g.id }}"{% if not forloop.first %} hidden{% endif %}>
             {% for c in g.cursos %}<div class="cd-exp-curso">
-              <div class="cd-exp-curso-tit"><i class="fas {{ c.icono }}"></i><div><b>{{ c.nombre }}</b><small>{{ c.descripcion }}</small></div></div>
-              {% for r in c.items %}<div class="cd-exp-fila"><a class="cd-exp-mod" href="{{ r.url }}" data-ruta="{{ r.id }}" title="{{ r.nombre }}"><i class="fas {{ r.icono }}"></i><span><b>{{ r.corto }}</b><small>{{ r.n }} preguntas{% if not r.completa %} · <span class="cd-exp-prep">{{ r.listas }} de {{ r.componentes|length }} listas</span>{% endif %}</small></span><span class="cd-exp-pct" data-ruta-pct="{{ r.id }}"></span></a><button type="button" class="cd-exp-copiar" data-copiar="{{ r.url }}" title="Copiar el enlace de esta capacitación" aria-label="Copiar el enlace de {{ r.nombre }}"><i class="fas fa-link"></i></button></div>{% endfor %}
+              <div class="cd-exp-curso-tit">{% dibujo c.dibujo 30 %}<div><b>{{ c.nombre }}</b><small>{{ c.descripcion }}</small></div></div>
+              {% for r in c.items %}<div class="cd-exp-fila"><a class="cd-exp-mod" href="{{ r.url }}" data-ruta="{{ r.id }}" title="{{ r.nombre }}">{% dibujo r.dibujo 30 %}<span><b>{{ r.corto }}</b><small>{{ r.n }} preguntas{% if not r.completa %} · <span class="cd-exp-prep">{{ r.listas }} de {{ r.componentes|length }} listas</span>{% endif %}</small></span><span class="cd-exp-pct" data-ruta-pct="{{ r.id }}"></span></a><button type="button" class="cd-exp-copiar" data-copiar="{{ r.url }}" title="Copiar el enlace de esta capacitación" aria-label="Copiar el enlace de {{ r.nombre }}"><i class="fas fa-link"></i></button></div>{% endfor %}
             </div>{% empty %}<div class="cd-vacio"><i class="fas fa-seedling d-block"></i><b>{{ g.pronto }}</b><div class="small text-muted mt-1">Usarán la misma barra de dominio, las metas diarias y el contador de tiempo.</div></div>{% endfor %}
           </div>{% endfor %}
         </div>
@@ -31,7 +31,7 @@
   </div>
 
   {% if not ruta_elegida %}<section class="cd-elegir" id="cd-elegir" aria-labelledby="cd-elegir-tit">
-    <h2 class="cd-elegir-tit" id="cd-elegir-tit"><i class="fas fa-hand-pointer me-2"></i>Escoja qué capacitación quiere tomar</h2>
+    <h2 class="cd-elegir-tit" id="cd-elegir-tit">{% dibujo 'cap-situacional' 34 'me-2' %}Escoja qué capacitación quiere tomar</h2>
     <p class="small text-muted mb-2">Hay capacitación para todos los cargos. Cada una tiene su propio enlace: puede abrirla aquí mismo o copiar el enlace para guardarlo o compartirlo. Después la cambia cuando quiera con el botón de arriba.</p>
     {% include 'concurso/includes/_escoger.html' %}
   </section>{% endif %}
@@ -52,7 +52,7 @@
         <div class="cd-uk-grid" id="cd-comps"></div>
 
         <section class="cd-desafio" id="cd-desafio" aria-label="Desafío del curso">
-          <div class="cd-desafio-ic"><i class="fas fa-trophy"></i></div>
+          <div class="cd-desafio-ic">{% dibujo 'pru-simulacro' 52 %}</div>
           <div class="flex-grow-1">
             <small class="cd-k-etq">Desafío del curso</small>
             <h3>Simulacro con tiempo</h3>
@@ -71,7 +71,7 @@
               </select>
               <button class="btn btn-outline-success" data-accion="sim-cnsc" title="Bloques en el orden de la prueba de la convocatoria elegida"><i class="fas fa-file-signature me-1"></i>Tipo prueba escrita</button>
             </div>
-            <a class="cd-crear-ir mt-2" href="#crear" data-accion="crear"><i class="fas fa-sliders"></i><span><b>Crear simulacro</b><small>Ensayos listos, refuerzo de lo que más le cuesta y simulacros a su medida: unidades, temas, cantidad, tiempo y cuándo ver las respuestas.</small></span><i class="fas fa-chevron-right"></i></a>
+            <a class="cd-crear-ir mt-2" href="#crear" data-accion="crear">{% dibujo 'pru-crear-simulacro' 40 %}<span><b>Crear simulacro</b><small>Ensayos listos, refuerzo de lo que más le cuesta y simulacros a su medida: unidades, temas, cantidad, tiempo y cuándo ver las respuestas.</small></span><i class="fas fa-chevron-right"></i></a>
             <p class="small text-muted mt-1 mb-0"><b>Tipo prueba escrita:</b> las preguntas salen por bloques, como en la prueba de la convocatoria que elija, y al final le dice si alcanzaría el mínimo de la prueba eliminatoria de ese año (2026: 60 docentes y 70 directivos; 2016: 70 y 80). Son preguntas propias de mcolegio, no de la CNSC ni del ICFES.</p>
           </div>
         </section>
@@ -99,6 +99,7 @@
   </div>
 </div>
 {{ progreso|json_script:"cd-progreso" }}
+{{ dibujos|json_script:"cd-dibujos" }}
 {{ rutas|json_script:"cd-rutas-datos" }}
 {{ guias|json_script:"cd-guias" }}
 {{ normas_unidad|json_script:"cd-normas-unidad" }}

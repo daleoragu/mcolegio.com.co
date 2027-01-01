@@ -377,6 +377,7 @@ from notas.estadisticas_logic import (
 )
 from notas.estadisticas_observador import contar_observador, contar_automaticas
 from ..permisos import es_admin, es_admin_usuario, es_docente_usuario
+from ..anos import ano_en_uso
 
 
 def es_docente_o_superuser(user):
@@ -413,7 +414,7 @@ def panel_estadisticas_vista(request):
         'sedes_filtro': list(Sede.objects.filter(colegio=request.colegio, activa=True)),
         'periodos': periodos,
         'anos_lectivos': anos_lectivos,
-        'ano_actual': datetime.date.today().year,
+        'ano_actual': ano_en_uso(request),
         'colegio': request.colegio,
         'areas': areas,
         'materias': materias,

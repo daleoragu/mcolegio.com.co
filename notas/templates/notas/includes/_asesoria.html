@@ -1,8 +1,8 @@
-{% load static %}{% if mostrar %}
+{% load static dibujos %}{% if mostrar %}
 {{ datos|json_script:"asesoria-datos" }}
 <link rel="stylesheet" href="{% static 'css/asesoria.css' %}">
 <button type="button" class="as-boton" id="as-boton" aria-haspopup="dialog" aria-controls="as-panel" title="Asesoría docente: le explico esta página">
-  <i class="fas fa-chalkboard-user" aria-hidden="true"></i><span>Asesoría docente</span>
+  {% dibujo 'pro-asesoria' 28 %}<span>Asesoría docente</span>
 </button>
 <div class="as-panel" id="as-panel" role="dialog" aria-modal="false" aria-labelledby="as-titulo" hidden>
   <div class="as-cab">

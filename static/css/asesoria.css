@@ -2,7 +2,7 @@
 .as-boton { position:fixed; right:0; top:42%; z-index:1045; display:flex; align-items:center; gap:8px; border:0;
             background:#1e2a78; color:#fff; font-weight:700; font-size:.85rem; padding:10px 12px; border-radius:12px 0 0 12px;
             box-shadow:0 4px 16px rgba(15,23,42,.25); writing-mode:vertical-rl; transform:rotate(180deg); cursor:pointer; }
-.as-boton i { transform:rotate(90deg); font-size:1rem; }
+.as-boton img { transform:rotate(180deg); }
 .as-boton:hover, .as-boton:focus-visible { background:#151f5c; outline:3px solid #fcd34d; outline-offset:2px; }
 .as-boton.as-nuevo::after { content:''; position:absolute; top:-4px; left:-4px; width:12px; height:12px; border-radius:50%; background:#f59f00;
                             box-shadow:0 0 0 0 rgba(245,159,0,.7); animation:as-pulso 1.8s infinite; }
@@ -58,7 +58,7 @@ body.as-quees, body.as-quees * { cursor:help !important; }
    (y unos segundos al llegar, mientras no se haya usado) */
 @media (min-width: 576px) {
   .as-boton { padding:12px 4px; gap:0; font-size:.8rem; border-radius:10px 0 0 10px; transition:padding .2s; }
-  .as-boton i { font-size:.95rem; }
+  .as-boton img { width:24px; height:24px; }
   .as-boton span { max-height:0; overflow:hidden; white-space:nowrap; transition:max-height .25s, margin .25s; }
   .as-boton:hover, .as-boton:focus-visible { padding:12px 10px; }
   .as-boton:hover span, .as-boton:focus-visible span { max-height:160px; margin-inline:6px 0; }

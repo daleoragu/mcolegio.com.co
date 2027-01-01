@@ -22,6 +22,14 @@
         return out.join('').replace(/(<br>)+(<table)/g, '$2');
     };
     const HOY = raiz.dataset.hoy;
+    // Dibujos de mcolegio: k = por su clave, u = de cada unidad, r = de cada capacitación. Son adornos (alt vacío).
+    const DIB = JSON.parse((document.getElementById('cd-dibujos') || {}).textContent || 'null') || {k: {}, u: {}, r: {}};
+    const img = (u, px, cl) => u ? `<img class="dib flex-shrink-0 ${cl || ''}" src="${esc(u)}" alt="" width="${px}" height="${px}" decoding="async">` : '';
+    const dib = (k, px, cl) => img(DIB.k[k], px, cl);
+    // Lo que se aprende en cada paso o en cada pestaña del material, con su dibujo (lo demás conserva su ícono).
+    const DIB_IC = {'fa-person-chalkboard': 'pro-diapositivas', 'fa-atom': 'pro-orbita', 'fa-book-open': 'cap-guias', 'fa-play': 'cap-video',
+        'fa-bolt': 'pru-reto', 'fa-scale-balanced': 'cap-normativa', 'fa-landmark': 'esc-colegio', 'fa-folder-open': 'con-carpeta'};
+    const icono = (ic, px) => dib(DIB_IC[ic], px) || `<i class="fas ${ic}"></i>`;
     const RUTAS = JSON.parse(document.getElementById('cd-rutas-datos').textContent);
     const GUIAS = JSON.parse((document.getElementById('cd-guias') || {}).textContent || '{}');
     const NORMAS_U = JSON.parse((document.getElementById('cd-normas-unidad') || {}).textContent || '{}');
@@ -128,7 +136,7 @@
               <div class="small text-muted">Meta diaria
                 <select class="form-select form-select-sm d-inline-block w-auto py-0 ms-1" id="cd-meta" aria-label="Meta diaria en minutos">
                   ${[10, 15, 20, 30, 45, 60, 90, 120].map(m => `<option value="${m}" ${m === meta ? 'selected' : ''}>${m} min</option>`).join('')}</select></div>
-              <div class="cd-hoy-datos"><span><i class="fas fa-fire"></i><b>${r}</b> ${r === 1 ? 'día' : 'días'} de racha</span><span><i class="fas fa-clock"></i><b>${semana}</b> min esta semana</span></div>
+              <div class="cd-hoy-datos"><span>${dib('pru-racha', 24, 'me-1')}<b>${r}</b> ${r === 1 ? 'día' : 'días'} de racha</span><span>${dib('pru-meta', 24, 'me-1')}<b>${semana}</b> min esta semana</span></div>
             </div>
             <div class="cd-semana" aria-label="Minutos de estudio de los últimos 7 días">${dias.map(f => {
                 const m = minDia(f), h = Math.round(m / maxMin * 100);
@@ -365,7 +373,7 @@
         return `<li class="${cl}"><a href="${esc(p.href)}"${p.ext ? ' target="_blank" rel="noopener"' : ''}>${dentro}</a></li>`;
     }
     const iconoPaso = (p, cl) => p.reto ? `<span class="cd-cu ${NIVELES[p.n].id}"><i class="fas ${NIVELES[p.n].icono}"></i></span>`
-        : `<span class="${cl} ${p.hecho ? 'hecho' : ''}"><i class="fas ${p.hecho ? 'fa-check' : p.ic}"></i></span>`;
+        : `<span class="${cl} ${p.hecho ? 'hecho' : ''}${p.nd ? ' nd' : ''}">${icono(p.ic, 28)}${p.hecho ? '<i class="fas fa-check cd-listo"></i>' : ''}</span>`;
     const ladoPaso = (p, activo) => enlacePaso(p, activo ? 'activa' : '',
         `${iconoPaso(p, 'cd-lado-pic')}<span class="cd-lado-txt"><span>${esc(p.nom)}${p.sub ? ': ' + esc(p.sub) : ''}</span><small>${esc(p.det)}</small></span>`);
 
@@ -397,13 +405,13 @@
             cuerpo = `<nav class="cd-lado-lista" aria-label="Unidades del curso">
                 <a href="${urlCurso()}" data-accion="modulo" class="cd-lado-u ${!P && iu < 0 && !crear ? 'activa' : ''}"><small>Curso</small><span>Resumen y dominio del curso</span></a>
                 ${r.componentes.map((c, i) => `<a href="${urlUnidad(c.id)}" data-unidad="${esc(c.id)}" class="cd-lado-u ${i === iu && !sim ? 'activa' : ''}"><small>Unidad ${i + 1}</small><span>${esc(c.nombre)}</span>${enPrep(c) ? '<span class="cd-lado-prep"><i class="fas fa-person-digging me-1"></i>En preparación</span>' : `<i class="cd-lado-barra" title="${pctComp(c)}% de dominio"><b style="width:${pctComp(c)}%"></b></i>`}</a>`).join('')}
-                <a href="${urlCurso()}#cd-desafio" data-accion="ir-sim" class="cd-lado-u ${sim && !crear ? 'activa' : ''}"><small>Desafío del curso</small><span><i class="fas fa-trophy me-1"></i>Simulacro con tiempo</span></a>
-                <a href="${urlCurso()}#crear" data-accion="crear" class="cd-lado-u ${crear && !P ? 'activa' : ''}"><small>A su medida</small><span><i class="fas fa-sliders me-1"></i>Crear simulacro</span></a></nav>`;
+                <a href="${urlCurso()}#cd-desafio" data-accion="ir-sim" class="cd-lado-u ${sim && !crear ? 'activa' : ''}"><small>Desafío del curso</small><span>${dib('pru-simulacro', 22, 'me-1')}Simulacro con tiempo</span></a>
+                <a href="${urlCurso()}#crear" data-accion="crear" class="cd-lado-u ${crear && !P ? 'activa' : ''}"><small>A su medida</small><span>${dib('pru-crear-simulacro', 22, 'me-1')}Crear simulacro</span></a></nav>`;
         }
         caja.classList.toggle('abierto', ladoAbierto);
         caja.innerHTML = `<button type="button" class="cd-lado-abrir" data-accion="lado-movil" aria-expanded="${ladoAbierto}"><i class="fas fa-bars"></i><span>${esc(etq)}</span><i class="fas fa-chevron-down"></i></button>
             <div class="cd-lado-cuerpo">
-              <div class="cd-lado-cab"><span class="cd-lado-ic"><i class="fas ${esc(r.icono)}"></i></span>
+              <div class="cd-lado-cab"><span class="cd-lado-ic">${img(DIB.r[r.id], 44)}</span>
                 <div class="cd-lado-cab-txt"><a href="${urlCurso()}" data-accion="modulo">${esc(r.nombre)}</a><small>${r.componentes.length} unidades · ${dominio(r).pct}% de dominio</small></div></div>
               ${cuerpo}</div>`;
     }
@@ -411,9 +419,9 @@
     function pintarTira() {
         const caja = $('#cd-tira'); if (!caja) return;
         const r = racha(), n = prog.dias[HOY] || 0;
-        caja.innerHTML = `<span title="Días seguidos estudiando"><i class="fas fa-fire"></i><b>${r}</b> ${r === 1 ? 'día' : 'días'} de racha</span>
-            <span title="Minutos de estudio hoy y su meta diaria"><i class="fas fa-clock"></i><b>${minDia(HOY)}</b> de ${prog.meta} min hoy</span>
-            <span title="Preguntas respondidas hoy"><i class="fas fa-circle-check"></i><b>${n}</b> ${n === 1 ? 'pregunta' : 'preguntas'} hoy</span>`;
+        caja.innerHTML = `<span title="Días seguidos estudiando">${dib('pru-racha', 24)}<b>${r}</b> ${r === 1 ? 'día' : 'días'} de racha</span>
+            <span title="Minutos de estudio hoy y su meta diaria">${dib('pru-meta', 24)}<b>${minDia(HOY)}</b> de ${prog.meta} min hoy</span>
+            <span title="Preguntas respondidas hoy">${dib('pru-preguntas', 24)}<b>${n}</b> ${n === 1 ? 'pregunta' : 'preguntas'} hoy</span>`;
     }
 
     // «Arme su simulacro»: unidades y temas a escoger, cantidad, tiempo y cuándo ver las respuestas.
@@ -472,25 +480,25 @@
         const debiles = con.flatMap(c => temasC(c)).filter(x => nivel(x.k) <= 2 && qs.some(q => q.c === x.c && q.t === x.t));
         const sims = prog.sim.filter(s => s.r === ruta), pcts = sims.map(s => Math.round(s.a / s.n * 100));
         const prom = pcts.length ? Math.round(pcts.slice(-5).reduce((a, b) => a + b, 0) / Math.min(5, pcts.length)) : null;
-        const tarjeta = (ic, tit, det, attrs, pri, clase) => `<article class="cd-ens ${clase || ''}"><i class="fas ${ic}"></i>
+        const tarjeta = (ic, tit, det, attrs, pri, clase) => `<article class="cd-ens ${clase || ''}">${ic}
             <div><b>${tit}</b><small>${det}</small></div>
             <button type="button" class="btn ${pri ? 'btn-primary' : 'btn-outline-primary'} btn-sm" ${attrs}>Empezar</button></article>`;
         const nTotal = Math.min(40, qs.length);
         caja.innerHTML = `<nav class="cd-k-migas" aria-label="Ubicación"><a href="${urlCurso()}" data-accion="modulo">Concurso docente: ${esc(r.nombre)}</a><i class="fas fa-chevron-right"></i><span>Crear simulacro</span></nav>
-            <h2 class="cd-k-h"><i class="fas fa-sliders me-2"></i>Crear simulacro</h2>
+            <h2 class="cd-k-h">${dib('pru-crear-simulacro', 44, 'me-2')}Crear simulacro</h2>
             <p class="text-muted">Arme su propio ensayo: escoja las unidades y los temas, cuántas preguntas, cuánto tiempo y cuándo ver las respuestas. O empiece con un ensayo listo.</p>
             <h3 class="cd-k-sub mt-0">Ensayos listos</h3>
             <div class="cd-ens-grid">
-              ${tarjeta('fa-file-signature', 'Tipo prueba escrita · Modelo 2026', `Bloques en el orden de la prueba y, al final, si alcanzaría el mínimo eliminatorio. ${nTotal} preguntas · 2 min por pregunta.`,
+              ${tarjeta(dib('pru-simulacro', 44), 'Tipo prueba escrita · Modelo 2026', `Bloques en el orden de la prueba y, al final, si alcanzaría el mínimo eliminatorio. ${nTotal} preguntas · 2 min por pregunta.`,
                   `data-accion="sim-cnsc" data-modelo="2026" data-n="${nTotal}" data-t="120"`, true, 'full')}
-              ${tarjeta('fa-flag-checkered', 'Ensayo completo del curso', `Todas las unidades por igual. ${nTotal} preguntas · 2 min por pregunta · respuestas al final.`,
+              ${tarjeta(dib('pro-capacitaciones', 44), 'Ensayo completo del curso', `Todas las unidades por igual. ${nTotal} preguntas · 2 min por pregunta · respuestas al final.`,
                   `data-accion="ensayo" data-comps="${esc(todos)}" data-n="${nTotal}" data-t="120" data-retro="final" data-titulo="Ensayo completo del curso"`, true)}
-              ${debiles.length ? tarjeta('fa-dumbbell', 'Refuerce lo que más le cuesta', `${debiles.length} ${debiles.length === 1 ? 'tema' : 'temas'} sin dominar todavía. 20 preguntas · respuesta después de cada una.`,
+              ${debiles.length ? tarjeta(dib('pru-repasar', 44), 'Refuerce lo que más le cuesta', `${debiles.length} ${debiles.length === 1 ? 'tema' : 'temas'} sin dominar todavía. 20 preguntas · respuesta después de cada una.`,
                   `data-accion="ensayo" data-temas="${esc(debiles.map(x => x.k).join(','))}" data-n="20" data-retro="cada" data-titulo="Refuerzo de lo que más le cuesta"`, false, 'debil') : ''}
-              ${tarjeta('fa-bolt', 'Ensayo exprés', '10 preguntas de todo el curso · 1,5 min por pregunta · respuestas al final.',
+              ${tarjeta(dib('pru-reto', 44), 'Ensayo exprés', '10 preguntas de todo el curso · 1,5 min por pregunta · respuestas al final.',
                   `data-accion="ensayo" data-comps="${esc(todos)}" data-n="10" data-t="90" data-retro="final" data-titulo="Ensayo exprés"`)}
               ${con.map(c => { const k = qs.filter(q => q.c === c.id).length, i = r.componentes.indexOf(c);
-                  return tarjeta('fa-layer-group', `Ensayo de la unidad ${i + 1}`, `${esc(c.nombre)} · ${Math.min(15, k)} preguntas · 2 min por pregunta`,
+                  return tarjeta(img(DIB.u[c.id], 44), `Ensayo de la unidad ${i + 1}`, `${esc(c.nombre)} · ${Math.min(15, k)} preguntas · 2 min por pregunta`,
                       `data-accion="ensayo" data-comps="${esc(c.id)}" data-n="15" data-t="120" data-retro="final" data-titulo="${esc('Ensayo · ' + c.nombre)}"`); }).join('')}
             </div>
             <h3 class="cd-k-sub">Arme el suyo</h3>
@@ -543,7 +551,7 @@
             const ts = temasC(c), x = e.porComp[c.id] || {total: 0}, esRec = c === rec;
             return `<div class="cd-uk${esRec ? ' rec' : ''}">
                 ${esRec ? '<div class="cd-uk-rec"><i class="fas fa-location-arrow me-1"></i>¡A continuación para usted!</div>' : ''}
-                <a class="cd-uk-tit" href="${urlUnidad(c.id)}" data-unidad="${esc(c.id)}"><b>Unidad ${i + 1}</b><span>${esc(c.nombre)}</span></a>
+                <a class="cd-uk-tit" href="${urlUnidad(c.id)}" data-unidad="${esc(c.id)}">${img(DIB.u[c.id], 46)}<div><b>Unidad ${i + 1}</b><span>${esc(c.nombre)}</span></div></a>
                 ${enPrep(c) ? '<div class="cd-uk-prep"><i class="fas fa-person-digging"></i><span><b>En preparación.</b> Pronto tendrá guías, videos y preguntas.</span></div>'
                     : `<div class="cd-uk-fila">${ts.map(cuadro).join('')}${estrella(c, x.total)}</div>
                 <small class="text-muted">${pctComp(c)}% de dominio · ${ts.length} ${ts.length === 1 ? 'tema' : 'temas'} · ${x.total} preguntas</small>`}
@@ -554,7 +562,7 @@
         // Temas a practicar: los intentados más bajos primero, luego los que no ha empezado.
         const orden = D.ts.map(x => ({x, n: nivel(x.k), h: ultimo((prog.t[x.k] || {}).h) || 0}))
             .filter(o => o.n < 4).sort((a, b) => (a.n === 0) - (b.n === 0) || a.n - b.n || a.h - b.h).slice(0, 4);
-        $('#cd-practicar-ya').innerHTML = orden.length ? `<div class="cd-ya"><b class="small"><i class="fas fa-bullseye me-1"></i>Temas a practicar</b>
+        $('#cd-practicar-ya').innerHTML = orden.length ? `<div class="cd-ya"><b class="small">${dib('cap-conozca', 24, 'me-1')}Temas a practicar</b>
             <div class="cd-ya-lista">${orden.map(o => `<button data-accion="reto" data-comp="${esc(o.x.c)}" data-tema="${esc(o.x.t)}">${insignia(o.n, true)}<span>${esc(o.x.t)}</span><i class="fas fa-bolt"></i></button>`).join('')}</div></div>`
             : (D.ts.length ? '<div class="cd-fb bien mt-0"><i class="fas fa-crown me-1"></i><b>¡Dominó todos los temas del curso!</b> Haga un simulacro para mantenerse.</div>' : '');
         $('#cd-tarjetas').innerHTML = [
@@ -627,7 +635,7 @@
     const fichaDe = {};
     Object.entries(LEC.fichas || {}).forEach(([k, f]) => { if (f.p) fichaDe[f.p] = k; });
     const abre = o => o.ext ? ' target="_blank" rel="noopener"' : '';
-    const matItem = (o, extra) => `<li${extra ? ' class="extra"' : ''}><a class="cd-mat-a" href="${esc(o.href)}"${abre(o)}><span class="cd-mat-ic${o.hecho ? ' hecho' : ''}"><i class="fas ${o.hecho ? 'fa-check' : o.ic}"></i></span>
+    const matItem = (o, extra) => `<li${extra ? ' class="extra"' : ''}><a class="cd-mat-a" href="${esc(o.href)}"${abre(o)}><span class="cd-mat-ic${o.hecho ? ' hecho' : ''}">${icono(o.ic, 30)}${o.hecho ? '<i class="fas fa-check cd-listo"></i>' : ''}</span>
           <span class="cd-mat-txt"><b>${esc(o.t)}</b>${o.sub ? `<small>${esc(o.sub)}</small>` : ''}${o.r ? `<small class="r">${esc(o.r)}</small>` : ''}</span></a>
         ${(o.extras || []).map(x => `<a class="cd-mat-2" href="${esc(x.href)}"${abre(x)} title="${esc(x.t + ': ' + o.t)}"><i class="fas ${x.ic}"></i><span>${esc(x.t)}</span></a>`).join('')}</li>`;
     const VISIBLES = 6;   // en listas largas se ven las primeras y un botón muestra el resto
@@ -645,8 +653,8 @@
         if (!ps.length) return '';
         const act = ps.find(p => p.id === matTabs[clave]) || ps[0];
         return `<section class="cd-mat" aria-label="${esc(titulo)}">
-            <div class="cd-mat-cab"><div class="min-w-0"><h3><i class="fas fa-folder-open"></i>${esc(titulo)}</h3><small>${esc(intro)}</small></div>
-              <div class="cd-mat-tabs" role="tablist" aria-label="${esc(titulo)}">${ps.map(p => `<button type="button" role="tab" id="cd-mt-${clave}-${p.id}" aria-controls="cd-mp-${clave}-${p.id}" aria-selected="${p === act}" data-accion="mat-tab" data-mat="${clave}" data-tab="${p.id}"><i class="fas ${p.ic}"></i><span>${esc(p.nom)}</span><b>${p.n}</b></button>`).join('')}</div></div>
+            <div class="cd-mat-cab"><div class="min-w-0"><h3>${dib('con-carpeta', 30)}${esc(titulo)}</h3><small>${esc(intro)}</small></div>
+              <div class="cd-mat-tabs" role="tablist" aria-label="${esc(titulo)}">${ps.map(p => `<button type="button" role="tab" id="cd-mt-${clave}-${p.id}" aria-controls="cd-mp-${clave}-${p.id}" aria-selected="${p === act}" data-accion="mat-tab" data-mat="${clave}" data-tab="${p.id}">${icono(p.ic, 20)}<span>${esc(p.nom)}</span><b>${p.n}</b></button>`).join('')}</div></div>
             ${ps.map(p => `<div class="cd-mat-panel" role="tabpanel" id="cd-mp-${clave}-${p.id}" aria-labelledby="cd-mt-${clave}-${p.id}"${p === act ? '' : ' hidden'}>${matPanel(p)}</div>`).join('')}
           </section>`;
     }
@@ -718,7 +726,7 @@
         if (!lecs.length && !nqU) {
             const otra = r.componentes.find(x => !enPrep(x));
             caja.innerHTML = `<nav class="cd-k-migas" aria-label="Ubicación"><a href="${urlCurso()}" data-accion="modulo">Concurso docente: ${esc(r.nombre)}</a><i class="fas fa-chevron-right"></i><span>Unidad ${i + 1}</span></nav>
-                <h2 class="cd-k-h">Unidad ${i + 1}: ${esc(c.nombre)}</h2>
+                <h2 class="cd-k-h">${img(DIB.u[c.id], 44, 'me-2')}Unidad ${i + 1}: ${esc(c.nombre)}</h2>
                 ${materialUnidad(c)}
                 <div class="cd-u-prep"><i class="fas fa-person-digging"></i><div><h3>Esta unidad está en preparación</h3>
                   <p>Estamos escribiendo sus guías, videos y preguntas. Mientras tanto, avance en las demás unidades de su capacitación: razonamiento cuantitativo, lectura crítica, normas y juicio situacional son comunes a todos los cargos y también cuentan en la prueba escrita.</p>
@@ -728,14 +736,14 @@
             return;
         }
         caja.innerHTML = `<nav class="cd-k-migas" aria-label="Ubicación"><a href="${urlCurso()}" data-accion="modulo">Concurso docente: ${esc(r.nombre)}</a><i class="fas fa-chevron-right"></i><span>Unidad ${i + 1}</span></nav>
-            <div class="cd-u-tit"><h2 class="cd-k-h">Unidad ${i + 1}: ${esc(c.nombre)}</h2>
+            <div class="cd-u-tit"><h2 class="cd-k-h">${img(DIB.u[c.id], 44, 'me-2')}Unidad ${i + 1}: ${esc(c.nombre)}</h2>
               <a class="btn btn-outline-primary btn-sm" href="${raiz.dataset.urlCuadernillo.replace('RUTA', ruta).replace('COMP', c.id)}" target="_blank" rel="noopener" title="Guías, práctica y clave de la unidad para imprimir o guardar en PDF"><i class="fas fa-print me-1"></i>Cuadernillo</a></div>
             <div class="cd-k-dom">Dominio de la unidad: <b>${pctComp(c)}%</b> <span class="text-muted">· ${hechos} de ${todos.length} pasos hechos · ${nqU} preguntas</span></div>
             ${c.nota ? `<div class="cd-u-nota"><i class="fas fa-circle-info mt-1"></i><span>${esc(c.nota)}</span></div>` : ''}
             ${materialUnidad(c)}
             ${leyenda()}
             <div class="cd-uk-fila grande">${ts.map(cuadro).join('')}${estrella(c, nqU)}</div>
-            ${sig ? `<div class="cd-sigk"><span class="cd-sigk-ic"><i class="fas ${sig.p.ic}"></i></span>
+            ${sig ? `<div class="cd-sigk"><span class="cd-sigk-ic">${icono(sig.p.ic, 38)}</span>
                 <div class="flex-grow-1 min-w-0"><small class="cd-k-etq">A continuación para usted</small><b>${esc(sig.p.nom)}${sig.p.sub ? ': ' + esc(sig.p.sub) : ''}</b>
                   <small class="d-block text-muted">${sig.l.extra ? esc(sig.l.titulo) : `Lección ${lecs.indexOf(sig.l) + 1}: ${esc(sig.l.titulo)}`}</small></div>
                 <button type="button" class="btn btn-primary" data-accion="continuar">Continuar<i class="fas fa-chevron-right ms-1"></i></button></div>`
@@ -933,7 +941,7 @@
             <div class="cm-f-prog">${segmentos(P, fin)}</div>
             ${fin ? '' : `<span class="cm-j-n">${P.idx + 1}/${P.items.length}</span>`}
             ${!fin && P.hasta ? '<span class="cd-reloj" id="cd-reloj"></span>' : ''}
-            ${!fin && conPizarra(q) && window.PizarraMano ? `<button type="button" class="cm-f-piz${piz && piz.abierta ? ' activo' : ''}" data-accion="pizarra" title="Abrir una pizarra para hacer procesos a mano"><i class="fas fa-pen-ruler"></i><span>Pizarra</span></button>` : ''}
+            ${!fin && conPizarra(q) && window.PizarraMano ? `<button type="button" class="cm-f-piz${piz && piz.abierta ? ' activo' : ''}" data-accion="pizarra" title="Abrir una pizarra para hacer procesos a mano">${dib('pru-pizarra-mano', 26) || '<i class="fas fa-pen-ruler"></i>'}<span>Pizarra</span></button>` : ''}
             ${PANTALLA ? `<button type="button" class="cm-f-ico" data-accion="pantalla" aria-label="Pantalla completa" title="Pantalla completa"><i class="fas ${document.fullscreenElement ? 'fa-compress' : 'fa-expand'}"></i></button>` : ''}
           </header>`;
     }
@@ -952,8 +960,8 @@
         const respondidas = P.items.filter(x => x.resp !== null).length;
         const ps = sim ? [] : pistasDe(it), pv = it.pv || 0;
         const fb = !sim && resp ? `<div class="cd-fb ${it.resp === q.k ? 'bien' : 'mal'}"><b>${it.resp === q.k ? `<i class="fas fa-check me-1"></i>¡Correcto${pv ? ', con ayuda de ' + (pv === 1 ? 'una pista' : pv + ' pistas') : ''}!${pv ? '<small class="d-block fw-normal">Con pista no suma al dominio: cuando la responda sin ayuda, sí contará.</small>' : ''}` : `<i class="fas fa-xmark me-1"></i>La respuesta es la ${letras[it.orden.indexOf(q.k)]}.`}</b>${porqueHtml(it)}${guiaDe(q) ? `<a class="cd-fb-guia" href="${guiaDe(q)}" target="_blank" rel="noopener"><i class="fas fa-book-open me-1"></i>Estudiar la guía de ${esc(q.t)}</a>` : ''}</div>` : '';
-        const pistaBtn = !sim && !resp && pv < ps.length ? `<button class="btn btn-outline-warning cd-f-pista" data-accion="pista"><i class="fas fa-lightbulb me-1"></i>${pv ? 'Otra pista' : 'Pedir una pista'} (${pv + 1} de ${ps.length})</button>` : '';
-        const pistasHtml = !sim && pv ? `<div class="cd-pistas">${ps.slice(0, pv).map((p, i) => `<div class="cd-pista"><i class="fas fa-lightbulb me-1"></i><b>Pista ${i + 1}.</b> ${texto(p.t)}</div>`).join('')}</div>` : '';
+        const pistaBtn = !sim && !resp && pv < ps.length ? `<button class="btn btn-outline-warning cd-f-pista" data-accion="pista">${dib('pru-pista', 24, 'me-1')}${pv ? 'Otra pista' : 'Pedir una pista'} (${pv + 1} de ${ps.length})</button>` : '';
+        const pistasHtml = !sim && pv ? `<div class="cd-pistas">${ps.slice(0, pv).map((p, i) => `<div class="cd-pista">${dib('pru-pista', 26, 'me-1')}<b>Pista ${i + 1}.</b> ${texto(p.t)}</div>`).join('')}</div>` : '';
         const ultima = P.idx >= P.items.length - 1;
         ponerFoco(true);
         caja().innerHTML = `${cabFoco(P, q)}

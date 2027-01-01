@@ -1,6 +1,7 @@
 {% extends 'puntoexacto/_base_pe.html' %}
+{% load dibujos %}
 {% block title %}Llevar a planilla - {{ block.super }}{% endblock %}
-{% block page_title %}{{ bloque.nombre }} → planilla de {{ bloque.materia.nombre }}{% endblock %}
+{% block page_title %}{% dibujo 'eva-planilla' 40 'me-2' %}{{ bloque.nombre }} → planilla de {{ bloque.materia.nombre }}{% endblock %}
 
 {% block content %}
 <div class="pe-barra">

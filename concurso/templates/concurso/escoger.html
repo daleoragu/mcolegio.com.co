@@ -1,5 +1,5 @@
 {% extends base %}
-{% load static %}
+{% load static dibujos %}
 {% block page_title %}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'concurso/concurso.css' %}">
@@ -7,29 +7,29 @@
 
   {# Portada limpia: la bienvenida al espacio de formación. #}
   <section class="cd-bien{% if mias %} con-mias{% endif %}" aria-labelledby="cd-bien-tit">
-    <div class="cd-bien-sello" aria-hidden="true"><i class="fas fa-graduation-cap"></i></div>
+    <div class="cd-bien-sello" aria-hidden="true">{% dibujo 'pro-capacitaciones' 72 %}</div>
     <div class="cd-bien-txt">
       <p class="cd-bien-miga">Capacitaciones · mcolegio</p>
       <h1 id="cd-bien-tit">Le damos la bienvenida a este espacio de mcolegio</h1>
       <p class="cd-bien-lema">Queremos y creemos en su mejora constante.</p>
       <p class="cd-bien-par">Por eso le brindamos estos materiales para su formación y su estudio para las pruebas docentes: guías de estudio, videos, normas explicadas, retos por tema y simulacros con tiempo. Escoja la capacitación que le interesa y entre a estudiar. Las que escoja quedan guardadas en <b>Mis capacitaciones</b> para volver a ellas cuando quiera.</p>
       <ul class="cd-bien-chips">
-        <li><i class="fas fa-book-open"></i>Guías y videos</li>
-        <li><i class="fas fa-bullseye"></i>Retos y simulacros</li>
-        <li><i class="fas fa-chart-line"></i>Su avance se guarda</li>
+        <li>{% dibujo 'cap-guias' 24 'me-1' %}Guías y videos</li>
+        <li>{% dibujo 'pru-reto' 24 'me-1' %}Retos y simulacros</li>
+        <li>{% dibujo 'cap-mi-avance' 24 'me-1' %}Su avance se guarda</li>
       </ul>
     </div>
   </section>
 
   {# Las capacitaciones que la persona guardó o ya abrió. #}
   <section class="cd-mias" id="mias" aria-labelledby="cd-mias-tit">
-    <h2 class="cd-sec-tit" id="cd-mias-tit"><i class="fas fa-bookmark"></i>Mis capacitaciones{% if mias %} <small>{{ mias|length }}</small>{% endif %}</h2>
+    <h2 class="cd-sec-tit" id="cd-mias-tit">{% dibujo 'cap-guardadas' 34 %}Mis capacitaciones{% if mias %} <small>{{ mias|length }}</small>{% endif %}</h2>
     {% if mias %}
     <div class="cd-mias-grid">
       {% for r in mias %}
       <article class="cd-mia{% if r.actual %} actual{% endif %}">
         <a class="cd-mia-ent" href="{{ r.url }}" title="Entrar a {{ r.nombre }}">
-          <span class="cd-mia-ic"><i class="fas {{ r.icono }}"></i></span>
+          <span class="cd-mia-ic">{% dibujo r.dibujo 46 %}</span>
           <span class="cd-mia-txt">
             <b>{{ r.nombre }}</b>
             <small>{{ r.n }} preguntas de práctica{% if r.simulacros %} · {{ r.simulacros }} simulacro{{ r.simulacros|pluralize }} hecho{{ r.simulacros|pluralize }}{% endif %}</small>
@@ -45,12 +45,12 @@
       {% endfor %}
     </div>
     {% else %}
-    <div class="cd-mias-vacio"><i class="fas fa-bookmark"></i><div><b>Todavía no ha guardado ninguna capacitación.</b><small>Escoja abajo las que le interesan: con el botón <i class="far fa-bookmark"></i> quedan guardadas aquí, y también se guardan al abrirlas.</small></div></div>
+    <div class="cd-mias-vacio">{% dibujo 'cap-guardadas' 44 %}<div><b>Todavía no ha guardado ninguna capacitación.</b><small>Escoja abajo las que le interesan: con el botón <i class="far fa-bookmark"></i> quedan guardadas aquí, y también se guardan al abrirlas.</small></div></div>
     {% endif %}
   </section>
 
   <section aria-labelledby="cd-esc-tit">
-    <h2 class="cd-sec-tit" id="cd-esc-tit"><i class="fas fa-hand-pointer"></i>Escoja qué capacitación quiere tomar</h2>
+    <h2 class="cd-sec-tit" id="cd-esc-tit">{% dibujo 'cap-situacional' 34 %}Escoja qué capacitación quiere tomar</h2>
     <p class="small text-muted mb-2">Hay capacitación para todos los cargos. Cada una tiene su propio enlace: ábralo para empezar o cópielo para compartirlo con sus compañeros. Puede cambiar cuando quiera y su avance se conserva.</p>
     {% include 'concurso/includes/_escoger.html' with guardar=True %}
   </section>

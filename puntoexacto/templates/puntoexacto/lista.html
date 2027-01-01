@@ -1,6 +1,7 @@
 {% extends 'puntoexacto/_base_pe.html' %}
+{% load dibujos %}
 {% block title %}PuntoExacto - {{ block.super }}{% endblock %}
-{% block page_title %}PuntoExacto{% endblock %}
+{% block page_title %}{% dibujo 'pro-puntoexacto' 40 'me-2' %}PuntoExacto{% endblock %}
 
 {% block content %}
 <div class="pe-barra">

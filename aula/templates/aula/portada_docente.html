@@ -1,5 +1,5 @@
 {% extends base %}
-{% load static %}
+{% load static dibujos %}
 {% block page_title %}{% endblock %}
 {% block content %}
 {% include 'aula/_cabecera.html' %}
@@ -55,12 +55,12 @@
       {% if por_calificar %}<span class="n">{{ por_calificar }}</span>{% else %}<i class="fas fa-circle-check ok" aria-hidden="true"></i>{% endif %}</a>
     <a class="pd-tile t-contenido" href="{% url 'aula:material' aula.pk %}"><span class="ic"><img src="{% static 'salon_digital/iconos/len-libro.webp' %}" alt="" width="42" height="42"></span>
       <b>Contenido</b><small>Material, aula invertida y actividades · {{ n_material }} publicado{{ n_material|pluralize }}</small></a>
-    <a class="pd-tile t-practica" href="{% url 'aula:gamificacion' aula.pk %}"><span class="ic"><img src="{% static 'salon_digital/iconos/mat-dados.webp' %}" alt="" width="42" height="42"></span>
+    <a class="pd-tile t-practica" href="{% url 'aula:gamificacion' aula.pk %}"><span class="ic"><img src="{% static 'salon_digital/iconos/pro-aula-arcade.webp' %}" alt="" width="42" height="42"></span>
       <b>Juegos y práctica</b><small>{{ n_juegos }} juego{{ n_juegos|pluralize }}{% if mascotas %} · {{ mascotas }} mascota{{ mascotas|pluralize }}{% endif %}{% if mascotas_mal %} · {{ mascotas_mal }} necesita{{ mascotas_mal|pluralize:"n" }} atención{% endif %}</small>
       {% if mascotas_mal %}<span class="n" title="Mascotas que necesitan atención">{{ mascotas_mal }}</span>{% endif %}</a>
-    <a class="pd-tile t-evaluar" href="{% url 'aula:cuestionarios' aula.pk %}"><span class="ic"><img src="{% static 'salon_digital/iconos/dep-cronometro.webp' %}" alt="" width="42" height="42"></span>
+    <a class="pd-tile t-evaluar" href="{% url 'aula:cuestionarios' aula.pk %}"><span class="ic"><img src="{% static 'salon_digital/iconos/eva-cuestionario.webp' %}" alt="" width="42" height="42"></span>
       <b>Evaluaciones</b><small>{{ n_cuestionarios }} cuestionario{{ n_cuestionarios|pluralize }}{% if pe_activo %} · exámenes PuntoExacto{% endif %} · clase en vivo</small></a>
-    <a class="pd-tile t-notas" href="{% url 'aula:calificaciones' aula.pk %}"><span class="ic"><img src="{% static 'salon_digital/iconos/mat-grafica.webp' %}" alt="" width="42" height="42"></span>
+    <a class="pd-tile t-notas" href="{% url 'aula:calificaciones' aula.pk %}"><span class="ic"><img src="{% static 'salon_digital/iconos/eva-planilla.webp' %}" alt="" width="42" height="42"></span>
       <b>{% if aula.es_salon %}Planilla{% else %}Calificaciones{% endif %}</b><small>Las notas de la clase</small></a>
     <a class="pd-tile t-estudiantes" href="{% if aula.grupo_id %}{% url 'salon_digital:ver_grupo' aula.grupo_id %}{% else %}{% url 'aula:calificaciones' aula.pk %}{% endif %}"><span class="ic"><img src="{% static 'salon_digital/iconos/esc-mochila.webp' %}" alt="" width="42" height="42"></span>
       <b>Estudiantes</b><small>{% if solicitudes %}<b class="d-inline text-danger" style="font-size:inherit">{{ solicitudes }} pide{{ solicitudes|pluralize:"n" }} unirse</b> · {% endif %}{{ n_estudiantes }} en la clase{% if sin_entrar %} · {{ sin_entrar }} no ha{{ sin_entrar|pluralize:"n" }} entrado{% endif %}{% if sin_clave %} · {{ sin_clave }} sin contraseña{% endif %}</small>
@@ -70,13 +70,13 @@
   <div class="pd-todo d-lg-none mb-3" aria-label="Todas las secciones de la clase">
     <div class="small fw-bold text-muted mb-2">Todo lo de la clase</div>
     <div class="d-flex flex-wrap gap-2">
-      <a class="btn btn-sm btn-light border" href="{% url 'aula:material' aula.pk %}"><i class="far fa-folder-open me-1"></i>Material</a>
-      <a class="btn btn-sm btn-light border" href="{% url 'aula:invertidas' aula.pk %}"><i class="fab fa-youtube me-1"></i>Aula invertida</a>
-      <a class="btn btn-sm btn-light border" href="{% url 'aula:actividades' aula.pk %}"><i class="fas fa-puzzle-piece me-1"></i>Actividades</a>
-      <a class="btn btn-sm btn-light border" href="{% url 'aula:gamificacion' aula.pk %}"><i class="fas fa-gamepad me-1"></i>Gamificación</a>
-      <a class="btn btn-sm btn-light border" href="{% url 'aula:cuestionarios' aula.pk %}"><i class="fas fa-bolt me-1"></i>Cuestionarios</a>
-      {% if pe_activo %}<a class="btn btn-sm btn-light border" href="{% url 'aula:examenes' aula.pk %}"><i class="fas fa-camera me-1"></i>Exámenes</a>{% endif %}
-      <a class="btn btn-sm btn-light border" href="{% url 'aula:clase' aula.pk %}"><i class="fas fa-video me-1"></i>Clase en vivo</a>
+      <a class="btn btn-sm btn-light border" href="{% url 'aula:material' aula.pk %}">{% dibujo 'con-carpeta' 22 'me-1' %}Material</a>
+      <a class="btn btn-sm btn-light border" href="{% url 'aula:invertidas' aula.pk %}">{% dibujo 'pro-aula-invertida' 22 'me-1' %}Aula invertida</a>
+      <a class="btn btn-sm btn-light border" href="{% url 'aula:actividades' aula.pk %}">{% dibujo 'pla-interactiva' 22 'me-1' %}Actividades</a>
+      <a class="btn btn-sm btn-light border" href="{% url 'aula:gamificacion' aula.pk %}">{% dibujo 'pro-aula-arcade' 22 'me-1' %}Gamificación</a>
+      <a class="btn btn-sm btn-light border" href="{% url 'aula:cuestionarios' aula.pk %}">{% dibujo 'eva-cuestionario' 22 'me-1' %}Cuestionarios</a>
+      {% if pe_activo %}<a class="btn btn-sm btn-light border" href="{% url 'aula:examenes' aula.pk %}">{% dibujo 'pro-puntoexacto' 22 'me-1' %}Exámenes</a>{% endif %}
+      <a class="btn btn-sm btn-light border" href="{% url 'aula:clase' aula.pk %}">{% dibujo 'pro-clase-en-vivo' 22 'me-1' %}Clase en vivo</a>
       {% if aula.es_salon %}<a class="btn btn-sm btn-light border" href="{% url 'aula:chat' aula.pk %}"><i class="fas fa-comment-dots me-1"></i>Chat</a>{% endif %}
     </div>
   </div>

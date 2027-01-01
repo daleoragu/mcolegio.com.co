@@ -1,12 +1,12 @@
 {% extends base %}
-{% load static %}
+{% load static dibujos %}
 {% block page_title %}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'concurso/camino.css' %}">
 <div class="mc-camino">
   <a class="cm-miga" href="{% url 'concurso:camino_simulacros' %}?etapa={{ sim.etapa }}"><i class="fas fa-arrow-left"></i>Simulacros para mis cursos</a>
   <header class="cm-cabeza">
-    <div class="cm-sello"><i class="fas fa-flag-checkered"></i></div>
+    <div class="cm-sello">{% dibujo 'pru-simulacro' 56 %}</div>
     <div>
       <h1>{{ sim.titulo }}</h1>
       <p>{{ meta }} · {{ sim.preguntas|length }} preguntas · {% if sim.minutos %}{{ sim.minutos }} min{% else %}sin tiempo{% endif %} ·
@@ -18,7 +18,7 @@
   </header>
 
   {% if en_papel %}<section class="cm-acciones-sim">
-    <div class="cm-accion"><i class="fas fa-print"></i><div><b>Aplicarlo en papel</b>
+    <div class="cm-accion">{% dibujo 'pru-cuadernillo' 46 %}<div><b>Aplicarlo en papel</b>
       <small>Cuadernillo (PDF o Word, con formas A, B, C y D si quiere) y hojas de respuesta con el nombre de cada estudiante. Las hojas se leen con la cámara del celular en PuntoExacto, que saca los informes y pasa la nota.</small>
       <form method="post" action="{% url 'concurso:camino_sim_papel' sim.pk %}" class="cm-botones">{% csrf_token %}
         <button class="cm-btn cm-btn-sec" name="destino" value="cuadernillo"><i class="fas fa-book-open"></i>Imprimir cuadernillo</button>
@@ -28,14 +28,14 @@
   </section>{% endif %}
 
   {% if filas and hay_colegio %}<section class="cm-acciones-sim">
-    <div class="cm-accion"><i class="fas fa-file-pdf"></i><div><b>Informes tipo Icfes</b>
+    <div class="cm-accion">{% dibujo 'pru-informe' 46 %}<div><b>Informes tipo Icfes</b>
       <small>Los mismos de PuntoExacto: puntaje por área y global, niveles de desempeño, percentiles, competencias y preguntas.</small>
       <div class="cm-botones">
         <a class="cm-btn cm-btn-sec" href="{% url 'concurso:camino_sim_informe' sim.pk %}" target="_blank"><i class="fas fa-chart-column"></i>Informe general</a>
         <a class="cm-btn cm-btn-sec" href="{% url 'concurso:camino_sim_estudiantes' sim.pk %}" target="_blank"><i class="fas fa-users"></i>Informes por estudiante</a>
         {% for c in cursos_sim %}<a class="cm-chip-enl" href="{% url 'concurso:camino_sim_informe' sim.pk %}?curso={{ c.pk }}" target="_blank">General {{ c.nombre }}</a><a class="cm-chip-enl" href="{% url 'concurso:camino_sim_estudiantes' sim.pk %}?curso={{ c.pk }}" target="_blank">Estudiantes {{ c.nombre }}</a>{% endfor %}
       </div></div></div>
-    {% if hay_colegio %}<div class="cm-accion"><i class="fas fa-table-list"></i><div><b>Pasar la nota a la planilla</b>
+    {% if hay_colegio %}<div class="cm-accion">{% dibujo 'eva-planilla' 46 %}<div><b>Pasar la nota a la planilla</b>
       <small>El porcentaje de aciertos se convierte a la escala del colegio y entra como una columna del componente que escoja.</small>
       <div class="cm-botones"><a class="cm-btn" href="{% url 'concurso:camino_sim_nota' sim.pk %}"><i class="fas fa-arrow-right-to-bracket"></i>Pasar nota</a></div></div></div>{% endif %}
   </section>{% endif %}

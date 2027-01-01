@@ -1,6 +1,8 @@
 {% extends pe_base|default:'notas/base.html' %}
 {% block extra_css %}{{ block.super }}
 <style>
+    /* El título de la página lleva su dibujo: del tamaño de un título, no de un texto */
+    .page-header:has(> img.dib), .mb-3:has(> img.dib) { font-size:1.35rem; font-weight:700; line-height:1.25; color:#1e293b; }
     .pe-barra { display:flex; flex-wrap:wrap; gap:10px; align-items:center;
                 margin-bottom:22px; }
     .pe-barra .crece { margin-left:auto; }

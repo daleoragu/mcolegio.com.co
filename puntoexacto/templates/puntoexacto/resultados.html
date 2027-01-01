@@ -1,7 +1,7 @@
 {% extends 'puntoexacto/_base_pe.html' %}
-{% load static %}
+{% load static dibujos %}
 {% block title %}Resultados - {{ block.super }}{% endblock %}
-{% block page_title %}Resultados · {{ examen.titulo }}{% endblock %}
+{% block page_title %}{% dibujo 'eva-informes' 40 'me-2' %}Resultados · {{ examen.titulo }}{% endblock %}
 
 {% block content %}
 <div class="pe-barra">

@@ -1,6 +1,7 @@
 {% extends base %}
+{% load dibujos %}
 {% block page_title %}
-<h4 class="mb-0"><i class="fas fa-box-archive me-2"></i>Banco de preguntas</h4>
+<h4 class="mb-0">{% dibujo 'pla-banco' 36 'me-2' %}Banco de preguntas</h4>
 <p class="text-muted small mb-0">Las preguntas que usted guardó{% if not acceso.es_individual %} y las que compartieron los docentes del colegio{% endif %}. Se insertan desde el editor con el botón <b>Del banco</b>.</p>
 {% endblock %}
 {% block content %}

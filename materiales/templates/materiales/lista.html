@@ -1,5 +1,5 @@
 {% extends base %}
-{% load static %}
+{% load static dibujos %}
 {% block page_title %}
 {% if espacios_menu %}
 <h3 class="mb-0 fw-bold">Estudio de Planeación</h3>
@@ -23,26 +23,26 @@
         <button type="button" class="cr-op f-guia" data-bs-toggle="modal" data-bs-target="#pl-modal">
           <span class="cr-ico"><img src="{% static 'salon_digital/iconos/len-lapiz.webp' %}" alt="" width="42" height="42"></span><b>Nuevo documento</b><small>Guía, taller, evaluación, cuadernillo, PIAR o planeación, desde una plantilla.</small></button>
         <a class="cr-op f-modelo" href="{% url 'materiales:presentaciones' %}?crear=1">
-          <span class="cr-ico"><img src="{% static 'salon_digital/iconos/tec-computador.webp' %}" alt="" width="42" height="42"></span><b>Presentación</b><small>Diapositivas, TrazoVivo u Órbita, con narración y video.</small></a>
+          <span class="cr-ico"><img src="{% static 'salon_digital/iconos/pro-diapositivas.webp' %}" alt="" width="42" height="42"></span><b>Presentación</b><small>Diapositivas, TrazoVivo u Órbita, con narración y video.</small></a>
         <a class="cr-op f-evaluacion" href="{% url 'puntoexacto:crear' %}">
-          <span class="cr-ico"><img src="{% static 'salon_digital/iconos/con-portapapeles.webp' %}" alt="" width="42" height="42"></span><b>Examen PuntoExacto</b><small>Examen en línea que se califica solo.</small></a>
+          <span class="cr-ico"><img src="{% static 'salon_digital/iconos/pro-puntoexacto.webp' %}" alt="" width="42" height="42"></span><b>Examen PuntoExacto</b><small>Examen en línea que se califica solo.</small></a>
         <a class="cr-op f-taller" href="{% url 'aula:instrumentos' %}">
-          <span class="cr-ico"><img src="{% static 'salon_digital/iconos/con-escalera.webp' %}" alt="" width="42" height="42"></span><b>Rúbrica o lista de chequeo</b><small>Criterios y niveles para evaluar.</small></a>
+          <span class="cr-ico"><img src="{% static 'salon_digital/iconos/eva-rubrica.webp' %}" alt="" width="42" height="42"></span><b>Rúbrica o lista de chequeo</b><small>Criterios y niveles para evaluar.</small></a>
         <a class="cr-op f-plan" href="{% url 'materiales:juegos' %}">
-          <span class="cr-ico"><img src="{% static 'salon_digital/iconos/mat-dados.webp' %}" alt="" width="42" height="42"></span><b>Juego</b><small>Preguntas convertidas en juego para sus grupos.</small></a>
+          <span class="cr-ico"><img src="{% static 'salon_digital/iconos/pro-aula-arcade.webp' %}" alt="" width="42" height="42"></span><b>Juego</b><small>Preguntas convertidas en juego para sus grupos.</small></a>
         <a class="cr-op f-piar" href="{% url 'materiales:mappo' %}">
-          <span class="cr-ico"><img src="{% static 'salon_digital/iconos/cie-molecula.webp' %}" alt="" width="42" height="42"></span><b>Mapa u organizador</b><small>Mapas conceptuales, cuadros sinópticos y más, con Mappo.</small></a>
+          <span class="cr-ico"><img src="{% static 'salon_digital/iconos/pro-mappo.webp' %}" alt="" width="42" height="42"></span><b>Mapa u organizador</b><small>Mapas conceptuales, cuadros sinópticos y más, con Mappo.</small></a>
         <div class="dropdown">
           <button type="button" class="cr-op f-cuadernillo w-100" data-bs-toggle="dropdown" aria-expanded="false">
-            <span class="cr-ico"><img src="{% static 'salon_digital/iconos/con-carpeta.webp' %}" alt="" width="42" height="42"></span><b>Importar material</b><small>De la Biblioteca, la Sala de Profesores, HTML o Excel.</small></button>
+            <span class="cr-ico"><img src="{% static 'salon_digital/iconos/pla-importar.webp' %}" alt="" width="42" height="42"></span><b>Importar material</b><small>De la Biblioteca, la Sala de Profesores, HTML o Excel.</small></button>
           <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="{% url 'materiales:biblioteca' %}"><i class="fas fa-book-bookmark me-2 text-muted"></i>Biblioteca comunitaria</a></li>
-            <li><a class="dropdown-item" href="/chat/colegas/muro/?tipo=recurso"><i class="fas fa-comments me-2 text-muted"></i>Recursos de la Sala de Profesores</a></li>
-            <li><a class="dropdown-item" href="/chat/colegas/muro/?ver=guardados"><i class="fas fa-bookmark me-2 text-muted"></i>Mis guardados de la Sala</a></li>
-            <li><a class="dropdown-item" href="{% url 'aula:compartidos' %}"><i class="fas fa-inbox me-2 text-muted"></i>Compartido conmigo</a></li>
+            <li><a class="dropdown-item" href="{% url 'materiales:biblioteca' %}">{% dibujo 'pro-biblioteca' 24 'me-2' %}Biblioteca comunitaria</a></li>
+            <li><a class="dropdown-item" href="/chat/colegas/muro/?tipo=recurso">{% dibujo 'pro-sala-profesores' 24 'me-2' %}Recursos de la Sala de Profesores</a></li>
+            <li><a class="dropdown-item" href="/chat/colegas/muro/?ver=guardados">{% dibujo 'cap-guardadas' 24 'me-2' %}Mis guardados de la Sala</a></li>
+            <li><a class="dropdown-item" href="{% url 'aula:compartidos' %}">{% dibujo 'pla-compartir' 24 'me-2' %}Compartido conmigo</a></li>
             <li><hr class="dropdown-divider"></li>
-            {% if html_verificado %}<li><a class="dropdown-item" href="{% url 'salon_digital:nueva_pagina' %}"><i class="fas fa-code me-2 text-muted"></i>Página o juego HTML / ZIP</a></li>{% endif %}
-            <li><a class="dropdown-item" href="{% url 'materiales:banco_pagina' %}"><i class="fas fa-file-excel me-2 text-muted"></i>Preguntas desde Excel (Banco de preguntas)</a></li>
+            {% if html_verificado %}<li><a class="dropdown-item" href="{% url 'salon_digital:nueva_pagina' %}">{% dibujo 'pla-interactiva' 24 'me-2' %}Página o juego HTML / ZIP</a></li>{% endif %}
+            <li><a class="dropdown-item" href="{% url 'materiales:banco_pagina' %}">{% dibujo 'pla-banco' 24 'me-2' %}Preguntas desde Excel (Banco de preguntas)</a></li>
           </ul>
         </div>
       </div>

@@ -1,6 +1,7 @@
 {% extends 'puntoexacto/_base_pe.html' %}
+{% load dibujos %}
 {% block title %}{% if examen %}Editar examen{% else %}Nuevo examen{% endif %} - {{ block.super }}{% endblock %}
-{% block page_title %}{% if examen %}Editar examen{% else %}Nuevo examen{% endif %}{% endblock %}
+{% block page_title %}{% dibujo 'eva-nuevo-examen' 40 'me-2' %}{% if examen %}Editar examen{% else %}Nuevo examen{% endif %}{% endblock %}
 
 {% block content %}
 <style>

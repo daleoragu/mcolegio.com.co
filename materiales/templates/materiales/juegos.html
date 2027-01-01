@@ -1,6 +1,7 @@
 {% extends base %}
+{% load dibujos %}
 {% block page_title %}
-<h3 class="mb-0 fw-bold"><i class="fas fa-gamepad me-2" style="color:#10b981"></i>Mis juegos</h3>
+<h3 class="mb-0 fw-bold">{% dibujo 'pro-aula-arcade' 42 'me-2' %}Mis juegos</h3>
 <p class="text-muted small mb-0">Cree sus juegos con sus preguntas, pruébelos aquí mismo (sin grupo y sin nota) y, cuando estén listos, envíelos a sus clases.</p>
 {% endblock %}
 {% block content %}
@@ -107,7 +108,7 @@
 <div class="mj-vista" data-vista="crear" hidden>
 <div class="row g-3 mj-crear{% if en_crear %} con-panel{% endif %}">
   <div class="col-xl-7 mj-cat">
-    <h5 class="mj-col-tit"><i class="fas fa-layer-group text-success"></i>Catálogo y búsqueda de juegos</h5>
+    <h5 class="mj-col-tit">{% dibujo 'pro-juego-en-vivo' 30 %}Catálogo y búsqueda de juegos</h5>
     <div class="mj-buscar"><i class="fas fa-magnifying-glass"></i>
       <input type="search" id="mj-buscar" class="form-control" placeholder="Buscar juego por nombre o tema (ej.: carrera, fracciones, sudoku)…" aria-label="Buscar juegos"></div>
     <div class="mj-filtros" role="group" aria-label="Filtrar el catálogo">

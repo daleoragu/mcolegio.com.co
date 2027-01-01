@@ -273,8 +273,8 @@ document.addEventListener('DOMContentLoaded', function() {
             modalForm.setAttribute('action', "{% url 'notas:crear_periodo' %}"); // Asegúrate que esta URL exista
             modalForm.reset(); // Limpiar el formulario
             
-            // Poner el año actual por defecto
-            const currentYear = new Date().getFullYear();
+            // El año vigente del colegio por defecto (en enero no siempre es el del calendario)
+            const currentYear = {{ ano_vigente|default:'new Date().getFullYear()' }};
             document.getElementById('id_ano_lectivo').value = currentYear;
         }
     });

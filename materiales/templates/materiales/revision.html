@@ -1,5 +1,6 @@
 {% extends 'notas/base.html' %}
-{% block page_title %}<h4 class="mb-0"><i class="fas fa-clipboard-check me-2"></i>Revisión de la biblioteca</h4>
+{% load dibujos %}
+{% block page_title %}<h4 class="mb-0">{% dibujo 'pro-biblioteca' 36 'me-2' %}Revisión de la biblioteca</h4>
 <p class="text-muted small mb-0">Los primeros materiales de cada docente en la comunidad y los que tienen reportes. Al aprobar uno nuevo, el autor recibe 20 créditos de IA.</p>{% endblock %}
 {% block content %}
 {% include 'materiales/_estilos.html' %}

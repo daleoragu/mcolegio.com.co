@@ -1,6 +1,7 @@
 {% extends base %}
+{% load dibujos %}
 {% block page_title %}
-<h4 class="mb-0"><i class="fas fa-trophy me-2"></i>Eventos</h4>
+<h4 class="mb-0">{% dibujo 'dep-trofeo' 36 'me-2' %}Eventos</h4>
 <p class="text-muted small mb-0">Eventos de Mi Salón Virtual: retos y competencias con juegos.</p>
 {% endblock %}
 {% block content %}

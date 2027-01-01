@@ -1,5 +1,5 @@
 {% extends base %}
-{% load static %}
+{% load static dibujos %}
 {% block page_title %}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'materiales/presentaciones/fuentes.css' %}">
@@ -230,7 +230,7 @@
 
   <!-- Modal: compartir -->
   <div class="modal fade" id="pe-modal-narrar" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
-    <div class="modal-header"><h6 class="modal-title"><i class="fas fa-microphone-lines me-1 text-danger"></i>Narrar la presentación</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-header"><h6 class="modal-title">{% dibujo 'pla-narracion' 32 'me-1' %}Narrar la presentación</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
     <div class="modal-body small">
       <p class="mb-2">Cada escena se lee en voz alta con su <b>guion</b> (pestaña «Escena»). La voz queda guardada en la escena: suena al presentar y en el video descargado, y la mano escribe al ritmo de la voz.</p>
       <div class="row g-2 mb-2">

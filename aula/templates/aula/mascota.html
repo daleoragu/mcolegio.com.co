@@ -1,5 +1,5 @@
 {% extends base %}
-{% load static %}
+{% load static dibujos %}
 {% block page_title %}{% endblock %}
 {% block content %}
 {% include 'aula/_cabecera.html' %}
@@ -45,7 +45,7 @@
 {% if c.es_docente %}
   <div class="col-lg-7">
     <div class="au-tarjeta">
-      <h6><i class="fas fa-paw me-1"></i>Mascotas de la clase ({{ tablero|length }})</h6>
+      <h6>{% dibujo 'pro-mascota' 30 'me-1' %}Mascotas de la clase ({{ tablero|length }})</h6>
       <p class="small text-muted">Cada estudiante cuida su mascota respondiendo preguntas: comida, sueño, baño y ánimo bajan con las horas. El ánimo sube jugando (minijuego con preguntas o niveles de los juegos de lógica). Si se le acaban dos, se desmaya y su racha vuelve a cero.</p>
       <div class="table-responsive"><table class="table table-sm align-middle mb-0">
         <thead><tr><th></th><th>Estudiante</th><th>Mascota</th><th class="text-center">Días viva</th><th class="text-center">Mejor racha</th><th class="text-center">Aciertos</th><th>Estado de ánimo</th></tr></thead>
@@ -76,7 +76,7 @@
 {% elif not m %}
   <div class="col-lg-8 mx-auto">
     <form method="post" class="au-tarjeta">{% csrf_token %}
-      <h5 class="fw-bold"><i class="fas fa-egg me-1"></i>Adopte su mascota académica</h5>
+      <h5 class="fw-bold">{% dibujo 'pro-mascota' 44 'me-2' %}Adopte su mascota académica</h5>
       <p class="text-muted small">Su mascota le pedirá comida, sueño y baño. Para atenderla, responda preguntas de la clase. ¡Cuídela todos los días para que su racha crezca!</p>
       <div class="row g-2 mb-3">
         {% for k, n in especies %}
@@ -135,7 +135,7 @@
     </div>
     <div class="au-tarjeta" id="ms-pregunta" hidden aria-live="polite"></div>
     <div class="au-tarjeta">
-      <h6><i class="fas fa-trophy me-1"></i>Mascotas de la clase con más días</h6>
+      <h6>{% dibujo 'dep-trofeo' 30 'me-1' %}Mascotas de la clase con más días</h6>
       {% for f in tablero %}
       <div class="d-flex align-items-center gap-2 py-1 border-bottom">
         <span class="fw-bold" style="width:22px">{{ forloop.counter }}</span>

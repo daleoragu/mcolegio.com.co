@@ -6,6 +6,7 @@ from unittest import mock
 
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.template.loader import render_to_string
+from django.utils import timezone
 from django.urls import reverse
 from PIL import Image
 
@@ -232,7 +233,9 @@ class CertificadoEstiloCertifica(ColegioDePrueba):
         self.assertIn('LA SUSCRITA RECTORA DEL COLEGIO A', html)
         self.assertIn('CERTIFICA:', html)
         self.assertIn('se expide a solicitud de la madre de familia, Sra. Marta Prueba', html)
-        self.assertIn('Honda, diciembre', html)
+        mes = ('enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'
+               .split()[timezone.localdate().month - 1])
+        self.assertIn(f'Honda, {mes}', html)
         self.assertNotIn('Se expide en', html)
 
     def test_por_defecto_sigue_igual(self):

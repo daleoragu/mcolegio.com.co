@@ -1,24 +1,24 @@
 {% extends base %}
-{% load static %}
+{% load static dibujos %}
 {% block page_title %}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'ajedrez/entrenador.css' %}">
 <div class="aj" id="aj" data-guardar="{% url 'ajedrez:guardar' %}" data-hoy="{{ hoy }}" data-motor="{% static 'ajedrez/motor/stockfish.js' %}" data-motor-wasm="{% static 'ajedrez/motor/stockfish.wasm' %}"{% if url_ia %} data-ia="{{ url_ia }}"{% endif %}>
   {% csrf_token %}
   <div class="aj-cabeza">
-    <h1 class="h3 fw-bold mb-0"><span class="aj-logo" aria-hidden="true"></span>Entrenador de ajedrez</h1>
+    <h1 class="h3 fw-bold mb-0">{% dibujo 'pro-ajedrez' 46 'me-2' %}Entrenador de ajedrez</h1>
     <p class="text-muted mb-0 small">Siga el plan de entrenamiento por etapas: aperturas y defensas jugada por jugada, táctica, finales y principios.</p>
   </div>
   <ul class="nav nav-pills aj-pestanas" role="tablist">
-    <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#aj-p-plan" type="button" role="tab"><i class="fas fa-route me-1"></i>Plan de entrenamiento</button></li>
-    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-jugar" type="button" role="tab"><i class="fas fa-chess me-1"></i>Jugar</button></li>
-    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-tactica" type="button" role="tab"><i class="fas fa-bolt me-1"></i>Táctica</button></li>
-    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-aperturas" type="button" role="tab"><i class="fas fa-chess-knight me-1"></i>Aperturas y defensas</button></li>
-    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-ejercicios" type="button" role="tab" id="aj-tab-ejercicios"><i class="fas fa-puzzle-piece me-1"></i>Ejercicios</button></li>
-    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-principios" type="button" role="tab"><i class="fas fa-lightbulb me-1"></i>Principios</button></li>
-    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-analizar" type="button" role="tab"><i class="fas fa-magnifying-glass-chart me-1"></i>Analizar jugadas</button></li>
-    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-subir" type="button" role="tab"><i class="fas fa-file-arrow-up me-1"></i>Subir partidas y ejercicios</button></li>
-    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-progreso" type="button" role="tab"><i class="fas fa-chart-line me-1"></i>Mi progreso</button></li>
+    <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#aj-p-plan" type="button" role="tab">{% dibujo 'cap-conozca' 24 'me-1' %}Plan de entrenamiento</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-jugar" type="button" role="tab">{% dibujo 'aje-tablero' 24 'me-1' %}Jugar</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-tactica" type="button" role="tab">{% dibujo 'aje-dama' 24 'me-1' %}Táctica</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-aperturas" type="button" role="tab">{% dibujo 'aje-caballo' 24 'me-1' %}Aperturas y defensas</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-ejercicios" type="button" role="tab" id="aj-tab-ejercicios">{% dibujo 'pro-juegos-logica' 24 'me-1' %}Ejercicios</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-principios" type="button" role="tab">{% dibujo 'tec-bombillo' 24 'me-1' %}Principios</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-analizar" type="button" role="tab">{% dibujo 'con-lupa' 24 'me-1' %}Analizar jugadas</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-subir" type="button" role="tab">{% dibujo 'pla-importar' 24 'me-1' %}Subir partidas y ejercicios</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#aj-p-progreso" type="button" role="tab">{% dibujo 'mat-grafica' 24 'me-1' %}Mi progreso</button></li>
   </ul>
 
   <div class="aj-cuerpo">

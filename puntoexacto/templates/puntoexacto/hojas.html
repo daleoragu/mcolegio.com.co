@@ -1,6 +1,7 @@
 {% extends 'puntoexacto/_base_pe.html' %}
+{% load dibujos %}
 {% block title %}Hojas - {{ block.super }}{% endblock %}
-{% block page_title %}Hojas · {{ examen.titulo }}{% endblock %}
+{% block page_title %}{% dibujo 'eva-hojas' 40 'me-2' %}Hojas · {{ examen.titulo }}{% endblock %}
 
 {% block content %}
 <div class="pe-barra">

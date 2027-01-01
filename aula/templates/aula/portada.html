@@ -50,11 +50,11 @@
     <a class="po-tile po-aprender" href="{% url 'aula:trabajo' aula.pk %}#aprender"><span class="ic"><img src="{% static 'salon_digital/iconos/len-libro.webp' %}" alt="" width="42" height="42"></span>
       <span><b>Aprender</b><small>Material y aula invertida</small></span>{% if n %}<span class="n">{{ n }}</span>{% endif %}</a>{% endwith %}
     {% with n=nuevos.gamificacion|add:nuevos.actividades %}
-    <a class="po-tile po-practicar" href="{% url 'aula:trabajo' aula.pk %}#practicar"><span class="ic"><img src="{% static 'salon_digital/iconos/mat-dados.webp' %}" alt="" width="42" height="42"></span>
+    <a class="po-tile po-practicar" href="{% url 'aula:trabajo' aula.pk %}#practicar"><span class="ic"><img src="{% static 'salon_digital/iconos/pro-aula-arcade.webp' %}" alt="" width="42" height="42"></span>
       <span><b>Practicar</b><small>Juegos, mascota y actividades</small></span>{% if n %}<span class="n">{{ n }}</span>{% endif %}</a>{% endwith %}
     <a class="po-tile po-tareas" href="{% url 'aula:tareas' aula.pk %}"><span class="ic"><img src="{% static 'salon_digital/iconos/len-cuaderno.webp' %}" alt="" width="42" height="42"></span>
       <span><b>Tareas</b><small>{% if faltan %}{{ faltan }} por entregar{% else %}Entregas y notas{% endif %}</small></span>{% if nuevos.tareas %}<span class="n">{{ nuevos.tareas }}</span>{% endif %}</a>
-    <a class="po-tile po-evaluar" href="{% url 'aula:trabajo' aula.pk %}#evaluar"><span class="ic"><img src="{% static 'salon_digital/iconos/dep-cronometro.webp' %}" alt="" width="42" height="42"></span>
+    <a class="po-tile po-evaluar" href="{% url 'aula:trabajo' aula.pk %}#evaluar"><span class="ic"><img src="{% static 'salon_digital/iconos/eva-cuestionario.webp' %}" alt="" width="42" height="42"></span>
       <span><b>Evaluaciones</b><small>Cuestionarios{% if pe_activo %} y exámenes{% endif %}</small></span>{% if nuevos.cuestionarios %}<span class="n">{{ nuevos.cuestionarios }}</span>{% endif %}</a>
   </div>
 

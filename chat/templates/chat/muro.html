@@ -1,4 +1,5 @@
 {% extends "salon_digital/base_salon.html" %}
+{% load dibujos %}
 {% block titulo %}Sala de Profesores · Mi Salón Virtual{% endblock %}
 {% block contenido %}
 {% include 'chat/_muro_estilos.html' %}
@@ -8,10 +9,10 @@
     <div class="mu-lado sp-caja">
       <h6 class="sp-tit">Navegación</h6>
       <nav class="mu-nav sp-nav">
-        <a href="/chat/colegas/muro/" class="{% if not ver %}on{% endif %}"><i class="fas fa-table-cells-large"></i>Sala de Profesores</a>
-        <a href="{% url 'salon_digital:mi_espacio' %}"><i class="far fa-user"></i>Mi Espacio</a>
-        <a href="{% url 'aula:inicio' %}"><i class="fas fa-users"></i>Mis Estudiantes</a>
-        <a href="{% url 'materiales:lista' %}"><i class="far fa-calendar"></i>Planeación</a>
+        <a href="/chat/colegas/muro/" class="{% if not ver %}on{% endif %}">{% dibujo 'pro-sala-profesores' 28 'me-2' %}Sala de Profesores</a>
+        <a href="{% url 'salon_digital:mi_espacio' %}">{% dibujo 'pla-portafolio' 28 'me-2' %}Mi Espacio</a>
+        <a href="{% url 'aula:inicio' %}">{% dibujo 'esc-mochila' 28 'me-2' %}Mis Estudiantes</a>
+        <a href="{% url 'materiales:lista' %}">{% dibujo 'tec-bombillo' 28 'me-2' %}Planeación</a>
       </nav>
     </div>
     <div class="mu-lado sp-caja">

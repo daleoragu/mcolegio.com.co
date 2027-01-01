@@ -17,8 +17,8 @@ class ColegioDePrueba(TestCase):
 
     @classmethod
     def setUpTestData(cls):
-        cls.a = Colegio.objects.create(nombre='Colegio A', slug='a', color_primario='#7B1E3A')
-        cls.b = Colegio.objects.create(nombre='Colegio B', slug='b')
+        cls.a = Colegio.objects.create(nombre='Colegio A', slug='a', color_primario='#7B1E3A', ano_vigente=2026)
+        cls.b = Colegio.objects.create(nombre='Colegio B', slug='b', ano_vigente=2026)
         for nombre, mi, ma in [('BAJO', '1.0', '2.9'), ('BÁSICO', '3.0', '3.9'),
                                ('ALTO', '4.0', '4.5'), ('SUPERIOR', '4.6', '5.0')]:
             EscalaValoracion.objects.create(colegio=cls.a, nombre_desempeno=nombre,

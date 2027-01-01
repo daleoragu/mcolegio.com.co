@@ -1,12 +1,12 @@
 {% extends base %}
-{% load static %}
+{% load static dibujos %}
 {% block page_title %}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'concurso/camino.css' %}">
 <div class="mc-camino">
   <a class="cm-miga" href="{% url 'concurso:camino_simulacro' sim.pk %}"><i class="fas fa-arrow-left"></i>{{ sim.titulo }}</a>
   <header class="cm-cabeza">
-    <div class="cm-sello"><i class="fas fa-table-list"></i></div>
+    <div class="cm-sello">{% dibujo 'eva-planilla' 56 %}</div>
     <div><h1>Pasar la nota a la planilla</h1>
       <p>{{ sim.titulo }} · {{ cursos_sim|join:", " }}. Cuenta el primer intento de cada estudiante.</p></div>
   </header>

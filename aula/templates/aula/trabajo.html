@@ -1,4 +1,5 @@
 {% extends base %}
+{% load dibujos %}
 {% block page_title %}{% endblock %}
 {% block content %}
 {% include 'aula/_cabecera.html' %}
@@ -20,33 +21,33 @@
     <div class="dropdown">
       <button class="btn btn-lg rounded-pill px-4 fw-bold text-white shadow-sm" style="background:{{ aula.tema.color }}" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-plus me-2"></i>Crear</button>
       <ul class="dropdown-menu shadow">
-        <li><a class="dropdown-item py-2" href="{% url 'aula:tarea_nueva' aula.pk %}"><i class="fas fa-clipboard-check fa-fw me-2"></i>Tarea</a></li>
-        <li><a class="dropdown-item py-2" href="{% url 'aula:cuestionarios' aula.pk %}"><i class="fas fa-bolt fa-fw me-2"></i>Cuestionario</a></li>
-        <li><a class="dropdown-item py-2" href="{% url 'aula:material' aula.pk %}"><i class="far fa-folder-open fa-fw me-2"></i>Material</a></li>
-        <li><a class="dropdown-item py-2" href="{% url 'aula:invertidas' aula.pk %}"><i class="fab fa-youtube fa-fw me-2"></i>Aula invertida</a></li>
-        <li><a class="dropdown-item py-2" href="{% url 'aula:actividades' aula.pk %}"><i class="fas fa-shapes fa-fw me-2"></i>Actividad interactiva</a></li>
-        <li><a class="dropdown-item py-2" href="{% url 'aula:gamificacion' aula.pk %}"><i class="fas fa-gamepad fa-fw me-2"></i>Juego</a></li>
+        <li><a class="dropdown-item py-2" href="{% url 'aula:tarea_nueva' aula.pk %}">{% dibujo 'con-portapapeles' 26 'me-2' %}Tarea</a></li>
+        <li><a class="dropdown-item py-2" href="{% url 'aula:cuestionarios' aula.pk %}">{% dibujo 'eva-cuestionario' 26 'me-2' %}Cuestionario</a></li>
+        <li><a class="dropdown-item py-2" href="{% url 'aula:material' aula.pk %}">{% dibujo 'con-carpeta' 26 'me-2' %}Material</a></li>
+        <li><a class="dropdown-item py-2" href="{% url 'aula:invertidas' aula.pk %}">{% dibujo 'pro-aula-invertida' 26 'me-2' %}Aula invertida</a></li>
+        <li><a class="dropdown-item py-2" href="{% url 'aula:actividades' aula.pk %}">{% dibujo 'pla-interactiva' 26 'me-2' %}Actividad interactiva</a></li>
+        <li><a class="dropdown-item py-2" href="{% url 'aula:gamificacion' aula.pk %}">{% dibujo 'pro-aula-arcade' 26 'me-2' %}Juego</a></li>
         <li><hr class="dropdown-divider"></li>
-        <li><a class="dropdown-item py-2" href="{% url 'aula:muro' aula.pk %}"><i class="far fa-newspaper fa-fw me-2"></i>Anuncio en el muro</a></li>
+        <li><a class="dropdown-item py-2" href="{% url 'aula:muro' aula.pk %}">{% dibujo 'len-periodico' 26 'me-2' %}Anuncio en el muro</a></li>
       </ul>
     </div>
     <a class="btn btn-outline-secondary rounded-pill" href="{% url 'aula:calificaciones' aula.pk %}"><i class="fas fa-table me-1"></i>{% if aula.es_salon %}Planilla{% else %}Calificaciones{% endif %}</a>
   </div>{% endif %}
-  <section class="tr-sec" id="aprender"><h2><span class="ic" style="background:#2563eb"><i class="fas fa-book-open-reader"></i></span>Aprender</h2>
-    <a class="tr-item" href="{% url 'aula:material' aula.pk %}"><i class="far fa-folder-open"></i><span><b>Material</b><small>Guías, talleres y archivos de la clase</small></span>{% if nuevos.material %}<span class="n">{{ nuevos.material }}</span>{% endif %}<i class="fas fa-chevron-right flecha"></i></a>
-    <a class="tr-item" href="{% url 'aula:invertidas' aula.pk %}"><i class="fab fa-youtube"></i><span><b>Aula invertida</b><small>Videos con preguntas para ver antes de clase</small></span>{% if nuevos.invertida %}<span class="n">{{ nuevos.invertida }}</span>{% endif %}<i class="fas fa-chevron-right flecha"></i></a>
+  <section class="tr-sec" id="aprender"><h2>{% dibujo 'len-libro' 38 %}Aprender</h2>
+    <a class="tr-item" href="{% url 'aula:material' aula.pk %}">{% dibujo 'con-carpeta' 40 %}<span><b>Material</b><small>Guías, talleres y archivos de la clase</small></span>{% if nuevos.material %}<span class="n">{{ nuevos.material }}</span>{% endif %}<i class="fas fa-chevron-right flecha"></i></a>
+    <a class="tr-item" href="{% url 'aula:invertidas' aula.pk %}">{% dibujo 'pro-aula-invertida' 40 %}<span><b>Aula invertida</b><small>Videos con preguntas para ver antes de clase</small></span>{% if nuevos.invertida %}<span class="n">{{ nuevos.invertida }}</span>{% endif %}<i class="fas fa-chevron-right flecha"></i></a>
   </section>
-  <section class="tr-sec" id="practicar"><h2><span class="ic" style="background:#d97706"><i class="fas fa-gamepad"></i></span>Practicar</h2>
-    <a class="tr-item" href="{% url 'aula:gamificacion' aula.pk %}"><i class="fas fa-gamepad"></i><span><b>Juegos de la clase</b><small>{% if c.es_docente %}Juegos con sus preguntas para la clase{% else %}Con las preguntas de su profe{% endif %}</small></span>{% if nuevos.gamificacion %}<span class="n">{{ nuevos.gamificacion }}</span>{% endif %}<i class="fas fa-chevron-right flecha"></i></a>
-    <a class="tr-item" href="{% url 'aula:mascota' aula.pk %}"><i class="fas fa-paw"></i><span><b>{% if c.es_docente %}Mascotas{% else %}Mi mascota{% endif %}</b><small>{% if c.es_docente %}Cómo van las mascotas de sus estudiantes{% else %}Cuídela respondiendo preguntas{% endif %}</small></span><i class="fas fa-chevron-right flecha"></i></a>
-    <a class="tr-item" href="{% url 'aula:logica' aula.pk %}"><i class="fas fa-puzzle-piece"></i><span><b>Juegos de lógica</b><small>Tangram, Empuja cajas, Trancón…</small></span><i class="fas fa-chevron-right flecha"></i></a>
-    <a class="tr-item" href="{% url 'aula:actividades' aula.pk %}"><i class="fas fa-shapes"></i><span><b>Actividades interactivas</b><small>{% if c.es_docente %}Páginas y juegos que usted publica{% else %}Páginas y juegos que publica su profe{% endif %}</small></span>{% if nuevos.actividades %}<span class="n">{{ nuevos.actividades }}</span>{% endif %}<i class="fas fa-chevron-right flecha"></i></a>
+  <section class="tr-sec" id="practicar"><h2>{% dibujo 'mat-dados' 38 %}Practicar</h2>
+    <a class="tr-item" href="{% url 'aula:gamificacion' aula.pk %}">{% dibujo 'pro-aula-arcade' 40 %}<span><b>Juegos de la clase</b><small>{% if c.es_docente %}Juegos con sus preguntas para la clase{% else %}Con las preguntas de su profe{% endif %}</small></span>{% if nuevos.gamificacion %}<span class="n">{{ nuevos.gamificacion }}</span>{% endif %}<i class="fas fa-chevron-right flecha"></i></a>
+    <a class="tr-item" href="{% url 'aula:mascota' aula.pk %}">{% dibujo 'pro-mascota' 40 %}<span><b>{% if c.es_docente %}Mascotas{% else %}Mi mascota{% endif %}</b><small>{% if c.es_docente %}Cómo van las mascotas de sus estudiantes{% else %}Cuídela respondiendo preguntas{% endif %}</small></span><i class="fas fa-chevron-right flecha"></i></a>
+    <a class="tr-item" href="{% url 'aula:logica' aula.pk %}">{% dibujo 'pro-juegos-logica' 40 %}<span><b>Juegos de lógica</b><small>Tangram, Empuja cajas, Trancón…</small></span><i class="fas fa-chevron-right flecha"></i></a>
+    <a class="tr-item" href="{% url 'aula:actividades' aula.pk %}">{% dibujo 'pla-interactiva' 40 %}<span><b>Actividades interactivas</b><small>{% if c.es_docente %}Páginas y juegos que usted publica{% else %}Páginas y juegos que publica su profe{% endif %}</small></span>{% if nuevos.actividades %}<span class="n">{{ nuevos.actividades }}</span>{% endif %}<i class="fas fa-chevron-right flecha"></i></a>
   </section>
-  <section class="tr-sec" id="evaluar"><h2><span class="ic" style="background:#7c3aed"><i class="fas fa-list-check"></i></span>Tareas y evaluaciones</h2>
-    <a class="tr-item" href="{% url 'aula:tareas' aula.pk %}"><i class="fas fa-clipboard-check"></i><span><b>Tareas</b><small>{% if c.es_docente %}Asignar, recibir entregas y calificar con rúbrica{% else %}Lo que tiene que entregar y sus notas{% endif %}</small></span>{% if nuevos.tareas %}<span class="n">{{ nuevos.tareas }}</span>{% endif %}<i class="fas fa-chevron-right flecha"></i></a>
-    <a class="tr-item" href="{% url 'aula:cuestionarios' aula.pk %}"><i class="fas fa-bolt"></i><span><b>Cuestionarios</b><small>Preguntas que se califican solas</small></span>{% if nuevos.cuestionarios %}<span class="n">{{ nuevos.cuestionarios }}</span>{% endif %}<i class="fas fa-chevron-right flecha"></i></a>
-    {% if pe_activo %}<a class="tr-item" href="{% url 'aula:examenes' aula.pk %}"><i class="fas fa-camera"></i><span><b>Exámenes</b><small>{% if c.es_docente %}Exámenes en papel calificados con PuntoExacto{% else %}Sus resultados de PuntoExacto{% endif %}</small></span><i class="fas fa-chevron-right flecha"></i></a>{% endif %}
-    <a class="tr-item" href="{% url 'aula:clase' aula.pk %}"><i class="fas fa-video"></i><span><b>Clase en vivo</b><small>Preguntas en vivo con toda la clase</small></span><i class="fas fa-chevron-right flecha"></i></a>
+  <section class="tr-sec" id="evaluar"><h2>{% dibujo 'eva-informes' 38 %}Tareas y evaluaciones</h2>
+    <a class="tr-item" href="{% url 'aula:tareas' aula.pk %}">{% dibujo 'con-portapapeles' 40 %}<span><b>Tareas</b><small>{% if c.es_docente %}Asignar, recibir entregas y calificar con rúbrica{% else %}Lo que tiene que entregar y sus notas{% endif %}</small></span>{% if nuevos.tareas %}<span class="n">{{ nuevos.tareas }}</span>{% endif %}<i class="fas fa-chevron-right flecha"></i></a>
+    <a class="tr-item" href="{% url 'aula:cuestionarios' aula.pk %}">{% dibujo 'eva-cuestionario' 40 %}<span><b>Cuestionarios</b><small>Preguntas que se califican solas</small></span>{% if nuevos.cuestionarios %}<span class="n">{{ nuevos.cuestionarios }}</span>{% endif %}<i class="fas fa-chevron-right flecha"></i></a>
+    {% if pe_activo %}<a class="tr-item" href="{% url 'aula:examenes' aula.pk %}">{% dibujo 'pro-puntoexacto' 40 %}<span><b>Exámenes</b><small>{% if c.es_docente %}Exámenes en papel calificados con PuntoExacto{% else %}Sus resultados de PuntoExacto{% endif %}</small></span><i class="fas fa-chevron-right flecha"></i></a>{% endif %}
+    <a class="tr-item" href="{% url 'aula:clase' aula.pk %}">{% dibujo 'pro-clase-en-vivo' 40 %}<span><b>Clase en vivo</b><small>Preguntas en vivo con toda la clase</small></span><i class="fas fa-chevron-right flecha"></i></a>
   </section>
 </div>
 {% endblock %}

@@ -7,7 +7,7 @@ from decimal import Decimal
 import datetime
 
 from django.contrib.auth.models import User
-from .perfiles import Docente, Estudiante, Curso, Colegio
+from .perfiles import Docente, Estudiante, Curso, Colegio, _ano_de_hoy
 
 class AreaConocimiento(models.Model):
     colegio = models.ForeignKey(Colegio, on_delete=models.CASCADE, related_name="areas_conocimiento", null=True)
@@ -73,7 +73,8 @@ class PeriodoAcademico(models.Model):
     # 1 a 4 según el nombre: los periodos siempre salen del primero al último, aunque las fechas
     # se hayan escrito mal (se llena solo al guardar).
     orden = models.PositiveSmallIntegerField(default=0, editable=False, db_index=True)
-    ano_lectivo = models.PositiveIntegerField(default=datetime.date.today().year)
+    # Función, no un número: se calcula al crear el periodo y no al arrancar el servidor (en enero seguía el año anterior).
+    ano_lectivo = models.PositiveIntegerField(default=_ano_de_hoy)
     fecha_inicio = models.DateField()
     fecha_fin = models.DateField()
     peso_porcentual = models.DecimalField(

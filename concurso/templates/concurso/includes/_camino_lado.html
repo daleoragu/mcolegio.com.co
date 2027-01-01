@@ -1,14 +1,14 @@
-{% comment %}Barra lateral de Mi camino al saber, como la de Capacitaciones: la etapa es el curso y cada área una unidad.{% endcomment %}
+{% load dibujos %}{% comment %}Barra lateral de Mi camino al saber, como la de Capacitaciones: la etapa es el curso y cada área una unidad.{% endcomment %}
 <aside class="cd-lado" id="cd-lado" aria-label="Unidades de la etapa">
   <button type="button" class="cd-lado-abrir" data-accion="lado-movil" aria-expanded="false"><i class="fas fa-bars"></i><span>{{ e.meta }}{% if area %} · {% for u in unidades %}{% if u.id == area %}{{ u.nombre }}{% endif %}{% endfor %}{% endif %}</span><i class="fas fa-chevron-down"></i></button>
   <div class="cd-lado-cuerpo">
-    <div class="cd-lado-cab"><span class="cd-lado-ic"><i class="fas fa-route"></i></span>
+    <div class="cd-lado-cab"><span class="cd-lado-ic">{% dibujo 'pro-mi-camino' 44 %}</span>
       <div class="cd-lado-cab-txt"><a href="{% url 'concurso:camino' %}?etapa={{ etapa }}">{{ e.meta }}</a><small>{{ unidades|length }} unidades · {{ dom_etapa }}% de dominio</small></div></div>
     <nav class="cd-lado-lista" aria-label="Unidades">
       <a href="{% url 'concurso:camino' %}?etapa={{ etapa }}" class="cd-lado-u{% if pestana == 'practicar' and not area %} activa{% endif %}"><small>Curso</small><span>Resumen y dominio</span></a>
       {% for u in unidades %}<a href="{% url 'concurso:camino_area' etapa u.id %}" class="cd-lado-u{% if u.id == area %} activa{% endif %}"><small>Unidad {{ u.i }}</small><span>{{ u.nombre }}</span><i class="cd-lado-barra" title="{{ u.dominio }}% de dominio"><b style="width:{{ u.dominio }}%"></b></i></a>{% endfor %}
-      <a href="{% url 'concurso:camino' %}?etapa={{ etapa }}#cm-desafio" class="cd-lado-u"><small>Desafío de la etapa</small><span><i class="fas fa-trophy me-1"></i>Simulacro tipo Icfes</span></a>
-      <a href="{% url 'concurso:camino_crear' %}?etapa={{ etapa }}" class="cd-lado-u{% if pestana == 'crear' %} activa{% endif %}"><small>A tu medida</small><span><i class="fas fa-sliders me-1"></i>Crear simulacro</span></a>
+      <a href="{% url 'concurso:camino' %}?etapa={{ etapa }}#cm-desafio" class="cd-lado-u"><small>Desafío de la etapa</small><span>{% dibujo 'pru-simulacro' 22 'me-1' %}Simulacro tipo Icfes</span></a>
+      <a href="{% url 'concurso:camino_crear' %}?etapa={{ etapa }}" class="cd-lado-u{% if pestana == 'crear' %} activa{% endif %}"><small>A tu medida</small><span>{% dibujo 'pru-crear-simulacro' 22 'me-1' %}Crear simulacro</span></a>
     </nav>
   </div>
 </aside>

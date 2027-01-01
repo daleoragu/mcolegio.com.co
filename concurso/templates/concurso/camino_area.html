@@ -1,12 +1,12 @@
 {% extends base %}
-{% load static %}
+{% load static dibujos %}
 {% block page_title %}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'concurso/concurso.css' %}">
 <link rel="stylesheet" href="{% static 'concurso/camino.css' %}">
 <link rel="stylesheet" href="{% static 'concurso/foco.css' %}">
 <link rel="stylesheet" href="{% static 'concurso/pizarra_mano.css' %}">
-<div class="cd mc-camino" id="camino" data-etapa="{{ etapa }}" data-preguntas="{% url 'concurso:camino_preguntas' etapa %}" data-guardar="{% url 'concurso:camino_guardar' %}" data-min-sim="10">
+<div class="cd mc-camino" id="camino" data-etapa="{{ etapa }}" data-preguntas="{% url 'concurso:camino_preguntas' etapa %}" data-guardar="{% url 'concurso:camino_guardar' %}" data-dib-pista="{{ 'pru-pista'|dibujo_url }}" data-dib-pizarra="{{ 'pru-pizarra-mano'|dibujo_url }}" data-min-sim="10">
   {% csrf_token %}
   {% include 'concurso/includes/_camino_tabs.html' %}
   <div class="cd-k cm-k">
@@ -15,11 +15,11 @@
   <div id="cm-portada">
     <header class="cd-k-cab">
       <nav class="cd-k-migas" aria-label="Ubicación"><a href="{% url 'concurso:camino' %}?etapa={{ etapa }}">{{ e.meta }}</a><i class="fas fa-chevron-right"></i><span>Unidad {{ u.i }}</span></nav>
-      <h2 class="cd-k-h"><i class="fas {{ a.icono }} me-2" style="color:{{ a.color }}"></i>{{ a.nombre }}</h2>
+      <h2 class="cd-k-h">{% dibujo a.dibujo 44 'me-2' %}{{ a.nombre }}</h2>
       <div class="cd-k-dom">Dominio de la unidad: <b>{{ dominio_pct }}%</b> <span class="text-muted">· {{ habilidades|length }} habilidades · {{ u.n }} preguntas</span></div>
     </header>
     {% if habilidades %}<div class="cm-material">
-      <span class="cm-material-ic"><i class="fas fa-book-open-reader"></i></span>
+      <span class="cm-material-ic">{% dibujo 'pru-cuadernillo' 44 %}</span>
       <div><b>Material de estudio de la unidad</b><small>Una presentación explicativa por habilidad (con ejemplos resueltos) y un cuadernillo para imprimir con práctica y clave.</small></div>
       <a class="cm-btn cm-btn-sec" href="{% url 'concurso:camino_leccion' etapa area 1 %}"><i class="fas fa-chalkboard-user"></i>Empezar lección 1</a>
       <a class="cm-btn cm-btn-sec" href="{% url 'concurso:camino_cuadernillo' etapa area %}" target="_blank" rel="noopener"><i class="fas fa-print"></i>Cuadernillo</a>

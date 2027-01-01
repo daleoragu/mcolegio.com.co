@@ -1,5 +1,5 @@
 {% extends base %}
-{% load static %}
+{% load static dibujos %}
 {% block page_title %}{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="{% static 'concurso/concurso.css' %}">
@@ -9,7 +9,7 @@
   {% include 'concurso/includes/_rutas_enlaces.html' %}
   <section class="lb-estante-cab">
     <div>
-      <h2 class="h5 fw-bold mb-1"><i class="fas fa-book-bookmark me-2"></i>Su biblioteca de estudio</h2>
+      <h2 class="h5 fw-bold mb-1">{% dibujo 'cap-guias' 34 'me-2' %}Su biblioteca de estudio</h2>
       <p class="mb-0 text-muted small">{{ libros|length }} libro{{ libros|pluralize }} · {{ total }} lecci{{ total|pluralize:"ón,ones" }} · {{ total_leidas }} leída{{ total_leidas|pluralize }}. Abra un libro y léalo página a página.</p>
     </div>
     <a class="btn btn-primary lb-seguir" id="lb-seguir" href="#" hidden data-ruta="{{ ruta }}"><i class="fas fa-book-open me-1"></i>Seguir leyendo<small></small></a>
@@ -22,7 +22,7 @@
       <a class="lb-portada" href="{% url 'concurso:guia' l.abrir.pk %}?ruta={{ ruta }}" aria-label="Abrir el libro {{ l.nombre }}">
         <span class="lb-lomo"></span>
         <span class="lb-cap">Libro {{ l.capitulo }}</span>
-        <i class="fas {{ l.icono }} lb-ico" aria-hidden="true"></i>
+        {% dibujo l.dibujo 62 'lb-ico' %}
         <b class="lb-tit">{{ l.nombre }}</b>
         <span class="lb-avance"><span style="width: {{ l.pct }}%"></span></span>
         <small class="lb-meta">{{ l.leidas }} de {{ l.n }} leída{{ l.n|pluralize }}{% if l.leidas == l.n %} · <i class="fas fa-circle-check"></i> Terminado{% endif %}</small>

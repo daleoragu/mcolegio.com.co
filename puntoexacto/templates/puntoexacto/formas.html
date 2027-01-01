@@ -1,6 +1,7 @@
 {% extends 'puntoexacto/_base_pe.html' %}
+{% load dibujos %}
 {% block title %}Formas - {{ block.super }}{% endblock %}
-{% block page_title %}Formas del examen · {{ examen.titulo }}{% endblock %}
+{% block page_title %}{% dibujo 'eva-formas' 40 'me-2' %}Formas del examen · {{ examen.titulo }}{% endblock %}
 
 {% block content %}
 <style>

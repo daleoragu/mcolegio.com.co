@@ -1,6 +1,7 @@
 {% extends 'puntoexacto/_base_pe.html' %}
+{% load dibujos %}
 {% block title %}Compartir examen - {{ block.super }}{% endblock %}
-{% block page_title %}Compartir · {{ examen.titulo }}{% endblock %}
+{% block page_title %}{% dibujo 'pla-compartir' 40 'me-2' %}Compartir · {{ examen.titulo }}{% endblock %}
 
 {% block content %}
 <style>

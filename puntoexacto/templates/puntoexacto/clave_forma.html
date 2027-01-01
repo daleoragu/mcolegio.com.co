@@ -1,4 +1,5 @@
 {% extends 'puntoexacto/_base_pe.html' %}
+{% load dibujos %}
 {% block title %}Clave {{ forma.letra }} - {{ block.super }}<script>
 // La columna «Es la pregunta de la A» solo se muestra si el docente abre esa
 // opción: la mayoría de las veces sobra y en el celular quita espacio.
@@ -11,7 +12,7 @@
 })();
 </script>
 {% endblock %}
-{% block page_title %}Clave {{ forma.letra }} · {{ examen.titulo }}<script>
+{% block page_title %}{% dibujo 'eva-clave' 40 'me-2' %}Clave {{ forma.letra }} · {{ examen.titulo }}<script>
 // La columna «Es la pregunta de la A» solo se muestra si el docente abre esa
 // opción: la mayoría de las veces sobra y en el celular quita espacio.
 (function () {

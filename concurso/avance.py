@@ -10,7 +10,7 @@ from django.http import Http404
 from django.shortcuts import render
 
 from .camino import puntos_linea
-from .models import COMPONENTES, RUTAS, Pregunta, ProgresoConcurso, fuentes
+from .models import COMPONENTES, DIBUJOS_UNIDAD, RUTAS, Pregunta, ProgresoConcurso, fuentes
 
 
 def _preguntas_de(ruta):
@@ -73,7 +73,7 @@ def analisis(datos, ruta):
             continue
         a, i, n = por_comp.get(c, [0, 0, 0])
         comps.append({'id': c, 'nombre': COMPONENTES[c], 'pct': pct(a, i), 'vistas': n, 'banco': total_comp[c],
-                      'cobertura': round(100 * n / total_comp[c])})
+                      'cobertura': round(100 * n / total_comp[c]), 'dibujo': DIBUJOS_UNIDAD.get(c, 'len-libro')})
     temas = [{'comp': COMPONENTES.get(c, ''), 'tema': t, 'pct': pct(a, i), 'n': i}
              for (c, t), (a, i, _) in por_tema.items()]
     estudiar = sorted([x for x in temas if x['n'] >= 2 and x['pct'] < 70], key=lambda x: x['pct'])[:6]
