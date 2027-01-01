@@ -437,13 +437,16 @@ def _ruta_audio(instancia, nombre):
 
 class Presentacion(models.Model):
     """Una presentación del docente. El contenido es un JSON (ver presentaciones.py): escenas con sus elementos
-    (textos, imágenes, íconos y formas) y cómo entra cada uno. El mismo contenido se ve de tres formas:
+    (textos, imágenes, íconos y formas) y cómo entra cada uno. El mismo contenido se ve de varias formas:
 
     - diapositivas: una tras otra, con transiciones, como las de siempre;
     - pizarra: una mano dibuja cada elemento y la cámara recorre el tablero;
-    - lienzo («Presentación Órbita»): todas las ideas en un lienzo grande y la cámara vuela de una a otra con zoom.
+    - lienzo («Presentación Órbita»): todas las ideas en un lienzo grande y la cámara vuela de una a otra con zoom;
+    - escenaplay («EscenaPlay»): escenas animadas, con personajes que hablan, escenarios, voces y sonidos;
+    - mixta: cada escena escoge una de las cuatro formas.
     """
-    ESTILOS = [('diapositivas', 'Diapositivas'), ('pizarra', 'TrazoVivo'), ('lienzo', 'Presentación Órbita')]
+    ESTILOS = [('diapositivas', 'Diapositivas'), ('pizarra', 'TrazoVivo'), ('lienzo', 'Presentación Órbita'),
+               ('escenaplay', 'EscenaPlay'), ('mixta', 'Mixta')]
     propietario = models.ForeignKey(User, on_delete=models.CASCADE, related_name='presentaciones')
     colegio = models.ForeignKey('notas.Colegio', on_delete=models.CASCADE, null=True, blank=True,
                                 related_name='presentaciones')
@@ -482,6 +485,30 @@ class AudioPresentacion(models.Model):
 
     def __str__(self):
         return f'Audio {self.pk}'
+
+
+class VozGuardada(models.Model):
+    """Una voz que armó el docente («Mis voces»): parte de una voz gratuita y le cambia el tono, el ritmo y el efecto.
+    Solo guarda la receta; el audio lo hace el navegador (static/materiales/presentaciones/voz_gratis.js)."""
+    propietario = models.ForeignKey(User, on_delete=models.CASCADE, related_name='voces_guardadas')
+    nombre = models.CharField(max_length=40)
+    base = models.CharField(max_length=20, default='claude')
+    tono = models.FloatField(default=1, help_text='1 = igual; más, más aguda; menos, más grave.')
+    vel = models.FloatField(default=1, help_text='1 = normal.')
+    efecto = models.CharField(max_length=12, blank=True)
+    creada = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['nombre', 'pk']
+        verbose_name = 'voz guardada'
+        verbose_name_plural = 'voces guardadas'
+
+    def __str__(self):
+        return self.nombre
+
+    def datos(self):
+        return {'id': f'mia-{self.pk}', 'pk': self.pk, 'paquete': 'mias', 'nombre': self.nombre, 'base': self.base,
+                'tono': self.tono, 'vel': self.vel, 'efecto': self.efecto}
 
 
 class VozPremium(models.Model):

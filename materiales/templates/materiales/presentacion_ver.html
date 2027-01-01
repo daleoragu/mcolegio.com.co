@@ -76,7 +76,7 @@
 {% if es_docente %}
 <div id="grabar" role="dialog" aria-modal="true" aria-labelledby="grabar-titulo">
   <div class="caja">
-    <h2 id="grabar-titulo">Descargar como video</h2>
+    <h2 id="grabar-titulo"><img src="{% static 'salon_digital/iconos/pla-exportar-video.webp' %}" alt="" width="40" height="40" style="vertical-align:middle;margin-right:8px">Descargar como video</h2>
     <p>La presentación se reproduce de principio a fin mientras se graba, con las voces y la música. Dura <b id="g-dura"></b>.</p>
     <p>No cambie de pestaña ni minimice la ventana mientras graba.</p>
     <div class="fila">
@@ -98,6 +98,7 @@
 {{ motor|json_script:"datos" }}
 <script src="{% static 'materiales/presentaciones/iconos.js' %}"></script>
 <script src="{% static 'materiales/mappo/nucleo.js' %}"></script>
+<script src="{% static 'materiales/presentaciones/escenarios.js' %}"></script>
 <script src="{% static 'materiales/presentaciones/motor.js' %}"></script>
 <script src="{% static 'materiales/presentaciones/voz_equipo.js' %}"></script>
 <script>
@@ -115,8 +116,9 @@
   };
   const parametros = new URLSearchParams(location.search);
 
-  let t = 0, andando = false, ultimo = 0, conToque = c.estilo !== 'pizarra', silencio = false, grabando = false;
-  try { const m = localStorage.getItem('pe-modo'); if (m) conToque = m === 'toque'; } catch (e) {}
+  let t = 0, andando = false, ultimo = 0, conToque = ['diapositivas', 'lienzo'].includes(c.estilo), silencio = false, grabando = false;
+  const claveModo = conToque ? 'pe-modo' : 'pe-modo-animada';       // las animadas avanzan solas, salvo que se pida lo contrario
+  try { const m = localStorage.getItem(claveModo); if (m) conToque = m === 'toque'; } catch (e) {}
 
   // --- Tamaño nítido del canvas ---------------------------------------------------------------------------
   function medir() {
@@ -128,39 +130,49 @@
   }
   addEventListener('resize', medir);
 
-  // --- Sonido: una voz por escena y la música de fondo -----------------------------------------------------
-  const voces = {};
-  c.escenas.forEach(s => { if (s.voz && !voces[s.voz]) { const a = new Audio(base + 'audio/' + s.voz + '/'); a.preload = 'auto'; voces[s.voz] = a; } });
-  const musica = c.musica && c.musica.audio ? new Audio(base + 'audio/' + c.musica.audio + '/') : null;
-  if (musica) { musica.loop = true; musica.volume = c.musica.volumen == null ? 0.3 : c.musica.volumen; }
-  const todos = () => Object.values(voces).concat(musica ? [musica] : []);
-
+  // --- Sonido: narración, voces de los personajes, sonidos y música --------------------------------------
+  // Todo sale de una sola mezcla (WebAudio): en el iPad suena con el primer toque y el video queda con el mismo sonido.
+  const clips = motor.clipsAudio(), idMusica = c.musica && c.musica.audio, volMusica = c.musica && c.musica.volumen != null ? c.musica.volumen : 0.3;
+  const haySonido = clips.length || idMusica;
+  const bajados = {}, listos = {}, sonando = {};
+  let actx = null, salida = null, musica = null;
+  if (haySonido) new Set(clips.map(q => q.audio).concat(idMusica || [])).forEach(id => { bajados[id] = fetch(base + 'audio/' + id + '/').then(r => { if (!r.ok) throw new Error('audio'); return r.arrayBuffer(); }).catch(() => null); });
+  let abriendo = null;
+  function abrirSonido() {
+    if (!haySonido) return Promise.resolve();
+    if (!actx) { actx = new (window.AudioContext || window.webkitAudioContext)(); salida = actx.createGain(); salida.gain.value = silencio ? 0 : 1; salida.connect(actx.destination); }
+    actx.resume();
+    abriendo = abriendo || Promise.all(Object.entries(bajados).map(([id, p]) => p.then(b => b && new Promise((si, no) => actx.decodeAudioData(b, si, no))).then(b => { listos[id] = b; }).catch(() => {})));
+    return abriendo;
+  }
+  function tocar(id, desde, vol, bucle) {
+    const f = actx.createBufferSource(), v = actx.createGain();
+    f.buffer = listos[id]; f.loop = !!bucle; v.gain.value = vol; f.connect(v); v.connect(salida);
+    f.start(0, bucle ? desde % f.buffer.duration : desde);
+    return {f, t0: actx.currentTime - desde};
+  }
+  function parar(x) { try { x.f.stop(); } catch (e) { /* ya había terminado */ } }
   function sonar() {
-    const k = motor.pasoEn(t), paso = motor.pasos[k];
-    let actual = null, pos = 0;
-    if (paso && paso.tipo === 'escena') {
-      const s = c.escenas[paso.i];
-      if (s.voz && voces[s.voz]) { actual = voces[s.voz]; pos = t - paso.anim; }
-    }
-    Object.values(voces).forEach(a => {
-      const dur = isFinite(a.duration) ? a.duration : 1e9;
-      if (a === actual && andando && pos >= 0 && pos < dur) {
-        if (Math.abs(a.currentTime - pos) > 0.35) a.currentTime = pos;
-        if (a.paused) a.play().catch(() => {});
-      } else if (!a.paused) a.pause();
+    if (!actx) return;
+    clips.forEach(q => {
+      const x = sonando[q.clave], pos = t - q.ini, suena = andando && t >= q.ini && t < q.fin;
+      if (!suena) { if (x) { parar(x); delete sonando[q.clave]; } return; }
+      if (x && Math.abs(actx.currentTime - x.t0 - pos) > 0.3) { parar(x); delete sonando[q.clave]; }
+      if (!sonando[q.clave] && listos[q.audio] && pos < listos[q.audio].duration - 0.05) sonando[q.clave] = tocar(q.audio, pos, q.vol);
     });
-    if (musica) {
-      if (andando && !musica.ended) { if (musica.paused) musica.play().catch(() => {}); }
-      else if (!musica.paused) musica.pause();
+    if (idMusica) {
+      if (andando && !musica && listos[idMusica]) musica = tocar(idMusica, grabando ? 0 : t, volMusica, true);
+      else if (!andando && musica) { parar(musica); musica = null; }
     }
   }
+  function callarTodo() { Object.keys(sonando).forEach(k => { parar(sonando[k]); delete sonando[k]; }); if (musica) { parar(musica); musica = null; } }
 
   // --- Avance -------------------------------------------------------------------------------------------
   // Con «toque», cada escena se queda quieta al terminar de animarse (y de hablar) hasta que se toque.
   function topeDe(paso) {
     if (!paso || paso.tipo !== 'escena') return paso ? paso.fin : 0;
     const s = c.escenas[paso.i], voz = s.voz ? (datos.audios[s.voz] || 0) : 0;
-    return Math.min(paso.fin, Math.max(paso.finAnim, paso.anim + voz) + 0.15);
+    return Math.min(paso.fin, Math.max(paso.finAnim, paso.anim + voz, ...clips.filter(q => q.tipo === 'voz' && q.ini >= paso.anim && q.ini < paso.fin).map(q => q.fin)) + 0.15);
   }
   function tope() {
     if (!conToque || grabando) return Infinity;
@@ -186,6 +198,7 @@
   }
   function reproducir() {
     if (t >= motor.duracion - 0.01) { t = 0; detenidoEn = null; }
+    abrirSonido();
     andando = true; ultimo = performance.now();
     $('portada').style.display = 'none';
     $('icono-play').setAttribute('d', 'M6 5h4v14H6zm8 0h4v14h-4z');
@@ -194,7 +207,7 @@
   function pausar() {
     andando = false;
     $('icono-play').setAttribute('d', 'M7 4v16l13-8z');
-    todos().forEach(a => a.pause());
+    callarTodo();
     if (window.VozEquipo) { VozEquipo.callar(); motor.reiniciarHabla(); }
   }
   function terminado() { if (!grabando) quieto(false); }
@@ -242,7 +255,7 @@
   function ponerModo() { $('modo').textContent = conToque ? 'Con toque' : 'Avanza solo'; $('modo').classList.toggle('activo', !conToque); }
   $('modo').addEventListener('click', () => {
     conToque = !conToque; detenidoEn = null; ponerModo();
-    try { localStorage.setItem('pe-modo', conToque ? 'toque' : 'solo'); } catch (e) {}
+    try { localStorage.setItem(claveModo, conToque ? 'toque' : 'solo'); } catch (e) {}
   });
   ponerModo();
   $('play').addEventListener('click', () => andando ? pausar() : reproducir());
@@ -251,7 +264,7 @@
   $('ant').addEventListener('click', anterior);
   canvas.addEventListener('click', () => { if (!andando && t === 0) reproducir(); else siguiente(); });
   $('sonido').addEventListener('click', () => {
-    silencio = !silencio; todos().forEach(a => { a.muted = silencio; });
+    silencio = !silencio; if (salida) salida.gain.value = silencio ? 0 : 1;
     if (silencio && window.VozEquipo) VozEquipo.callar();
     $('icono-sonido').setAttribute('d', silencio ? 'M3 9v6h4l5 5V4L7 9zm16.6 3 2.1-2.1-1.4-1.4-2.1 2.1-2.1-2.1-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4z' : 'M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z');
   });
@@ -308,15 +321,9 @@
     const ctx = cv.getContext('2d');
     const flujo = cv.captureStream(30);
     // Mezcla de audio: voces y música van al video (y se siguen oyendo).
-    let actx = null;
-    if (todos().length) {
-      actx = g.actx || new (window.AudioContext || window.webkitAudioContext)();
-      g.actx = actx;
-      g.destino = g.destino || actx.createMediaStreamDestination();
-      g.fuentes = g.fuentes || new Map();
-      todos().forEach(a => {
-        if (!g.fuentes.has(a)) { const f = actx.createMediaElementSource(a); f.connect(g.destino); f.connect(actx.destination); g.fuentes.set(a, f); }
-      });
+    if (haySonido) {
+      await abrirSonido();
+      if (!g.destino) { g.destino = actx.createMediaStreamDestination(); salida.connect(g.destino); }
       await actx.resume();
       g.destino.stream.getAudioTracks().forEach(tr => flujo.addTrack(tr));
     }
@@ -327,7 +334,7 @@
     const medidor = g.caja.querySelector('.medidor'), barra = medidor.firstElementChild;
     medidor.style.display = 'block';
     g.rec.onstop = () => {
-      grabando = false; andando = false; todos().forEach(a => a.pause());
+      grabando = false; andando = false; callarTodo();
       $('g-empezar').disabled = false; medidor.style.display = 'none';
       if (g.cancelado) { $('g-estado').textContent = 'Grabación cancelada.'; return; }
       const mime = (g.rec.mimeType || tipo || 'video/webm').split(';')[0];

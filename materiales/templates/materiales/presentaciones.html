@@ -2,21 +2,23 @@
 {% load static dibujos %}
 {% block page_title %}
 <h3 class="mb-0 fw-bold">{% dibujo 'pro-diapositivas' 42 'me-2' %}Mis presentaciones</h3>
-<p class="text-muted small mb-0">Diapositivas, TrazoVivo (una mano escribe y dibuja) o Presentación Órbita. Preséntelas en clase, descárguelas en video, PowerPoint o PDF, o envíelas a sus estudiantes. Para mapas conceptuales y organizadores use el botón <b>Mapa</b> del editor o <a href="{% url 'materiales:mappo' %}"><i class="fas fa-diagram-project"></i> Mappo</a>.</p>
+<p class="text-muted small mb-0">Diapositivas, TrazoVivo (una mano escribe y dibuja), Presentación Órbita, EscenaPlay (personajes animados que hablan) o una mixta con las cuatro. Preséntelas en clase, descárguelas en video, PowerPoint o PDF, o envíelas a sus estudiantes. Para mapas conceptuales y organizadores use el botón <b>Mapa</b> del editor o <a href="{% url 'materiales:mappo' %}"><i class="fas fa-diagram-project"></i> Mappo</a>.</p>
 {% endblock %}
 {% block content %}
 {% include 'materiales/_estilos.html' %}
 <link rel="stylesheet" href="{% static 'materiales/presentaciones/fuentes.css' %}">
 <style>
-.mp-estilos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.mp-estilos{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.mp-estilos>*{grid-column:span 2}.mp-estilos>:nth-child(n+4){grid-column:span 3}
+@media (max-width:720px){.mp-estilos{grid-template-columns:1fr 1fr}.mp-estilos>*,.mp-estilos>:nth-child(n+4){grid-column:auto}}
+@media (max-width:420px){.mp-estilos{grid-template-columns:1fr}}
 .mp-estilo{border:2px solid #e2e8f0;border-radius:16px;padding:0;background:#fff;cursor:pointer;overflow:hidden;display:block;height:100%;width:100%;text-align:left;transition:transform .15s,box-shadow .15s}.mp-estilo:hover,.mp-estilo:focus-visible{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,.15);transform:translateY(-2px)}
 .mp-crear-btn{background:#7c3aed;color:#fff;font-weight:600;border-radius:10px}.mp-crear-btn:hover{background:#6d28d9;color:#fff}
 .mp-estilo:has(input:checked){border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,.15)}
 .mp-estilo input{position:absolute;opacity:0}
-.mp-estilo .mp-dibujo{height:96px;display:grid;place-items:center;font-size:2.3rem;color:#fff}
+.mp-estilo{display:flex!important;flex-direction:column}.mp-estilo .mp-dibujo{height:96px;width:100%;flex:none;display:grid;place-items:center;font-size:2.3rem;color:#fff}
 .mp-estilo .mp-texto{padding:10px 12px}
 .mp-estilo b{display:block}.mp-estilo small{color:#64748b;display:block;line-height:1.3}
-.mp-d1{background:linear-gradient(135deg,#dbeafe,#ddd6fe)}.mp-d2{background:linear-gradient(135deg,#dcfce7,#ccfbf1)}.mp-d3{background:linear-gradient(135deg,#fef3c7,#fce7f3)}
+.mp-d1{background:linear-gradient(135deg,#dbeafe,#ddd6fe)}.mp-d2{background:linear-gradient(135deg,#dcfce7,#ccfbf1)}.mp-d3{background:linear-gradient(135deg,#fef3c7,#fce7f3)}.mp-d4{background:linear-gradient(135deg,#fde68a,#fdba74)}.mp-d5{background:linear-gradient(135deg,#bbf7d0,#a5b4fc)}
 .mp-tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .mp-tarjeta{background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .mp-tarjeta canvas{width:100%;aspect-ratio:16/9;display:block;background:#f1f5f9;border-bottom:1px solid #e2e8f0}
@@ -42,6 +44,12 @@
         <button class="mp-estilo" name="estilo" value="lienzo">
           <div class="mp-dibujo mp-d3">{% dibujo 'pro-orbita' 80 %}</div>
           <div class="mp-texto"><b>Presentación Órbita</b><small>Las ideas giran alrededor del tema central; la cámara vuela de una a otra con zoom.</small></div></button>
+        <button class="mp-estilo" name="estilo" value="escenaplay">
+          <div class="mp-dibujo mp-d4">{% dibujo 'pro-escenaplay' 80 %}</div>
+          <div class="mp-texto"><b>EscenaPlay</b><small>Un video animado: escenarios, personajes que entran, hablan con su propia voz y cambian de expresión, y sonidos.</small></div></button>
+        <button class="mp-estilo" name="estilo" value="mixta">
+          <div class="mp-dibujo mp-d5">{% dibujo 'pro-mixta' 80 %}</div>
+          <div class="mp-texto"><b>Mixta</b><small>Las cuatro en una sola: cada escena puede ser diapositiva, TrazoVivo, Órbita o EscenaPlay.</small></div></button>
       </div>
       <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
         <label class="small text-muted mb-0" for="mp-plantilla">Empezar con</label>
@@ -49,7 +57,7 @@
           {% for clave, nombre in plantillas %}<option value="{{ clave }}"{% if clave == 'clase' %} selected{% endif %}>{{ nombre }}</option>{% endfor %}
         </select>
       </div>
-      <p class="small text-muted mb-0 mt-2">Toque un tipo y empieza de una vez; el nombre lo escribe arriba, dentro del editor. El tipo se puede cambiar después: el mismo contenido se ve de las tres formas.</p>
+      <p class="small text-muted mb-0 mt-2">Toque un tipo y empieza de una vez; el nombre lo escribe arriba, dentro del editor. El tipo se puede cambiar después: el mismo contenido se ve de todas las formas.</p>
     </div>
   </form>
 </div></div></div>
@@ -63,7 +71,7 @@
       </details>
       <div class="row g-2 mb-2">
         <div class="col-7"><input class="form-control form-control-sm" name="titulo" maxlength="120" placeholder="Título (opcional)" aria-label="Título"></div>
-        <div class="col-5"><select class="form-select form-select-sm" name="estilo" aria-label="Estilo"><option value="pizarra">TrazoVivo</option><option value="diapositivas">Diapositivas</option><option value="lienzo">Órbita</option></select></div>
+        <div class="col-5"><select class="form-select form-select-sm" name="estilo" aria-label="Estilo"><option value="pizarra">TrazoVivo</option><option value="diapositivas">Diapositivas</option><option value="lienzo">Órbita</option><option value="escenaplay">EscenaPlay</option><option value="mixta">Mixta</option></select></div>
       </div>
       <button class="btn btn-danger btn-sm w-100"><i class="fas fa-wand-magic-sparkles me-1"></i>Armar la presentación</button>
       <p class="small mb-0 mt-2"><a href="{% url 'materiales:presentacion_plantilla_guion' %}"><i class="fas fa-file-excel me-1 text-success"></i>Descargar la plantilla de guion (Excel)</a> · una fila por escena: título, texto en pantalla, guion, quién lee, segundos y transición.</p>
@@ -100,6 +108,7 @@
 </div>
 <script src="{% static 'materiales/presentaciones/iconos.js' %}"></script>
 <script src="{% static 'materiales/mappo/nucleo.js' %}"></script>
+<script src="{% static 'materiales/presentaciones/escenarios.js' %}"></script>
 <script src="{% static 'materiales/presentaciones/motor.js' %}"></script>
 <script>
 if (new URLSearchParams(location.search).get('crear') === '1') document.addEventListener('DOMContentLoaded', function () { bootstrap.Modal.getOrCreateInstance(document.getElementById('mp-modal-crear')).show(); });

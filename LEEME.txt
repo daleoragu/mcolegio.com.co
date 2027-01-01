@@ -1,37 +1,47 @@
-mejoras-mcolegio-0283
+mejoras-mcolegio-0284
 =====================
-Va después del 0282 (ya está en GitHub). NO trae migraciones propias; si no ha migrado la notas 0077 del 0282, hágalo.
+Va después del 0283 (ya está en GitHub). TRAE UNA MIGRACIÓN: materiales 0021 (tipos nuevos de presentación y «Mis voces»).
 
 QUÉ TRAE
-- Dibujos propios en los paneles de la cuenta del colegio: Administración, Docente y Estudiante.
-  Los cuadros conservan su color de siempre (solo cambian el de Áreas y el de Promoción de fin de año).
-- Seis dibujos nuevos: carné, código QR, excusa, permiso de salida, asistencia y sábana.
-- Si algún dibujo no llegara a estar en el servidor, sale el ícono anterior.
+1. EscenaPlay, un tipo nuevo de presentación: un video animado con escenarios (20), personajes que entran, hablan con
+   su propia voz, cambian de expresión y salen, textos palabra por palabra o letra por letra, 12 sonidos y 12 transiciones.
+   - Paquetes de voces gratis (narración, colegio, niños y jóvenes, familia…) y «Cree su voz»: tono, ritmo y efecto.
+     La primera vez, el navegador descarga cada voz base (entre 60 y 110 MB) y la deja guardada.
+2. Mixta: en una sola presentación, cada escena puede ser Diapositiva, TrazoVivo, Órbita o EscenaPlay.
+3. Línea de tiempo nueva, por pistas, para todos los tipos: mover, alargar, recortar y dividir arrastrando; imán;
+   pistas de voz, sonidos y música con su onda; y clic derecho (o dejar oprimido el dedo) con menús y submenús.
+4. La portada de «Mi banco de materiales» con dibujos y espacios mejor repartidos.
 
 ARCHIVOS
-- notas/templates/notas/admin_tools/_iconos_admin.html
-- notas/templates/notas/admin_tools/admin_dashboard.html
-- notas/templates/notas/docente/_iconos_docente.html
-- notas/templates/notas/estudiante/_iconos_estudiante.html
-- notas/templates/notas/includes/_secciones_panel.html
-- salon_digital/static/salon_digital/iconos/col-asistencia.webp
-- salon_digital/static/salon_digital/iconos/col-carne.webp
-- salon_digital/static/salon_digital/iconos/col-excusa.webp
-- salon_digital/static/salon_digital/iconos/col-permiso.webp
-- salon_digital/static/salon_digital/iconos/col-qr.webp
-- salon_digital/static/salon_digital/iconos/col-sabana.webp
-- salon_digital/static/salon_digital/iconos/con-alcancia.webp
-- salon_digital/static/salon_digital/iconos/con-mazo.webp
-- salon_digital/static/salon_digital/iconos/con-sello.webp
-- salon_digital/static/salon_digital/iconos/con-semaforo.webp
-- salon_digital/static/salon_digital/iconos/esc-campana.webp
-- salon_digital/static/salon_digital/iconos/esc-diploma.webp
-- salon_digital/static/salon_digital/iconos/mat-fracciones.webp
-- salon_digital/static/salon_digital/iconos/soc-familia.webp
-- salon_digital/templatetags/dibujos.py
+- materiales/guion.py
+- materiales/migrations/0021_escenaplay_y_voces.py
+- materiales/models.py
+- materiales/plantillas_escena.py
+- materiales/presentaciones.py
+- materiales/static/materiales/presentaciones/editor.css
+- materiales/static/materiales/presentaciones/editor.js
+- materiales/static/materiales/presentaciones/escenarios.js
+- materiales/static/materiales/presentaciones/linea_tiempo.js
+- materiales/static/materiales/presentaciones/menu_contextual.js
+- materiales/static/materiales/presentaciones/motor.js
+- materiales/static/materiales/presentaciones/voz_gratis.js
+- materiales/templates/materiales/_banco_portada.html
+- materiales/templates/materiales/_estilos.html
+- materiales/templates/materiales/_medidor.html
+- materiales/templates/materiales/_pestanas.html
+- materiales/templates/materiales/lista.html
+- materiales/templates/materiales/presentacion_editor.html
+- materiales/templates/materiales/presentacion_ver.html
+- materiales/templates/materiales/presentaciones.html
+- materiales/urls.py
+- materiales/views.py
+- materiales/views_presentaciones.py
+- salon_digital/static/salon_digital/iconos/pro-escenaplay.webp
+- salon_digital/static/salon_digital/iconos/pro-mixta.webp
 
 DESPUÉS DE COPIAR
-1. Suba los cambios a GitHub y espere a que DigitalOcean termine.
-2. Si ve los íconos viejos, recargue con Ctrl + F5.
+1. En su computador: python manage.py migrate
+2. Suba los cambios a GitHub y espere a que DigitalOcean termine; allá también: python manage.py migrate
+3. Si ve algo viejo en el editor, recargue con Ctrl + F5.
 
 No incluye config/settings.py.

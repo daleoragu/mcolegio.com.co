@@ -181,8 +181,9 @@ def lista(request, a):
         sec = 'html' if (paginas_html and not filtro['total']) else 'docs'
     # «Mi banco» abre limpio (buscador + botón); los documentos se despliegan al buscar, filtrar o tocar «Ver mis documentos»
     abierto = any(k in request.GET for k in ('abrir', 'area', 'asig', 'grado', 'tipo', 'q', 'p', 'orden', 'sec', 'vista', 'n'))
+    portada = _portada_banco(request, a, filtro) if ver == 'banco' and not abierto else None
     return render(request, 'materiales/lista.html', {
-        'paginas_html': paginas_html, 'total_banco': filtro['total'] + len(paginas_html), 'puede_subir_html': a.cuenta is not None and a.cuenta.puede_publicar_otra(),
+        'portada': portada, 'paginas_html': paginas_html, 'total_banco': filtro['total'] + len(paginas_html), 'puede_subir_html': a.cuenta is not None and a.cuenta.puede_publicar_otra(),
         'html_verificado': a.cuenta is not None and a.cuenta.activa,
         'ver': ver, 'vista': vista, 'sec': sec, 'abierto': abierto, 'por_pagina': por_pagina, 'por_pagina_opciones': POR_PAGINA_OPCIONES,
         'base': a.base, 'acceso': a, 'documentos': filtro['pagina'], 'filtro': filtro, 'nube': _nube(a),
@@ -193,6 +194,24 @@ def lista(request, a):
         'formatos_tipos': [t for t in Documento.TIPOS if t[0] in plantillas.FORMATOS],
         'plantillas_info': _plantillas_info(a),
         'invitaciones': invitaciones, 'conmigo': conmigo, 'aulas': a.aulas(), **_contexto_ia(request, a)})
+
+
+def _portada_banco(request, a, filtro):
+    """La portada de «Mi banco»: lo último en que trabajó, los tipos que tiene y cuántos hay de cada cosa."""
+    from .models import JuegoMaterial, Mapa, PreguntaBanco, Presentacion
+    recientes = list(a.documentos().order_by('-actualizado')[:5])
+    for d in recientes:
+        d.familia = FAMILIA_TIPO.get(d.tipo, 'otro')
+        d.etiqueta, d.dibujo = ETIQUETA_TIPO.get(d.tipo, d.get_tipo_display()), _dibujo_tipo(d.tipo)
+    tipos = sorted(filtro['tipos_url'], key=lambda t: -t[2])
+    mio = {'propietario': request.user}
+    return {'recientes': recientes,
+            'tipos': [{'nombre': ETIQUETA_TIPO.get(k, nombre) if k != 'institucional' else 'Formato institucional', 'n': n, 'url': url,
+                       'familia': FAMILIA_TIPO.get(k, 'otro'), 'dibujo': _dibujo_tipo(k)} for k, nombre, n, url, _ in tipos],
+            'presentaciones': Presentacion.objects.filter(colegio=a.colegio, **mio).count(),
+            'juegos': JuegoMaterial.objects.filter(**mio).count(),
+            'mapas': Mapa.objects.filter(colegio=a.colegio, **mio).count(),
+            'preguntas': PreguntaBanco.objects.filter(colegio=a.colegio, **mio).count()}
 
 
 # Selector «¿Qué plantilla quiere usar?»: para qué sirve cada una (las partes se sacan de la plantilla misma)

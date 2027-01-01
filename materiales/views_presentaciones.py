@@ -19,7 +19,7 @@ from django.views.decorators.http import require_POST
 from . import guion as G
 from . import narracion
 from . import presentaciones as P
-from .models import AudioPresentacion, Imagen, Presentacion
+from .models import AudioPresentacion, Imagen, Presentacion, VozGuardada
 from .views import MB, _nube, vista
 
 MAX_AUDIO = 15 * MB
@@ -142,6 +142,7 @@ def editor(request, a, pk):
         'base': a.base, 'acceso': a, 'p': p, 'motor': _contexto_motor(p, base), 'nube': _nube(a),
         'estilos': Presentacion.ESTILOS, 'fuentes': P.FUENTES, 'papeles': P.PAPELES, 'manos': P.MANOS,
         'imagenes': imagenes, 'aulas': a.aulas(), 'voz_premium': narracion.estado(request.user),
+        'mis_voces': [v.datos() for v in VozGuardada.objects.filter(propietario=request.user)],
         'otras': _mias(request, a).exclude(pk=p.pk).order_by('-actualizado').only('pk', 'titulo', 'estilo')[:40],
         'nueva': request.GET.get('nueva') == '1',
         'enlace': request.build_absolute_uri(reverse('materiales:presentacion_publica', args=[p.token])) if p.token else '',
@@ -172,6 +173,11 @@ def guardar(request, a, pk):
         esc['elementos'] = [el for el in esc['elementos'] if el['tipo'] != 'imagen' or el['imagen'] in propias]
         if esc['voz'] not in audios:
             esc['voz'] = None
+        for el in esc['elementos']:
+            if el.get('voz') and el['voz'] not in audios:
+                del el['voz']
+        if esc.get('sonidos'):
+            esc['sonidos'] = [x for x in esc['sonidos'] if x['audio'] in audios]
     if contenido['musica']['audio'] not in audios:
         contenido['musica']['audio'] = None
     p.contenido, p.estilo = contenido, estilo
@@ -253,6 +259,39 @@ def narrar(request, a):
     x.archivo.save('voz.mp3', ContentFile(mp3), save=False)
     x.save()
     return JsonResponse({'ok': True, 'id': x.pk, 'duracion': duracion, 'quedan': quedan, 'nube': _nube(a)})
+
+
+BASES_VOZ = ('claude', 'ald', 'sharvard-f', 'sharvard-m', 'davefx', 'daniela')
+EFECTOS_VOZ = ('', 'robot', 'marciano', 'megafono', 'radio', 'cueva')
+MAX_VOCES = 30
+
+
+@require_POST
+@vista
+def voz_guardar(request, a):
+    """Guarda una voz de «Mis voces» (solo la receta: voz base, tono, ritmo y efecto)."""
+    try:
+        d = json.loads(request.body or b'{}')
+    except ValueError:
+        d = {}
+    d = d if isinstance(d, dict) else {}
+    nombre = ' '.join(str(d.get('nombre') or '').split())[:40]
+    if not nombre:
+        return JsonResponse({'ok': False, 'error': 'Escriba un nombre para la voz.'}, status=400)
+    if VozGuardada.objects.filter(propietario=request.user).count() >= MAX_VOCES:
+        return JsonResponse({'ok': False, 'error': f'Ya tiene {MAX_VOCES} voces guardadas. Elimine alguna para crear otra.'}, status=400)
+    v = VozGuardada.objects.create(
+        propietario=request.user, nombre=nombre, base=d.get('base') if d.get('base') in BASES_VOZ else 'claude',
+        tono=P._num(d.get('tono'), 0.6, 1.8, 1), vel=P._num(d.get('vel'), 0.6, 1.6, 1),
+        efecto=d.get('efecto') if d.get('efecto') in EFECTOS_VOZ else '')
+    return JsonResponse({'ok': True, 'voz': v.datos()})
+
+
+@require_POST
+@vista
+def voz_eliminar(request, a, pk):
+    get_object_or_404(VozGuardada, pk=pk, propietario=request.user).delete()
+    return JsonResponse({'ok': True})
 
 
 # ---------------------------------------------------------------------------
@@ -404,7 +443,9 @@ def pptx(request, a, pk):
     p = _mia(request, a, pk)
     pngs, organizadores = {}, {}
     for clave, archivo in request.FILES.items():
-        if clave.startswith('icono_') and '__' in clave and archivo.size <= MAX_PAGINA:
+        if clave.startswith('fondo_') and archivo.size <= MAX_PAGINA:
+            pngs[f'{clave[6:]}/fondo'] = archivo.read()
+        elif clave.startswith('icono_') and '__' in clave and archivo.size <= MAX_PAGINA:
             escena, elemento = clave[6:].split('__', 1)
             pngs[f'{escena}/{elemento}'] = archivo.read()
         elif clave.startswith('organizador_') and '__' in clave and archivo.size <= MAX_PAGINA:

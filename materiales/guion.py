@@ -13,11 +13,13 @@ import re
 
 from . import presentaciones as P
 
-ESTILOS_TXT = {'diapositivas': 'Diapositivas', 'pizarra': 'TrazoVivo', 'lienzo': 'Presentación Órbita'}
+ESTILOS_TXT = {'diapositivas': 'Diapositivas', 'pizarra': 'TrazoVivo', 'lienzo': 'Presentación Órbita',
+               'escenaplay': 'EscenaPlay', 'mixta': 'Mixta'}
 ROLES_TXT = {'auto': 'Según el personaje', 'narradora': 'Narradora', 'narrador': 'Narrador',
              'profesora': 'Profesora', 'profesor': 'Profesor'}
 TRANS_TXT = {'fundido': 'Fundido', 'deslizar': 'Deslizar', 'zoom': 'Zoom', 'empujar': 'Empujar',
-             'borrar': 'La mano borra la página', 'corte': 'Sin transición'}
+             'borrar': 'La mano borra la página', 'corte': 'Sin transición', 'subir': 'Subir', 'circulo': 'Círculo',
+             'barrido': 'Barrido', 'persianas': 'Persianas', 'cortina': 'Telón', 'voltear': 'Voltear'}
 COLUMNAS = ['N.°', 'Título de la escena', 'Texto en pantalla', 'Guion (lo que se lee en voz alta)', 'Quién lee',
             'Segundos extra', 'Transición', 'ID (no lo cambie)']
 MAX_ESCENAS = 60
@@ -53,7 +55,7 @@ def ubicar(escenas, estilo, tema):
 
 def tema_de(estilo):
     return {'fondo': '#ffffff', 'papel': 'blanco', 'fuente': 'Nunito',
-            'fuente_titulo': 'Caveat' if estilo != 'diapositivas' else 'Fredoka', 'color': '#1f2937', 'acento': '#2563eb'}
+            'fuente_titulo': 'Caveat' if estilo in ('pizarra', 'lienzo') else 'Fredoka', 'color': '#1f2937', 'acento': '#2563eb'}
 
 
 def _tam(texto):
@@ -88,6 +90,9 @@ def contenido_desde_filas(filas, estilo):
         raise ErrorGuion('No se encontró texto para armar escenas.')
     escenas = [escena(k, f, estilo, portada=(k == 0 and f.get('portada'))) for k, f in enumerate(filas)]
     tema = tema_de(estilo)
+    if estilo in ('escenaplay', 'mixta'):
+        from .plantillas_escena import vestir
+        vestir(escenas, estilo)
     ubicar(escenas, estilo, tema)
     return P.limpiar({'estilo': estilo, 'tema': tema, 'mano': 'marcador', 'mano_img': 'realista-clara-marcador',
                       'escenas': escenas}, estilo)

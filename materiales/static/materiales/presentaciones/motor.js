@@ -97,6 +97,14 @@
     const salir = t => 1 - Math.pow(1 - t, 3);                                         // ease out
     const rebote = t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
 
+    const botar = t => {                                                               // cae y rebota en el piso
+        const n = 7.5625, d = 2.75;
+        if (t < 1 / d) return n * t * t;
+        if (t < 2 / d) return n * (t -= 1.5 / d) * t + 0.75;
+        if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + 0.9375;
+        return n * (t -= 2.625 / d) * t + 0.984375;
+    };
+
     function familia(nombre, defecto) { return FAMILIAS[nombre] || FAMILIAS[defecto] || FAMILIAS.Nunito; }
 
     // Manos en imagen (512 × 512): dónde queda la punta de la herramienta en cada una.
@@ -621,6 +629,7 @@
             this.ctx = canvas ? canvas.getContext('2d') : null;
             this.op = Object.assign({urlImagen: id => '', duracionAudio: {}, mostrarMano: true}, opciones || {});
             this.imagenes = {}; this.bocetos = {}; this.manos = {}; this.bancoImg = {}; this.tintes = {}; this.guiones = {};
+            this.extras = {}; this.envolventes = {};
             this.creado = Date.now();
             // Cuando termina de cargar una letra, los «guiones» hechos con la letra de reemplazo ya no sirven: se rehacen.
             if (typeof document !== 'undefined' && document.fonts && document.fonts.addEventListener) {
@@ -635,9 +644,12 @@
             this.c.escenas = this.c.escenas || [];
             this.estilo = this.c.estilo || 'diapositivas';
             // Pizarra «página por página»: cada escena en su hoja, como diapositivas, pero con la mano.
-            this.porPaginas = this.estilo === 'diapositivas' || (this.estilo === 'pizarra' && this.c.pizarra_modo === 'paginas');
+            this.porPaginas = ['diapositivas', 'escenaplay'].includes(this.estilo) || (this.estilo === 'pizarra' && this.c.pizarra_modo === 'paginas');
             this.armarLinea();
         }
+
+        // Cómo se presenta una escena: la forma de toda la presentación o, en la mixta, la que escogió cada escena.
+        formaDe(s) { return this.forma_fija || (this.estilo === 'mixta' ? (s && s.forma) || 'diapositivas' : this.estilo); }
 
         // Fuentes, imágenes y la mano, antes de dibujar.
         async cargar() {
@@ -657,7 +669,8 @@
             this.c.escenas.forEach(s => s.elementos.forEach(el => {
                 if (el.tipo !== 'personaje' || !PERSONAJES[el.personaje]) return;
                 pers.add(el.personaje); bocas.add(el.boca === 'ilustrada' ? 'ilustrada' : 'caricatura');
-                if (s.voz && el.voz_escena !== false) voces.add(s.voz);
+                (el.enfasis || []).forEach(x => { if (x.efecto === 'pose' && PERSONAJES[x.personaje]) pers.add(x.personaje); });
+                if (el.voz) voces.add(el.voz); else if (s.voz && el.voz_escena !== false) voces.add(s.voz);
             }));
             await Promise.all([...pers].map(k => this.cargarImg('p:' + k, urlPersonaje(k))).concat(
                 [...bocas].flatMap(e => VISEMAS.map(v => this.cargarImg('b:' + e + ':' + v, urlBoca(e, v)))),
@@ -826,7 +839,67 @@
         }
 
         // --- Línea de tiempo -----------------------------------------------------------------------------------
+        // Los tiempos de una escena, en segundos desde que se ve (anim). Hay dos maneras de armarlos:
+        //  · en cadena (lo de siempre): cada elemento empieza cuando termina el anterior, más su espera;
+        //  · libre (s.libre): cada elemento tiene su propio comienzo (entrada.t), como en un editor de video.
+        // Además, cada elemento puede tener énfasis (moverse, saltar, cambiar de expresión…) y una salida, contados
+        // desde que termina de entrar.
+        tiemposEscena(s, anim) {
+            let fin = anim, prevIni = anim;
+            const tiempos = s.elementos.map(el => {
+                const en = el.entrada || {};
+                if (el.oculto) return {ini: fin, fin, oculto: true};
+                const dur = this.efecto(el) === 'ninguno' ? 0 : (en.dur || 1.5);
+                const comienzo = s.libre ? anim + (en.t || 0) : (en.junto ? prevIni : fin) + (en.retraso || 0);
+                prevIni = comienzo;
+                let habla = 0;
+                if (el.tipo === 'personaje') {
+                    if (el.voz) habla = this.op.duracionAudio[el.voz] || duracionHabla(el);
+                    else if (!(s.voz && el.voz_escena !== false)) habla = duracionHabla(el);
+                }
+                fin = Math.max(fin, comienzo + dur + habla);
+                return habla ? {ini: comienzo, fin: comienzo + dur, h0: comienzo + dur, h1: comienzo + dur + habla}
+                    : {ini: comienzo, fin: comienzo + dur};
+            });
+            const voz = s.voz ? (this.op.duracionAudio[s.voz] || 0) : 0;
+            // Ajustar a la voz (como VideoScribe): si la narración dura más que la animación, la mano escribe más
+            // despacio para terminar casi junto con la voz, en vez de escribir rápido y quedarse esperando. En la
+            // línea de tiempo libre mandan los tiempos que puso la persona.
+            let f = 1;
+            if (voz && !s.libre && this.c.ajustar_voz !== false && fin > anim && !s.elementos.some(el => el.voz)) {
+                f = Math.min(3, (voz * 0.9) / (fin - anim));
+                if (f > 1.05) {
+                    const estirar = x => anim + (x - anim) * f;
+                    tiempos.forEach(p => { for (const k of ['ini', 'fin', 'h0', 'h1']) if (p[k] != null) p[k] = estirar(p[k]); });
+                    fin = estirar(fin);
+                } else f = 1;
+            }
+            // Énfasis y salida de cada elemento.
+            let finTodo = fin;
+            s.elementos.forEach((el, j) => {
+                const tm = tiempos[j];
+                if (tm.oculto) return;
+                if (el.enfasis && el.enfasis.length) {
+                    tm.enf = el.enfasis.map(x => {
+                        const a = tm.fin + (x.tras || 0) * f;
+                        return {a, b: a + (x.efecto === 'pose' ? 0 : (x.dur || 0.8)), x};
+                    });
+                    tm.enf.forEach(e => { finTodo = Math.max(finTodo, e.b); });
+                }
+                if (el.salida && el.salida.efecto) {
+                    tm.s0 = Math.max(tm.fin + (el.salida.tras || 0) * f, tm.h1 || 0);
+                    tm.s1 = tm.s0 + (el.salida.efecto === 'corte' ? 0 : el.salida.dur || 0.6);
+                    finTodo = Math.max(finTodo, tm.s1);
+                }
+            });
+            const sonidos = (s.sonidos || []).map(x => ({ini: anim + (x.t || 0), fin: anim + (x.t || 0) + (this.op.duracionAudio[x.audio] || x.dur || 1), x}));
+            sonidos.forEach(x => { finTodo = Math.max(finTodo, x.fin); });
+            const espera = s.espera != null ? s.espera : 2;
+            return {tiempos, sonidos, finAnim: finTodo, fin: Math.max(finTodo + espera, anim + voz + 0.3)};
+        }
+
         armarLinea() {
+            if (this.estilo === 'mixta') return this.armarMixta();
             const pasos = [], esLienzo = this.estilo === 'lienzo', diap = this.porPaginas;
             // TrazoVivo en tablero infinito: plano secuencia (la cámara nunca se queda quieta y se desliza de una idea
             // a la siguiente) y, al final, una panorámica que se aleja y muestra todo lo escrito.
@@ -837,32 +910,8 @@
             this.c.escenas.forEach((s, i) => {
                 const vuelo = diap ? (s.transicion === 'corte' || i === 0 ? 0 : 0.8) : (i === 0 && !esLienzo ? 0 : 1.6);
                 const ini = t, anim = t + vuelo;
-                let fin = anim, prevIni = anim;
-                const tiempos = s.elementos.map(el => {
-                    const en = el.entrada || {};
-                    const efecto = this.efecto(el);
-                    const dur = efecto === 'ninguno' ? 0 : (en.dur || 1.5);
-                    const comienzo = (en.junto ? prevIni : fin) + (en.retraso || 0);
-                    prevIni = comienzo;
-                    const habla = el.tipo === 'personaje' && !(s.voz && el.voz_escena !== false) ? duracionHabla(el) : 0;
-                    fin = Math.max(fin, comienzo + dur + habla);
-                    return habla ? {ini: comienzo, fin: comienzo + dur, h0: comienzo + dur, h1: comienzo + dur + habla}
-                        : {ini: comienzo, fin: comienzo + dur};
-                });
-                const voz = s.voz ? (this.op.duracionAudio[s.voz] || 0) : 0;
-                // Ajustar a la voz (como VideoScribe): si la narración dura más que la animación, la mano escribe más
-                // despacio para terminar casi junto con la voz, en vez de escribir rápido y quedarse esperando.
-                if (voz && this.c.ajustar_voz !== false && fin > anim) {
-                    const f = Math.min(3, (voz * 0.9) / (fin - anim));
-                    if (f > 1.05) {
-                        const estirar = x => anim + (x - anim) * f;
-                        tiempos.forEach(p => { for (const k of ['ini', 'fin', 'h0', 'h1']) if (p[k] != null) p[k] = estirar(p[k]); });
-                        fin = estirar(fin);
-                    }
-                }
-                const finEscena = Math.max(fin + (s.espera != null ? s.espera : 2), anim + voz + 0.3);
-                pasos.push({tipo: 'escena', i, ini, anim, finAnim: fin, fin: finEscena, tiempos});
-                t = finEscena;
+                pasos.push(Object.assign({tipo: 'escena', i, ini, anim}, this.tiemposEscena(s, anim)));
+                t = pasos[pasos.length - 1].fin;
             });
             if (esLienzo && this.c.escenas.length) { pasos.push({tipo: 'general', ini: t, fin: t + 2.4, final: true}); t += 2.4; }
             if (trazo && this.c.panoramica !== false && this.c.escenas.length > 1) {
@@ -870,6 +919,101 @@
             }
             this.pasos = pasos;
             this.duracion = t;
+        }
+
+        // --- Presentación mixta ------------------------------------------------------------------------------------
+        // Cada escena escoge su forma. Las escenas seguidas de la misma forma van en un solo «tramo» (así la cámara de
+        // Órbita vuela entre ellas y la mano de TrazoVivo recorre el mismo tablero); entre tramo y tramo hay transición.
+        // Cada tramo lo dibuja este mismo motor con su parte del contenido (comparte imágenes, letras y manos).
+        armarMixta() {
+            const grupo = s => { const f = this.formaDe(s); return f === 'lienzo' ? 'lienzo' : f === 'pizarra' ? 'pizarra' : 'paginas'; };
+            const tramos = [], pasos = [];
+            this.c.escenas.forEach((s, i) => {
+                const g = grupo(s), u = tramos[tramos.length - 1];
+                if (u && u.g === g) u.escenas.push(s); else tramos.push({g, i0: i, escenas: [s]});
+            });
+            let t = 0;
+            tramos.forEach((tr, k) => {
+                const sub = Object.create(this), tema = this.c.tema, orbita = tr.g === 'lienzo';
+                sub.tramo = true;
+                sub.forma_fija = tr.g === 'paginas' ? null : tr.g;
+                sub.estilo = tr.g === 'paginas' ? 'diapositivas' : tr.g;
+                sub.porPaginas = tr.g === 'paginas' || (tr.g === 'pizarra' && this.c.pizarra_modo === 'paginas');
+                sub.c = Object.assign({}, this.c, {estilo: sub.estilo, escenas: this.ubicarTramo(tr.escenas, tr.g),
+                    tema: orbita && (!tema.papel || tema.papel === 'blanco') ? Object.assign({}, tema, {papel: 'color', fondo: '#eef6ff'}) : tema});
+                if (tr.g === 'paginas') sub.formaDe = s => (s && s.forma) || 'diapositivas';
+                sub.ultimaMano = null; sub.manoEn = null;
+                sub.armarLinea();
+                const corte = k === 0 || tr.escenas[0].transicion === 'corte';
+                tr.sub = sub; tr.ini = t; tr.off = t + (corte ? 0 : 0.9); tr.fin = tr.off + sub.duracion;
+                const d = tr.off;
+                sub.pasos.forEach((p, m) => {
+                    const q = Object.assign({}, p, {ini: m === 0 ? tr.ini : p.ini + d, fin: p.fin + d});
+                    if (p.tipo === 'escena') {
+                        Object.assign(q, {i: p.i + tr.i0, anim: p.anim + d, finAnim: p.finAnim + d,
+                            tiempos: p.tiempos.map(tm => {
+                                const n = Object.assign({}, tm);
+                                for (const c of ['ini', 'fin', 'h0', 'h1', 's0', 's1']) if (n[c] != null) n[c] += d;
+                                if (n.enf) n.enf = n.enf.map(e => ({a: e.a + d, b: e.b + d, x: e.x}));
+                                return n;
+                            }),
+                            sonidos: p.sonidos.map(x => ({ini: x.ini + d, fin: x.fin + d, x: x.x}))});
+                    } else q.ref = p.final ? tr.i0 + tr.escenas.length - 1 : tr.i0;
+                    pasos.push(q);
+                });
+                t = tr.fin;
+            });
+            this.tramos = tramos; this.pasos = pasos; this.duracion = t; this.secuencia = false;
+        }
+
+        // En la mixta las escenas se acomodan solas en el tablero (TrazoVivo) o alrededor de la primera (Órbita).
+        ubicarTramo(escenas, g) {
+            if (g === 'paginas') return escenas;
+            if (g === 'pizarra') return escenas.map((s, k) => Object.assign({}, s, {x: (k % 3) * 1900, y: Math.floor(k / 3) * 1150, escala: 1, giro: 0}));
+            const n = escenas.length - 1;
+            return escenas.map((s, k) => {
+                const fondo = s.fondo || (this.papel().tinta ? '' : '#ffffff');
+                if (k === 0) return Object.assign({}, s, {x: 0, y: 0, escala: n ? 2.2 : 1, giro: 0, fondo});
+                const a = -Math.PI / 2 + 2 * Math.PI * (k - 1) / n;
+                return Object.assign({}, s, {x: 1760 + Math.cos(a) * 3300 - 800, y: 990 + Math.sin(a) * 2350 - 450, escala: 1, giro: [-4, 3, -2, 4][(k - 1) % 4], fondo});
+            });
+        }
+
+        capaTramo(n, w, h) {
+            const r = this.raizCapas = this.raizCapas || [];
+            const cv = r[n] = r[n] || document.createElement('canvas');
+            if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+            return cv;
+        }
+
+        dibujarMixta(t, ctx, w, h) {
+            const k = Math.max(0, this.tramos.findIndex(x => t < x.fin)), fin = t >= this.duracion;
+            const n = fin ? this.tramos.length - 1 : k, tr = this.tramos[n];
+            if (!tr) return;
+            if (n === 0 || t >= tr.off) { tr.sub.dibujar(t - tr.off, ctx, w, h); return; }
+            const a = this.capaTramo(0, w, h), b = this.capaTramo(1, w, h), previo = this.tramos[n - 1];
+            previo.sub.dibujar(previo.sub.duracion, a.getContext('2d'), w, h);
+            tr.sub.dibujar(0, b.getContext('2d'), w, h);
+            this.transicion(tr.escenas[0].transicion, suave((t - tr.ini) / (tr.off - tr.ini)), ctx, w, h,
+                f => { ctx.save(); f(ctx); ctx.drawImage(a, 0, 0); ctx.restore(); },
+                f => { ctx.save(); f(ctx); ctx.drawImage(b, 0, 0); ctx.restore(); });
+        }
+
+        // Todo lo que suena, con su momento: la voz de cada escena, la voz de cada personaje y los sonidos. Lo usan el
+        // visor, el video y la vista previa del editor.
+        clipsAudio() {
+            const out = [];
+            this.pasos.forEach((paso, k) => {
+                if (paso.tipo !== 'escena') return;
+                const s = this.c.escenas[paso.i];
+                if (s.voz) { const d = this.op.duracionAudio[s.voz] || 0; out.push({clave: 'v' + k, audio: s.voz, ini: paso.anim, fin: d ? Math.min(paso.fin, paso.anim + d) : paso.fin, vol: 1, tipo: 'voz'}); }
+                s.elementos.forEach((el, j) => {
+                    const tm = paso.tiempos[j];
+                    if (el.tipo === 'personaje' && el.voz && tm && tm.h0 != null) out.push({clave: 'p' + k + ':' + j, audio: el.voz, ini: tm.h0, fin: tm.h1, vol: 1, tipo: 'voz'});
+                });
+                (paso.sonidos || []).forEach((q, j) => { out.push({clave: 's' + k + ':' + j, audio: q.x.audio, ini: q.ini, fin: Math.min(q.fin, paso.fin), vol: q.x.volumen == null ? 1 : q.x.volumen, tipo: 'sonido'}); });
+            });
+            return out;
         }
 
         efecto(el) {
@@ -1011,6 +1155,8 @@
 
         colorTexto(s) {
             const pa = this.papel();
+            if (s && s.escenario && window.Escenarios && Escenarios.esOscuro(s.escenario)) return '#f8fafc';
+            if (s && s.escenario && window.Escenarios) return this.c.tema.color || '#1f2937';
             if (s && s.fondo) return this.c.tema.color || '#1f2937';
             return pa.tinta || this.c.tema.color || '#1f2937';
         }
@@ -1042,6 +1188,13 @@
             ctx.restore();
         }
 
+        // El fondo de una escena en su hoja: el escenario dibujado (escenarios.js), un color o el papel.
+        fondoEscena(ctx, s) {
+            if (s.escenario && window.Escenarios) { Escenarios.pintar(ctx, s.escenario, this.tActual); return; }
+            ctx.fillStyle = s.fondo || this.papel().fondo; ctx.fillRect(0, 0, ANCHO, ALTO);
+            if (!s.fondo) this.patronLocal(ctx);
+        }
+
         // Transformación de la escena s dentro del mundo.
         aplicarEscena(ctx, s) {
             ctx.translate(s.x || 0, s.y || 0);
@@ -1069,8 +1222,7 @@
             const ocultar = (opciones && opciones.ocultar) || null, v = opciones && opciones.vista;
             if (!v) {
                 ctx.scale(k, k);
-                ctx.fillStyle = s.fondo || this.papel().fondo; ctx.fillRect(0, 0, ANCHO, ALTO);
-                if (!s.fondo) this.patronLocal(ctx);
+                this.fondoEscena(ctx, s);
             } else {
                 // Editor con lupa: se ve una parte (o más) de la escena; en la pantalla infinita, también lo de alrededor.
                 const pa = this.papel(), e = k * v.z;
@@ -1089,14 +1241,17 @@
                         o.elementos.forEach(el => this.dibujarElemento(ctx, o, el, 1, null));
                         ctx.restore();
                     });
-                    if (s.fondo) { ctx.fillStyle = s.fondo; ctx.fillRect(0, 0, ANCHO, ALTO); }
+                    if (s.escenario) this.fondoEscena(ctx, s);
+                    else if (s.fondo) { ctx.fillStyle = s.fondo; ctx.fillRect(0, 0, ANCHO, ALTO); }
                 } else {
                     ctx.save(); ctx.shadowColor = 'rgba(15,23,42,0.35)'; ctx.shadowBlur = 20;
                     ctx.fillStyle = s.fondo || pa.fondo; ctx.fillRect(0, 0, ANCHO, ALTO); ctx.restore();
-                    if (!s.fondo) this.patronLocal(ctx);
+                    this.fondoEscena(ctx, s);
                 }
             }
-            s.elementos.forEach(el => { if (!ocultar || !ocultar.has(el.id)) this.dibujarElemento(ctx, s, el, 1, null); });
+            // En miniaturas y PDF no se pinta lo que ya se fue cuando entra lo último (si no, quedaría encimado).
+            const idos = opciones && opciones.todo ? null : this.idosAlFinal(s);
+            s.elementos.forEach(el => { if ((!ocultar || !ocultar.has(el.id)) && (!idos || !idos.has(el.id))) this.dibujarElemento(ctx, s, el, 1, null); });
             if (v) {
                 // El marco de lo que se ve al presentar esta escena.
                 const e = k * v.z;
@@ -1104,6 +1259,12 @@
                 ctx.strokeRect(0, 0, ANCHO, ALTO); ctx.restore();
             }
             ctx.restore();
+        }
+
+        idosAlFinal(s) {
+            if (!s.elementos.some(el => el.salida && el.salida.efecto)) return null;
+            const {tiempos} = this.tiemposEscena(s, 0), ultima = Math.max(...tiempos.map(tm => tm.ini));
+            return new Set(s.elementos.filter((el, j) => tiempos[j].s1 != null && tiempos[j].s1 <= ultima + 0.05).map(el => el.id));
         }
 
         // Un momento de la presentación (modo presentación y video).
@@ -1114,10 +1275,11 @@
             ctx.setTransform(1, 0, 0, 1, 0, 0);
             this.manoEn = null;
             this.tActual = t;
-            if (this.porPaginas) this.dibujarDiapositivas(t, ctx, w, h);
+            if (this.estilo === 'mixta') this.dibujarMixta(t, ctx, w, h);
+            else if (this.porPaginas) this.dibujarDiapositivas(t, ctx, w, h);
             else this.dibujarMundo(t, ctx, w, h);
             ctx.restore();
-            this.avisarHabla(t);
+            if (!this.tramo) this.avisarHabla(t);
             if (!this.op.mostrarMano) return;
             if (this.manoEn) { this.dibujarMano(ctx, this.manoEn, w, h); this.ultimaMano = {x: this.manoEn.x, y: this.manoEn.y, t, modo: this.manoEn.modo, mano: this.manoEn.mano}; }
             else if (this.natural() && this.ultimaMano && t > this.ultimaMano.t && t - this.ultimaMano.t < 0.45) {
@@ -1142,7 +1304,7 @@
                 if (!s) return;
                 s.elementos.forEach((el, j) => {
                     const tm = paso.tiempos[j], texto = (el.habla || '').trim();
-                    if (!tm || tm.h0 == null || !el.voz_eq || !texto || t < tm.h0 || t >= tm.h1) return;
+                    if (!tm || tm.h0 == null || el.voz || !el.voz_eq || !texto || t < tm.h0 || t >= tm.h1) return;
                     const clave = k + ':' + j;
                     if (this.dichos.has(clave)) return;
                     if (f(el, texto, tm.h1 - t) !== false) this.dichos.add(clave);
@@ -1153,6 +1315,8 @@
 
         progresoElemento(paso, j, t) {
             const tm = paso.tiempos[j];
+            if (tm.oculto) return 0;
+            if (this.yaVisible && tm.fin === tm.ini) return 1;      // editor: en Órbita lo que «ya está» se ve siempre
             if (t >= tm.fin) return 1;
             if (t <= tm.ini) return 0;
             const p = (t - tm.ini) / Math.max(0.001, tm.fin - tm.ini);
@@ -1168,41 +1332,19 @@
                 ctx.save();
                 extra(ctx);
                 ctx.scale(k0, k0);
-                ctx.fillStyle = s.fondo || this.papel().fondo;
-                ctx.fillRect(0, 0, ANCHO, ALTO);
-                if (!s.fondo) this.patronLocal(ctx);
+                this.fondoEscena(ctx, s);
                 const tapa = this.mismoSitio(s), prog = j => this.progresoElemento(paso, j, tt);
                 s.elementos.forEach((el, j) => {
                     if (tapa[j] && tapa[j].some(k => prog(k) > 0)) return;
-                    this.dibujarElemento(ctx, s, el, prog(j), {camara: null});
+                    this.dibujarElemento(ctx, s, el, prog(j), {camara: null, tm: paso.tiempos[j], t: tt});
                 });
                 ctx.restore();
             };
             const vuelo = p.anim - p.ini;
             if (k > 0 && vuelo > 0 && t < p.anim) {
-                const q = suave((t - p.ini) / vuelo), previo = this.pasos[k - 1], tr = this.c.escenas[p.i].transicion;
-                const viejo = c => {
-                    if (tr === 'empujar') c.translate(-w * q, 0);
-                    if (tr === 'zoom') { c.globalAlpha = 1 - q; c.translate(w / 2, h / 2); c.scale(1 + q * 0.4, 1 + q * 0.4); c.translate(-w / 2, -h / 2); }
-                };
-                const nuevo = c => {
-                    if (tr === 'fundido') c.globalAlpha = q;
-                    if (tr === 'deslizar') { c.translate(w * (1 - salir(q)), 0); }
-                    if (tr === 'empujar') c.translate(w * (1 - q), 0);
-                    if (tr === 'zoom') { c.globalAlpha = q; c.translate(w / 2, h / 2); const z = 0.6 + 0.4 * q; c.scale(z, z); c.translate(-w / 2, -h / 2); }
-                };
-                if (tr === 'borrar') {
-                    // La mano borra la hoja anterior de lado a lado y deja la nueva en blanco.
-                    pintar(previo, Infinity, () => {});
-                    ctx.save();
-                    const punta = recorteZigzag(ctx, -w * 0.02, -h * 0.02, w * 1.04, h * 1.04, q, 4);
-                    pintar(p, p.anim, () => {});
-                    ctx.restore();
-                    if (q < 0.98 && this.c.mano !== 'ninguna') this.manoEn = {x: punta[0], y: punta[1], modo: 'borra'};
-                    return;
-                }
-                pintar(previo, Infinity, viejo);
-                pintar(p, p.anim, nuevo);
+                const previo = this.pasos[k - 1];
+                this.transicion(this.c.escenas[p.i].transicion, suave((t - p.ini) / vuelo), ctx, w, h,
+                    f => pintar(previo, Infinity, f), f => pintar(p, p.anim, f));
                 return;
             }
             // Dentro de la hoja la cámara también puede acercarse a un elemento o a una parte.
@@ -1212,6 +1354,37 @@
             const r = {x: lerp(a.x, b.x, q), y: lerp(a.y, b.y, q), w: Math.exp(lerp(Math.log(a.w), Math.log(b.w), q))};
             const cx = lerp(a.x + a.w / 2, b.x + b.w / 2, q), cy = lerp(a.y + a.h / 2, b.y + b.h / 2, q), z = ANCHO / r.w;
             pintar(p, t, c => { c.translate(w / 2, h / 2); c.scale(z, z); c.translate(-cx * k0, -cy * k0); });
+        }
+
+        // Paso de una hoja a la otra. viejo(f) y nuevo(f) pintan cada hoja después de acomodar el lienzo con f.
+        transicion(tr, q, ctx, w, h, viejo, nuevo) {
+            const nada = () => {}, centro = (c, z) => { c.translate(w / 2, h / 2); c.scale(z, z); c.translate(-w / 2, -h / 2); };
+            const recorte = camino => { viejo(nada); ctx.save(); ctx.beginPath(); camino(ctx); ctx.clip(); nuevo(nada); ctx.restore(); };
+            if (tr === 'borrar') {
+                // La mano borra la hoja anterior de lado a lado y deja la nueva en blanco.
+                viejo(nada);
+                ctx.save();
+                const punta = recorteZigzag(ctx, -w * 0.02, -h * 0.02, w * 1.04, h * 1.04, q, 4);
+                nuevo(nada);
+                ctx.restore();
+                if (q < 0.98 && this.c.mano !== 'ninguna') this.manoEn = {x: punta[0], y: punta[1], modo: 'borra'};
+            } else if (tr === 'empujar') { viejo(c => c.translate(-w * q, 0)); nuevo(c => c.translate(w * (1 - q), 0)); }
+            else if (tr === 'subir') { viejo(c => c.translate(0, -h * q)); nuevo(c => c.translate(0, h * (1 - q))); }
+            else if (tr === 'deslizar') { viejo(nada); nuevo(c => c.translate(w * (1 - salir(q)), 0)); }
+            else if (tr === 'zoom') { viejo(c => { c.globalAlpha = 1 - q; centro(c, 1 + q * 0.4); }); nuevo(c => { c.globalAlpha = q; centro(c, 0.6 + 0.4 * q); }); }
+            else if (tr === 'circulo') recorte(c => c.arc(w / 2, h / 2, Math.hypot(w, h) / 2 * q, 0, 2 * Math.PI));
+            else if (tr === 'barrido') recorte(c => { const x = (w + h) * q; c.moveTo(0, 0); c.lineTo(x, 0); c.lineTo(x - h, h); c.lineTo(-h, h); });
+            else if (tr === 'persianas') recorte(c => { const n = 8, a = w / n; for (let i = 0; i < n; i++) c.rect(i * a, 0, a * q + 0.5, h); });
+            else if (tr === 'cortina') {
+                // Las dos mitades de la hoja anterior se abren como un telón.
+                nuevo(nada);
+                [[0, -1], [w / 2, 1]].forEach(([x, d]) => { ctx.save(); ctx.translate(d * w / 2 * q, 0); ctx.beginPath(); ctx.rect(x, 0, w / 2, h); ctx.clip(); viejo(nada); ctx.restore(); });
+            } else if (tr === 'voltear') {
+                // La hoja gira sobre su eje, como una tarjeta.
+                const cara = q < 0.5 ? viejo : nuevo, sx = Math.max(0.01, Math.abs(Math.cos(Math.PI * q)));
+                ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+                cara(c => { c.translate(w / 2, h / 2); c.scale(sx, 0.9 + 0.1 * sx); c.translate(-w / 2, -h / 2); });
+            } else { viejo(nada); nuevo(c => { c.globalAlpha = q; }); }
         }
 
         dibujarMundo(t, ctx, w, h) {
@@ -1228,7 +1401,10 @@
                 if (!lienzo && i > indiceActual) return;          // pizarra: lo que aún no se dibuja no está
                 ctx.save();
                 this.aplicarEscena(ctx, s);
-                if (lienzo && s.fondo) {
+                if (lienzo && s.escenario && window.Escenarios) {
+                    ctx.save(); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(0, 0, ANCHO, ALTO, 36) : ctx.rect(0, 0, ANCHO, ALTO); ctx.clip();
+                    this.fondoEscena(ctx, s); ctx.restore();
+                } else if (lienzo && s.fondo) {
                     ctx.fillStyle = s.fondo;
                     const r = 36;
                     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(0, 0, ANCHO, ALTO, r) : ctx.rect(0, 0, ANCHO, ALTO);
@@ -1237,6 +1413,9 @@
                 }
                 const avance = j => {
                     const el = s.elementos[j];
+                    if (el.oculto) return 0;
+                    // Órbita: lo que «ya está» se ve siempre, también mientras la cámara va volando hacia su tarjeta.
+                    if (lienzo && this.efecto(el) === 'ninguno') return 1;
                     if (i < indiceActual) return 1;
                     if (i > indiceActual) return this.efecto(el) === 'ninguno' ? 1 : 0;     // lienzo: se ve lo fijo
                     return this.progresoElemento(paso, j, t);
@@ -1245,7 +1424,7 @@
                 s.elementos.forEach((el, j) => {
                     if (tapa[j] && tapa[j].some(k => avance(k) > 0)) return;
                     const p = avance(j);
-                    if (p > 0) this.dibujarElemento(ctx, s, el, p, {mano: i === indiceActual});
+                    if (p > 0) this.dibujarElemento(ctx, s, el, p, Object.assign({mano: i === indiceActual}, i > indiceActual ? {} : {tm: paso.tiempos[j], t: i < indiceActual ? Infinity : t}));
                 });
                 ctx.restore();
             });
@@ -1272,18 +1451,33 @@
 
         // Dibuja un elemento con su avance p (0..1) según su efecto de entrada.
         dibujarElemento(ctx, s, el, p, op) {
-            if (p <= 0) return;
+            if (p <= 0 || el.oculto) return;
             let efecto = this.efecto(el);
             if (el.tipo === 'personaje' && ['dibujar', 'trazo', 'contorno', 'maquina'].includes(efecto)) efecto = 'revelar';
+            const v = this.momentoElemento(s, el, p, efecto, op);
+            if (!v) return;                       // ya salió de la escena
             this.manoElemento = el.mano_el || '';
+            this.pose = v.pose;
             ctx.save();
-            ctx.translate(el.x + el.w / 2, el.y + el.h / 2);
+            ctx.translate(el.x + el.w / 2 + v.dx, el.y + el.h / 2 + v.dy);
             ctx.rotate((el.giro || 0) * Math.PI / 180);
+            if (v.rot || v.sx !== 1 || v.sy !== 1) {
+                ctx.translate(0, v.py); ctx.rotate(v.rot * Math.PI / 180); ctx.scale(v.sx, v.sy); ctx.translate(0, -v.py);
+            }
             if (el.espejo_h || el.espejo_v) ctx.scale(el.espejo_h ? -1 : 1, el.espejo_v ? -1 : 1);
             ctx.translate(-el.w / 2, -el.h / 2);
-            ctx.globalAlpha *= (el.opacidad == null ? 1 : el.opacidad);
+            ctx.globalAlpha *= (el.opacidad == null ? 1 : el.opacidad) * v.alfa;
+            if (v.brillo > 0.02) {
+                const m = ctx.getTransform();
+                ctx.shadowColor = this.c.tema.acento || '#2563eb'; ctx.shadowBlur = v.brillo * 45 * Math.hypot(m.a, m.b);
+            }
+            if (v.recorte) { ctx.beginPath(); ctx.rect(...v.recorte); ctx.clip(); }
             const conMano = op && op.mano !== false && p < 1 && el.mano_el !== 'ninguna' && (this.c.mano !== 'ninguna' || !!this.c.mano_img || !!POSES_MANO[el.mano_el] || (efecto === 'mano' && !el.mano_el));
-            if (p >= 1 || efecto === 'ninguno') this.pintar(ctx, s, el, 1);
+            if (p >= 1 || efecto === 'ninguno' || ['entrar', 'rebotar', 'voltear', 'zoom', 'barrido'].includes(efecto)) this.pintar(ctx, s, el, 1);
+            else if (['letras', 'palabras'].includes(efecto)) {
+                if (el.tipo === 'texto') this.pintarTexto(ctx, s, el, p, null, efecto);
+                else { ctx.globalAlpha *= salir(p); this.pintar(ctx, s, el, 1); }
+            }
             else if (efecto === 'aparecer') { ctx.globalAlpha *= salir(p); this.pintar(ctx, s, el, 1); }
             else if (efecto === 'deslizar') { ctx.translate(0, (1 - salir(p)) * 90); ctx.globalAlpha *= salir(p); this.pintar(ctx, s, el, 1); }
             else if (efecto === 'crecer') {
@@ -1323,6 +1517,73 @@
                 if (conMano && punta) this.marcarMano(ctx, punta[0], punta[1], punta.aire ? 'aire' : 'dibuja');
             }
             ctx.restore();
+        }
+
+        // Cómo está un elemento en este instante, además de su propio dibujo: la entrada que lo mueve completo, los
+        // énfasis, los recorridos, el cambio de expresión, la «vida» de los personajes y la salida. null = ya salió.
+        momentoElemento(s, el, p, efecto, op) {
+            const v = {dx: 0, dy: 0, rot: 0, sx: 1, sy: 1, py: 0, alfa: 1, brillo: 0, recorte: null, pose: null};
+            const tm = op && op.tm, t = op ? op.t : null;
+            const afuera = lado => ({izquierda: [-(el.x + el.w + 60), 0], derecha: [ANCHO - el.x + 60, 0],
+                arriba: [0, -(el.y + el.h + 60)], abajo: [0, ALTO - el.y + 60]}[lado] || [0, ALTO - el.y + 60]);
+            const tapar = (lado, q) => {          // lo que se ve con un barrido que va por q
+                const g = 30, w = el.w + 2 * g, h = el.h + 2 * g;
+                return {izquierda: [-g, -g, w * q, h], derecha: [-g + w * (1 - q), -g, w * q, h],
+                        arriba: [-g, -g, w, h * q], abajo: [-g, -g + h * (1 - q), w, h * q]}[lado] || [-g, -g, w * q, h];
+            };
+            const crecer = z => { v.sx *= z; v.sy *= z; };
+            if (p < 1) {
+                const lado = (el.entrada || {}).desde || 'abajo', q = salir(p);
+                if (efecto === 'entrar') { const [x, y] = afuera(lado); v.dx += x * (1 - q); v.dy += y * (1 - q); }
+                else if (efecto === 'rebotar') v.dy += afuera('arriba')[1] * (1 - botar(p));
+                else if (efecto === 'voltear') { v.sx *= Math.max(0.01, rebote(p)); v.alfa *= lim(p * 4, 0, 1); }
+                else if (efecto === 'zoom') { crecer(1 + (1 - q) * 1.6); v.alfa *= q; }
+                else if (efecto === 'barrido') v.recorte = tapar(lado, q);
+            }
+            if (!tm || t == null) return v;
+            (tm.enf || []).forEach(({a, b, x}) => {
+                if (t < a) return;
+                if (x.efecto === 'pose') { v.pose = x.personaje; return; }
+                const q = b > a ? lim((t - a) / (b - a), 0, 1) : 1, n = x.veces || 1;
+                if (x.efecto === 'mover') {
+                    const u = suave(q);
+                    v.dx += (x.dx || 0) * u; v.dy += (x.dy || 0) * u; crecer(lerp(1, x.zoom || 1, u)); v.rot += (x.rot || 0) * u;
+                    if (q < 1 && el.tipo === 'personaje') {          // da pasitos mientras va de un lado a otro
+                        v.dy -= Math.abs(Math.sin((t - a) * 9)) * el.h * 0.018; v.rot += Math.sin((t - a) * 9) * 2; v.py = el.h / 2;
+                    }
+                    return;
+                }
+                if (q >= 1) return;
+                const sube = (1 - Math.cos(2 * Math.PI * n * q)) / 2, onda = Math.sin(2 * Math.PI * n * q);
+                if (x.efecto === 'pulso') crecer(1 + 0.16 * sube);
+                else if (x.efecto === 'saltar') v.dy -= Math.abs(Math.sin(Math.PI * n * q)) * lim(el.h * 0.28, 24, 120);
+                else if (x.efecto === 'sacudir') v.dx += Math.sin(2 * Math.PI * n * 3 * q) * lim(el.w * 0.05, 8, 26) * (1 - q * 0.5);
+                else if (x.efecto === 'balancear') v.rot += onda * 9;
+                else if (x.efecto === 'girar') v.rot += 360 * n * suave(q);
+                else if (x.efecto === 'brillar') { v.brillo = Math.max(v.brillo, sube); crecer(1 + 0.04 * sube); }
+            });
+            // Un personaje de EscenaPlay respira, y mientras habla se mueve un poco: así no parece una foto.
+            if (el.tipo === 'personaje' && this.tActual != null && el.vida !== false && (el.vida || this.formaDe(s) === 'escenaplay')) {
+                const T = this.tActual + (el.x % 97) / 20, habla = tm.h0 != null && t >= tm.h0 && t < tm.h1;
+                v.py = el.h / 2;
+                v.sy *= 1 + 0.009 * Math.sin(T * 2.1);
+                v.rot += 0.5 * Math.sin(T * 1.1) + (habla ? 1.3 * Math.sin(T * 3.3) : 0);
+                if (habla) v.dy -= Math.abs(Math.sin(T * 5.2)) * el.h * 0.01;
+            }
+            if (tm.s0 != null && t >= tm.s0) {
+                if (t >= tm.s1) return null;
+                const q = (t - tm.s0) / (tm.s1 - tm.s0), u = q * q, e = el.salida.efecto, lado = el.salida.hacia || 'derecha';
+                if (e === 'salir') { const [x, y] = afuera(lado); v.dx += x * u; v.dy += y * u; if (el.tipo === 'personaje' && y === 0) { v.dy -= Math.abs(Math.sin(t * 9)) * el.h * 0.018; } }
+                else if (e === 'encoger') { crecer(Math.max(0.01, 1 - u)); v.alfa *= 1 - u; }
+                else if (e === 'caer') { v.dy += afuera('abajo')[1] * u; v.rot += 25 * u; }
+                else if (e === 'girar') { v.rot += 300 * u; crecer(Math.max(0.01, 1 - u)); v.alfa *= 1 - u; }
+                else if (e === 'voltear') { v.sx *= Math.max(0.01, 1 - u); v.alfa *= 1 - u; }
+                else if (e === 'deslizar') { v.dy += 90 * u; v.alfa *= 1 - q; }
+                else if (e === 'zoom') { crecer(1 + u * 1.4); v.alfa *= 1 - q; }
+                else if (e === 'barrido') v.recorte = tapar({izquierda: 'derecha', derecha: 'izquierda', arriba: 'abajo', abajo: 'arriba'}[lado], 1 - q);
+                else v.alfa *= 1 - q;
+            }
+            return v;
         }
 
         marcarMano(ctx, x, y, modo) {
@@ -1528,6 +1789,7 @@
             ctx.fillStyle = el.color || this.colorTexto(s);
             let y0 = caja.y;
             if (caja.centrarV) y0 = caja.y + (caja.h - lineas.length * alto) / 2;
+            if (p < 1 && (maquina === 'letras' || maquina === 'palabras')) return this.textoPorPartes(ctx, lineas, caja, y0, alto, tam, p, maquina);
             if (p < 1 && !maquina) {
                 // La mano escribe siguiendo el trazo de cada letra.
                 const pos = lineas.map((linea, k) => {
@@ -1558,6 +1820,32 @@
                 restante = 0;
             });
             return punta;
+        }
+
+        // El texto entra letra por letra (saltando) o palabra por palabra (subiendo).
+        textoPorPartes(ctx, lineas, caja, y0, alto, tam, p, modo) {
+            const partes = [];
+            lineas.forEach((linea, k) => {
+                const ancho = ctx.measureText(linea).width;
+                let x = caja.alinear === 'center' ? caja.x + (caja.w - ancho) / 2 : caja.alinear === 'right' ? caja.x + caja.w - ancho : caja.x, antes = '';
+                (modo === 'letras' ? Array.from(linea) : linea.split(/(\s+)/)).forEach(q => {
+                    if (q.trim()) partes.push([q, x + ctx.measureText(antes).width, y0 + k * alto]);
+                    antes += q;
+                });
+            });
+            const sol = modo === 'letras' ? 5 : 2, alfa = ctx.globalAlpha;
+            partes.forEach(([q, x, y], n) => {
+                const u = lim((p * (partes.length - 1 + sol) - n) / sol, 0, 1);
+                if (u <= 0) return;
+                ctx.save();
+                ctx.globalAlpha = alfa * lim(u * 2, 0, 1);
+                if (modo === 'letras') {
+                    const w = ctx.measureText(q).width, z = u >= 1 ? 1 : Math.max(0.05, rebote(u));
+                    ctx.translate(x + w / 2, y + tam * 0.6); ctx.scale(z, z); ctx.fillText(q, -w / 2, -tam * 0.6);
+                } else ctx.fillText(q, x, y + (1 - salir(u)) * tam * 0.7);
+                ctx.restore();
+            });
+            return null;
         }
 
         // El «guion» de un texto: los trazos de cada letra, en orden, y los saltos de la mano en el aire entre uno y otro.
@@ -1813,16 +2101,18 @@
             const paso = this.pasos.find(q => q.tipo === 'escena' && this.c.escenas[q.i] === s);
             const j = s.elementos.indexOf(el), tm = paso && paso.tiempos[j];
             if (!tm || t < tm.fin) return quieto;
-            const texto = (el.habla || '').trim();
-            if (tm.h0 != null) {                       // sin voz grabada: sigue el texto, letra por letra
+            const texto = (el.habla || '').trim(), propia = el.voz && tm.h0 != null;
+            // El globo se puede ir solo cuando termina de hablar.
+            if (el.globo_fin && tm.h1 != null && t >= tm.h1 + 0.7) return quieto;
+            if (tm.h0 != null && !propia) {            // sin voz grabada: sigue el texto, letra por letra
                 if (t >= tm.h1) return Object.assign(quieto, {dicho: texto.length ? 1 : null});
                 const k = Math.floor((t - tm.h0) * LETRAS_POR_SEG);
                 if (k >= texto.length) return Object.assign(quieto, {dicho: 1});
                 return {v: visemaDe(texto[k]), dicho: k / Math.max(1, texto.length)};
             }
-            const e = s.voz && (this.envolventes || {})[s.voz];
-            const voz = s.voz ? (this.op.duracionAudio[s.voz] || (e && e.dur) || 0) : 0;
-            const u = t - paso.anim;
+            const id = propia ? el.voz : s.voz, e = id && (this.envolventes || {})[id];
+            const voz = propia ? tm.h1 - tm.h0 : id ? (this.op.duracionAudio[id] || (e && e.dur) || 0) : 0;
+            const u = t - (propia ? tm.h0 : paso.anim);
             if (!voz || u < 0 || u > voz) return Object.assign(quieto, {dicho: voz && u > voz && texto ? 1 : null});
             const q = u / voz, dicho = texto ? q : null;
             let nivel = 0.6;
@@ -1854,12 +2144,14 @@
         }
 
         pintarPersonaje(ctx, s, el) {
-            const img = (this.extras || {})['p:' + el.personaje], lado = Math.min(el.w, el.h);
+            const quien = this.pose && PERSONAJES[this.pose] ? this.pose : el.personaje, otra = quien !== el.personaje;
+            if (!((('p:' + quien) in this.extras))) this.cargarImg('p:' + quien, urlPersonaje(quien)).then(() => this.op.alCargar && this.op.alCargar());
+            const img = this.extras['p:' + quien] || this.extras['p:' + el.personaje], lado = Math.min(el.w, el.h);
             const ox = (el.w - lado) / 2, oy = el.h - lado;           // abajo y centrado en su cuadro
             if (!img) { ctx.fillStyle = 'rgba(148,163,184,0.25)'; ctx.fillRect(0, 0, el.w, el.h); return null; }
             ctx.drawImage(img, ox, oy, lado, lado);
-            const def = (PERSONAJES[el.personaje] || {}).b || [0.5, 0.4, 0.09];
-            const bx = el.bx == null ? def[0] : el.bx, by = el.by == null ? def[1] : el.by, bw = el.bw == null ? def[2] : el.bw;
+            const def = (PERSONAJES[quien] || {}).b || [0.5, 0.4, 0.09];
+            const bx = el.bx == null || otra ? def[0] : el.bx, by = el.by == null || otra ? def[1] : el.by, bw = el.bw == null || otra ? def[2] : el.bw;
             const dice = this.hablaEn(s, el, this.tActual);
             const boca = this.bocaImg(el, dice.v) || this.bocaImg(el, 'reposo');
             if (boca) {
@@ -1966,7 +2258,7 @@
         }
         escenaEn(t) {
             const p = this.pasos[this.pasoEn(t)];
-            return p && p.tipo === 'escena' ? p.i : (p && p.final ? this.c.escenas.length - 1 : 0);
+            return p && p.tipo === 'escena' ? p.i : p && p.ref != null ? p.ref : (p && p.final ? this.c.escenas.length - 1 : 0);
         }
     }
 
