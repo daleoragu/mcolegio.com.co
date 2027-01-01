@@ -19,16 +19,22 @@ def existe(clave, tema=''):
 
 
 def url(clave, tema=None):
-    """Dirección del dibujo en el estilo de quien mira (o en el que se pida). Si ese estilo no lo tiene, el clásico; si
-    tampoco está (o el sitio se desplegó sin él) devuelve '': la página sale sin dibujo, no con error."""
+    """Dirección del dibujo en el estilo de quien mira (o en el que se pida). Si ese estilo no lo tiene, uno equivalente
+    del mismo estilo (solo los ilustrados) o el clásico; si tampoco está (o el sitio se desplegó sin él) devuelve '':
+    la página sale sin dibujo, no con error."""
+    from . import temas_iconos
     if tema is None:
-        from . import temas_iconos
         tema = temas_iconos.actual()
-    for t in dict.fromkeys((tema, 'clasico')):
-        if not existe(clave, t):
+    intentos = [(tema, clave)]
+    if tema in temas_iconos.LLENOS:
+        intentos.append((tema, temas_iconos.PARECIDOS.get(clave, '')))
+    if tema != 'clasico':
+        intentos.append(('clasico', clave))
+    for t, c in intentos:
+        if not existe(c, t):
             continue
         try:
-            return static(f'salon_digital/iconos/{clave}.webp' if t == 'clasico' else f'salon_digital/iconos/{t}/{clave}.webp')
+            return static(f'salon_digital/iconos/{c}.webp' if t == 'clasico' else f'salon_digital/iconos/{t}/{c}.webp')
         except ValueError:      # el almacenamiento con manifiesto no lo conoce
             continue
     return ''

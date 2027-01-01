@@ -43,7 +43,7 @@ def estilo_iconos(context):
     if tema == temas_iconos.CLASICO:
         return ''
     return format_html('<link rel="stylesheet" href="{}"><style>:root{{--ico-colegio:{}}}</style>'
-                       '<script>document.documentElement.classList.add("ico-tema","ico-{}"{})</script>',
+                       '<script>document.documentElement.classList.add("ico-tema","ico-{}","{}")</script>',
                        static('salon_digital/iconos/temas.css'),
                        temas_iconos.color_institucional(getattr(request, 'colegio', None)), tema,
-                       ',"ico-lleno"' if tema in temas_iconos.LLENOS else '')
+                       'ico-lleno' if tema in temas_iconos.LLENOS else 'ico-trazo')

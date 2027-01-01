@@ -30,6 +30,22 @@ TEMAS = {
 }
 # Las imágenes de estos estilos ya traen su propio fondo: llenan el cuadro completo.
 LLENOS = {'anime', 'realista', 'animado', 'acuarela', 'papel'}
+# Dibujos que a los ilustrados todavía les faltan y tienen uno equivalente en el mismo estilo. Solo se usa mientras el
+# propio no esté en la carpeta; los que no aparecen aquí salen con el clásico.
+PARECIDOS = {
+    'aje-caballo': 'pro-ajedrez', 'art-caballete': 'art-paleta', 'cap-gestion': 'con-portapapeles',
+    'cap-guias': 'pru-repasar', 'cap-lectura': 'len-libro', 'cap-lenguaje': 'len-lapiz', 'cap-mi-avance': 'mat-grafica',
+    'cap-normativa': 'con-mazo', 'cap-orientador': 'pro-asesoria', 'cap-pedagogica': 'cap-docente-aula',
+    'cap-rector': 'esc-colegio', 'cap-situacional': 'con-reunion', 'con-corazon-manos': 'con-apreton-manos',
+    'con-meta': 'pro-puntoexacto', 'con-ruta': 'pro-mi-camino', 'eva-camara': 'col-qr', 'eva-clave': 'con-portapapeles',
+    'eva-cuestionario': 'eva-nuevo-examen', 'eva-digitar': 'eva-planilla', 'eva-dudosas': 'con-lupa',
+    'eva-hojas': 'eva-nuevo-examen', 'eva-rubrica': 'col-sabana', 'eva-unir': 'eva-formas',
+    'ing-dialogo': 'len-globo-dialogo', 'len-pergamino': 'esc-diploma', 'pla-banco': 'con-archivador',
+    'pro-biblioteca': 'len-biblioteca', 'pro-pizarra': 'esc-tablero', 'pro-sala-profesores': 'con-reunion',
+    'pru-crear-simulacro': 'pla-interactiva', 'pru-cuadernillo': 'len-cuaderno', 'pru-mis-cursos': 'esc-tablero',
+    'pru-pizarra-mano': 'len-lapiz', 'pru-preguntas': 'eva-nuevo-examen', 'pru-simulacro': 'pru-meta',
+    'tec-computador': 'pro-salon-virtual',
+}
 MUESTRA = ['pro-horarios', 'pru-informe', 'esc-mochila', 'mat-grafica', 'len-megafono', 'esc-birrete']
 
 _peticion = ContextVar('mcolegio_peticion_iconos', default=None)

@@ -9,6 +9,12 @@
 .ico-tiza { --ico-lado: 96%; --ico-fondo: linear-gradient(145deg, #35684f, #274d3a); --ico-borde: 3px solid #9a6a3f; --ico-sombra: 0 2px 5px rgba(16, 24, 40, .25); --ico-tinta: #fdfdf6; --ico-chip: #2f5d46; }
 /* Ilustrados: la imagen ya trae su fondo y llena el cuadro */
 .ico-lleno { --ico-fondo: #e5e7eb; --ico-borde: 0; --ico-sombra: 0 3px 9px rgba(16, 24, 40, .2); --ico-tinta: #334155; --ico-lado: 100%; }
+/* …y estos son los colores del cuadro cuando el dibujo todavía es el clásico o un ícono de línea */
+.ico-lleno.ico-realista { --ico-fondo: linear-gradient(160deg, #2b3f58, #16212f); --ico-tinta: #f1e3c4; }
+.ico-lleno.ico-anime { --ico-fondo: linear-gradient(160deg, #ffe9c9, #f3c493); --ico-tinta: #6b3f1d; }
+.ico-lleno.ico-animado { --ico-fondo: linear-gradient(160deg, #7cc8f5, #4a9fe0); --ico-tinta: #fff; }
+.ico-lleno.ico-acuarela { --ico-fondo: linear-gradient(160deg, #eef4ef, #f8efe0); --ico-tinta: #35566b; --ico-sombra: 0 2px 7px rgba(16, 24, 40, .16); }
+.ico-lleno.ico-papel { --ico-fondo: linear-gradient(160deg, #37878a, #27686c); --ico-tinta: #fbeed3; }
 
 html.ico-tema :is(.icon-container, .esp-lat a .ficha, .ini-esp .ic, .pd-tile .ic, .po-tile .ic, .cr-ico, .pl-ico, .cd-sello, .cm-sello, .cd-lado-ic, .cd-desafio-ic, .cd-esc-cargo-ic, .cd-esc-ic, .cd-mia-ic) {
   background: var(--ico-fondo) !important; border: var(--ico-borde); box-shadow: var(--ico-sombra) !important; color: var(--ico-tinta) !important; }
@@ -17,6 +23,7 @@ html.ico-tema .app-icon .icon-container > img.dib,
 html.ico-tema :is(.icon-container, .esp-lat a .ficha, .ini-esp .ic, .pd-tile .ic, .po-tile .ic, .cr-ico, .pl-ico, .cd-sello, .cm-sello, .cd-lado-ic, .cd-desafio-ic, .cd-esc-cargo-ic, .cd-esc-ic, .cd-mia-ic) img {
   width: var(--ico-lado, 90%); height: var(--ico-lado, 90%); object-fit: contain; filter: none; }
 html.ico-tema.ico-lleno :is(.icon-container, .esp-lat a .ficha, .ini-esp .ic, .pd-tile .ic, .po-tile .ic, .cr-ico, .pl-ico, .cd-sello, .cm-sello, .cd-lado-ic, .cd-desafio-ic, .cd-esc-cargo-ic, .cd-esc-ic, .cd-mia-ic) { overflow: hidden; }
+html.ico-tema.ico-lleno :is(.icon-container, .esp-lat a .ficha, .ini-esp .ic, .pd-tile .ic, .po-tile .ic, .cr-ico, .pl-ico, .cd-sello, .cm-sello, .cd-lado-ic, .cd-desafio-ic, .cd-esc-cargo-ic, .cd-esc-ic, .cd-mia-ic) img:not([src*="/iconos/anime/"], [src*="/iconos/realista/"], [src*="/iconos/animado/"], [src*="/iconos/acuarela/"], [src*="/iconos/papel/"]) { width: 80%; height: 80%; }
 html.ico-tema.ico-lleno .icon-container.con-globo { overflow: visible; }
 html.ico-tema.ico-lleno .icon-container.con-globo > img { border-radius: 22%; }
 
@@ -36,7 +43,7 @@ html:is(.ico-minimalista, .ico-neorretro) :is(.as-boton, .pz b) > img { backgrou
 .ei-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .ei-cab b { font-size: 1.08rem; }
 .ei-marca { font-size: .76rem; font-weight: 700; border-radius: 999px; padding: 3px 10px; background: #dcfce7; color: #166534; white-space: nowrap; }
-.ei-marca.col { background: #e0e7ff; color: #3730a3; }
+.ei-marca.cole { background: #e0e7ff; color: #3730a3; }
 .ei-op small { display: block; color: #475569; margin: 4px 0 12px; line-height: 1.35; min-height: 2.7em; }
 .ei-muestra { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
 .ei-cuadro { aspect-ratio: 1; border-radius: 22%; display: grid; place-items: center; overflow: hidden; background: var(--ico-fondo); border: var(--ico-borde); box-shadow: var(--ico-sombra); }

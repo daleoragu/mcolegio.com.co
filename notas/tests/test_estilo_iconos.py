@@ -21,6 +21,33 @@ class EstiloDeIconos(ColegioDePrueba):
                 self.assertEqual(claves - {p.stem for p in (dibujos.CARPETA / tema).glob('*.webp')}, set())
                 self.assertIn(tema, T.disponibles())
 
+    def test_los_ilustrados_cubren_los_paneles(self):
+        import re
+        from pathlib import Path
+        from django.conf import settings
+        raiz = Path(settings.BASE_DIR) / 'notas' / 'templates' / 'notas'
+        del_panel = set()
+        for f in ('admin_tools/_iconos_admin.html', 'docente/_iconos_docente.html', 'estudiante/_iconos_estudiante.html'):
+            del_panel |= set(re.findall(r"dibujo(?:_app)? '([a-z0-9-]+)'", (raiz / f).read_text(encoding='utf-8')))
+        self.assertGreater(len(del_panel), 40)
+        for tema in sorted(T.LLENOS):
+            with self.subTest(tema=tema):
+                self.assertIn(tema, T.disponibles())
+                fuera = {c for c in del_panel if f'/iconos/{tema}/' not in dibujos.url(c, tema)}
+                self.assertEqual(fuera, set())
+
+    def test_los_ilustrados_usan_el_equivalente_y_si_no_el_clasico(self):
+        propias = {p.stem for p in dibujos.CARPETA.glob('*.webp')}
+        for clave, parecido in T.PARECIDOS.items():
+            self.assertIn(clave, propias)
+            self.assertTrue(dibujos.existe(parecido, 'realista'), (clave, parecido))
+        real = dibujos.existe
+        faltan = ('cap-normativa', 'dep-trofeo')
+        with mock.patch.object(dibujos, 'existe', lambda c, t='': real(c, t) and not (c in faltan and t == 'realista')):
+            self.assertTrue(dibujos.url('cap-normativa', 'realista').endswith('/iconos/realista/con-mazo.webp'))
+            self.assertTrue(dibujos.url('dep-trofeo', 'realista').endswith('/iconos/dep-trofeo.webp'))
+        self.assertTrue(dibujos.url('cap-normativa', 'tiza').endswith('/iconos/tiza/cap-normativa.webp'))
+
     def test_sin_escoger_salen_los_clasicos(self):
         r = self.panel(self.u_docente)
         self.assertContains(r, '/iconos/len-lapiz.webp')
@@ -33,11 +60,17 @@ class EstiloDeIconos(ColegioDePrueba):
         self.assertRedirects(r, URL + '?volver=%2Fdashboard%2F')
         r = self.panel(self.u_docente)
         self.assertContains(r, '/iconos/minimalista/len-lapiz.webp')
-        self.assertContains(r, '"ico-tema","ico-minimalista"')
+        self.assertContains(r, 'classList.add("ico-tema","ico-minimalista","ico-trazo")')
         self.assertNotContains(r, '/iconos/len-lapiz.webp')
         self.assertNotContains(self.panel(self.rectora), 'ico-tema')        # a los demás no les cambia nada
         c.post(URL, {'tema': 'tiza'})
         self.assertEqual(EstiloIconos.objects.get(usuario=self.u_docente).tema, 'tiza')
+
+    def test_los_ilustrados_llenan_el_cuadro(self):
+        self.cliente(self.u_docente).post(URL, {'tema': 'realista'})
+        r = self.panel(self.u_docente)
+        self.assertContains(r, 'classList.add("ico-tema","ico-realista","ico-lleno")')
+        self.assertContains(r, '/iconos/realista/len-lapiz.webp')
 
     def test_el_colegio_deja_uno_de_inicio(self):
         self.cliente(self.rectora).post(URL, {'tema': 'institucional', 'todos': '1'})

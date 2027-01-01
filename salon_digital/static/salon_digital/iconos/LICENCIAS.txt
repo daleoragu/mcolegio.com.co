@@ -4,6 +4,7 @@ Estilos de íconos de mcolegio
   (https://phosphoricons.com). Licencia MIT, Copyright (c) 2023 Phosphor Icons.
 - Carpeta «tresd»: imágenes de Fluent Emoji (https://github.com/microsoft/fluentui-emoji).
   Licencia MIT, Copyright (c) Microsoft Corporation.
+- Carpetas «anime», «realista», «animado», «acuarela» y «papel»: ilustraciones propias de mcolegio.
 
 Licencia MIT (texto común a las dos):
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation

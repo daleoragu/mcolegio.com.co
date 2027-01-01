@@ -12,7 +12,7 @@
       <label class="form-check-label" for="ei-todos"><b>Dejarlo como estilo inicial de todo el colegio.</b> Lo verán docentes, estudiantes y familias que no hayan escogido uno; cada quien puede cambiarlo.</label></div>{% endif %}
     <div class="ei-rejilla">
       {% for o in opciones %}<button type="submit" name="tema" value="{{ o.clave }}" class="ei-op ico-{{ o.clave }}{% if o.lleno %} ico-lleno{% endif %}" aria-pressed="{{ o.en_uso|yesno:'true,false' }}">
-        <span class="ei-cab"><b>{{ o.nombre }}</b>{% if o.en_uso %}<span class="ei-marca"><i class="fas fa-check me-1"></i>En uso</span>{% elif o.del_colegio %}<span class="ei-marca col">El del colegio</span>{% endif %}</span>
+        <span class="ei-cab"><b>{{ o.nombre }}</b>{% if o.en_uso %}<span class="ei-marca"><i class="fas fa-check me-1"></i>En uso</span>{% elif o.del_colegio %}<span class="ei-marca cole">El del colegio</span>{% endif %}</span>
         <small>{{ o.descripcion }}</small>
         <span class="ei-muestra">{% for u in o.muestra %}<span class="ei-cuadro"><img src="{{ u }}" alt="" width="60" height="60" loading="lazy"></span>{% endfor %}</span>
       </button>{% endfor %}
