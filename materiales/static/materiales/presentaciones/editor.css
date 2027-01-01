@@ -54,6 +54,7 @@
 @keyframes pe-latido{50%{opacity:.5}}
 .pe-aulas{max-height:180px;overflow:auto}
 body.pe-pantalla-completa{overflow:hidden}
+body.pe-pantalla-completa :is(.cf-boton,.as-boton){display:none!important}
 body.pe-pantalla-completa .pe{position:fixed;inset:0;z-index:1030;background:#eef2f7;padding:8px;overflow:auto}
 body.pe-pantalla-completa .pe-escenas,body.pe-pantalla-completa .pe-panel{max-height:calc(100vh - 80px)}
 body.pe-pantalla-completa .pe-marco{padding:6px}
