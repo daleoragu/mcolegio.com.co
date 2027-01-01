@@ -2,20 +2,26 @@
 
 Contenido (JSON) de una presentación::
 
-    {"v": 1, "estilo": "diapositivas" | "pizarra" | "lienzo",
+    {"v": 1, "estilo": "diapositivas" | "pizarra" | "lienzo" | "escenaplay" | "mixta",
      "tema": {"fondo": "#ffffff", "papel": "blanco", "fuente": "Nunito", "fuente_titulo": "Caveat",
               "color": "#1f2937", "acento": "#2563eb"},
      "mano": herramienta de MANOS ("marcador", "lapicero", "tiza"… o "ninguna"), "piel": tono de PIELES,
      "musica": {"audio": <id> | null, "volumen": 0.3},
      "escenas": [{"id", "titulo", "x", "y", "escala", "giro", "fondo", "transicion", "espera", "voz", "notas",
+                  "forma": cómo se ve esta escena en la presentación mixta (FORMAS_ESCENA), "escenario": fondo dibujado,
+                  "libre": true si cada elemento tiene su propio comienzo ("entrada.t", línea de tiempo por pistas),
+                  "sonidos": [{"id", "audio", "t", "volumen", "nombre"}],
                   "elementos": [{"id", "tipo": "texto" | "imagen" | "icono" | "forma" | "personaje" | "organizador",
                                  "x", "y", "w", "h", "giro",
                                  ... (lo de cada tipo) ...,
-                                 "entrada": {"efecto", "dur", "retraso", "junto"}}]}]}
+                                 "entrada": {"efecto", "dur", "retraso", "junto", "t"},
+                                 "enfasis": [{"efecto", "tras", "dur", "veces"}], "salida": {"efecto", "tras", "dur"},
+                                 "oculto", "bloqueado"}]}]}
 
 Cada escena mide 1600 × 900 (16:9) y sus elementos se ubican dentro de ella. En el estilo «lienzo» las escenas se
 ubican en un lienzo grande (x, y, escala, giro) y la cámara vuela de una a otra; en «pizarra» la mano dibuja cada
-elemento; en «diapositivas» pasan una tras otra. El dibujo lo hace el navegador (static/materiales/presentaciones/
+elemento; en «diapositivas» pasan una tras otra; en «escenaplay» son escenas animadas con personajes, escenarios, voces y
+sonidos; en «mixta» cada escena escoge una de las cuatro formas. El dibujo lo hace el navegador (static/materiales/presentaciones/
 motor.js); aquí solo se limpia lo que llega y se arma el PowerPoint y el PDF.
 """
 import io
@@ -26,7 +32,8 @@ MAX_ESCENAS = 80
 MAX_ELEMENTOS = 60
 MAX_TEXTO = 1500
 
-ESTILOS = ('diapositivas', 'pizarra', 'lienzo')
+FORMAS_ESCENA = ('diapositivas', 'pizarra', 'lienzo', 'escenaplay')
+ESTILOS = FORMAS_ESCENA + ('mixta',)
 PAPELES = ('blanco', 'cuadricula', 'rayado', 'cuaderno', 'puntos', 'milimetrado', 'tablero', 'pizarra_negra',
            'oscuro', 'plano', 'kraft', 'corcho', 'color')
 # Fondo y si la tinta es clara (papeles oscuros), para PowerPoint.
@@ -100,10 +107,20 @@ LABIOS = ('', 'claro', 'medio', 'oscuro')
 MAX_HABLA = 600
 FORMAS = ('rect', 'redondeado', 'elipse', 'flecha', 'linea', 'estrella', 'triangulo', 'globo')
 EFECTOS = ('dibujar', 'trazo', 'contorno', 'mano', 'revelar', 'maquina', 'partes', 'aparecer', 'deslizar', 'crecer', 'girar',
-           'ninguno')         # partes: un organizador aparece idea por idea (sin mano)
+           'ninguno',         # partes: un organizador aparece idea por idea (sin mano)
+           'entrar', 'rebotar', 'voltear', 'zoom', 'barrido', 'letras', 'palabras')
+# Lo que hace un elemento después de entrar y cómo se va (línea de tiempo por pistas).
+ENFASIS = ('pulso', 'saltar', 'sacudir', 'balancear', 'girar', 'brillar', 'mover', 'pose')   # pose: el personaje cambia de expresión
+SALIDAS = ('desvanecer', 'salir', 'encoger', 'caer', 'girar', 'voltear', 'deslizar', 'zoom', 'barrido', 'corte')
+MAX_ENFASIS = 12
+MAX_SONIDOS = 20
+# Escenarios dibujados (static/materiales/presentaciones/escenarios.js). Los oscuros llevan la letra clara.
+ESCENARIOS = ('salon', 'biblioteca', 'patio', 'laboratorio', 'oficina', 'escenario', 'casa', 'calle', 'plaza', 'campo', 'montanas',
+              'selva', 'playa', 'noche', 'espacio', 'cielo', 'rayos', 'confeti', 'formas', 'nocturno')
+ESCENARIOS_OSCUROS = ('escenario', 'noche', 'espacio', 'nocturno')
 DESDE = ('abajo', 'izquierda', 'derecha', 'arriba')
 PINTADOS = ('liso', 'rayado', 'crayon', 'acuarela')
-TRANSICIONES = ('fundido', 'deslizar', 'zoom', 'empujar', 'borrar', 'corte')
+TRANSICIONES = ('fundido', 'deslizar', 'zoom', 'empujar', 'borrar', 'corte', 'subir', 'circulo', 'barrido', 'persianas', 'cortina', 'voltear')
 MOVIMIENTOS = ('natural', 'constante')          # cómo se mueve la mano al dibujar
 MODOS_PIZARRA = ('infinita', 'paginas')         # la pizarra: un tablero grande o página por página
 ALINEAR = ('left', 'center', 'right')
@@ -156,6 +173,35 @@ CAMARAS = ('escena', 'elemento', 'parte')
 MANOS_EL = ('', 'abierta', 'agarra', 'pinza', 'senala', 'toca', 'borra', 'escribe', 'ninguna')     # la mano de cada objeto ('' = la predeterminada)
 
 
+def _limpiar_enfasis(lista):
+    out = []
+    for x in (lista if isinstance(lista, list) else [])[:MAX_ENFASIS]:
+        if not isinstance(x, dict) or x.get('efecto') not in ENFASIS:
+            continue
+        n = {'efecto': x['efecto'], 'tras': _num(x.get('tras'), 0, 600, 0.5), 'dur': _num(x.get('dur'), 0.1, 60, 0.8)}
+        if n['efecto'] == 'pose':
+            if x.get('personaje') not in PERSONAJES:
+                continue
+            n['personaje'] = x['personaje']
+        elif n['efecto'] == 'mover':
+            n.update({'dx': _num(x.get('dx'), -8000, 8000, 0), 'dy': _num(x.get('dy'), -8000, 8000, 0),
+                      'zoom': _num(x.get('zoom'), 0.1, 8, 1), 'rot': _num(x.get('rot'), -720, 720, 0)})
+        else:
+            n['veces'] = int(_num(x.get('veces'), 1, 12, 1))
+        out.append(n)
+    return out
+
+
+def _limpiar_sonidos(lista):
+    out = []
+    for k, x in enumerate((lista if isinstance(lista, list) else [])[:MAX_SONIDOS]):
+        audio = _entero(x.get('audio')) if isinstance(x, dict) else None
+        if audio:
+            out.append({'id': _id(x.get('id'), f'z{k}'), 'audio': audio, 't': _num(x.get('t'), 0, 600, 0),
+                        'volumen': _num(x.get('volumen'), 0, 1, 1), 'nombre': _texto(x.get('nombre'), 60)})
+    return out
+
+
 def _limpiar_elemento(e, k):
     if not isinstance(e, dict) or e.get('tipo') not in TIPOS:
         return None
@@ -176,6 +222,18 @@ def _limpiar_elemento(e, k):
             'desde': _opcion(entrada.get('desde'), DESDE, 'abajo'),
         },
     }
+    if entrada.get('t') is not None:            # comienzo propio, en la línea de tiempo por pistas
+        el['entrada']['t'] = _num(entrada.get('t'), 0, 600, 0)
+    enfasis = _limpiar_enfasis(e.get('enfasis'))
+    if enfasis:
+        el['enfasis'] = enfasis
+    salida = e.get('salida') if isinstance(e.get('salida'), dict) else {}
+    if salida.get('efecto') in SALIDAS:
+        el['salida'] = {'efecto': salida['efecto'], 'tras': _num(salida.get('tras'), 0, 600, 1),
+                        'dur': _num(salida.get('dur'), 0.1, 30, 0.6), 'hacia': _opcion(salida.get('hacia'), DESDE, 'derecha')}
+    for clave in ('oculto', 'bloqueado'):
+        if e.get(clave):
+            el[clave] = True
     mano = _opcion(e.get('mano_el'), MANOS_EL, '')
     if mano:
         el['mano_el'] = mano
@@ -216,6 +274,16 @@ def _limpiar_elemento(e, k):
                    'labios': _opcion(e.get('labios'), LABIOS, ''), 'globo': bool(e.get('globo')),
                    'voz_escena': e.get('voz_escena') is not False,
                    'voz_eq': _texto(e.get('voz_eq'), 100), 'voz_tono': _opcion(e.get('voz_tono'), TONOS_VOZ, 'normal')})
+        if _entero(e.get('voz')):                     # su propia voz, ya generada o grabada
+            el['voz'] = _entero(e.get('voz'))
+            if _entero(e.get('voz_h')):               # huella del texto con que se hizo (si cambia, el editor avisa)
+                el['voz_h'] = _entero(e.get('voz_h'))
+        if isinstance(e.get('voz_pack'), str) and _ICONO.match(e['voz_pack']):      # la voz del paquete con que se genera
+            el['voz_pack'] = e['voz_pack']
+        if e.get('globo_fin'):                        # el globo se va cuando termina de hablar
+            el['globo_fin'] = True
+        if e.get('vida') is False:                    # quieto, sin el movimiento suave de EscenaPlay
+            el['vida'] = False
         if e.get('globo_w'):                          # ancho máximo del globo (cuando dos personajes conversan)
             el['globo_w'] = _num(e.get('globo_w'), 200, 900, 620)
         for k, minimo, maximo in (('bx', 0, 1), ('by', 0, 1), ('bw', 0.02, 0.6)):
@@ -245,7 +313,7 @@ def _limpiar_escena(s, k):
         while el['id'] in vistos:
             el['id'] = (el['id'] + 'x')[-24:]
         vistos.add(el['id'])
-    return {
+    esc = {
         'id': _id(s.get('id'), f's{k}'), 'titulo': _texto(s.get('titulo'), 120),
         'x': _num(s.get('x'), -100000, 100000, k * 1800), 'y': _num(s.get('y'), -100000, 100000, 0),
         'escala': _num(s.get('escala'), 0.02, 50, 1), 'giro': _num(s.get('giro'), -360, 360, 0),
@@ -257,6 +325,16 @@ def _limpiar_escena(s, k):
         'voz_rol': _opcion(s.get('voz_rol'), VOCES_ROL, 'auto'),
         'elementos': elementos,
     }
+    if s.get('forma') in FORMAS_ESCENA:           # solo cuenta en la presentación mixta, pero se recuerda
+        esc['forma'] = s['forma']
+    if s.get('escenario') in ESCENARIOS:
+        esc['escenario'] = s['escenario']
+    if s.get('libre'):
+        esc['libre'] = True
+    sonidos = _limpiar_sonidos(s.get('sonidos'))
+    if sonidos:
+        esc['sonidos'] = sonidos
+    return esc
 
 
 def limpiar(datos, estilo=None):
@@ -305,6 +383,9 @@ def imagenes_usadas(contenido):
 def audios_usados(contenido):
     contenido = contenido or {}
     ids = {s.get('voz') for s in contenido.get('escenas', []) if s.get('voz')}
+    for s in contenido.get('escenas', []):
+        ids |= {el['voz'] for el in s.get('elementos', []) if el.get('voz')}
+        ids |= {x['audio'] for x in s.get('sonidos', []) if x.get('audio')}
     if (contenido.get('musica') or {}).get('audio'):
         ids.add(contenido['musica']['audio'])
     return ids
@@ -339,11 +420,16 @@ PLANTILLAS = {
     'clase': 'Clase en tres momentos',
     'ciclo': 'Un proceso o ciclo',
     'mapa': 'Mapa de ideas',
+    'conversacion': 'Dos personajes conversan',
+    'cuento': 'Un cuento en cuatro escenas',
 }
 
 
 def plantilla(estilo, nombre, titulo):
     estilo = estilo if estilo in ESTILOS else 'diapositivas'
+    if estilo in ('escenaplay', 'mixta') or nombre in ('conversacion', 'cuento'):
+        from .plantillas_escena import armar
+        return armar(estilo, nombre, titulo)
     pizarra = estilo == 'pizarra'
     tema = {'fondo': '#ffffff', 'papel': 'blanco', 'fuente': 'Nunito',
             'fuente_titulo': 'Caveat' if estilo != 'diapositivas' else 'Fredoka',
@@ -538,8 +624,14 @@ def a_pptx(presentacion, leer_imagen, pngs=None, organizadores=None):
         slide.background.fill.solid()
         slide.background.fill.fore_color.rgb = _rgb(fondo, '#ffffff')
         oscuro = tema['papel'] in PAPELES_OSCUROS and not esc['fondo']
+        if esc.get('escenario'):                # el escenario llega dibujado desde el navegador y va al fondo
+            oscuro = esc['escenario'] in ESCENARIOS_OSCUROS
+            if pngs.get(f"{esc['id']}/fondo"):
+                slide.shapes.add_picture(io.BytesIO(pngs[f"{esc['id']}/fondo"]), 0, 0, ppt.slide_width, ppt.slide_height)
         color_texto = '#f8fafc' if oscuro else tema['color']
         for el in esc['elementos']:
+            if el.get('oculto'):
+                continue
             x, y, w, h = caja(el)
             forma = None
             if el['tipo'] == 'texto':

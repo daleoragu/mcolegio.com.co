@@ -21,13 +21,15 @@ urlpatterns = [
     path('juegos/ejemplo/<str:tipo>/', vjg.juego_ejemplo, name='juego_ejemplo'),
     path('juegos/ejemplo/<str:tipo>/<str:banco>/', vjg.juego_ejemplo, name='juego_ejemplo_banco'),
     path('juegos/logica/<slug:juego>/', vjg.logica_probar, name='logica_probar'),
-    # Mis presentaciones: diapositivas, TrazoVivo y Presentación Órbita
+    # Mis presentaciones: diapositivas, TrazoVivo, Presentación Órbita, EscenaPlay y mixta
     path('presentaciones/', vp.lista, name='presentaciones'),
     path('presentaciones/crear/', vp.crear, name='presentacion_crear'),
     path('presentaciones/desde-documento/', vp.desde_documento, name='presentacion_desde_documento'),
     path('presentaciones/plantilla-guion/', vp.plantilla_guion, name='presentacion_plantilla_guion'),
     path('presentaciones/audio/', vp.audio_subir, name='presentacion_audio_subir'),
     path('presentaciones/narrar/', vp.narrar, name='presentacion_narrar'),
+    path('presentaciones/voces/', vp.voz_guardar, name='presentacion_voz_guardar'),
+    path('presentaciones/voces/<int:pk>/eliminar/', vp.voz_eliminar, name='presentacion_voz_eliminar'),
     path('presentaciones/<int:pk>/', vp.editor, name='presentacion_editor'),
     path('presentaciones/<int:pk>/guardar/', vp.guardar, name='presentacion_guardar'),
     path('presentaciones/<int:pk>/presentar/', vp.presentar, name='presentacion_presentar'),

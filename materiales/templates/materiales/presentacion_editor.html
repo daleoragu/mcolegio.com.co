@@ -10,7 +10,8 @@
      data-subir-audio="{% url 'materiales:presentacion_audio_subir' %}" data-presentar="{% url 'materiales:presentacion_presentar' p.pk %}"
      data-pptx="{% url 'materiales:presentacion_pptx' p.pk %}" data-pdf="{% url 'materiales:presentacion_pdf' p.pk %}"
      data-compartir="{% url 'materiales:presentacion_compartir' p.pk %}" data-narrar="{% url 'materiales:presentacion_narrar' %}"
-     data-mappo-lista="{% url 'materiales:mappo_mis_mapas' %}" data-mappo-copia="{% url 'materiales:mappo_copia' %}">
+     data-mappo-lista="{% url 'materiales:mappo_mis_mapas' %}" data-mappo-copia="{% url 'materiales:mappo_copia' %}"
+     data-voz-guardar="{% url 'materiales:presentacion_voz_guardar' %}" data-voz-eliminar="{% url 'materiales:presentacion_voz_eliminar' 0 %}">
   {% csrf_token %}
   <!-- Barra superior -->
   <div class="pe-barra">
@@ -20,7 +21,7 @@
       <ul class="dropdown-menu pe-abrir">
         <li><a class="dropdown-item fw-semibold" href="{% url 'materiales:presentaciones' %}?crear=1"><i class="fas fa-plus me-2 text-primary"></i>Nueva presentación</a></li>
         {% if otras %}<li><hr class="dropdown-divider"></li><li><h6 class="dropdown-header">Mis presentaciones</h6></li>{% endif %}
-        {% for o in otras %}<li><a class="dropdown-item text-truncate" href="{% url 'materiales:presentacion_editor' o.pk %}"><i class="fas {% if o.estilo == 'diapositivas' %}fa-display{% elif o.estilo == 'pizarra' %}fa-pen-nib{% else %}fa-atom{% endif %} fa-fw me-2 text-muted"></i>{{ o.titulo }}</a></li>{% endfor %}
+        {% for o in otras %}<li><a class="dropdown-item text-truncate" href="{% url 'materiales:presentacion_editor' o.pk %}"><i class="fas {% if o.estilo == 'diapositivas' %}fa-display{% elif o.estilo == 'pizarra' %}fa-pen-nib{% elif o.estilo == 'escenaplay' %}fa-clapperboard{% elif o.estilo == 'mixta' %}fa-masks-theater{% else %}fa-atom{% endif %} fa-fw me-2 text-muted"></i>{{ o.titulo }}</a></li>{% endfor %}
         <li><hr class="dropdown-divider"></li>
         <li><a class="dropdown-item small text-muted" href="{% url 'materiales:presentaciones' %}"><i class="fas fa-table-cells-large me-2"></i>Ver todas</a></li>
       </ul>
@@ -29,7 +30,7 @@
     <div class="btn-group btn-group-sm pe-estilos" role="group" aria-label="Estilo">
       {% for clave, nombre in estilos %}
       <input type="radio" class="btn-check" name="pe-estilo" id="pe-estilo-{{ clave }}" value="{{ clave }}" {% if p.estilo == clave %}checked{% endif %}>
-      <label class="btn btn-outline-primary" for="pe-estilo-{{ clave }}">{% if clave == 'diapositivas' %}<i class="fas fa-display me-1"></i>{% elif clave == 'pizarra' %}<i class="fas fa-pen-nib me-1"></i>{% else %}<i class="fas fa-atom me-1"></i>{% endif %}<span class="pe-oculto-movil">{{ nombre }}</span></label>
+      <label class="btn btn-outline-primary" for="pe-estilo-{{ clave }}">{% if clave == 'diapositivas' %}<i class="fas fa-display me-1"></i>{% elif clave == 'pizarra' %}<i class="fas fa-pen-nib me-1"></i>{% elif clave == 'escenaplay' %}<i class="fas fa-clapperboard me-1"></i>{% elif clave == 'mixta' %}<i class="fas fa-masks-theater me-1"></i>{% else %}<i class="fas fa-atom me-1"></i>{% endif %}<span class="pe-oculto-movil">{{ nombre }}</span></label>
       {% endfor %}
     </div>
     <span class="pe-estado small text-muted" id="pe-estado">Guardado</span>
@@ -37,6 +38,7 @@
       <button class="btn btn-sm btn-outline-secondary" id="pe-completa" title="Pantalla completa (F11)"><i class="fas fa-expand"></i></button>
       <button class="btn btn-sm btn-outline-secondary" id="pe-deshacer" title="Deshacer (Ctrl+Z)"><i class="fas fa-rotate-left"></i></button>
       <button class="btn btn-sm btn-outline-secondary" id="pe-rehacer" title="Rehacer (Ctrl+Y)"><i class="fas fa-rotate-right"></i></button>
+      <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#pe-modal-voces" title="Paquetes de voces: pruébelas o cree la suya"><i class="fas fa-users-line me-1"></i><span class="pe-oculto-movil">Voces</span></button>
       <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#pe-modal-narrar" title="La presentación se lee sola: cada escena con su voz"><i class="fas fa-microphone-lines me-1"></i><span class="pe-oculto-movil">Narrar</span></button>
       <div class="dropdown">
         <button class="btn btn-sm btn-outline-success dropdown-toggle" data-bs-toggle="dropdown"><i class="fas fa-download me-1"></i><span class="pe-oculto-movil">Descargar</span></button>
@@ -85,6 +87,7 @@
             <li><button class="dropdown-item" data-forma="linea">Línea</button></li>
           </ul>
         </div>
+        <button class="btn btn-sm btn-light" data-bs-toggle="modal" data-bs-target="#pe-modal-escenario" title="Escenario: el fondo dibujado de la escena"><i class="fas fa-panorama" style="color:#0284c7"></i> <span>Escenario</span></button>
         <span class="pe-sep"></span>
         <button class="btn btn-sm btn-light" id="pe-ver-escena" title="Ver cómo entra esta escena"><i class="fas fa-play"></i> <span>Ver escena</span></button>
         <span class="pe-sep"></span>
@@ -103,8 +106,8 @@
           <div class="pe-barra-v" id="pe-barra-v" title="Desplazarse arriba y abajo"><div class="pe-pulgar"></div></div>
         </div>
       </div>
-      <div class="pe-linea" id="pe-linea"></div>
-      <p class="small text-muted mt-2 mb-0 pe-ayuda"><i class="far fa-lightbulb me-1"></i><b>Doble clic</b> en un elemento (o en su barra de la línea de tiempo) abre la edición rápida; en un texto, además, se escribe ahí mismo. Arrastre para mover; las esquinas estiran parejo, los lados hacia un lado y el punto de arriba gira. Lupa: Ctrl + rueda; para recorrer use las barras, la rueda o arrastre el fondo. Supr borra; Ctrl+D duplica. Puede pegar imágenes con Ctrl+V. El orden de los elementos es el orden en que aparecen.</p>
+      <div id="pe-linea"></div>
+      <p class="small text-muted mt-2 mb-0 pe-ayuda"><i class="far fa-lightbulb me-1"></i><b>Clic derecho</b> (o dejar oprimido el dedo) en un elemento, en su clip o en la línea de tiempo abre el menú con todo lo que se le puede hacer. <b>Doble clic</b> abre la edición rápida; en un texto, además, se escribe ahí mismo. Arrastre para mover; las esquinas estiran parejo, los lados hacia un lado y el punto de arriba gira. Lupa: Ctrl + rueda; para recorrer use las barras, la rueda o arrastre el fondo. Supr borra; Ctrl+D duplica. Puede pegar imágenes con Ctrl+V. El orden de los elementos es el orden en que aparecen.</p>
     </section>
 
     <!-- Propiedades -->
@@ -228,6 +231,41 @@
     </div>
   </div></div></div>
 
+  <!-- Modal: escenarios -->
+  <div class="modal fade" id="pe-modal-escenario" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+    <div class="modal-header"><h6 class="modal-title"><i class="fas fa-panorama me-1"></i>Escenarios</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <div class="d-flex flex-wrap gap-3 align-items-center mb-2">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-escenario=""><i class="fas fa-ban me-1"></i>Sin escenario</button>
+        <div class="form-check small mb-0"><input class="form-check-input" type="checkbox" id="pe-escenario-todas"><label class="form-check-label" for="pe-escenario-todas">Ponerlo en todas las escenas</label></div>
+        <span class="small text-muted">También puede subir una imagen y, con clic derecho, escoger «Usar como fondo de la escena».</span>
+      </div>
+      <div id="pe-escenarios"></div>
+    </div>
+  </div></div></div>
+
+  <!-- Modal: paquetes de voces -->
+  <div class="modal fade" id="pe-modal-voces" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+    <div class="modal-header"><h6 class="modal-title">{% dibujo 'pla-narracion' 32 'me-1' %}Paquetes de voces <span class="badge text-bg-primary ms-1" id="pv-para"></span></h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body small">
+      <p class="mb-2">Todas son gratis y se hacen en su navegador: la primera vez se descarga cada voz base (entre 60 y 110 MB) y después queda guardada. Úselas en los personajes y en la narración.</p>
+      <div class="input-group input-group-sm mb-2"><span class="input-group-text">Frase de prueba</span><input class="form-control" id="pv-frase" maxlength="200" value="Hola. Así sueno cuando hablo en sus presentaciones."></div>
+      <div class="text-primary mb-1" id="pv-estado" aria-live="polite" style="min-height:1.3em"></div>
+      <div id="pv-lista"></div>
+      <div class="pv-mia"><h6><i class="fas fa-sliders me-1"></i>Cree su voz</h6>
+        <div class="row g-2">
+          <div class="col-sm-6"><label class="form-label mb-0" for="pv-nombre">Nombre</label><input class="form-control form-control-sm" id="pv-nombre" maxlength="40" placeholder="Por ejemplo: Don Ramón"></div>
+          <div class="col-sm-6"><label class="form-label mb-0" for="pv-base">Parte de</label><select class="form-select form-select-sm" id="pv-base"></select></div>
+          <div class="col-sm-4"><label class="form-label mb-0" for="pv-tono">Tono: <b id="pv-tono-t">1,00</b></label><input type="range" class="form-range" id="pv-tono" min="0.6" max="1.8" step="0.02" value="1"><div class="d-flex justify-content-between text-muted" style="margin-top:-6px"><span>grave</span><span>agudo</span></div></div>
+          <div class="col-sm-4"><label class="form-label mb-0" for="pv-vel">Ritmo: <b id="pv-vel-t">1,00</b></label><input type="range" class="form-range" id="pv-vel" min="0.6" max="1.6" step="0.02" value="1"><div class="d-flex justify-content-between text-muted" style="margin-top:-6px"><span>lento</span><span>rápido</span></div></div>
+          <div class="col-sm-4"><label class="form-label mb-0" for="pv-efecto">Efecto</label><select class="form-select form-select-sm" id="pv-efecto"></select></div>
+        </div>
+        <div class="d-flex gap-2 mt-2"><button type="button" class="btn btn-sm btn-outline-secondary" id="pv-probar"><i class="fas fa-play me-1"></i>Probar</button><button type="button" class="btn btn-sm btn-primary" id="pv-guardar"><i class="far fa-floppy-disk me-1"></i>Guardar en Mis voces</button></div>
+      </div>
+      <p class="text-muted mt-2 mb-0">Voces base: Piper (rhasspy), con modelos de licencia libre. Las de España «mujer» y «hombre grave» usan el corpus Sharvard (CC BY 3.0, Universidad de Edimburgo) y la de Argentina, el corpus Daniela (CC BY-SA 4.0). El tono, el ritmo y los efectos son de mcolegio.</p>
+    </div>
+  </div></div></div>
+
   <!-- Modal: compartir -->
   <div class="modal fade" id="pe-modal-narrar" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
     <div class="modal-header"><h6 class="modal-title">{% dibujo 'pla-narracion' 32 'me-1' %}Narrar la presentación</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
@@ -251,6 +289,10 @@
       <div class="d-flex gap-2 flex-wrap mb-2"><button type="button" class="btn btn-sm btn-outline-secondary" id="pn-probar"><i class="fas fa-play me-1"></i>Probar la voz</button><span class="text-muted align-self-center" id="pn-estado"></span></div>
       <div class="progress mb-2 d-none" id="pn-barra" style="height:8px"><div class="progress-bar bg-danger" style="width:0%"></div></div>
       <ol class="pn-lista mb-0" id="pn-lista"></ol>
+      <div id="pn-caja-personajes" class="mt-3" hidden><div class="d-flex flex-wrap align-items-center gap-2 mb-1"><b><i class="far fa-face-smile me-1"></i>Las voces de los personajes</b>
+        <button type="button" class="btn btn-sm btn-danger" id="pn-pj-hacer"><i class="fas fa-wand-magic-sparkles me-1"></i>Ponerles voz</button>
+        <div class="form-check mb-0"><input class="form-check-input" type="checkbox" id="pn-pj-todos"><label class="form-check-label" for="pn-pj-todos">También a los que ya tienen</label></div></div>
+        <ol class="pn-lista mb-0" id="pn-personajes"></ol></div>
       <p class="text-muted mt-2 mb-0">Voces gratis: Piper (rhasspy), con modelos de licencia libre; la voz «Mujer · España» y «Hombre grave · España» usan el corpus Sharvard (CC BY 3.0, Universidad de Edimburgo).</p>
     </div>
     <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button><button type="button" class="btn btn-danger btn-sm" id="pn-narrar"><i class="fas fa-microphone-lines me-1"></i>Narrar</button></div>
@@ -282,12 +324,16 @@
 </div>
 {{ motor|json_script:"pe-datos" }}
 {{ voz_premium|json_script:"pe-voz-premium" }}
+{{ mis_voces|json_script:"pe-mis-voces" }}
 <script src="{% static 'materiales/presentaciones/iconos.js' %}"></script>
 <script src="{% static 'materiales/mappo/nucleo.js' %}"></script>
 <script src="{% static 'materiales/mappo/editor.js' %}"></script>
+<script src="{% static 'materiales/presentaciones/escenarios.js' %}"></script>
 <script src="{% static 'materiales/presentaciones/motor.js' %}"></script>
 <script src="{% static 'materiales/presentaciones/voz_equipo.js' %}"></script>
 <script src="{% static 'materiales/presentaciones/voz_gratis.js' %}"></script>
+<script src="{% static 'materiales/presentaciones/menu_contextual.js' %}"></script>
+<script src="{% static 'materiales/presentaciones/linea_tiempo.js' %}"></script>
 <script src="{% static 'materiales/presentaciones/editor.js' %}"></script>
 {% if nueva %}<style>.pe-titulo.pe-nombrar{box-shadow:0 0 0 3px rgba(124,58,237,.35);border-color:#7c3aed}.pe-abrir{max-height:60vh;overflow:auto;max-width:340px}</style>
 <script>

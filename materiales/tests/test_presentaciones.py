@@ -9,7 +9,7 @@ from django.test import Client, SimpleTestCase, TestCase
 
 from aula.models import Aula, Material
 from materiales import presentaciones as P
-from materiales.models import AudioPresentacion, Imagen, Presentacion
+from materiales.models import AudioPresentacion, Imagen, Presentacion, VozGuardada
 from salon_digital.models import Cuenta, Grupo
 
 
@@ -385,6 +385,124 @@ class MisPresentaciones(TestCase):
         self.assertTrue(r.content.startswith(b'%PDF'))
         self.assertEqual(r.content.count(b'/Type /Page\n') + r.content.count(b'/Type /Page '), 3)
         self.assertEqual(self.c.post(f'/materiales/presentaciones/{p.pk}/pdf/', {}).status_code, 400)
+
+
+class EscenaPlayYMixta(SimpleTestCase):
+    """Entradas, énfasis, salidas, sonidos, escenarios y forma de cada escena: solo pasa lo conocido."""
+
+    def test_linea_de_tiempo(self):
+        el = {'tipo': 'personaje', 'personaje': 'robot', 'habla': 'Hola', 'voz': 7, 'voz_h': 1234, 'voz_pack': 'nina', 'globo': True, 'globo_fin': True,
+              'entrada': {'efecto': 'entrar', 'desde': 'izquierda', 'dur': 0.9, 't': 2.5},
+              'enfasis': [{'efecto': 'saltar', 'tras': 1, 'dur': 0.5, 'veces': 3}, {'efecto': 'mover', 'dx': 200, 'dy': -40, 'zoom': 1.5},
+                          {'efecto': 'pose', 'personaje': 'no-existe'}, {'efecto': 'explotar'}, 'x'],
+              'salida': {'efecto': 'corte', 'tras': 4}, 'oculto': True, 'bloqueado': 1}
+        s = P.limpiar({'estilo': 'mixta', 'escenas': [{'forma': 'escenaplay', 'escenario': 'salon', 'libre': True, 'elementos': [el],
+                                                       'sonidos': [{'audio': 9, 't': 1.5, 'nombre': 'Campana'}, {'audio': 'x'}, 5]}]})['escenas'][0]
+        e = s['elementos'][0]
+        self.assertEqual((s['forma'], s['escenario'], s['libre']), ('escenaplay', 'salon', True))
+        self.assertEqual((e['entrada']['t'], e['voz'], e['voz_h'], e['voz_pack'], e['globo_fin'], e['oculto'], e['bloqueado']), (2.5, 7, 1234, 'nina', True, True, True))
+        self.assertEqual([x['efecto'] for x in e['enfasis']], ['saltar', 'mover'])
+        self.assertEqual((e['enfasis'][0]['veces'], e['enfasis'][1]['dx'], e['enfasis'][1]['zoom']), (3, 200, 1.5))
+        self.assertEqual((e['salida']['efecto'], e['salida']['tras']), ('corte', 4))
+        self.assertEqual([(x['audio'], x['t'], x['nombre']) for x in s['sonidos']], [(9, 1.5, 'Campana')])
+        self.assertEqual(P.audios_usados({'escenas': [s]}), {7, 9})
+
+    def test_lo_desconocido_no_entra(self):
+        s = P.limpiar({'escenas': [{'forma': 'otra', 'escenario': '<svg>', 'sonidos': 'x', 'elementos': [
+            {'tipo': 'forma', 'salida': {'efecto': 'alert(1)'}, 'enfasis': {'a': 1}, 'entrada': {'t': 'nada'}}]}]})['escenas'][0]
+        self.assertFalse({'forma', 'escenario', 'sonidos', 'libre'} & set(s))
+        self.assertFalse({'salida', 'enfasis', 'oculto'} & set(s['elementos'][0]))
+
+    def test_plantillas_de_todas_las_formas(self):
+        for estilo in P.ESTILOS:
+            for nombre, _t in P.PLANTILLAS if isinstance(P.PLANTILLAS, (list, tuple)) else P.PLANTILLAS.items():
+                with self.subTest(estilo=estilo, plantilla=nombre):
+                    c = P.plantilla(estilo, nombre, 'El agua')
+                    self.assertEqual(P.limpiar(c, estilo), P.limpiar(P.limpiar(c, estilo), estilo))
+                    self.assertTrue(c['escenas'])
+        formas = {s.get('forma') for s in P.plantilla('mixta', 'clase', 'El agua')['escenas']}
+        self.assertEqual(formas, set(P.FORMAS_ESCENA))
+        self.assertTrue(all(s.get('escenario') for s in P.plantilla('escenaplay', 'clase', 'El agua')['escenas']))
+
+    def test_los_nombres_coinciden_con_los_del_navegador(self):
+        import re
+        from pathlib import Path
+        from materiales import views_presentaciones as V
+        base = Path(P.__file__).parent / 'static/materiales/presentaciones'
+        esc = (base / 'escenarios.js').read_text(encoding='utf-8')
+        self.assertEqual(set(re.findall(r"^        (\w+): \{n: '", esc, re.M)), set(P.ESCENARIOS))
+        ed = (base / 'editor.js').read_text(encoding='utf-8')
+        claves = lambda nombre: set(re.findall(r"\['(\w+)'", re.search(r'const ' + nombre + r' = \[(.*?)\];', ed, re.S).group(1)))
+        self.assertEqual(claves('TRANSICIONES'), set(P.TRANSICIONES))
+        self.assertEqual(claves('SALIDAS'), set(P.SALIDAS))
+        self.assertEqual(claves('ENFASIS') | {'pose'}, set(P.ENFASIS))
+        voz = (base / 'voz_gratis.js').read_text(encoding='utf-8')
+        bloque = re.search(r'const BASES = \{(.*?)\n    \};', voz, re.S).group(1)
+        self.assertEqual(set(re.findall(r"^        '?([\w-]+)'?: \{ruta", bloque, re.M)), set(V.BASES_VOZ))
+
+
+class VocesGuardadas(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.u = User.objects.create_user('vocero', password='x', first_name='Vi')
+        cls.otro = User.objects.create_user('ajeno', password='x', first_name='Al')
+        for n, u in (('vi', cls.u), ('al', cls.otro)):
+            Cuenta.objects.create(usuario=u, slug=n, nombre_publico=n, estado='verificada', plan='ilimitado')
+
+    def setUp(self):
+        self.c = Client(HTTP_HOST='localhost')
+        self.c.force_login(self.u)
+
+    def guardar(self, **d):
+        return self.c.post('/materiales/presentaciones/voces/', json.dumps(d), content_type='application/json')
+
+    def test_guardar_y_eliminar(self):
+        r = self.guardar(nombre='  Don   Ramón ', base='ald', tono=0.8, vel=9, efecto='radio')
+        v = VozGuardada.objects.get()
+        self.assertEqual((v.propietario, v.nombre, v.base, v.tono, v.vel, v.efecto), (self.u, 'Don Ramón', 'ald', 0.8, 1.6, 'radio'))
+        self.assertEqual(r.json()['voz']['id'], f'mia-{v.pk}')
+        self.assertEqual(self.guardar(nombre='').status_code, 400)
+        self.guardar(nombre='Rara', base='clonada', efecto='<b>')
+        self.assertEqual(VozGuardada.objects.filter(nombre='Rara').values_list('base', 'efecto')[0], ('claude', ''))
+        # Cada quien ve y borra solo las suyas
+        self.c.post('/materiales/presentaciones/crear/', {'titulo': 'X', 'estilo': 'escenaplay', 'plantilla': 'clase'})
+        p = Presentacion.objects.latest('pk')
+        self.assertContains(self.c.get(f'/materiales/presentaciones/{p.pk}/'), 'Don Ram\\u00f3n')
+        ajeno = Client(HTTP_HOST='localhost')
+        ajeno.force_login(self.otro)
+        self.assertEqual(ajeno.post(f'/materiales/presentaciones/voces/{v.pk}/eliminar/').status_code, 404)
+        self.assertEqual(self.c.post(f'/materiales/presentaciones/voces/{v.pk}/eliminar/').status_code, 200)
+        self.assertFalse(VozGuardada.objects.filter(pk=v.pk).exists())
+
+    def test_tope(self):
+        from materiales.views_presentaciones import MAX_VOCES
+        VozGuardada.objects.bulk_create([VozGuardada(propietario=self.u, nombre=str(k)) for k in range(MAX_VOCES)])
+        self.assertEqual(self.guardar(nombre='Otra').status_code, 400)
+
+    def test_editor_y_reproductor_de_cada_tipo(self):
+        for estilo in P.ESTILOS:
+            with self.subTest(estilo=estilo):
+                self.c.post('/materiales/presentaciones/crear/', {'titulo': 'El agua', 'estilo': estilo, 'plantilla': 'clase'})
+                p = Presentacion.objects.latest('pk')
+                self.assertEqual(p.estilo, estilo)
+                r = self.c.get(f'/materiales/presentaciones/{p.pk}/')
+                for texto in ('linea_tiempo.js', 'menu_contextual.js', 'escenarios.js', 'pe-modal-voces', 'pe-modal-escenario', 'data-voz-guardar'):
+                    self.assertContains(r, texto)
+                self.assertContains(self.c.get(f'/materiales/presentaciones/{p.pk}/presentar/'), 'escenarios.js')
+        r = self.c.get('/materiales/presentaciones/')
+        self.assertContains(r, 'value="escenaplay"')
+        self.assertContains(r, 'value="mixta"')
+
+    def test_powerpoint_con_escenario(self):
+        from pptx import Presentation as Pptx
+        self.c.post('/materiales/presentaciones/crear/', {'titulo': 'El agua', 'estilo': 'escenaplay', 'plantilla': 'clase'})
+        p = Presentacion.objects.latest('pk')
+        s = p.contenido['escenas'][0]
+        sin = Pptx(io.BytesIO(self.c.post(f'/materiales/presentaciones/{p.pk}/pptx/', {}).content))
+        con = Pptx(io.BytesIO(self.c.post(f'/materiales/presentaciones/{p.pk}/pptx/', {f'fondo_{s["id"]}': SimpleUploadedFile('f.png', png(160, 90), 'image/png')}).content))
+        fotos = lambda prs: [x for x in prs.slides[0].shapes if x.shape_type == 13]
+        self.assertEqual(len(fotos(con)), len(fotos(sin)) + 1)
+        self.assertEqual((fotos(con)[0].left, fotos(con)[0].width), (0, con.slide_width))       # cubre toda la diapositiva, detrás
 
 
 class Narracion(TestCase):
