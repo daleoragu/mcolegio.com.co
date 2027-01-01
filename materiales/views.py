@@ -172,7 +172,7 @@ def lista(request, a):
     vista = request.session.get('mm_vista', 'mini')
     for d in filtro['pagina']:
         d.familia = FAMILIA_TIPO.get(d.tipo, 'otro')
-        d.etiqueta, d.icono = ETIQUETA_TIPO.get(d.tipo, d.get_tipo_display()), ICONO_TIPO.get(d.tipo, 'fa-file-lines')
+        d.etiqueta, d.dibujo = ETIQUETA_TIPO.get(d.tipo, d.get_tipo_display()), _dibujo_tipo(d.tipo)
     # Los HTML que el docente sube (plan individual) también son parte de su banco.
     paginas_html = list(a.cuenta.paginas.all().annotate(n_sesiones=Count('sesiones'))) if a.cuenta is not None else []
     # Dos pestañas hermanas dentro de «Mi banco»: Mis documentos y Mis actividades HTML
@@ -231,7 +231,7 @@ def _plantillas_info(a):
         partes = PARTES_PLANTILLA.get(clave)
         if partes is None:
             partes = [b['titulo'] for b in plantillas.contenido_inicial(clave)['bloques'] if b.get('tipo') == 'seccion']
-        return {'clave': clave, 'nombre': nombre, 'icono': ICONO_TIPO.get(clave, 'fa-file-lines'),
+        return {'clave': clave, 'nombre': nombre, 'dibujo': _dibujo_tipo(clave),
                 'familia': FAMILIA_TIPO.get(clave, 'otro'), 'explicacion': EXPLICACION_PLANTILLA.get(clave, ''), 'partes': partes}
     tipos = [t for t in Documento.TIPOS if t[0] not in MODELOS and t[0] not in plantillas.FORMATOS and t[0] != 'institucional']
     return [('Guías, talleres y evaluaciones', [info(k, n) for k, n in tipos]),
@@ -251,11 +251,19 @@ ETIQUETA_TIPO = {'guia_momentos': 'Guía', 'escuela_nueva': 'Escuela Nueva', 'in
                  'abp': 'Proyecto ABP', 'retos': 'Retos', 'caso': 'Estudio de caso', 'invertida': 'Aula invertida',
                  'cooperativo': 'Cooperativo', 'planeacion': 'Planeación', 'plan_aula': 'Plan de aula', 'piar': 'PIAR',
                  'dua': 'DUA', 'libre': 'Documento'}
-ICONO_TIPO = {'guia_momentos': 'fa-stairs', 'escuela_nueva': 'fa-seedling', 'institucional': 'fa-building-columns',
-              'taller': 'fa-pencil', 'evaluacion': 'fa-list-check', 'ficha': 'fa-book-open', 'cuadernillo': 'fa-book',
-              'ficha_pdf': 'fa-file-pdf', 'abp': 'fa-diagram-project', 'retos': 'fa-flag-checkered', 'caso': 'fa-magnifying-glass',
-              'invertida': 'fa-rotate', 'cooperativo': 'fa-people-group', 'planeacion': 'fa-calendar-check',
-              'plan_aula': 'fa-calendar-week', 'piar': 'fa-hands-holding-child', 'dua': 'fa-universal-access', 'libre': 'fa-file-lines'}
+# Dibujo de cada tipo: salon_digital/static/salon_digital/iconos/<dibujo>.webp
+DIBUJO_TIPO = {'guia_momentos': 'con-escalera', 'escuela_nueva': 'cie-planta', 'institucional': 'esc-colegio', 'taller': 'len-lapiz',
+               'evaluacion': 'con-portapapeles', 'ficha': 'len-libro', 'cuadernillo': 'len-cuaderno', 'ficha_pdf': 'len-periodico',
+               'abp': 'cie-molecula', 'retos': 'con-meta', 'caso': 'con-lupa', 'invertida': 'tec-tableta',
+               'cooperativo': 'con-reunion', 'planeacion': 'con-calendario', 'plan_aula': 'esc-tablero', 'piar': 'con-corazon-manos',
+               'dua': 'con-silla-ruedas', 'libre': 'len-pergamino'}
+
+
+def _dibujo_tipo(clave):
+    from django.templatetags.static import static
+    return static(f"salon_digital/iconos/{DIBUJO_TIPO.get(clave, 'len-pergamino')}.webp")
+
+
 # Columnas por las que se puede ordenar la lista
 ORDENES = {'titulo': 'titulo', 'tipo': 'tipo', 'area': 'area', 'grado': 'grado', 'fecha': 'actualizado'}
 

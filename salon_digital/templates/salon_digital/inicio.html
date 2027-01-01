@@ -1,4 +1,5 @@
 {% extends "salon_digital/base_salon.html" %}
+{% load static %}
 {% block titulo %}Pizarra · Mi Salón Virtual{% endblock %}
 {% block extra_css %}<style>
 .ini{max-width:1040px;margin:0 auto}
@@ -7,11 +8,12 @@
 .ini-esp{display:flex;gap:18px;padding:22px;border-radius:1.25rem;border:1px solid rgba(148,163,184,.35);text-decoration:none;color:var(--ink);height:100%;transition:transform .15s,box-shadow .15s;box-shadow:0 1px 3px rgba(15,23,42,.06)}
 .ini-esp:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,23,42,.10);color:var(--ink)}
 .ini-esp .ic{flex:0 0 68px;height:68px;border-radius:18px;display:grid;place-items:center;font-size:1.8rem;color:#fff;box-shadow:0 6px 14px rgba(15,23,42,.15)}
+.ini-esp .ic img{width:54px;height:54px;object-fit:contain}
 .ini-esp h2{font-size:1.25rem;font-weight:700;margin:4px 0 10px}
 .ini-esp.sala{background:linear-gradient(135deg,#fdf2e9 0%,#ede9fe 100%)} .ini-esp.sala .ic{background:#5b5fc7}
 .ini-esp.esp{background:linear-gradient(135deg,#ecfdf5 0%,#e0f2fe 100%)} .ini-esp.esp .ic{background:#10b981}
 .ini-esp.est{background:linear-gradient(135deg,#eff6ff 0%,#e0e7ff 100%)} .ini-esp.est .ic{background:#2563eb}
-.ini-esp.pla{background:linear-gradient(135deg,#fff7ed 0%,#e0f7f4 100%)} .ini-esp.pla .ic{background:#fde4c4;color:#b45309}
+.ini-esp.pla{background:linear-gradient(135deg,#fff7ed 0%,#e0f7f4 100%)} .ini-esp.pla .ic{background:#0f766e}
 .ini-esp.eva{background:linear-gradient(135deg,#fdf2f8 0%,#eef2ff 100%)} .ini-esp.eva .ic{background:#db2777}
 .ini-chip{display:inline-block;border-radius:999px;padding:3px 11px;font-size:.82rem;font-weight:600;margin:0 4px 6px 0;text-decoration:none}
 .ini-chip.mor{background:rgba(91,95,199,.14);color:#3730a3} .ini-chip.verde{background:rgba(16,185,129,.16);color:#047857}
@@ -83,7 +85,7 @@
   <div class="row g-3 mb-3">
     <div class="col-md-6">
       <a class="ini-esp sala" href="{% url 'chat:muro' %}">
-        <span class="ic"><i class="fas fa-comments"></i></span>
+        <span class="ic"><img src="{% static 'salon_digital/iconos/ing-dialogo.webp' %}" alt="" width="54" height="54"></span>
         <div class="flex-grow-1" style="min-width:0">
           <h2>Sala de Profesores</h2>
           <span class="ini-chip mor">{% if n_solicitudes %}{{ n_solicitudes }} solicitud{{ n_solicitudes|pluralize:"es" }} de colegas{% else %}Comunidad docente{% endif %}</span>
@@ -94,7 +96,7 @@
     </div>
     <div class="col-md-6">
       <a class="ini-esp esp" href="{% url 'salon_digital:mi_espacio' %}">
-        <span class="ic"><i class="fas fa-folder-open"></i></span>
+        <span class="ic"><img src="{% static 'salon_digital/iconos/con-carpeta.webp' %}" alt="" width="54" height="54"></span>
         <div>
           <h2>Mi Espacio de Profe</h2>
           <span class="ini-chip verde">Mi portafolio público</span>
@@ -105,7 +107,7 @@
     </div>
     <div class="col-md-6">
       <div class="ini-esp est">
-        <a href="{% url 'aula:inicio' %}" class="ic text-decoration-none"><i class="fas fa-users"></i></a>
+        <a href="{% url 'aula:inicio' %}" class="ic text-decoration-none"><img src="{% static 'salon_digital/iconos/esc-mochila.webp' %}" alt="" width="54" height="54"></a>
         <div>
           <a href="{% url 'aula:inicio' %}" class="text-reset text-decoration-none"><h2>Mis Estudiantes</h2></a>
           <div class="small fw-semibold mb-1">{% if grupos %}Grupos activos:{% else %}Todavía no tiene grupos.{% endif %}</div>
@@ -117,7 +119,7 @@
     </div>
     <div class="col-md-6">
       <a class="ini-esp pla" href="{% url 'materiales:lista' %}">
-        <span class="ic"><i class="fas fa-wand-magic-sparkles"></i></span>
+        <span class="ic"><img src="{% static 'salon_digital/iconos/tec-bombillo.webp' %}" alt="" width="54" height="54"></span>
         <div>
           <h2>Planeación</h2>
           <span class="ini-chip ambar">Planeador con IA</span>
@@ -130,7 +132,7 @@
     </div>
     <div class="col-12">
       <a class="ini-esp eva" href="{% url 'puntoexacto:lista' %}">
-        <span class="ic"><i class="fas fa-clipboard-check"></i></span>
+        <span class="ic"><img src="{% static 'salon_digital/iconos/con-portapapeles.webp' %}" alt="" width="54" height="54"></span>
         <div>
           <h2>Evaluaciones</h2>
           <span class="ini-chip azul">Exámenes PuntoExacto</span>
@@ -141,7 +143,7 @@
     </div>
     {% url 'concurso:escoger' as url_concurso %}{% if url_concurso %}<div class="col-12">
       <a class="ini-esp eva" href="{{ url_concurso }}" style="background:linear-gradient(135deg,#eef2ff 0%,#fef3c7 100%)">
-        <span class="ic" style="background:linear-gradient(135deg,#1e3a8a,#7c3aed)"><i class="fas fa-graduation-cap"></i></span>
+        <span class="ic" style="background:#d97706"><img src="{% static 'salon_digital/iconos/esc-birrete.webp' %}" alt="" width="54" height="54"></span>
         <div>
           <h2>Capacitaciones <span class="badge text-bg-warning align-middle" style="font-size:.7rem">Beneficio</span></h2>
           <span class="ini-chip azul">Concurso docente: docentes de aula, orientadores y directivos</span>

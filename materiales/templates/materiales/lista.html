@@ -1,4 +1,5 @@
 {% extends base %}
+{% load static %}
 {% block page_title %}
 {% if espacios_menu %}
 <h3 class="mb-0 fw-bold">Estudio de Planeación</h3>
@@ -20,20 +21,20 @@
       <h5 class="cr-titulo">¿Qué quiere crear?</h5>
       <div class="cr-grid">
         <button type="button" class="cr-op f-guia" data-bs-toggle="modal" data-bs-target="#pl-modal">
-          <span class="cr-ico"><i class="fas fa-file-lines"></i></span><b>Nuevo documento</b><small>Guía, taller, evaluación, cuadernillo, PIAR o planeación, desde una plantilla.</small></button>
+          <span class="cr-ico"><img src="{% static 'salon_digital/iconos/len-lapiz.webp' %}" alt="" width="42" height="42"></span><b>Nuevo documento</b><small>Guía, taller, evaluación, cuadernillo, PIAR o planeación, desde una plantilla.</small></button>
         <a class="cr-op f-modelo" href="{% url 'materiales:presentaciones' %}?crear=1">
-          <span class="cr-ico"><i class="fas fa-person-chalkboard"></i></span><b>Presentación</b><small>Diapositivas, TrazoVivo u Órbita, con narración y video.</small></a>
+          <span class="cr-ico"><img src="{% static 'salon_digital/iconos/tec-computador.webp' %}" alt="" width="42" height="42"></span><b>Presentación</b><small>Diapositivas, TrazoVivo u Órbita, con narración y video.</small></a>
         <a class="cr-op f-evaluacion" href="{% url 'puntoexacto:crear' %}">
-          <span class="cr-ico"><i class="fas fa-bullseye"></i></span><b>Examen PuntoExacto</b><small>Examen en línea que se califica solo.</small></a>
+          <span class="cr-ico"><img src="{% static 'salon_digital/iconos/con-portapapeles.webp' %}" alt="" width="42" height="42"></span><b>Examen PuntoExacto</b><small>Examen en línea que se califica solo.</small></a>
         <a class="cr-op f-taller" href="{% url 'aula:instrumentos' %}">
-          <span class="cr-ico"><i class="fas fa-list-check"></i></span><b>Rúbrica o lista de chequeo</b><small>Criterios y niveles para evaluar.</small></a>
+          <span class="cr-ico"><img src="{% static 'salon_digital/iconos/con-escalera.webp' %}" alt="" width="42" height="42"></span><b>Rúbrica o lista de chequeo</b><small>Criterios y niveles para evaluar.</small></a>
         <a class="cr-op f-plan" href="{% url 'materiales:juegos' %}">
-          <span class="cr-ico"><i class="fas fa-gamepad"></i></span><b>Juego</b><small>Preguntas convertidas en juego para sus grupos.</small></a>
+          <span class="cr-ico"><img src="{% static 'salon_digital/iconos/mat-dados.webp' %}" alt="" width="42" height="42"></span><b>Juego</b><small>Preguntas convertidas en juego para sus grupos.</small></a>
         <a class="cr-op f-piar" href="{% url 'materiales:mappo' %}">
-          <span class="cr-ico"><i class="fas fa-diagram-project"></i></span><b>Mapa u organizador</b><small>Mapas conceptuales, cuadros sinópticos y más, con Mappo.</small></a>
+          <span class="cr-ico"><img src="{% static 'salon_digital/iconos/cie-molecula.webp' %}" alt="" width="42" height="42"></span><b>Mapa u organizador</b><small>Mapas conceptuales, cuadros sinópticos y más, con Mappo.</small></a>
         <div class="dropdown">
           <button type="button" class="cr-op f-cuadernillo w-100" data-bs-toggle="dropdown" aria-expanded="false">
-            <span class="cr-ico"><i class="fas fa-file-import"></i></span><b>Importar material</b><small>De la Biblioteca, la Sala de Profesores, HTML o Excel.</small></button>
+            <span class="cr-ico"><img src="{% static 'salon_digital/iconos/con-carpeta.webp' %}" alt="" width="42" height="42"></span><b>Importar material</b><small>De la Biblioteca, la Sala de Profesores, HTML o Excel.</small></button>
           <ul class="dropdown-menu">
             <li><a class="dropdown-item" href="{% url 'materiales:biblioteca' %}"><i class="fas fa-book-bookmark me-2 text-muted"></i>Biblioteca comunitaria</a></li>
             <li><a class="dropdown-item" href="/chat/colegas/muro/?tipo=recurso"><i class="fas fa-comments me-2 text-muted"></i>Recursos de la Sala de Profesores</a></li>
@@ -60,15 +61,15 @@
         <div class="pl-lista" role="listbox" aria-label="Plantillas">
           {% for grupo, items in plantillas_info %}
           <div class="pl-grupo">{{ grupo }}</div>
-          {% for t in items %}<button type="button" class="pl-item f-{{ t.familia }}{% if forloop.parentloop.first and forloop.first %} on{% endif %}" data-k="{{ t.clave }}" role="option"><span class="pl-ico"><i class="fas {{ t.icono }}"></i></span>{{ t.nombre }}</button>{% endfor %}
+          {% for t in items %}<button type="button" class="pl-item f-{{ t.familia }}{% if forloop.parentloop.first and forloop.first %} on{% endif %}" data-k="{{ t.clave }}" role="option"><span class="pl-ico"><img src="{{ t.dibujo }}" alt="" width="30" height="30"></span>{{ t.nombre }}</button>{% endfor %}
           {% endfor %}
           <div class="pl-grupo">{% if acceso.es_individual %}Con mi formato{% else %}Con el formato del colegio{% endif %}</div>
-          <button type="button" class="pl-item f-otro" data-k="institucional" role="option"><span class="pl-ico"><i class="fas fa-building-columns"></i></span>{% if acceso.es_individual %}Mi formato{% else %}Formato institucional{% endif %}</button>
+          <button type="button" class="pl-item f-otro" data-k="institucional" role="option"><span class="pl-ico"><img src="{% static 'salon_digital/iconos/esc-colegio.webp' %}" alt="" width="30" height="30"></span>{% if acceso.es_individual %}Mi formato{% else %}Formato institucional{% endif %}</button>
         </div>
         <div class="pl-detalle">
           {% for grupo, items in plantillas_info %}{% for t in items %}
           <div class="pl-det f-{{ t.familia }}" data-k="{{ t.clave }}" {% if not forloop.parentloop.first or not forloop.first %}hidden{% endif %}>
-            <div class="pl-portada"><i class="fas {{ t.icono }}"></i></div>
+            <div class="pl-portada"><img loading="lazy" src="{{ t.dibujo }}" alt="" width="84" height="84"></div>
             <h5 class="fw-bold mt-3 mb-1">{{ t.nombre }}</h5>
             <p class="text-muted">{{ t.explicacion }}</p>
             {% if t.partes %}<div class="pl-trae">Qué trae</div><ul class="pl-partes">{% for x in t.partes %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
@@ -78,7 +79,7 @@
           </div>
           {% endfor %}{% endfor %}
           <div class="pl-det f-otro" data-k="institucional" hidden>
-            <div class="pl-portada"><i class="fas fa-building-columns"></i></div>
+            <div class="pl-portada"><img src="{% static 'salon_digital/iconos/esc-colegio.webp' %}" alt="" width="84" height="84"></div>
             <h5 class="fw-bold mt-3 mb-1">{% if acceso.es_individual %}Con mi formato{% else %}Formato institucional{% endif %}</h5>
             {% if formatos %}
             <p class="text-muted">Empieza con los mismos bloques y el encabezado del documento que se marcó como formato.</p>
@@ -105,8 +106,9 @@
       .cr-op:hover, .cr-op:focus-visible { border-color: var(--p); box-shadow: 0 8px 20px rgba(15,23,42,.09); transform: translateY(-1px); color: #0f172a; }
       .cr-op b { font-size: .98rem; }
       .cr-op small { color: #64748b; line-height: 1.3; }
-      .cr-ico { width: 44px; height: 44px; border-radius: 12px; background: var(--f); color: var(--t); display: grid; place-items: center; font-size: 1.2rem; margin-bottom: 6px; }
-      @media (max-width: 639px) { .cr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .cr-op { padding: 12px; } .cr-op small { font-size: .78rem; } .cr-ico { width: 38px; height: 38px; font-size: 1rem; } }
+      .cr-ico { width: 54px; height: 54px; border-radius: 15px; background: var(--p); display: grid; place-items: center; margin-bottom: 6px; box-shadow: 0 3px 8px rgba(15,31,61,.18); }
+      .cr-ico img { width: 42px; height: 42px; object-fit: contain; }
+      @media (max-width: 639px) { .cr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .cr-op { padding: 12px; } .cr-op small { font-size: .78rem; } }
       .cr-enlaces { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: .9rem; }
       .cr-enlaces a { color: #475569; text-decoration: none; }
       .cr-enlaces a:hover { color: #1f2f57; text-decoration: underline; }
@@ -117,8 +119,9 @@
       .pl-item { display: flex; align-items: center; gap: 10px; border: 0; background: transparent; text-align: left; padding: 7px 8px; border-radius: 10px; color: #0f172a; font-weight: 600; font-size: .92rem; }
       .pl-item:hover { background: #f1f5f9; }
       .pl-item.on { background: var(--f); }
-      .pl-ico { flex: none; width: 30px; height: 30px; border-radius: 8px; background: var(--p); color: #fff; display: grid; place-items: center; font-size: .8rem; }
+      .pl-ico { flex: none; width: 38px; height: 38px; border-radius: 11px; background: var(--p); color: #fff; display: grid; place-items: center; font-size: .8rem; }
       .pl-detalle { position: sticky; top: 0; align-self: start; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; }
+      .pl-ico img, .pl-portada img, .md-ico img, .md-portada img { object-fit: contain; }
       .pl-portada { height: 110px; border-radius: 12px; background: var(--f); color: var(--t); display: grid; place-items: center; font-size: 2.6rem; }
       .pl-trae { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #64748b; }
       .pl-partes { margin: 6px 0 0; padding-left: 1.2rem; color: #334155; }
@@ -267,7 +270,7 @@
       <div class="md-grid">
         {% for d in documentos %}
         <div class="mm-carta f-{{ d.familia }}">
-          <a href="{% url 'materiales:editor' d.pk %}" class="md-portada" aria-hidden="true" tabindex="-1"><i class="fas {{ d.icono }}"></i></a>
+          <a href="{% url 'materiales:editor' d.pk %}" class="md-portada" aria-hidden="true" tabindex="-1"><img src="{{ d.dibujo }}" alt="" width="50" height="50"></a>
           <input type="checkbox" class="form-check-input mm-marca" name="docs" value="{{ d.pk }}" form="mm-lote" aria-label="Marcar {{ d.titulo }}">
           {% if d.plantilla_colegio %}<span class="mm-formato" title="Formato"><i class="fas fa-star"></i></span>{% endif %}
           <div class="mm-carta-cuerpo">
@@ -297,7 +300,7 @@
           {% for d in documentos %}
           <tr class="mm-fila">
             <td class="c-marca"><input type="checkbox" class="form-check-input mm-marca m-0" name="docs" value="{{ d.pk }}" form="mm-lote" aria-label="Marcar {{ d.titulo }}"></td>
-            <td class="c-doc"><div class="md-doc f-{{ d.familia }}"><span class="md-ico" aria-hidden="true"><i class="fas {{ d.icono }}"></i></span>
+            <td class="c-doc"><div class="md-doc f-{{ d.familia }}"><span class="md-ico" aria-hidden="true"><img src="{{ d.dibujo }}" alt="" width="28" height="28"></span>
               <div class="md-doc-txt"><a href="{% url 'materiales:editor' d.pk %}" title="{{ d.titulo }}">{{ d.titulo }}</a>{% if d.plantilla_colegio %} <i class="fas fa-star text-warning" title="Formato"></i>{% endif %}
                 <div class="md-doc-meta"><span class="md-doc-tipo">{{ d.etiqueta }} · </span>{{ d.area|default:"Sin área" }}{% if d.grado %} · {{ d.grado }}{% endif %}</div></div></div></td>
             <td class="c-xs"><span class="md-pill f-{{ d.familia }}" title="{{ d.get_tipo_display }}">{{ d.etiqueta }}</span></td>
@@ -467,7 +470,7 @@
       .md-tabla tbody tr:hover td { background:#f8fafc; }
       .md-tabla .c-marca { width:36px; padding-right:0; }
       .md-doc { display:flex; align-items:center; gap:10px; min-width:0; }
-      .md-ico { flex:none; width:28px; height:28px; border-radius:7px; background:var(--p); color:#fff; display:grid; place-items:center; font-size:.78rem; }
+      .md-ico { flex:none; width:36px; height:36px; border-radius:10px; background:var(--p); color:#fff; display:grid; place-items:center; font-size:.78rem; }
       .md-doc-txt { min-width:0; }
       .md-doc-txt a { color:var(--md-tinta); font-weight:600; text-decoration:none; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.3; }
       .md-doc-txt a:hover { text-decoration:underline; }

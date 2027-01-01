@@ -49,6 +49,25 @@ class Espacios(TestCase):
             self.assertEqual(r.status_code, 200, url)
             self.assertContains(r, f'aria-current="page">{espacio}</a>', msg_prefix=url)
 
+    def test_los_dibujos_de_los_menus_existen(self):
+        """Con el almacenamiento de producción, un dibujo que falte tumba la página."""
+        import re
+        from pathlib import Path
+        from django.contrib.staticfiles import finders
+        from .espacios import FICHAS, LATERAL, SECCIONES
+        dibujos = {d for d, _ in FICHAS.values()}
+        raiz = Path(__file__).resolve().parent.parent
+        for f in ('salon_digital/templates/salon_digital/inicio.html', 'aula/templates/aula/portada.html',
+                  'aula/templates/aula/portada_docente.html', 'materiales/templates/materiales/lista.html'):
+            dibujos |= set(re.findall(r'salon_digital/iconos/([a-z-]+)\.webp', (raiz / f).read_text(encoding='utf-8')))
+        from materiales.views import DIBUJO_TIPO
+        dibujos |= set(DIBUJO_TIPO.values())
+        for d in dibujos:
+            self.assertTrue(finders.find(f'salon_digital/iconos/{d}.webp'), d)
+        enlaces = {x[0] for l in SECCIONES.values() for x in l if l is not SECCIONES['planeacion']}
+        enlaces |= {x[0] for grupos in LATERAL.values() for _, l in grupos for x in l}
+        self.assertEqual(enlaces - set(FICHAS), set())
+
     def test_sala_de_profesores_reacomodada(self):
         from django.utils import timezone
         from chat.views_colegas import perfil_de
@@ -162,8 +181,15 @@ class Espacios(TestCase):
         from aula.models import Aula
         aula = Aula.objects.create(grupo=self.grupo)
         r = self.client.get(f'/aula/{aula.pk}/')
-        self.assertContains(r, 'class="me-grupos"')                   # barra lateral con los grupos
-        self.assertContains(r, 'Código ' + self.grupo.codigo)
+        self.assertNotContains(r, 'class="me-grupos"')                # los grupos van solo en el menú lateral
+        self.assertNotContains(r, 'class="esp-sub')
+        self.assertContains(r, 'Mis grupos')
+        self.assertContains(r, f'<small>{self.grupo.codigo}</small>')
+        self.assertContains(r, f'href="/aula/grupo/{self.grupo.pk}/" class="on')
+        self.assertContains(r, f'<span class="ficha" style="--c:{aula.tema["color"]}"><img src="{aula.tema["dibujo"]}"')
+        self.assertContains(r, 'salon_digital/iconos/esc-tablero.webp')
+        self.assertContains(r, 'salon_digital/iconos/con-candado.webp')
+        self.assertContains(r, f'Código <span class="codigo">{self.grupo.codigo}</span>')
         self.assertContains(r, 'Panel del Aula')
         r = self.client.get('/materiales/')
         self.assertContains(r, 'Estudio de Planeación')

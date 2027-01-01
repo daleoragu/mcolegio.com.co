@@ -27,7 +27,7 @@ la barra Inicio · Muro · Calificar · Estudiantes. En el computador sigue la f
   {% if not aula.tema.portada %}<img class="dibujo" src="{{ aula.tema.dibujo }}" alt="" width="128" height="128">{% endif %}
   <div class="flex-grow-1" style="min-width:0">
     <h1>{{ aula.titulo }}</h1>
-    <div class="sub">{{ aula.subtitulo }}{% if aula.grupo_id %}<span class="d-inline-block mt-1 ms-md-1">Código <span class="codigo">{{ aula.grupo.codigo }}</span></span>{% endif %}</div>
+    <div class="sub">{{ aula.subtitulo }}{% if aula.grupo_id %} <span class="d-inline-block mt-1 ms-md-1">Código <span class="codigo">{{ aula.grupo.codigo }}</span></span>{% endif %}</div>
   </div>
   <div class="dropdown">
     <button class="mas" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Más opciones de la clase"><i class="fas fa-ellipsis-vertical"></i></button>
