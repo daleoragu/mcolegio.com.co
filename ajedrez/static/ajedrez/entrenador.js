@@ -584,6 +584,18 @@ $('#aj-principios').addEventListener('click', e => {
 const P = window.PLAN_AJEDREZ || {etapas: [], lecturas: []};
 progreso.plan = progreso.plan || {};
 let principioPedido = null;
+// Abre la pestaña de táctica en un modo (y un tema, si es el modo «tema»).
+function irTactica(m, tema) {
+    if (tema) {
+        if (!$(`#aj-tac-tema option[value="${tema}"]`)) $('#aj-tac-tema').insertAdjacentHTML('beforeend', `<option value="${tema}">${esc(TEMAS_ES[tema] || tema)}</option>`);
+        $('#aj-tac-tema').value = tema;
+    }
+    if (tema || m !== tacModo) tac = null;
+    tacModo = m;
+    $$('.aj-tac-modos [data-modo]').forEach(x => x.classList.toggle('activo', x.dataset.modo === tacModo));
+    $('#aj-tac-tema').classList.toggle('d-none', tacModo !== 'tema'); $('#aj-tac-rush').classList.add('d-none'); rush = null;
+    irA('#aj-p-tactica');
+}
 const irA = sel => { const b = $(`.aj-pestanas [data-bs-target="${sel}"]`); if (b) b.click(); };
 function actividadHtml(a) {
     if (a.ap) {
@@ -665,6 +677,272 @@ $('#aj-plan').addEventListener('click', e => {
     } else { principioPedido = +b.dataset.planPr; irA('#aj-p-principios'); }
 });
 
+// --- Reto de 30 días --------------------------------------------------------------------------------------------------
+// Un día por vez: la idea en el tablero, la práctica (se marca sola cuando la hace en el entrenador) y una pregunta o una jugada.
+// Se guarda en progreso.reto: {modo, ini, dias: {n: {f, h: [prácticas hechas], b: [de dónde parte cada conteo], r, ok}}, auto, rep}.
+const RT = window.PLAN30_AJEDREZ || {semanas: [], dias: [], auto: {}};
+progreso.reto = progreso.reto && typeof progreso.reto === 'object' ? progreso.reto : {};
+['dias', 'auto', 'rep'].forEach(k => { progreso.reto[k] = progreso.reto[k] || {}; });
+var retoDia = 0;                  // el día que se está viendo
+var retoFallos = 0, retoDesde = 0; // intentos en la jugada del día; día desde el que se salió a practicar
+var finalPedido = null;
+const NIVELES_AUTO = ['Me cuesta', 'A veces', 'Ya me sale'];
+const REP_TXT = {b: ['Con blancas', 'Con blancas'], e4: ['Con negras contra 1.e4', 'Contra 1.e4'], d4: ['Con negras contra 1.d4', 'Contra 1.d4']};
+const retoDe = n => RT.dias.find(d => d.n === n);
+const retoSt = n => progreso.reto.dias[n] = progreso.reto.dias[n] || {h: [], b: [], r: null, ok: false};
+const retoHecho = n => !!(progreso.reto.dias[n] || {}).f;
+const retoHechos = () => RT.dias.filter(d => retoHecho(d.n)).length;
+const retoSigue = () => { const d = RT.dias.find(x => !retoHecho(x.n)); return d ? d.n : 0; };
+const planModo = () => RT.dias.length && (progreso.reto.modo || (!progreso.reto.ini && Object.keys(progreso.plan).length ? 'etapas' : 'reto')) === 'reto' ? 'reto' : 'etapas';
+const sumaAct = k => Object.values(actividad().dias).reduce((s, d) => s + (d[k] || 0), 0);
+const aperturaDe = id => R.aperturas.find(a => a.id === id);
+
+// Cuánto lleva de una práctica (un número que solo sube) y cuánto hace falta desde que abrió el día.
+function retoCuenta(h) {
+    if (h.ap) return (progreso.lineas[h.ap] || {}).intentos || 0;
+    if (h.ej) return (progreso.ejercicios[h.ej] || {}).intentos || 0;
+    if (h.tema) return (tacDatos().temas[h.tema] || [0, 0])[1];
+    if (h.tac || h.fallados) return tacDatos().hechos;
+    if (h.fin) return (((progreso.juego || {}).finales || {})[h.fin] || [0, 0])[1];
+    if (h.jugar) return sumaAct('j');
+    if (h.analizar) return sumaAct('a');
+    return 0;
+}
+const retoMeta = h => h.tema ? h.n : h.tac || (h.fallados ? 3 : h.jugar || h.analizar || 1);
+const retoSola = h => !(h.pr || h.txt || h.rep || (h.ap && h.m === 'ver'));      // ¿se marca con el conteo?
+function retoLleva(d, k) {
+    const st = retoSt(d.n), h = d.h[k];
+    return Math.max(0, Math.min(retoMeta(h), retoCuenta(h) - (st.b[k] || 0)));
+}
+function retoTarea(d, k) { return retoSt(d.n).h.includes(k); }
+function retoMarcar(d, k, si = true) {
+    const st = retoSt(d.n);
+    st.h = st.h.filter(x => x !== k);
+    if (si) st.h.push(k);
+}
+// Mira qué prácticas ya se cumplieron y si con eso el día quedó completo.
+function retoRevisar(n) {
+    const d = retoDe(n);
+    if (!d) return;
+    const st = retoSt(n);
+    d.h.forEach((h, k) => {
+        if (st.h.includes(k)) return;
+        if (retoSola(h) && retoLleva(d, k) >= retoMeta(h)) st.h.push(k);
+        else if (h.fallados && !tacDatos().fallados.length) st.h.push(k);
+        else if (h.rep && ['b', 'e4', 'd4'].every(x => progreso.reto.rep[x])) st.h.push(k);
+    });
+    const completa = st.h.length >= d.h.length && st.r !== null && (!d.auto || (progreso.reto.auto[d.auto] || []).filter(Boolean).length === RT.auto[d.auto].length);
+    if (completa && !st.f) retoTerminar(n);
+}
+function retoTerminar(n) {
+    const st = retoSt(n);
+    st.f = HOY; guardar(); revisarLogros();
+    Sonidos.tocar('logro');
+    const q = retoHechos();
+    aviso(q >= RT.dias.length ? '🏁' : '✅', q >= RT.dias.length ? '<b>¡Terminó los 30 días!</b> Mire su autoevaluación: ahí está el plan que sigue.' : `<b>Día ${n} hecho.</b> Lleva ${q} de ${RT.dias.length}.`);
+}
+function abrirDiaReto(n) {
+    const d = retoDe(n);
+    if (!d) return;
+    retoDia = n; retoFallos = 0;
+    const st = retoSt(n);
+    if (!st.b.length) { st.b = d.h.map(retoCuenta); guardar(); }
+    listaReto(); ponerReto();
+    retoMostrar($('#aj-reto-dia'));
+}
+// Deja algo a la vista. En una sola columna el tablero queda fijo arriba: lo que se busca va justo debajo.
+function retoMostrar(nodo) {
+    if (!nodo) return;
+    const y = nodo.getBoundingClientRect().top, caja = $('.aj-tablero-caja'), una = matchMedia('(max-width:900px)').matches;
+    const tope = una ? (parseFloat(getComputedStyle(caja).top) || 70) + caja.offsetHeight + 8 : 80;
+    if (una || y < 70 || y > innerHeight * .6) scrollTo({top: Math.max(0, scrollY + y - tope), behavior: 'auto'});
+}
+// La posición del día en el tablero; si el día pide una jugada, queda lista para moverla.
+function ponerReto() {
+    const d = retoDe(retoDia);
+    if (!d) { posicionLibre(); return; }
+    limpiarTiempos(); editorFuera();
+    const st = retoSt(d.n), falta = d.j && st.r === null;
+    tablero.ch = new Chess(d.fen); tablero.orient = d.de || 'w'; tablero.ultima = null; tablero.marcas = []; tablero.sel = null;
+    tablero.flechas = (d.fl || []).slice(); tablero.soloColor = falta ? d.fen.split(' ')[1] : null;
+    tablero.alMover = falta ? intentoReto : null;
+    controles(''); mensaje(falta ? d.j.p : `Día ${d.n}. ${d.t}`);
+    tablero.pintar();
+}
+function intentoReto(mov) {
+    const d = retoDe(retoDia), ch = new Chess(d.fen), r = ch.move(mov), san = r.san.replace(/[+#]/g, '');
+    if (d.j.sol.includes(r.san) || (d.j.otras || []).includes(r.san) || (d.j.mate && ch.isCheckmate())) {
+        tablero.flechas = []; tablero.jugar(mov); tablero.alMover = null;
+        const st = retoSt(d.n); st.r = retoFallos; st.ok = retoFallos === 0; guardar();
+        mensaje(retoFallos ? '¡Resuelto!' : '¡Resuelto a la primera!', 'bien');
+        retoRevisar(d.n); listaReto();
+        return;
+    }
+    retoFallos++;
+    tablero.error(); tablero.pintar();
+    // Por qué no: lo que se escribió para esa jugada, el ahogado, o el mate que deja el rival.
+    let porque = (d.j.no || {})[san];
+    if (!porque && ch.isStalemate()) porque = `Con ${r.san} el rey queda ahogado: son tablas.`;
+    if (!porque) { const m = ch.moves().find(x => x.endsWith('#')); if (m) porque = `Con ${r.san} el rival da mate: ${m}.`; }
+    mensaje(porque || (retoFallos > 1 ? 'Todavía no. Toque «Pista» si quiere saber cuál pieza mover.' : 'No es esa. Mire otra vez qué pide la posición.'), 'mal');
+}
+
+function retoActHtml(d, h, k) {
+    const hecha = retoTarea(d, k), meta = retoMeta(h);
+    let ico = 'fa-bolt', t = '', nota = '';
+    if (h.ap) { ico = 'fa-chess-knight'; t = `${h.m === 'ver' ? 'Aprender' : 'Practicar'}: ${(aperturaDe(h.ap) || {}).nombre || h.ap}`; nota = h.m === 'ver' ? 'Recórrala jugada por jugada' : 'Juéguela de memoria'; }
+    else if (h.ej) { const e = R.ejercicios.find(x => x.id === h.ej) || {}; ico = 'fa-puzzle-piece'; t = `Ejercicio: ${e.titulo || h.ej}`; nota = e.tema || ''; }
+    else if (h.tema) { t = `Táctica: ${TEMAS_ES[h.tema]}`; nota = `${h.n} problemas`; }
+    else if (h.tac) { t = 'Táctica a su nivel'; nota = `${h.tac} problemas`; }
+    else if (h.fallados) { ico = 'fa-rotate'; t = 'Repase los problemas que falló'; nota = '3 problemas, o todos si son menos'; }
+    else if (h.fin) { ico = 'fa-flag-checkered'; t = `Final: ${FINALES.find(f => f.id === h.fin).t}`; nota = 'Contra la computadora en su máximo nivel'; }
+    else if (h.jugar) { ico = 'fa-chess'; t = 'Juegue una partida larga'; nota = '10 minutos o más por lado. Si la jugó en otro sitio, márquela usted'; }
+    else if (h.analizar) { ico = 'fa-magnifying-glass-chart'; t = 'Analice una partida suya'; nota = 'Primero usted solo; después, el motor'; }
+    else if (h.pr) { ico = 'fa-lightbulb'; t = `Principio: ${h.pr}`; }
+    else if (h.rep) return `<div class="aj-reto-tarea ${hecha ? 'hecha' : ''}"><span class="marca" aria-hidden="true"><i class="fas ${hecha ? 'fa-circle-check' : 'fa-list-check'}"></i></span><div class="flex-grow-1"><b>Escoja sus tres aperturas</b>${retoRepHtml(true)}</div></div>`;
+    else t = h.txt || '';
+    const lleva = !hecha && retoSola(h) && meta > 1 ? retoLleva(d, k) : 0;
+    return `<div class="aj-reto-tarea ${hecha ? 'hecha' : ''}">
+        <button type="button" class="marca" data-reto-marca="${k}" aria-pressed="${hecha}" title="${hecha ? 'Quitar la marca' : 'Marcar como hecha'}"><i class="${hecha ? 'fas fa-circle-check' : 'far fa-circle'}"></i></button>
+        <button type="button" class="ir" data-reto-ir="${k}"><i class="fas ${ico}"></i><span><b>${esc(t)}</b>${nota ? `<small>${esc(nota)}${lleva ? ` · lleva ${lleva}` : ''}</small>` : ''}</span><i class="fas fa-chevron-right flecha"></i></button></div>`;
+}
+function retoPreguntaHtml(d, st) {
+    if (d.j) {
+        const lista = st.r !== null;
+        return `<div class="aj-reto-pregunta"><p class="mb-2"><b>${esc(d.j.p)}</b></p>` + (lista
+            ? `<div class="aj-reto-por ${st.ok ? 'bien' : ''}"><b>${st.ok ? 'A la primera.' : 'Resuelta.'}</b> ${esc(d.j.por)}</div><button type="button" class="btn btn-sm btn-link px-0" data-reto="otra"><i class="fas fa-rotate-left me-1"></i>Hacerla otra vez</button>`
+            : `<div class="aj-reto-mueva"><i class="fas fa-hand-pointer me-1"></i>Mueva la pieza en el tablero.</div>
+               <div class="d-flex flex-wrap gap-2 mt-2"><button type="button" class="btn btn-sm btn-outline-primary" data-reto="tablero"><i class="fas fa-chess-board me-1"></i>Poner la posición</button><button type="button" class="btn btn-sm btn-outline-secondary" data-reto="pista"><i class="fas fa-lightbulb me-1"></i>Pista</button><button type="button" class="btn btn-sm btn-outline-secondary" data-reto="solucion">Ver la solución</button></div>`) + '</div>';
+    }
+    const ya = st.r !== null;
+    return `<div class="aj-reto-pregunta"><p class="mb-2"><b>${esc(d.q.p)}</b></p><div class="aj-reto-op">${d.q.op.map((o, k) => `<button type="button" data-reto-op="${k}" ${ya ? 'disabled' : ''} class="${ya && k === d.q.r ? 'bien' : ya && k === st.r ? 'mal' : ''}"><span class="letra">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>` +
+        (ya ? `<div class="aj-reto-por ${st.ok ? 'bien' : ''}"><b>${st.ok ? '¡Correcto!' : `La respuesta es la ${'ABCD'[d.q.r]}.`}</b> ${esc(d.q.por)}</div>` : '') + '</div>';
+}
+function retoRepHtml(editar) {
+    const rep = progreso.reto.rep;
+    if (editar) return `<div class="aj-reto-rep">${Object.entries(REP_TXT).map(([k, [grupo, t]]) => `<label><span>${t}</span><select class="form-select form-select-sm" data-reto-rep="${k}"><option value="">Escoja…</option>${R.aperturas.filter(a => !a.propio && !a.variante && a.grupo === grupo)
+        .map(a => `<option value="${a.id}" ${rep[k] === a.id ? 'selected' : ''}>${esc(a.nombre)}</option>`).join('')}</select></label>`).join('')}</div>`;
+    const mias = Object.entries(REP_TXT).filter(([k]) => aperturaDe(rep[k]));
+    return mias.length ? `<div class="aj-reto-caja"><div class="fw-bold small mb-1"><i class="fas fa-chess-knight me-1"></i>Mi repertorio</div><div class="aj-acts mt-0">${mias.map(([k, [, t]]) => `<button type="button" class="aj-act" data-reto-practicar="${rep[k]}"><i class="fas fa-dumbbell"></i><span><small class="text-muted">${t}</small><br><b>${esc(aperturaDe(rep[k]).nombre)}</b> ${nivelHtml(rep[k])}</span></button>`).join('')}</div></div>` : '';
+}
+function retoAutoHtml(s) {
+    const r = progreso.reto.auto[s] || [], items = RT.auto[s] || [];
+    const flojos = items.map((x, k) => [x, r[k]]).filter(([, v]) => v === 1 || v === 2);
+    return `<h4><i class="fas fa-clipboard-check"></i>Autoevaluación de la semana ${s}</h4><div class="aj-reto-auto">${items.map(([t], k) => `<div class="fila"><span>${esc(t)}</span><div role="group" aria-label="${esc(t)}">${NIVELES_AUTO.map((n, j) => `<button type="button" data-reto-auto="${s}:${k}:${j + 1}" aria-pressed="${r[k] === j + 1}" class="n${j + 1} ${r[k] === j + 1 ? 'activo' : ''}">${n}</button>`).join('')}</div></div>`).join('')}</div>` +
+        (r.filter(Boolean).length === items.length ? `<div class="aj-reto-por ${flojos.length ? '' : 'bien'}">${flojos.length ? `<b>Para repasar:</b> ${[...new Set(flojos.sort((a, b) => a[1] - b[1]).map(([x]) => x[1]))].map(n => `<button type="button" class="btn btn-sm btn-outline-primary py-0 me-1" data-reto-dia="${n}">Día ${n}</button>`).join('')}` : '<b>Semana firme.</b> Puede seguir con la próxima.'}</div>` : '');
+}
+function listaReto() {
+    const caja = $('#aj-plan'), total = RT.dias.length, hechos = retoHechos(), sigue = retoSigue();
+    if (!progreso.reto.ini) {
+        caja.innerHTML = `<div class="aj-reto-inicio"><h2>Reto de 30 días</h2><p>Un día, una idea. Cada día trae una explicación corta en el tablero, práctica en el entrenador y una pregunta. Son unos 20 o 30 minutos; los días de partida, un poco más.</p>
+            <div class="semanas">${RT.semanas.map(s => `<div style="--sem:${s.color}"><b>Semana ${s.n}</b><span>${esc(s.t)}</span><small>${esc(s.meta)}</small></div>`).join('')}</div>
+            <button type="button" class="btn btn-primary" data-reto="empezar"><i class="fas fa-play me-1"></i>Empezar el día 1</button></div>`;
+        return;
+    }
+    if (!retoDia) retoDia = sigue || total;
+    retoRevisar(retoDia);
+    const d = retoDe(retoDia), st = retoSt(d.n), sem = RT.semanas.find(s => s.n === d.s), hechoHoy = Object.values(progreso.reto.dias).some(x => x.f === HOY);
+    caja.innerHTML = `<div class="aj-plan-cabeza"><div class="d-flex justify-content-between align-items-baseline"><div><b>${retoHechos()}</b> de ${total} días</div><div class="small text-muted">${racha() ? `🔥 ${racha()} ${racha() === 1 ? 'día seguido' : 'días seguidos'} entrenando` : ''}</div></div>
+        <div class="progress my-2" style="height:8px"><div class="progress-bar bg-success" style="width:${100 * retoHechos() / total}%"></div></div>
+        <div class="aj-reto-mapa">${RT.semanas.map(s => `<div style="--sem:${s.color}"><span class="t">Semana ${s.n}</span>${RT.dias.filter(x => x.s === s.n).map(x => `<button type="button" data-reto-dia="${x.n}" class="${retoHecho(x.n) ? 'hecho' : ''} ${x.n === retoDia ? 'viendo' : ''} ${x.n === retoSigue() ? 'sigue' : ''}" title="Día ${x.n}: ${esc(x.t)}" aria-label="Día ${x.n}: ${esc(x.t)}${retoHecho(x.n) ? ', hecho' : ''}">${x.n}</button>`).join('')}</div>`).join('')}</div>
+        ${hechoHoy && retoSigue() && retoDia === retoSigue() ? '<div class="small text-muted mt-2"><i class="far fa-moon me-1"></i>Ya hizo un día hoy. Puede adelantar este o dejarlo para mañana.</div>' : ''}</div>
+      <article class="aj-reto-dia" id="aj-reto-dia" style="--sem:${sem.color}">
+        <div class="sobre">Semana ${sem.n} · ${esc(sem.t)}</div>
+        <h2>Día ${d.n}. ${esc(d.t)}${retoHecho(d.n) ? ' <i class="fas fa-circle-check text-success" title="Hecho"></i>' : ''}</h2>
+        <p class="obj">${esc(d.o)}</p>
+        <h4><i class="fas fa-book-open"></i>La idea</h4>
+        ${d.x.map(p => `<p>${esc(p)}</p>`).join('')}
+        <div class="d-flex flex-wrap gap-2 mb-2"><button type="button" class="btn btn-sm btn-outline-primary" data-reto="tablero"><i class="fas fa-chess-board me-1"></i>Ver en el tablero</button>${Voz.disponible() ? '<button type="button" class="btn btn-sm btn-outline-secondary" data-reto="oir"><i class="fas fa-volume-high me-1"></i>Escuchar</button>' : ''}</div>
+        <h4><i class="fas fa-${d.j ? 'chess-queen' : 'circle-question'}"></i>${d.j ? 'La jugada del día' : 'La pregunta del día'}</h4>
+        ${retoPreguntaHtml(d, st)}
+        <h4><i class="fas fa-dumbbell"></i>Práctica <small>${st.h.length} de ${d.h.length}</small></h4>
+        <div class="aj-reto-tareas">${d.h.map((h, k) => retoActHtml(d, h, k)).join('')}</div>
+        <div class="aj-reto-vigile"><i class="fas fa-eye"></i><div><b>Vigile hoy en sus partidas</b>${esc(d.v)}</div></div>
+        ${d.auto ? retoAutoHtml(d.auto) : ''}
+        <div class="pie"><button type="button" class="btn btn-sm btn-outline-secondary" data-reto-dia="${d.n - 1}" ${d.n === 1 ? 'disabled' : ''}><i class="fas fa-arrow-left me-1"></i>Anterior</button>
+          ${retoHecho(d.n) ? '<span class="small text-success fw-semibold"><i class="fas fa-check me-1"></i>Día hecho</span>' : '<button type="button" class="btn btn-sm btn-success" data-reto="cerrar"><i class="fas fa-check me-1"></i>Dar el día por hecho</button>'}
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-reto-dia="${d.n + 1}" ${d.n === total ? 'disabled' : ''}>Siguiente<i class="fas fa-arrow-right ms-1"></i></button></div>
+      </article>${d.n === 21 ? '' : retoRepHtml(false)}`;
+}
+function pintarPlan() {
+    const m = planModo();
+    $$('#aj-plan-modos [data-plan-modo]').forEach(b => { b.classList.toggle('activo', b.dataset.planModo === m); b.setAttribute('aria-pressed', b.dataset.planModo === m); });
+    if (m === 'reto') listaReto(); else listaPlan();
+    retoVolver();
+}
+// Al entrar a la pestaña: la lista y, si va en el reto, la posición del día.
+function entrarPlan() {
+    const vuelve = retoDesde;
+    retoDesde = 0;
+    pintarPlan();
+    if (planModo() === 'reto' && progreso.reto.ini) ponerReto(); else posicionLibre();
+    if (vuelve) retoMostrar($('#aj-plan .aj-reto-tareas'));
+}
+// La tira de arriba mientras practica: qué día es, cuánto lleva y el botón para volver.
+function retoVolver() {
+    const t = $('#aj-reto-volver'), d = retoDesde && retoDe(retoDesde);
+    if (!t) return;
+    t.classList.toggle('d-none', !d);
+    if (!d) return;
+    retoRevisar(d.n);
+    const k = retoVolver.k, h = d.h[k], hecha = retoTarea(d, k), meta = h ? retoMeta(h) : 1;
+    t.innerHTML = `<span><b>Reto · Día ${d.n}</b> ${esc(d.t)}${h && retoSola(h) && meta > 1 && !hecha ? ` · <b>${retoLleva(d, k)} de ${meta}</b>` : ''}${hecha ? ' · <i class="fas fa-circle-check text-success"></i> práctica hecha' : ''}</span><button type="button" class="btn btn-sm btn-primary" data-reto="volver"><i class="fas fa-arrow-left me-1"></i>Volver al día</button>`;
+}
+function retoIr(k) {
+    const d = retoDe(retoDia), h = d.h[k];
+    retoVolver.k = k;
+    if (h.ap) { irA('#aj-p-aperturas'); abrirApertura(h.ap, h.m); if (h.m === 'ver') retoMarcar(d, k); }
+    else if (h.ej) { irA('#aj-p-ejercicios'); abrirEjercicio(h.ej); }
+    else if (h.tema) irTactica('tema', h.tema);
+    else if (h.tac) irTactica('entrenar');
+    else if (h.fallados) irTactica(tacDatos().fallados.length ? 'fallados' : 'entrenar');
+    else if (h.fin) { finalPedido = h.fin; irA('#aj-p-jugar'); }
+    else if (h.jugar) irA('#aj-p-jugar');
+    else if (h.analizar) irA('#aj-p-analizar');
+    else if (h.pr) { principioPedido = R.principios.findIndex(y => y.titulo === h.pr); retoMarcar(d, k); irA('#aj-p-principios'); }
+    guardar();
+    retoDesde = d.n;
+    retoVolver();
+    setTimeout(() => retoMostrar($('#aj-reto-volver')), 250);       // cuando la otra pestaña ya se ve
+}
+$('#aj-plan-modos').addEventListener('click', e => {
+    const b = e.target.closest('[data-plan-modo]');
+    if (!b) return;
+    progreso.reto.modo = b.dataset.planModo; guardar(); entrarPlan();
+});
+$('#aj-reto-volver').addEventListener('click', e => { if (e.target.closest('[data-reto="volver"]')) irA('#aj-p-plan'); });
+$('#aj-plan').addEventListener('change', e => {
+    const s = e.target.closest('[data-reto-rep]');
+    if (!s) return;
+    if (s.value) progreso.reto.rep[s.dataset.retoRep] = s.value; else delete progreso.reto.rep[s.dataset.retoRep];
+    guardar(); listaReto();
+});
+$('#aj-plan').addEventListener('click', e => {
+    const b = e.target.closest('[data-reto],[data-reto-dia],[data-reto-op],[data-reto-ir],[data-reto-marca],[data-reto-auto],[data-reto-practicar]');
+    if (!b) return;
+    const x = b.dataset, d = retoDe(retoDia);
+    if (x.reto === 'empezar') { progreso.reto.ini = HOY; progreso.reto.modo = 'reto'; guardar(); abrirDiaReto(retoSigue() || 1); return; }
+    if (x.retoDia) { abrirDiaReto(+x.retoDia); return; }
+    if (x.retoPracticar) { irA('#aj-p-aperturas'); abrirApertura(x.retoPracticar, 'practicar'); return; }
+    if (!d) return;
+    const st = retoSt(d.n);
+    if (x.retoOp !== undefined) { st.r = +x.retoOp; st.ok = st.r === d.q.r; Sonidos.tocar(st.ok ? 'bien' : 'error'); guardar(); retoRevisar(d.n); listaReto(); }
+    else if (x.retoIr !== undefined) retoIr(+x.retoIr);
+    else if (x.retoMarca !== undefined) {
+        const k = +x.retoMarca, si = !retoTarea(d, k);
+        if (!si) st.b[k] = retoCuenta(d.h[k]);          // al quitar la marca, el conteo empieza otra vez
+        retoMarcar(d, k, si); guardar(); retoRevisar(d.n); listaReto();
+    } else if (x.retoAuto) {
+        const [s, k, v] = x.retoAuto.split(':').map(Number), r = progreso.reto.auto[s] = progreso.reto.auto[s] || RT.auto[s].map(() => 0);
+        r[k] = v; guardar(); retoRevisar(d.n); listaReto();
+    } else if (x.reto === 'tablero') { ponerReto(); mostrarTablero(); }
+    else if (x.reto === 'oir') Voz.decir([d.t + '.', ...d.x].join(' '), {forzar: true, espanol: true});
+    else if (x.reto === 'pista') { retoFallos = Math.max(1, retoFallos); ponerReto(); tablero.marcas = [new Chess(d.fen).move(d.j.sol[0]).from]; tablero.pintar(); mensaje('Mueva la pieza marcada.'); mostrarTablero(); }
+    else if (x.reto === 'solucion') { retoFallos = Math.max(1, retoFallos); ponerReto(); tablero.alMover = null; tablero.flechas = []; tablero.jugar(d.j.sol[0]); st.r = retoFallos; st.ok = false; guardar(); mensaje('La jugada es ' + d.j.sol[0]); retoRevisar(d.n); listaReto(); }
+    else if (x.reto === 'otra') { st.r = null; st.ok = false; retoFallos = 0; guardar(); listaReto(); ponerReto(); mostrarTablero(); }
+    else if (x.reto === 'cerrar') { retoTerminar(d.n); listaReto(); }
+});
+
 // --- Mi progreso ----------------------------------------------------------------------------------------------------
 // Qué hizo cada día (t táctica, l líneas, a análisis, e ejercicios, j partidas) y metas por semana: se guardan en progreso.actividad.
 var METAS_BASE = {t: 100, l: 10, j: 3, a: 3, e: 10};
@@ -679,6 +957,7 @@ function anotar(clave, n = 1) {
     const d = actividad().dias;
     d[HOY] = d[HOY] || {};
     d[HOY][clave] = (d[HOY][clave] || 0) + n;
+    if (retoDesde) setTimeout(retoVolver, 0);
 }
 const metas = () => Object.assign({}, METAS_BASE, actividad().metas);
 function semanaActual() {
@@ -846,6 +1125,8 @@ const LOGROS = [
     ['repaso10', '♻️', '10 errores repasados a la primera', () => Object.values(progreso.ejercicios).filter(x => (x.caja || 0) >= 2).length >= 10],
     ['racha7', '🔥', '7 días seguidos entrenando', () => racha() >= 7],
     ['racha30', '🌋', '30 días seguidos entrenando', () => racha() >= 30],
+    ['reto7', '🗓️', 'Primera semana del reto de 30 días', () => RT.dias.filter(d => d.s === 1).every(d => retoHecho(d.n))],
+    ['reto30', '🏁', 'Reto de 30 días completo', () => RT.dias.length > 0 && retoHechos() >= RT.dias.length],
     ['tactica1500', '⚡', 'Táctica: 1500 puntos', () => tacDatos().rating >= 1500],
     ['tactica2000', '🌟', 'Táctica: 2000 puntos', () => tacDatos().rating >= 2000],
 ];
@@ -1189,16 +1470,8 @@ $('#aj-progreso').addEventListener('click', e => {
     if (!b) return;
     const [que, dato] = b.dataset.hoy.split(':');
     if (que === 'repaso') { irA('#aj-p-aperturas'); abrirApertura(dato, 'practicar'); }
-    else if (que === 'tactica' || que === 'tema') {
-        if (que === 'tema') {
-            if (!$(`#aj-tac-tema option[value="${dato}"]`)) $('#aj-tac-tema').insertAdjacentHTML('beforeend', `<option value="${dato}">${esc(TEMAS_ES[dato] || dato)}</option>`);
-            $('#aj-tac-tema').value = dato; tac = null;
-        }
-        tacModo = que === 'tema' ? 'tema' : tacModo === 'rush' ? 'entrenar' : tacModo;
-        $$('.aj-tac-modos [data-modo]').forEach(x => x.classList.toggle('activo', x.dataset.modo === tacModo));
-        $('#aj-tac-tema').classList.toggle('d-none', tacModo !== 'tema'); $('#aj-tac-rush').classList.add('d-none'); rush = null;
-        irA('#aj-p-tactica');
-    }
+    else if (que === 'tema') irTactica('tema', dato);
+    else if (que === 'tactica') irTactica(tacModo === 'rush' ? 'entrenar' : tacModo);
     else if (que === 'error') { irA('#aj-p-ejercicios'); abrirEjercicio(dato); }
     else if (que === 'analizar') { irA('#aj-p-subir'); setTimeout(() => $('#aj-lote').scrollIntoView({block: 'center', behavior: 'smooth'}), 200); }
     else if (que === 'jugar') irA('#aj-p-jugar');
@@ -1238,7 +1511,10 @@ $$('.aj-pestanas [data-bs-toggle]').forEach(b => b.addEventListener('shown.bs.ta
     if (destino !== '#aj-p-jugar') salirJugar();
     if (destino !== '#aj-p-tactica') salirTactica();
     if (destino === '#aj-p-tactica') entrarTactica();
-    if (destino === '#aj-p-jugar') entrarJugar();
+    if (destino === '#aj-p-jugar') {
+        entrarJugar();
+        if (finalPedido) { const f = finalPedido; finalPedido = null; if (partida && !partida.fin) aviso('♟️', 'Tiene una partida abierta. Termínela o abandónela y vuelva a tocar el final.'); else empezarFinal(f); }
+    }
     enAnalisis = destino === '#aj-p-analizar';
     if (enAnalisis) {
         entrarAnalisis();
@@ -1256,11 +1532,11 @@ $$('.aj-pestanas [data-bs-toggle]').forEach(b => b.addEventListener('shown.bs.ta
         principioPedido = null;
         if (p) { p.click(); p.scrollIntoView({block: 'nearest'}); }
     }
-    if (destino === '#aj-p-plan') { listaPlan(); posicionLibre(); }
+    if (destino === '#aj-p-plan') entrarPlan();
 }));
 
 mezclarPropios();
-listaPlan(); listaAperturas(); listaEjercicios(); listaPrincipios();
+listaAperturas(); listaEjercicios(); listaPrincipios();
 posicionLibre();
 const pedido = new URLSearchParams(location.search).get('repasar');
 if (pedido && R.aperturas.some(a => a.id === pedido)) abrirApertura(pedido, 'practicar');
@@ -3697,6 +3973,9 @@ $('#aj-estilo').addEventListener('change', e => {
     const c = e.target.closest('[data-est]');
     if (c) { estilo[c.dataset.est] = c.checked; guardarEstilo(); }
 });
+
+// El plan se pinta al final, cuando ya están los temas de táctica y los finales que menciona.
+if ($('#aj-p-plan').classList.contains('active')) entrarPlan(); else pintarPlan();
 
 // Logros: revisa al abrir (la primera vez solo cuenta los que ya tenía).
 setTimeout(() => { try { revisarLogros(); } catch (e) { /* sin logros */ } }, 2500);

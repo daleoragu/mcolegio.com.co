@@ -28,6 +28,18 @@ class Limpiar(SimpleTestCase):
         self.assertEqual(vacio['juego']['cuenta'], {})
         self.assertEqual(limpiar({'plan': {'p1': '2026-12-13', 'p2': 'no', '<x>': '2026-12-13'}})['plan'], {'p1': '2026-12-13'})
 
+    def test_reto_guarda_solo_lo_valido(self):
+        reto = {'modo': 'reto', 'ini': '2027-01-01', 'dias': {'1': {'h': [2, 0, 0], 'b': [0, 3, 5], 'r': 2, 'ok': True, 'f': '2027-01-01'}, '2': {'h': [], 'b': [], 'r': None, 'ok': False}},
+                'auto': {'1': [1, 2, 3, 3, 3]}, 'rep': {'b': 'italiana', 'e4': 'caro_kann'}}
+        limpio = limpiar({'reto': reto})['reto']
+        self.assertEqual(limpio['dias']['1'], {'h': [0, 2], 'b': [0, 3, 5], 'r': 2, 'ok': True, 'f': '2027-01-01'})
+        self.assertEqual(limpio['dias']['2'], {'h': [], 'b': [], 'r': None, 'ok': False})
+        self.assertEqual((limpio['modo'], limpio['ini'], limpio['auto'], limpio['rep']), ('reto', '2027-01-01', {'1': [1, 2, 3, 3, 3]}, {'b': 'italiana', 'e4': 'caro_kann'}))
+        self.assertEqual(limpiar(limpiar({'reto': reto}))['reto'], limpio)          # lo guardado vuelve igual
+        malo = limpiar({'reto': {'modo': '<b>', 'ini': 'ayer', 'dias': {'45': {}, 'x': {}, '3': 'no', '4': {'h': 'no', 'f': 'hoy'}}, 'auto': {'9': [1], '2': 'no'}, 'rep': {'b': '<script>', 'z': 'x'}}})['reto']
+        self.assertEqual(malo, {'modo': '', 'ini': None, 'dias': {'4': {'h': [], 'b': [], 'r': None, 'ok': False}}, 'auto': {}, 'rep': {}})
+        self.assertEqual(limpiar({'reto': ['no']})['reto']['dias'], {})
+
     def test_respuestas_de_las_tareas(self):
         r = limpiar({'respuestas': {'p1_t1': {'texto': '  e4, d5 y Cf3 ', 'fecha': '2026-12-13'}, 'p1_t2': {'texto': '   '},
                                     '<b>': {'texto': 'x'}, 'p2_t1': {'texto': 'a' * 5000, 'fecha': 'mal'}}})['respuestas']
@@ -151,6 +163,18 @@ class Limpiar(SimpleTestCase):
         self.assertGreaterEqual(datos['variantes'], 30)
         self.assertGreaterEqual(datos['ejercicios'], 29)
 
+    def test_reto_de_30_dias(self):
+        """Posiciones, soluciones, preguntas y prácticas del reto (con chess.js, si hay node)."""
+        if not shutil.which('node'):
+            self.skipTest('sin node')
+        with tempfile.TemporaryDirectory() as tmp:
+            chess = Path(tmp) / 'chess.mjs'
+            shutil.copy(ESTATICOS / 'chess.js', chess)
+            r = subprocess.run(['node', str(Path(__file__).parent / 'revisar_plan30.mjs'), str(chess), *(str(ESTATICOS / f) for f in
+                                ('entrenador.js', 'plan30.js', 'repertorio.js', 'variantes.js'))], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn('"dias":30', r.stdout)
+
     def test_archivos_y_licencia(self):
         for e in ('madera', 'caricatura', 'plano', 'marmol', 'animales'):
             for c in 'wb':
@@ -221,6 +245,8 @@ class Entrenador(TestCase):
         self.assertContains(r, 'ajedrez/entrenador.js')
         self.assertContains(r, 'id="aj-tablero"')
         self.assertContains(r, 'ajedrez/plan.js')
+        self.assertContains(r, 'ajedrez/plan30.js')
+        self.assertContains(r, 'Reto de 30 días')
         self.assertContains(r, 'Plan de entrenamiento')
         self.assertContains(r, 'id="aj-p-subir"')
         self.assertContains(r, 'ajedrez/lector.js')

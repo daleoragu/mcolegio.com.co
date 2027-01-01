@@ -170,6 +170,25 @@ def _entero(v, minimo, maximo):
         return minimo
 
 
+def _reto(v):
+    """Reto de 30 días: modo del plan, cuándo empezó, qué hizo cada día, la autoevaluación de cada semana y las tres aperturas."""
+    v = v if isinstance(v, dict) else {}
+    dic = lambda k: v.get(k) if isinstance(v.get(k), dict) else {}
+    dias = {}
+    for k, x in list(dic('dias').items())[:60]:
+        n = _entero(k, 0, 99)
+        if not 1 <= n <= 30 or not isinstance(x, dict):
+            continue
+        lista = lambda c: x.get(c) if isinstance(x.get(c), list) else []
+        dias[str(n)] = {'h': sorted({_entero(i, 0, 19) for i in lista('h')[:20]}), 'b': [_entero(i, 0, 1000000) for i in lista('b')[:20]],
+                        'r': None if x.get('r') is None else _entero(x.get('r'), 0, 99), 'ok': x.get('ok') is True}
+        if _fecha(x.get('f')):
+            dias[str(n)]['f'] = _fecha(x.get('f'))
+    auto = {str(s): [_entero(i, 0, 3) for i in notas[:10]] for s in range(1, 5) if isinstance(notas := dic('auto').get(str(s)), list)}
+    rep = {k: str(a) for k in ('b', 'e4', 'd4') if (a := dic('rep').get(k)) and _ID.match(str(a))}
+    return {'modo': v.get('modo') if v.get('modo') in ('reto', 'etapas') else '', 'ini': _fecha(v.get('ini')), 'dias': dias, 'auto': auto, 'rep': rep}
+
+
 def limpiar(datos):
     """Solo lo que el entrenador guarda: {lineas: {id: {caja, proxima, aciertos, intentos}}, ejercicios: {id: {...}}, plan: {sesión: fecha},
     respuestas: {tarea: {texto, fecha}}}."""
@@ -202,7 +221,7 @@ def limpiar(datos):
             propios.append(p)
     return {'lineas': lineas, 'ejercicios': ejercicios, 'plan': plan, 'respuestas': respuestas, 'propios': propios,
             'tactica': _tactica(datos.get('tactica')), 'juego': _juego(datos.get('juego')),
-            'actividad': _actividad(datos.get('actividad'))}
+            'actividad': _actividad(datos.get('actividad')), 'reto': _reto(datos.get('reto'))}
 
 
 def _base(request):
