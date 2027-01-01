@@ -92,6 +92,14 @@ footer.pie{color:var(--tenue);font-size:.86rem;padding:28px 0;border-top:1px sol
 .esp-lat a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:#334155;text-decoration:none;font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden}
 .esp-lat a i{width:20px;text-align:center;color:#64748b;flex:0 0 auto}
 .esp-lat a span{overflow:hidden;text-overflow:ellipsis}
+.esp-lat a small{display:block;font-weight:500;font-size:.72rem;letter-spacing:.06em;opacity:.7;line-height:1.2}
+/* Cada curso con el dibujo y el color de su tarjeta */
+.esp-lat a.curso{padding:6px 8px;margin-bottom:2px;line-height:1.25}
+.esp-lat a .ficha{width:38px;height:38px;border-radius:12px;flex:0 0 38px;display:grid;place-items:center;background:var(--c) linear-gradient(135deg,rgba(255,255,255,.28),rgba(0,0,0,.08));box-shadow:0 2px 6px rgba(15,31,61,.18)}
+.esp-lat a .ficha img{width:28px;height:28px;object-fit:contain}
+.esp-lat a.on .ficha{box-shadow:0 0 0 2px #fff}
+.esp-lat a.nuevo{padding:6px 8px}
+.esp-lat a.nuevo i{width:38px;height:38px;border-radius:12px;border:2px dashed #cbd5e1;display:grid;place-items:center}
 .esp-lat a:hover{background:#f1f5f9;color:var(--ink)}
 .esp-lat a.on{background:#1f2f57;color:#fff}
 .esp-lat a.on i{color:#fff}
@@ -103,7 +111,7 @@ footer.pie{color:var(--tenue);font-size:.86rem;padding:28px 0;border-top:1px sol
   body.con-lat .esp-cuerpo>main.container,body.con-lat .esp-cuerpo>.pie>.container{max-width:1320px}
   html.esp-lat-min .esp-lat{width:64px}
   html.esp-lat-min body.con-lat .esp-cuerpo{margin-left:64px}
-  html.esp-lat-min .esp-lat-cab b,html.esp-lat-min .esp-lat a span,html.esp-lat-min .esp-lat-g{display:none}
+  html.esp-lat-min .esp-lat-cab b,html.esp-lat-min .esp-lat a .txt,html.esp-lat-min .esp-lat-g{display:none}
   html.esp-lat-min .esp-lat-cab{justify-content:center;padding:10px 0 6px}
   html.esp-lat-min .esp-lat-lista{padding:0 6px 16px}
   html.esp-lat-min .esp-lat a{justify-content:center;padding:10px 0}
@@ -185,7 +193,7 @@ footer.pie{color:var(--tenue);font-size:.86rem;padding:28px 0;border-top:1px sol
   </div>
   <nav class="esp-lat-lista">
     {% for g in lateral_menu %}{% if lateral_menu|length > 1 %}<div class="esp-lat-g">{{ g.titulo }}</div>{% endif %}
-    {% for x in g.items %}<a href="{{ x.url }}" class="{% if x.on %}on{% endif %}{% if forloop.first and not forloop.parentloop.first %} esp-lat-sep{% endif %}" title="{{ x.nombre }}"{% if x.on %} aria-current="page"{% endif %}><i class="fas {{ x.icono }}"></i><span>{{ x.nombre }}</span></a>{% endfor %}
+    {% for x in g.items %}<a href="{{ x.url }}" class="{% if x.on %}on{% endif %}{% if x.tema %} curso{% endif %}{% if x.clase %} {{ x.clase }}{% endif %}{% if forloop.first and not forloop.parentloop.first %} esp-lat-sep{% endif %}" title="{{ x.nombre }}{% if x.codigo %} · {{ x.codigo }}{% endif %}"{% if x.on %} aria-current="page"{% endif %}>{% if x.tema %}<span class="ficha" style="--c:{{ x.tema.color }}"><img src="{{ x.tema.dibujo }}" alt="" width="28" height="28"></span>{% else %}<i class="fas {{ x.icono }}"></i>{% endif %}<span class="txt">{{ x.nombre }}{% if x.codigo %}<small>{{ x.codigo }}</small>{% endif %}</span></a>{% endfor %}
     {% endfor %}
   </nav>
 </aside>
@@ -210,7 +218,7 @@ footer.pie{color:var(--tenue);font-size:.86rem;padding:28px 0;border-top:1px sol
 {% endif %}
 <div class="esp-cuerpo">
 <main class="container pb-4">
-  {% if secciones_menu and espacio_actual != 'planeacion' %}<div class="esp-sub{% if lateral_menu %} d-lg-none{% endif %}" aria-label="Secciones">{% for x in secciones_menu %}<a href="{{ x.url }}" class="{% if x.on %}on{% endif %}{% if x.solo_movil %} d-lg-none{% endif %}"><i class="fas {{ x.icono }} me-1"></i>{{ x.nombre }}</a>{% endfor %}</div>{% endif %}
+  {% if secciones_menu and espacio_actual != 'planeacion' and espacio_actual != 'estudiantes' %}<div class="esp-sub{% if lateral_menu %} d-lg-none{% endif %}" aria-label="Secciones">{% for x in secciones_menu %}<a href="{{ x.url }}" class="{% if x.on %}on{% endif %}"><i class="fas {{ x.icono }} me-1"></i>{{ x.nombre }}</a>{% endfor %}</div>{% endif %}
   {% with cs=request.user.cuenta_salon %}{% if cs and request.resolver_match.url_name != 'planes' and request.resolver_match.url_name != 'pago' %}
     {% if cs.en_prueba or cs.plan != 'gratis' and cs.plan != 'ilimitado' and cs.vence_en and cs.dias_restantes <= 5 and cs.dias_restantes >= -7 %}
     <div class="alert {% if cs.vencida %}alert-danger{% elif cs.dias_restantes <= 5 %}alert-warning{% else %}alert-info{% endif %} d-flex flex-wrap align-items-center gap-2 py-2 mt-3 mb-3">

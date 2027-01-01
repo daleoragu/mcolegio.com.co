@@ -138,6 +138,52 @@ LATERAL = {
 }
 
 
+# Dibujo (salon_digital/static/salon_digital/iconos/<dibujo>.webp, copia pequeña del banco) y color de cada enlace del
+# menú lateral. Uno que no esté aquí sale con su icono sencillo.
+FICHAS = {
+    'Pizarra': ('art-caballete', '#0f766e'),
+    'Mis clases': ('esc-tablero', '#1e3a8a'),
+    'Grupos, PIN y tarjetas QR': ('con-candado', '#0f766e'),
+    'Muro': ('len-periodico', '#0369a1'),
+    'Muro de la Sala': ('len-periodico', '#0369a1'),
+    'Mis colegas': ('con-apreton-manos', '#15803d'),
+    'Eventos y olimpiadas': ('dep-trofeo', '#7c3aed'),
+    'Mensajes': ('len-globo-dialogo', '#be185d'),
+    'Mi perfil': ('fil-buho', '#7c3aed'),
+    'Mis páginas interactivas HTML': ('tec-computador', '#1e3a8a'),
+    'Mis publicaciones': ('len-megafono', '#0f766e'),
+    'Guardados': ('con-corazon-manos', '#0369a1'),
+    'Mi cuenta y plan': ('tec-engranajes', '#334155'),
+    'Nuevo documento': ('len-lapiz', '#1e3a8a'),
+    'Mis documentos': ('con-carpeta', '#0369a1'),
+    'Mis exámenes': ('con-portapapeles', '#be185d'),
+    'Nuevo examen': ('len-lapiz', '#1e3a8a'),
+    'Archivados': ('con-archivador', '#334155'),
+    'Pruebas tipo Icfes': ('dep-cronometro', '#b91c1c'),
+    'Simulacros tipo Icfes': ('dep-cronometro', '#b91c1c'),
+    'Practicar (Mi camino al saber)': ('con-meta', '#7c3aed'),
+    'Capacitaciones': ('esc-birrete', '#a16207'),
+    'Presentación': ('tec-computador', '#c2410c'),
+    'Mis presentaciones': ('tec-tableta', '#c2410c'),
+    'Juego': ('mat-dados', '#15803d'),
+    'Mis juegos': ('mat-cubo', '#15803d'),
+    'Mapa u organizador': ('cie-molecula', '#7c3aed'),
+    'Rúbricas': ('con-escalera', '#0f766e'),
+    'Banco de preguntas': ('con-archivador', '#a16207'),
+    'Compartido conmigo': ('len-sobre', '#be185d'),
+    'Biblioteca comunitaria': ('len-biblioteca', '#0f766e'),
+    'Mi escala': ('soc-balanza', '#1e3a8a'),
+}
+
+
+def _con_ficha(item):
+    from django.templatetags.static import static
+    if item['nombre'] not in FICHAS:
+        return item
+    dibujo, color = FICHAS[item['nombre']]
+    return {**item, 'tema': {'color': color, 'dibujo': static(f'salon_digital/iconos/{dibujo}.webp')}}
+
+
 # Pantallas de trabajo a lo ancho (editores): sin menú lateral, para no tapar sus barras.
 SIN_LATERAL = {('materiales', 'editor'), ('materiales', 'presentacion_editor'), ('materiales', 'mappo_editor')}
 
@@ -162,8 +208,15 @@ def _lateral(request, actual, secciones):
     m = getattr(request, 'resolver_match', None)
     if actual == 'capacitaciones' or not actual or (m and (m.app_name, m.url_name) in SIN_LATERAL):
         return []
+    if actual == 'estudiantes':
+        # Los grupos van en su propio bloque: es el único sitio para cambiar de grupo (no hay franjas sobre la página)
+        fijas = [x for x in secciones if 'codigo' not in x]
+        grupos = [x for x in secciones if 'codigo' in x]
+        nuevo = {**fijas.pop(), 'clase': 'nuevo'}
+        fijas = [_con_ficha(x) for x in fijas]
+        return [{'titulo': 'Accesos', 'items': fijas}, {'titulo': 'Mis grupos', 'items': grupos + [nuevo]}]
     if actual not in LATERAL:
-        items = [{'nombre': x['nombre'], 'icono': x['icono'], 'url': x['url'], 'on': x['on']} for x in secciones]
+        items = [_con_ficha({'nombre': x['nombre'], 'icono': x['icono'], 'url': x['url'], 'on': x['on']}) for x in secciones]
         return [{'titulo': dict((e[0], e[1]) for e in ESPACIOS).get(actual, ''), 'items': items}] if items else []
     grupos = []
     for titulo, lista in LATERAL[actual]:
@@ -173,7 +226,7 @@ def _lateral(request, actual, secciones):
                 url = _url(destino)
             except NoReverseMatch:
                 continue
-            items.append({'nombre': nombre, 'icono': icono, 'url': url, 'on': marca and _activo(request, url)})
+            items.append(_con_ficha({'nombre': nombre, 'icono': icono, 'url': url, 'on': marca and _activo(request, url)}))
         if items:
             grupos.append({'titulo': titulo, 'items': items})
     return grupos
@@ -214,21 +267,20 @@ def espacios(request):
             continue
     extra = {}
     if actual == 'estudiantes':
-        # Cambio rápido de grupo: cada grupo activo como una pestaña más (la del aula abierta, marcada)
+        # Cambio rápido de grupo en el menú lateral: cada grupo activo (el del aula abierta, marcado)
         m = request.resolver_match
         aula_pk = m.kwargs.get('pk') if m and m.app_name == 'aula' else None
         grupo_abierto = None
+        from aula.models import Aula
         if aula_pk:
-            from aula.models import Aula
             grupo_abierto = Aula.objects.filter(pk=aula_pk).values_list('grupo_id', flat=True).first()
-        grupos = [{'nombre': g.nombre, 'codigo': g.codigo, 'icono': 'fa-circle-dot' if g.pk == grupo_abierto else 'fa-circle',
-                   'url': reverse('aula:por_grupo', args=[g.pk]), 'on': g.pk == grupo_abierto, 'solo_movil': bool(grupo_abierto)}
-                  for g in user.cuenta_salon.grupos.filter(activo=True).order_by('nombre')[:12]]
+        # Cada grupo lleva el dibujo y el color de su tarjeta (si aún no tiene aula, los que le tocarían)
+        grupos = [{'nombre': g.nombre, 'codigo': g.codigo, 'icono': 'fa-users', 'tema': (getattr(g, 'aula', None) or Aula(grupo=g)).tema,
+                   'url': reverse('aula:por_grupo', args=[g.pk]), 'on': g.pk == grupo_abierto}
+                  for g in user.cuenta_salon.grupos.filter(activo=True).select_related('aula').order_by('nombre')[:12]]
         if grupo_abierto:
             secciones[0]['on'] = False
-            extra['grupos_menu'] = [dict(g) for g in grupos]     # dentro de un aula: la barra lateral oscura con los grupos (computador)
-        for g in grupos:
-            g['nombre'] = f"{g['nombre']} · {g['codigo']}"
+            extra['en_aula'] = True     # dentro de un aula: pestañas y encabezado con el estilo del salón
         secciones = secciones[:1] + grupos + secciones[1:] + [{'nombre': 'Nuevo grupo', 'icono': 'fa-plus', 'url': reverse('salon_digital:nuevo_grupo'), 'on': False}]
     return {
         'espacio_actual': actual,

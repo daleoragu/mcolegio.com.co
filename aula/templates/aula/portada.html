@@ -1,4 +1,5 @@
 {% extends base %}
+{% load static %}
 {% block page_title %}{% endblock %}
 {% block content %}
 {% include 'aula/_cabecera.html' %}
@@ -8,7 +9,8 @@
   .po-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
   .po-tile { position: relative; display: flex; gap: 10px; align-items: flex-start; border-radius: 18px; padding: 14px; text-decoration: none; color: #0f172a; border: 2px solid; min-height: 104px; transition: transform .15s; }
   .po-tile:hover { transform: translateY(-2px); color: #0f172a; }
-  .po-tile .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 1.25rem; flex: none; color: #fff; }
+  .po-tile .ic { width: 54px; height: 54px; border-radius: 15px; display: grid; place-items: center; flex: none; box-shadow: 0 3px 8px rgba(15,31,61,.18); }
+  .po-tile .ic img { width: 42px; height: 42px; object-fit: contain; }
   .po-tile > span:not(.ic):not(.n) { min-width: 0; }
   .po-tile b { display: block; font-size: 1.12rem; line-height: 1.2; padding-right: 22px; overflow-wrap: anywhere; }
   @media (max-width: 575px) { .po-tile { flex-direction: column; gap: 8px; } .po-tile b { font-size: 1.05rem; padding-right: 0; } }
@@ -22,7 +24,7 @@
   .po-caja:hover { border-color: #94a3b8; color: #0f172a; }
   .po-caja h2 { font-size: 1.05rem; font-weight: 800; margin: 0 0 2px; }
   .po-caja .der { margin-left: auto; font-size: 1.6rem; color: #334155; }
-  @media (max-width: 480px) { .po-tile { flex-direction: column; gap: 6px; padding: 12px; } .po-tile b { font-size: 1.05rem; } .po-tile .ic { width: 38px; height: 38px; } }
+  @media (max-width: 480px) { .po-tile { flex-direction: column; gap: 6px; padding: 12px; } .po-tile b { font-size: 1.05rem; } }
 </style>
 <div class="au">
   {% if aula.bienvenida %}<div class="au-tarjeta py-2 mb-3"><i class="fas fa-hand-sparkles me-2 text-warning"></i>{{ aula.bienvenida }}</div>{% endif %}
@@ -45,14 +47,14 @@
 
   <div class="po-tiles">
     {% with n=nuevos.material|add:nuevos.invertida %}
-    <a class="po-tile po-aprender" href="{% url 'aula:trabajo' aula.pk %}#aprender"><span class="ic"><i class="fas fa-book-open-reader"></i></span>
+    <a class="po-tile po-aprender" href="{% url 'aula:trabajo' aula.pk %}#aprender"><span class="ic"><img src="{% static 'salon_digital/iconos/len-libro.webp' %}" alt="" width="42" height="42"></span>
       <span><b>Aprender</b><small>Material y aula invertida</small></span>{% if n %}<span class="n">{{ n }}</span>{% endif %}</a>{% endwith %}
     {% with n=nuevos.gamificacion|add:nuevos.actividades %}
-    <a class="po-tile po-practicar" href="{% url 'aula:trabajo' aula.pk %}#practicar"><span class="ic"><i class="fas fa-gamepad"></i></span>
+    <a class="po-tile po-practicar" href="{% url 'aula:trabajo' aula.pk %}#practicar"><span class="ic"><img src="{% static 'salon_digital/iconos/mat-dados.webp' %}" alt="" width="42" height="42"></span>
       <span><b>Practicar</b><small>Juegos, mascota y actividades</small></span>{% if n %}<span class="n">{{ n }}</span>{% endif %}</a>{% endwith %}
-    <a class="po-tile po-tareas" href="{% url 'aula:tareas' aula.pk %}"><span class="ic"><i class="fas fa-clipboard-check"></i></span>
+    <a class="po-tile po-tareas" href="{% url 'aula:tareas' aula.pk %}"><span class="ic"><img src="{% static 'salon_digital/iconos/len-cuaderno.webp' %}" alt="" width="42" height="42"></span>
       <span><b>Tareas</b><small>{% if faltan %}{{ faltan }} por entregar{% else %}Entregas y notas{% endif %}</small></span>{% if nuevos.tareas %}<span class="n">{{ nuevos.tareas }}</span>{% endif %}</a>
-    <a class="po-tile po-evaluar" href="{% url 'aula:trabajo' aula.pk %}#evaluar"><span class="ic"><i class="fas fa-list-check"></i></span>
+    <a class="po-tile po-evaluar" href="{% url 'aula:trabajo' aula.pk %}#evaluar"><span class="ic"><img src="{% static 'salon_digital/iconos/dep-cronometro.webp' %}" alt="" width="42" height="42"></span>
       <span><b>Evaluaciones</b><small>Cuestionarios{% if pe_activo %} y exámenes{% endif %}</small></span>{% if nuevos.cuestionarios %}<span class="n">{{ nuevos.cuestionarios }}</span>{% endif %}</a>
   </div>
 
