@@ -1,130 +1,37 @@
-mejoras-mcolegio-0282
+mejoras-mcolegio-0283
 =====================
-Instale antes los zips hasta el 0281 (ya están en GitHub).
-Este SÍ trae una migración pequeña (notas 0077): no cambia la base de datos, solo el año por defecto.
+Va después del 0282 (ya está en GitHub). NO trae migraciones propias; si no ha migrado la notas 0077 del 0282, hágalo.
 
 QUÉ TRAE
-1. Los 80 íconos propios
-- Capacitaciones: cargos, áreas, unidades, pestañas, guías, simulacros, avance y pistas.
-- Mi camino al saber: las seis etapas, las áreas, crear simulacro, informes y la pizarra.
-- Mis Estudiantes: aula invertida, juegos, mascotas, cuestionarios, actividades, muro y eventos.
-- Planeación: bancos, biblioteca, presentaciones (Diapositivas, TrazoVivo, Órbita), Mappo y créditos.
-- PuntoExacto, ajedrez, horarios, Sala de Profesores y Asesoría docente.
-- Los juegos de lógica muestran una imagen real de cada juego.
-
-2. Año nuevo (importante desde hoy)
-- La sábana buscaba los periodos del año del calendario: un colegio que sigue en 2026 la veía sin periodos.
-  Ahora usa el año vigente del colegio. También estadísticas, el observador y el formulario de periodo nuevo.
-
-3. Sala de Profesores
-- _lista.html: en GitHub había quedado la versión vieja, que mostraba «Mis colegas» a docentes de colegio.
+- Dibujos propios en los paneles de la cuenta del colegio: Administración, Docente y Estudiante.
+  Los cuadros conservan su color de siempre (solo cambian el de Áreas y el de Promoción de fin de año).
+- Seis dibujos nuevos: carné, código QR, excusa, permiso de salida, asistencia y sábana.
+- Si algún dibujo no llegara a estar en el servidor, sale el ícono anterior.
 
 ARCHIVOS
-- ajedrez/templates/ajedrez/inicio.html
-- aula/templates/aula/_cabecera_estudiante.html
-- aula/templates/aula/actividades.html
-- aula/templates/aula/banco.html
-- aula/templates/aula/compartidos.html
-- aula/templates/aula/cuestionarios.html
-- aula/templates/aula/eventos.html
-- aula/templates/aula/gamificacion.html
-- aula/templates/aula/inicio.html
-- aula/templates/aula/instrumento.html
-- aula/templates/aula/instrumentos.html
-- aula/templates/aula/invertidas.html
-- aula/templates/aula/logica_menu.html
-- aula/templates/aula/mascota.html
-- aula/templates/aula/material.html
-- aula/templates/aula/mis_clases_estudiante.html
-- aula/templates/aula/muro.html
-- aula/templates/aula/portada.html
-- aula/templates/aula/portada_docente.html
-- aula/templates/aula/trabajo.html
-- chat/templates/chat/_lista.html
-- chat/templates/chat/muro.html
-- concurso/avance.py
-- concurso/camino.py
-- concurso/models.py
-- concurso/static/concurso/camino.css
-- concurso/static/concurso/camino.js
-- concurso/static/concurso/concurso.css
-- concurso/static/concurso/concurso.js
-- concurso/static/concurso/libro.css
-- concurso/templates/concurso/avance.html
-- concurso/templates/concurso/camino.html
-- concurso/templates/concurso/camino_area.html
-- concurso/templates/concurso/camino_avance.html
-- concurso/templates/concurso/camino_crear.html
-- concurso/templates/concurso/camino_informe.html
-- concurso/templates/concurso/camino_informe_curso.html
-- concurso/templates/concurso/camino_pasar_nota.html
-- concurso/templates/concurso/camino_simulacro.html
-- concurso/templates/concurso/camino_simulacros.html
-- concurso/templates/concurso/escoger.html
-- concurso/templates/concurso/guia.html
-- concurso/templates/concurso/guias.html
-- concurso/templates/concurso/includes/_cabeza.html
-- concurso/templates/concurso/includes/_camino_etapas.html
-- concurso/templates/concurso/includes/_camino_lado.html
-- concurso/templates/concurso/includes/_camino_tabs.html
-- concurso/templates/concurso/includes/_escoger.html
-- concurso/templates/concurso/inicio.html
-- concurso/views.py
-- horarios/templates/horarios/mi_horario.html
-- horarios/templates/horarios/panel.html
-- materiales/static/materiales/juegos/minis/l-fijas.webp
-- materiales/static/materiales/juegos/minis/l-fila.webp
-- materiales/static/materiales/juegos/minis/l-speedrun.webp
-- materiales/templates/materiales/banco.html
-- materiales/templates/materiales/biblioteca.html
-- materiales/templates/materiales/consumo_plataforma.html
-- materiales/templates/materiales/creditos.html
-- materiales/templates/materiales/juegos.html
-- materiales/templates/materiales/lista.html
-- materiales/templates/materiales/mappo.html
-- materiales/templates/materiales/presentacion_editor.html
-- materiales/templates/materiales/presentaciones.html
-- materiales/templates/materiales/revision.html
-- notas/migrations/0077_periodo_ano_de_hoy.py
-- notas/models/academicos.py
-- notas/templates/notas/admin_tools/panel_control_periodos.html
-- notas/templates/notas/estudiante/mi_observador.html
-- notas/templates/notas/includes/_asesoria.html
-- notas/templates/notas/observador/observador_pdf.html
-- notas/views/estadisticas_views.py
-- notas/views/observador_views.py
-- notas/views/sabana_views.py
-- puntoexacto/templates/puntoexacto/_base_pe.html
-- puntoexacto/templates/puntoexacto/clave.html
-- puntoexacto/templates/puntoexacto/clave_forma.html
-- puntoexacto/templates/puntoexacto/compartir.html
-- puntoexacto/templates/puntoexacto/crear.html
-- puntoexacto/templates/puntoexacto/cuadernillo.html
-- puntoexacto/templates/puntoexacto/digitar.html
-- puntoexacto/templates/puntoexacto/escanear.html
-- puntoexacto/templates/puntoexacto/forma_editar.html
-- puntoexacto/templates/puntoexacto/formas.html
-- puntoexacto/templates/puntoexacto/hojas.html
-- puntoexacto/templates/puntoexacto/lista.html
-- puntoexacto/templates/puntoexacto/planilla.html
-- puntoexacto/templates/puntoexacto/planilla_bloque.html
-- puntoexacto/templates/puntoexacto/resultados.html
-- puntoexacto/templates/puntoexacto/unida.html
-- puntoexacto/templates/puntoexacto/unidas.html
-- salon_digital/dibujos.py
-- salon_digital/espacios.py
-- salon_digital/templates/salon_digital/inicio.html
-- salon_digital/templates/salon_digital/mi_espacio.html
-- salon_digital/templates/salon_digital/tableros.html
-- salon_digital/templatetags/__init__.py
+- notas/templates/notas/admin_tools/_iconos_admin.html
+- notas/templates/notas/admin_tools/admin_dashboard.html
+- notas/templates/notas/docente/_iconos_docente.html
+- notas/templates/notas/estudiante/_iconos_estudiante.html
+- notas/templates/notas/includes/_secciones_panel.html
+- salon_digital/static/salon_digital/iconos/col-asistencia.webp
+- salon_digital/static/salon_digital/iconos/col-carne.webp
+- salon_digital/static/salon_digital/iconos/col-excusa.webp
+- salon_digital/static/salon_digital/iconos/col-permiso.webp
+- salon_digital/static/salon_digital/iconos/col-qr.webp
+- salon_digital/static/salon_digital/iconos/col-sabana.webp
+- salon_digital/static/salon_digital/iconos/con-alcancia.webp
+- salon_digital/static/salon_digital/iconos/con-mazo.webp
+- salon_digital/static/salon_digital/iconos/con-sello.webp
+- salon_digital/static/salon_digital/iconos/con-semaforo.webp
+- salon_digital/static/salon_digital/iconos/esc-campana.webp
+- salon_digital/static/salon_digital/iconos/esc-diploma.webp
+- salon_digital/static/salon_digital/iconos/mat-fracciones.webp
+- salon_digital/static/salon_digital/iconos/soc-familia.webp
 - salon_digital/templatetags/dibujos.py
-- static/css/asesoria.css
-- salon_digital/static/salon_digital/iconos/ (101 imágenes)
 
 DESPUÉS DE COPIAR
-1. En su computador: python manage.py migrate
-2. Suba los cambios a GitHub.
-3. En DigitalOcean, cuando termine: python manage.py migrate
-4. Si ve una pantalla vieja, recargue con Ctrl + F5.
+1. Suba los cambios a GitHub y espere a que DigitalOcean termine.
+2. Si ve los íconos viejos, recargue con Ctrl + F5.
 
 No incluye config/settings.py.

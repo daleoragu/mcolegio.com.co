@@ -15,6 +15,12 @@ def dibujo(clave, lado=24, clase=''):
     return format_html('<img class="dib flex-shrink-0 {}" src="{}" alt="" width="{}" height="{}" decoding="async">', clase, u, lado, lado)
 
 
+@register.simple_tag
+def dibujo_app(clave, icono, lado=60):
+    """El dibujo de una opción del panel del colegio; si el archivo no está, su ícono de siempre (nunca un cuadro vacío)."""
+    return dibujo(clave, lado) or format_html('<i class="fas {}"></i>', icono)
+
+
 @register.filter
 def dibujo_url(clave):
     return dibujos.url(clave)
