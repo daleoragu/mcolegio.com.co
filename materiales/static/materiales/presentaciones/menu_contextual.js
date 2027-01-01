@@ -138,7 +138,11 @@
             nodo.addEventListener('pointerdown', ev => {
                 if (ev.pointerType === 'mouse') return;
                 p0 = {clientX: ev.clientX, clientY: ev.clientY, target: ev.target}; quitar();
-                t = setTimeout(() => { t = null; if (alOprimir) alOprimir(); alAbrir(p0); }, 560);
+                t = setTimeout(() => {
+                    t = null; if (alOprimir) alOprimir();
+                    if (!p0.target.isConnected || !p0.target.offsetParent) p0.target = document.elementFromPoint(p0.clientX, p0.clientY) || nodo;    // se volvió a pintar mientras oprimía
+                    alAbrir(p0);
+                }, 560);
             }, true);
             nodo.addEventListener('pointermove', ev => { if (t && Math.hypot(ev.clientX - p0.clientX, ev.clientY - p0.clientY) > 9) quitar(); }, true);
             ['pointerup', 'pointercancel'].forEach(q => nodo.addEventListener(q, quitar, true));

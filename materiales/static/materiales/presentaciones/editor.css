@@ -121,6 +121,7 @@ body.pe-pantalla-completa .pe-escenario{width:min(100%,calc((100vh - 182px - var
 .lt{--lt-fondo:#1f2530;--lt-fondo2:#272e3b;--lt-cab:#2b3342;--lt-texto:#e5e9f0;--lt-suave:#9aa6b8;--lt-raya:rgba(255,255,255,.07);--lt-raya2:rgba(255,255,255,.28);--lt-borde:#39435a;position:relative;margin-top:8px;border-radius:12px;background:var(--lt-fondo);color:var(--lt-texto);border:1px solid var(--lt-borde);font-size:.76rem;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .lt.lt-claro{--lt-fondo:#f8fafc;--lt-fondo2:#eef2f7;--lt-cab:#fff;--lt-texto:#1e293b;--lt-suave:#64748b;--lt-raya:rgba(15,23,42,.07);--lt-raya2:rgba(15,23,42,.3);--lt-borde:#d5dde8}
 .lt[hidden]{display:none}
+.lt{container-type:inline-size}
 .lt-estirar{height:7px;cursor:ns-resize;touch-action:none;position:relative}
 .lt-estirar::after{content:'';position:absolute;left:50%;top:3px;width:44px;height:3px;margin-left:-22px;border-radius:3px;background:var(--lt-borde)}
 .lt-estirar:hover::after{background:#8b5cf6}
@@ -135,8 +136,7 @@ body.pe-pantalla-completa .pe-escenario{width:min(100%,calc((100vh - 182px - var
 .lt-hora{font-variant-numeric:tabular-nums;color:var(--lt-suave);padding:0 6px;white-space:nowrap}
 .lt-hora b{color:#f87171}
 .lt-sep{width:1px;height:18px;background:var(--lt-borde);margin:0 5px}
-.lt-aviso{flex:1 1 60px;min-width:0;color:#fbbf24;opacity:0;transition:opacity .3s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
-.lt.lt-claro .lt-aviso{color:#b45309}
+.lt-aviso{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);max-width:92%;background:#0b1220;color:#fde68a;border:1px solid #475569;border-radius:10px;padding:6px 14px;box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .3s;pointer-events:none;z-index:20}
 .lt-aviso.si{opacity:1}
 .lt-zoom{display:flex;align-items:center;margin-left:auto}
 .lt-zoom input{width:90px;accent-color:#8b5cf6}
@@ -263,3 +263,4 @@ body.pe-pantalla-completa .lt{flex:none}
 body.pe-pantalla-completa .lt-rollo{max-height:46vh}
 }
 @media (max-width:1500px){#pe-ver-escena span,.lt-txt[data-ac=encadenar] span,.lt-txt[data-ac=voz] span{display:none}}
+@container (max-width:800px){.lt-barra{padding:0 5px 5px;gap:1px}.lt-barra .lt-b{min-width:27px;padding:0 5px}.lt-barra .lt-play{min-width:30px;padding:0}.lt-zoom input{width:58px}.lt-hora{padding:0 3px}.lt-sep{margin:0 2px}}

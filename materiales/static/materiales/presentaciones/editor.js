@@ -258,10 +258,10 @@
 
     function eliminarEscena(i) {
         if (c.escenas.length <= 1) { alert('La presentación necesita al menos una escena.'); return; }
-        if (!confirm(`¿Eliminar la escena ${i + 1}?`)) return;
         c.escenas.splice(i, 1);
         actual = Math.min(actual, c.escenas.length - 1); sel = null;
         lista(); cambio('del-escena'); panelEscena();
+        linea.avisar('Escena eliminada. Para recuperarla, toque deshacer (Ctrl+Z).');
     }
 
     // --- Elementos nuevos ----------------------------------------------------------------------------------------
@@ -1513,13 +1513,18 @@
             escenaplay: '¿Animar todo al estilo de EscenaPlay? (Escenario de fondo, textos que entran palabra por palabra, dibujos que rebotan y personajes que entran caminando. Se puede cambiar después en cada uno.)',
             diapositivas: antes === 'pizarra' || antes === 'escenaplay' ? '¿Cambiar las animaciones por entradas sencillas, como en una diapositiva? (Se puede cambiar después en cada uno.)' : ''};
         if (v === 'mixta') c.escenas.forEach(s => { s.forma = s.forma || (antes === 'mixta' ? 'diapositivas' : antes); });      // cada escena sigue viéndose igual
-        else if (PREGUNTA[v] && confirm(PREGUNTA[v])) c.escenas.forEach(s => { ponerForma(s, v); if (v === 'escenaplay') { const T = tiemposDe(s); s.elementos.forEach((el, j) => { el.entrada.t = Math.round(T[j] * 100) / 100; }); s.libre = true; } });
         // En el tablero y en la Órbita cada escena necesita su sitio.
         if (mundo() && c.escenas.length > 1 && c.escenas.some((s, i) => c.escenas.some((o, j) => j > i && (o.x || 0) === (s.x || 0) && (o.y || 0) === (s.y || 0))))
             motor.ubicarTramo(c.escenas, v).forEach((n, i) => { Object.assign(c.escenas[i], {x: n.x, y: n.y, escala: n.escala, giro: n.giro}); });
         if (!mundo() && modoMapa) salirMapa();
         visibles();
         cambio('estilo'); panelEscena(); panelTema(); lista();
+        // Se pregunta con un menú y no con confirm(), que saca de la pantalla completa.
+        if (!PREGUNTA[v] || antes === 'mixta' && v === 'diapositivas') return;
+        const b = (document.querySelector(`label[for="${r.id}"]`) || r).getBoundingClientRect();
+        MenuContextual.abrir(b.left, b.bottom + 6, [{t: PREGUNTA[v], titulo: true},
+            {t: 'Sí, adaptar las animaciones', i: 'fa-wand-magic-sparkles', ac: () => { c.escenas.forEach(s => { ponerForma(s, v); if (v === 'escenaplay') { const T = tiemposDe(s); s.elementos.forEach((el, j) => { el.entrada.t = Math.round(T[j] * 100) / 100; }); s.libre = true; } }); cambio('estilo-animar'); recargar(); lista(); }},
+            {t: 'No, dejarlas como están', i: 'fa-check', ac: () => {}}]);
     }));
     // Cuándo empezaría cada elemento si van uno detrás de otro.
     function tiemposDe(s) {

@@ -18,6 +18,7 @@
 
     window.LineaTiempo = function (caja, ed) {
         let T = null, pxs = 60, ajustado = true, cabezal = 0, puesto = false, arrastre = null, guia = null, ultimaEscena = null;
+        let tocado = null;
         let iman = leer('iman', true), empujar = leer('empujar', false), claro = leer('claro', false), avisoT = null, tocar = null;
         const marcados = new Set(), picos = new Map();
 
@@ -176,6 +177,7 @@
                 `<div class="lt-cabezal" style="left:${C + cabezal * pxs}px"></div>`;
             hoja.style.width = (C + W) + 'px'; hoja.style.setProperty('--cab', C + 'px');
             hoja.innerHTML = h;
+            if (tocado && !tocado.isConnected) guardado.appendChild(tocado);
             rollo.scrollLeft = x0; rollo.scrollTop = y0;
             ponerHora(); ondas(); botones();
         }
@@ -353,9 +355,12 @@
 
         let ultimo = {id: '', t: 0};
         function doble(id) { const ya = Date.now(), d = ultimo.id === id && ya - ultimo.t < 420; ultimo = {id: d ? '' : id, t: ya}; return d; }
+        // En iPad el gesto se pierde si lo que se tocó desaparece al volver a pintar: se guarda, escondido, hasta que se levante el dedo.
+        const guardado = document.createElement('div'); guardado.hidden = true; caja.appendChild(guardado);
         caja.addEventListener('pointerdown', ev => {
             if (ev.button > 0 || arrastre) return;
             const t = ev.target;
+            guardado.replaceChildren(); tocado = ev.pointerType === 'mouse' ? null : t;
             if (t.closest('.lt-estirar')) {
                 const h0 = rollo.getBoundingClientRect().height, y0 = ev.clientY; let h = h0;
                 const mover = e => { h = ponerAlto(h0 + y0 - e.clientY); ed.alCambiarAlto(); };
@@ -397,6 +402,7 @@
             }
         });
         caja.addEventListener('pointermove', alMover);
+        ['pointerup', 'pointercancel'].forEach(q2 => window.addEventListener(q2, () => { tocado = null; }));
         caja.addEventListener('pointerup', ev => { if (tocar) { if (Math.hypot(ev.clientX - tocar.x, ev.clientY - tocar.y) < 8) verEn(Math.max(0, tocar.t)); tocar = null; } soltar(); });
         caja.addEventListener('pointercancel', () => { tocar = null; soltar(); });
         function verEn(t) {
