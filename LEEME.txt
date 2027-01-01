@@ -1,29 +1,48 @@
-mejoras-mcolegio-0285
+mejoras-mcolegio-0287
 =====================
-Va después del 0284 (ya está en GitHub). NO trae migraciones nuevas.
-(Si aún no lo hizo con el 0284: falta «python manage.py migrate», materiales 0021.)
+REEMPLAZA AL 0286 (trae todo lo de ese zip). Va después del 0285, que ya está en GitHub.
+TRAE UNA MIGRACIÓN: salon_digital 0011 (estilo de íconos de cada persona).
 
 QUÉ TRAE
-1. Ajedrez: «Reto de 30 días», en la pestaña Plan de entrenamiento. El plan por etapas sigue ahí, en el botón de al lado.
-   - Cada día: la idea con su posición en el tablero, una pregunta o una jugada para encontrar, la práctica y un error
-     para vigilar en las partidas.
-   - La práctica se marca sola al hacerla en el entrenador (táctica, aperturas, ejercicios, finales, partidas y análisis).
-   - Al cierre de cada semana, una autoevaluación con enlace a los días por repasar. El día 21 se escoge el repertorio.
-   - Dos logros nuevos. El avance de cada persona se guarda en su cuenta.
-   - Textos, posiciones y preguntas propias, revisadas con el motor de ajedrez.
-2. Presentaciones: en pantalla completa, los botones flotantes de soporte ya no tapan la línea de tiempo.
+1. Doce estilos de íconos: Clásico, Minimalista, Institucional (con el color del colegio), 3D, Neorretro, Ciberpunk,
+   Tablero de tiza y los cinco ilustrados con sus láminas: Anime, Realista, 3D animado, Acuarela y Papel recortado.
+   Mientras nadie escoja, todo se ve igual que hoy.
+2. El año lectivo de la barra de arriba ahora se lee sobre cualquier color.
+
+CÓMO CAMBIAR LOS ÍCONOS
+- En el panel: botón «Cambiar íconos», junto al buscador (en el celular es la paleta).
+- Desde cualquier pantalla: su foto > «Estilo de los íconos».
+- Toque el estilo que le guste: cambia de inmediato y solo para usted.
+- Si administra el colegio, marque antes «Dejarlo como estilo inicial de todo el colegio».
 
 ARCHIVOS
-- ajedrez/static/ajedrez/entrenador.css
-- ajedrez/static/ajedrez/entrenador.js
-- ajedrez/static/ajedrez/plan30.js
-- ajedrez/templates/ajedrez/inicio.html
-- ajedrez/views.py
-- materiales/static/materiales/presentaciones/editor.css
+- salon_digital/static/salon_digital/iconos/: 11 carpetas de estilos, temas.css y LICENCIAS.txt
+- aula/templates/aula/portada.html
+- aula/templates/aula/portada_docente.html
+- materiales/templates/materiales/lista.html
+- materiales/views.py
+- notas/middleware.py
+- notas/templates/notas/admin_tools/_iconos_admin.html
+- notas/templates/notas/docente/_iconos_docente.html
+- notas/templates/notas/estudiante/_iconos_estudiante.html
+- notas/templates/notas/includes/_head.html
+- notas/templates/notas/includes/_secciones_panel.html
+- notas/templates/notas/includes/_topbar.html
+- notas/urls.py
+- salon_digital/dibujos.py
+- salon_digital/espacios.py
+- salon_digital/migrations/0011_estilo_iconos.py
+- salon_digital/models.py
+- salon_digital/temas_iconos.py
+- salon_digital/templates/salon_digital/base_salon.html
+- salon_digital/templates/salon_digital/estilo_iconos.html
+- salon_digital/templates/salon_digital/inicio.html
+- salon_digital/templatetags/dibujos.py
+- salon_digital/views_iconos.py
 
 DESPUÉS DE COPIAR
-1. Suba los archivos a GitHub y espere el despliegue de DigitalOcean.
-2. Entre a Ajedrez > Plan de entrenamiento > Reto de 30 días.
-   Si ve el diseño viejo, recargue con Ctrl + F5.
+1. python manage.py migrate   (primero en su computador y luego en DigitalOcean)
+2. Suba los archivos a GitHub. Son unos 1.280 archivos pequeños: es normal que el commit se vea grande.
+3. Si ve los íconos viejos con el cuadro nuevo, recargue con Ctrl + F5.
 
 No incluye config/settings.py.

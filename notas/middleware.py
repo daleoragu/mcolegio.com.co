@@ -81,8 +81,13 @@ class ColegioMiddleware:
         except Exception:
             logger.exception('Error cerrando plazos programados de %s', host)
 
-        response = self.get_response(request)
-        return response
+        # Los dibujos de la página salen en el estilo de íconos de quien la pide.
+        from salon_digital import temas_iconos
+        ficha = temas_iconos.empezar(request)
+        try:
+            return self.get_response(request)
+        finally:
+            temas_iconos.terminar(ficha)
 
 
 class AnoLectivoMiddleware:

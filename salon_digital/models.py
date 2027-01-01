@@ -775,3 +775,13 @@ class NotaPizarra(models.Model):
 
     def __str__(self):
         return self.texto[:40]
+
+
+class EstiloIconos(models.Model):
+    """Estilo de los íconos: el que escogió una persona (usuario) o el de inicio de un colegio (colegio). Uno de los dos."""
+    usuario = models.OneToOneField(User, on_delete=models.CASCADE, null=True, blank=True, related_name='estilo_iconos')
+    colegio = models.OneToOneField('notas.Colegio', on_delete=models.CASCADE, null=True, blank=True, related_name='estilo_iconos')
+    tema = models.CharField(max_length=20)
+
+    def __str__(self):
+        return f'{self.usuario or self.colegio}: {self.tema}'

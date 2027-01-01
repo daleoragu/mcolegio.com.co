@@ -85,7 +85,7 @@
   <div class="row g-3 mb-3">
     <div class="col-md-6">
       <a class="ini-esp sala" href="{% url 'chat:muro' %}">
-        <span class="ic"><img src="{% static 'salon_digital/iconos/pro-sala-profesores.webp' %}" alt="" width="54" height="54"></span>
+        <span class="ic"><img src="{{ 'pro-sala-profesores'|dibujo_url }}" alt="" width="54" height="54"></span>
         <div class="flex-grow-1" style="min-width:0">
           <h2>Sala de Profesores</h2>
           <span class="ini-chip mor">{% if n_solicitudes %}{{ n_solicitudes }} solicitud{{ n_solicitudes|pluralize:"es" }} de colegas{% else %}Comunidad docente{% endif %}</span>
@@ -96,7 +96,7 @@
     </div>
     <div class="col-md-6">
       <a class="ini-esp esp" href="{% url 'salon_digital:mi_espacio' %}">
-        <span class="ic"><img src="{% static 'salon_digital/iconos/pla-portafolio.webp' %}" alt="" width="54" height="54"></span>
+        <span class="ic"><img src="{{ 'pla-portafolio'|dibujo_url }}" alt="" width="54" height="54"></span>
         <div>
           <h2>Mi Espacio de Profe</h2>
           <span class="ini-chip verde">Mi portafolio público</span>
@@ -107,7 +107,7 @@
     </div>
     <div class="col-md-6">
       <div class="ini-esp est">
-        <a href="{% url 'aula:inicio' %}" class="ic text-decoration-none"><img src="{% static 'salon_digital/iconos/esc-mochila.webp' %}" alt="" width="54" height="54"></a>
+        <a href="{% url 'aula:inicio' %}" class="ic text-decoration-none"><img src="{{ 'esc-mochila'|dibujo_url }}" alt="" width="54" height="54"></a>
         <div>
           <a href="{% url 'aula:inicio' %}" class="text-reset text-decoration-none"><h2>Mis Estudiantes</h2></a>
           <div class="small fw-semibold mb-1">{% if grupos %}Grupos activos:{% else %}Todavía no tiene grupos.{% endif %}</div>
@@ -119,7 +119,7 @@
     </div>
     <div class="col-md-6">
       <a class="ini-esp pla" href="{% url 'materiales:lista' %}">
-        <span class="ic"><img src="{% static 'salon_digital/iconos/tec-bombillo.webp' %}" alt="" width="54" height="54"></span>
+        <span class="ic"><img src="{{ 'tec-bombillo'|dibujo_url }}" alt="" width="54" height="54"></span>
         <div>
           <h2>Planeación</h2>
           <span class="ini-chip ambar">Planeador con IA</span>
@@ -132,7 +132,7 @@
     </div>
     <div class="col-12">
       <a class="ini-esp eva" href="{% url 'puntoexacto:lista' %}">
-        <span class="ic"><img src="{% static 'salon_digital/iconos/pro-puntoexacto.webp' %}" alt="" width="54" height="54"></span>
+        <span class="ic"><img src="{{ 'pro-puntoexacto'|dibujo_url }}" alt="" width="54" height="54"></span>
         <div>
           <h2>Evaluaciones</h2>
           <span class="ini-chip azul">Exámenes PuntoExacto</span>
@@ -143,7 +143,7 @@
     </div>
     {% url 'concurso:escoger' as url_concurso %}{% if url_concurso %}<div class="col-12">
       <a class="ini-esp eva" href="{{ url_concurso }}" style="background:linear-gradient(135deg,#eef2ff 0%,#fef3c7 100%)">
-        <span class="ic" style="background:#d97706"><img src="{% static 'salon_digital/iconos/pro-capacitaciones.webp' %}" alt="" width="54" height="54"></span>
+        <span class="ic" style="background:#d97706"><img src="{{ 'pro-capacitaciones'|dibujo_url }}" alt="" width="54" height="54"></span>
         <div>
           <h2>Capacitaciones <span class="badge text-bg-warning align-middle" style="font-size:.7rem">Beneficio</span></h2>
           <span class="ini-chip azul">Concurso docente: docentes de aula, orientadores y directivos</span>

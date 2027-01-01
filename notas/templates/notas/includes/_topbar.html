@@ -212,7 +212,7 @@
     <div class="topbar-section right">
             {% if anos_menu %}
             <div class="dropdown ms-1 ms-sm-3">
-                <button class="btn btn-sm {% if ano_consulta %}btn-warning{% else %}btn-outline-secondary{% endif %} dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Año lectivo">
+                <button class="btn btn-sm {% if ano_consulta %}btn-warning{% else %}mc-ano{% endif %} dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Año lectivo"{% if not ano_consulta %} style="color:var(--topbar-text);border-color:color-mix(in srgb, var(--topbar-text) 55%, transparent)"{% endif %}>
                     <i class="fas fa-calendar me-1"></i>{% if ano_consulta %}{{ ano_consulta }}{% else %}{{ ano_vigente }}{% endif %}
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end">
@@ -275,6 +275,7 @@
                 {% endif %}
                 {% if user.estudiante or user.docente %}<li><a class="dropdown-item" href="{% url 'notas:mi_carne' %}"><i class="fas fa-id-badge fa-fw me-2 text-muted"></i>Mi carné</a></li>{% endif %}
                 <li><a class="dropdown-item" href="{% url 'notas:cambiar_password' %}"><i class="fas fa-key fa-fw me-2 text-muted"></i>Cambiar Contraseña</a></li>
+                <li><a class="dropdown-item" href="{% url 'notas:estilo_iconos' %}?volver={{ request.path|urlencode }}"><i class="fas fa-palette fa-fw me-2 text-muted"></i>Estilo de los íconos</a></li>
                 <li><a class="dropdown-item" href="/copias/?volver={{ request.path|urlencode }}"><i class="fas fa-shield-halved fa-fw me-2 text-muted"></i>Copia de seguridad</a></li>
                 <li><hr class="dropdown-divider"></li>
                 <li class="mc-menu-instalar"><a class="dropdown-item" href="#" onclick="if (window.mcInstalarApp) { window.mcInstalarApp(); } return false;"><i class="fas fa-mobile-screen-button fa-fw me-2 text-muted"></i>Instalar la app en el celular</a></li>

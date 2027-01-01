@@ -279,8 +279,8 @@ DIBUJO_TIPO = {'guia_momentos': 'con-escalera', 'escuela_nueva': 'cie-planta', '
 
 
 def _dibujo_tipo(clave):
-    from django.templatetags.static import static
-    return static(f"salon_digital/iconos/{DIBUJO_TIPO.get(clave, 'len-pergamino')}.webp")
+    from salon_digital import dibujos
+    return dibujos.url(DIBUJO_TIPO.get(clave, 'len-pergamino'))
 
 
 # Columnas por las que se puede ordenar la lista

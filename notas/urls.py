@@ -2,6 +2,7 @@
 # Este archivo define todas las URLs específicas de tu aplicación "notas".
 
 from django.urls import path
+from salon_digital.views_iconos import estilo_iconos
 from .views import plataforma_views
 from .views import (
     auth_views,
@@ -58,6 +59,7 @@ from .views import (
 app_name = 'notas'
 
 urlpatterns = [
+    path('estilo-de-iconos/', estilo_iconos, name='estilo_iconos'),
     # --- Rutas del Portal Público y Autenticación ---
     path('', portal_views.portal_vista, name='portal'),
     path('logout/', auth_views.logout_vista, name='logout'),

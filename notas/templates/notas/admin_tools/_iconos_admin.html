@@ -1,6 +1,6 @@
 {% load dibujos %}{% include "notas/includes/_secciones_panel.html" %}
 <div class="app-secciones">
-<div class="app-buscar"><i class="fas fa-magnifying-glass"></i><input type="search" placeholder="Buscar una opción…" aria-label="Buscar una opción" autocomplete="off"></div>
+<div class="app-barra"><div class="app-buscar"><i class="fas fa-magnifying-glass"></i><input type="search" placeholder="Buscar una opción…" aria-label="Buscar una opción" autocomplete="off"></div><a class="app-estilo" href="{% url 'notas:estilo_iconos' %}?volver={{ request.path|urlencode }}"><i class="fas fa-palette"></i><span>Cambiar íconos</span></a></div>
 <div class="app-sin-resultados d-none">No hay opciones con ese nombre.</div>
 <section class="app-seccion" data-seccion="academico">
     <h3 class="app-seccion-tit"><i class="fas fa-book-open fa-fw"></i>Académico</h3>

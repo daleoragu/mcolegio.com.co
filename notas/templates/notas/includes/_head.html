@@ -6,7 +6,8 @@ Esta versión hereda los colores del portal y hace que la barra superior sea fij
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{% block title %}{{ colegio.nombre|default:"Plataforma Académica" }}{% endblock %}</title>
 
-{% load static %}
+{% load static dibujos %}
+{% estilo_iconos %}
 {% include "notas/includes/_app.html" %}
 {% if colegio.favicon %}
 <link rel="icon" href="{{ colegio.favicon.url }}" type="image/x-icon">
