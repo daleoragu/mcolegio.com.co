@@ -1,4 +1,5 @@
 {% extends 'notas/base.html' %}
+{% load dibujos %}
 {% load static %}
 
 {% block title %}Panel de Administración{% endblock %}
@@ -220,9 +221,9 @@
                 <div class="welcome-illustration"><i class="fas fa-user-graduate"></i></div>
             </div>
             <div class="app-grid vc-muestra" title="Así le aparecen al estudiante. Para abrirlas, use «Ver como» abajo.">
-                <span class="app-icon"><div class="icon-container" style="background:linear-gradient(135deg,#17a2b8,#0f7180)"><i class="fas fa-user-graduate"></i></div><span class="app-label">Mi Observador</span></span>
-                <span class="app-icon"><div class="icon-container" style="background:linear-gradient(135deg,#6f42c1,#532c9c)"><i class="fas fa-file-pdf"></i></div><span class="app-label">Mis Boletines</span></span>
-                <span class="app-icon"><div class="icon-container" style="background:linear-gradient(135deg,#dc3545,#b02130)"><i class="fas fa-envelope"></i></div><span class="app-label">{{ colegio.nombre_correo|default:"Correo interno" }}</span></span>
+                <span class="app-icon"><div class="icon-container" style="background:linear-gradient(135deg,#17a2b8,#0f7180)">{% dibujo_app 'cap-convivencia' 'fa-user-graduate' %}</div><span class="app-label">Mi Observador</span></span>
+                <span class="app-icon"><div class="icon-container" style="background:linear-gradient(135deg,#6f42c1,#532c9c)">{% dibujo_app 'pru-informe' 'fa-file-pdf' %}</div><span class="app-label">Mis Boletines</span></span>
+                <span class="app-icon"><div class="icon-container" style="background:linear-gradient(135deg,#dc3545,#b02130)">{% dibujo_app 'len-sobre' 'fa-envelope' %}</div><span class="app-label">{{ colegio.nombre_correo|default:"Correo interno" }}</span></span>
             </div>
             <div class="vc-caja">
                 <div class="fw-bold mb-1"><i class="fas fa-user-secret me-1"></i>Ver la plataforma como un estudiante</div>
@@ -236,13 +237,13 @@
             </div>
             <div class="app-grupo">Lo de los estudiantes, desde la administración</div>
             <div class="app-grid">
-                <a href="{% url 'notas:observador_selector' %}" class="app-icon"><div class="icon-container bg-observador"><i class="fas fa-eye"></i></div><span class="app-label">Observador</span></a>
-                <a href="{% url 'notas:selector_boletin' %}" class="app-icon"><div class="icon-container bg-boletines"><i class="fas fa-file-invoice"></i></div><span class="app-label">Boletines</span></a>
-                <a href="{% url 'notas:gestion_estudiantes' %}" class="app-icon"><div class="icon-container bg-estudiantes"><i class="fas fa-users"></i></div><span class="app-label">Gestión Estudiantes</span></a>
-                <a href="{% url 'notas:impresion_masiva_carnets' %}" class="app-icon"><div class="icon-container bg-impresion-carnets"><i class="fas fa-id-card"></i></div><span class="app-label">Carnets</span></a>
-                {% if 'certificados' in mods %}<a href="{% url 'certificados:panel' %}" class="app-icon"><div class="icon-container bg-certificado-de-estudios"><i class="fas fa-award"></i></div><span class="app-label">Certificados</span></a>{% endif %}
-                {% if 'circulares' in mods %}<a href="{% url 'circulares:lista' %}" class="app-icon"><div class="icon-container bg-certificado-de-estudios" style="background:#2563eb;"><i class="fas fa-bullhorn"></i></div><span class="app-label">Circulares</span></a>{% endif %}
-                {% if 'piar' in mods %}<a href="{% url 'piar:panel' %}" class="app-icon"><div class="icon-container bg-planillas" style="background:linear-gradient(135deg,#7c3aed,#6d28d9);"><i class="fas fa-universal-access"></i></div><span class="app-label">PIAR</span></a>{% endif %}
+                <a href="{% url 'notas:observador_selector' %}" class="app-icon"><div class="icon-container bg-observador">{% dibujo_app 'cap-convivencia' 'fa-eye' %}</div><span class="app-label">Observador</span></a>
+                <a href="{% url 'notas:selector_boletin' %}" class="app-icon"><div class="icon-container bg-boletines">{% dibujo_app 'pru-informe' 'fa-file-invoice' %}</div><span class="app-label">Boletines</span></a>
+                <a href="{% url 'notas:gestion_estudiantes' %}" class="app-icon"><div class="icon-container bg-estudiantes">{% dibujo_app 'esc-mochila' 'fa-users' %}</div><span class="app-label">Gestión Estudiantes</span></a>
+                <a href="{% url 'notas:impresion_masiva_carnets' %}" class="app-icon"><div class="icon-container bg-impresion-carnets">{% dibujo_app 'col-carne' 'fa-id-card' %}</div><span class="app-label">Carnets</span></a>
+                {% if 'certificados' in mods %}<a href="{% url 'certificados:panel' %}" class="app-icon"><div class="icon-container bg-certificado-de-estudios">{% dibujo_app 'esc-diploma' 'fa-award' %}</div><span class="app-label">Certificados</span></a>{% endif %}
+                {% if 'circulares' in mods %}<a href="{% url 'circulares:lista' %}" class="app-icon"><div class="icon-container bg-certificado-de-estudios" style="background:#2563eb;">{% dibujo_app 'len-megafono' 'fa-bullhorn' %}</div><span class="app-label">Circulares</span></a>{% endif %}
+                {% if 'piar' in mods %}<a href="{% url 'piar:panel' %}" class="app-icon"><div class="icon-container bg-planillas" style="background:linear-gradient(135deg,#7c3aed,#6d28d9);">{% dibujo_app 'con-silla-ruedas' 'fa-universal-access' %}</div><span class="app-label">PIAR</span></a>{% endif %}
             </div>
         </div>
     </div>
