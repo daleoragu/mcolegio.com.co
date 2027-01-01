@@ -104,7 +104,8 @@ class Ciclo(Base):
                                                    'cursos': [self.curso.id], 'accion': 'guardar'})
         self.j.refresh_from_db()
         self.assertEqual(self.j.dias, [101, 102, 103, 104, 105, 106])
-        lunes = datetime.date(2026, 10, 19)
+        hoy = datetime.date.today()  # la pantalla solo lista los últimos 60 días
+        lunes = hoy - datetime.timedelta(days=hoy.weekday() + 14)
         c.post('/horarios/ciclo/', {'accion': 'config', 'inicio': f'{lunes:%Y-%m-%d}', 'semana': ['1', '2', '3', '4', '5']})
         self.assertEqual(ciclo.dia_del_ciclo(self.a, lunes), 1)
         self.assertEqual(ciclo.dia_del_ciclo(self.a, lunes + datetime.timedelta(days=1)), 2)
