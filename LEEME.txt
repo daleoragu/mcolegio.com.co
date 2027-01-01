@@ -1,47 +1,29 @@
-mejoras-mcolegio-0284
+mejoras-mcolegio-0285
 =====================
-Va después del 0283 (ya está en GitHub). TRAE UNA MIGRACIÓN: materiales 0021 (tipos nuevos de presentación y «Mis voces»).
+Va después del 0284 (ya está en GitHub). NO trae migraciones nuevas.
+(Si aún no lo hizo con el 0284: falta «python manage.py migrate», materiales 0021.)
 
 QUÉ TRAE
-1. EscenaPlay, un tipo nuevo de presentación: un video animado con escenarios (20), personajes que entran, hablan con
-   su propia voz, cambian de expresión y salen, textos palabra por palabra o letra por letra, 12 sonidos y 12 transiciones.
-   - Paquetes de voces gratis (narración, colegio, niños y jóvenes, familia…) y «Cree su voz»: tono, ritmo y efecto.
-     La primera vez, el navegador descarga cada voz base (entre 60 y 110 MB) y la deja guardada.
-2. Mixta: en una sola presentación, cada escena puede ser Diapositiva, TrazoVivo, Órbita o EscenaPlay.
-3. Línea de tiempo nueva, por pistas, para todos los tipos: mover, alargar, recortar y dividir arrastrando; imán;
-   pistas de voz, sonidos y música con su onda; y clic derecho (o dejar oprimido el dedo) con menús y submenús.
-4. La portada de «Mi banco de materiales» con dibujos y espacios mejor repartidos.
+1. Ajedrez: «Reto de 30 días», en la pestaña Plan de entrenamiento. El plan por etapas sigue ahí, en el botón de al lado.
+   - Cada día: la idea con su posición en el tablero, una pregunta o una jugada para encontrar, la práctica y un error
+     para vigilar en las partidas.
+   - La práctica se marca sola al hacerla en el entrenador (táctica, aperturas, ejercicios, finales, partidas y análisis).
+   - Al cierre de cada semana, una autoevaluación con enlace a los días por repasar. El día 21 se escoge el repertorio.
+   - Dos logros nuevos. El avance de cada persona se guarda en su cuenta.
+   - Textos, posiciones y preguntas propias, revisadas con el motor de ajedrez.
+2. Presentaciones: en pantalla completa, los botones flotantes de soporte ya no tapan la línea de tiempo.
 
 ARCHIVOS
-- materiales/guion.py
-- materiales/migrations/0021_escenaplay_y_voces.py
-- materiales/models.py
-- materiales/plantillas_escena.py
-- materiales/presentaciones.py
+- ajedrez/static/ajedrez/entrenador.css
+- ajedrez/static/ajedrez/entrenador.js
+- ajedrez/static/ajedrez/plan30.js
+- ajedrez/templates/ajedrez/inicio.html
+- ajedrez/views.py
 - materiales/static/materiales/presentaciones/editor.css
-- materiales/static/materiales/presentaciones/editor.js
-- materiales/static/materiales/presentaciones/escenarios.js
-- materiales/static/materiales/presentaciones/linea_tiempo.js
-- materiales/static/materiales/presentaciones/menu_contextual.js
-- materiales/static/materiales/presentaciones/motor.js
-- materiales/static/materiales/presentaciones/voz_gratis.js
-- materiales/templates/materiales/_banco_portada.html
-- materiales/templates/materiales/_estilos.html
-- materiales/templates/materiales/_medidor.html
-- materiales/templates/materiales/_pestanas.html
-- materiales/templates/materiales/lista.html
-- materiales/templates/materiales/presentacion_editor.html
-- materiales/templates/materiales/presentacion_ver.html
-- materiales/templates/materiales/presentaciones.html
-- materiales/urls.py
-- materiales/views.py
-- materiales/views_presentaciones.py
-- salon_digital/static/salon_digital/iconos/pro-escenaplay.webp
-- salon_digital/static/salon_digital/iconos/pro-mixta.webp
 
 DESPUÉS DE COPIAR
-1. En su computador: python manage.py migrate
-2. Suba los cambios a GitHub y espere a que DigitalOcean termine; allá también: python manage.py migrate
-3. Si ve algo viejo en el editor, recargue con Ctrl + F5.
+1. Suba los archivos a GitHub y espere el despliegue de DigitalOcean.
+2. Entre a Ajedrez > Plan de entrenamiento > Reto de 30 días.
+   Si ve el diseño viejo, recargue con Ctrl + F5.
 
 No incluye config/settings.py.
