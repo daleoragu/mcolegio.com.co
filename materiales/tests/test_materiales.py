@@ -355,6 +355,11 @@ class EnElColegio(ColegioDePrueba):
         r = self.profe.get('/materiales/')
         self.assertEqual(r.context['ver'], 'banco'); self.assertNotContains(r, 'class="mm-carta f-')   # abre limpio
         self.assertContains(r, 'Ver mis documentos'); self.assertContains(r, 'md-buscar-cerrado')
+        # La portada guía con dibujos: accesos con cuántos hay, lo último en que trabajó y los tipos que tiene
+        self.assertContains(r, 'Siga donde quedó'); self.assertContains(r, 'class="bk-acceso"')
+        portada = r.context['portada']
+        self.assertIn(doc.pk, [d.pk for d in portada['recientes']]); self.assertLessEqual(len(portada['recientes']), 5)
+        self.assertEqual(sum(t['n'] for t in portada['tipos']), r.context['filtro']['total'])
         r = self.profe.get('/materiales/?abrir=1')
         self.assertContains(r, 'class="mm-carta f-')
         self.assertIn('abrir=1', r.context['filtro']['url_todas'])          # los filtros siguen abiertos
